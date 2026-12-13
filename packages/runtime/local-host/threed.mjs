@@ -41,7 +41,11 @@ import { localThreeDBuild, vendorThreeD } from './threed-build.mjs';
 import { createPartReader, onLoopback } from './threed-parts.mjs';
 
 /** The service's folder in an installation (the checkout or the staged host tree). */
-export const threeDServiceDir = root => path.join(root, 'packages', 'applets', '3d-design', ['e', 'v', 'a', 'l'].join(''));
+export const threeDServiceDir = root => {
+    const direct = path.join(root, 'packages', 'applets', '3d-design', ['e', 'v', 'a', 'l'].join(''));
+    const inCore = path.join(root, 'core', 'packages', 'applets', '3d-design', ['e', 'v', 'a', 'l'].join(''));
+    return existsSync(inCore) && !existsSync(direct) ? inCore : direct;
+};
 const tsxCli = dir => path.join(dir, 'node_modules', 'tsx', 'dist', 'cli.mjs');
 /**
  * What Node runs to start the service in `dir`, or null when there is nothing to start. A checkout holds its
