@@ -1,0 +1,603 @@
+{
+  "editor": {
+    "loading": "Memuat {name}",
+    "graphTitle": "Paint",
+    "exported": "Diekspor sebagai {format}",
+    "lockedLayer": "Lapisan itu terkunci. Buka kuncinya di Lapisan untuk melukis di atasnya.",
+    "notPixels": "Pilih lapisan piksel untuk melukis di atasnya.",
+    "toolOptions": "Opsi alat",
+    "error": {
+      "open": "Tidak dapat membuka {fileName}: {message}",
+      "save": "Tidak dapat menyimpan: {message}",
+      "export": "Ekspor gagal: {message}",
+      "referenceUnavailable": "Tidak dapat membaca gambar itu.",
+      "referenceFailed": "Tidak dapat menempatkan gambar: {message}",
+      "missingPixels": "Berkas gambar {file} yang disebut dalam kode tidak dapat dibaca.",
+      "notCode": "{name} bukan dokumen paint dalam kode (.paint.tsx).",
+      "placeNeedsHost": "Host ini tidak dapat menulis berkas gambar di samping dokumen."
+    },
+    "groups": {
+      "draw": "Gambar",
+      "color": "Warna",
+      "navigate": "Navigasi",
+      "tools": "Alat",
+      "edit": "Sunting",
+      "layer": "Lapisan",
+      "view": "Tampilan",
+      "file": "Berkas",
+      "select": "Pilih"
+    },
+    "tools": {
+      "symmetry": "Simetri"
+    },
+    "hint": {
+      "brush": "Melukis dengan warna depan",
+      "smudge": "Mendorong cat sepanjang goresan",
+      "eraser": "Menghapus cat dari lapisan",
+      "eyedropper": "Mengambil warna dari gambar",
+      "hand": "Menggeser tampilan",
+      "zoom": "Memperbesar dan memperkecil"
+    },
+    "cmd": {
+      "smaller": "Kuas lebih kecil",
+      "larger": "Kuas lebih besar",
+      "undo": "Batalkan",
+      "redo": "Ulangi",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "fit": "Sesuaikan dengan layar",
+      "actual": "100%"
+    },
+    "panels": {
+      "color": "Warna"
+    },
+    "keys": {
+      "click": "Klik",
+      "altClick": "Alt+Klik",
+      "drag": "Seret",
+      "spaceDrag": "Spasi+Seret"
+    },
+    "hints": {
+      "paint": "untuk melukis",
+      "erase": "untuk menghapus",
+      "smudge": "untuk mengaburkan",
+      "size": "ukuran kuas",
+      "pan": "untuk menggeser",
+      "pickForeground": "untuk mengambil warna depan",
+      "pickBackground": "mengambil warna latar",
+      "zoomIn": "untuk memperbesar",
+      "zoomOut": "untuk memperkecil"
+    },
+    "library": {
+      "tab": "Pustaka",
+      "unavailable": "Host ini tidak memiliki pustaka.",
+      "notAPicture": "{name} bukan gambar yang dapat ditempatkan lukisan."
+    }
+  },
+  "color": {
+    "wheel": "Rona dan saturasi",
+    "value": "Nilai",
+    "hex": "Hex",
+    "rgb": "RGB",
+    "rgbValue": "R{r} G{g} B{b}",
+    "eyedropper": "Pipet",
+    "swatches": "Contoh warna",
+    "addSwatch": "Simpan warna saat ini",
+    "useSwatch": "Pakai {hex}",
+    "recent": "Terbaru"
+  },
+  "selectTools": {
+    "nothingToMove": "Pilih lapisan untuk dipindahkan.",
+    "locked": "Lapisan itu terkunci. Buka kuncinya di Lapisan untuk mengubahnya.",
+    "shapeName": "{shape} {n}",
+    "shapes": {
+      "rect": "Persegi panjang",
+      "ellipse": "Elips",
+      "polygon": "Poligon",
+      "line": "Garis"
+    },
+    "groups": {
+      "select": "Pilih",
+      "modify": "Ubah",
+      "edit": "Edit"
+    },
+    "hint": {
+      "move": "Memindahkan lapisan atau piksel yang dipilih",
+      "marquee": "Memilih persegi panjang",
+      "ellipseMarquee": "Memilih elips",
+      "lasso": "Memilih area bebas",
+      "polygonLasso": "Memilih area dengan tepi lurus",
+      "wand": "Memilih piksel dengan warna serupa",
+      "crop": "Memotong kanvas menjadi persegi panjang",
+      "gradient": "Melukis campuran warna",
+      "bucket": "Mengisi piksel dengan warna serupa",
+      "rect": "Menggambar lapisan persegi panjang",
+      "ellipse": "Menggambar lapisan elips",
+      "polygon": "Menggambar lapisan poligon",
+      "line": "Menggambar lapisan garis"
+    },
+    "cmd": {
+      "all": "Pilih semua",
+      "none": "Batalkan pilihan",
+      "inverse": "Balik pilihan",
+      "feather": "Bulu",
+      "expand": "Perluas",
+      "contract": "Persempit",
+      "nudgeLeft": "Geser ke kiri",
+      "nudgeRight": "Geser ke kanan",
+      "nudgeUp": "Geser ke atas",
+      "nudgeDown": "Geser ke bawah",
+      "clear": "Hapus piksel yang dipilih",
+      "freeTransform": "Transformasi bebas",
+      "transformCommit": "Terapkan transformasi",
+      "transformCancel": "Batalkan transformasi"
+    },
+    "cropDone": "Selesai",
+    "cropCancel": "Batal",
+    "closeLasso": "Tutup lasso",
+    "cancel": "Batal",
+    "options": {
+      "gradient": "Gradasi",
+      "addStop": "Klik untuk menambah titik warna",
+      "fgToBg": "Depan ke latar",
+      "width": "L",
+      "height": "T",
+      "modify": "Ubah sebesar"
+    },
+    "keys": {
+      "click": "Klik",
+      "drag": "Seret",
+      "shift": "Shift",
+      "alt": "Alt",
+      "doubleClick": "Klik dua kali",
+      "enter": "Enter",
+      "arrows": "Panah"
+    },
+    "hints": {
+      "marquee": "untuk memilih persegi panjang",
+      "ellipseMarquee": "untuk memilih elips",
+      "lasso": "untuk menggambar pilihan",
+      "polygonLasso": "untuk menambah sudut",
+      "wand": "untuk memilih warna",
+      "add": "menambah",
+      "subtract": "mengurangi",
+      "close": "menutup",
+      "move": "untuk memindahkan lapisan",
+      "moveSelection": "untuk memindahkan piksel yang dipilih",
+      "crop": "tepi bingkai",
+      "cropDone": "memotong",
+      "bucket": "untuk mengisi",
+      "gradient": "dari warna awal ke warna akhir",
+      "shape": "untuk menggambar bentuk",
+      "square": "menjaga bentuk tetap persegi",
+      "nudge": "untuk menggeser 1 px (Shift: 10)",
+      "transform": "Seret gagang untuk menskalakan, gagang atas untuk memutar, bagian dalam untuk memindahkan; Enter menerapkan"
+    },
+    "modifyNone": "Buat pilihan dulu.",
+    "modifyInverted": "Pilihan terbalik tidak punya tepi untuk diubah; buat ulang.",
+    "clearNeedsPixels": "Hanya lapisan piksel yang memiliki piksel untuk dihapus",
+    "transformNeedsPixels": "Hanya lapisan piksel yang bisa ditransformasi",
+    "transformFrame": "Bingkai transformasi bebas"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "Penyesuaian",
+      "image": "Gambar",
+      "file": "Berkas",
+      "filters": "Filter"
+    },
+    "canvasSize": {
+      "label": "Ukuran kanvas…",
+      "description": "Ubah ukuran kanvas; gambar tetap memiliki pikselnya dan berada di jangkar.",
+      "params": {
+        "width": "Lebar",
+        "height": "Tinggi",
+        "anchor": "Jangkar"
+      }
+    },
+    "addExposure": {
+      "label": "Eksposur",
+      "description": "Tambahkan lapisan penyesuaian Eksposur: eksposur dalam stop, offset, dan gamma, dalam cahaya linear.",
+      "params": {
+        "ev": "Eksposur",
+        "offset": "Offset",
+        "gamma": "Gamma"
+      }
+    },
+    "addLevels": {
+      "label": "Level",
+      "description": "Tambahkan lapisan penyesuaian Level: titik hitam dan putih input, gamma nada tengah, dan rentang output.",
+      "params": {
+        "channel": "Saluran",
+        "inBlack": "Hitam input",
+        "inWhite": "Putih input",
+        "gamma": "Gamma",
+        "outBlack": "Hitam output",
+        "outWhite": "Putih output"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "Merah",
+          "g": "Hijau",
+          "b": "Biru"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "Kurva",
+      "description": "Tambahkan lapisan penyesuaian Kurva: kurva nada untuk komposit dan setiap saluran. Kurvanya digambar di lapisan setelah ditambahkan."
+    },
+    "addHsl": {
+      "label": "Rona/Saturasi",
+      "description": "Tambahkan lapisan penyesuaian Rona/Saturasi: putar rona, dan ubah saturasi serta kecerahan.",
+      "params": {
+        "hue": "Rona",
+        "saturation": "Saturasi",
+        "lightness": "Kecerahan"
+      }
+    },
+    "addVibrance": {
+      "label": "Vibrance",
+      "description": "Tambahkan lapisan penyesuaian Vibrance: vibrance menaikkan warna yang redup lebih banyak daripada warna yang jenuh.",
+      "params": {
+        "vibrance": "Vibrance",
+        "saturation": "Saturasi"
+      }
+    },
+    "addColorBalance": {
+      "label": "Keseimbangan warna",
+      "description": "Tambahkan lapisan penyesuaian Keseimbangan Warna: pergeseran sian–merah, magenta–hijau, dan kuning–biru pada bayangan, nada tengah, dan sorotan.",
+      "params": {
+        "shadows": "Bayangan",
+        "midtones": "Nada tengah",
+        "highlights": "Sorotan",
+        "preserveLuminosity": "Pertahankan luminositas"
+      }
+    },
+    "addBlackWhite": {
+      "label": "Hitam & putih",
+      "description": "Tambahkan lapisan penyesuaian Hitam & Putih: seberapa besar setiap rona menambah abu-abu.",
+      "params": {
+        "red": "Merah",
+        "yellow": "Kuning",
+        "green": "Hijau",
+        "cyan": "Sian",
+        "blue": "Biru",
+        "magenta": "Magenta"
+      }
+    },
+    "addInvert": {
+      "label": "Balik",
+      "description": "Tambahkan lapisan penyesuaian Balik: setiap saluran dibalik."
+    },
+    "addThreshold": {
+      "label": "Ambang",
+      "description": "Tambahkan lapisan penyesuaian Ambang: hitam di bawah level, putih di atasnya.",
+      "params": {
+        "level": "Level"
+      }
+    },
+    "addPosterize": {
+      "label": "Posterisasi",
+      "description": "Tambahkan lapisan penyesuaian Posterisasi: setiap saluran dalam beberapa langkah.",
+      "params": {
+        "levels": "Level"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "Gaussian Blur",
+      "description": "Tambahkan filter Gaussian Blur ke lapisan yang dilukis: apa yang ada di bawahnya menjadi kabur; goresannya tidak berubah.",
+      "params": {
+        "layer": "Lapisan",
+        "radius": "Radius"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "Unsharp Mask",
+      "description": "Tambahkan filter Unsharp Mask ke lapisan yang dilukis: selisih dari blur, ditambahkan kembali ke apa yang ada di bawahnya.",
+      "params": {
+        "layer": "Lapisan",
+        "radius": "Radius",
+        "amount": "Jumlah",
+        "threshold": "Ambang"
+      }
+    },
+    "addSharpen": {
+      "label": "Pertajam",
+      "description": "Tambahkan filter Pertajam ke lapisan yang dilukis: filter ini mempertajam apa yang ada di bawahnya.",
+      "params": {
+        "layer": "Lapisan",
+        "amount": "Jumlah"
+      }
+    },
+    "addNoise": {
+      "label": "Tambah Noise",
+      "description": "Tambahkan filter Noise ke lapisan yang dilukis: butiran pada apa yang ada di bawahnya.",
+      "params": {
+        "layer": "Lapisan",
+        "amount": "Jumlah",
+        "monochrome": "Monokrom",
+        "seed": "Seed"
+      }
+    },
+    "export": {
+      "label": "Ekspor…",
+      "description": "Ratakan lukisan dan simpan sebagai berkas PNG, JPEG, atau WebP; dokumen tidak berubah.",
+      "params": {
+        "format": "Format",
+        "quality": "Kualitas"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "tools": {
+    "brush": {
+      "label": "Kuas",
+      "options": {
+        "preset": "Kuas",
+        "size": "Ukuran",
+        "hardness": "Kekerasan",
+        "opacity": "Opasitas",
+        "flow": "Aliran",
+        "symmetry": "Simetri"
+      },
+      "values": {
+        "preset": {
+          "round": "Bulat",
+          "soft": "Lembut",
+          "flat": "Datar",
+          "dryInk": "Tinta kering",
+          "texture": "Tekstur"
+        }
+      }
+    },
+    "smudge": {
+      "label": "Kabur",
+      "options": {
+        "size": "Ukuran",
+        "strength": "Kekuatan",
+        "symmetry": "Simetri"
+      }
+    },
+    "eraser": {
+      "label": "Penghapus",
+      "options": {
+        "size": "Ukuran",
+        "hardness": "Kekerasan",
+        "opacity": "Opasitas",
+        "flow": "Aliran",
+        "symmetry": "Simetri"
+      }
+    },
+    "marquee": {
+      "label": "Marquee Persegi Panjang",
+      "options": {
+        "mode": "Mode pilihan",
+        "feather": "Bulu"
+      },
+      "values": {
+        "mode": {
+          "new": "Pilihan baru",
+          "add": "Tambah ke pilihan",
+          "subtract": "Kurangi dari pilihan",
+          "intersect": "Irisan dengan pilihan"
+        }
+      }
+    },
+    "ellipse-marquee": {
+      "label": "Marquee Elips",
+      "options": {
+        "mode": "Mode pilihan",
+        "feather": "Bulu"
+      },
+      "values": {
+        "mode": {
+          "new": "Pilihan baru",
+          "add": "Tambah ke pilihan",
+          "subtract": "Kurangi dari pilihan",
+          "intersect": "Irisan dengan pilihan"
+        }
+      }
+    },
+    "lasso": {
+      "label": "Lasso",
+      "options": {
+        "mode": "Mode pilihan",
+        "feather": "Bulu"
+      },
+      "values": {
+        "mode": {
+          "new": "Pilihan baru",
+          "add": "Tambah ke pilihan",
+          "subtract": "Kurangi dari pilihan",
+          "intersect": "Irisan dengan pilihan"
+        }
+      }
+    },
+    "polygon-lasso": {
+      "label": "Lasso Poligonal",
+      "options": {
+        "mode": "Mode pilihan",
+        "feather": "Bulu"
+      },
+      "values": {
+        "mode": {
+          "new": "Pilihan baru",
+          "add": "Tambah ke pilihan",
+          "subtract": "Kurangi dari pilihan",
+          "intersect": "Irisan dengan pilihan"
+        }
+      }
+    },
+    "wand": {
+      "label": "Tongkat Ajaib",
+      "options": {
+        "mode": "Mode pilihan",
+        "tolerance": "Toleransi",
+        "contiguous": "Bersambung"
+      },
+      "values": {
+        "mode": {
+          "new": "Pilihan baru",
+          "add": "Tambah ke pilihan",
+          "subtract": "Kurangi dari pilihan",
+          "intersect": "Irisan dengan pilihan"
+        }
+      }
+    },
+    "bucket": {
+      "label": "Ember Cat",
+      "options": {
+        "tolerance": "Toleransi",
+        "contiguous": "Bersambung",
+        "opacity": "Opasitas"
+      }
+    },
+    "gradient": {
+      "label": "Gradasi",
+      "options": {
+        "shape": "Jenis gradasi",
+        "opacity": "Opasitas"
+      },
+      "values": {
+        "shape": {
+          "linear": "Linear",
+          "radial": "Radial"
+        }
+      }
+    },
+    "rect": {
+      "label": "Persegi panjang",
+      "options": {
+        "fill": "Isi",
+        "stroke": "Garis tepi",
+        "strokeWidth": "Tebal garis tepi",
+        "strokeStyle": "Gaya garis tepi",
+        "fillStyle": "Gaya isi"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Padat",
+          "dashed": "Putus-putus",
+          "dotted": "Titik-titik"
+        },
+        "fillStyle": {
+          "color": "Warna",
+          "none": "Tanpa"
+        }
+      }
+    },
+    "ellipse": {
+      "label": "Elips",
+      "options": {
+        "fill": "Isi",
+        "stroke": "Garis tepi",
+        "strokeWidth": "Tebal garis tepi",
+        "strokeStyle": "Gaya garis tepi",
+        "fillStyle": "Gaya isi"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Padat",
+          "dashed": "Putus-putus",
+          "dotted": "Titik-titik"
+        },
+        "fillStyle": {
+          "color": "Warna",
+          "none": "Tanpa"
+        }
+      }
+    },
+    "polygon": {
+      "label": "Poligon",
+      "options": {
+        "fill": "Isi",
+        "stroke": "Garis tepi",
+        "strokeWidth": "Tebal garis tepi",
+        "sides": "Sisi",
+        "strokeStyle": "Gaya garis tepi",
+        "fillStyle": "Gaya isi"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Padat",
+          "dashed": "Putus-putus",
+          "dotted": "Titik-titik"
+        },
+        "fillStyle": {
+          "color": "Warna",
+          "none": "Tanpa"
+        }
+      }
+    },
+    "line": {
+      "label": "Garis",
+      "options": {
+        "color": "Warna",
+        "weight": "Ketebalan",
+        "strokeStyle": "Gaya garis tepi"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Padat",
+          "dashed": "Putus-putus",
+          "dotted": "Titik-titik"
+        }
+      }
+    },
+    "move": {
+      "label": "Pindahkan",
+      "options": {
+        "autoSelect": "Pilih otomatis"
+      }
+    },
+    "crop": {
+      "label": "Potong",
+      "options": {
+        "aspect": "Rasio"
+      },
+      "values": {
+        "aspect": {
+          "original": "Asli",
+          "free": "Bebas",
+          "1:1": "1:1",
+          "4:5": "4:5",
+          "3:2": "3:2",
+          "16:9": "16:9"
+        }
+      }
+    },
+    "eyedropper": {
+      "label": "Pipet"
+    },
+    "hand": {
+      "label": "Tangan"
+    },
+    "zoom": {
+      "label": "Zoom"
+    },
+    "type": {
+      "label": "Teks"
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "Kiri atas",
+      "top": "Atas",
+      "topRight": "Kanan atas",
+      "left": "Kiri",
+      "center": "Tengah",
+      "right": "Kanan",
+      "bottomLeft": "Kiri bawah",
+      "bottom": "Bawah",
+      "bottomRight": "Kanan bawah"
+    }
+  }
+}

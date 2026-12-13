@@ -1,0 +1,19 @@
+{
+  "name": "@commandagi/app-positions",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The positions (Holdings) app's declaration. A route-backed surface — its implementation is the route at deployments/platform/cloudflare/web-app-worker/src/routes/app/positions/, per docs/operations/REPO_LAYOUT.md.",
+  "exports": {
+    "./app": "./src/app.ts",
+    "./tools": "./src/tools.ts",
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

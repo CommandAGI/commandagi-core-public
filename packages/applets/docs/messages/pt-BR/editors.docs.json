@@ -1,0 +1,165 @@
+{
+  "editor": {
+    "error": {
+      "loadFailed": "Não foi possível carregar o documento ({status}).",
+      "imagesMissing": "Não foi possível ler estas imagens, que aparecem como ausentes: {paths}",
+      "cannotWriteImages": "Este host não consegue gravar os {count} arquivo(s) de imagem que este documento possui, por isso ele não foi salvo.",
+      "cannotWriteImage": "Este host não consegue gravar a imagem ao lado da página.",
+      "docxLosses": "Parte do documento não tem bloco em uma página: {parts}.",
+      "cannotWritePage": "Este host não consegue gravar o arquivo de página (.page.tsx) ao lado do documento, então ele não foi salvo."
+    },
+    "loading": "Abrindo…",
+    "download": "Baixar",
+    "close": "Fechar",
+    "formatBar": "Formato",
+    "format": {
+      "style": "Estilo",
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "underline": "Sublinhado",
+      "strikethrough": "Tachado",
+      "inlineCode": "Código em linha"
+    },
+    "styles": {
+      "text": "Texto",
+      "heading1": "Título 1",
+      "heading2": "Título 2",
+      "heading3": "Título 3",
+      "quote": "Citação",
+      "code": "Código",
+      "bulleted": "Lista com marcadores",
+      "numbered": "Lista numerada",
+      "checklist": "Lista de verificação"
+    },
+    "align": {
+      "left": "Alinhar à esquerda",
+      "center": "Centralizar",
+      "right": "Alinhar à direita",
+      "justify": "Justificar"
+    },
+    "block": {
+      "moveUp": "Mover para cima",
+      "moveDown": "Mover para baixo",
+      "delete": "Excluir bloco"
+    },
+    "insert": {
+      "rule": "Inserir linha",
+      "picture": "Imagem"
+    },
+    "groups": {
+      "format": "Formato",
+      "paragraph": "Parágrafo",
+      "insert": "Inserir",
+      "view": "Exibir",
+      "file": "Arquivo",
+      "edit": "Editar"
+    },
+    "panels": {
+      "properties": "Propriedades",
+      "outline": "Estrutura",
+      "pages": "Páginas"
+    },
+    "properties": {
+      "paragraph": "Parágrafo",
+      "align": "Alinhamento",
+      "page": "Página",
+      "paper": "Papel",
+      "typeface": "Tipo de letra",
+      "title": "Título",
+      "readOnly": "Este documento é somente leitura: não há nada para ajustar."
+    },
+    "paper": {
+      "letter": "Carta",
+      "a4": "A4"
+    },
+    "typeface": {
+      "sans": "Sem serifa",
+      "serif": "Serifa",
+      "mono": "Monoespaçada"
+    },
+    "status": {
+      "page": "Página",
+      "pageOf": "Página {page} de {count}",
+      "words": "{count, plural, one {# palavra} other {# palavras}}",
+      "onePage": "1 página"
+    },
+    "hints": {
+      "enterKeys": "Enter",
+      "enter": "novo parágrafo",
+      "shiftEnterKeys": "Shift+Enter",
+      "shiftEnter": "quebra de linha",
+      "commands": "buscar um comando",
+      "newLine": "nova linha",
+      "leaveCodeKeys": "Enter em uma linha vazia",
+      "leaveCode": "sair do bloco de código"
+    },
+    "outline": {
+      "untitledHeading": "Título sem nome",
+      "empty": "Os títulos aparecem aqui."
+    },
+    "menu": {
+      "exportHtml": "Exportar como HTML",
+      "exportMarkdown": "Exportar como Markdown",
+      "exportPdf": "Exportar como PDF"
+    },
+    "selectionPalette": {
+      "copy": "Copiar",
+      "replaceWith": "Substituir por",
+      "replaceUpload": "Enviar imagem…"
+    },
+    "findReplace": {
+      "counting": "Contando…",
+      "matches": "{count, plural, =0 {Nenhuma ocorrência} one {# ocorrência} other {# ocorrências}}",
+      "replaced": "{count, plural, one {# substituído} other {# substituídos}}"
+    },
+    "losses": {
+      "picture": "{count} imagem(ns): uma página em código nomeia um arquivo de imagem, e as imagens não foram gravadas como arquivos",
+      "table": "{count} tabela(s): cada célula é lida como seu próprio parágrafo",
+      "footnote": "{count} nota(s) de rodapé: uma página não tem notas de rodapé"
+    }
+  },
+  "blocks": {
+    "placeholder": {
+      "heading1": "Título 1",
+      "heading2": "Título 2",
+      "heading3": "Título 3",
+      "quote": "Citação",
+      "code": "Código",
+      "listItem": "Item da lista",
+      "todo": "Tarefa",
+      "paragraph": "Escreva algo…"
+    },
+    "markDone": "Marcar como concluído",
+    "markNotDone": "Marcar como não concluído",
+    "image": "Imagem"
+  },
+  "operations": {
+    "link": {
+      "label": "Link",
+      "description": "Transforma o texto em um link: o texto selecionado, ou, para um agente, a primeira ocorrência dele na página, leva ao endereço.",
+      "params": {
+        "text": "Texto",
+        "href": "Endereço"
+      }
+    },
+    "insertImage": {
+      "label": "Inserir imagem",
+      "description": "Coloca uma imagem na página como um bloco próprio: um arquivo de imagem ao lado da página ou um endereço http(s).",
+      "params": {
+        "src": "Imagem",
+        "alt": "Texto alternativo",
+        "after": "Depois do bloco"
+      }
+    },
+    "findReplace": {
+      "label": "Localizar e substituir",
+      "description": "Substitui cada ocorrência de um texto na página. Uma ocorrência fica dentro de um trecho de texto, não atravessa a borda de uma marcação.",
+      "params": {
+        "find": "Localizar",
+        "replace": "Substituir por",
+        "matchCase": "Diferenciar maiúsculas",
+        "wholeWord": "Palavra inteira"
+      }
+    }
+  }
+}

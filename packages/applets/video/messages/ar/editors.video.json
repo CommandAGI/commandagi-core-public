@@ -1,0 +1,815 @@
+{
+  "videoEditor": {
+    "menu": {
+      "export": "تصدير…",
+      "exitEditor": "الخروج من المحرر"
+    },
+    "loadError": {
+      "close": "إغلاق"
+    },
+    "errors": {
+      "couldNotLoad": "تعذر تحميل {fileName}",
+      "unsupportedMedia": "تنسيق الوسائط هذا غير مدعوم في المحرر.",
+      "importNeedsHost": "حفظ هذا الاستيراد يحتاج إلى مضيف يمكنه إنشاء ملف بجانبه.",
+      "saveAsFailed": "تعذر إنشاء {name}."
+    },
+    "toast": {
+      "openFailed": "تعذر الفتح: {message}",
+      "saveFailed": "تعذر الحفظ: {message}",
+      "projectSaved": "تم حفظ المشروع"
+    },
+    "loading": "جارٍ تحميل {name}",
+    "untitledProject": "مشروع بلا عنوان",
+    "header": {
+      "export": "تصدير",
+      "exportTitle": "تصدير التسلسل كملف فيديو (MP4 أو WebM أو GIF)"
+    },
+    "code": {
+      "missingMedia": "ملفات الوسائط هذه مفقودة بجانب الكود: {files}",
+      "compositionCycle": "{chain}: يُرفض تركيب يتضمن نفسه",
+      "artboardFollowed": "{files} now show the artboard {name}",
+      "artboardNotFollowed": "{files} may still name the artboard {from}: change it to {to} in the code"
+    },
+    "panels": {
+      "controls": "عناصر التحكم في التأثير",
+      "color": "اللون",
+      "effects": "التأثيرات",
+      "project": "المشروع",
+      "audio": "خلاط الصوت"
+    },
+    "groups": {
+      "tools": "الأدوات",
+      "playback": "التشغيل",
+      "edit": "تحرير",
+      "marks": "العلامات",
+      "sequence": "التسلسل",
+      "view": "عرض"
+    },
+    "commands": {
+      "play": "تشغيل أو إيقاف مؤقت",
+      "shuttleBack": "تشغيل إلى الخلف",
+      "shuttleStop": "إيقاف",
+      "shuttleForward": "تشغيل إلى الأمام",
+      "markIn": "تحديد نقطة الدخول",
+      "markOut": "تحديد نقطة الخروج",
+      "clearInOut": "مسح نقطتي الدخول والخروج",
+      "addMarker": "إضافة علامة",
+      "previousMarker": "الانتقال إلى العلامة السابقة",
+      "nextMarker": "الانتقال إلى العلامة التالية",
+      "split": "تقسيم عند رأس التشغيل",
+      "rippleTrimStart": "قص بداية المقطع حتى رأس التشغيل مع سحب ما بعده",
+      "rippleTrimEnd": "قص نهاية المقطع حتى رأس التشغيل مع سحب ما بعده",
+      "delete": "حذف",
+      "rippleDelete": "حذف مع سحب ما بعده",
+      "duplicate": "تكرار",
+      "copy": "نسخ",
+      "cut": "قص",
+      "paste": "لصق عند رأس التشغيل",
+      "addTitle": "إضافة عنوان",
+      "addAdjustment": "إضافة طبقة تعديل",
+      "addMidiClip": "إضافة مقطع MIDI",
+      "addVideoTrack": "إضافة مسار فيديو",
+      "addAudioTrack": "إضافة مسار صوت",
+      "addMidiTrack": "إضافة مسار MIDI",
+      "snapping": "تشغيل المحاذاة أو إيقافها",
+      "zoomIn": "تكبير الخط الزمني",
+      "zoomOut": "تصغير الخط الزمني",
+      "zoomFit": "ملاءمة التسلسل مع الخط الزمني",
+      "insert": "إدراج المصدر",
+      "overwrite": "الكتابة فوق بالمصدر",
+      "fitToFill": "ملاءمة المصدر لملء نطاق البرنامج",
+      "matchFrame": "مطابقة الإطار",
+      "closeSource": "إغلاق شاشة المصدر",
+      "detachAudio": "فصل الصوت"
+    },
+    "hints": {
+      "click": "انقر",
+      "drag": "اسحب",
+      "altDrag": "Alt+سحب",
+      "select": "مقطعًا لتحديده",
+      "move": "لنقله، أو حافة لقصّه",
+      "slip": "لتغيير ما يعرضه المقطع",
+      "ctrlDrag": "Ctrl+سحب",
+      "rearrange": "لإدراجه عند قطع وسدّ الفراغ",
+      "rippleTrim": "حافة لقصّها وإغلاق الفجوة",
+      "rippleToPlayhead": "قص حتى رأس التشغيل",
+      "razor": "مقطعًا لقصّه هناك",
+      "splitAtPlayhead": "تقسيم عند رأس التشغيل",
+      "hand": "لتحريك الخط الزمني",
+      "type": "شاشة البرنامج لإضافة عنوان هناك",
+      "backToSelect": "العودة إلى التحديد",
+      "markSource": "حدّد نقطتي الدخول والخروج للمصدر",
+      "insert": "يدرجه عند رأس التشغيل",
+      "overwrite": "يكتب فوق ما بدءًا من رأس التشغيل",
+      "backToProgram": "العودة إلى البرنامج"
+    },
+    "facts": {
+      "fps": "{fps} fps"
+    }
+  },
+  "export": {
+    "progress": "{phase} — {percent}%",
+    "empty": "الخط الزمني فارغ",
+    "cancelled": "أُلغي التصدير",
+    "complete": "اكتمل التصدير — حُفظ ملف {format} في Drive",
+    "cancel": "إلغاء",
+    "emptyPart": "لا يوجد شيء بين «من» و«إلى». غيّرهما، أو أوقفهما لتصدير الفيديو كاملًا.",
+    "noArtboard": "The video has no artboard named {name}",
+    "artboardOf": "{name} ({width} × {height})",
+    "artboardShown": "The frame the monitor shows"
+  },
+  "centerViewer": {
+    "backToProgram": "العودة إلى البرنامج (Esc)",
+    "title": {
+      "audio": "محرر الموجة الصوتية",
+      "midiPiano": "لوحة المفاتيح",
+      "midiNotation": "النوتة",
+      "curves": "محرر المنحنيات",
+      "default": "المحرر"
+    }
+  },
+  "rightPanel": {
+    "tabs": {
+      "controls": "عناصر التحكم في التأثير"
+    },
+    "group": {
+      "text": "نص",
+      "shape": "شكل",
+      "transition": "انتقال",
+      "animation": "المقدمة والخاتمة",
+      "motion": "الحركة",
+      "audio": "الصوت",
+      "midi": "أداة MIDI",
+      "keyframes": "الإطارات المفتاحية",
+      "settings": "التسلسل",
+      "markers": "العلامات",
+      "parameters": "المعلمات",
+      "opacity": "العتامة",
+      "speed": "السرعة",
+      "crop": "قص الإطار",
+      "source": "المصدر",
+      "trim": "الانزلاق والتموّج",
+      "artboardCrop": "Artboard crop",
+      "artboardInputs": "Artboard inputs"
+    },
+    "transform": {
+      "blendModes": {
+        "normal": "عادي",
+        "add": "إضافة (Linear Dodge)",
+        "screen": "شاشة",
+        "multiply": "ضرب",
+        "lighten": "تفتيح",
+        "darken": "تغميق",
+        "overlay": "تراكب",
+        "softLight": "ضوء ناعم",
+        "hardLight": "ضوء قوي",
+        "difference": "فرق",
+        "exclusion": "استبعاد",
+        "colorDodge": "تفتيح اللون",
+        "colorBurn": "تغميق اللون",
+        "hue": "درجة اللون",
+        "saturation": "التشبع",
+        "color": "اللون",
+        "luminosity": "السطوع"
+      }
+    },
+    "animation": {
+      "intro": "المقدمة",
+      "outro": "الخاتمة",
+      "introTime": "مدة المقدمة",
+      "outroTime": "مدة الخاتمة",
+      "presetNames": {
+        "none": "بلا",
+        "fade": "تلاشٍ",
+        "slideL": "انزلاق ← (من اليسار)",
+        "slideR": "انزلاق → (من اليمين)",
+        "slideU": "انزلاق ↑ (من الأعلى)",
+        "slideD": "انزلاق ↓ (من الأسفل)",
+        "pop": "ظهور (تكبير)",
+        "rise": "صعود (رفع + تلاشٍ)",
+        "spin": "دوران"
+      }
+    },
+    "transition": {
+      "type": "النوع",
+      "duration": "المدة",
+      "alignment": "المحاذاة",
+      "alignCenter": "في منتصف القطع",
+      "alignStart": "يبدأ عند القطع",
+      "alignEnd": "ينتهي عند القطع",
+      "color": "اللون",
+      "shape": "الشكل",
+      "shapeNames": {
+        "0": "دائرة",
+        "1": "مربع",
+        "2": "معين",
+        "3": "نجمة",
+        "4": "علامة الجمع",
+        "5": "سداسي",
+        "6": "زهرة",
+        "7": "شرائح",
+        "8": "خطوط",
+        "9": "حلقات"
+      }
+    },
+    "effects": {
+      "remove": "إزالة {name}",
+      "reorder": "نقل {name} في السلسلة (اسحب، أو Alt+↑ / Alt+↓)"
+    },
+    "text": {
+      "content": "المحتوى",
+      "fontSize": "حجم الخط",
+      "color": "اللون",
+      "align": "المحاذاة",
+      "alignLeft": "يسار",
+      "alignCenter": "وسط",
+      "alignRight": "يمين",
+      "style": "النمط",
+      "background": "الخلفية",
+      "backgroundTransparent": "شفافة",
+      "backgroundSolid": "مصمتة",
+      "outline": "الحافة",
+      "typewriter": "آلة كاتبة",
+      "bold": "عريض",
+      "italic": "مائل"
+    },
+    "shape": {
+      "emoji": "رمز تعبيري",
+      "fill": "التعبئة",
+      "stroke": "الحد",
+      "strokeWidth": "عرض الحد"
+    },
+    "motion": {
+      "position": "الموضع",
+      "positionX": "الموضع X",
+      "positionY": "الموضع Y",
+      "scale": "المقياس",
+      "scaleHeight": "مقياس الارتفاع",
+      "scaleWidth": "مقياس العرض",
+      "rotation": "الدوران",
+      "anchor": "نقطة الارتكاز",
+      "fit": "ملاءمة الإطار",
+      "fitLetterbox": "ملاءمة (مع أشرطة)",
+      "fitFill": "ملء (قص)",
+      "fitStretch": "تمديد"
+    },
+    "audio": {
+      "volume": "مستوى الصوت",
+      "fadeIn": "تلاشٍ تدريجي للدخول",
+      "fadeOut": "تلاشٍ تدريجي للخروج"
+    },
+    "midi": {
+      "instrument": "الآلة",
+      "gain": "الكسب",
+      "notes": "النوتات",
+      "instrumentNames": {
+        "grandPiano": "بيانو كبير",
+        "electricPiano": "بيانو كهربائي",
+        "synthLead": "لحن تركيبي",
+        "synthPad": "خلفية تركيبية",
+        "strings": "أوتار",
+        "organ": "أرغن",
+        "bass": "باس",
+        "pluck": "نقر الأوتار",
+        "bell": "جرس"
+      }
+    },
+    "project": {
+      "presetNames": {
+        "hd1080": "1080p 16:9",
+        "hd720": "720p 16:9",
+        "uhd4k": "4K UHD",
+        "vertical": "عمودي 9:16",
+        "square": "مربع 1:1"
+      },
+      "width": "العرض",
+      "height": "الارتفاع",
+      "frameRate": "معدل الإطارات",
+      "fpsOption": "{count} fps",
+      "background": "الخلفية",
+      "custom": "مخصص",
+      "frameSize": "حجم الإطار",
+      "size": "العرض × الارتفاع"
+    },
+    "markers": {
+      "color": "لون {name}",
+      "empty": "اضغط M لإضافة علامة عند رأس التشغيل.",
+      "jump": "الانتقال إلى العلامة",
+      "name": "اسم العلامة",
+      "remove": "إزالة {name}"
+    },
+    "keyframes": {
+      "easingNames": {
+        "linear": "خطي",
+        "easeIn": "تسارع للداخل",
+        "easeOut": "تباطؤ للخارج",
+        "easeInOut": "تسارع وتباطؤ",
+        "hold": "تثبيت",
+        "bezier": "بيزيه"
+      },
+      "graph": "محرر المخطط البياني",
+      "newKeys": "إطارات مفتاحية جديدة",
+      "mixed": "مختلط",
+      "easing": "التخفيف",
+      "bezier": "بيزيه",
+      "handleOut": "Bezier handle: leaving the key",
+      "handleIn": "Bezier handle: arriving at the next key"
+    },
+    "clip": {
+      "name": "اسم المقطع",
+      "duration": "مدة المقطع"
+    },
+    "keys": {
+      "add": "إضافة إطار مفتاحي عند رأس التشغيل",
+      "remove": "إزالة الإطار المفتاحي عند رأس التشغيل",
+      "animate": "تحريك {name}",
+      "stopAnimating": "إيقاف تحريك {name} (يحذف إطاراته المفتاحية)",
+      "previous": "الانتقال إلى الإطار المفتاحي السابق",
+      "next": "الانتقال إلى الإطار المفتاحي التالي",
+      "lane": "الإطارات المفتاحية لـ {name}",
+      "at": "إطار مفتاحي عند {time} ث",
+      "copy": "نسخ",
+      "delete": "حذف"
+    },
+    "opacity": {
+      "opacity": "العتامة",
+      "blend": "وضع المزج"
+    },
+    "speed": {
+      "speed": "السرعة"
+    },
+    "crop": {
+      "left": "يسار",
+      "top": "أعلى",
+      "right": "يمين",
+      "bottom": "أسفل"
+    },
+    "source": {
+      "file": "الملف",
+      "frame": "الإطار",
+      "frameRate": "معدل الإطارات",
+      "fps": "{fps} fps",
+      "fpsUnknown": "غير مُعلن",
+      "duration": "المدة",
+      "replace": "Replace media",
+      "replaceFailed": "Could not replace the media: {message}",
+      "wrongKind": "{name} is not the same kind of media as this clip"
+    },
+    "trim": {
+      "slipBy": "الانزلاق بمقدار",
+      "rippleBy": "قص مموّج",
+      "edge": "الحافة",
+      "start": "البداية",
+      "end": "النهاية"
+    },
+    "artboardCrop": {
+      "reset": "Show the whole page",
+      "hint": "Artboard crop · drag the edges or corners to crop the page",
+      "unresolved": "The drawing is not loaded yet, so its page cannot be cropped.",
+      "rect": "{width} × {height} at {x}, {y}",
+      "whole": "The whole page"
+    },
+    "override": {
+      "title": "On {artboard}",
+      "some": "Edits change this clip on {artboard} only. {count} properties differ there.",
+      "none": "Edits change this clip on {artboard} only.",
+      "reset": "Use the clip's own {name} on {artboard}",
+      "keysOf": "{name} keys",
+      "noKeys": "{name}: no keys here"
+    },
+    "composition": {
+      "title": "Composition",
+      "artboard": "Artboard",
+      "ownFrame": "The video's own frame",
+      "artboardOf": "{name} ({width} × {height})",
+      "missing": "{name} (not in that video)"
+    }
+  },
+  "timeline": {
+    "toolbar": {
+      "addMarker": "إضافة علامة (M)",
+      "addVideoTrack": "مسار فيديو",
+      "addAudioTrack": "مسار صوت",
+      "addMidiTrack": "مسار MIDI",
+      "snapping": "المحاذاة",
+      "addTrack": "إضافة مسار",
+      "zoom": "تكبير الخط الزمني (نقر مزدوج: ملاءمة)"
+    },
+    "trackHeader": {
+      "mute": "كتم {name}",
+      "lock": "قفل {name}",
+      "solo": "عزل {name}",
+      "output": "إظهار {name} في البرنامج",
+      "patch": "تحديد {name} هدفًا للمصدر",
+      "untarget": "Stop sending the source to {name}"
+    },
+    "workArea": {
+      "rangeIn": "نقطة دخول النطاق — اسحب للضبط",
+      "rangeOut": "نقطة خروج النطاق — اسحب للضبط"
+    },
+    "transition": {
+      "title": "انتقال: {name} ({duration} ث)"
+    },
+    "actions": {
+      "label": "المقطع المحدد",
+      "split": "تقسيم عند رأس التشغيل (S)",
+      "delete": "حذف (Delete)",
+      "rippleDelete": "حذف مع سحب ما بعده (Shift+Delete)",
+      "duplicate": "تكرار",
+      "trimStartToPlayhead": "قص بداية المقطع حتى رأس التشغيل",
+      "trimEndToPlayhead": "قص نهاية المقطع حتى رأس التشغيل",
+      "addEffect": "إضافة تأثير",
+      "detachAudio": "فصل الصوت إلى مقطع صوتي",
+      "more": "More actions",
+      "link": "Link picture and sound (Ctrl+L)",
+      "unlink": "Unlink picture and sound (Ctrl+L)"
+    }
+  },
+  "midiEditor": {
+    "ariaLabel": "عرض MIDI",
+    "views": {
+      "piano": "لوحة المفاتيح",
+      "sheet": "النوتة الموسيقية",
+      "tab": "تابلاتور الجيتار"
+    }
+  },
+  "library": {
+    "toast": {
+      "selectClip": "حدّد مقطعًا، أو اسحب فوق أحد المقاطع",
+      "selectSoundClip": "حدّد مقطعًا يحتوي على صوت أولًا"
+    },
+    "transitions": {
+      "names": {
+        "none": "بلا",
+        "cut": "قطع",
+        "crossDissolve": "ذوبان متقاطع",
+        "fadeToBlack": "تلاشٍ إلى الأسود",
+        "fadeToWhite": "تلاشٍ إلى الأبيض",
+        "dipToColor": "غمس في لون",
+        "wipeLeft": "مسح لليسار",
+        "wipeRight": "مسح لليمين",
+        "wipeUp": "مسح للأعلى",
+        "wipeDown": "مسح للأسفل",
+        "diagonalWipe": "مسح قطري",
+        "barnDoors": "بابا الحظيرة",
+        "iris": "حدقة (دائرة)",
+        "diamond": "معين",
+        "clockWipe": "مسح عقارب الساعة",
+        "pixelDissolve": "ذوبان بكسلي",
+        "pushLeft": "دفع لليسار",
+        "pushRight": "دفع لليمين",
+        "slideUp": "انزلاق للأعلى",
+        "slideDown": "انزلاق للأسفل",
+        "zoomIn": "تكبير",
+        "zoomBlur": "طمس التكبير",
+        "glitch": "خلل رقمي",
+        "kineticMatte": "قناع حركي",
+        "shapeWipe": "مسح بالشكل"
+      }
+    },
+    "effects": {
+      "categories": {
+        "color": "اللون",
+        "blur": "طمس",
+        "stylize": "تنسيق",
+        "distort": "تشويه",
+        "keying": "الحذف بالمفتاح",
+        "mask": "قناع"
+      },
+      "names": {
+        "brightnessContrast": "السطوع / التباين",
+        "saturation": "التشبع",
+        "hueRotate": "تدوير درجة اللون",
+        "gaussianBlur": "طمس غاوسي",
+        "sharpen": "شحذ",
+        "pixelate": "تبكسل",
+        "chromaKey": "شاشة خضراء (Chroma Key)",
+        "twist": "التواء / دوامة",
+        "wave": "تموج",
+        "mirror": "مرآة / كاليدوسكوب",
+        "vignette": "تظليل الحواف",
+        "glow": "توهج",
+        "grayscale": "تدرج الرمادي",
+        "sepia": "سيبيا",
+        "invert": "عكس الألوان",
+        "posterize": "تقليل الألوان",
+        "edges": "كشف الحواف",
+        "chromaticAberration": "الزيغ اللوني",
+        "bulge": "انتفاخ / انكماش",
+        "colorWheels": "تلوين ثلاثي (Lift / Gamma / Gain)",
+        "duotone": "لونان",
+        "mask": "قناع شكلي",
+        "lut": "LUT (.cube)"
+      }
+    },
+    "titles": {
+      "presets": {
+        "headline": {
+          "name": "عنوان رئيسي",
+          "text": "عنوان"
+        },
+        "subtitle": {
+          "name": "عنوان فرعي",
+          "text": "نص العنوان الفرعي"
+        },
+        "lowerThird": {
+          "name": "الثلث السفلي",
+          "text": "الاسم\nالمسمى"
+        },
+        "caption": {
+          "name": "تعليق",
+          "text": "تعليق"
+        },
+        "bigBold": {
+          "name": "عريض كبير",
+          "text": "كبير"
+        }
+      }
+    },
+    "clipart": {
+      "shapeNames": {
+        "rect": "مستطيل",
+        "ellipse": "بيضاوي",
+        "triangle": "مثلث",
+        "star": "نجمة",
+        "heart": "قلب",
+        "arrow": "سهم",
+        "speech": "فقاعة كلام"
+      }
+    },
+    "groups": {
+      "videoEffects": "تأثيرات الفيديو",
+      "transitions": "انتقالات الفيديو",
+      "titles": "العناوين",
+      "shapes": "الأشكال",
+      "audioEffects": "تأثيرات الصوت"
+    },
+    "search": "البحث في التأثيرات",
+    "noMatch": "لا يوجد ما يطابق.",
+    "audioEffects": {
+      "add": "إضافة تأثير صوتي…",
+      "names": {
+        "lowpass": "تمرير منخفض",
+        "highpass": "تمرير عالٍ",
+        "bandpass": "تمرير نطاق",
+        "compressor": "ضاغط",
+        "reverb": "صدى",
+        "delay": "تأخير",
+        "distortion": "تشويه",
+        "eq": "معادل",
+        "gain": "كسب",
+        "denoise": "Denoise",
+        "loudness": "Loudness"
+      },
+      "params": {
+        "frequency": "التردد",
+        "q": "Q",
+        "threshold": "العتبة",
+        "ratio": "النسبة",
+        "attack": "الهجوم",
+        "release": "الإفلات",
+        "decay": "الاضمحلال",
+        "mix": "المزج",
+        "time": "الزمن",
+        "feedback": "التغذية الراجعة",
+        "amount": "الدفع",
+        "gain": "الكسب",
+        "lowGain": "منخفض",
+        "midGain": "متوسط",
+        "highGain": "عالٍ",
+        "reduction": "Reduction",
+        "floor": "Noise floor",
+        "target": "Target",
+        "peak": "Peak"
+      }
+    }
+  },
+  "project": {
+    "toolbar": {
+      "importTitle": "استيراد وسائط…",
+      "importLabel": "استيراد وسائط",
+      "importingStart": "جارٍ الاستيراد…",
+      "importingCount": "جارٍ الاستيراد {done}/{total}",
+      "importingNamed": "جارٍ الاستيراد {done}/{total} — {name}"
+    },
+    "toast": {
+      "noMediaFound": "لم يُعثر على وسائط مدعومة",
+      "importFailed": "تعذر الاستيراد: {message}",
+      "notVideoProject": "{name} ليس مشروع فيديو",
+      "couldntLoad": "تعذر تحميل {name}",
+      "unsupportedMedia": "وسائط غير مدعومة",
+      "noTrack": "{kind, select, audio {لا يوجد مسار صوت} video {لا يوجد مسار فيديو} other {لا يوجد مسار {kind}}}",
+      "addedComposition": "تمت إضافة {name}",
+      "addedArtboard": "تمت إضافة اللوحة {name}",
+      "notDrawing": "{name} ليس رسمًا يحتوي على صفحة لعرضها",
+      "compositionCycle": "{chain}: يُرفض تكوين يتضمن نفسه",
+      "replaced": "Replaced with {name}",
+      "pickClip": "Select a clip on the timeline to replace its media",
+      "wrongKind": "{name} is not the same kind of media as the selected clip"
+    },
+    "library": {
+      "dropToImport": "أفلت للاستيراد",
+      "nestedImportTitle": "استيراد {name}",
+      "search": "بحث",
+      "remove": "إزالة من المشروع",
+      "noMatch": "لا توجد نتائج مطابقة",
+      "empty": "استورد وسائط، أو أفلت الملفات هنا",
+      "inFolder": "في هذا المجلد",
+      "addFile": "{path}: انقر لوضعه عند مؤشر التشغيل",
+      "items": "{count, plural, zero {لا عناصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+      "replace": "Replace the selected clip's media with this"
+    },
+    "title": "المشروع",
+    "columns": {
+      "name": "الاسم",
+      "size": "الحجم",
+      "duration": "المدة"
+    }
+  },
+  "mixer": {
+    "mute": "كتم {name}",
+    "solo": "تفرد بـ {name}",
+    "level": "المستوى",
+    "empty": "لا يحمل أي مسار صوتًا بعد.",
+    "master": "الرئيسي",
+    "meters": "مقاييس الصوت",
+    "effects": "مؤثرات صوت {name}",
+    "fx": "مؤثرات",
+    "fxCount": "مؤثرات {count}"
+  },
+  "color": {
+    "title": "اللون",
+    "empty": "حدّد مقطعًا لتدريج ألوانه.",
+    "scopes": "أجهزة القياس",
+    "basic": "تصحيح أساسي",
+    "color": "اللون",
+    "light": "الإضاءة",
+    "temperature": "درجة الحرارة",
+    "hue": "اللون الأساسي",
+    "saturation": "التشبع",
+    "exposure": "التعريض الضوئي",
+    "contrast": "التباين",
+    "brightness": "السطوع",
+    "histogram": "المدرج التكراري",
+    "waveform": "الموجة (الإضاءة)",
+    "vectorscope": "مقياس المتجهات",
+    "creative": "إبداعي",
+    "look": "المظهر",
+    "lookNone": "بلا",
+    "intensity": "الشدة",
+    "lutFile": "LUT",
+    "lutChoose": "اختر ملف .cube",
+    "lutUnreadable": "{name} ليس LUT ثلاثي الأبعاد بصيغة .cube"
+  },
+  "monitor": {
+    "scrub": "موضع البرنامج",
+    "playhead": "مؤشر التشغيل",
+    "duration": "مدة التسلسل",
+    "zoom": "تكبير الشاشة",
+    "fit": "ملاءمة",
+    "markIn": "علامة البداية",
+    "markOut": "علامة النهاية",
+    "goIn": "الانتقال إلى البداية",
+    "goOut": "الانتقال إلى النهاية",
+    "stepBack": "الرجوع إطارًا واحدًا",
+    "stepForward": "التقدم إطارًا واحدًا",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت",
+    "loop": "تكرار",
+    "monitors": "الشاشات",
+    "sourceOf": "المصدر: {name}",
+    "programOf": "البرنامج: {name}",
+    "closeSource": "إغلاق المصدر",
+    "sourceScrub": "موضع المصدر",
+    "sourcePlayhead": "مؤشر تشغيل المصدر",
+    "insert": "إدراج",
+    "overwrite": "استبدال",
+    "fitToFill": "ملاءمة للملء",
+    "fitRefused": "لا يمكن للمصدر المحدد ملء هذا النطاق بسرعة يستطيع المشغّل عرضها.",
+    "inOutDuration": "من البداية إلى النهاية",
+    "editRefused": "لا يمكن إدراج المصدر: استهدف مسارًا غير مقفل من نوعه (الخلايا على يسار عناوين المسارات) وضع علامة بدايته قبل نهايته.",
+    "artboard": "Artboard",
+    "artboardOwn": "Video {width} × {height}",
+    "artboardOf": "{name} {width} × {height}",
+    "addArtboard": "Add a {ratio} artboard",
+    "addArtboardNone": "Every artboard size is added",
+    "removeArtboard": "Remove the artboard {name} and its overrides",
+    "renameArtboard": "Rename the artboard {name}",
+    "renameArtboardTaken": "An artboard is already named {name}"
+  },
+  "operations": {
+    "render": {
+      "label": "تصدير",
+      "description": "اكتب الفيديو إلى ملف: MP4 أو WebM أو GIF متحرك؛ الفيديو كاملًا، أو الجزء الواقع بين بداية ونهاية. يكتب المحرر الملف بجوار الفيديو. عند استدعاء وكيل ذكاء اصطناعي، يُصيّر الخادم الملف ويعيد بايتات الملف؛ وإذا فشل الاستدعاء فلا يوجد ملف.",
+      "params": {
+        "format": "الصيغة",
+        "quality": "الجودة",
+        "start": "من",
+        "end": "إلى",
+        "artboard": "Artboard"
+      },
+      "values": {
+        "format": {
+          "mp4": "MP4",
+          "webm": "WebM",
+          "gif": "GIF"
+        },
+        "quality": {
+          "high": "عالية",
+          "medium": "متوسطة",
+          "low": "منخفضة"
+        }
+      }
+    },
+    "addTrack": {
+      "label": "إضافة مسار",
+      "description": "أضف مسار فيديو أو صوت أو MIDI فارغًا فوق المسارات الأخرى من نوعه."
+    },
+    "addTextClip": {
+      "label": "إضافة عنوان",
+      "description": "ضع مقطع عنوان على مسار فيديو عند وقت محدد، لمدة محددة، مع كلماته وأسلوبه. ينتقل إلى ما بعد مقطع قد يتداخل معه."
+    },
+    "addClipFromAsset": {
+      "label": "وضع الوسائط",
+      "description": "ضع وسائط يذكرها كود الفيديو بالفعل على مسار عند وقت محدد. ينتقل إلى ما بعد مقطع قد يتداخل معه. تدخل الوسائط الجديدة عبر محرر المتصفح فقط."
+    },
+    "addEffect": {
+      "label": "إضافة تأثير",
+      "description": "اكدس تأثير GPU على مقطع، مع معلماته العددية."
+    },
+    "updateClip": {
+      "label": "تحديث المقطع",
+      "description": "اضبط حقول مقطع واحد: اسمه، وبدايته، ومدته، ونقطة دخوله، وسرعته، وشفافيته، وحجمه، ووضع المزج، والملاءمة، والتحويل، واللون، والقص، وكلمات العنوان وأسلوبه، وحركتي دخوله وخروجه. الحقل الذي لا تذكره يحتفظ بقيمته."
+    },
+    "removeClip": {
+      "label": "إزالة المقطع",
+      "description": "أزل مقطعًا واحدًا من الخط الزمني. تبقى المقاطع التي بعده في أماكنها."
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "التحديد"
+    },
+    "ripple": {
+      "label": "تحرير التموج"
+    },
+    "roll": {
+      "label": "Rolling edit"
+    },
+    "razor": {
+      "label": "شفرة الحلاقة"
+    },
+    "slip": {
+      "label": "الانزلاق"
+    },
+    "hand": {
+      "label": "اليد"
+    },
+    "type": {
+      "label": "النص"
+    }
+  },
+  "stripGraph": {
+    "label": "How {name} is made",
+    "close": "Close (Esc)",
+    "ops": {
+      "source": "Source",
+      "turns": "Speaker turns",
+      "clip": "Clip",
+      "fader": "Fader",
+      "out": "Program out"
+    },
+    "madeBy": "Made by",
+    "runs": "Runs",
+    "offline": "Export only",
+    "offlineHint": "The headless render runs this; the preview plays the sound without it.",
+    "turnOn": "Turn {name} on",
+    "turnOff": "Turn {name} off",
+    "volume": "Volume",
+    "facts": {
+      "length": "Length",
+      "take": "Take",
+      "pass": "Pass",
+      "turns": "Turns",
+      "says": "Says",
+      "note": "Note",
+      "in": "In",
+      "out": "Out",
+      "at": "At",
+      "scale": "Scale",
+      "x": "X",
+      "y": "Y",
+      "dB": "dB",
+      "frame": "Frame"
+    }
+  },
+  "frameComment": {
+    "open": "Comment on this frame",
+    "hint": "Drag a region of the picture, draw on it if you like, and say what to change. The agent edits the video's code.",
+    "placeholder": "What should change here?",
+    "send": "Send to the agent",
+    "cancel": "Cancel",
+    "sent": "Sent to the agent: frame {frame}",
+    "stillFailed": "The still of the frame could not be written, so the request goes without it"
+  }
+}

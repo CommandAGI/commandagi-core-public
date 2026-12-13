@@ -1,0 +1,24 @@
+{
+  "name": "@commandagi/app-worldview",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The worldview applet — a live geospatial situational surface. Holds the portable ENGINE (no React); its UI mounts through the route tree per docs/operations/REPO_LAYOUT.md.",
+  "exports": {
+    "./app": "./src/app.ts",
+    "./tools": "./src/tools.ts",
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@commandagi/geo-core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

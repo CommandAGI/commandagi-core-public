@@ -1,0 +1,90 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@commandagi/document": ["vendor/appkit-core/index.ts"],
+      // EXPLICIT, because the wildcard below is ambiguous for exactly this one specifier: it maps
+      // `.../package` onto the DIRECTORY vendor/appkit-core/package, which sits next to
+      // vendor/appkit-core/package.json — and extension probing finds the .json first, yielding a module
+      // with none of the expected named exports ("does not provide an export named 'ASSETS_DIR'", a
+      // crash-on-init that only shows up in the container, where there is no workspace symlink to
+      // resolve through instead). Point at the index file so there is nothing to guess.
+      "@commandagi/document/package": ["vendor/appkit-core/package/index.ts"],
+      "@commandagi/document/*": ["vendor/appkit-core/*"],
+      // The time algebra `@commandagi/document/time` is built on. Only src/time.ts is ever
+      // loaded (it imports nothing), so no core dependency comes along for the ride.
+      "@commandagi/primitives/*": ["vendor/primitives/src/*"],
+      // The two zero-dependency leaves `@commandagi/document` imports at runtime. Vendored
+      // separately: core re-exports them, but document's own source names the bare specifiers.
+      // The SDK the document package declares as its dependency (`commandagi/src/*`); vendored like the rest.
+      "commandagi/src/*": ["vendor/sdk/typescript/src/*"],
+      "@commandagi/node-kinds": ["vendor/node-kinds/src/index.ts"],
+      "@commandagi/time": ["vendor/time/src/index.ts"],
+      // Two candidates, tried in order: the REAL SOURCE, then the vendored copy. Source must come
+      // first. `vendor/` is a build artifact (prepare.mjs copies src/ into it) and it is also TRACKED
+      // in git, so with vendor first a local run silently resolved a STALE snapshot: an edit to
+      // packages/applets/3d-design/src had no effect on the gates that exist to guard it, and
+      // payload-parity happily passed on code that was not the code under test. That cost a real
+      // debugging cycle — the getCenterOfMass fix below looked like it did nothing.
+      // This order also RESTORES prepare.mjs's stated invariant (dev and the image run byte-identical
+      // code): the image builds vendor/ from src/ at build time, and `../src` does not exist inside
+      // the container, so Docker still resolves the vendored tree — which is a copy of this same src.
+      "@commandagi/app-3d-design": ["../src/index.ts", "vendor/app-3d-design/index.ts"],
+      "@commandagi/app-3d-design/*": ["../src/*", "vendor/app-3d-design/*"],
+      // The 3D document model (2026-09-13).
+      "@commandagi/3d-core": ["../../../domain/3d-core/index.ts", "vendor/3d-core/index.ts"],
+      "@commandagi/3d-core/*": ["../../../domain/3d-core/*", "vendor/3d-core/*"],
+      // The 2D graphics substrate the dimensional ladder (0D->1D->2D) is built out of — needed by
+      // model/conductor.ts, model/conductor-patch.ts and model/types.ts.
+      "@commandagi/2d-core": ["vendor/2d-core/index.ts"],
+      "@commandagi/2d-core/*": ["vendor/2d-core/*"],
+      // The PlaneGCS backend, explicit entries for the same directory-vs-manifest reason as graphics.
+      "@commandagi/gcs-core": ["vendor/gcs-core/src/index.ts"],
+      "@commandagi/gcs-core/node": ["vendor/gcs-core/src/node.ts"],
+      // ONE FILE, explicit rather than a wildcard onto the whole (React) package — see prepare.mjs.
+      "@commandagi/appkit-ui/contract": ["vendor/appkit/appkit-ui/contract.ts"],
+      // The one simulation format and engine (plain .js with .d.ts beside them).
+      "@commandagi/geo-core/*": ["vendor/geo-core/src/*"],
+      // Source first, as app-3d-design: the image has only the vendored copy (prepare.mjs copies the whole folder).
+      "@commandagi/world/*": ["../../../domain/world/*", "vendor/domain/world/*"],
+      "@commandagi/adapters/*": ["vendor/runtime/adapters/*"],
+      // The local host's headless code sandbox, for a Python part (main.ts /code/run); source first, as app-3d-design.
+      "@commandagi/code-headless": ["../../../runtime/local-host/code.mjs", "vendor/runtime/local-host/code.mjs"],
+      // Its Rust compile, for the image's check of the seed (scripts/rust-sandbox.test.ts).
+      "@commandagi/rust-compile": ["../../../runtime/local-host/rust.mjs", "vendor/runtime/local-host/rust.mjs"],
+      // A board's layout job (main.ts /eda/layout): the local host's circuit tools, which run the operation tools the
+      // code sandbox carries.
+      "@commandagi/circuit-tools": ["../../../runtime/local-host/circuit-tools.mjs", "vendor/runtime/local-host/circuit-tools.mjs"],
+      // A WebSocket's server side (src/session.ts: a document session's socket), the one the local host speaks.
+      "@commandagi/websocket": ["../../../runtime/local-host/websocket.mjs", "vendor/runtime/local-host/websocket.mjs"],
+      "@/*": ["src/stubs/empty.ts"]
+    },
+    "allowJs": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": false,
+
+    // TWO STRICT FLAGS BACK ON, because `vendor/` is RESOLVED and therefore COMPILED — the comment
+    // below is about what is REPORTED, not about what tsc walks — and every vendored package was
+    // WRITTEN under full `strict`. Code written that way does not merely tolerate strictness, it
+    // DEPENDS on it: a `let x;` that gets its type from control flow (TypeScript's "evolving any")
+    // only gets it when `noImplicitAny` is on. Under a bare `strict: false` such a variable stays
+    // plain `any`, member access on it degrades to `unknown`, and the vendored file reports errors
+    // that DO NOT EXIST in the package it was copied from. `strictNullChecks` is not optional here
+    // either: `noImplicitAny` alone widens `() => undefined` to an implicit `any` return and simply
+    // relocates the failure. The Lambda's OWN sources are checked more tightly as a result, which is
+    // the direction to be wrong in.
+    // docs/records/findings/2026-08-28-strict-false-mis-checks-vendored-strict-source.md
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+
+    "noEmit": true
+  },
+  // `vendor` is RESOLVED (via `paths` above) but not CHECKED as a root. It is a verbatim copy of the
+  // package's whole `src/` — editor UI included — so listing it here buried the Lambda's own zero under
+  // hundreds of JSX-without---jsx errors. What matters is that this Lambda's OWN code typechecks.
+  "include": ["src", "scripts", "host"]
+}

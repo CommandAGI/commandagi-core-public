@@ -1,0 +1,379 @@
+{
+  "editor": {
+    "loading": "Memuat {name}",
+    "graphTitle": "Foto",
+    "exported": "Diekspor sebagai {format}",
+    "groups": {
+      "tools": "Alat",
+      "edit": "Sunting",
+      "develop": "Kembangkan",
+      "layer": "Lapisan",
+      "view": "Tampilan",
+      "file": "Berkas",
+      "navigate": "Navigasi"
+    },
+    "hint": {
+      "crop": "Memotong dan meluruskan foto",
+      "hand": "Menggeser tampilan",
+      "zoom": "Memperbesar dan memperkecil"
+    },
+    "cmd": {
+      "undo": "Batalkan",
+      "redo": "Ulangi",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "fit": "Sesuaikan dengan layar",
+      "actual": "100%"
+    },
+    "error": {
+      "fetch": "Berkas tidak dapat dimuat (HTTP {status})",
+      "open": "{fileName} tidak dapat dibuka: {message}",
+      "save": "Tidak dapat menyimpan: {message}",
+      "export": "Ekspor gagal: {message}",
+      "importNeedsHost": "Host ini tidak dapat menulis foto dalam kode di samping gambar.",
+      "saveAsFailed": "Tidak dapat membuat {name}.",
+      "missingPixels": "Berkas gambar {file} yang dinamai oleh kode tidak dapat dibaca.",
+      "notCode": "{name} bukan foto dalam kode (.img.tsx) atau gambar."
+    }
+  },
+  "layers": {
+    "blend": {
+      "normal": "Normal",
+      "multiply": "Multiply",
+      "screen": "Layar",
+      "overlay": "Tumpang tindih",
+      "darken": "Gelapkan",
+      "lighten": "Cerahkan",
+      "color-dodge": "Color dodge",
+      "color-burn": "Color burn",
+      "hard-light": "Cahaya keras",
+      "soft-light": "Cahaya lembut",
+      "difference": "Selisih",
+      "exclusion": "Pengecualian",
+      "hue": "Rona",
+      "saturation": "Saturasi",
+      "color": "Warna",
+      "luminosity": "Luminositas"
+    }
+  },
+  "studio": {
+    "adjust": {
+      "exposure": "Eksposur",
+      "levels": "Level",
+      "curves": "Kurva",
+      "hsl": "Rona/Saturasi",
+      "vibrance": "Vibrance",
+      "colorBalance": "Keseimbangan warna",
+      "blackWhite": "Hitam & putih",
+      "invert": "Balikkan",
+      "threshold": "Ambang batas",
+      "posterize": "Posterisasi",
+      "develop": "Kembangkan"
+    },
+    "filter": {
+      "gaussianBlur": "Gaussian blur",
+      "unsharpMask": "Unsharp mask",
+      "sharpen": "Pertajam",
+      "noise": "Derau"
+    },
+    "properties": "Properti",
+    "layers": "Lapisan",
+    "addFilter": "Tambah filter",
+    "document": "Dokumen",
+    "canvasSize": "Kanvas",
+    "pixelLayer": "Piksel",
+    "solidColor": "Warna solid",
+    "gradient": "Gradasi",
+    "group": "Grup",
+    "strokes": "{count, plural, one {# goresan} other {# goresan}}",
+    "layerCount": "{count, plural, one {# lapisan} other {# lapisan}}",
+    "layerN": "Lapisan {n}",
+    "colorFillN": "Isian warna {n}",
+    "newLayer": "Lapisan baru",
+    "newFillLayer": "Lapisan isian baru",
+    "newAdjustmentLayer": "Lapisan penyesuaian baru",
+    "deleteLayer": "Hapus lapisan",
+    "addMask": "Tambahkan masker gradasi",
+    "removeMask": "Hapus masker",
+    "mask": "Masker",
+    "maskStart": "Mulai",
+    "maskEnd": "Akhir",
+    "invertMask": "Balikkan",
+    "shape": "Bentuk",
+    "linear": "Linear",
+    "radial": "Radial",
+    "color": "Warna",
+    "position": "Posisi",
+    "clipToBelow": "Potong ke lapisan di bawah",
+    "kindPixels": "Lapisan piksel",
+    "kindAdjustments": "Lapisan penyesuaian",
+    "kindFills": "Lapisan isian",
+    "removeFilter": "Hapus {name}",
+    "radius": "Radius",
+    "amount": "Jumlah",
+    "threshold": "Ambang batas",
+    "channel": "Saluran",
+    "rgb": "RGB",
+    "red": "Merah",
+    "green": "Hijau",
+    "blue": "Biru",
+    "yellow": "Kuning",
+    "cyan": "Sian",
+    "magenta": "Magenta",
+    "offset": "Offset",
+    "gamma": "Gamma",
+    "hue": "Rona",
+    "saturation": "Saturasi",
+    "lightness": "Kecerahan",
+    "vibrance": "Vibrance",
+    "tone": "Nada",
+    "shadows": "Bayangan",
+    "midtones": "Nada tengah",
+    "highlights": "Sorotan",
+    "cyanRed": "Sian–Merah",
+    "magentaGreen": "Magenta–Hijau",
+    "yellowBlue": "Kuning–Biru",
+    "preserveLuminosity": "Pertahankan luminositas",
+    "thresholdLevel": "Level",
+    "levels": "Level",
+    "curve": "Kurva nada",
+    "curvePoint": "Titik {n}: masukan {input}, keluaran {output}",
+    "inputLevels": "Level masukan",
+    "outputLevels": "Level keluaran",
+    "inputBlack": "Hitam masukan",
+    "inputWhite": "Putih masukan",
+    "outputBlack": "Hitam keluaran",
+    "outputWhite": "Putih keluaran",
+    "exposure": "Eksposur",
+    "contrast": "Kontras",
+    "whites": "Putih",
+    "blacks": "Hitam",
+    "temperature": "Suhu",
+    "tint": "Rona",
+    "dehaze": "Hilangkan kabut",
+    "vignette": "Vinyet",
+    "grain": "Butir",
+    "edit": "Sunting",
+    "histogram": "Histogram",
+    "auto": "Otomatis",
+    "bw": "B&W",
+    "blackAndWhite": "Hitam dan putih",
+    "reset": "Atur ulang",
+    "resetEdit": "Atur ulang suntingan",
+    "profile": "Profil",
+    "profileColor": "Warna",
+    "profileMono": "Monokrom",
+    "light": "Cahaya",
+    "effects": "Efek",
+    "cropFrame": "Bingkai potong, {width} × {height} px",
+    "cropDone": "Selesai",
+    "cropCancel": "Batal",
+    "straighten": "Luruskan",
+    "beforeAfter": "Sebelum / Sesudah",
+    "before": "Sebelum",
+    "after": "Sesudah",
+    "filmstrip": "Pita film",
+    "rating": "Penilaian",
+    "rateN": "{count, plural, =0 {Tanpa bintang} one {# bintang} other {# bintang}}",
+    "reject": "Ditolak",
+    "cannotRate": "{name} tidak dapat diberi penilaian: hanya PNG, JPEG, atau WebP yang dapat menyimpannya di XMP-nya sendiri.",
+    "pick": "Dipilih",
+    "placeTitle": "Letakkan foto dari folder ini",
+    "placeNone": "Folder ini tidak memiliki foto untuk ditempatkan. Letakkan gambar di samping berkas ini.",
+    "placeName": "Letakkan {name}",
+    "keys": {
+      "click": "Klik",
+      "altClick": "Alt+Klik",
+      "drag": "Seret"
+    },
+    "hints": {
+      "pan": "untuk menggeser",
+      "zoomIn": "untuk memperbesar",
+      "zoomOut": "untuk memperkecil",
+      "beforeAfter": "sebelum dan sesudah",
+      "rate": "bintang",
+      "cropDrag": "gagang untuk memotong, bagian dalam untuk memindahkan",
+      "cropDone": "untuk memotong",
+      "cropCancel": "untuk membatalkan"
+    },
+    "shapeLayer": "Bentuk",
+    "texture": "Tekstur",
+    "clarity": "Kejelasan",
+    "rotateLeft": "Putar ke kiri",
+    "rotateRight": "Putar ke kanan",
+    "canvasSizeEdit": "Ubah…",
+    "newGradientFillLayer": "Lapisan isian gradien baru",
+    "gradientFillN": "Isian gradien {n}"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "Penyesuaian",
+      "image": "Gambar",
+      "file": "Berkas",
+      "filters": "Filter"
+    },
+    "canvasSize": {
+      "label": "Ukuran kanvas…",
+      "description": "Ubah kanvas menjadi ukuran baru; gambar mempertahankan pikselnya dan tetap di jangkarnya.",
+      "params": {
+        "width": "Lebar",
+        "height": "Tinggi",
+        "anchor": "Jangkar"
+      }
+    },
+    "addExposure": {
+      "label": "Eksposur",
+      "description": "Tambahkan lapisan penyesuaian Eksposur: eksposur dalam stop, offset, dan gamma, dalam cahaya linear.",
+      "params": {
+        "ev": "Eksposur",
+        "offset": "Offset",
+        "gamma": "Gamma"
+      }
+    },
+    "addLevels": {
+      "label": "Level",
+      "description": "Tambahkan lapisan penyesuaian Level: titik hitam dan putih masukan, gamma nada tengah, dan rentang keluaran.",
+      "params": {
+        "channel": "Saluran",
+        "inBlack": "Hitam masukan",
+        "inWhite": "Putih masukan",
+        "gamma": "Gamma",
+        "outBlack": "Hitam keluaran",
+        "outWhite": "Putih keluaran"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "Merah",
+          "g": "Hijau",
+          "b": "Biru"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "Kurva",
+      "description": "Tambahkan lapisan penyesuaian Kurva: kurva nada untuk komposit dan setiap saluran. Kurvanya digambar pada lapisan setelah ditambahkan."
+    },
+    "addHsl": {
+      "label": "Rona/Saturasi",
+      "description": "Tambahkan lapisan penyesuaian Rona/Saturasi: putar rona, lalu ubah saturasi dan kecerahan.",
+      "params": {
+        "hue": "Rona",
+        "saturation": "Saturasi",
+        "lightness": "Kecerahan"
+      }
+    },
+    "addVibrance": {
+      "label": "Vibrance",
+      "description": "Tambahkan lapisan penyesuaian Vibrance: vibrance menaikkan warna yang pudar lebih banyak daripada warna yang jenuh.",
+      "params": {
+        "vibrance": "Vibrance",
+        "saturation": "Saturasi"
+      }
+    },
+    "addColorBalance": {
+      "label": "Keseimbangan warna",
+      "description": "Tambahkan lapisan penyesuaian Keseimbangan warna: pergeseran sian–merah, magenta–hijau, dan kuning–biru pada bayangan, nada tengah, dan sorotan.",
+      "params": {
+        "shadows": "Bayangan",
+        "midtones": "Nada tengah",
+        "highlights": "Sorotan",
+        "preserveLuminosity": "Pertahankan luminositas"
+      }
+    },
+    "addBlackWhite": {
+      "label": "Hitam & putih",
+      "description": "Tambahkan lapisan penyesuaian Hitam & putih: seberapa banyak setiap rona menambah abu-abu.",
+      "params": {
+        "red": "Merah",
+        "yellow": "Kuning",
+        "green": "Hijau",
+        "cyan": "Sian",
+        "blue": "Biru",
+        "magenta": "Magenta"
+      }
+    },
+    "addInvert": {
+      "label": "Balikkan",
+      "description": "Tambahkan lapisan penyesuaian Balikkan: setiap saluran dibalik."
+    },
+    "addThreshold": {
+      "label": "Ambang batas",
+      "description": "Tambahkan lapisan penyesuaian Ambang batas: hitam di bawah level, putih di atasnya.",
+      "params": {
+        "level": "Level"
+      }
+    },
+    "addPosterize": {
+      "label": "Posterisasi",
+      "description": "Tambahkan lapisan penyesuaian Posterisasi: setiap saluran dalam beberapa langkah.",
+      "params": {
+        "levels": "Level"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "Gaussian Blur",
+      "description": "Tambahkan filter Gaussian Blur ke lapisan piksel; piksel lapisan tidak berubah.",
+      "params": {
+        "layer": "Lapisan",
+        "radius": "Radius"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "Unsharp Mask",
+      "description": "Tambahkan filter Unsharp Mask ke lapisan piksel: selisih dari blur, ditambahkan kembali.",
+      "params": {
+        "layer": "Lapisan",
+        "radius": "Radius",
+        "amount": "Jumlah",
+        "threshold": "Ambang batas"
+      }
+    },
+    "addSharpen": {
+      "label": "Pertajam",
+      "description": "Tambahkan filter Pertajam ke lapisan piksel.",
+      "params": {
+        "layer": "Lapisan",
+        "amount": "Jumlah"
+      }
+    },
+    "addNoise": {
+      "label": "Tambahkan derau",
+      "description": "Tambahkan filter Derau ke lapisan piksel: butir yang sama untuk seed dan posisi yang sama.",
+      "params": {
+        "layer": "Lapisan",
+        "amount": "Jumlah",
+        "monochrome": "Monokrom",
+        "seed": "Seed"
+      }
+    },
+    "export": {
+      "label": "Ekspor…",
+      "description": "Ratakan foto dan simpan sebagai berkas PNG, JPEG, atau WebP; dokumen tidak berubah.",
+      "params": {
+        "format": "Format",
+        "quality": "Kualitas"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "Kiri atas",
+      "top": "Atas",
+      "topRight": "Kanan atas",
+      "left": "Kiri",
+      "center": "Tengah",
+      "right": "Kanan",
+      "bottomLeft": "Kiri bawah",
+      "bottom": "Bawah",
+      "bottomRight": "Kanan bawah"
+    }
+  }
+}

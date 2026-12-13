@@ -1,0 +1,16 @@
+{
+  "CFBundleDisplayName": "CommandAGI",
+  "NSCameraUsageDescription": "CommandAGI transmite tu cámara en el modo trabajador visible y puede tomar una foto cuando tocas el obturador en pantalla. También usa la profundidad LiDAR de ARKit en los dispositivos compatibles.",
+  "NSMicrophoneUsageDescription": "CommandAGI transmite tu micrófono en el modo trabajador para que el agente pueda oír tu entorno.",
+  "NSBluetoothAlwaysUsageDescription": "CommandAGI usa Bluetooth para encontrar y configurar cámaras cercanas, conectar periféricos de fuerza o táctiles en el modo trabajador y dejarte seleccionar datos temporales de solo lectura de dispositivos BLE cercanos.",
+  "NSLocationWhenInUseUsageDescription": "CommandAGI usa la ubicación para leer tu red Wi-Fi actual al configurar cámaras cercanas y, cuando activas aparte la ubicación del dispositivo, para dar tu ubicación actual a tu agente.",
+  "NSHealthShareUsageDescription": "Con tu permiso, CommandAGI lee un resumen limitado de bienestar (pasos, energía activa, frecuencia cardiaca, sueño y entrenamientos) cuando un agente lo solicita mientras este dispositivo está en línea.",
+  "NSHealthUpdateUsageDescription": "CommandAGI no escribe en Salud. Solo lee el resumen de bienestar que permites.",
+  "NSContactsUsageDescription": "Cuando conectas Contactos, CommandAGI puede buscar y guardar contactos para tu agente mientras este dispositivo está en línea.",
+  "NSCalendarsUsageDescription": "Cuando conectas Calendarios, CommandAGI puede leer y guardar eventos para tu agente mientras este dispositivo está en línea.",
+  "NSRemindersUsageDescription": "Cuando conectas Recordatorios, CommandAGI puede leer y guardar recordatorios para tu agente mientras este dispositivo está en línea.",
+  "NSCalendarsFullAccessUsageDescription": "Cuando conectas Calendarios, CommandAGI puede leer y guardar eventos para tu agente mientras este dispositivo está en línea.",
+  "NSRemindersFullAccessUsageDescription": "Cuando conectas Recordatorios, CommandAGI puede leer y guardar recordatorios para tu agente mientras este dispositivo está en línea.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Permite que CommandAGI acceda a tu ubicación.",
+  "NSLocationAlwaysUsageDescription": "Permite que CommandAGI acceda a tu ubicación."
+}

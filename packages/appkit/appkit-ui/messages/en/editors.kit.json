@@ -1,0 +1,579 @@
+{
+  "editorLabel": {
+    "draw": "Draw",
+    "paint": "Paint",
+    "sheets": "Sheet",
+    "3d-design": "3D",
+    "video": "Studio",
+    "music": "Music Studio",
+    "eda": "Circuit / PCB",
+    "data": "Data",
+    "docs": "Document",
+    "decks": "Slides",
+    "code": "Code"
+  },
+  "mode": {
+    "switcherLabel": "Editor mode",
+    "byEditor": {
+      "draw": {
+        "paint": {
+          "label": "Paint",
+          "hint": "Expressive raster + brush ops"
+        },
+        "vector": {
+          "label": "Vector",
+          "hint": "Pen, shapes, precise nodes"
+        },
+        "diagram": {
+          "label": "Diagram",
+          "hint": "Shapes + connectors + sticky notes"
+        },
+        "schematic": {
+          "label": "Schematic",
+          "hint": "Symbols + wires that bind to pins"
+        },
+        "photo": {
+          "label": "Photo",
+          "hint": "Adjust, filter, crop a bitmap"
+        },
+        "slides": {
+          "label": "Slides",
+          "hint": "Multi-page deck + present"
+        }
+      },
+      "sheets": {
+        "grid": {
+          "label": "Grid",
+          "hint": "Cells + formulas"
+        },
+        "data": {
+          "label": "Data",
+          "hint": "Query big data + surfaces"
+        },
+        "pivot": {
+          "label": "Pivot",
+          "hint": "Group + aggregate"
+        },
+        "chart": {
+          "label": "Chart",
+          "hint": "Visualize a range"
+        }
+      },
+      "3d-design": {
+        "object": {
+          "label": "Object",
+          "hint": "Solid/feature part modeling"
+        },
+        "sketch": {
+          "label": "Sketch",
+          "hint": "2D constrained sketches"
+        },
+        "sculpt": {
+          "label": "Sculpt",
+          "hint": "Brush-sculpt a meshized body"
+        },
+        "paint": {
+          "label": "Paint",
+          "hint": "Paint vectors, text & sticker decals onto the model"
+        }
+      },
+      "video": {
+        "sequence": {
+          "label": "Sequence",
+          "hint": "Timeline / NLE"
+        },
+        "video": {
+          "label": "Clip",
+          "hint": "Transform, color, effects on one clip"
+        },
+        "audio": {
+          "label": "Audio",
+          "hint": "Waveform: trim, gain, fades, mix"
+        }
+      },
+      "eda": {
+        "overview": {
+          "label": "Overview",
+          "hint": "Project summary"
+        },
+        "pcb": {
+          "label": "PCB",
+          "hint": "Board layout editor"
+        },
+        "sch": {
+          "label": "Schematic",
+          "hint": "Schematic capture"
+        },
+        "3d": {
+          "label": "3D",
+          "hint": "3D board view"
+        },
+        "setup": {
+          "label": "Setup",
+          "hint": "Board setup / stackup"
+        },
+        "fab": {
+          "label": "Fab",
+          "hint": "Fabrication + plot outputs"
+        },
+        "surfaces": {
+          "label": "Surfaces",
+          "hint": "Place and route on CAD faces"
+        },
+        "assembly": {
+          "label": "Assembly",
+          "hint": "Connected circuit boards"
+        }
+      }
+    }
+  },
+  "selectionPalette": {
+    "label": "Selection actions",
+    "emptySubmenu": "Nothing here yet."
+  },
+  "import": {
+    "banner": "Imported from <name>{from}</name> — saving writes a {native} file."
+  },
+  "files": {
+    "empty": "No related files.",
+    "nameLabel": "File name",
+    "renameFailed": "Couldn't rename",
+    "rename": "Rename",
+    "renameNamed": "Rename {name}",
+    "delete": "Delete",
+    "deleteNamed": "Delete {name}"
+  },
+  "params": {
+    "title": "Parameters",
+    "none": "This asset has no parameters — insert it as-is.",
+    "cancel": "Cancel",
+    "insert": "Insert"
+  },
+  "timeline": {
+    "noTracks": "No tracks yet.",
+    "addKeyHint": "Double-click to add a keyframe",
+    "keyHint": "{at} — drag to move, right-click / shift-click to delete",
+    "keyHintValued": "{at} · {value} — drag to move, right-click / shift-click to delete"
+  },
+  "transport": {
+    "stop": "Stop and rewind",
+    "jumpStart": "Go to start (Home)",
+    "stepBack": "Step back (←)",
+    "play": "Play (Space)",
+    "pause": "Pause (Space)",
+    "stepForward": "Step forward (→)",
+    "jumpEnd": "Go to end (End)",
+    "loop": "Loop (L)",
+    "playhead": "Playhead",
+    "zoomOut": "Zoom out (−)",
+    "zoomIn": "Zoom in (+)",
+    "speed": "Playback speed",
+    "chooseSpeed": "Choose playback speed",
+    "customSpeed": "Custom playback speed",
+    "customSpeedPlaceholder": "Custom",
+    "paused": "Paused",
+    "pauseOption": "Pause",
+    "rate": "{rate}×",
+    "runningHint": "Running {rate}× — tap to pause",
+    "pausedHint": "Paused — tap to resume"
+  },
+  "studio": {
+    "template": {
+      "hb-exercise-response": {
+        "label": "Exercise response",
+        "question": "How do heart rate, pressure and oxygenation track rising demand?",
+        "varies": "Exertion"
+      },
+      "hb-heat-ladder": {
+        "label": "Heat stress ladder",
+        "question": "At what ambient temperature does thermoregulation stop keeping up?",
+        "varies": "Air temperature"
+      },
+      "hb-altitude": {
+        "label": "Altitude series",
+        "question": "How far does ventilation compensate as inspired oxygen falls?",
+        "varies": "Inspired O₂ fraction"
+      },
+      "hb-body-form": {
+        "label": "Body form comparison",
+        "question": "Does the same protocol read differently across body forms?",
+        "varies": "Subject body parameters"
+      },
+      "hb-acute-conditions": {
+        "label": "Acute condition panel",
+        "question": "How do four different acute stresses diverge from the same baseline?",
+        "varies": "Condition preset"
+      },
+      "chem-notations": {
+        "label": "One molecule, three notations",
+        "question": "Does the same molecule read the same out of a SMILES, a molfile and an XYZ?",
+        "varies": "Notation"
+      },
+      "chem-aromatic-redox": {
+        "label": "Five-membered aromatic series",
+        "question": "How does one heteroatom substitution move the oxidation potential?",
+        "varies": "Structure"
+      },
+      "chem-model-comparison": {
+        "label": "Model comparison",
+        "question": "Do four solvation/logP models agree on the same molecule?",
+        "varies": "Prediction model"
+      },
+      "chem-temperature-ladder": {
+        "label": "Temperature ladder",
+        "question": "What does the same molecule's motion look like from frozen to hot?",
+        "varies": "Temperature"
+      },
+      "chem-analgesic-panel": {
+        "label": "Analgesic panel",
+        "question": "How do four common analgesics compare on partitioning and size?",
+        "varies": "Structure"
+      },
+      "chem-electron-cloud": {
+        "label": "Electron cloud study",
+        "question": "How does the total electron density differ across bond orders?",
+        "varies": "Structure"
+      },
+      "geo-shock-panel": {
+        "label": "Geoeconomic shock panel",
+        "question": "How do four different shocks — a strait closure, export controls, tariffs, a production cut — compare against one baseline?",
+        "varies": "Shock type"
+      },
+      "geo-chokepoint-severity": {
+        "label": "Chokepoint severity (Hormuz)",
+        "question": "What is the dose-response as a Strait of Hormuz closure goes from 30% to 90%?",
+        "varies": "Closure magnitude"
+      },
+      "phys-medium-ladder": {
+        "label": "Conduction ladder",
+        "question": "How far does heat from a fixed-temperature pair reach through metal, glass and water?",
+        "varies": "Material"
+      },
+      "bio-division-ladder": {
+        "label": "Growth to division",
+        "question": "How fast does a cell reach its division area, and does it ever divide without growth?",
+        "varies": "Growth rate"
+      },
+      "bio-adhesion-ladder": {
+        "label": "Adhesion and spreading",
+        "question": "How far does an adhered pair of cells spread as the interface tension falls?",
+        "varies": "Adhesion"
+      },
+      "brain-drive-ladder": {
+        "label": "Drive ladder with its control",
+        "question": "What does the connectivity add over the drive alone, and what happens with no drive?",
+        "varies": "External drive"
+      }
+    },
+    "templateGallery": {
+      "startFromAnExperiment": "Start from an experiment",
+      "eachOneIsACohort": "Each one is a cohort of {noun} that differ in a single variable — the shape a real protocol has. You can change anything afterwards.",
+      "variesVariable": "Varies {variable}",
+      "countNoun": "{count} {noun}",
+      "writesProjectFiles": "Writes project files"
+    },
+    "panes": {
+      "noTrialSelected": "Pick a {noun} in the grid, or in the Parameters tab, to read its values.",
+      "definitionLabel": "Definition",
+      "nothingSelected": "Click something inside a view — an atom, an organ, a country — and its details appear here.",
+      "inTrial": "in <styled>{trialName}</styled>",
+      "compareShowsEvery": "Compare shows every {noun} side by side, hidden ones included. Add a second {noun} to see the difference.",
+      "readoutHeader": "Readout",
+      "hiddenBadge": "Hidden",
+      "valueHeader": "Value",
+      "factHeader": "Fact",
+      "noTrialSelectedTitle": "Nothing selected",
+      "nothingSelectedTitle": "Nothing selected",
+      "nothingToPickTitle": "Nothing to pick here",
+      "sourceLabel": "Source",
+      "reference": {
+        "label": "Vs",
+        "hint": "What the right-hand column compares each value against",
+        "optBand": "Declared band",
+        "hintBand": "probe",
+        "optCohort": "This cohort",
+        "hintCohort": "z",
+        "optNone": "None",
+        "noDataset": "No dataset mounted — add one in the Data tab",
+        "colTrials": "Trial in this experiment",
+        "colDistribution": "Distribution",
+        "moreTrials": "More trials",
+        "headBand": "Normal",
+        "headTrial": "Δ vs {name}",
+        "headCohort": "z vs cohort",
+        "headDataset": "%ile · {label}",
+        "strapLabelBand": "Band",
+        "strapBand": "The range each probe declares — an illustrative interval, not population data and never a diagnostic threshold.",
+        "strapLabelTrial": "Against",
+        "strapTrial": "Trial “{name}”, at the same simulated instant.",
+        "strapLabelCohort": "Cohort",
+        "strapCohort": "Mean ± σ across all {count} trials in this experiment, hidden ones included. It describes this grid, not anything beyond it.",
+        "strapLabelDataset": "Dataset",
+        "strapDataset": "Percentile within {label} — {count} measurements, matched by readout. The comparison is only as good as that file."
+      },
+      "time": {
+        "scrub": "Read this trial at an earlier instant",
+        "live": "Live",
+        "scrubbed": "Reading",
+        "toLive": "Back to live",
+        "samples": "{count} samples",
+        "samplesTruncated": "Last {count} samples"
+      },
+      "allPicked": "All {count} picked"
+    },
+    "trialGrid": {
+      "nothingToObserveYet": "Nothing to observe yet",
+      "experimentHoldsTrials": "An experiment holds {plural}. Add one and it gets its own view here; every one after it copies the previous {singular}'s parameters, so you vary a single thing at a time.",
+      "everyTrialHidden": "Every {noun} is hidden. They are still running and still in Compare — turn one back on with the eye in the Parameters tab.",
+      "reframe": "Reframe",
+      "viewSettingsFor": "View settings for {name}",
+      "detailsFor": "Details for {name}",
+      "backToTheGrid": "Back to the grid",
+      "fillTheViewArea": "Fill the view area"
+    },
+    "parametersPanel": {
+      "noTrialsYet": "No {plural} yet. Add one to start the experiment — every later {singular} copies its settings, so you change one thing at a time.",
+      "newTrial": "New {noun}",
+      "experimentDefaults": "Experiment defaults",
+      "everyTrialThatHasNotSetItsOwn": "Every {noun} that has not set its own",
+      "collapseTrial": "Collapse {name}",
+      "expandTrial": "Expand {name}",
+      "selectTrial": "Select {name}",
+      "renameTrial": "Rename {name}",
+      "hideTrialInGrid": "Hide {name} in the grid",
+      "showTrialInGrid": "Show {name} in the grid",
+      "deleteTrial": "Delete {name}",
+      "followingExperimentDefaults": "Following the experiment's defaults. Anything changed here applies to this {noun} only.",
+      "settingsOfItsOwn": "{count, plural, one {# setting} other {# settings}} of its own",
+      "everythingElseFollowsExperiment": "— everything else still follows the experiment."
+    },
+    "paramControls": {
+      "aboutGroup": "About {label}",
+      "resetToExperimentDefault": "Reset {label} to the experiment default",
+      "choosePlaceholder": "Choose…",
+      "nothingHereYet": "Nothing here yet.",
+      "oneAtATime": "One at a time",
+      "one": "One"
+    },
+    "viewSettingsSheet": {
+      "lightingStudio": "Studio",
+      "lightingClinical": "Clinical",
+      "lightingInspection": "Inspection",
+      "lightingSoft": "Soft",
+      "lightingDramatic": "Dramatic",
+      "skyboxMatchTheme": "Match theme",
+      "skyboxNone": "None",
+      "skyboxStudio": "Studio",
+      "skyboxNatural": "Natural",
+      "skyboxHome": "Home",
+      "skyboxStore": "Store",
+      "skyboxWarehouse": "Warehouse",
+      "skyboxFactory": "Factory",
+      "skyboxSpace": "Space",
+      "viewOfTrial": "View · {name}",
+      "view": "View",
+      "presentation": "Presentation",
+      "environment": "Environment",
+      "lighting": "Lighting",
+      "skybox": "Skybox",
+      "ground": "Ground",
+      "groundNote": "A shadow-catching floor under the subject.",
+      "orthographic": "Orthographic",
+      "orthographicNote": "Parallel projection — sizes stay comparable across depth.",
+      "grid": "Grid",
+      "viewsPerRow": "Views per row",
+      "everyViewInExperiment": "Every view in this experiment",
+      "thisViewOnly": "This view only",
+      "useExperimentsViewSettings": "Use the experiment's view settings",
+      "followsExperimentHint": "This view follows the experiment — its layers included — and changing the experiment still moves it.",
+      "keepsOwnSettingsHint": "This view keeps its own settings for whatever you change below, and for any layers set for it in Parameters; everything else still follows the experiment.",
+      "fewerViewsPerRow": "Fewer views per row",
+      "moreViewsPerRow": "More views per row",
+      "oneWideViewPerRow": "One wide view per row",
+      "viewsPerRowCount": "{count} views per row",
+      "close": "Close",
+      "howThisOpens": "How this opens",
+      "openViewFromDocument": "Opening as the experiment’s author set it up. Anything you change from here is yours alone.",
+      "openViewFromYou": "Opening where you left off. Reset to see it as the author set it up.",
+      "openViewSaveAsMyDefault": "Make this my default",
+      "openViewSaveAsDocument": "Save as the experiment’s view",
+      "openViewReset": "Reset to the experiment’s view"
+    },
+    "toolbar": {
+      "moreViewOptions": "More view options",
+      "more": "More",
+      "view": "View",
+      "speedCappedLabel": "Speed capped",
+      "speedCapped": "Running {achieved}×",
+      "speedCappedHint": "Requested {requested}× — this solver can only sustain {achieved}× right now."
+    },
+    "dataPanel": {
+      "named": "Named in this experiment",
+      "unavailable": "The library is not available here."
+    }
+  },
+  "viewport": {
+    "layers": "Layers",
+    "showAll": "Show all",
+    "hideAll": "Hide all",
+    "noLayers": "Nothing to show or hide here yet.",
+    "layerCount": "{count, plural, one {# item} other {# items}}",
+    "splitLabel": "Split the viewport",
+    "splitTo": "Split into {layout}",
+    "paneLabel": "Pane {n}",
+    "paneView": "Pane {n} view"
+  },
+  "regions": {
+    "panelActionsBar": {
+      "panelTools": "Panel tools",
+      "appTools": "App tools",
+      "moreTools": "More tools",
+      "moreOptions": "More {label} options",
+      "emptySubmenu": "Nothing here yet."
+    }
+  },
+  "creative": {
+    "tools": "Tools",
+    "foreground": "Foreground color",
+    "background": "Background color",
+    "swapColors": "Swap colors (X)",
+    "defaultColors": "Default colors (D)",
+    "reset": "Reset {name}",
+    "turnOn": "Turn {name} on",
+    "turnOff": "Turn {name} off",
+    "collapse": "Collapse {name}",
+    "expand": "Expand {name}",
+    "scrub": "Drag to change, or type a value",
+    "scrubAtMin": "At its minimum, {value}",
+    "scrubAtMax": "At its maximum, {value}",
+    "pickColor": "Pick a color",
+    "noFile": "No file",
+    "chooseFile": "Choose {name}",
+    "quickActions": "Quick actions",
+    "layers": "Layers",
+    "showLayer": "Show {name}",
+    "hideLayer": "Hide {name}",
+    "lockLayer": "Lock {name}",
+    "unlockLayer": "Unlock {name}",
+    "effects": "Effects",
+    "showEffects": "Show the effects of {name}",
+    "hideEffects": "Hide the effects of {name}",
+    "filterKind": "Filter by kind",
+    "allKinds": "All",
+    "blendMode": "Blend mode",
+    "opacity": "Opacity:",
+    "fill": "Fill:",
+    "layerCount": "{count, plural, one {# layer} other {# layers}}",
+    "zoom": "Zoom",
+    "zoomPresets": "Zoom presets",
+    "fit": "Fit",
+    "previous": "Previous",
+    "next": "Next",
+    "findTools": "Find tools and commands",
+    "noMatch": "No tool or command matches “{query}”",
+    "searchLabel": "Tools and commands",
+    "allTools": "All tools",
+    "dismiss": "Dismiss",
+    "selected": "{count, plural, one {# selected} other {# selected}}",
+    "clearSelection": "Clear selection",
+    "rating": "{count, plural, =0 {No stars} one {# star} other {# stars}}",
+    "flagged": "Flagged",
+    "rejected": "Rejected",
+    "moreActions": "More actions",
+    "fieldLabel": "{label}:",
+    "fillColor": "Fill (X)",
+    "strokeColor": "Stroke (X)",
+    "swapFillStroke": "Swap fill and stroke (Shift+X)",
+    "defaultFillStroke": "Default fill and stroke (D)",
+    "noPaint": "None (/)",
+    "layerMask": "Layer mask of {name}",
+    "targetLayer": "Target {name}",
+    "targetedLayer": "{name} is targeted"
+  },
+  "opPanel": {
+    "minimize": "Minimize",
+    "restore": "Restore",
+    "close": "Close",
+    "minimizeOp": "Minimize {name}",
+    "restoreOp": "Restore {name}",
+    "closeOp": "Close {name}"
+  },
+  "operations": {
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "failed": "Could not apply: {message}",
+    "useSelection": "Use selection",
+    "addItem": "Add to {field}",
+    "removeItem": "Remove {item}",
+    "item": "{field} {index}",
+    "nothingPicked": "Nothing picked",
+    "pickInView": "Pick in the view…",
+    "picked": "{count, plural, one {# picked} other {# picked}}",
+    "set": "Set {field}",
+    "json": "JSON value",
+    "invalidJson": "This is not valid JSON.",
+    "errors": {
+      "required": "Is required.",
+      "type": "Must be {expected}.",
+      "integer": "Must be a whole number.",
+      "enum": "Must be one of {expected}.",
+      "const": "Must be {expected}.",
+      "minimum": "Must be at least {expected}.",
+      "maximum": "Must be at most {expected}.",
+      "exclusiveMinimum": "Must be greater than {expected}.",
+      "exclusiveMaximum": "Must be less than {expected}.",
+      "minItems": "Needs at least {expected} items.",
+      "maxItems": "Takes at most {expected} items.",
+      "additional": "Is not one of its fields.",
+      "pattern": "Has the wrong form.",
+      "anyOf": "Does not match an allowed shape."
+    },
+    "useSelectionFor": "Use selection for {field}",
+    "filter": "Filter {field}",
+    "addTo": "Add to {field}",
+    "choose": "Choose…",
+    "chooseFor": "Choose {field}",
+    "recordName": "Name in {field}",
+    "recordValue": "Value of {name}",
+    "recordNewName": "New name in {field}"
+  },
+  "bomTable": {
+    "quantity": "Quantity",
+    "partNumber": "Part",
+    "partNumberTitle": "The part number, else the manufacturer part number (MPN)",
+    "name": "Name",
+    "qty": "Qty",
+    "supplier": "Supplier",
+    "unit": "Unit",
+    "unitTitle": "The unit price the roll-up chose at a quantity of {quantity}",
+    "extended": "Ext.",
+    "extendedTitle": "What the line adds to one product: its order at the chosen quantity, over that quantity",
+    "made": "made",
+    "noPrice": "No price",
+    "rodNoMaterial": "No material stated",
+    "rodLength": "{length} mm",
+    "rodStrands": "{strands, plural, one {# strand} other {# strands}}",
+    "rodFrom": "Start held on {on} ({kind})",
+    "rodTo": "End held on {on} ({kind})",
+    "lines": "{lines, plural, one {# line} other {# lines}}, {parts, plural, one {# part} other {# parts}}",
+    "extendedTotal": "Lines at {quantity}: {total} per product",
+    "rollupTotal": "Roll-up total with process, assembly and inspection: {total}",
+    "unpriced": "{count, plural, one {# line has no price} other {# lines have no price}}",
+    "pending": "{count, plural, one {# design an item names is} other {# designs items name are}} priced by commandagi check",
+    "short": "Short",
+    "shortTitle": "Units the offers do not cover at a quantity of {quantity}",
+    "shortOf": "{short} of {need} not covered",
+    "needOf": "The order for {quantity} makes {need}: {use} used, the rest spares, attrition or a panel's",
+    "qtyAndNeed": "{qty} ({need})",
+    "through": "{offer} through {via}",
+    "shortLines": "{count, plural, one {# line is short} other {# lines are short}} at {quantity}",
+    "shortLine": "{part}: {covered} of {need} covered, {short} short.",
+    "shortNext": "Next: {offers}.",
+    "shortNoOffer": "No other offer fills it.",
+    "indication": "an indication, not a price",
+    "notApproved": "Not approved",
+    "useOf": "{use} × {quantity} = {total}",
+    "buys": "{offer}: buy {ordered} × {pack}",
+    "buysCount": "{offer}: buy {ordered}"
+  }
+}

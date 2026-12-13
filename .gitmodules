@@ -1,0 +1,6 @@
+[submodule "packages/kernels/gcs-core"]
+	path = packages/kernels/gcs-core
+	url = https://github.com/CommandAGI/commandagi-gcs-core.git
+[submodule "packages/domain/kicad-library"]
+	path = packages/domain/kicad-library
+	url = https://github.com/CommandAGI/commandagi-kicad-library.git

@@ -1,0 +1,46 @@
+{
+  "name": "@commandagi/electron-desktop-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CommandAGI desktop app — the workbench served by the local host in a native window, plus the embedded computer host so this computer is available on CommandAGI whenever the app is running (even hidden in the tray). One updater (electron-updater, generic feed).",
+  "author": {
+    "name": "CommandAGI",
+    "email": "hello@commandagi.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommandAGI/commandagi-core-public.git"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "bundle": "node esbuild.mjs",
+    "stage": "node scripts/stage-workbench.mjs",
+    "dev": "node esbuild.mjs && electron .",
+    "start": "electron .",
+    "dist": "pnpm bundle && pnpm stage && electron-builder --publish never",
+    "dist:linux": "pnpm bundle && pnpm stage && node scripts/dist-linux.mjs",
+    "dist:win": "pnpm bundle && pnpm stage && electron-builder --win --publish never",
+    "dist:mac": "pnpm bundle && pnpm stage && electron-builder --mac --publish never",
+    "dist:dir": "pnpm bundle && pnpm stage && electron-builder --dir --publish never",
+    "test": "node --import tsx --test \"src/**/*.test.ts\" \"scripts/*.test.mjs\"",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist out workbench-stage .turbo *.tsbuildinfo"
+  },
+  "_comment_deps": "The host runtime (@commandagi/computer-host-daemon) + host-core are bundled into dist/ by esbuild, so they live in devDependencies — electron-builder must NOT follow the workspace symlinks when packing. The native modules below are externalized by esbuild and loaded from node_modules at runtime, so they are real runtime dependencies that electron-builder packs. See also `asar: false` in electron-builder.yml.",
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "get-windows": "^9.3.0",
+    "sharp": "^0.33.5",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.13",
+    "@commandagi/primitives": "workspace:*",
+    "@commandagi/computer-host-daemon": "workspace:*",
+    "@types/node": "^22.10.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CommandAGI Companion</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font: 13px/1.4 system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        width: 340px;
+        background: Canvas;
+        color: CanvasText;
+      }
+      main {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 14px;
+        margin: 0 0 5px;
+      }
+      p {
+        color: GrayText;
+        margin: 0 0 14px;
+      }
+      #status {
+        border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+        border-radius: 10px;
+        padding: 9px 10px;
+        margin-bottom: 12px;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      label.capability {
+        align-items: start;
+        display: grid;
+        gap: 8px;
+        grid-template-columns: auto 1fr;
+        padding: 8px 0;
+      }
+      label.capability strong,
+      label.capability small {
+        display: block;
+      }
+      label.capability small {
+        color: GrayText;
+      }
+      .sites {
+        border-top: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+        margin-top: 5px;
+        padding-top: 10px;
+      }
+      .clipboard-selection {
+        border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+        border-radius: 10px;
+        margin-bottom: 12px;
+        padding: 10px;
+      }
+      .notification-settings {
+        border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+        border-radius: 10px;
+        margin-bottom: 12px;
+        padding: 10px;
+      }
+      .notification-settings label {
+        display: block;
+        margin: 8px 0;
+      }
+      .notification-settings select {
+        margin-left: 6px;
+      }
+      #notification-status {
+        color: GrayText;
+        font-size: 12px;
+        margin: 8px 0;
+      }
+      .clipboard-selection p {
+        font-size: 12px;
+        margin-bottom: 9px;
+      }
+      #clipboard-status {
+        color: GrayText;
+        font-size: 12px;
+        margin-top: 8px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      button {
+        border: 1px solid color-mix(in srgb, CanvasText 24%, transparent);
+        border-radius: 999px;
+        cursor: pointer;
+        min-height: 36px;
+        padding: 0 14px;
+      }
+      button.primary {
+        background: CanvasText;
+        color: Canvas;
+      }
+      #error {
+        color: #b42318;
+        min-height: 18px;
+        margin-top: 9px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>CommandAGI Companion</h1>
+      <p>Your browser is a revocable edge. The daemon never receives cookies, passwords, or browser credentials.</p>
+      <div id="status">Checking local daemon…</div>
+      <section class="clipboard-selection" aria-labelledby="clipboard-heading">
+        <h2 id="clipboard-heading">Clipboard text</h2>
+        <p>
+          Only after you press this button, the selected plain text can pass through CommandAGI to
+          your configured model provider. It can be used once, expires after five minutes, and a
+          new selection clears the previous one. Granting clipboard permission alone sends nothing.
+          HTML, images, files, origins, and clipboard history are excluded.
+        </p>
+        <button id="select-clipboard" class="primary">Select clipboard text for CommandAGI</button>
+        <div id="clipboard-status" role="status">Checking clipboard selection…</div>
+      </section>
+      <section class="notification-settings" aria-labelledby="notification-heading">
+        <h2 id="notification-heading">CommandAGI notifications</h2>
+        <p>
+          Let CommandAGI ask for your attention through this browser profile. Generic previews hide
+          all supplied text. Notification text is never stored by the extension, though your
+          operating system may retain notification history.
+        </p>
+        <label>
+          <input id="notifications-enabled" type="checkbox" />
+          Allow CommandAGI notifications
+        </label>
+        <label>
+          Preview
+          <select id="notification-preview">
+            <option value="generic">Generic — hide all supplied text</option>
+            <option value="title-only">Title only</option>
+            <option value="full">Full title and body</option>
+          </select>
+        </label>
+        <label>
+          <input id="notifications-sound" type="checkbox" />
+          Allow sound when a request explicitly asks for it
+        </label>
+        <button id="save-notifications" class="primary">Apply notification settings</button>
+        <div id="notification-status" role="status">Checking notification settings…</div>
+      </section>
+      <fieldset id="capabilities"></fieldset>
+      <div class="sites">
+        <label><input id="current-site" type="checkbox" /> Allow the current site after navigation</label><br />
+        <label><input id="all-sites" type="checkbox" /> Allow page access on all websites</label>
+      </div>
+      <div class="actions">
+        <button id="authorize" class="primary">Grant selected</button>
+        <button id="disconnect">Disconnect all</button>
+      </div>
+      <div class="actions">
+        <button id="share">Share current page…</button>
+      </div>
+      <div id="error" role="alert"></div>
+    </main>
+    <script src="capabilities.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

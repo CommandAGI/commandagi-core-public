@@ -1,0 +1,24 @@
+/** Types for world-authority.js (what of a physical world and the definitions it names only a person changes). */
+export function worldUnitsRefusal(path: string, before: unknown, after: unknown): string | null;
+export function channelLoosening(before: { id: string; [k: string]: unknown }, after: { [k: string]: unknown }): string[];
+export function definitionRefusal(path: string, before: unknown, after: unknown): string | null;
+export function namedByPhysical(worlds: readonly unknown[], address: string): boolean;
+export function scannedWorld(text: string, address: string): { address: string; units: { uid: string; deviceAddress: string }[] };
+export const IMPORTABLE_FILE: RegExp;
+export function importsOf(loader: { gatherImports(path: string, text: string, read: (path: string) => Promise<string>): Promise<unknown>; gatherPythonFiles(path: string, text: string, read: (path: string) => Promise<string>, limits: { files: number }): Promise<unknown> }, path: string, text: string, read: (path: string) => Promise<string | null>): Promise<Set<string>>;
+export function importedRefusal(file: string, importer: string, why: string): string;
+export const MEMBERS_FILE: RegExp;
+export const RUN_RECORD: RegExp;
+export const CONVERSATION_RECORDS: RegExp;
+export function conversationLinesRefusal(added: string, principal: string, speaksFor?: string | null): string | null;
+export function speakerOf(record: unknown): unknown;
+export function conversationSpeakers(added: string): { refusal: string | null; people: string[] };
+export const SETTINGS_LEVEL: RegExp;
+export function isAccountAuthorityPath(p: string): boolean;
+export function onlyGrows(path: string): boolean;
+export function holdsLines(path: string): boolean;
+export function addedLinesRefusal(path: string, run: Record<string, unknown> | null, added: string, options?: { midLine?: boolean; principal?: string; last?: string | null; dir?: string }): string | null;
+export function keepsGrowth(path: string): boolean;
+export function runChangeRefusal(folder: string, before: Record<string, unknown> | null, after: any, thread: string): string | null;
+export function streamChangeRefusal(before: Record<string, unknown> | null, after: any): string | null;
+export function accountAuthorityRefusal(p: string): string;

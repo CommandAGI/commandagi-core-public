@@ -1,0 +1,77 @@
+{
+  "operations": {
+    "create": {
+      "label": "Nova tarefa",
+      "description": "Uma tarefa é um documento `.task.tsx` em código (pasta padrão `Tasks/`), que é a fonte da verdade; o índice que as consultas leem é derivado dele. `assignees` são `user:<id>` ou `agent:<id>`: uma tarefa atribuída a um agente é um trabalho que pode ser executado. `parentId` a aninha como subtarefa (uma subtarefa é uma tarefa: os mesmos campos, o próprio arquivo). `projects` são os IDs de documentos de projeto; uma tarefa pode estar em vários.",
+      "params": {
+        "title": "Título",
+        "glyph": "Glifo",
+        "status": "Status",
+        "priority": "Prioridade",
+        "assignees": "Responsáveis",
+        "projects": "Projetos",
+        "blockedBy": "Bloqueada por",
+        "labels": "Rótulos",
+        "startAt": "Início",
+        "dueAt": "Vencimento",
+        "body": "Detalhes",
+        "threadId": "Conversa",
+        "parentId": "Subtarefa de",
+        "dir": "Pasta",
+        "taskKey": "Chave"
+      },
+      "values": {
+        "status": {
+          "todo": "A fazer",
+          "doing": "Em andamento",
+          "blocked": "Bloqueada",
+          "done": "Concluída",
+          "cancelled": "Cancelada"
+        },
+        "priority": {
+          "none": "Sem prioridade",
+          "low": "Baixa",
+          "medium": "Média",
+          "high": "Alta",
+          "urgent": "Urgente"
+        }
+      }
+    },
+    "update": {
+      "label": "Atualizar tarefa",
+      "description": "Altera uma tarefa (ou uma subtarefa: são a mesma coisa) pelo ID. Só mudam os campos que você passar; uma lista substitui a lista. Um status de done ou cancelled fecha a tarefa e registra `closedAt`; reabrir limpa esse campo. Uma gravação que perde uma disputa com outra edição é recusada (409 ou 412) e nunca mesclada: leia a tarefa de novo com task_get e tente outra vez."
+    },
+    "assign": {
+      "label": "Responsáveis",
+      "description": "Define quem é responsável pela tarefa aberta. A lista substitui a lista da tarefa.",
+      "params": {
+        "assignees": "Responsáveis"
+      }
+    },
+    "setProjects": {
+      "label": "Projetos",
+      "description": "Define os projetos em que a tarefa aberta está. A lista substitui a lista da tarefa.",
+      "params": {
+        "projects": "Projetos"
+      }
+    },
+    "setBlockedBy": {
+      "label": "Bloqueada por",
+      "description": "Define as tarefas que precisam terminar antes da tarefa aberta. A lista substitui a lista da tarefa.",
+      "params": {
+        "blockedBy": "Bloqueada por"
+      }
+    }
+  },
+  "errors": {
+    "changed": "A tarefa mudou desde que esta página a leu, então nada foi gravado. Recarregue e tente de novo.",
+    "unversioned": "Esta tarefa foi carregada sem versão, então não pode ser alterada com segurança. Recarregue a página primeiro.",
+    "notCreated": "A tarefa não foi criada.",
+    "notSaved": "A alteração não foi salva.",
+    "offline": "Nada foi gravado: talvez você esteja offline."
+  },
+  "picks": {
+    "agent": "Agente",
+    "notResolved": "Não resolvido"
+  }
+}

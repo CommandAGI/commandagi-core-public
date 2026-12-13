@@ -1,0 +1,8 @@
+*
+!scripts/hardware/requirements.txt
+!scripts/hardware/physics_run.py
+!scripts/hardware/wbc.py
+!scripts/hardware/walk.py
+!scripts/hardware/factory.py
+!scripts/hardware/physics_job.py
+!deployments/workloads/kernels/fea/jobs.py

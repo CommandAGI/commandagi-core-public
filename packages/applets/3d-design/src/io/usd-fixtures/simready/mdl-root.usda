@@ -1,0 +1,12 @@
+#usda 1.0
+(
+    defaultPrim = "MdlRoot"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "MdlRoot" (
+    prepend references = @./payloads/mdl-mesh.usda@</Geometries/mdl_panel>
+)
+{
+}

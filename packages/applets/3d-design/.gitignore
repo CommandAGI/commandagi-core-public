@@ -1,0 +1,7 @@
+node_modules
+dist
+*.tsbuildinfo
+.turbo
+
+# Trusted Blender launcher Python bytecode is generated locally, never source.
+eval/blender/__pycache__/

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="commandagi_screen_channel">Bildschirmfreigabe</string>
+  <string name="commandagi_screen_sharing">Ihr Bildschirm wird geteilt</string>
+</resources>

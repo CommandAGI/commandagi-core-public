@@ -1,0 +1,25 @@
+{
+  "name": "@commandagi/lenses",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "The lens scene compilers: each lens of the core lens registry (chord, flow, graph, matrix, radial, series, timeline, treemap) compiled to a Scene2D, so one description serves the browser, a headless thumbnail and an SVG export. React-free; the web app's chat `visualize` widget paints them.",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@commandagi/2d-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

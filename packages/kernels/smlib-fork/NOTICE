@@ -1,0 +1,25 @@
+CommandAGI's fork of the SMLib solid modeling kernel
+
+This package builds SMLib, its SM_API wrapper and smlibwasm's JavaScript module from:
+
+  USD BRep (SMLib, SM_API, SmPyLib)
+  Copyright (c) 2020-2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+  Licensed under the Apache License, Version 2.0 (LICENSE in this folder).
+  https://github.com/NVIDIA-Omniverse/usd-brep, commit 3fd5b9548d19aa8c12c29bc9637a96d42a06f8a5 (release 1.0.1)
+
+  smlibpy and smlibwasm (the build recipe and the JavaScript bindings)
+  Copyright (c) 2026 AWV Informatik AG. Licensed under the MIT License.
+  https://github.com/awv-informatik/smlibpy, commit 893fbe4275d158a959d612d29febaccbbf432587
+  Its three patched kernel files are for usd-brep 1.0.0 and are not compiled: 1.0.1 has those fixes.
+
+  Two changes to SmBrep.cpp and SmTopologyIntersector.cpp come from tangency-labs/smlib
+  Licensed under the Apache License, Version 2.0.
+  https://github.com/tangency-labs/smlib, commit 60b1c6a
+
+CommandAGI modified the USD BRep files named in patches/ (each patch adds a provenance header to the
+file it changes, and marks every change "CommandAGI fork"). The modifications are licensed under
+the Apache License, Version 2.0.
+
+No Open CASCADE Technology (OCCT) code is part of this fork or of its build: usd-brep's
+OCCT_BREP_IMPORT/EXPORT bridges are not compiled. OCCT runs beside the fork, as the reference, in a
+separate process (docs/research/cad-kernels.md § design (c)).

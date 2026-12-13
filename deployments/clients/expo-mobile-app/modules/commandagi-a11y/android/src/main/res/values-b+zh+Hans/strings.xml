@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="commandagi_a11y_label">CommandAGI 控制</string>
+  <string name="commandagi_a11y_description">让 CommandAGI 在限时的控制会话中只读取和控制你选择的应用。仅有 Android 权限不会启动会话。会话期间会显示一条持续通知，其中有“停止”，你也可以随时在这里撤销这项长期权限。</string>
+  <string name="commandagi_a11y_channel">CommandAGI 设备控制</string>
+  <string name="commandagi_a11y_channel_description">在 CommandAGI 可以读取或控制所选应用时显示</string>
+  <string name="commandagi_a11y_active">CommandAGI 控制已开启</string>
+  <string name="commandagi_a11y_active_text">所选应用可能会被读取或控制。点按“停止”结束会话。</string>
+  <string name="commandagi_a11y_stop">停止</string>
+</resources>

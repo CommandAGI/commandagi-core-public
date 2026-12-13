@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+/**
+ * The part of fpm (https://fpm.readthedocs.io) electron-builder uses for a .deb, over dpkg-deb: `fpm -s dir -t deb …
+ * src=dest …`. electron-builder's own fpm is an x86 (i386) build, which does not run on an arm64 host; with
+ * USE_SYSTEM_FPM=true (scripts/dist-linux.mjs sets it on such a host) electron-builder runs `fpm` from PATH, which is
+ * this file. It writes what fpm writes for a deb: the files at their destinations, DEBIAN/control (the package name
+ * lower-cased, as fpm does; Depends, Recommends, Installed-Size, Priority, Homepage, Vendor, Maintainer, Description),
+ * the after-install / after-remove scripts as postinst / postrm, and md5sums; compressed as asked (--deb-compression).
+ * Anything else fpm could be asked is refused by name rather than ignored.
+ */
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync, readFileSync, chmodSync, rmSync, statSync, readdirSync, lstatSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+const argv = process.argv.slice(2);
+const one = new Set(['-s', '-t', '--deb-compression', '--architecture', '--after-install', '--after-remove', '--description', '--version', '--package', '--name', '--maintainer', '--url', '--vendor', '--deb-priority', '--license', '--iteration']);
+const many = new Set(['-d', '--depends', '--deb-recommends']);
+const flags = new Set(['--force']);
+const opt = {}, lists = { depends: [], recommends: [] }, mappings = [];
+for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (flags.has(a)) continue;
+    if (one.has(a)) { opt[a] = argv[++i]; continue; }
+    if (many.has(a)) { (a === '--deb-recommends' ? lists.recommends : lists.depends).push(argv[++i]); continue; }
+    if (a.startsWith('-')) fail(`unsupported fpm option ${a} (this is scripts/fpm/fpm, which builds a deb only)`);
+    const eq = a.indexOf('=');
+    if (eq < 0) fail(`expected src=dest, got ${a}`);
+    mappings.push([a.slice(0, eq), a.slice(eq + 1)]);
+}
+if (opt['-s'] !== 'dir' || opt['-t'] !== 'deb') fail('only -s dir -t deb');
+for (const k of ['--name', '--version', '--package', '--architecture']) if (!opt[k]) fail(`${k} is required`);
+
+const root = mkdtempSync(path.join(tmpdir(), 'fpm-deb-'));
+try {
+    for (const [src, dest] of mappings) {
+        const to = path.join(root, dest);
+        mkdirSync(path.dirname(to), { recursive: true });
+        cpSync(src, to, { recursive: true, verbatimSymlinks: true });
+    }
+    const files = [];
+    const walk = dir => { for (const e of readdirSync(dir)) { const p = path.join(dir, e), s = lstatSync(p); if (s.isDirectory()) walk(p); else if (s.isFile()) files.push(p); } };
+    walk(root);
+    const sizeKb = Math.ceil(files.reduce((n, f) => n + statSync(f).size, 0) / 1024);
+    const md5 = files.map(f => `${createHash('md5').update(readFileSync(f)).digest('hex')}  ${path.relative(root, f)}`).join('\n') + '\n';
+    const meta = path.join(root, 'DEBIAN');
+    mkdirSync(meta, { mode: 0o755 });
+    writeFileSync(path.join(meta, 'md5sums'), md5);
+    for (const [flag, name] of [['--after-install', 'postinst'], ['--after-remove', 'postrm']]) {
+        if (!opt[flag]) continue;
+        writeFileSync(path.join(meta, name), readFileSync(opt[flag]));
+        chmodSync(path.join(meta, name), 0o755);
+    }
+    // Description: the first line is the summary; the rest are continuation lines (" ." for a blank one).
+    const lines = String(opt['--description'] ?? 'no description').split(/\r?\n/).map(l => l.trim());
+    while (lines.length && !lines[0]) lines.shift();
+    const [summary = 'no description', ...rest] = lines;
+    const control = [
+        `Package: ${opt['--name'].toLowerCase()}`,
+        `Version: ${opt['--version']}${opt['--iteration'] ? `-${opt['--iteration']}` : ''}`,
+        opt['--license'] ? `License: ${opt['--license']}` : null,
+        opt['--vendor'] ? `Vendor: ${opt['--vendor']}` : null,
+        `Architecture: ${opt['--architecture']}`,
+        `Maintainer: ${opt['--maintainer'] ?? 'unknown'}`,
+        `Installed-Size: ${sizeKb}`,
+        lists.depends.length ? `Depends: ${lists.depends.join(', ')}` : null,
+        lists.recommends.length ? `Recommends: ${lists.recommends.join(', ')}` : null,
+        'Section: default',
+        `Priority: ${opt['--deb-priority'] ?? 'optional'}`,
+        opt['--url'] ? `Homepage: ${opt['--url']}` : null,
+        `Description: ${summary}`,
+        ...rest.map(l => ` ${l || '.'}`)
+    ].filter(l => l !== null).join('\n') + '\n';
+    writeFileSync(path.join(meta, 'control'), control);
+    rmSync(opt['--package'], { force: true });
+    const z = { xz: 'xz', gz: 'gzip', gzip: 'gzip', bzip2: 'xz', zstd: 'zstd', none: 'none' }[opt['--deb-compression'] ?? 'xz'] ?? fail(`unsupported --deb-compression ${opt['--deb-compression']}`);
+    const r = spawnSync('dpkg-deb', ['--root-owner-group', `-Z${z}`, '--build', root, opt['--package']], { stdio: 'inherit' });
+    if (r.status !== 0) fail(`dpkg-deb exited ${r.status ?? r.signal}`);
+} finally {
+    rmSync(root, { recursive: true, force: true });
+}
+
+function fail(message) {
+    process.stderr.write(`fpm (scripts/fpm/fpm): ${message}\n`);
+    process.exit(1);
+}

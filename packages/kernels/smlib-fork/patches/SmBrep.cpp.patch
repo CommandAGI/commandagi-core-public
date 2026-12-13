@@ -1,0 +1,59 @@
+--- a/source/SMLib/src/SmBrep.cpp
++++ b/source/SMLib/src/SmBrep.cpp
+@@ -1,5 +1,14 @@
+ // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ // SPDX-License-Identifier: Apache-2.0
++//
++// CommandAGI fork of SMLib — provenance
++//   upstream:  NVIDIA-Omniverse/usd-brep 3fd5b95, source/SMLib/src/SmBrep.cpp
++//   licence:   Apache-2.0 (NVIDIA's notice above kept; this file was modified, section 4(b))
++//   change:    MakeEdgeInFaceWithVU leaves in place an inner loop sampled outside the new face's outer-loop box.
++//              From tangency-labs/smlib 60b1c6a (Apache-2.0). Every change is marked "CommandAGI fork".
++//   why:       cutting n holes from a plate did work in n^2 (docs/research/cad-kernels.md § 2026-11-18)
++//   agent run: 2026-11-18, smlib 1.0.1 and many-hole cut, Claude Code session
++//   fixtures:  geometry conformance: F58 a plate of 64 holes; F19 boolean identities
+ 
+ /*******************************************************************//**
+ * FILE NAME --- SmBrep.cpp
+@@ -13260,6 +13269,30 @@
+           pFace->GetLoops(sFaceLoops) ;
+           // SmLoop  * pFaceOuterLoop = sFaceLoops[0] ;
+ 
++          // CommandAGI fork: on a plane the region a loop bounds lies within the loop's box, so an inner loop
++          // sampled outside the box of pNewF's outer loop is not in pNewF and stays in pFace:
++          // without this every closed loop imprinted in a face classified each of its inner
++          // loops, n^2 work for a sheet of n holes. Only when every edge has a box.
++          SmExtent3d sNewFOuterBox ;
++          SmBoolean  bHaveNewFOuterBox = pFace->GetSurface()->IsKindOf(SmPlane_TYPE)
++                                      && pNewF->GetSurface()->IsKindOf(SmPlane_TYPE) ;
++          if (bHaveNewFOuterBox)
++            {
++              SmTArray<SmEdge*> sNewFOuterEdges ;
++              pNewF->GetOuterLoopEdges(sNewFOuterEdges) ;
++              bHaveNewFOuterBox = sNewFOuterEdges.GetSize() > 0 ;
++              for (ULONG e=0; bHaveNewFOuterBox && e<sNewFOuterEdges.GetSize(); e++)
++                {
++                  SmEdge     * pE = sNewFOuterEdges[e] ;
++                  SmExtent3d   sEdgeBox ;
++                  if (   pE->GetCurve() == NULL
++                      || pE->GetCurve()->CalculateBoundingBox(pE->GetInterval(), &sEdgeBox) != SM_SUCCESS)
++                    { bHaveNewFOuterBox = FALSE ; break ; }
++                  sEdgeBox.ExpandAbsolute(pE->GetTolerance()) ;
++                  sNewFOuterBox.Union(sEdgeBox, sNewFOuterBox) ;
++                }
++            }
++
+           // for every pFace->InnerLoop - move nested inner loops from pFace to pNewF as needed
+           for (ULONG i=1; i<sFaceLoops.GetSize();i++)
+             {
+@@ -13293,6 +13326,10 @@
+                   SER(pEdge->GetCurve()->EvaluatePoint(sIvl.Evaluate(0.34567),sTestPoint)) ;
+                 }
+ 
++              // CommandAGI fork: no move - TestPoint is outside pNewF->OuterLoop's box, even at the retry tolerance below
++              if (bHaveNewFOuterBox && !sNewFOuterBox.ContainsPoint3d(sTestPoint, dPointTol*100.0))
++                { continue ; }
++
+ #ifdef SM_DEBUG_CODE
+               // draw TestPoint(red), LoopBeingClassified(blue), pNewF(green)
+               if (bDebugMe)

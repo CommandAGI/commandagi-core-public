@@ -1,0 +1,18 @@
+{
+  "name": "@commandagi/app-trading",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The trading applet's agent tools: trade_venues, trade_order, trade_account, trade_cancel, trade_amend — orders at a venue (sim, Alpaca paper, Alpaca live) from a market file of the account's files, under a standing market grant and recorded in the file first (registered through @commandagi/apps-registry's APP_TOOLS; the I/O half is deployments/platform/cloudflare/api-worker/src/routes/mcp/trading.ts → routes/venue-orders.ts). The web page (/app/trading) was removed in favour of the workbench's market view; this package has no app row.",
+  "exports": {
+    "./tools": "./src/tools.ts",
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

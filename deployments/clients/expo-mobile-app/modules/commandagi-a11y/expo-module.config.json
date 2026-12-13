@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["com.commandagi.a11y.CommandagiA11yModule"]
+  }
+}

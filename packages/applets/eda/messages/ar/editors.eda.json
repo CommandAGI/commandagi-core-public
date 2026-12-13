@@ -1,0 +1,1635 @@
+{
+  "edaEditor": {
+    "source": {
+      "kicadSchematic": "مخطط KiCad",
+      "kicadPcb": "لوحة KiCad",
+      "kicadProject": "مشروع KiCad",
+      "kicad": "KiCad"
+    },
+    "loading": {
+      "file": "جارٍ تحميل {name}",
+      "editor": "جارٍ تحميل المحرر"
+    },
+    "error": {
+      "openFailed": "تعذّر الفتح: {message}",
+      "saveFailed": "تعذّر حفظ هذه الدائرة.",
+      "notCircuit": "{file} ليس دائرة. الدائرة هي مخطط في صورة كود (.sch.tsx) أو لوحة في صورة كود (.pcb.tsx). يُفتح ملف KiCad كعملية استيراد.",
+      "closedOrReadOnly": "هذه الدائرة مغلقة أو للقراءة فقط.",
+      "importNeedsFiles": "يُحفظ هذا الاستيراد كملفات بجانبه، ولا يمكن الكتابة في هذا المجلد.",
+      "notCode": "لا يمكن كتابة هذا الاستيراد كَكود: {reason}"
+    },
+    "dismiss": "تجاهل",
+    "menu": {
+      "import": "استيراد…",
+      "downloadCircuitFiles": "تنزيل كملفات دائرة",
+      "exportBoard": "تصدير اللوحة كملف .kicad_pcb",
+      "exportSchematic": "تصدير المخطط كملف .kicad_sch"
+    },
+    "info": {
+      "file": "الملف",
+      "parts": "القطع",
+      "nets": "الشبكات",
+      "board": "اللوحة",
+      "schematic": "المخطط",
+      "project": "المشروع",
+      "libraries": "المكتبات",
+      "editable": "قابل للتحرير",
+      "yes": "نعم",
+      "readOnly": "للقراءة فقط",
+      "importedFromKicad": "مستورد من KiCad",
+      "connectivityFrom": "الترابط مقروء من",
+      "disagreementsLabel": "تختلف اللوحة والمخطط في",
+      "disagreements": "{count, plural, one {# دبوس} other {# دبوس}}",
+      "carriedVerbatim": "منقول كما هو",
+      "droppedDerived": "يُعاد حسابه عند الفتح",
+      "droppedSummary": "{count, plural, one {# نتيجة تعبئة} other {# نتيجة تعبئة}}، مشتقة من المخطط الخارجي",
+      "carriedSummary": "{count, plural, one {# شكل} other {# شكل}} عبر {kinds, plural, one {# نوع} other {# نوع}}",
+      "attached": "مرفق"
+    },
+    "fab": {
+      "title": "التصنيع والرسم",
+      "description": "مخرجات التصنيع (Gerber RS-274X وExcellon للثقب وBOM وتحديد مواضع القطع وIPC-2581 وODB++ وثلاثي الأبعاد) ورسومات متجهة، تُولَّد في المتصفح من اللوحة وتُحفظ في Drive."
+    },
+    "export3d": {
+      "step": "Save the 3D model as STEP",
+      "obj": "Save the 3D model as OBJ",
+      "building": "جارٍ بناء {format}…",
+      "opened": "تم فتح {name}",
+      "saved": "تم حفظ {name} في Drive",
+      "failed": "فشل التصدير: {message}"
+    },
+    "code": {
+      "declared": "يُعرّف {file} القطع والشبكات واللوحة المعروضة هنا. يُكتب أي تعديل عليها في الملف.",
+      "source": "{file} هو مصدر هذا المخطط. يُكتب كل تعديل فيه.",
+      "boardSource": "{file} هو مصدر هذه اللوحة. يُكتب كل تعديل فيه.",
+      "notWritable": "لا يمكن الكتابة في {file} من هنا.",
+      "openTheCode": "فتح الكود"
+    },
+    "rightTabs": {
+      "details": "التفاصيل",
+      "changes": "التغييرات",
+      "bom": "BOM"
+    },
+    "leftPanels": {
+      "library": "المكتبة",
+      "libraryUnavailable": "المكتبة غير متاحة هنا."
+    }
+  },
+  "projectMeta": {
+    "circuit": "الدائرة",
+    "parts": "القطع",
+    "placed": "موضوعة",
+    "placedOf": "{placed} من {total}",
+    "nets": "الشبكات",
+    "libraries": "المكتبات",
+    "designRules": "قواعد التصميم",
+    "noMetadata": "لا توجد قواعد تصميم — هذه الدائرة لا تحمل ملف .kicad_pro.",
+    "minClearance": "أدنى مسافة",
+    "minTrackWidth": "أدنى عرض مسار",
+    "minViaDiameter": "أدنى قطر وصلة",
+    "minThroughHole": "أدنى ثقب عابر",
+    "netClasses": "{count, plural, one {فئة شبكات (#)} other {فئات شبكات (#)}}",
+    "colName": "الاسم",
+    "colClearance": "المسافة",
+    "colTrack": "المسار",
+    "colViaDiameter": "قطر الوصلة Ø",
+    "colViaDrill": "ثقب الوصلة",
+    "colNets": "الشبكات",
+    "textVariables": "متغيرات النص"
+  },
+  "componentLibrary": {
+    "title": "مكتبة المكونات",
+    "searchPlaceholder": "ابحث عن قطع أو أغلفة أو كلمات مفتاحية…",
+    "categories": {
+      "resistor": "مقاومة",
+      "capacitor": "مكثف",
+      "inductor": "ملف حثي",
+      "diode": "ثنائي",
+      "led": "LED",
+      "transistor": "ترانزستور",
+      "ic": "دائرة متكاملة",
+      "connector": "موصل",
+      "crystal": "بلورة",
+      "mechanical": "ميكانيكي"
+    },
+    "categoryFilterTitle": "تصفية: {category}",
+    "allTech": "الكل",
+    "padTechnologyLabel": "تقنية الوسادات",
+    "packageFamilyTitle": "عائلة الغلاف",
+    "allFamilies": "كل العائلات",
+    "pinsLabel": "أرجل",
+    "clear": "مسح",
+    "clearFiltersTitle": "مسح كل عوامل التصفية",
+    "resultCount": "{count, plural, one {# قطعة} other {# قطعة}} · اسحبها إلى اللوحة، أو انقر ثم انقر للوضع",
+    "noResults": "لا توجد قطع تطابق عوامل التصفية هذه.",
+    "itemTooltip": "{id}\n{category} · {tech} · {pinCount, plural, one {# دبوس} other {# دبوس}} · {family}",
+    "moreResults": "+{count} أخرى — ضيّق عوامل التصفية للتحديد."
+  },
+  "boardSetupPanel": {
+    "error": {
+      "invalidFiles": "ملفات إعداد اللوحة غير صالحة.",
+      "needsNets": "فئة الشبكة {name} لا تسمي أي شبكة. سمِّ شبكاتها، أو سمّها Default لتضم كل الشبكات الأخرى.",
+      "unavailableTitle": "إعداد اللوحة غير متاح"
+    },
+    "title": "إعداد اللوحة",
+    "thickness": {
+      "label": "سماكة اللوحة (mm)"
+    },
+    "copperLayers": "طبقات النحاس: {count}",
+    "fab": {
+      "title": "التصنيع",
+      "notStated": "غير محدد",
+      "house": "مصنع اللوحة",
+      "housePlaceholder": "JLCPCB",
+      "currency": "العملة",
+      "source": "مصدر العرض",
+      "sourcePlaceholder": "صفحة العرض واليوم الذي قُرئت فيه",
+      "date": "تاريخ العرض",
+      "leadTimeDays": "مدة التسليم (أيام)",
+      "prices": {
+        "title": "شرائح السعر",
+        "quantity": "الكمية",
+        "unitPrice": "سعر الوحدة",
+        "unitPriceHigh": "سعر الوحدة الأعلى",
+        "add": "+ إضافة شريحة سعر",
+        "remove": "حذف شريحة السعر"
+      },
+      "finish": "التشطيب",
+      "mask": "قناع اللحام",
+      "maskPlaceholder": "أخضر",
+      "silk": "طباعة الحرير",
+      "silkPlaceholder": "بيضاء",
+      "minTrack": "أدنى عرض مسار (mm)",
+      "minSpace": "أدنى تباعد (mm)",
+      "minDrill": "أدنى قطر ثقب (mm)",
+      "minAnnularRing": "أدنى حلقة محيطة (mm)",
+      "maxLayers": "أقصى عدد طبقات",
+      "thicknesses": "السماكات (mm)",
+      "assembly": {
+        "title": "التجميع",
+        "house": "مصنع التجميع",
+        "sides": "الأوجه",
+        "top": "العلوي",
+        "bottom": "السفلي"
+      },
+      "inspection": {
+        "title": "الفحص",
+        "electrical": "اختبار كهربائي",
+        "flyingProbe": "مسبار متحرك",
+        "fixture": "قالب اختبار",
+        "none": "لا شيء",
+        "procedure": "الإجراء",
+        "acceptance": "معيار القبول"
+      },
+      "compliance": {
+        "title": "المطابقة",
+        "rohs": "RoHS",
+        "reach": "REACH",
+        "eccn": "ECCN",
+        "compliant": "مطابق",
+        "exempt": "معفى",
+        "nonCompliant": "غير مطابق",
+        "svhc": "SVHC",
+        "unknown": "غير معروف"
+      },
+      "shipping": {
+        "title": "الشحن",
+        "hsCode": "رمز HS",
+        "origin": "بلد المنشأ",
+        "hazmat": "مواد خطرة",
+        "hazmatPlaceholder": "لا شيء"
+      },
+      "error": {
+        "number": "{field} يجب أن يكون رقمًا أكبر من صفر.",
+        "thicknesses": "السماكات أطوال بالمليمتر، مفصولة بفواصل.",
+        "price": "شريحة السعر {row} تحتاج كمية أكبر من صفر وسعر وحدة صفرًا أو أكثر.",
+        "house": "السعر يحتاج مصنع اللوحة: اذكر اسمه."
+      }
+    },
+    "netClasses": {
+      "title": "فئات الشبكات",
+      "columns": {
+        "nets": "الشبكات",
+        "name": "الاسم",
+        "clearance": "المسافة",
+        "trackWidth": "عرض المسار",
+        "viaDiameter": "قطر الوصلة Ø",
+        "viaDrill": "ثقب الوصلة",
+        "netsHint": "أسماء الشبكات، مفصولة بفواصل"
+      },
+      "empty": "لا توجد فئات شبكات. أضف فئة للبدء.",
+      "deleteRow": "إزالة فئة الشبكات",
+      "addClass": "+ إضافة فئة"
+    },
+    "save": {
+      "saving": "جارٍ الحفظ…",
+      "save": "حفظ",
+      "success": "تم حفظ إعداد اللوحة"
+    }
+  },
+  "importSheet": {
+    "title": "استيراد إلى المخطط",
+    "description": "اختر ملفاً من Drive وحوّله إلى مخطط KiCad. تُترجم مصادر tscircuit بصيغة <code>.tsx</code> في متصفحك إلى مخطط. تعرض القائمة الملفات التي يدعمها المستورد فقط.",
+    "listError": "تعذّر عرض الملفات: {error}",
+    "loading": "جارٍ تحميل ملفاتك…",
+    "empty": "لم يُعثر على ملفات قابلة للاستيراد. أنشئ ملف tscircuit بصيغة <code>.tsx</code> في Drive، ثم استورده هنا.",
+    "convertWith": "حوّل “{name}” باستخدام",
+    "importing": "جارٍ الاستيراد…",
+    "importFailed": "فشل الاستيراد: {error}",
+    "errors": {
+      "cannotReadFile": "تعذّرت قراءة الملف المحدد."
+    },
+    "importer": {
+      "tscircuit": "tscircuit (.tsx) ← مخطط"
+    },
+    "close": "إغلاق"
+  },
+  "plotPanel": {
+    "title": "رسم {kind}",
+    "plotButton": "رسم إلى SVG",
+    "plotting": "جارٍ الرسم…",
+    "description": "يحفظ ملف SVG متجهاً في Drive. يمكنك طباعة الملف إلى PDF من متصفحك."
+  },
+  "fabPanel": {
+    "title": "مخرجات التصنيع",
+    "source": "المصدر: <code>{stem}.kicad_pcb</code> — يُحفظ كل ناتج في Drive.",
+    "generating": "جارٍ التوليد…",
+    "validating": "جارٍ التحقق…",
+    "formats": {
+      "pdf": "PDF (اللوحة)",
+      "obj": "OBJ (ثلاثي الأبعاد)",
+      "step": "STEP (ثلاثي الأبعاد)",
+      "validate": "التحقق من المخرجات"
+    },
+    "validation": {
+      "label": "التحقق:",
+      "gerbersCount": "{count, plural, one {# ملف Gerber} other {# ملف Gerber}}",
+      "drillsCount": "{count, plural, one {# ثقب} other {# ثقب}}",
+      "errorsCount": "{count, plural, one {# خطأ} other {# خطأ}}",
+      "warningsCount": "{count, plural, one {# تحذير} other {# تحذير}}",
+      "severity": {
+        "error": "خطأ",
+        "warning": "تحذير"
+      }
+    },
+    "error": {
+      "prefix": "خطأ: {message}"
+    },
+    "saved": {
+      "summary": "{count, plural, one {تم حفظ # ملف في Drive:} other {تم حفظ # ملف في Drive:}}"
+    },
+    "table": {
+      "file": "الملف",
+      "size": "الحجم"
+    }
+  },
+  "simPanel": {
+    "title": "محاكاة SPICE",
+    "close": "إغلاق",
+    "run": {
+      "button": "تشغيل المحاكاة",
+      "running": "جارٍ التشغيل…",
+      "simulating": "جارٍ المحاكاة…"
+    },
+    "plot": {
+      "noData": "لا توجد نقاط بيانات منتهية للرسم."
+    },
+    "unavailable": {
+      "title": "المحاكاة غير متاحة",
+      "deckLabel": "ملف SPICE:"
+    },
+    "result": {
+      "noVectors": "نجحت المحاكاة لكنها لم تنتج متجهات إشارة للرسم.",
+      "opPointLabel": "نقطة التشغيل (قيم العقد)",
+      "noData": "نجحت المحاكاة لكنها لم تُرجع أي بيانات."
+    },
+    "log": {
+      "show": "إظهار سجل ngspice",
+      "hide": "إخفاء سجل ngspice",
+      "empty": "(لا يوجد خرج في السجل)"
+    },
+    "error": {
+      "unexpected": "خطأ غير متوقع: {message}"
+    }
+  },
+  "board3d": {
+    "theme": {
+      "label": "اللوحة",
+      "title": "قناع اللحام وتشطيب السطح",
+      "ariaLabel": "قناع لحام اللوحة وتشطيب سطحها"
+    },
+    "themes": {
+      "green-hasl": "أخضر · HASL",
+      "green-enig": "أخضر · ENIG",
+      "red-enig": "أحمر · ENIG",
+      "blue-hasl": "أزرق · HASL",
+      "black-enig": "أسود · ENIG",
+      "purple-enig": "بنفسجي · ENIG",
+      "white-hasl": "أبيض · HASL"
+    },
+    "status": {
+      "linked": "{count, plural, one {# مرتبط} other {# مرتبط}}",
+      "generated": "{count, plural, one {# مُولَّد} other {# مُولَّد}}",
+      "unsupported": "{count, plural, one {# غير مدعوم} other {# غير مدعوم}}"
+    },
+    "ghost": {
+      "label": "قطع شفافة",
+      "title": "ارسم القطع الموضوعة شفافة حتى يكون النحاس تحتها مقروءاً. تفضيل للعرض، ولا تتغير اللوحة."
+    },
+    "pcbMode": {
+      "title": "وضع PCB",
+      "counts": "{held} مثبتة · {bodies} أجسام تتبع · {mechanical} ميكانيكية",
+      "unmovable": "{count, plural, one {جسم مُولَّد واحد لا يستطيع تتبع مكونه} other {# أجسام مُولَّدة لا تستطيع تتبع مكوناتها}}",
+      "placement": {
+        "title": "الوضع",
+        "componentAriaLabel": "مكون مثبت على مستوى طبقة",
+        "u": "u (mm)",
+        "v": "v (mm)",
+        "rotation": "الدوران (°)"
+      },
+      "autoplace": {
+        "label": "الوضع التلقائي لهذه الطبقة",
+        "title": "تحسين كل مكون مثبت على مستوى هذه الطبقة، وكتابة النتيجة كمعاملات تزاوج، وحفظ اللوحة"
+      },
+      "status": {
+        "moved": "تم نقل {name}. حُفظت اللوحة وأُعيد إسقاطها",
+        "autoplaced": "{count, plural, one {أُعيد وضع # مكون} other {أُعيد وضع # مكوناً}}، بتحسن {percent}%",
+        "dragged": "تم سحب {name} إلى u {u} · v {v} — {points, plural, =0 {لم تُتبَع أي نقطة مثبتة على المسار} one {تم اتباع # نقطة مثبتة على المسار} other {تم اتباع # نقطة مثبتة على المسار}}"
+      },
+      "drag": {
+        "hint": "اسحب قطعة موضوعة في العرض ثلاثي الأبعاد لتحريكها على مستوى طبقتها ({count} يمكن سحبها)."
+      }
+    },
+    "thermal": {
+      "part": "حراري",
+      "off": "مغلق",
+      "supply": "Vin",
+      "output": "Vout",
+      "load": "mA"
+    }
+  },
+  "ratsnest": {
+    "refused": "تعذّر اشتقاق الشبكة المتشابكة:",
+    "noPads": "{footprint} لا يُسهم بأي وسادات:",
+    "unheld": "{component} غير مثبت على أي مستوى طبقة:",
+    "toRoute": "{count, plural, one {# اتصال ما زال يحتاج إلى توجيه} other {# اتصال ما زال يحتاج إلى توجيه}}",
+    "short": "يربط النحاس {pads} وسادة عبر شبكات المخطط {nets}، والمخطط لا يربط أياً منها.",
+    "unrealised": "{ref}.{pin} على {net} لا يحتوي على نحاس:",
+    "undeclared": "{count, plural, one {لا يعلن تثبيت واحد أي قطعة من المخطط} other {لا تعلن التثبيتات أي قطعة من المخطط}} ({ids}).",
+    "unbound": "{count, plural, one {قطعة نحاس واحدة لا تعلن أي ربط} other {# قطعة نحاس لا تعلن أي ربط}}، لذلك لا تحقق أي منها شبكة هنا. تحمل اللوحة المستوردة أرقام شبكات لا روابط.",
+    "unclaimed": "{count, plural, one {وسادة واحدة ليست على أي شبكة مخطط} other {# وسادة ليست على أي شبكة مخطط}}.",
+    "routed": "{count, plural, one {شبكة واحدة مُوجَّهة بالكامل} other {# شبكة مُوجَّهة بالكامل}}.",
+    "clean": "كل شبكة يعلنها المخطط مُنفَّذة في النحاس."
+  },
+  "bomPanel": {
+    "search": {
+      "placeholder": "تصفية BOM…"
+    },
+    "exportCsv": {
+      "title": "تصدير قائمة BOM البسيطة كملف CSV إلى Drive"
+    },
+    "count": "{lines, plural, one {# سطر} other {# سطر}} · {parts, plural, one {# قطعة} other {# قطعة}}",
+    "sources": {
+      "aria": "مصادر الكتالوج",
+      "includeTitle": "تضمين {name}",
+      "unconfiguredTitle": "{name} غير مُعدّ",
+      "status": {
+        "on": "مفعّل",
+        "off": "معطّل",
+        "setup": "إعداد"
+      }
+    },
+    "sourceStatus": {
+      "ok": "جيد",
+      "unconfigured": "غير مُعدّ",
+      "unknown": "غير معروف",
+      "error": "خطأ"
+    },
+    "catalogs": {
+      "disclosure": "الكتالوجات الخاصة",
+      "loading": "جارٍ تحميل الملفات…",
+      "empty": "أضف كتالوج CSV أو TSV أو JSON أو JSONL إلى مجلد Drive هذا.",
+      "preview": "معاينة",
+      "listError": "تعذّر عرض ملفات الكتالوج في مجلد هذا المشروع.",
+      "previewError": "تعذّرت قراءة {name} ككتالوج مكونات.",
+      "importSuccess": "{name} جاهز للتسعير.",
+      "importError": "تعذّر توحيد هذا الكتالوج."
+    },
+    "import": {
+      "rowSummary": "{rows, plural, one {# صف} other {# صف}} · {mpns, plural, one {# MPN} other {# MPN}} · {offers, plural, one {# عرض} other {# عرض}}",
+      "mappingKept": "محفوظ كسمة",
+      "cancel": "إلغاء",
+      "importButton": "استيراد الكتالوج",
+      "importing": "جارٍ الاستيراد…"
+    },
+    "policy": {
+      "disclosure": "سياسة التسعير",
+      "builds": "الإنتاج",
+      "preferred": "المفضّل",
+      "lowestCost": "أقل تكلفة مُسلّمة",
+      "maxLeadDays": "أقصى مدة توريد بالأيام",
+      "anyPlaceholder": "أي",
+      "authorizedOnly": "العروض المعتمدة فقط",
+      "bindingOnly": "العروض التي يلتزم بها أحد فقط",
+      "note": "USD · قد يكلّف الموردون المفضّلون حتى 5% أكثر."
+    },
+    "quote": {
+      "button": "{count, plural, one {تسعير # إنتاج} other {تسعير # إنتاج}}",
+      "quoting": "جارٍ التسعير…",
+      "resolved": "{resolved}/{total} تم حلها",
+      "noTotal": "لا يوجد إجمالي",
+      "noOffers": "لم يُعثر على عروض شراء متاحة. تحقق من الوصول إلى المصادر وهويات القطع.",
+      "failed": "تعذّر تسعير هذه القائمة. جرّب مصادر أقل، أو تحقق من الوصول إلى الكتالوج."
+    },
+    "list": {
+      "empty": "لا توجد مكونات موضوعة.",
+      "noMatch": "لا توجد أسطر مطابقة.",
+      "identityButton": "الهوية",
+      "addIdentityButton": "إضافة هوية",
+      "suppliersButton": "الموردون",
+      "addSuppliersButton": "إضافة موردين",
+      "ipnValue": "IPN {ipn}",
+      "orderSummary": "{currency} {price} · طلب {qty}",
+      "offerAria": "عرض لـ {refs}",
+      "unresolvedPrefix": "غير محلول · {reason}"
+    },
+    "identityForm": {
+      "ipnLabel": "IPN",
+      "ipnPlaceholder": "رقم قطعة الفريق الثابت",
+      "manufacturerLabel": "الشركة المصنّعة",
+      "mpnLabel": "MPN",
+      "cancel": "إلغاء",
+      "save": "حفظ الهوية"
+    },
+    "save": {
+      "bom": "حفظ BOM",
+      "lock": "حفظ القفل",
+      "success": "تم حفظ {name} في Drive."
+    }
+  },
+  "pcbPreview": {
+    "error": "تعذّر عرض اللوحة",
+    "loading": "جارٍ تحميل اللوحة…"
+  },
+  "schPreview": {
+    "error": "تعذّر عرض المخطط",
+    "loading": "جارٍ تحميل المخطط…"
+  },
+  "schEditor": {
+    "loading": "جارٍ تحميل المخطط…",
+    "loadError": "تعذّر تحميل المخطط: {message}",
+    "empty": {
+      "title": "لا يوجد ملف مخطط",
+      "body": "لا يوجد مخطط لـ <strong>{name}</strong> بعد. يمكنك بدء مخطط فارغ والبدء في الرسم.",
+      "create": "إنشاء مخطط جديد"
+    },
+    "toolbar": {
+      "groups": {
+        "tools": "الأدوات",
+        "view": "العرض",
+        "checks": "الفحوص"
+      },
+      "placeSymbolPlaceholder": "— اختر رمزاً —",
+      "fit": {
+        "title": "ملاءمة للعرض"
+      },
+      "undo": "تراجع",
+      "redo": "إعادة",
+      "annotate": {
+        "title": "تعيين مراجع للرموز غير المرقمة",
+        "label": "ترقيم"
+      },
+      "erc": {
+        "title": "فحص القواعد الكهربائية",
+        "label": "ERC"
+      },
+      "spice": {
+        "title": "تصدير ملف ngspice ‏.cir من قائمة شبكات المخطط",
+        "label": "SPICE"
+      },
+      "sim": {
+        "title": "تشغيل محاكاة ngspice داخل المتصفح",
+        "label": "محاكاة"
+      }
+    },
+    "hints": {
+      "select": "نقرة = تحديد · سحب الرمز = نقل · R = تدوير · Del = حذف · عجلة التمرير = تكبير",
+      "wire": "نقرة = إضافة نقطة · نقرتان/Esc = إنهاء",
+      "junction": "نقرة = وضع نقطة وصل",
+      "label": "نقرة = وضع تسمية",
+      "power": "اختر شبكة · نقرة = وضع رمز الطاقة",
+      "delete": "نقرة على عنصر = حذفه",
+      "symbol": "اختر رمزاً · نقرة = وضع"
+    },
+    "sheet": {
+      "unnamed": "(بلا اسم)",
+      "placeholder": "(ورقة)",
+      "noFile": "(لا يوجد ملف)",
+      "toast": "الورقة \"{name}\" ← {file}"
+    },
+    "toast": {
+      "readOnly": "للقراءة فقط — لا يمكن الحفظ.",
+      "saved": "تم الحفظ.",
+      "saveError": "خطأ في الحفظ: {message}",
+      "annotated": "{count, plural, one {تم ترقيم # رمز.} other {تم ترقيم # رمز.}}",
+      "resolveFailed": "تعذّر حل {ref}",
+      "placed": "تمت إضافة {name} — انقر للوضع",
+      "addFailed": "فشلت الإضافة: {message}",
+      "readSymbolFailed": "تعذّرت قراءة الرمز {name}",
+      "labelEmpty": "اكتب التسمية في شريط الخيارات أولاً."
+    },
+    "panel": {
+      "symbolLibrary": "مكتبة الرموز",
+      "properties": "الخصائص",
+      "nothingSelected": "لا شيء محدد.",
+      "selected": "تم تحديد {kind}.",
+      "kinds": {
+        "wire": "سلك",
+        "label": "تسمية",
+        "junction": "نقطة وصل"
+      },
+      "delete": "حذف",
+      "netlist": {
+        "title": "قائمة الشبكات",
+        "nets": "الشبكات: {count}",
+        "components": "المكونات: {count}"
+      },
+      "spice": {
+        "title": "ملف SPICE ‏(.cir)",
+        "warnings": "{count, plural, one {تحذير #:} other {تحذير #:}} {list}",
+        "note": "حُفظ كملف .cir في Drive. شغّله بـ ngspice (محلياً) أو بمحرك wasm داخل المتصفح أدناه."
+      },
+      "erc": {
+        "title": "ERC ({count})",
+        "filter": {
+          "all": "الكل {count}",
+          "error": "أخطاء {count}",
+          "warning": "تحذيرات {count}"
+        },
+        "none": "لا توجد مخالفات.",
+        "severity": {
+          "error": "خطأ",
+          "warning": "تحذير"
+        }
+      }
+    },
+    "properties": {
+      "reference": "المرجع",
+      "value": "القيمة",
+      "bomIdentity": "هوية قائمة المواد",
+      "ipnLabel": "القطعة الداخلية (IPN)",
+      "ipnPlaceholder": "رقم قطعة ثابت للفريق",
+      "manufacturerLabel": "الشركة المصنّعة",
+      "mpnLabel": "رقم القطعة لدى المصنّع (MPN)",
+      "drawLabel": "Draw",
+      "rotate": "تدوير 90°",
+      "suppliers": "الموردون",
+      "supplier": "المورّد",
+      "supplierSku": "رقم القطعة لديهم",
+      "supplierCurrency": "العملة",
+      "supplierMoq": "الحد الأدنى للطلب",
+      "supplierMultiple": "مضاعف الطلب",
+      "supplierLeadTime": "مهلة التوريد (أيام)",
+      "supplierStock": "المخزون",
+      "supplierPreorder": "Can pre-order now",
+      "supplierPool": "Shares stock with (pool)",
+      "supplierVia": "Bought through (supplier file)",
+      "supplierSource": "مصدر السعر",
+      "supplierDate": "تاريخ قراءة السعر",
+      "supplierLink": "رابط",
+      "supplierPriceBreaks": "شرائح السعر",
+      "price_quantity": "ابتداءً من الكمية",
+      "price_unitPrice": "سعر الوحدة",
+      "price_unitPriceHigh": "سعر الوحدة الأعلى",
+      "priceBreakAdd": "إضافة شريحة سعر",
+      "priceBreakRemove": "إزالة شريحة السعر",
+      "supplierAdd": "إضافة مورّد",
+      "supplierRemove": "إزالة المورّد",
+      "supplierNone": "لا يوجد مورّد بعد: فحص التوريد يسمّي هذه القطعة.",
+      "supplierUnreadable": "شروط المورّد لهذه القطعة ليست JSON. عدّلها في الشيفرة.",
+      "supplierSameName": "مورّدان بالاسم نفسه.",
+      "supplierBadCurrency": "العملة ثلاثة أحرف كبيرة: USD.",
+      "supplierBadDate": "التاريخ بصيغة YYYY-MM-DD.",
+      "supplierBadNumber": "شريحة السعر تأخذ كمية صحيحة من 1 وسعرًا من 0؛ سعرها الأعلى ليس أقل من الأدنى.",
+      "supplierLeadTimeHigh": "Lead time, high (days)",
+      "supplierSamplesDays": "Samples (days)",
+      "supplierTooling": "Tooling (a cost, or unknown)",
+      "supplierFile": "Supplier file",
+      "supplierService": "Bought through (service)",
+      "supplierKind": "Offer",
+      "kind_stock": "Stock",
+      "kind_quote": "Quote",
+      "kind_listing": "Listing",
+      "kind_broker": "Broker lot",
+      "supplierConfidence": "Can be bought at",
+      "confidence_default": "As its kind says",
+      "confidence_firm": "Firm",
+      "confidence_indication": "An indication",
+      "supplierBadTooling": "Tooling is a cost from 0, or the word unknown.",
+      "alternates": "Alternates",
+      "need": "Need per order",
+      "need_spares": "Spares per order",
+      "need_attrition": "Attrition (rate)",
+      "need_attritionMin": "Attrition, at least",
+      "need_multiple": "Round up to a multiple of",
+      "alternate": "Alternate",
+      "alternateAdd": "Add alternate",
+      "alternateRemove": "Remove alternate",
+      "alternate_manufacturer": "Manufacturer",
+      "alternate_mpn": "Manufacturer part (MPN)",
+      "alternate_note": "Note",
+      "alternate_datasheet": "Datasheet",
+      "alternate_approved": "Approved",
+      "alternate_differences": "Differences, one a line",
+      "alternate_differencesHint": "rated stroke 1.5 mm, not 2.0 mm",
+      "alternateOffers": "{count, plural, one {# offer} other {# offers}} in the code"
+    }
+  },
+  "schSymbolLibrary": {
+    "searchPlaceholder": "ابحث في الرموز…",
+    "categories": {
+      "passive": "سلبية",
+      "semiconductor": "شبه موصل",
+      "ic": "دارة متكاملة",
+      "power": "طاقة",
+      "connector": "موصل",
+      "other": "أخرى"
+    },
+    "count": "{count} في المستند · انقر للوضع",
+    "countWithLibraries": "{count} في المستند · {libCount} في المكتبات · انقر للوضع",
+    "libGroup": "المكتبات (إضافة عند الوضع)",
+    "powerBadge": "طاقة",
+    "pinBadge": "{count}ط",
+    "noMatch": "لا توجد رموز مطابقة."
+  },
+  "pcbEditor": {
+    "loading": "جارٍ تحليل لوحة الدوائر…",
+    "loadError": "تعذّر تحميل لوحة الدوائر: {message}",
+    "toolbar": {
+      "groups": {
+        "tools": "الأدوات",
+        "view": "العرض",
+        "board": "اللوحة",
+        "edit": "تحرير",
+        "checks": "الفحوص",
+        "output": "المخرجات"
+      },
+      "fit": {
+        "title": "ملاءمة للعرض"
+      },
+      "zoomIn": {
+        "title": "تكبير"
+      },
+      "zoomOut": {
+        "title": "تصغير"
+      },
+      "undo": {
+        "label": "تراجع",
+        "withLabel": "تراجع: {label}"
+      },
+      "redo": {
+        "label": "إعادة"
+      },
+      "updateFromSch": {
+        "title": "ضع أجزاء المخطط غير الموضوعة مع أنماط تركيبها من المكتبة"
+      },
+      "findPlaceholder": "ابحث عن مرجع…",
+      "ruleWidth": "فئة {rule}: {width} مم",
+      "ruleWidthTitle": "ترسم فئة الشبكة {rule} الشبكة {net} بعرض {width} مم، وهو أعرض من العرض المختار"
+    },
+    "panel": {
+      "layers": "الطبقات",
+      "stackup": {
+        "title": "عدد طبقات النحاس في تكديس اللوحة",
+        "label": "طبقات النحاس"
+      },
+      "objectRows": {
+        "footprints": "أنماط التركيب / الوسادات",
+        "zoneFills": "تعبئات المناطق",
+        "text": "النص",
+        "ratsnest": "خيوط الربط الوهمية (Ratsnest)"
+      },
+      "placingHint": "جارٍ وضع <accent>{id}</accent> — انقر على اللوحة (أو اسحب من المكتبة)",
+      "placementOptimizer": {
+        "title": "قيود التخطيط",
+        "convictionLabel": "قناعة {ref}",
+        "convictionTitle": "مدى تمسّكك بموضع نمط التركيب هذا: 0 = حر، 1 = مثبّت",
+        "netClass": {
+          "normal": "عادية",
+          "noisy": "مشوشة",
+          "sensitive": "حساسة"
+        },
+        "criticalityLabel": "الأهمية",
+        "criticalityTitle": "أهمية الشبكة — كلما زادت، قصّرها المُوضِع والموجّه أولاً",
+        "currentLabel": "التيار (A)",
+        "currentTitle": "تيار الإشارة (A) — قوة المصدر المغناطيسي لحد التداخل الكهرومغناطيسي",
+        "counts": "شبكات مصنّفة {nets} · أجزاء محجوزة {pinned}",
+        "countsTitle": "الشبكات المصنّفة مشوشة أو حساسة، والأجزاء ذات القناعة. كل منها قيد في ملف اللوحة.",
+        "netEdit": "فئة الشبكة {net}",
+        "convictionEdit": "قناعة {ref}"
+      },
+      "bom": {
+        "title": "قائمة المواد"
+      },
+      "drc": {
+        "title": "فحص قواعد التصميم ({count})",
+        "filter": {
+          "all": "الكل {count}",
+          "error": "أخطاء {count}",
+          "warning": "تحذيرات {count}"
+        },
+        "none": "لا توجد انتهاكات.",
+        "noneAtSeverity": "لا توجد انتهاكات بهذه الدرجة.",
+        "accepted": "مقبول من {id}",
+        "severity": {
+          "error": "خطأ",
+          "warning": "تحذير"
+        }
+      },
+      "selection": {
+        "title": "التحديد",
+        "nothingSelected": "لا يوجد تحديد",
+        "rotate90": "تدوير 90",
+        "flip": "قلب",
+        "delete": "حذف",
+        "pad": {
+          "number": "وسادة {number}",
+          "netLabel": "الشبكة",
+          "noNet": "(بلا شبكة)",
+          "netAria": "شبكة الوسادة"
+        },
+        "track": {
+          "title": "مسار",
+          "rule": "Routing rule",
+          "rules": {
+            "45": "Route at 45°",
+            "90": "Route at 90°",
+            "any": "Route at any angle"
+          }
+        },
+        "via": {
+          "title": "ثقب توصيل (Via)"
+        },
+        "fields": {
+          "library": "المكتبة",
+          "layer": "الطبقة",
+          "rotation": "الدوران",
+          "position": "الموضع",
+          "shape": "الوسادة",
+          "layers": "الطبقات",
+          "netLength": "طول الشبكة"
+        }
+      },
+      "board": {
+        "title": "اللوحة",
+        "stats": {
+          "footprints": "أنماط التركيب",
+          "pads": "الوسادات",
+          "tracks": "المسارات",
+          "arcs": "الأقواس",
+          "vias": "ثقوب التوصيل",
+          "zones": "المناطق",
+          "nets": "الشبكات",
+          "trackLength": "طول المسارات",
+          "thickness": "السُمك",
+          "size": "الحجم"
+        }
+      },
+      "nets": {
+        "title": "الشبكات ({count})",
+        "filterPlaceholder": "صفِّ الشبكات…"
+      }
+    },
+    "hints": {
+      "select": "نقرة = تحديد · سحب على فراغ = تحديد بالإطار · Shift + نقرة = تحديد متعدد · سحب نمط التركيب = نقل · سحب بالزر الأوسط = تحريك · عجلة = تكبير",
+      "track": "نقرة = تثبيت الأضلاع · / = الزاوية · مسافة = قلب الزاوية · Backspace = تراجع عن الضلع · Esc / النقر الأيمن / النقر المزدوج = إنهاء",
+      "via": "نقرة = وضع ثقب توصيل",
+      "line": "انقر نقطتين لرسم خط على {layer} · Esc = إنهاء",
+      "text": "انقر لوضع نص على {layer}",
+      "delete": "نقرة = حذف العنصر",
+      "footprint": "اختر نمط تركيب من المكتبة ← انقر على اللوحة للوضع",
+      "zone": "نقرة = زاوية للمنطقة على {layer} · زاوية على وسادة من شبكتها · Enter / نقرة مزدوجة / الزاوية الأولى = إغلاق · Backspace = تراجع عن زاوية · Esc = إلغاء"
+    },
+    "measure": {
+      "info": "المسافة {d} مم · dx {dx} · dy {dy} مم",
+      "clickEndPoint": " · انقر نقطة النهاية"
+    },
+    "routeTooltip": {
+      "main": "الطول {len} مم · {ang}° · {angleMode} · {width} مم",
+      "angleMode": {
+        "45": "45°",
+        "90": "90°",
+        "free": "أي زاوية",
+        "arc": "زاوية قوسية"
+      },
+      "snap": " · محاذاة"
+    },
+    "toast": {
+      "shoveConflict": "الدفع: في المسار تعارضات لم تُحل",
+      "shoveFailed": "فشل الدفع: {message}",
+      "footprintLoading": "نمط التركيب ما زال يُحمَّل — حاول مرة أخرى",
+      "placeFailed": "فشل الوضع: {message}",
+      "routeIncomplete": "تم توجيه {routed, plural, one {شبكة واحدة} other {# شبكات}}. لم يُوجَّه ({count}): {connections}",
+      "diffPairRouted": "تم توجيه الزوج التفاضلي {net1} / {net2}",
+      "tuned": "الطول {oldLen} ← {newLen} مم",
+      "footprintNotFound": "لا يوجد نمط تركيب يطابق \"{query}\"",
+      "updateFromSchSummary": "تم وضع {added}",
+      "updateFromSchUnresolved": "، {count} غير محلولة",
+      "updateFromSch": "التحديث من المخطط: {summary}",
+      "updateFromSchFailed": "فشل التحديث من المخطط: {message}",
+      "readOnly": "للقراءة فقط — لا يمكن الحفظ",
+      "saved": "تم الحفظ",
+      "saveFailed": "فشل الحفظ: {message}",
+      "drcResult": "فحص قواعد التصميم: {count, plural, one {انتهاك واحد} other {# انتهاكات}}",
+      "zonesFilled": "تمت تعبئة {count, plural, one {منطقة واحدة} other {# مناطق}}: {area} مم² من النحاس",
+      "laidOut": "تم التخطيط: وُجّهت كل الشبكات، {drc, plural, one {خطأ DRC واحد} other {# أخطاء DRC}}، النتيجة {score}",
+      "layoutIncomplete": "تم التخطيط مع {count, plural, one {وصلة واحدة} other {# وصلات}} غير موجّهة",
+      "layoutScored": "نتيجة التخطيط {total} · {failing, plural, =0 {تنجح كل الفحوص} one {فحص واحد يفشل} other {# فحوص تفشل}}",
+      "layoutChecked": "{failing, plural, =0 {تنجح كل فحوص التخطيط} one {فحص تخطيط واحد يفشل} other {# فحوص تخطيط تفشل}}",
+      "netsRouted": "تم توجيه {routed, plural, one {شبكة واحدة} other {# شبكات}}، وتبقى {left, plural, one {وصلة واحدة} other {# وصلات}}",
+      "groupPlaced": "تم وضع {count, plural, one {قطعة واحدة} other {# قطع}}",
+      "rippedUp": "تمت إزالة {count, plural, one {قطعة واحدة} other {# قطع}} من النحاس",
+      "constrained": "كُتب القيد في اللوحة",
+      "bomCsvSaved": "حُفظ ملف CSV لقائمة المواد في Drive الخاص بك",
+      "bomIdentityUpdated": "تم تحديث هوية قائمة المواد لـ {refs}",
+      "bomOffersUpdated": "تم تحديث عروض قائمة المواد لـ {refs}",
+      "trackTouchesNothing": "ابدأ المسار أو أنهِه على وسادة أو ثقب توصيل أو مسار. في لوحة يملك مخططها الشبكات، لا يكون للنحاس الذي لا يلامس شيئاً أي شبكة.",
+      "textEmpty": "اكتب النص في شريط الخيارات أولاً.",
+      "filesWritten": "{count, plural, one {كُتب {name}.} other {كُتبت # ملفات.}}",
+      "writeFailed": "تعذّرت كتابة الملفات: {message}",
+      "zoneAdded": "منطقة على {layer}، الشبكة {net}. تعبئة المناطق تنشئ نحاسها.",
+      "zoneTouchesNothing": "لا تقع أي زاوية من المنطقة على وسادة أو ثقب توصيل أو مسار من {net}. في لوحة يملك مخططها الشبكات، تأخذ المنطقة شبكتها مما تقع عليه زواياها.",
+      "libraryDropOnPart": "أفلت {name} على قطعة من اللوحة، أو اختر قطعة أولاً.",
+      "libraryUnread": "تعذّرت قراءة {ref}."
+    },
+    "statusBar": {
+      "x": "X {value}",
+      "y": "Y {value} مم",
+      "grid": "الشبكة {value} مم",
+      "tool": "الأداة: {tool}",
+      "selectedCount": "{count, plural, one {# محدد} other {# محددة}}"
+    }
+  },
+  "pcbLayerList": {
+    "title": "الطبقات",
+    "noStack": "هذه اللوحة لا تذكر مقطعاً عرضياً، لذلك لا توجد لها مستويات طبقات. املأ إعداد اللوحة ← التكديس الفيزيائي فتتبع المستويات ووسوم الطبقات.",
+    "offset": "{mm} مم",
+    "noOffset": "الارتفاع غير مذكور",
+    "members": "{count, plural, one {جسم واحد} other {# أجسام}}",
+    "show": "إظهار {layer}",
+    "hide": "إخفاء {layer}"
+  },
+  "sheetView": {
+    "aria": "ورقة المخطط، {nets} شبكة",
+    "nets": "{count, plural, one {شبكة واحدة} other {# شبكات}}",
+    "dangling": "{node} مرتبط بشيء لم يعد موجوداً:",
+    "fit": "ملاءمة للعرض",
+    "undo": "تراجع",
+    "redo": "إعادة",
+    "remove": "حذف",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…",
+    "readOnly": "للقراءة فقط: التحديد والتحريك والتكبير.",
+    "unsaved": "تغييرات غير محفوظة",
+    "saved": "لا توجد تغييرات غير محفوظة",
+    "wireStart": "انقر طرفاً أو نقطة وصل للبدء.",
+    "wireEnd": "انقر طرف النهاية أو نقطة الوصل. Esc للإلغاء.",
+    "choosePart": "اختر قطعة…",
+    "selected": "المحدد: {node}",
+    "placeholder": "المربعات المتقطعة عناصر نائبة مشتقة من الأطراف، وليست رسومات من المكتبة.",
+    "component": "المكوّن",
+    "addComponent": "أضف مكوّناً",
+    "idealHint": "أجزاء محاكاة مثالية. عيّن نمط تركيب قبل وضعها على اللوحة.",
+    "ideal": {
+      "R": "مقاومة",
+      "C": "مكثف",
+      "L": "ملف حثّي",
+      "V": "مصدر جهد مستمر",
+      "I": "مصدر تيار مستمر",
+      "GND": "أرضي"
+    },
+    "value": "القيمة",
+    "applyValue": "طبّق القيمة",
+    "rotate": "تدوير 90°",
+    "mirrorX": "انعكاس من اليسار إلى اليمين",
+    "mirrorY": "انعكاس من الأعلى إلى الأسفل",
+    "ercPass": "ERC: لا توجد انتهاكات لقواعد الكهرباء.",
+    "accepted": "مقبول ({id}): {message}",
+    "skipped": "لم يُشغَّل ({id}): {reason}",
+    "refused": "رفض قبول {id}: {reason}",
+    "logisticsCost": "تكلفة الوحدة عند {quantity}: {total}{unpriced, plural, =0 {} one { (قطعة واحدة بلا سعر)} other { (# قطع بلا سعر)}}",
+    "logisticsLead": "أطول مدة توريد: {days} يوماً ({line})",
+    "logisticsLeadUnknown": "مدة التوريد غير معروفة",
+    "boardPlacement": "ضع على اللوحة",
+    "backToSheet": "العودة إلى المخطط",
+    "placementHint": "اختر قطعة ونمط تركيب، ثم انقر اللوحة. كرّر لنقلها. عند وضع كل القطع، افتح لوحة الدوائر لتوجيه النحاس وتشغيل فحص قواعد التصميم.",
+    "footprintHint": "هذه أنماط وسادات عامة. تحقّق من أبعاد الوسادات مقابل القطع المختارة وعملية التصنيع.",
+    "groups": {
+      "board": "اللوحة",
+      "tools": "الأدوات",
+      "edit": "تحرير"
+    },
+    "parts": "القطع",
+    "check": "فحص",
+    "place": "ضع القطع",
+    "placementHintShort": "انقر اللوحة لوضع القطعة. ثم وجّهها في لوحة الدوائر.",
+    "codePart": "قطعة برمجية: ملف في Drive يصرّح بالقطع، بمساره من هذه الدائرة",
+    "codePartShort": "قطعة برمجية",
+    "codePartTitle": "تشغّل القطعة البرمجية ملفاً يصرّح بقطع؛ أي تعديل على ما يصرّح به يُكتب في ذلك الملف",
+    "addCodePart": "أضف قطعة برمجية",
+    "createBoardHint": "أنشئ اللوحة أولاً: إنشاء لوحة، في صف الأدوات.",
+    "noFootprint": "لا يوجد نمط تركيب بعد",
+    "libraryNoSymbol": "لا يحتوي {name} على أي رمز.",
+    "libraryCodeElsewhere": "{ref} على محرك آخر. جزء الشيفرة ملف في مجلد هذه الدارة أو تحته.",
+    "libraryNotTaken": "لا تقبل الورقة {name}.",
+    "pinoutVerified": "Pinout verified",
+    "footprintVerified": "Footprint verified",
+    "verifiedHint": "memory, datasheet <url> p. <page>, <YYYY-MM-DD>, or measured <YYYY-MM-DD>",
+    "applyVerified": "Apply verification",
+    "partNumber": "Part number",
+    "manufacturer": "Manufacturer",
+    "mpn": "MPN",
+    "rating": "Rating",
+    "attrs": "Attributes",
+    "applyField": "Set field",
+    "removeAttr": "Remove attribute",
+    "attrName": "Attribute name",
+    "attrValue": "Value",
+    "addAttr": "Add attribute"
+  },
+  "thermal": {
+    "refused": "تعذّر إنتاج التراكب الحراري:",
+    "range": "{min} – {max} K",
+    "applied": "تم تطبيق {watts} واط",
+    "unplaced": "{ref} يبدد {watts} واط وليس موضوعاً على هذه اللوحة، لذلك الحقل ناقص بهذا المقدار.",
+    "trust": {
+      "trusted": "موثوق",
+      "degraded": "متدهور",
+      "unreliable": "غير موثوق"
+    },
+    "clause": "بند الشرط المسبق: {clause}",
+    "method": {
+      "planar-extraction": "استخلاص مستوٍ (صيغة مغلقة)",
+      "field": "حل حقل ثلاثي الأبعاد",
+      "refused": "مرفوض"
+    }
+  },
+  "sheetLibrary": {
+    "title": "مكتبات المكوّنات",
+    "file": "ملف مكتبة الرموز",
+    "symbol": "رمز المكتبة",
+    "style": "نمط جسم الرمز",
+    "add": "أضف مكوّناً من المكتبة",
+    "footprintFile": "ملف مكتبة أنماط التركيب",
+    "footprintExists": "يوجد {path} مختلف بجوار هذه الدائرة بالفعل؛ أعد تسمية أحدهما.",
+    "deleteComponent": "احذف المكوّن والنحاس المرتبط به",
+    "fileShort": "مكتبة الرموز",
+    "footprintFileShort": "مكتبة أنماط التركيب",
+    "drive": "مكتبة رموز في Drive، بمسارها من هذه الدائرة",
+    "driveShort": "مسار المكتبة",
+    "driveTitle": "مكتبة في Drive: القطعة المضافة منها تذكر المكتبة بمسارها، فتسمّي الدائرة في الكود الرمز بمرجعه",
+    "open": "فتح",
+    "notFound": "لا يوجد {path} بجانب هذه الدائرة"
+  },
+  "sheetAnalysis": {
+    "title": "المحاكاة",
+    "stale": "قديمة. شغّل المحاكاة مرة أخرى.",
+    "dcResult": "جهود العقد المستمرة",
+    "probe": "مجس الشبكة",
+    "magnitude": "المقدار (V)",
+    "voltage": "الجهد (V)",
+    "frequency": "التردد (Hz)",
+    "time": "الزمن (s)",
+    "phase": "الطور (درجات)",
+    "samples": "{count} عينة",
+    "sampleTable": "عينات المحاكاة",
+    "samplePages": "صفحات عينات المحاكاة",
+    "previous": "العينات السابقة",
+    "next": "العينات التالية",
+    "hint": "شغّل التحليل من صف الأدوات لرؤية جهود الشبكات هنا."
+  },
+  "surfaceBoard": {
+    "missingCad": "لم يُعثر على ملف CAD.",
+    "loadHint": "حمّل قطعة CAD لتحديد أوجهها المستوية.",
+    "atlas": "أوجه CAD مفرودة",
+    "cadRef": "ملف CAD (.3d.tsx)",
+    "load": "حمّل قطعة CAD",
+    "faceHint": "انقر الأوجه المستوية في العرض ثلاثي الأبعاد. انقر وجهاً محدداً مرة أخرى لإزالته. أنهِ تحديد الأوجه قبل وضع المكوّنات.",
+    "placeHint": "اختر مكوّناً ونمط تركيب، ثم انقر وجهاً في العرض المفرود.",
+    "routeHint": "انقر وسادة، ثم انقر أي نقاط انحناء، ثم انقر وسادة أخرى على الشبكة نفسها.",
+    "cancelRoute": "ألغِ التوجيه",
+    "clear": "لا توجد انتهاكات لأسطح.",
+    "removePart": "أزل الوضع",
+    "removeTrace": "أزل المسار",
+    "stackHint": "صرّح بالنحاس وبركيزة CAD الموجودة. هذا لا يضيف لوحة ركيزة.",
+    "undo": "تراجع",
+    "redo": "إعادة",
+    "groups": {
+      "tools": "الأدوات",
+      "edit": "تحرير"
+    }
+  },
+  "assembly": {
+    "title": "تجميعة لوحات الدوائر",
+    "filename": "اسم ملف التجميعة",
+    "new": "تجميعة جديدة",
+    "open": "فتح التجميعة",
+    "save": "حفظ التجميعة",
+    "unsaved": "تغييرات غير محفوظة",
+    "sameFolder": "أدخل اسم ملف .3d.tsx في هذا المجلد. مسارات اللوحات نسبية إلى هذا المجلد.",
+    "missing": "ملف التجميعة غير موجود.",
+    "notAssembly": "هذا الملف ليس تجميعة ثلاثية الأبعاد.",
+    "opened": "تم فتح التجميعة.",
+    "saved": "تم حفظ التجميعة.",
+    "description": "ضع اللوحات المرتبطة في ثلاثة أبعاد ووصّل أطرافها. تخزن التجميعة مراجع نسبية ووصلات الكابلات؛ ولكل لوحة مخططها وتخطيطها الخاصان.",
+    "boardPath": "مسار اللوحة",
+    "addBoard": "أضف لوحة",
+    "board": "لوحة",
+    "chooseBoard": "اختر لوحة",
+    "placement": "الوضع",
+    "position": "الموضع",
+    "removeBoard": "أزل اللوحة",
+    "connections": "وصلات الكابلات",
+    "from": "من الطرف",
+    "to": "إلى الطرف",
+    "choosePin": "اختر طرفاً",
+    "connect": "وصّل الأطراف",
+    "removeConnection": "أزل الوصلة",
+    "check": "افحص التجميعة",
+    "simulate": "شغّل التيار المستمر للتجميعة",
+    "checksPass": "نجحت فحوص التجميعة.",
+    "voltages": "جهود التيار المستمر للتجميعة",
+    "net": "الشبكة",
+    "readOnly": "هذا المضيف لا يستطيع حفظ التجميعة.",
+    "rotationAxis": "الدوران {axis} (°)",
+    "undo": "تراجع",
+    "redo": "إعادة"
+  },
+  "operations": {
+    "drc": {
+      "label": "فحص قواعد التصميم",
+      "description": "يفحص اللوحة مقابل قواعد تصميمها ويعرض كل انتهاك.",
+      "params": {
+        "clearance": "الخلوص",
+        "trackWidth": "عرض المسار",
+        "viaDiameter": "قطر ثقب التوصيل",
+        "viaDrill": "مثقاب ثقب التوصيل",
+        "annularRing": "الحلقة الحلقية",
+        "holeClearance": "خلوص الثقب",
+        "edgeClearance": "خلوص الحافة"
+      }
+    },
+    "fillZones": {
+      "label": "تعبئة المناطق",
+      "description": "تملأ مناطق النحاس. التعبئة مشتقة من اللوحة، لذلك تُعرض وتُرسم ولا تُحفظ.",
+      "params": {
+        "connect": "توصيل الوسادة",
+        "thermalSpokeWidth": "عرض الشعيرة",
+        "thermalGap": "فجوة التخفيف",
+        "clearance": "الخلوص",
+        "minThickness": "أدنى عرض"
+      },
+      "values": {
+        "connect": {
+          "thermal": "تخفيف حراري",
+          "solid": "صلب"
+        }
+      }
+    },
+    "diffPair": {
+      "label": "زوج تفاضلي",
+      "description": "يوجّه شبكتين كزوج تفاضلي، جنباً إلى جنب بفجوة ثابتة.",
+      "params": {
+        "net": "الشبكة",
+        "pairNet": "شبكة الزوج",
+        "layer": "الطبقة",
+        "width": "العرض",
+        "gap": "الفجوة"
+      }
+    },
+    "tuneLength": {
+      "label": "ضبط الطول",
+      "description": "يطيل مسارًا بتعرجات حتى يبلغ طولًا مستهدفًا.",
+      "params": {
+        "track": "المسار",
+        "length": "الطول المستهدف",
+        "amplitude": "السعة"
+      }
+    },
+    "fabricate": {
+      "label": "التصنيع",
+      "description": "يكتب ملفات التصنيع للوحة (Gerber والثقب وBOM والوضع والتثبيت وغيرها) بجانبها، مع ملء كل المسطحات النحاسية.",
+      "params": {
+        "gerber": "طبقات Gerber",
+        "drill": "ملفات الثقب",
+        "bom": "BOM (CSV)",
+        "pickplace": "الوضع والتثبيت (CSV)",
+        "fabNotes": "ملاحظات التصنيع (ما يُطلب)",
+        "gerberJob": "مهمة Gerber",
+        "drillMap": "خريطة الثقب (SVG)",
+        "ipc2581": "IPC-2581",
+        "odbpp": "ODB++",
+        "jlcpcb": "JLCPCB BOM + CPL",
+        "pcbway": "PCBWay BOM"
+      }
+    },
+    "plot": {
+      "label": "رسم",
+      "description": "يكتب اللوحة كرسم SVG بالملليمتر، مع ملء كل المسطحات النحاسية.",
+      "params": {
+        "layers": "الطبقات",
+        "dark": "خلفية داكنة"
+      }
+    },
+    "model3d": {
+      "label": "نموذج ثلاثي الأبعاد",
+      "description": "يكتب اللوحة كملف ثلاثي الأبعاد بجانبها. ملف STEP تجميعة: اللوحة مع ثقوبها، وكل قطعة كنموذج ثلاثي الأبعاد خاص بها حيث تسمّي البصمة نموذجًا يمكن قراءته، وإلا فكجسم محيطي يوضح ذلك.",
+      "params": {
+        "format": "الصيغة"
+      },
+      "values": {
+        "format": {
+          "step": "STEP (مجسمات)",
+          "obj": "OBJ (شبكة)"
+        }
+      }
+    },
+    "exportKicad": {
+      "label": "تصدير KiCad",
+      "description": "يكتب اللوحة كمشروع KiCad بجانبها: اللوحة (.kicad_pcb، مع كل الطبقات الفنية حتى يرسم KiCad قناع اللحام ومعجون اللحام)، ومخطط دائرة يقارنه فحص التكافؤ في KiCad باللوحة، وفئات الشبكات (.kicad_pro) ومكتبات البصمات التي تسمّيها القطع (fp-lib-table). افتح ملف .kicad_pro في KiCad.",
+      "params": {
+        "schematic": "مخطط الدائرة"
+      }
+    },
+    "layoutScore": {
+      "label": "درجة التخطيط",
+      "description": "يقيس اللوحة مقابل قيودها: كل حد من دالة الهدف (غير الموصول، وأخطاء DRC، والتداخلات، والمناطق المحظورة، والمناطق، وطول الأسلاك، والوصلات عبر الطبقات …) مع وزنه، والمجموع الموزون، وحكم كل فحص للتخطيط.",
+      "params": {
+        "checks": "مع الفحوص"
+      }
+    },
+    "checkLayout": {
+      "label": "فحص التخطيط",
+      "description": "يشغّل فحوص التخطيط (الوضع، والتوصيل، وDRC مع فئات الشبكات، وحدود المكونات، والمناطق المحظورة، والمناطق، والقرب، والعرض، والطول، والوصلات عبر الطبقات، والانحراف، والحرارة، والتوجيه الثماني، والتحويلة، ومسار العودة) ويذكر ما وجده كل فحص وأين.",
+      "params": {
+        "only": "هذه الفحوص فقط",
+        "limit": "النتائج لكل فحص"
+      }
+    },
+    "constrain": {
+      "label": "تعيين قيد",
+      "description": "يعيّن قيدًا واحدًا للوحة أو يزيله (فئة شبكات، أو زوج تفاضلي، أو مجموعة، أو منطقة محظورة، أو قاعدة حرارة، أو الهدف). يُكتب في ملف اللوحة كعنصره.",
+      "params": {
+        "constraint": "العنصر",
+        "name": "الاسم",
+        "attributes": "الخصائص",
+        "remove": "إزالته"
+      },
+      "values": {
+        "constraint": {
+          "netclass": "فئة شبكة",
+          "diffpair": "زوج تفاضلي",
+          "group": "مجموعة",
+          "keepout": "منطقة محظورة",
+          "thermal": "حرارة",
+          "objective": "الهدف",
+          "bus": "ناقل"
+        }
+      }
+    },
+    "placeGroup": {
+      "label": "وضع مجموعة",
+      "description": "يضع قطع مجموعة واحدة (أو القطع المسماة) حسب نموذج القيود؛ وتبقى الأخرى كما هي. يُزال نحاس شبكاتها، ليُعاد توجيهه.",
+      "params": {
+        "group": "المجموعة",
+        "parts": "القطع",
+        "seed": "البذرة",
+        "channel": "قناة التوجيه"
+      }
+    },
+    "routeNets": {
+      "label": "توجيه الشبكات",
+      "description": "يوجّه ما يزال مفتوحًا من الشبكات المسماة (كلها إن لم تُسمَّ أي شبكة) بعرض فئتها وخلوصها ووصلتها عبر الطبقات، انطلاقًا من النحاس الموجود، على طبقات النحاس المعطاة (مع وصلات بينها). يطلب «الإزالة أولًا» إزالة نحاس الشبكات أولًا وتوجيه كل شبكة كاملةً؛ ويبقى أي نحاس آخر دائمًا. تبتعد الشبكات الحساسة عن مجال الشبكات الصاخبة. يذكر ما تعذّر توجيهه.",
+      "params": {
+        "nets": "الشبكات",
+        "ripUp": "الإزالة أولًا",
+        "layers": "الطبقات",
+        "grid": "الشبكة الإرشادية",
+        "rounds": "جولات التفاوض"
+      }
+    },
+    "ripUp": {
+      "label": "إزالة",
+      "description": "يزيل المسارات والوصلات عبر الطبقات للشبكات المسماة.",
+      "params": {
+        "nets": "الشبكات"
+      }
+    },
+    "layout": {
+      "label": "تخطيط",
+      "description": "يضع اللوحة ويوجّهها حسب قيودها، ثم يفحصها، ويصلح ما يجده DRC، ويقيّمها؛ ويكرر ذلك ببذرة أخرى أو قناة أعرض أو شبكة أدق حتى تصبح نظيفة أو تنفد الميزانية. يذكر كل محاولة.",
+      "params": {
+        "place": "القطع المراد وضعها",
+        "attempts": "المحاولات",
+        "budgetMinutes": "الميزانية (دقائق)",
+        "seed": "البذرة",
+        "channel": "قناة التوجيه",
+        "grid": "الشبكة الإرشادية",
+        "improve": "مواصلة التحسين",
+        "layers": "طبقات النحاس",
+        "pour": "مستوى الأرضي",
+        "pourNets": "شبكات تُملأ بالنحاس"
+      },
+      "values": {
+        "place": {
+          "unplaced": "التي لا مكان لها",
+          "all": "كل قطعة غير مثبتة",
+          "none": "لا شيء"
+        },
+        "pour": {
+          "ground": "لشبكة الأرضي",
+          "none": "لا شيء"
+        }
+      }
+    },
+    "groups": {
+      "simulation": "المحاكاة",
+      "board": "اللوحة",
+      "surface": "السطح",
+      "bom": "BOM",
+      "checks": "الفحوص"
+    },
+    "pins": {
+      "label": "Pins",
+      "description": "Lists the pins of a part with the net on each and the GPIO its name says: the table a firmware takes its pins from.",
+      "params": {
+        "part": "Part"
+      }
+    },
+    "analyze": {
+      "label": "التحليل",
+      "description": "يحل الدائرة التي تصرّح بها الورقة بالحلّال المدمج: نقطة التشغيل المستمرة، أو مسح التيار المتردد، أو التشغيل العابر. يعيد قيم كل شبكة.",
+      "params": {
+        "kind": "التحليل",
+        "start": "تردد البداية",
+        "stop": "تردد النهاية",
+        "points": "النقاط",
+        "duration": "المدة",
+        "step": "أكبر خطوة"
+      },
+      "values": {
+        "kind": {
+          "dc": "مستمر",
+          "ac": "مسح التيار المتردد",
+          "transient": "عابر"
+        }
+      }
+    },
+    "excitation": {
+      "label": "الإثارة",
+      "description": "يحدد كيف يقود مصدر مستقل الدائرة: سعة الإثارة المتردة وطورها، وشكل موجتها في التشغيل العابر. تُقاس المستويات بالفولت لمصدر الجهد، وبالأمبير لمصدر التيار.",
+      "params": {
+        "source": "المصدر",
+        "acMagnitude": "سعة التيار المتردد",
+        "acPhase": "طور التيار المتردد",
+        "waveform": "شكل الموجة العابرة",
+        "offset": "الإزاحة",
+        "amplitude": "السعة",
+        "frequency": "التردد",
+        "phase": "الطور",
+        "low": "المستوى المنخفض",
+        "high": "المستوى المرتفع",
+        "delay": "التأخير",
+        "rise": "زمن الصعود",
+        "fall": "زمن الهبوط",
+        "width": "عرض النبضة",
+        "period": "الدورة"
+      },
+      "values": {
+        "waveform": {
+          "constant": "ثابت",
+          "sin": "جيبية",
+          "pulse": "نبضية"
+        }
+      }
+    },
+    "createBoard": {
+      "label": "إنشاء لوحة",
+      "description": "يمنح الدائرة لوحة: حدود مستطيلة وتراص من طبقتين بالسماكات المذكورة.",
+      "params": {
+        "width": "العرض",
+        "height": "الارتفاع",
+        "coreThickness": "سماكة القلب",
+        "copperThickness": "سماكة النحاس لكل وجه"
+      }
+    },
+    "assignFootprint": {
+      "label": "تعيين بصمة",
+      "description": "يمنح قطعة ذات طرفين نمط وسادات مدمجًا. تحقق من أبعاد الوسادات مقابل القطعة وعملية التصنيع.",
+      "params": {
+        "part": "القطعة",
+        "footprint": "البصمة"
+      },
+      "values": {
+        "footprint": {
+          "smd-0805": "شريحة 0805",
+          "axial-7": {
+            "62": "محوري، 7.62 ملم"
+          },
+          "header-2": {
+            "54": "رأس توصيل، 2.54 ملم"
+          }
+        }
+      }
+    },
+    "libraryFootprint": {
+      "label": "بصمة من المكتبة",
+      "description": "يمنح قطعة بصمة من مكتبة KiCad في المحرك: ملف .kicad_mod داخل مجلد .pretty، بمساره من ملف الدائرة.",
+      "params": {
+        "part": "القطعة",
+        "file": "ملف البصمة"
+      }
+    },
+    "surfaceStack": {
+      "label": "تراص السطح",
+      "description": "يصرّح بالنحاس على أوجه CAD المحددة والجسم الذي تحته. لا يضيف لوحًا ركيزيًا.",
+      "params": {
+        "copperMaterial": "مادة النحاس",
+        "copperThicknessMm": "سماكة النحاس",
+        "copperConductivity": "موصلية النحاس",
+        "substrateThicknessMm": "سماكة الركيزة",
+        "substrateMaterial": "مادة الركيزة"
+      }
+    },
+    "surfaceCheck": {
+      "label": "فحص الأسطح",
+      "description": "يفحص النحاس على أوجه CAD: الخلوص بين الشبكات، والنحاس خارج وجهه، والشبكات غير الموصولة.",
+      "params": {
+        "clearance": "أقل خلوص"
+      }
+    },
+    "overrideOffer": {
+      "label": "تجاوز عرض السعر",
+      "description": "يختار عرض سعر آخر لبند واحد من قائمة BOM المسعّرة ويسعّرها من جديد. يُحفظ السبب في قفل BOM للمراجعين والبنيات اللاحقة.",
+      "params": {
+        "line": "البند",
+        "offer": "عرض السعر",
+        "reason": "السبب"
+      }
+    },
+    "erc": {
+      "label": "فحص القواعد الكهربائية",
+      "description": "يفحص الدائرة مقابل القواعد الكهربائية، دون فتح أي محرر: أطراف متروكة مفتوحة، وأنواع أطراف متعارضة على شبكة واحدة، ومدخل طاقة لا يقوده أي مخرج طاقة، وقطع غير موضوعة على الورقة. يقرأ قائمة الشبكات التي تصرّح بها الدائرة، ويسرد كل مخالفة مع أطرافها وعناصر الكود التي تصرّح بها. القواعد هي قواعد CommandAGI الخاصة؛ وهذا ليس ERC من KiCad."
+    },
+    "logistics": {
+      "label": "فحص الخدمات اللوجستية",
+      "description": "يشغّل فحوص الخدمات اللوجستية التي تصرّح بها الدائرة (التوريد، والعملية، والتجميع، والفحص، والامتثال، والشحن، ودورة الحياة، والتكلفة) على قطعها وعلى حالة <fab> لوحتها، ويجمع التكلفة بكميات المنتج وأطول مهلة توريد. يسمّي كل نتيجة القطعة المعنية. الأسعار هي ما يذكره الكود؛ ولا يجري أي جلب."
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "تحديد",
+      "options": {
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "move": {
+      "label": "نقل",
+      "options": {
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "track": {
+      "label": "مسار",
+      "options": {
+        "layer": "الطبقة",
+        "net": "الشبكة",
+        "angle": "زاوية المسار",
+        "shove": "الدفع",
+        "grid": "الشبكة الإرشادية",
+        "width": "العرض"
+      },
+      "values": {
+        "angle": {
+          "45": "45°",
+          "90": "90°",
+          "free": "أي زاوية",
+          "arc": "زاوية منحنية"
+        }
+      }
+    },
+    "via": {
+      "label": "وصلة عبر الطبقات",
+      "options": {
+        "net": "الشبكة",
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "footprint": {
+      "label": "البصمة",
+      "options": {
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "line": {
+      "label": "خط",
+      "options": {
+        "layer": "الطبقة",
+        "width": "العرض",
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "text": {
+      "label": "نص",
+      "options": {
+        "layer": "الطبقة",
+        "text": "النص",
+        "size": "الحجم",
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "dimension": {
+      "label": "الأبعاد",
+      "options": {
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "measure": {
+      "label": "قياس"
+    },
+    "delete": {
+      "label": "حذف"
+    },
+    "sch-select": {
+      "label": "تحديد",
+      "options": {
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "sch-wire": {
+      "label": "سلك",
+      "options": {
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "sch-label": {
+      "label": "تسمية",
+      "options": {
+        "name": "التسمية",
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "sch-junction": {
+      "label": "نقطة تقاطع",
+      "options": {
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "sch-symbol": {
+      "label": "رمز",
+      "options": {
+        "symbol": "الرمز",
+        "grid": "الشبكة الإرشادية"
+      }
+    },
+    "sch-power": {
+      "label": "طاقة",
+      "options": {
+        "net": "الشبكة",
+        "grid": "الشبكة الإرشادية"
+      },
+      "values": {
+        "net": {
+          "GND": "GND",
+          "+3V3": "+3V3",
+          "+5V": "+5V",
+          "VCC": "VCC",
+          "+12V": "+12V"
+        }
+      }
+    },
+    "sch-delete": {
+      "label": "حذف"
+    },
+    "sheet-select": {
+      "label": "تحديد"
+    },
+    "sheet-wire": {
+      "label": "سلك"
+    },
+    "sheet-junction": {
+      "label": "نقطة تقاطع"
+    },
+    "sheet-symbol": {
+      "label": "رمز",
+      "options": {
+        "part": "القطعة",
+        "unit": "الوحدة"
+      }
+    },
+    "sheet-netlabel": {
+      "label": "تسمية الشبكة",
+      "options": {
+        "name": "اسم الشبكة"
+      }
+    },
+    "sheet-pan": {
+      "label": "تحريك"
+    },
+    "board-place": {
+      "label": "وضع القطع",
+      "options": {
+        "part": "مكوّن اللوحة",
+        "rotation": "الدوران",
+        "side": "الجانب"
+      },
+      "values": {
+        "side": {
+          "top": "F.Cu",
+          "bottom": "B.Cu"
+        }
+      }
+    },
+    "surface-faces": {
+      "label": "تحديد الأوجه"
+    },
+    "surface-place": {
+      "label": "وضع المكونات",
+      "options": {
+        "part": "المكوّن",
+        "rotation": "الدوران"
+      }
+    },
+    "surface-route": {
+      "label": "توجيه المسارات",
+      "options": {
+        "width": "عرض المسار"
+      }
+    },
+    "zone": {
+      "label": "منطقة",
+      "options": {
+        "layer": "الطبقة",
+        "net": "الشبكة",
+        "clearance": "الخلوص",
+        "priority": "الأولوية",
+        "grid": "الشبكة الإرشادية"
+      }
+    }
+  },
+  "changesPanel": {
+    "title": "التغييرات",
+    "noHost": "لا يوجد لمحرك هذا الملف مضيف لمقارنة إصداراته. افتح الملف من مجلد على هذا الحاسوب.",
+    "since": "ما تفعله التعديلات منذ آخر إيداع للملف.",
+    "comparing": "جارٍ مقارنة الإصدارين…",
+    "notCompared": "لم تتم المقارنة: {reason}",
+    "same": "لا تغيير منذ آخر إيداع.",
+    "partAdded": "أُضيف المكوّن {ref} {value}",
+    "partRemoved": "أُزيل المكوّن {ref} {value}",
+    "partChanged": "المكوّن {ref}: {fields}",
+    "partMoved": "نُقل المكوّن {ref} مسافة {distance} مم على اللوحة",
+    "partPlaced": "وُضع المكوّن {ref} على اللوحة",
+    "partUnplaced": "أُزيل المكوّن {ref} من اللوحة",
+    "netAdded": "أُضيفت الشبكة {name}: {pins}",
+    "netRemoved": "أُزيلت الشبكة {name}",
+    "netRenamed": "أُعيدت تسمية الشبكة {from} إلى {to}",
+    "netChanged": "الشبكة {name}: {pins}",
+    "pinMoved": "نُقل الطرف {pin} من {from} إلى {to}",
+    "noNet": "لا شبكة",
+    "copper": "النحاس على {net}: {from} ← {to} مم ({delta} مم)",
+    "legend": "على المخطط واللوحة: المكوّنات والشبكات المضافة خضراء، والمعدّلة فيروزية، والمنقولة زرقاء (مكوّن نُقل على اللوحة، أو طرف منه نُقل إلى شبكة أخرى)."
+  },
+  "sheetPins": {
+    "title": "Pins",
+    "hint": "Run Pins on a part to list its pins with their nets.",
+    "stale": "Out of date. Run Pins again.",
+    "number": "Pin",
+    "name": "Name",
+    "net": "Net",
+    "gpio": "GPIO",
+    "open": "Open",
+    "table": "Pins of {ref}"
+  },
+  "bodiesPanel": {
+    "title": "3D bodies",
+    "modelLabel": "The 3D document, by its path from the board's folder",
+    "modelPlaceholder": "../cad/Assembly.3d.tsx",
+    "join": "Join the board's parts to this 3D document",
+    "notThreeD": "Name a 3D document in code (.3d.tsx, .3d.py or .3d.rs)",
+    "reading": "Reading the 3D document and the files it places…",
+    "empty": "Name a 3D document to join each part to its body by designator and part number.",
+    "counts": "{mapped} mapped, {mismatch} part number differs, {missing} with no body",
+    "status": {
+      "mapped": "Mapped",
+      "pn_mismatch": "Part number differs",
+      "missing": "No body"
+    },
+    "noBody": "No body",
+    "unclaimed": "{count} bodies with a part number that no part claims"
+  },
+  "bomTab": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the circuit declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "notRun": "The roll-up did not run: {reason}"
+  }
+}

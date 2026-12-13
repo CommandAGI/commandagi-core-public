@@ -1,0 +1,98 @@
+/**
+ * The terms of the international macro and central-bank sources (docs/records.md § 5; docs/providers/central-banks.md).
+ * Read 2026-10-12 unless `source` says otherwise. A publisher whose reuse terms were not found is held to
+ * `redistribute: "no"`: its monitors stay private until someone reads them and changes the entry. The central banks'
+ * press feeds (adapter `rss`) are `news-<bank>` in terms/news.js.
+ */
+export default {
+    ecb: {
+        holder: 'European Central Bank',
+        attribution: 'Source: ECB statistics',
+        redistribute: 'attribution',
+        commercial: 'yes',
+        thirdParty: 'statistics the ECB republishes from others (Eurostat, national sources) carry their owners\' terms',
+        url: 'https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html',
+        source: 'read 2026-10-12: "All publicly available ESCB statistics may be reused free of charge on the condition that the source is quoted … and that the statistics (including metadata) are not modified"; free "irrespective of any subsequent commercial or non-commercial use"',
+    },
+    'boe-iadb': {
+        holder: 'The Governor and Company of the Bank of England',
+        attribution: 'Source: Bank of England. SONIA data licensed under the Open Government Licence v3.0 and copyright the Governor and Company of the Bank of England',
+        redistribute: 'attribution',
+        commercial: 'yes',
+        thirdParty: 'selected exchange rate series are reproduced under licence from third parties and are excluded from the licence',
+        url: 'https://www.bankofengland.co.uk/legal',
+        source: 'read 2026-10-12: "Reproduction of data in the Database is subject to the terms of the UK Open Government Licence, allowing and encouraging free and flexible data reuse"',
+    },
+    boj: {
+        holder: 'Bank of Japan',
+        attribution: 'This service uses the API provided by the "Bank of Japan Time-Series Data Search." The Bank of Japan does not guarantee the content of the service.',
+        redistribute: 'attribution',
+        commercial: 'ask',
+        thirdParty: 'the API notice asks a service that releases data read through it to notify the Research and Statistics Department (post.rsd17@boj.or.jp); the site\'s copyright notice excludes copying for commercial purposes',
+        url: 'https://www.stat-search.boj.or.jp/info/api_notice_en.pdf',
+        source: 'read 2026-10-12: the API notice (credit, notification of release, no "excessive access frequency") and https://www.boj.or.jp/en/about/copyright.htm ("may be copied or reproduced … the source, the Bank of Japan, should be explicitly credited", except "for commercial purposes")',
+    },
+    imf: {
+        holder: 'International Monetary Fund',
+        attribution: 'Source: International Monetary Fund',
+        redistribute: 'attribution',
+        commercial: 'ask',
+        thirdParty: null,
+        url: 'https://www.imf.org/en/about/copyright-and-terms',
+        source: 'read 2026-10-12: "Users may download, extract, copy, create derivative works, publish, distribute, and use Data" with "attribution to the IMF as the source"; "For any potential commercial reuse of IMF Data, email copyright@imf.org"; "The IMF prohibits bulk download of information by automated technology without explicit permission" (a monitor reads a few series a day through the API, not a bulk download)',
+    },
+    worldbank: {
+        holder: 'The World Bank',
+        attribution: 'Source: World Bank, World Development Indicators (CC BY 4.0)',
+        redistribute: 'attribution',
+        commercial: 'yes',
+        thirdParty: 'an indicator under another license is labelled so in the Data Catalog',
+        url: 'https://datacatalog.worldbank.org/public-licenses',
+        source: 'read 2026-10-12: datasets under CC BY 4.0 "allows users to copy, modify and distribute data in any format for any purpose, including commercial use"',
+    },
+    oecd: {
+        holder: 'Organisation for Economic Co-operation and Development',
+        attribution: 'Source: OECD (CC BY 4.0)',
+        redistribute: 'attribution',
+        commercial: 'yes',
+        thirdParty: null,
+        url: 'https://www.oecd.org/en/about/terms-conditions.html',
+        source: 'not read on 2026-10-12: the page answered HTTP 403 to every reader tried; the entry records the OECD\'s published licence of its data since 1 July 2024 (CC BY 4.0). Read it again before relying on it',
+    },
+    eurostat: {
+        holder: 'European Union (Eurostat)',
+        attribution: 'Source: Eurostat',
+        redistribute: 'attribution',
+        commercial: 'yes',
+        thirdParty: 'data of countries outside the EU, the EEA and the candidate countries (the US, Japan, China …) may not be reused commercially',
+        url: 'https://ec.europa.eu/eurostat/web/main/help/copyright-notice',
+        source: 'read 2026-10-12: reuse "for commercial or non-commercial purposes is authorised provided the source is acknowledged" (Commission Decision 2011/833/EU)',
+    },
+    bis: {
+        holder: 'Bank for International Settlements',
+        attribution: 'Source: BIS',
+        redistribute: 'attribution',
+        commercial: 'yes',
+        thirdParty: 'in a commercial product the statistics may not add a charge for subscribers',
+        url: 'https://data.bis.org/help/legal',
+        source: 'read 2026-10-12: "The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited … their inclusion in the publication or product will not result in any additional charge"',
+    },
+    nbs: {
+        holder: 'National Bureau of Statistics of China',
+        attribution: 'Source: National Bureau of Statistics of China',
+        redistribute: 'no',
+        commercial: 'ask',
+        thirdParty: null,
+        url: 'https://www.stats.gov.cn/english/',
+        source: 'not found 2026-10-12: no reuse terms on the English site; the data portal refuses addresses outside China (HTTP 403 UrlACL)',
+    },
+    pboc: {
+        holder: "The People's Bank of China",
+        attribution: "Source: The People's Bank of China",
+        redistribute: 'no',
+        commercial: 'ask',
+        thirdParty: null,
+        url: 'https://www.pbc.gov.cn/robots.txt',
+        source: 'read 2026-10-12: no reuse terms on the English site; robots.txt disallows every user agent but Baiduspider ("User-agent: * Disallow: /")',
+    },
+};

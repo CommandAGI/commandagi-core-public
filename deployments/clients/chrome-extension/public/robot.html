@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="robotTitle">CommandAGI — robot</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <h1 data-i18n="robotHeading">Wired robot</h1>
+    <p class="lede" data-i18n="robotLede">
+      Keep this window open while the arm is live — a serial port needs a page, and this is it.
+    </p>
+
+    <div class="card" id="status" data-i18n="robotNotConnected">not connected</div>
+
+    <input
+      id="link"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Paste the robot's connect link"
+      data-i18n-placeholder="robotLinkPlaceholder"
+    />
+    <select id="spec">
+      <!-- ids are ROBOT_HARDWARE keys in @commandagi/core; robotHardware(id) resolves them, so this
+           list can never become a second catalogue of robots with its own calibration. -->
+      <option value="commandagi-arm">CommandAGI arm (Feetech STS)</option>
+      <option value="so-101">SO-101 (Feetech STS)</option>
+      <option value="so-100">SO-100 (Feetech STS)</option>
+      <option value="koch-v1.1">Koch v1.1 (Dynamixel)</option>
+      <option value="widowx-250">WidowX 250 (Dynamixel)</option>
+      <option value="viperx-300">ViperX 300 (Dynamixel)</option>
+      <option value="aloha">ALOHA (Dynamixel)</option>
+    </select>
+    <button id="start" data-i18n="robotStart">Connect the arm</button>
+    <button id="stop" class="ghost" hidden data-i18n="robotStop">Stop and de-energise</button>
+
+    <div class="log" id="log"></div>
+
+    <script type="module" src="robot.js"></script>
+  </body>
+</html>

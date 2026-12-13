@@ -1,0 +1,122 @@
+{
+ "source": "Real tile metadata as the sources answered the offline render (its cache, ~/.cache/commandagi/matrix-render): the NAIP Plus catalog's query (imagery.nationalmap.gov USGSNAIPPlus ImageServer/query) at 16/10471/25322 (Fort Point, fetched 2026-11-04) and 16/10445/25298 (Marin, fetched 2026-11-04); the federal geo.admin.ch API's identify of SWISSIMAGE's 1 km division at 10/533/362 (Zermatt, fetched 2026-11-04); and the Last-Modified header GSI's seamlessphoto tile 14/14540/6386 (Nikko) was served with. naipPcItems: the Planetary Computer's NAIP STAC search (planetarycomputer.microsoft.com/api/stac/v1/search, newest item at the tile's centre, as naipPcItemsUrl asks) at the same two tiles, fetched 2026-11-07, its links left out.",
+ "naipFrames": {
+  "16/10471/25322": {
+   "objectIdFieldName": "OBJECTID",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID",
+     "domain": null
+    },
+    {
+     "name": "Name",
+     "type": "esriFieldTypeString",
+     "alias": "Name",
+     "domain": null,
+     "length": 200
+    },
+    {
+     "name": "acquisition_date",
+     "type": "esriFieldTypeDate",
+     "alias": "acquisition_date",
+     "domain": null,
+     "length": 8
+    }
+   ],
+   "features": [
+    {
+     "attributes": {
+      "OBJECTID": 21716,
+      "Name": "m_3712213_nw_10_060_20220518",
+      "acquisition_date": 1652832000000
+     }
+    },
+    {
+     "attributes": {
+      "OBJECTID": 21718,
+      "Name": "m_3712213_sw_10_060_20220518",
+      "acquisition_date": 1652832000000
+     }
+    }
+   ]
+  },
+  "16/10445/25298": {
+   "objectIdFieldName": "OBJECTID",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID",
+     "domain": null
+    },
+    {
+     "name": "Name",
+     "type": "esriFieldTypeString",
+     "alias": "Name",
+     "domain": null,
+     "length": 200
+    },
+    {
+     "name": "acquisition_date",
+     "type": "esriFieldTypeDate",
+     "alias": "acquisition_date",
+     "domain": null,
+     "length": 8
+    }
+   ],
+   "features": [
+    {
+     "attributes": {
+      "OBJECTID": 21695,
+      "Name": "m_3712204_sw_10_060_20220519",
+      "acquisition_date": 1652918400000
+     }
+    }
+   ]
+  }
+ },
+ "swissimageFrames": {
+  "10/533/362": {
+   "results": [
+    {
+     "layerBodId": "ch.swisstopo.images-swissimage-dop10.metadata",
+     "layerName": "Division SWISSIMAGE 10 cm Raster",
+     "featureId": "2609_1142",
+     "id": "2609_1142",
+     "attributes": {
+      "datenstand": "2023",
+      "resolution": "25 cm",
+      "label": "2609_1142"
+     }
+    }
+   ]
+  }
+ },
+ "gsiLastModified": {
+  "14/14540/6386": "Wed, 13 Aug 2025 06:45:53 GMT"
+ },
+ "naipPcItems": {
+  "16/10471/25322": {
+   "features": [
+    {
+     "properties": {
+      "datetime": "2022-05-18T16:00:00Z"
+     },
+     "id": "ca_m_3712213_sw_10_060_20220518"
+    }
+   ]
+  },
+  "16/10445/25298": {
+   "features": [
+    {
+     "id": "ca_m_3712204_sw_10_060_20220519",
+     "properties": {
+      "datetime": "2022-05-19T16:00:00Z"
+     }
+    }
+   ]
+  }
+ }
+}

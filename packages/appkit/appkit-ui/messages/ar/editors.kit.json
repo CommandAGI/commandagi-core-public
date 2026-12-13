@@ -1,0 +1,579 @@
+{
+  "editorLabel": {
+    "draw": "الرسم",
+    "paint": "التلوين",
+    "sheets": "الجدول",
+    "3d-design": "التصميم ثلاثي الأبعاد",
+    "video": "الاستوديو",
+    "music": "استوديو الموسيقى",
+    "eda": "الدائرة / لوحة الدوائر",
+    "data": "البيانات",
+    "docs": "المستند",
+    "decks": "الشرائح",
+    "code": "الكود"
+  },
+  "mode": {
+    "switcherLabel": "وضع المحرر",
+    "byEditor": {
+      "draw": {
+        "paint": {
+          "label": "تلوين",
+          "hint": "رسم نقطي تعبيري وعمليات فرشاة"
+        },
+        "vector": {
+          "label": "متجه",
+          "hint": "قلم وأشكال وعُقد دقيقة"
+        },
+        "diagram": {
+          "label": "مخطط",
+          "hint": "أشكال ووصلات وملاحظات لاصقة"
+        },
+        "schematic": {
+          "label": "مخطط دائرة",
+          "hint": "رموز وأسلاك ترتبط بالأطراف"
+        },
+        "photo": {
+          "label": "صورة",
+          "hint": "ضبط صورة نقطية وتصفيتها واقتصاصها"
+        },
+        "slides": {
+          "label": "الشرائح",
+          "hint": "عرض متعدد الصفحات وتقديم"
+        }
+      },
+      "sheets": {
+        "grid": {
+          "label": "شبكة",
+          "hint": "خلايا وصيغ"
+        },
+        "data": {
+          "label": "البيانات",
+          "hint": "استعلام عن بيانات كبيرة وأسطح"
+        },
+        "pivot": {
+          "label": "جدول محوري",
+          "hint": "تجميع وتلخيص"
+        },
+        "chart": {
+          "label": "مخطط بياني",
+          "hint": "تصوير نطاق"
+        }
+      },
+      "3d-design": {
+        "object": {
+          "label": "كائن",
+          "hint": "نمذجة جزء صلب بميزات"
+        },
+        "sketch": {
+          "label": "رسم تخطيطي",
+          "hint": "رسومات ثنائية الأبعاد مقيدة"
+        },
+        "sculpt": {
+          "label": "نحت",
+          "hint": "نحت بالفرشاة لجسم شبكي"
+        },
+        "paint": {
+          "label": "تلوين",
+          "hint": "تلوين المتجهات والنصوص والملصقات على النموذج"
+        }
+      },
+      "video": {
+        "sequence": {
+          "label": "تسلسل",
+          "hint": "خط زمني / محرر غير خطي"
+        },
+        "video": {
+          "label": "مقطع",
+          "hint": "تحويل وألوان وتأثيرات لمقطع واحد"
+        },
+        "audio": {
+          "label": "صوت",
+          "hint": "شكل موجي: قص وكسب وتلاشٍ ومزج"
+        }
+      },
+      "eda": {
+        "overview": {
+          "label": "نظرة عامة",
+          "hint": "ملخص المشروع"
+        },
+        "pcb": {
+          "label": "PCB",
+          "hint": "محرر تخطيط اللوحة"
+        },
+        "sch": {
+          "label": "مخطط دائرة",
+          "hint": "التقاط المخطط"
+        },
+        "3d": {
+          "label": "ثلاثي الأبعاد",
+          "hint": "عرض اللوحة ثلاثي الأبعاد"
+        },
+        "setup": {
+          "label": "الإعداد",
+          "hint": "إعداد اللوحة / تكديس الطبقات"
+        },
+        "fab": {
+          "label": "التصنيع",
+          "hint": "مخرجات التصنيع والرسم"
+        },
+        "surfaces": {
+          "label": "الأسطح",
+          "hint": "وضع المسارات والتوجيه على أوجه CAD"
+        },
+        "assembly": {
+          "label": "التجميع",
+          "hint": "لوحات دوائر متصلة"
+        }
+      }
+    }
+  },
+  "selectionPalette": {
+    "label": "إجراءات التحديد",
+    "emptySubmenu": "لا شيء هنا بعد."
+  },
+  "import": {
+    "banner": "مستورد من <name>{from}</name> — الحفظ يكتب ملف {native}."
+  },
+  "files": {
+    "empty": "لا توجد ملفات ذات صلة.",
+    "nameLabel": "اسم الملف",
+    "renameFailed": "تعذّرت إعادة التسمية",
+    "rename": "إعادة التسمية",
+    "renameNamed": "إعادة تسمية {name}",
+    "delete": "حذف",
+    "deleteNamed": "حذف {name}"
+  },
+  "params": {
+    "title": "المعلمات",
+    "none": "لهذا الأصل معلمات — أدرجه كما هو.",
+    "cancel": "إلغاء",
+    "insert": "إدراج"
+  },
+  "timeline": {
+    "noTracks": "لا توجد مسارات بعد.",
+    "addKeyHint": "انقر نقرًا مزدوجًا لإضافة إطار مفتاحي",
+    "keyHint": "{at} — اسحب للنقل، وانقر بالزر الأيمن أو مع Shift لحذفه",
+    "keyHintValued": "{at} · {value} — اسحب للنقل، وانقر بالزر الأيمن أو مع Shift لحذفه"
+  },
+  "transport": {
+    "stop": "إيقاف وإرجاع إلى البداية",
+    "jumpStart": "الانتقال إلى البداية (Home)",
+    "stepBack": "خطوة للخلف (←)",
+    "play": "تشغيل (Space)",
+    "pause": "إيقاف مؤقت (Space)",
+    "stepForward": "خطوة للأمام (→)",
+    "jumpEnd": "الانتقال إلى النهاية (End)",
+    "loop": "تكرار (L)",
+    "playhead": "رأس التشغيل",
+    "zoomOut": "تصغير (−)",
+    "zoomIn": "تكبير (+)",
+    "speed": "سرعة التشغيل",
+    "chooseSpeed": "اختر سرعة التشغيل",
+    "customSpeed": "سرعة تشغيل مخصصة",
+    "customSpeedPlaceholder": "مخصص",
+    "paused": "متوقف مؤقتًا",
+    "pauseOption": "إيقاف مؤقت",
+    "rate": "{rate}×",
+    "runningHint": "يعمل بسرعة {rate}× — انقر للإيقاف المؤقت",
+    "pausedHint": "متوقف مؤقتًا — انقر للاستئناف"
+  },
+  "studio": {
+    "template": {
+      "hb-exercise-response": {
+        "label": "استجابة للتمرين",
+        "question": "كيف يتتبع معدل ضربات القلب والضغط وتشبع الأكسجين الطلب المتزايد؟",
+        "varies": "الجهد البدني"
+      },
+      "hb-heat-ladder": {
+        "label": "سلم الإجهاد الحراري",
+        "question": "عند أي درجة حرارة محيطة يتوقف التنظيم الحراري عن مواكبة الحرارة؟",
+        "varies": "درجة حرارة الهواء"
+      },
+      "hb-altitude": {
+        "label": "سلسلة الارتفاع",
+        "question": "إلى أي حد يعوض التهوية انخفاض الأكسجين المستنشق؟",
+        "varies": "كسر O₂ المستنشق"
+      },
+      "hb-body-form": {
+        "label": "مقارنة أشكال الجسم",
+        "question": "هل يُقرأ البروتوكول نفسه بشكل مختلف عبر أشكال الجسم؟",
+        "varies": "معلمات جسم الخاضع للدراسة"
+      },
+      "hb-acute-conditions": {
+        "label": "لوحة الحالات الحادة",
+        "question": "كيف تختلف أربعة إجهادات حادة مختلفة عن خط الأساس نفسه؟",
+        "varies": "الإعداد المسبق للحالة"
+      },
+      "chem-notations": {
+        "label": "جزيء واحد، ثلاثة تدوينات",
+        "question": "هل يُقرأ الجزيء نفسه بالشكل نفسه من SMILES وملف molfile وXYZ؟",
+        "varies": "التدوين"
+      },
+      "chem-aromatic-redox": {
+        "label": "سلسلة عطرية خماسية الحلقة",
+        "question": "كيف يغيّر استبدال ذرة غير كربونية واحدة جهد الأكسدة؟",
+        "varies": "البنية"
+      },
+      "chem-model-comparison": {
+        "label": "مقارنة النماذج",
+        "question": "هل تتفق أربعة نماذج للانحلال وlogP على الجزيء نفسه؟",
+        "varies": "نموذج التنبؤ"
+      },
+      "chem-temperature-ladder": {
+        "label": "سلم درجات الحرارة",
+        "question": "كيف تبدو حركة الجزيء نفسه من التجمد حتى الحرارة المرتفعة؟",
+        "varies": "درجة الحرارة"
+      },
+      "chem-analgesic-panel": {
+        "label": "لوحة المسكنات",
+        "question": "كيف تُقارن أربعة مسكنات شائعة في التوزيع والحجم؟",
+        "varies": "البنية"
+      },
+      "chem-electron-cloud": {
+        "label": "دراسة السحابة الإلكترونية",
+        "question": "كيف تختلف كثافة الإلكترونات الكلية عبر رتب الروابط؟",
+        "varies": "البنية"
+      },
+      "geo-shock-panel": {
+        "label": "لوحة الصدمات الجيواقتصادية",
+        "question": "كيف تُقارن أربع صدمات مختلفة — إغلاق مضيق، وضوابط التصدير، والتعريفات، وخفض الإنتاج — بخط أساس واحد؟",
+        "varies": "نوع الصدمة"
+      },
+      "geo-chokepoint-severity": {
+        "label": "شدة الاختناق (هرمز)",
+        "question": "ما استجابة الجرعة مع انتقال إغلاق مضيق هرمز من 30% إلى 90%؟",
+        "varies": "حجم الإغلاق"
+      },
+      "phys-medium-ladder": {
+        "label": "سلم التوصيل الحراري",
+        "question": "إلى أي مدى تصل الحرارة من زوج بدرجة حرارة ثابتة عبر المعدن والزجاج والماء؟",
+        "varies": "المادة"
+      },
+      "bio-division-ladder": {
+        "label": "من النمو إلى الانقسام",
+        "question": "كم تستغرق الخلية للوصول إلى مساحة انقسامها، وهل تنقسم دون نمو؟",
+        "varies": "معدل النمو"
+      },
+      "bio-adhesion-ladder": {
+        "label": "الالتصاق والانتشار",
+        "question": "إلى أي مدى تنتشر زوج خلايا ملتصق مع انخفاض توتر السطح البيني؟",
+        "varies": "الالتصاق"
+      },
+      "brain-drive-ladder": {
+        "label": "سلم المحرك مع عنصر التحكم فيه",
+        "question": "ماذا تضيف الوصلات إلى المحرك وحده، وماذا يحدث دون محرك؟",
+        "varies": "المحرك الخارجي"
+      }
+    },
+    "templateGallery": {
+      "startFromAnExperiment": "ابدأ من تجربة",
+      "eachOneIsACohort": "كل واحد منها مجموعة من {noun} تختلف في متغير واحد — الشكل الذي يكون عليه البروتوكول الحقيقي. يمكنك تغيير أي شيء بعد ذلك.",
+      "variesVariable": "يتغير {variable}",
+      "countNoun": "{count} {noun}",
+      "writesProjectFiles": "يكتب ملفات المشروع"
+    },
+    "panes": {
+      "noTrialSelected": "اختر {noun} في الشبكة، أو في علامة المعلمات، لقراءة قيمه.",
+      "definitionLabel": "التعريف",
+      "nothingSelected": "انقر على شيء داخل عرض — ذرة أو عضو أو دولة — وتظهر تفاصيله هنا.",
+      "inTrial": "في <styled>{trialName}</styled>",
+      "compareShowsEvery": "تعرض المقارنة كل {noun} جنبًا إلى جنب، بما فيها المخفية. أضف {noun} ثانيًا لرؤية الفرق.",
+      "readoutHeader": "القراءة",
+      "hiddenBadge": "مخفي",
+      "valueHeader": "القيمة",
+      "factHeader": "الحقيقة",
+      "noTrialSelectedTitle": "لا يوجد ما هو محدد",
+      "nothingSelectedTitle": "لا يوجد ما هو محدد",
+      "nothingToPickTitle": "لا يوجد ما يمكن اختياره هنا",
+      "sourceLabel": "المصدر",
+      "reference": {
+        "label": "مقابل",
+        "hint": "ما تقارن به العمود الأيمن كل قيمة",
+        "optBand": "النطاق المعلن",
+        "hintBand": "المسبار",
+        "optCohort": "هذه المجموعة",
+        "hintCohort": "z",
+        "optNone": "لا شيء",
+        "noDataset": "لا توجد مجموعة بيانات مركّبة — أضفها من علامة البيانات",
+        "colTrials": "تجربة في هذه التجربة",
+        "colDistribution": "التوزيع",
+        "moreTrials": "تجارب أخرى",
+        "headBand": "طبيعي",
+        "headTrial": "Δ مقابل {name}",
+        "headCohort": "z مقابل المجموعة",
+        "headDataset": "%ile · {label}",
+        "strapLabelBand": "النطاق",
+        "strapBand": "النطاق الذي يعلنه كل مسبار — فترة توضيحية، وليست بيانات سكانية ولا عتبة تشخيصية أبدًا.",
+        "strapLabelTrial": "مقابل",
+        "strapTrial": "التجربة “{name}”، في اللحظة المحاكاة نفسها.",
+        "strapLabelCohort": "المجموعة",
+        "strapCohort": "المتوسط ± σ عبر كل التجارب الـ {count} في هذه التجربة، بما فيها المخفية. يصف هذه الشبكة فقط، لا أي شيء خارجها.",
+        "strapLabelDataset": "مجموعة البيانات",
+        "strapDataset": "النسبة المئوية ضمن {label} — {count} قياسًا، مطابقة حسب القراءة. المقارنة لا تكون أفضل من هذا الملف."
+      },
+      "time": {
+        "scrub": "اقرأ هذه التجربة عند لحظة سابقة",
+        "live": "مباشر",
+        "scrubbed": "قراءة",
+        "toLive": "العودة إلى المباشر",
+        "samples": "{count} عينات",
+        "samplesTruncated": "آخر {count} عينات"
+      },
+      "allPicked": "تم اختيار كل الـ {count}"
+    },
+    "trialGrid": {
+      "nothingToObserveYet": "لا يوجد ما يمكن رصده بعد",
+      "experimentHoldsTrials": "تحتوي التجربة على {plural}. أضف واحدة وستحصل على عرضها الخاص هنا؛ وكل واحدة بعدها تنسخ معلمات {singular} السابقة، لتغيّر شيئًا واحدًا في كل مرة.",
+      "everyTrialHidden": "كل {noun} مخفية. ما زالت تعمل وما زالت في المقارنة — أعدها بالنقر على العين في علامة المعلمات.",
+      "reframe": "إعادة التأطير",
+      "viewSettingsFor": "إعدادات العرض لـ {name}",
+      "detailsFor": "تفاصيل {name}",
+      "backToTheGrid": "العودة إلى الشبكة",
+      "fillTheViewArea": "ملء منطقة العرض"
+    },
+    "parametersPanel": {
+      "noTrialsYet": "لا توجد {plural} بعد. أضف واحدة لبدء التجربة — كل {singular} لاحقة تنسخ إعداداتها، لتغيّر شيئًا واحدًا في كل مرة.",
+      "newTrial": "{noun} جديد",
+      "experimentDefaults": "الإعدادات الافتراضية للتجربة",
+      "everyTrialThatHasNotSetItsOwn": "كل {noun} لم تحدد إعداداتها الخاصة",
+      "collapseTrial": "طي {name}",
+      "expandTrial": "توسيع {name}",
+      "selectTrial": "تحديد {name}",
+      "renameTrial": "إعادة تسمية {name}",
+      "hideTrialInGrid": "إخفاء {name} في الشبكة",
+      "showTrialInGrid": "إظهار {name} في الشبكة",
+      "deleteTrial": "حذف {name}",
+      "followingExperimentDefaults": "يتبع الإعدادات الافتراضية للتجربة. أي تغيير هنا ينطبق على هذه {noun} فقط.",
+      "settingsOfItsOwn": "{count, plural, one {إعداد # خاص به} other {# إعدادات خاصة به}}",
+      "everythingElseFollowsExperiment": "— كل ما عدا ذلك ما زال يتبع التجربة."
+    },
+    "paramControls": {
+      "aboutGroup": "حول {label}",
+      "resetToExperimentDefault": "إعادة {label} إلى الافتراضي للتجربة",
+      "choosePlaceholder": "اختر…",
+      "nothingHereYet": "لا شيء هنا بعد.",
+      "oneAtATime": "واحد في كل مرة",
+      "one": "واحد"
+    },
+    "viewSettingsSheet": {
+      "lightingStudio": "استوديو",
+      "lightingClinical": "سريري",
+      "lightingInspection": "فحص",
+      "lightingSoft": "ناعم",
+      "lightingDramatic": "درامي",
+      "skyboxMatchTheme": "مطابقة السمة",
+      "skyboxNone": "لا شيء",
+      "skyboxStudio": "استوديو",
+      "skyboxNatural": "طبيعي",
+      "skyboxHome": "منزل",
+      "skyboxStore": "متجر",
+      "skyboxWarehouse": "مستودع",
+      "skyboxFactory": "مصنع",
+      "skyboxSpace": "فضاء",
+      "viewOfTrial": "العرض · {name}",
+      "view": "العرض",
+      "presentation": "العرض التقديمي",
+      "environment": "البيئة",
+      "lighting": "الإضاءة",
+      "skybox": "خلفية السماء",
+      "ground": "الأرضية",
+      "groundNote": "أرضية تلتقط الظلال تحت الموضوع.",
+      "orthographic": "إسقاط متعامد",
+      "orthographicNote": "إسقاط متوازٍ — تبقى الأحجام قابلة للمقارنة عبر العمق.",
+      "grid": "الشبكة",
+      "viewsPerRow": "عدد العروض في الصف",
+      "everyViewInExperiment": "كل عرض في هذه التجربة",
+      "thisViewOnly": "هذا العرض فقط",
+      "useExperimentsViewSettings": "استخدام إعدادات عرض التجربة",
+      "followsExperimentHint": "يتبع هذا العرض التجربة — بما فيها طبقاتها — وتغيير التجربة ما زال ينقله.",
+      "keepsOwnSettingsHint": "يحتفظ هذا العرض بإعداداته الخاصة لما تغيّره أدناه، ولأي طبقات مضبوطة له في المعلمات؛ وكل ما عدا ذلك ما زال يتبع التجربة.",
+      "fewerViewsPerRow": "عروض أقل في الصف",
+      "moreViewsPerRow": "عروض أكثر في الصف",
+      "oneWideViewPerRow": "عرض واحد عريض في الصف",
+      "viewsPerRowCount": "{count} عروض في الصف",
+      "close": "إغلاق",
+      "howThisOpens": "كيف يُفتح هذا",
+      "openViewFromDocument": "يُفتح كما أعدّه مؤلف التجربة. أي تغيير تجريه من هنا يخصك وحدك.",
+      "openViewFromYou": "يُفتح من حيث توقفت. أعد التعيين لرؤيته كما أعدّه المؤلف.",
+      "openViewSaveAsMyDefault": "اجعله الافتراضي لي",
+      "openViewSaveAsDocument": "حفظه كعرض للتجربة",
+      "openViewReset": "إعادة التعيين إلى عرض التجربة"
+    },
+    "toolbar": {
+      "moreViewOptions": "خيارات عرض إضافية",
+      "more": "المزيد",
+      "view": "عرض",
+      "speedCappedLabel": "السرعة محدودة",
+      "speedCapped": "يعمل بسرعة {achieved}×",
+      "speedCappedHint": "المطلوب {requested}× — لا يستطيع هذا المحلّل الحفاظ إلا على {achieved}× الآن."
+    },
+    "dataPanel": {
+      "named": "Named in this experiment",
+      "unavailable": "The library is not available here."
+    }
+  },
+  "viewport": {
+    "layers": "طبقات",
+    "showAll": "إظهار الكل",
+    "hideAll": "إخفاء الكل",
+    "noLayers": "لا يوجد ما يمكن إظهاره أو إخفاؤه هنا بعد.",
+    "layerCount": "{count, plural, one {عنصر # واحد} other {# عنصر}}",
+    "splitLabel": "تقسيم منفذ العرض",
+    "splitTo": "تقسيم إلى {layout}",
+    "paneLabel": "الجزء {n}",
+    "paneView": "عرض الجزء {n}"
+  },
+  "regions": {
+    "panelActionsBar": {
+      "panelTools": "أدوات اللوحة",
+      "appTools": "أدوات التطبيق",
+      "moreTools": "أدوات إضافية",
+      "moreOptions": "خيارات {label} الإضافية",
+      "emptySubmenu": "لا يوجد شيء هنا بعد."
+    }
+  },
+  "creative": {
+    "tools": "الأدوات",
+    "foreground": "لون المقدمة",
+    "background": "لون الخلفية",
+    "swapColors": "تبديل الألوان (X)",
+    "defaultColors": "الألوان الافتراضية (D)",
+    "reset": "إعادة ضبط {name}",
+    "turnOn": "تشغيل {name}",
+    "turnOff": "إيقاف {name}",
+    "collapse": "طيّ {name}",
+    "expand": "توسيع {name}",
+    "scrub": "اسحب للتغيير، أو اكتب قيمة",
+    "scrubAtMin": "عند الحد الأدنى، {value}",
+    "scrubAtMax": "عند الحد الأقصى، {value}",
+    "pickColor": "اختر لوناً",
+    "noFile": "لا يوجد ملف",
+    "chooseFile": "اختر {name}",
+    "quickActions": "إجراءات سريعة",
+    "layers": "الطبقات",
+    "showLayer": "إظهار {name}",
+    "hideLayer": "إخفاء {name}",
+    "lockLayer": "قفل {name}",
+    "unlockLayer": "فتح قفل {name}",
+    "effects": "التأثيرات",
+    "showEffects": "إظهار تأثيرات {name}",
+    "hideEffects": "إخفاء تأثيرات {name}",
+    "filterKind": "التصفية حسب النوع",
+    "allKinds": "الكل",
+    "blendMode": "وضع المزج",
+    "opacity": "العتامة:",
+    "fill": "التعبئة:",
+    "layerCount": "{count, plural, one {طبقة واحدة} other {# طبقة}}",
+    "zoom": "التكبير",
+    "zoomPresets": "إعدادات التكبير المسبقة",
+    "fit": "ملاءمة",
+    "previous": "السابق",
+    "next": "التالي",
+    "findTools": "ابحث عن الأدوات والأوامر",
+    "noMatch": "لا توجد أداة أو أمر يطابق “{query}”",
+    "searchLabel": "الأدوات والأوامر",
+    "allTools": "كل الأدوات",
+    "dismiss": "تجاهل",
+    "selected": "{count, plural, one {تم تحديد # عنصر} other {تم تحديد # عنصراً}}",
+    "clearSelection": "مسح التحديد",
+    "rating": "{count, plural, =0 {بلا نجوم} one {نجمة #} other {# نجمة}}",
+    "flagged": "موسوم",
+    "rejected": "مرفوض",
+    "moreActions": "إجراءات إضافية",
+    "fieldLabel": "{label}:",
+    "fillColor": "التعبئة (X)",
+    "strokeColor": "الحد (X)",
+    "swapFillStroke": "تبديل التعبئة والحد (Shift+X)",
+    "defaultFillStroke": "التعبئة والحد الافتراضيان (D)",
+    "noPaint": "بلا (/)",
+    "layerMask": "قناع الطبقة لـ {name}",
+    "targetLayer": "استهداف {name}",
+    "targetedLayer": "{name} مستهدف"
+  },
+  "opPanel": {
+    "minimize": "تصغير",
+    "restore": "استعادة",
+    "close": "إغلاق",
+    "minimizeOp": "تصغير {name}",
+    "restoreOp": "استعادة {name}",
+    "closeOp": "إغلاق {name}"
+  },
+  "operations": {
+    "apply": "تطبيق",
+    "cancel": "إلغاء",
+    "failed": "تعذّر التطبيق: {message}",
+    "useSelection": "استخدام التحديد",
+    "addItem": "إضافة إلى {field}",
+    "removeItem": "إزالة {item}",
+    "item": "{field} {index}",
+    "nothingPicked": "لم يُختر شيء",
+    "pickInView": "اختر في المنظور…",
+    "picked": "{count, plural, one {تم اختيار # عنصر} other {تم اختيار # عنصراً}}",
+    "set": "تعيين {field}",
+    "json": "قيمة JSON",
+    "invalidJson": "هذا ليس JSON صالحاً.",
+    "errors": {
+      "required": "مطلوب.",
+      "type": "يجب أن يكون {expected}.",
+      "integer": "يجب أن يكون عدداً صحيحاً.",
+      "enum": "يجب أن يكون واحداً من {expected}.",
+      "const": "يجب أن يكون {expected}.",
+      "minimum": "يجب أن يكون {expected} على الأقل.",
+      "maximum": "يجب أن يكون {expected} على الأكثر.",
+      "exclusiveMinimum": "يجب أن يكون أكبر من {expected}.",
+      "exclusiveMaximum": "يجب أن يكون أقل من {expected}.",
+      "minItems": "يحتاج إلى {expected} عناصر على الأقل.",
+      "maxItems": "يقبل {expected} عناصر على الأكثر.",
+      "additional": "ليس من حقولها.",
+      "pattern": "الشكل غير صحيح.",
+      "anyOf": "لا يطابق شكلاً مسموحاً."
+    },
+    "useSelectionFor": "استخدام التحديد لـ {field}",
+    "filter": "تصفية {field}",
+    "addTo": "إضافة إلى {field}",
+    "choose": "اختيار…",
+    "chooseFor": "اختيار {field}",
+    "recordName": "الاسم في {field}",
+    "recordValue": "قيمة {name}",
+    "recordNewName": "اسم جديد في {field}"
+  },
+  "bomTable": {
+    "quantity": "Quantity",
+    "partNumber": "Part",
+    "partNumberTitle": "The part number, else the manufacturer part number (MPN)",
+    "name": "Name",
+    "qty": "Qty",
+    "supplier": "Supplier",
+    "unit": "Unit",
+    "unitTitle": "The unit price the roll-up chose at a quantity of {quantity}",
+    "extended": "Ext.",
+    "extendedTitle": "What the line adds to one product: its order at the chosen quantity, over that quantity",
+    "made": "made",
+    "noPrice": "No price",
+    "rodNoMaterial": "No material stated",
+    "rodLength": "{length} mm",
+    "rodStrands": "{strands, plural, one {# strand} other {# strands}}",
+    "rodFrom": "Start held on {on} ({kind})",
+    "rodTo": "End held on {on} ({kind})",
+    "lines": "{lines, plural, one {# line} other {# lines}}, {parts, plural, one {# part} other {# parts}}",
+    "extendedTotal": "Lines at {quantity}: {total} per product",
+    "rollupTotal": "Roll-up total with process, assembly and inspection: {total}",
+    "unpriced": "{count, plural, one {# line has no price} other {# lines have no price}}",
+    "pending": "{count, plural, one {# design an item names is} other {# designs items name are}} priced by commandagi check",
+    "short": "Short",
+    "shortTitle": "Units the offers do not cover at a quantity of {quantity}",
+    "shortOf": "{short} of {need} not covered",
+    "needOf": "The order for {quantity} makes {need}: {use} used, the rest spares, attrition or a panel's",
+    "qtyAndNeed": "{qty} ({need})",
+    "through": "{offer} through {via}",
+    "shortLines": "{count, plural, one {# line is short} other {# lines are short}} at {quantity}",
+    "shortLine": "{part}: {covered} of {need} covered, {short} short.",
+    "shortNext": "Next: {offers}.",
+    "shortNoOffer": "No other offer fills it.",
+    "indication": "an indication, not a price",
+    "notApproved": "Not approved",
+    "useOf": "{use} × {quantity} = {total}",
+    "buys": "{offer}: buy {ordered} × {pack}",
+    "buysCount": "{offer}: buy {ordered}"
+  }
+}

@@ -1,0 +1,7 @@
+*
+!packages/runtime/local-host/flow.mjs
+!packages/domain/world/flow.js
+!packages/domain/world/dfm.js
+!deployments/workloads/kernels/flow/main.mjs
+!deployments/workloads/kernels/flow/selfcheck.mjs
+!deployments/workloads/kernels/fea/jobs.py

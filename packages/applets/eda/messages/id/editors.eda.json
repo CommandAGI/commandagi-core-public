@@ -1,0 +1,1635 @@
+{
+  "edaEditor": {
+    "source": {
+      "kicadSchematic": "Skematik KiCad",
+      "kicadPcb": "PCB KiCad",
+      "kicadProject": "Proyek KiCad",
+      "kicad": "KiCad"
+    },
+    "loading": {
+      "file": "Memuat {name}",
+      "editor": "Memuat editor"
+    },
+    "error": {
+      "openFailed": "Gagal membuka: {message}",
+      "saveFailed": "Rangkaian ini tidak dapat disimpan.",
+      "notCircuit": "{file} bukan rangkaian. Rangkaian adalah skematik dalam kode (.sch.tsx) atau papan dalam kode (.pcb.tsx). Berkas KiCad dibuka sebagai impor.",
+      "closedOrReadOnly": "Rangkaian ini tertutup atau hanya-baca.",
+      "importNeedsFiles": "Impor ini disimpan sebagai berkas di sebelahnya, dan folder ini tidak dapat ditulis.",
+      "notCode": "Impor ini tidak dapat ditulis sebagai kode: {reason}"
+    },
+    "dismiss": "Tutup",
+    "menu": {
+      "import": "Impor…",
+      "downloadCircuitFiles": "Unduh sebagai berkas rangkaian",
+      "exportBoard": "Ekspor papan sebagai .kicad_pcb",
+      "exportSchematic": "Ekspor skematik sebagai .kicad_sch"
+    },
+    "info": {
+      "file": "Berkas",
+      "parts": "Komponen",
+      "nets": "Net",
+      "board": "Papan",
+      "schematic": "Skematik",
+      "project": "Proyek",
+      "libraries": "Pustaka",
+      "editable": "Dapat diedit",
+      "yes": "Ya",
+      "readOnly": "Hanya-baca",
+      "importedFromKicad": "Diimpor dari KiCad",
+      "connectivityFrom": "Konektivitas dibaca dari",
+      "disagreementsLabel": "Papan dan skematik tidak sama pada",
+      "disagreements": "{count, plural, one {# pin} other {# pin}}",
+      "carriedVerbatim": "Dibawa apa adanya",
+      "droppedDerived": "Dihitung ulang saat dibuka",
+      "droppedSummary": "{count, plural, one {# hasil isian} other {# hasil isian}}, diturunkan dari kontur",
+      "carriedSummary": "{count, plural, one {# bentuk} other {# bentuk}} pada {kinds, plural, one {# jenis} other {# jenis}}",
+      "attached": "Terlampir"
+    },
+    "fab": {
+      "title": "Fabrikasi & Plot",
+      "description": "Keluaran manufaktur (Gerber RS-274X, bor Excellon, BOM, pick-and-place, IPC-2581, ODB++, 3D) dan plot vektor, dibuat di sisi klien dari papan dan disimpan ke Drive Anda."
+    },
+    "export3d": {
+      "step": "Save the 3D model as STEP",
+      "obj": "Save the 3D model as OBJ",
+      "building": "Membuat {format}…",
+      "opened": "Membuka {name}",
+      "saved": "{name} disimpan ke Drive Anda",
+      "failed": "Ekspor gagal: {message}"
+    },
+    "code": {
+      "declared": "{file} mendeklarasikan komponen, net, dan papan yang ditampilkan di sini. Setiap suntingan pada semuanya ditulis ke dalam berkas.",
+      "source": "{file} adalah sumber skematik ini. Setiap suntingan ditulis ke dalamnya.",
+      "boardSource": "{file} adalah sumber papan ini. Setiap suntingan ditulis ke dalamnya.",
+      "notWritable": "{file} tidak dapat ditulis di sini.",
+      "openTheCode": "Buka kodenya"
+    },
+    "rightTabs": {
+      "details": "Detail",
+      "changes": "Perubahan",
+      "bom": "BOM"
+    },
+    "leftPanels": {
+      "library": "Pustaka",
+      "libraryUnavailable": "Pustaka tidak tersedia di sini."
+    }
+  },
+  "projectMeta": {
+    "circuit": "Rangkaian",
+    "parts": "Komponen",
+    "placed": "Ditempatkan",
+    "placedOf": "{placed} dari {total}",
+    "nets": "Net",
+    "libraries": "Pustaka",
+    "designRules": "Aturan desain",
+    "noMetadata": "Tidak ada aturan desain — rangkaian ini tidak memuat .kicad_pro.",
+    "minClearance": "Jarak minimum",
+    "minTrackWidth": "Lebar jalur minimum",
+    "minViaDiameter": "Diameter via minimum",
+    "minThroughHole": "Lubang tembus minimum",
+    "netClasses": "{count, plural, one {Kelas net (#)} other {Kelas net (#)}}",
+    "colName": "Nama",
+    "colClearance": "Jarak",
+    "colTrack": "Jalur",
+    "colViaDiameter": "Via Ø",
+    "colViaDrill": "Bor via",
+    "colNets": "Net",
+    "textVariables": "Variabel teks"
+  },
+  "componentLibrary": {
+    "title": "Pustaka komponen",
+    "searchPlaceholder": "Cari komponen, paket, kata kunci…",
+    "categories": {
+      "resistor": "Resistor",
+      "capacitor": "Kapasitor",
+      "inductor": "Induktor",
+      "diode": "Dioda",
+      "led": "LED",
+      "transistor": "Transistor",
+      "ic": "IC",
+      "connector": "Konektor",
+      "crystal": "Kristal",
+      "mechanical": "Mekanik"
+    },
+    "categoryFilterTitle": "Saring: {category}",
+    "allTech": "Semua",
+    "padTechnologyLabel": "Teknologi pad",
+    "packageFamilyTitle": "Keluarga paket",
+    "allFamilies": "Semua keluarga",
+    "pinsLabel": "Pin",
+    "clear": "Hapus",
+    "clearFiltersTitle": "Hapus semua saringan",
+    "resultCount": "{count, plural, one {# komponen} other {# komponen}} · seret ke papan atau klik lalu klik untuk menempatkan",
+    "noResults": "Tidak ada komponen yang cocok dengan saringan ini.",
+    "itemTooltip": "{id}\n{category} · {tech} · {pinCount, plural, one {# pin} other {# pin}} · {family}",
+    "moreResults": "+{count} lagi — persempit saringan."
+  },
+  "boardSetupPanel": {
+    "error": {
+      "invalidFiles": "Berkas pengaturan papan tidak valid.",
+      "needsNets": "Kelas net {name} tidak menyebut net apa pun. Sebutkan net-netnya, atau beri nama Default agar memuat semua net lainnya.",
+      "unavailableTitle": "Pengaturan papan tidak tersedia"
+    },
+    "title": "Pengaturan Papan",
+    "thickness": {
+      "label": "Tebal papan (mm)"
+    },
+    "copperLayers": "Lapisan tembaga: {count}",
+    "fab": {
+      "title": "Fabrikasi",
+      "notStated": "Belum diisi",
+      "house": "Pabrik papan",
+      "housePlaceholder": "JLCPCB",
+      "currency": "Mata uang",
+      "source": "Sumber penawaran",
+      "sourcePlaceholder": "Halaman penawaran dan hari saat dibaca",
+      "date": "Tanggal penawaran",
+      "leadTimeDays": "Waktu pengiriman (hari)",
+      "prices": {
+        "title": "Tingkatan harga",
+        "quantity": "Jumlah",
+        "unitPrice": "Harga satuan",
+        "unitPriceHigh": "Harga satuan tertinggi",
+        "add": "+ Tambah tingkatan harga",
+        "remove": "Hapus tingkatan harga"
+      },
+      "finish": "Finishing",
+      "mask": "Masker solder",
+      "maskPlaceholder": "Hijau",
+      "silk": "Sablon sutra",
+      "silkPlaceholder": "Putih",
+      "minTrack": "Jalur minimum (mm)",
+      "minSpace": "Jarak minimum (mm)",
+      "minDrill": "Bor minimum (mm)",
+      "minAnnularRing": "Cincin anular minimum (mm)",
+      "maxLayers": "Lapisan maksimum",
+      "thicknesses": "Ketebalan (mm)",
+      "assembly": {
+        "title": "Perakitan",
+        "house": "Pabrik perakitan",
+        "sides": "Sisi",
+        "top": "Atas",
+        "bottom": "Bawah"
+      },
+      "inspection": {
+        "title": "Pemeriksaan",
+        "electrical": "Uji listrik",
+        "flyingProbe": "Probe terbang",
+        "fixture": "Alat uji",
+        "none": "Tidak ada",
+        "procedure": "Prosedur",
+        "acceptance": "Kriteria penerimaan"
+      },
+      "compliance": {
+        "title": "Kepatuhan",
+        "rohs": "RoHS",
+        "reach": "REACH",
+        "eccn": "ECCN",
+        "compliant": "Sesuai",
+        "exempt": "Dikecualikan",
+        "nonCompliant": "Tidak sesuai",
+        "svhc": "SVHC",
+        "unknown": "Tidak diketahui"
+      },
+      "shipping": {
+        "title": "Pengiriman",
+        "hsCode": "Kode HS",
+        "origin": "Negara asal",
+        "hazmat": "Bahan berbahaya",
+        "hazmatPlaceholder": "Tidak ada"
+      },
+      "error": {
+        "number": "{field} harus berupa angka lebih dari nol.",
+        "thicknesses": "Ketebalan adalah panjang dalam mm, dipisahkan koma.",
+        "price": "Tingkatan harga {row} memerlukan jumlah lebih dari nol dan harga satuan nol atau lebih.",
+        "house": "Harga memerlukan pabrik papan: isi namanya."
+      }
+    },
+    "netClasses": {
+      "title": "Kelas Net",
+      "columns": {
+        "nets": "Net",
+        "name": "Nama",
+        "clearance": "Jarak",
+        "trackWidth": "Lebar jalur",
+        "viaDiameter": "Via Ø",
+        "viaDrill": "Bor via",
+        "netsHint": "Nama net, dipisah dengan koma"
+      },
+      "empty": "Belum ada kelas net. Tambahkan satu untuk memulai.",
+      "deleteRow": "Hapus kelas net",
+      "addClass": "+ Tambah kelas"
+    },
+    "save": {
+      "saving": "Menyimpan…",
+      "save": "Simpan",
+      "success": "Pengaturan papan disimpan"
+    }
+  },
+  "importSheet": {
+    "title": "Impor ke skematik",
+    "description": "Pilih berkas Drive dan ubah menjadi skematik KiCad. Sumber <code>.tsx</code> tscircuit dikompilasi di browser Anda menjadi skematik; daftar hanya menampilkan berkas yang didukung pengimpor.",
+    "listError": "Tidak dapat mencantumkan berkas: {error}",
+    "loading": "Memuat berkas Anda…",
+    "empty": "Tidak ada berkas yang dapat diimpor. Tulis <code>.tsx</code> tscircuit di Drive, lalu impor di sini.",
+    "convertWith": "Ubah “{name}” dengan",
+    "importing": "Mengimpor…",
+    "importFailed": "Impor gagal: {error}",
+    "errors": {
+      "cannotReadFile": "Berkas yang dipilih tidak dapat dibaca."
+    },
+    "importer": {
+      "tscircuit": "tscircuit (.tsx) → Skematik"
+    },
+    "close": "Tutup"
+  },
+  "plotPanel": {
+    "title": "Plot {kind}",
+    "plotButton": "Plot ke SVG",
+    "plotting": "Memplot…",
+    "description": "Menyimpan SVG vektor ke Drive Anda. Anda dapat mencetak SVG ke PDF dari browser."
+  },
+  "fabPanel": {
+    "title": "Keluaran fabrikasi",
+    "source": "Sumber: <code>{stem}.kicad_pcb</code> — setiap artefak disimpan ke Drive Anda.",
+    "generating": "Membuat…",
+    "validating": "Memvalidasi…",
+    "formats": {
+      "pdf": "PDF (papan)",
+      "obj": "OBJ (3D)",
+      "step": "STEP (3D)",
+      "validate": "Validasi keluaran"
+    },
+    "validation": {
+      "label": "Validasi:",
+      "gerbersCount": "{count, plural, one {# gerber} other {# gerber}}",
+      "drillsCount": "{count, plural, one {# bor} other {# bor}}",
+      "errorsCount": "{count, plural, one {# galat} other {# galat}}",
+      "warningsCount": "{count, plural, one {# peringatan} other {# peringatan}}",
+      "severity": {
+        "error": "Galat",
+        "warning": "Peringatan"
+      }
+    },
+    "error": {
+      "prefix": "Galat: {message}"
+    },
+    "saved": {
+      "summary": "{count, plural, one {Menyimpan # berkas ke Drive:} other {Menyimpan # berkas ke Drive:}}"
+    },
+    "table": {
+      "file": "Berkas",
+      "size": "Ukuran"
+    }
+  },
+  "simPanel": {
+    "title": "Simulasi SPICE",
+    "close": "Tutup",
+    "run": {
+      "button": "Jalankan simulasi",
+      "running": "Berjalan…",
+      "simulating": "Menyimulasikan…"
+    },
+    "plot": {
+      "noData": "Tidak ada titik data berhingga untuk diplot."
+    },
+    "unavailable": {
+      "title": "Simulasi tidak tersedia",
+      "deckLabel": "Deck SPICE:"
+    },
+    "result": {
+      "noVectors": "Simulasi berhasil, tetapi tidak menghasilkan vektor sinyal untuk diplot.",
+      "opPointLabel": "Titik operasi (nilai node)",
+      "noData": "Simulasi berhasil, tetapi tidak mengembalikan data."
+    },
+    "log": {
+      "show": "Tampilkan log ngspice",
+      "hide": "Sembunyikan log ngspice",
+      "empty": "(tidak ada keluaran log)"
+    },
+    "error": {
+      "unexpected": "Galat tak terduga: {message}"
+    }
+  },
+  "board3d": {
+    "theme": {
+      "label": "Papan",
+      "title": "Solder mask dan lapisan akhir permukaan",
+      "ariaLabel": "Solder mask papan dan lapisan akhir permukaan"
+    },
+    "themes": {
+      "green-hasl": "Hijau · HASL",
+      "green-enig": "Hijau · ENIG",
+      "red-enig": "Merah · ENIG",
+      "blue-hasl": "Biru · HASL",
+      "black-enig": "Hitam · ENIG",
+      "purple-enig": "Ungu · ENIG",
+      "white-hasl": "Putih · HASL"
+    },
+    "status": {
+      "linked": "{count, plural, one {# terhubung} other {# terhubung}}",
+      "generated": "{count, plural, one {# dibuat} other {# dibuat}}",
+      "unsupported": "{count, plural, one {# tidak didukung} other {# tidak didukung}}"
+    },
+    "ghost": {
+      "label": "Komponen transparan",
+      "title": "Gambar komponen yang ditempatkan secara transparan agar tembaga di bawahnya terbaca. Ini preferensi tampilan — papan tidak berubah."
+    },
+    "pcbMode": {
+      "title": "Mode PCB",
+      "counts": "{held} ditahan · {bodies} badan mengikuti · {mechanical} mekanik",
+      "unmovable": "{count, plural, one {# badan hasil generasi tidak dapat mengikuti komponennya} other {# badan hasil generasi tidak dapat mengikuti komponennya}}",
+      "placement": {
+        "title": "Penempatan",
+        "componentAriaLabel": "Komponen ditahan pada bidang lapisan",
+        "u": "u (mm)",
+        "v": "v (mm)",
+        "rotation": "Rotasi (°)"
+      },
+      "autoplace": {
+        "label": "Tempatkan otomatis lapisan ini",
+        "title": "Optimalkan setiap komponen yang ditahan pada bidang lapisan ini, tulis hasilnya sebagai parameter mate, lalu simpan papan"
+      },
+      "status": {
+        "moved": "{name} dipindahkan — papan disimpan dan diproyeksikan ulang",
+        "autoplaced": "{count, plural, one {# komponen} other {# komponen}} ditempatkan ulang, {percent}% lebih baik",
+        "dragged": "{name} diseret ke u {u} · v {v} — {points, plural, =0 {tidak ada titik jejak tertambat yang diikuti} one {# titik jejak tertambat diikuti} other {# titik jejak tertambat diikuti}}"
+      },
+      "drag": {
+        "hint": "Seret komponen yang sudah ditempatkan di tampilan 3D untuk memindahkannya pada bidang lapisannya ({count} dapat diseret)."
+      }
+    },
+    "thermal": {
+      "part": "Termal",
+      "off": "Mati",
+      "supply": "Vin",
+      "output": "Vout",
+      "load": "mA"
+    }
+  },
+  "ratsnest": {
+    "refused": "Ratsnest tidak dapat diturunkan:",
+    "noPads": "{footprint} tidak memberi pad:",
+    "unheld": "{component} tidak ditahan pada bidang lapisan mana pun:",
+    "toRoute": "{count, plural, one {# koneksi masih perlu dirutekan} other {# koneksi masih perlu dirutekan}}",
+    "short": "Tembaga menghubungkan {pads} pad pada net skematik {nets} — skematik tidak menghubungkan satu pun dari mereka.",
+    "unrealised": "{ref}.{pin} pada {net} tidak memiliki tembaga:",
+    "undeclared": "{count, plural, one {# penempatan tidak mendeklarasikan komponen skematik} other {# penempatan tidak mendeklarasikan komponen skematik}} ({ids}).",
+    "unbound": "{count, plural, one {# bagian tembaga tidak mendeklarasikan pengikatan} other {# bagian tembaga tidak mendeklarasikan pengikatan}}, jadi tidak ada yang merealisasikan net di sini. Papan impor membawa nomor net, bukan pengikatan.",
+    "unclaimed": "{count, plural, one {# pad tidak berada pada net skematik mana pun} other {# pad tidak berada pada net skematik mana pun}}.",
+    "routed": "{count, plural, one {# net sudah dirutekan penuh} other {# net sudah dirutekan penuh}}.",
+    "clean": "Setiap net yang dideklarasikan skematik sudah direalisasikan dalam tembaga."
+  },
+  "bomPanel": {
+    "search": {
+      "placeholder": "Saring BOM…"
+    },
+    "exportCsv": {
+      "title": "Ekspor BOM sederhana sebagai CSV ke Drive Anda"
+    },
+    "count": "{lines, plural, one {# baris} other {# baris}} · {parts, plural, one {# komponen} other {# komponen}}",
+    "sources": {
+      "aria": "Sumber katalog",
+      "includeTitle": "Sertakan {name}",
+      "unconfiguredTitle": "{name} belum dikonfigurasi",
+      "status": {
+        "on": "aktif",
+        "off": "Nonaktif",
+        "setup": "Atur"
+      }
+    },
+    "sourceStatus": {
+      "ok": "Ok",
+      "unconfigured": "Belum dikonfigurasi",
+      "unknown": "Tidak diketahui",
+      "error": "Galat"
+    },
+    "catalogs": {
+      "disclosure": "Katalog privat",
+      "loading": "Memuat berkas…",
+      "empty": "Tambahkan katalog CSV, TSV, JSON, atau JSONL ke folder Drive ini.",
+      "preview": "Pratinjau",
+      "listError": "Tidak dapat mencantumkan berkas katalog di folder proyek ini.",
+      "previewError": "Tidak dapat membaca {name} sebagai katalog komponen.",
+      "importSuccess": "{name} siap untuk penawaran.",
+      "importError": "Tidak dapat menormalkan katalog ini."
+    },
+    "import": {
+      "rowSummary": "{rows, plural, one {# baris} other {# baris}} · {mpns, plural, one {# MPN} other {# MPN}} · {offers, plural, one {# penawaran} other {# penawaran}}",
+      "mappingKept": "Disimpan sebagai atribut",
+      "cancel": "Batal",
+      "importButton": "Impor katalog",
+      "importing": "Mengimpor…"
+    },
+    "policy": {
+      "disclosure": "Kebijakan penawaran",
+      "builds": "Pembuatan",
+      "preferred": "Pilihan",
+      "lowestCost": "Biaya terkirim terendah",
+      "maxLeadDays": "Waktu tunggu maks. (hari)",
+      "anyPlaceholder": "Apa saja",
+      "authorizedOnly": "Hanya penawaran resmi",
+      "bindingOnly": "Hanya penawaran yang akan dipenuhi",
+      "note": "USD · pemasok pilihan dapat berharga hingga 5% lebih mahal."
+    },
+    "quote": {
+      "button": "{count, plural, one {Tawarkan # pembuatan} other {Tawarkan # pembuatan}}",
+      "quoting": "Membuat penawaran…",
+      "resolved": "{resolved}/{total} terselesaikan",
+      "noTotal": "Tidak ada total",
+      "noOffers": "Tidak ditemukan penawaran yang dapat dibeli. Periksa akses sumber dan identitas komponen.",
+      "failed": "Tidak dapat membuat penawaran untuk BOM ini. Coba lebih sedikit sumber atau periksa akses katalog."
+    },
+    "list": {
+      "empty": "Belum ada komponen yang ditempatkan.",
+      "noMatch": "Tidak ada baris yang cocok.",
+      "identityButton": "Identitas",
+      "addIdentityButton": "Tambah identitas",
+      "suppliersButton": "Pemasok",
+      "addSuppliersButton": "Tambah pemasok",
+      "ipnValue": "IPN {ipn}",
+      "orderSummary": "{currency} {price} · pesan {qty}",
+      "offerAria": "Penawaran untuk {refs}",
+      "unresolvedPrefix": "Belum terselesaikan · {reason}"
+    },
+    "identityForm": {
+      "ipnLabel": "IPN",
+      "ipnPlaceholder": "Komponen tim yang stabil",
+      "manufacturerLabel": "Produsen",
+      "mpnLabel": "MPN",
+      "cancel": "Batal",
+      "save": "Simpan identitas"
+    },
+    "save": {
+      "bom": "Simpan BOM",
+      "lock": "Simpan kunci",
+      "success": "{name} disimpan ke Drive Anda."
+    }
+  },
+  "pcbPreview": {
+    "error": "Tidak dapat merender papan",
+    "loading": "Memuat papan…"
+  },
+  "schPreview": {
+    "error": "Tidak dapat merender skematik",
+    "loading": "Memuat skematik…"
+  },
+  "schEditor": {
+    "loading": "Memuat skematik…",
+    "loadError": "Gagal memuat skematik: {message}",
+    "empty": {
+      "title": "Tidak ada berkas skematik",
+      "body": "Belum ada skematik untuk <strong>{name}</strong>. Anda dapat memulai skematik kosong dan mulai menggambar.",
+      "create": "Buat skematik baru"
+    },
+    "toolbar": {
+      "groups": {
+        "tools": "Alat",
+        "view": "Tampilan",
+        "checks": "Pemeriksaan"
+      },
+      "placeSymbolPlaceholder": "— pilih simbol —",
+      "fit": {
+        "title": "Sesuaikan ke tampilan"
+      },
+      "undo": "Urungkan",
+      "redo": "Ulangi",
+      "annotate": {
+        "title": "Berikan referensi pada simbol yang belum diberi anotasi",
+        "label": "Anotasi"
+      },
+      "erc": {
+        "title": "Pemeriksaan Aturan Listrik",
+        "label": "ERC"
+      },
+      "spice": {
+        "title": "Ekspor deck .cir ngspice dari net skematik",
+        "label": "SPICE"
+      },
+      "sim": {
+        "title": "Jalankan simulasi ngspice di browser",
+        "label": "Sim"
+      }
+    },
+    "hints": {
+      "select": "klik = pilih · seret simbol = pindahkan · R = putar · Del = hapus · gulir = zoom",
+      "wire": "klik = tambah titik · klik ganda/Esc = selesai",
+      "junction": "klik = tempatkan sambungan",
+      "label": "klik = tempatkan label",
+      "power": "pilih net · klik = tempatkan simbol daya",
+      "delete": "klik elemen = hapus",
+      "symbol": "pilih simbol · klik = tempatkan"
+    },
+    "sheet": {
+      "unnamed": "(tanpa nama)",
+      "placeholder": "(lembar)",
+      "noFile": "(tanpa berkas)",
+      "toast": "Lembar \"{name}\" → {file}"
+    },
+    "toast": {
+      "readOnly": "Hanya-baca — tidak dapat disimpan.",
+      "saved": "Disimpan.",
+      "saveError": "Galat simpan: {message}",
+      "annotated": "{count, plural, one {Memberi anotasi # simbol.} other {Memberi anotasi # simbol.}}",
+      "resolveFailed": "Tidak dapat menyelesaikan {ref}",
+      "placed": "Menambahkan {name} — klik untuk menempatkan",
+      "addFailed": "Gagal menambahkan: {message}",
+      "readSymbolFailed": "Tidak dapat membaca simbol {name}",
+      "labelEmpty": "Ketik label di bilah opsi terlebih dahulu."
+    },
+    "panel": {
+      "symbolLibrary": "Pustaka simbol",
+      "properties": "Properti",
+      "nothingSelected": "Tidak ada yang dipilih.",
+      "selected": "{kind} dipilih.",
+      "kinds": {
+        "wire": "Kabel",
+        "label": "Label",
+        "junction": "Sambungan"
+      },
+      "delete": "Hapus",
+      "netlist": {
+        "title": "Netlist",
+        "nets": "Net: {count}",
+        "components": "Komponen: {count}"
+      },
+      "spice": {
+        "title": "Deck SPICE (.cir)",
+        "warnings": "{count, plural, one {# peringatan:} other {# peringatan:}} {list}",
+        "note": "Disimpan sebagai .cir ke Drive Anda — jalankan dengan ngspice (native) atau mesin wasm di browser di bawah."
+      },
+      "erc": {
+        "title": "ERC ({count})",
+        "filter": {
+          "all": "Semua {count}",
+          "error": "Galat {count}",
+          "warning": "Peringatan {count}"
+        },
+        "none": "Tidak ada pelanggaran.",
+        "severity": {
+          "error": "Galat",
+          "warning": "Peringatan"
+        }
+      }
+    },
+    "properties": {
+      "reference": "Referensi",
+      "value": "Nilai",
+      "bomIdentity": "Identitas BOM",
+      "ipnLabel": "Komponen internal (IPN)",
+      "ipnPlaceholder": "Nomor komponen tim yang tetap",
+      "manufacturerLabel": "Pabrikan",
+      "mpnLabel": "Nomor komponen pabrikan (MPN)",
+      "drawLabel": "Draw",
+      "rotate": "Putar 90°",
+      "suppliers": "Pemasok",
+      "supplier": "Pemasok",
+      "supplierSku": "Nomor part mereka",
+      "supplierCurrency": "Mata uang",
+      "supplierMoq": "Pesanan minimum",
+      "supplierMultiple": "Kelipatan pesanan",
+      "supplierLeadTime": "Waktu tunggu (hari)",
+      "supplierStock": "Stok",
+      "supplierPreorder": "Can pre-order now",
+      "supplierPool": "Shares stock with (pool)",
+      "supplierVia": "Bought through (supplier file)",
+      "supplierSource": "Asal harga",
+      "supplierDate": "Harga dibaca pada",
+      "supplierLink": "Tautan",
+      "supplierPriceBreaks": "Tingkat harga",
+      "price_quantity": "Mulai jumlah",
+      "price_unitPrice": "Harga satuan",
+      "price_unitPriceHigh": "Harga satuan, tinggi",
+      "priceBreakAdd": "Tambah tingkat harga",
+      "priceBreakRemove": "Hapus tingkat harga",
+      "supplierAdd": "Tambah pemasok",
+      "supplierRemove": "Hapus pemasok",
+      "supplierNone": "Belum ada pemasok: pemeriksaan pengadaan menyebut bagian ini.",
+      "supplierUnreadable": "Ketentuan pemasok bagian ini bukan JSON. Atur di kode.",
+      "supplierSameName": "Dua pemasok bernama sama.",
+      "supplierBadCurrency": "Mata uang adalah tiga huruf kapital: USD.",
+      "supplierBadDate": "Tanggal berformat YYYY-MM-DD.",
+      "supplierBadNumber": "Tingkat harga memakai jumlah bulat dari 1 dan harga dari 0; harga tingginya tidak di bawah harga rendahnya.",
+      "supplierLeadTimeHigh": "Lead time, high (days)",
+      "supplierSamplesDays": "Samples (days)",
+      "supplierTooling": "Tooling (a cost, or unknown)",
+      "supplierFile": "Supplier file",
+      "supplierService": "Bought through (service)",
+      "supplierKind": "Offer",
+      "kind_stock": "Stock",
+      "kind_quote": "Quote",
+      "kind_listing": "Listing",
+      "kind_broker": "Broker lot",
+      "supplierConfidence": "Can be bought at",
+      "confidence_default": "As its kind says",
+      "confidence_firm": "Firm",
+      "confidence_indication": "An indication",
+      "supplierBadTooling": "Tooling is a cost from 0, or the word unknown.",
+      "alternates": "Alternates",
+      "need": "Need per order",
+      "need_spares": "Spares per order",
+      "need_attrition": "Attrition (rate)",
+      "need_attritionMin": "Attrition, at least",
+      "need_multiple": "Round up to a multiple of",
+      "alternate": "Alternate",
+      "alternateAdd": "Add alternate",
+      "alternateRemove": "Remove alternate",
+      "alternate_manufacturer": "Manufacturer",
+      "alternate_mpn": "Manufacturer part (MPN)",
+      "alternate_note": "Note",
+      "alternate_datasheet": "Datasheet",
+      "alternate_approved": "Approved",
+      "alternate_differences": "Differences, one a line",
+      "alternate_differencesHint": "rated stroke 1.5 mm, not 2.0 mm",
+      "alternateOffers": "{count, plural, one {# offer} other {# offers}} in the code"
+    }
+  },
+  "schSymbolLibrary": {
+    "searchPlaceholder": "Cari simbol…",
+    "categories": {
+      "passive": "Pasif",
+      "semiconductor": "Semikonduktor",
+      "ic": "IC",
+      "power": "Daya",
+      "connector": "Konektor",
+      "other": "Lainnya"
+    },
+    "count": "{count} di berkas · klik untuk menempatkan",
+    "countWithLibraries": "{count} di berkas · {libCount} di pustaka · klik untuk menempatkan",
+    "libGroup": "Pustaka (tambahkan saat menempatkan)",
+    "powerBadge": "Pwr",
+    "pinBadge": "{count}p",
+    "noMatch": "Tidak ada simbol yang cocok."
+  },
+  "pcbEditor": {
+    "loading": "Mengurai PCB…",
+    "loadError": "Gagal memuat PCB: {message}",
+    "toolbar": {
+      "groups": {
+        "tools": "Alat",
+        "view": "Tampilan",
+        "board": "Papan",
+        "edit": "Edit",
+        "checks": "Pemeriksaan",
+        "output": "Keluaran"
+      },
+      "fit": {
+        "title": "Sesuaikan ke tampilan"
+      },
+      "zoomIn": {
+        "title": "Perbesar"
+      },
+      "zoomOut": {
+        "title": "Perkecil"
+      },
+      "undo": {
+        "label": "Urungkan",
+        "withLabel": "Urungkan: {label}"
+      },
+      "redo": {
+        "label": "Ulangi"
+      },
+      "updateFromSch": {
+        "title": "Tempatkan komponen skematik yang belum ditempatkan dengan footprint pustakanya"
+      },
+      "findPlaceholder": "Cari ref…",
+      "ruleWidth": "Kelas {rule}: {width} mm",
+      "ruleWidthTitle": "Kelas net {rule} menggambar {net} dengan lebar {width} mm, lebih lebar dari lebar yang dipilih"
+    },
+    "panel": {
+      "layers": "Lapisan",
+      "stackup": {
+        "title": "Jumlah lapisan tembaga pada susunan lapisan papan",
+        "label": "Lapisan tembaga"
+      },
+      "objectRows": {
+        "footprints": "Footprint / Pad",
+        "zoneFills": "Isian zona",
+        "text": "Teks",
+        "ratsnest": "Ratsnest (kabel udara)"
+      },
+      "placingHint": "menempatkan <accent>{id}</accent> — klik papan (atau seret dari pustaka)",
+      "placementOptimizer": {
+        "title": "Batasan tata letak",
+        "convictionLabel": "keyakinan {ref}",
+        "convictionTitle": "Seberapa yakin Anda pada posisi footprint ini: 0 = bebas, 1 = dikunci",
+        "netClass": {
+          "normal": "Normal",
+          "noisy": "Bising",
+          "sensitive": "Peka"
+        },
+        "criticalityLabel": "Kekritisan",
+        "criticalityTitle": "Kekritisan net — makin tinggi, makin dulu penempatan dan perutean memperpendeknya",
+        "currentLabel": "Arus (A)",
+        "currentTitle": "Arus sinyal (A) — kekuatan sumber medan untuk suku EMI",
+        "counts": "Net tergolong {nets} · komponen dikunci {pinned}",
+        "countsTitle": "Net yang tergolong bising atau peka, dan komponen dengan keyakinan. Masing-masing menjadi batasan dalam berkas papan.",
+        "netEdit": "Kelas net dari {net}",
+        "convictionEdit": "Keyakinan {ref}"
+      },
+      "bom": {
+        "title": "Daftar bahan (BOM)"
+      },
+      "drc": {
+        "title": "DRC ({count})",
+        "filter": {
+          "all": "Semua {count}",
+          "error": "Galat {count}",
+          "warning": "Peringatan {count}"
+        },
+        "none": "Tidak ada pelanggaran.",
+        "noneAtSeverity": "Tidak ada pada tingkat ini.",
+        "accepted": "Diterima oleh {id}",
+        "severity": {
+          "error": "Galat",
+          "warning": "Peringatan"
+        }
+      },
+      "selection": {
+        "title": "Pilihan",
+        "nothingSelected": "Tidak ada yang dipilih",
+        "rotate90": "Putar 90",
+        "flip": "Balik",
+        "delete": "Hapus",
+        "pad": {
+          "number": "Pad {number}",
+          "netLabel": "Net",
+          "noNet": "(tanpa net)",
+          "netAria": "Net pad"
+        },
+        "track": {
+          "title": "Jalur",
+          "rule": "Routing rule",
+          "rules": {
+            "45": "Route at 45°",
+            "90": "Route at 90°",
+            "any": "Route at any angle"
+          }
+        },
+        "via": {
+          "title": "Via"
+        },
+        "fields": {
+          "library": "Pustaka",
+          "layer": "Lapisan",
+          "rotation": "Rotasi",
+          "position": "Posisi",
+          "shape": "Pad",
+          "layers": "Lapisan",
+          "netLength": "Panjang net"
+        }
+      },
+      "board": {
+        "title": "Papan",
+        "stats": {
+          "footprints": "Footprint",
+          "pads": "Pad",
+          "tracks": "Jalur",
+          "arcs": "Busur",
+          "vias": "Via",
+          "zones": "Zona",
+          "nets": "Net",
+          "trackLength": "Panjang jalur",
+          "thickness": "Ketebalan",
+          "size": "Ukuran"
+        }
+      },
+      "nets": {
+        "title": "Net ({count})",
+        "filterPlaceholder": "Saring net…"
+      }
+    },
+    "hints": {
+      "select": "klik = pilih · seret area kosong = pilih kotak · shift-klik = banyak · seret footprint = pindahkan · seret tengah = geser · gulir = zoom",
+      "track": "klik = simpan ruas · / = sudut · spasi = balik sudut · backspace = urungkan ruas · esc / klik kanan / klik dua kali = akhiri",
+      "via": "klik = tempatkan via",
+      "line": "klik dua titik untuk menggambar garis pada {layer} · esc = akhiri",
+      "text": "klik untuk menempatkan teks pada {layer}",
+      "delete": "klik = hapus elemen",
+      "footprint": "pilih footprint dari pustaka → klik papan untuk menempatkan",
+      "zone": "klik = sudut zona pada {layer} · sudut pada pad net-nya · enter / klik dua kali / sudut pertama = tutup · backspace = urungkan sudut · esc = batal"
+    },
+    "measure": {
+      "info": "Jarak {d} mm · dx {dx} · dy {dy} mm",
+      "clickEndPoint": " · klik titik akhir"
+    },
+    "routeTooltip": {
+      "main": "Panjang {len} mm · {ang}° · {angleMode} · {width} mm",
+      "angleMode": {
+        "45": "45°",
+        "90": "90°",
+        "free": "Sudut bebas",
+        "arc": "Sudut busur"
+      },
+      "snap": " · snap"
+    },
+    "toast": {
+      "shoveConflict": "Dorong: jalur punya konflik yang belum selesai",
+      "shoveFailed": "Dorong gagal: {message}",
+      "footprintLoading": "Footprint masih dimuat — coba lagi",
+      "placeFailed": "Penempatan gagal: {message}",
+      "routeIncomplete": "Dirutekan {routed, plural, one {# net} other {# net}}. Belum dirutekan ({count}): {connections}",
+      "diffPairRouted": "Pasangan diferensial {net1} / {net2} dirutekan",
+      "tuned": "Panjang {oldLen} → {newLen} mm",
+      "footprintNotFound": "Tidak ada footprint yang cocok dengan \"{query}\"",
+      "updateFromSchSummary": "{added} ditempatkan",
+      "updateFromSchUnresolved": ", {count} belum terselesaikan",
+      "updateFromSch": "Perbarui dari Sch: {summary}",
+      "updateFromSchFailed": "Perbarui dari Sch gagal: {message}",
+      "readOnly": "Hanya baca — tidak dapat menyimpan",
+      "saved": "Tersimpan",
+      "saveFailed": "Gagal menyimpan: {message}",
+      "drcResult": "DRC: {count, plural, one {# pelanggaran} other {# pelanggaran}}",
+      "zonesFilled": "Mengisi {count, plural, one {# zona} other {# zona}}: {area} mm² tembaga",
+      "laidOut": "Tata letak selesai: semua net dirutekan, {drc, plural, one {# galat DRC} other {# galat DRC}}, skor {score}",
+      "layoutIncomplete": "Tata letak selesai dengan {count, plural, one {# koneksi} other {# koneksi}} belum dirutekan",
+      "layoutScored": "Skor tata letak {total} · {failing, plural, =0 {semua pemeriksaan lolos} one {# pemeriksaan gagal} other {# pemeriksaan gagal}}",
+      "layoutChecked": "{failing, plural, =0 {Semua pemeriksaan tata letak lolos} one {# pemeriksaan tata letak gagal} other {# pemeriksaan tata letak gagal}}",
+      "netsRouted": "Dirutekan {routed, plural, one {# net} other {# net}}, sisa {left, plural, one {# koneksi} other {# koneksi}}",
+      "groupPlaced": "Ditempatkan {count, plural, one {# komponen} other {# komponen}}",
+      "rippedUp": "Menghapus {count, plural, one {# potong} other {# potong}} tembaga",
+      "constrained": "Batasan ditulis ke dalam papan",
+      "bomCsvSaved": "CSV BOM disimpan ke Drive Anda",
+      "bomIdentityUpdated": "Identitas BOM untuk {refs} diperbarui",
+      "bomOffersUpdated": "Penawaran BOM untuk {refs} diperbarui",
+      "trackTouchesNothing": "Mulai atau akhiri jalur pada pad, via, atau jalur lain. Pada papan yang skematiknya memiliki net, tembaga yang tidak menyentuh apa pun tidak memiliki net.",
+      "textEmpty": "Ketik teksnya di bilah opsi terlebih dahulu.",
+      "filesWritten": "{count, plural, one {Menulis {name}.} other {Menulis # berkas.}}",
+      "writeFailed": "Berkas tidak dapat ditulis: {message}",
+      "zoneAdded": "Zona pada {layer}, net {net}. Isi zona membuat tembaganya.",
+      "zoneTouchesNothing": "Tidak ada sudut zona yang berada di pad, via, atau jalur {net}. Pada papan yang skematiknya memiliki net, zona mendapat net dari apa yang disentuh sudutnya.",
+      "libraryDropOnPart": "Lepaskan {name} pada komponen papan, atau pilih komponen terlebih dahulu.",
+      "libraryUnread": "{ref} tidak dapat dibaca."
+    },
+    "statusBar": {
+      "x": "X {value}",
+      "y": "Y {value} mm",
+      "grid": "Grid {value} mm",
+      "tool": "Alat: {tool}",
+      "selectedCount": "{count, plural, one {# dipilih} other {# dipilih}}"
+    }
+  },
+  "pcbLayerList": {
+    "title": "Lapisan",
+    "noStack": "Papan ini tidak menyatakan penampang lintang, jadi tidak punya bidang lapisan. Isi Pengaturan Papan → Susunan Fisik dan bidang serta tanda lapisan mengikutinya.",
+    "offset": "{mm} mm",
+    "noOffset": "Elevasi tidak dinyatakan",
+    "members": "{count, plural, one {# badan} other {# badan}}",
+    "show": "Tampilkan {layer}",
+    "hide": "Sembunyikan {layer}"
+  },
+  "sheetView": {
+    "aria": "Lembar skematik, {nets} net",
+    "nets": "{count, plural, one {# net} other {# net}}",
+    "dangling": "{node} terikat pada sesuatu yang sudah tidak ada:",
+    "fit": "Sesuaikan ke tampilan",
+    "undo": "Urungkan",
+    "redo": "Ulangi",
+    "remove": "Hapus",
+    "save": "Simpan",
+    "saving": "Menyimpan…",
+    "readOnly": "Hanya baca: pilih, geser, dan zoom.",
+    "unsaved": "Perubahan belum disimpan",
+    "saved": "Tidak ada perubahan yang belum disimpan",
+    "wireStart": "Klik pin atau sambungan untuk memulai.",
+    "wireEnd": "Klik pin atau sambungan akhir. Esc membatalkan.",
+    "choosePart": "Pilih komponen…",
+    "selected": "Dipilih: {node}",
+    "placeholder": "Kotak putus-putus adalah penampung dari pin, bukan gambar pustaka.",
+    "component": "Komponen",
+    "addComponent": "Tambah komponen",
+    "idealHint": "Komponen simulasi ideal. Tetapkan footprint sebelum menempatkan di papan.",
+    "ideal": {
+      "R": "Resistor",
+      "C": "Kapasitor",
+      "L": "Induktor",
+      "V": "Sumber tegangan DC",
+      "I": "Sumber arus DC",
+      "GND": "Ground"
+    },
+    "value": "Nilai",
+    "applyValue": "Terapkan nilai",
+    "rotate": "Putar 90°",
+    "mirrorX": "Cermin kiri ke kanan",
+    "mirrorY": "Cermin atas ke bawah",
+    "ercPass": "ERC: tidak ada pelanggaran aturan listrik.",
+    "accepted": "Diterima ({id}): {message}",
+    "skipped": "Tidak dijalankan ({id}): {reason}",
+    "refused": "Terima {id} ditolak: {reason}",
+    "logisticsCost": "Harga satuan pada {quantity}: {total}{unpriced, plural, =0 {} one { (# komponen belum punya harga)} other { (# komponen belum punya harga)}}",
+    "logisticsLead": "waktu tunggu terlama: {days} hari ({line})",
+    "logisticsLeadUnknown": "Waktu tunggu belum diketahui",
+    "boardPlacement": "Tempatkan di papan",
+    "backToSheet": "Kembali ke skematik",
+    "placementHint": "Pilih komponen dan footprint, lalu klik papan. Ulangi untuk memindahkannya. Saat semua komponen sudah ditempatkan, buka PCB untuk merutekan tembaga dan menjalankan DRC.",
+    "footprintHint": "Ini adalah pola pad umum yang ditulis manual. Periksa ukuran pad terhadap komponen dan proses fabrikasi yang Anda pilih.",
+    "groups": {
+      "board": "Papan",
+      "tools": "Alat",
+      "edit": "Edit"
+    },
+    "parts": "Komponen",
+    "check": "Periksa",
+    "place": "Tempatkan komponen",
+    "placementHintShort": "Klik papan untuk menempatkan komponen. Lalu rutekan di PCB.",
+    "codePart": "Komponen kode: berkas di drive yang mendeklarasikan komponen, menurut jalurnya dari rangkaian ini",
+    "codePartShort": "Komponen kode",
+    "codePartTitle": "Komponen kode menjalankan berkas yang mendeklarasikan komponen; perubahan pada yang dideklarasikan ditulis ke berkas itu",
+    "addCodePart": "Tambah komponen kode",
+    "createBoardHint": "Buat papan terlebih dahulu: Buat papan, di baris alat.",
+    "noFootprint": "Belum ada footprint",
+    "libraryNoSymbol": "{name} tidak berisi simbol.",
+    "libraryCodeElsewhere": "{ref} ada di drive lain. Bagian kode adalah berkas di folder sirkuit ini atau di bawahnya.",
+    "libraryNotTaken": "Lembar tidak menerima {name}.",
+    "pinoutVerified": "Pinout verified",
+    "footprintVerified": "Footprint verified",
+    "verifiedHint": "memory, datasheet <url> p. <page>, <YYYY-MM-DD>, or measured <YYYY-MM-DD>",
+    "applyVerified": "Apply verification",
+    "partNumber": "Part number",
+    "manufacturer": "Manufacturer",
+    "mpn": "MPN",
+    "rating": "Rating",
+    "attrs": "Attributes",
+    "applyField": "Set field",
+    "removeAttr": "Remove attribute",
+    "attrName": "Attribute name",
+    "attrValue": "Value",
+    "addAttr": "Add attribute"
+  },
+  "thermal": {
+    "refused": "Lapisan termal tidak dapat dibuat:",
+    "range": "{min} – {max} K",
+    "applied": "{watts} W diterapkan",
+    "unplaced": "{ref} membuang {watts} W dan tidak ditempatkan di papan ini, jadi medannya kurang sebesar itu.",
+    "trust": {
+      "trusted": "Tepercaya",
+      "degraded": "Menurun",
+      "unreliable": "Tidak andal"
+    },
+    "clause": "Klausa prasyarat: {clause}",
+    "method": {
+      "planar-extraction": "Ekstraksi planar (bentuk tertutup)",
+      "field": "Penyelesaian medan 3D",
+      "refused": "Ditolak"
+    }
+  },
+  "sheetLibrary": {
+    "title": "Pustaka komponen",
+    "file": "Berkas pustaka simbol",
+    "symbol": "Simbol pustaka",
+    "style": "Gaya badan simbol",
+    "add": "Tambah komponen pustaka",
+    "footprintFile": "Berkas pustaka footprint",
+    "footprintExists": "Sudah ada {path} lain di samping rangkaian ini; ganti nama salah satunya.",
+    "deleteComponent": "Hapus komponen dan tembaga yang terpasang",
+    "fileShort": "Pustaka simbol",
+    "footprintFileShort": "Pustaka footprint",
+    "drive": "Pustaka simbol di drive, menurut jalurnya dari rangkaian ini",
+    "driveShort": "Jalur pustaka",
+    "driveTitle": "Pustaka di drive: komponen yang ditambahkan darinya menyebut pustaka menurut jalurnya, jadi rangkaian dalam kode menamai simbol dengan ref-nya",
+    "open": "Buka",
+    "notFound": "Tidak ada {path} di samping rangkaian ini"
+  },
+  "sheetAnalysis": {
+    "title": "Simulasi",
+    "stale": "Sudah kedaluwarsa. Jalankan simulasi lagi.",
+    "dcResult": "Tegangan node DC",
+    "probe": "Probe net",
+    "magnitude": "Besaran (V)",
+    "voltage": "Tegangan (V)",
+    "frequency": "Frekuensi (Hz)",
+    "time": "Waktu (s)",
+    "phase": "Fasa (derajat)",
+    "samples": "{count} sampel",
+    "sampleTable": "Sampel simulasi",
+    "samplePages": "Halaman sampel simulasi",
+    "previous": "Sampel sebelumnya",
+    "next": "Sampel berikutnya",
+    "hint": "Jalankan Analisis dari baris alat untuk melihat tegangan net di sini."
+  },
+  "surfaceBoard": {
+    "missingCad": "Berkas CAD tidak ditemukan.",
+    "loadHint": "Muat komponen CAD untuk memilih permukaan datarnya.",
+    "atlas": "Permukaan CAD yang dibentangkan",
+    "cadRef": "Berkas CAD (.3d.tsx)",
+    "load": "Muat komponen CAD",
+    "faceHint": "Klik permukaan datar di tampilan 3D. Klik lagi permukaan yang dipilih untuk menghapusnya. Selesaikan pemilihan permukaan sebelum menempatkan komponen.",
+    "placeHint": "Pilih komponen dan footprint, lalu klik permukaan di tampilan yang dibentangkan.",
+    "routeHint": "Klik pad, klik titik belok jika ada, lalu klik pad lain pada net yang sama.",
+    "cancelRoute": "Batalkan rute",
+    "clear": "Tidak ada pelanggaran permukaan.",
+    "removePart": "Hapus penempatan",
+    "removeTrace": "Hapus jalur",
+    "stackHint": "Nyatakan tembaga dan substrat CAD yang ada. Ini tidak menambah lempeng substrat.",
+    "undo": "Urungkan",
+    "redo": "Ulangi",
+    "groups": {
+      "tools": "Alat",
+      "edit": "Edit"
+    }
+  },
+  "assembly": {
+    "title": "Rakitan PCB",
+    "filename": "Nama berkas rakitan",
+    "new": "Rakitan baru",
+    "open": "Buka rakitan",
+    "save": "Simpan rakitan",
+    "unsaved": "Perubahan belum disimpan",
+    "sameFolder": "Masukkan nama berkas .3d.tsx di folder ini. Jalur papan relatif terhadap folder ini.",
+    "missing": "Berkas rakitan tidak ada.",
+    "notAssembly": "Berkas ini bukan rakitan 3D.",
+    "opened": "Rakitan dibuka.",
+    "saved": "Rakitan disimpan.",
+    "description": "Tempatkan papan yang terhubung dalam 3D dan sambungkan pin-pinnya. Rakitan menyimpan referensi relatif dan sambungan kabel; setiap papan menyimpan skematik dan tata letaknya sendiri.",
+    "boardPath": "Jalur papan",
+    "addBoard": "Tambah papan",
+    "board": "Papan",
+    "chooseBoard": "Pilih papan",
+    "placement": "Penempatan",
+    "position": "Posisi",
+    "removeBoard": "Hapus papan",
+    "connections": "Sambungan kabel",
+    "from": "Dari pin",
+    "to": "Ke pin",
+    "choosePin": "Pilih pin",
+    "connect": "Sambungkan pin",
+    "removeConnection": "Hapus sambungan",
+    "check": "Periksa rakitan",
+    "simulate": "Jalankan DC rakitan",
+    "checksPass": "Pemeriksaan rakitan lolos.",
+    "voltages": "Tegangan DC rakitan",
+    "net": "Net",
+    "readOnly": "Host ini tidak dapat menyimpan rakitan.",
+    "rotationAxis": "Rotasi {axis} (°)",
+    "undo": "Urungkan",
+    "redo": "Ulangi"
+  },
+  "operations": {
+    "drc": {
+      "label": "Pemeriksaan aturan desain",
+      "description": "Memeriksa papan terhadap aturan desainnya dan mendaftar setiap pelanggaran.",
+      "params": {
+        "clearance": "Jarak bebas",
+        "trackWidth": "Lebar jalur",
+        "viaDiameter": "Diameter via",
+        "viaDrill": "Bor via",
+        "annularRing": "Cincin annular",
+        "holeClearance": "Jarak bebas lubang",
+        "edgeClearance": "Jarak bebas tepi"
+      }
+    },
+    "fillZones": {
+      "label": "Isi zona",
+      "description": "Mengisi area tembaga. Isian diturunkan dari papan, jadi ditampilkan dan dicetak, tidak disimpan.",
+      "params": {
+        "connect": "Sambungan pad",
+        "thermalSpokeWidth": "Lebar jari-jari",
+        "thermalGap": "Celah pelepas",
+        "clearance": "Jarak bebas",
+        "minThickness": "Lebar minimum"
+      },
+      "values": {
+        "connect": {
+          "thermal": "Pelepas termal",
+          "solid": "Padat"
+        }
+      }
+    },
+    "diffPair": {
+      "label": "Pasangan diferensial",
+      "description": "Merutekan dua net sebagai pasangan diferensial, berdampingan dengan celah tetap.",
+      "params": {
+        "net": "Net",
+        "pairNet": "Net pasangan",
+        "layer": "Lapisan",
+        "width": "Lebar",
+        "gap": "Celah"
+      }
+    },
+    "tuneLength": {
+      "label": "Atur panjang",
+      "description": "Memperpanjang jalur dengan meander hingga panjang target.",
+      "params": {
+        "track": "Jalur",
+        "length": "Panjang target",
+        "amplitude": "Amplitudo"
+      }
+    },
+    "fabricate": {
+      "label": "Fabrikasi",
+      "description": "Menulis berkas manufaktur papan (Gerber, bor, BOM, pick-and-place dan lainnya) di sampingnya, dengan semua area tembaga terisi.",
+      "params": {
+        "gerber": "Lapisan Gerber",
+        "drill": "Berkas bor",
+        "bom": "BOM (CSV)",
+        "pickplace": "Posisi pemasangan komponen (CSV)",
+        "fabNotes": "Catatan fabrikasi (yang dipesan)",
+        "gerberJob": "Job Gerber",
+        "drillMap": "Peta bor (SVG)",
+        "ipc2581": "IPC-2581",
+        "odbpp": "ODB++",
+        "jlcpcb": "JLCPCB BOM + CPL",
+        "pcbway": "PCBWay BOM"
+      }
+    },
+    "plot": {
+      "label": "Plot",
+      "description": "Menulis papan sebagai plot SVG dalam milimeter, dengan semua area tembaga terisi.",
+      "params": {
+        "layers": "Lapisan",
+        "dark": "Latar gelap"
+      }
+    },
+    "model3d": {
+      "label": "Model 3D",
+      "description": "Menulis papan sebagai berkas 3D di sampingnya. STEP adalah rakitan: papan dengan lubangnya, dan setiap komponen sebagai model 3D sendiri jika footprint-nya menyebut model yang dapat dibaca, atau sebagai badan pembatas yang menyatakan hal itu.",
+      "params": {
+        "format": "Format"
+      },
+      "values": {
+        "format": {
+          "step": "STEP (solid)",
+          "obj": "OBJ (mesh)"
+        }
+      }
+    },
+    "exportKicad": {
+      "label": "Ekspor KiCad",
+      "description": "Menulis papan sebagai proyek KiCad di sampingnya: papan (.kicad_pcb, dengan semua lapisan teknis agar KiCad dapat mencetak mask dan paste), skematik yang dibandingkan pemeriksaan paritas KiCad dengan papan, kelas net (.kicad_pro), dan pustaka footprint yang disebut komponen (fp-lib-table). Buka .kicad_pro di KiCad.",
+      "params": {
+        "schematic": "Skematik"
+      }
+    },
+    "layoutScore": {
+      "label": "Skor tata letak",
+      "description": "Mengukur papan terhadap batasannya: setiap suku fungsi tujuan (belum terhubung, error DRC, tumpang tindih, area terlarang, region, panjang kabel, via …) dengan bobotnya, jumlah tertimbang, dan hasil setiap pemeriksaan tata letak.",
+      "params": {
+        "checks": "Dengan pemeriksaan"
+      }
+    },
+    "checkLayout": {
+      "label": "Periksa tata letak",
+      "description": "Menjalankan pemeriksaan tata letak (penempatan, perutean, DRC dengan kelas net, courtyard, area terlarang, region, dekat, lebar, panjang, via, skew, panas, oktolinier, detour, jalur balik) dan menyatakan apa yang ditemukan tiap pemeriksaan dan di mana.",
+      "params": {
+        "only": "Hanya pemeriksaan ini",
+        "limit": "Temuan per pemeriksaan"
+      }
+    },
+    "constrain": {
+      "label": "Atur batasan",
+      "description": "Mengatur atau menghapus satu batasan papan (kelas net, pasangan diferensial, grup, area terlarang, aturan panas, fungsi tujuan). Batasan ditulis ke berkas papan sebagai elemennya.",
+      "params": {
+        "constraint": "Elemen",
+        "name": "Nama",
+        "attributes": "Atribut",
+        "remove": "Hapus"
+      },
+      "values": {
+        "constraint": {
+          "netclass": "Kelas net",
+          "diffpair": "Pasangan diferensial",
+          "group": "Grup",
+          "keepout": "Area terlarang",
+          "thermal": "Panas",
+          "objective": "Fungsi tujuan",
+          "bus": "Bus"
+        }
+      }
+    },
+    "placeGroup": {
+      "label": "Tempatkan grup",
+      "description": "Menempatkan komponen dari satu grup (atau komponen yang disebut) menurut model batasan; yang lain tetap. Tembaga dari net mereka dibongkar untuk dirute ulang.",
+      "params": {
+        "group": "Grup",
+        "parts": "Komponen",
+        "seed": "Seed",
+        "channel": "Saluran rute"
+      }
+    },
+    "routeNets": {
+      "label": "Rute net",
+      "description": "Merute bagian net yang disebut yang masih terbuka (semua, jika tidak ada yang disebut) dengan lebar, clearance dan via dari kelas net-nya, dari tembaga yang sudah ada, pada lapisan tembaga yang diberikan (via di antaranya). Bongkar meminta penghapusan tembaga net terlebih dahulu dan merute setiap net dari awal; tembaga lain selalu tetap. Net sensitif menjauh dari medan net yang bising. Menyatakan apa yang tidak dapat diroute.",
+      "params": {
+        "nets": "Net",
+        "ripUp": "Bongkar dahulu",
+        "layers": "Lapisan",
+        "grid": "Grid",
+        "rounds": "Putaran negosiasi"
+      }
+    },
+    "ripUp": {
+      "label": "Bongkar",
+      "description": "Menghapus jalur dan via dari net yang disebut.",
+      "params": {
+        "nets": "Net"
+      }
+    },
+    "layout": {
+      "label": "Susun",
+      "description": "Menempatkan dan merute papan menurut batasannya, memeriksanya, memperbaiki yang ditemukan DRC, dan memberi skor; diulang dengan seed lain, saluran lebih lebar, atau grid lebih halus hingga bersih atau anggaran habis. Menyatakan setiap percobaan.",
+      "params": {
+        "place": "Komponen untuk ditempatkan",
+        "attempts": "Percobaan",
+        "budgetMinutes": "Anggaran (menit)",
+        "seed": "Seed",
+        "channel": "Saluran rute",
+        "grid": "Grid",
+        "improve": "Terus perbaiki",
+        "layers": "Lapisan tembaga",
+        "pour": "Bidang ground",
+        "pourNets": "Net untuk dituang"
+      },
+      "values": {
+        "place": {
+          "unplaced": "Yang belum punya tempat",
+          "all": "Setiap komponen yang tidak tetap",
+          "none": "Tidak ada"
+        },
+        "pour": {
+          "ground": "Untuk net ground",
+          "none": "Tidak ada"
+        }
+      }
+    },
+    "groups": {
+      "simulation": "Simulasi",
+      "board": "Papan",
+      "surface": "Permukaan",
+      "bom": "BOM",
+      "checks": "Pemeriksaan"
+    },
+    "pins": {
+      "label": "Pins",
+      "description": "Lists the pins of a part with the net on each and the GPIO its name says: the table a firmware takes its pins from.",
+      "params": {
+        "part": "Part"
+      }
+    },
+    "analyze": {
+      "label": "Analisis",
+      "description": "Menyelesaikan rangkaian yang dinyatakan skematik dengan solver bawaan: titik operasi DC, sapuan AC, atau eksekusi transien. Mengembalikan nilai tiap net.",
+      "params": {
+        "kind": "Analisis",
+        "start": "Frekuensi awal",
+        "stop": "Frekuensi akhir",
+        "points": "Titik",
+        "duration": "Durasi",
+        "step": "Langkah maksimum"
+      },
+      "values": {
+        "kind": {
+          "dc": "DC",
+          "ac": "Sapuan AC",
+          "transient": "Transien"
+        }
+      }
+    },
+    "excitation": {
+      "label": "Eksitasi",
+      "description": "Mengatur cara sumber independen menggerakkan rangkaian: besar dan fase AC-nya, serta bentuk gelombangnya dalam eksekusi transien. Nilai dalam volt untuk sumber tegangan dan dalam ampere untuk sumber arus.",
+      "params": {
+        "source": "Sumber",
+        "acMagnitude": "Besar AC",
+        "acPhase": "Fase AC",
+        "waveform": "Bentuk gelombang transien",
+        "offset": "Offset",
+        "amplitude": "Amplitudo",
+        "frequency": "Frekuensi",
+        "phase": "Fase",
+        "low": "Level rendah",
+        "high": "Level tinggi",
+        "delay": "Tunda",
+        "rise": "Waktu naik",
+        "fall": "Waktu turun",
+        "width": "Lebar pulsa",
+        "period": "Periode"
+      },
+      "values": {
+        "waveform": {
+          "constant": "Konstan",
+          "sin": "Sinus",
+          "pulse": "Pulsa"
+        }
+      }
+    },
+    "createBoard": {
+      "label": "Buat papan",
+      "description": "Memberi rangkaian sebuah papan: kontur persegi panjang dan tumpukan dua lapisan dengan ketebalan yang disebut.",
+      "params": {
+        "width": "Lebar",
+        "height": "Tinggi",
+        "coreThickness": "Ketebalan inti",
+        "copperThickness": "Ketebalan tembaga per sisi"
+      }
+    },
+    "assignFootprint": {
+      "label": "Tetapkan footprint",
+      "description": "Memberi komponen dua pin sebuah pola pad bawaan. Periksa dimensi pad terhadap komponen dan proses fabrikasi.",
+      "params": {
+        "part": "Komponen",
+        "footprint": "Footprint"
+      },
+      "values": {
+        "footprint": {
+          "smd-0805": "Chip 0805",
+          "axial-7": {
+            "62": "Aksial, 7,62 mm"
+          },
+          "header-2": {
+            "54": "Header, 2,54 mm"
+          }
+        }
+      }
+    },
+    "libraryFootprint": {
+      "label": "Footprint pustaka",
+      "description": "Memberi komponen sebuah footprint dari pustaka KiCad di drive: berkas .kicad_mod dalam folder .pretty, menurut jalurnya dari berkas rangkaian.",
+      "params": {
+        "part": "Komponen",
+        "file": "Berkas footprint"
+      }
+    },
+    "surfaceStack": {
+      "label": "Tumpukan permukaan",
+      "description": "Menyatakan tembaga pada sisi CAD yang dipilih dan badan di bawahnya. Tidak menambah lempeng substrat.",
+      "params": {
+        "copperMaterial": "Bahan tembaga",
+        "copperThicknessMm": "Ketebalan tembaga",
+        "copperConductivity": "Konduktivitas tembaga",
+        "substrateThicknessMm": "Ketebalan substrat",
+        "substrateMaterial": "Bahan substrat"
+      }
+    },
+    "surfaceCheck": {
+      "label": "Periksa permukaan",
+      "description": "Memeriksa tembaga pada sisi CAD: clearance antar net, tembaga di luar sisinya, dan net yang tidak terhubung.",
+      "params": {
+        "clearance": "Clearance minimum"
+      }
+    },
+    "overrideOffer": {
+      "label": "Ganti penawaran",
+      "description": "Memilih penawaran lain untuk satu baris BOM yang dikutip dan mengutip ulang. Alasannya disimpan dalam kunci BOM untuk peninjau dan build berikutnya.",
+      "params": {
+        "line": "Baris",
+        "offer": "Penawaran",
+        "reason": "Alasan"
+      }
+    },
+    "erc": {
+      "label": "Pemeriksaan aturan listrik",
+      "description": "Memeriksa rangkaian terhadap aturan listrik, tanpa editor terbuka: pin yang dibiarkan terbuka, tipe pin yang bertentangan pada satu net, input daya yang tidak didorong output daya mana pun, dan komponen yang tidak ditempatkan pada skematik. Membaca netlist yang dinyatakan rangkaian dan mendaftar setiap pelanggaran dengan pin-pinnya dan elemen kode yang menyatakannya. Aturannya milik CommandAGI; ini bukan ERC KiCad."
+    },
+    "logistics": {
+      "label": "Pemeriksaan logistik",
+      "description": "Menjalankan pemeriksaan logistik yang dinyatakan rangkaian (pengadaan, proses, perakitan, inspeksi, kepatuhan, pengiriman, siklus hidup, biaya) pada apa yang dinyatakan komponennya dan status <fab> papannya, lalu menjumlahkan biaya pada jumlah produk dan waktu tunggu terpanjang. Setiap temuan menyebut komponennya. Harga adalah yang dinyatakan kode; tidak ada yang diambil."
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "Pilih",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "move": {
+      "label": "Pindahkan",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "track": {
+      "label": "Jalur",
+      "options": {
+        "layer": "Lapisan",
+        "net": "Net",
+        "angle": "Sudut jalur",
+        "shove": "Dorong",
+        "grid": "Grid",
+        "width": "Lebar"
+      },
+      "values": {
+        "angle": {
+          "45": "45°",
+          "90": "90°",
+          "free": "Sudut bebas",
+          "arc": "Sudut melengkung"
+        }
+      }
+    },
+    "via": {
+      "label": "Via",
+      "options": {
+        "net": "Net",
+        "grid": "Grid"
+      }
+    },
+    "footprint": {
+      "label": "Footprint",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "line": {
+      "label": "Garis",
+      "options": {
+        "layer": "Lapisan",
+        "width": "Lebar",
+        "grid": "Grid"
+      }
+    },
+    "text": {
+      "label": "Teks",
+      "options": {
+        "layer": "Lapisan",
+        "text": "Teks",
+        "size": "Ukuran",
+        "grid": "Grid"
+      }
+    },
+    "dimension": {
+      "label": "Dimensi",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "measure": {
+      "label": "Ukur"
+    },
+    "delete": {
+      "label": "Hapus"
+    },
+    "sch-select": {
+      "label": "Pilih",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "sch-wire": {
+      "label": "Kabel",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "sch-label": {
+      "label": "Label",
+      "options": {
+        "name": "Label",
+        "grid": "Grid"
+      }
+    },
+    "sch-junction": {
+      "label": "Sambungan",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "sch-symbol": {
+      "label": "Simbol",
+      "options": {
+        "symbol": "Simbol",
+        "grid": "Grid"
+      }
+    },
+    "sch-power": {
+      "label": "Daya",
+      "options": {
+        "net": "Net",
+        "grid": "Grid"
+      },
+      "values": {
+        "net": {
+          "GND": "GND",
+          "+3V3": "+3V3",
+          "+5V": "+5V",
+          "VCC": "VCC",
+          "+12V": "+12V"
+        }
+      }
+    },
+    "sch-delete": {
+      "label": "Hapus"
+    },
+    "sheet-select": {
+      "label": "Pilih"
+    },
+    "sheet-wire": {
+      "label": "Kabel"
+    },
+    "sheet-junction": {
+      "label": "Sambungan"
+    },
+    "sheet-symbol": {
+      "label": "Simbol",
+      "options": {
+        "part": "Komponen",
+        "unit": "Unit"
+      }
+    },
+    "sheet-netlabel": {
+      "label": "Label net",
+      "options": {
+        "name": "Nama net"
+      }
+    },
+    "sheet-pan": {
+      "label": "Geser"
+    },
+    "board-place": {
+      "label": "Tempatkan komponen",
+      "options": {
+        "part": "Komponen papan",
+        "rotation": "Rotasi",
+        "side": "Sisi"
+      },
+      "values": {
+        "side": {
+          "top": "F.Cu",
+          "bottom": "B.Cu"
+        }
+      }
+    },
+    "surface-faces": {
+      "label": "Pilih sisi"
+    },
+    "surface-place": {
+      "label": "Tempatkan komponen",
+      "options": {
+        "part": "Komponen",
+        "rotation": "Rotasi"
+      }
+    },
+    "surface-route": {
+      "label": "Rute jalur",
+      "options": {
+        "width": "Lebar jalur"
+      }
+    },
+    "zone": {
+      "label": "Area",
+      "options": {
+        "layer": "Lapisan",
+        "net": "Net",
+        "clearance": "Clearance",
+        "priority": "Prioritas",
+        "grid": "Grid"
+      }
+    }
+  },
+  "changesPanel": {
+    "title": "Perubahan",
+    "noHost": "Drive file ini tidak memiliki host untuk membandingkan versinya. Buka file dari folder di komputer ini.",
+    "since": "Apa yang dilakukan suntingan sejak commit terakhir file.",
+    "comparing": "Membandingkan kedua versi…",
+    "notCompared": "Tidak dibandingkan: {reason}",
+    "same": "Tidak ada perubahan sejak commit terakhir.",
+    "partAdded": "Komponen {ref} ditambahkan {value}",
+    "partRemoved": "Komponen {ref} dihapus {value}",
+    "partChanged": "Komponen {ref}: {fields}",
+    "partMoved": "Komponen {ref} dipindahkan {distance} mm di papan",
+    "partPlaced": "Komponen {ref} ditempatkan di papan",
+    "partUnplaced": "Komponen {ref} diambil dari papan",
+    "netAdded": "Net {name} ditambahkan: {pins}",
+    "netRemoved": "Net {name} dihapus",
+    "netRenamed": "Net {from} diganti nama menjadi {to}",
+    "netChanged": "Net {name}: {pins}",
+    "pinMoved": "Pin {pin} dipindahkan dari {from} ke {to}",
+    "noNet": "Tanpa net",
+    "copper": "Tembaga pada {net}: {from} → {to} mm ({delta} mm)",
+    "legend": "Di skema dan papan: komponen dan net yang ditambahkan berwarna hijau, yang diubah hijau kebiruan, yang dipindahkan biru (komponen yang dipindahkan di papan, atau pinnya yang pindah ke net lain)."
+  },
+  "sheetPins": {
+    "title": "Pins",
+    "hint": "Run Pins on a part to list its pins with their nets.",
+    "stale": "Out of date. Run Pins again.",
+    "number": "Pin",
+    "name": "Name",
+    "net": "Net",
+    "gpio": "GPIO",
+    "open": "Open",
+    "table": "Pins of {ref}"
+  },
+  "bodiesPanel": {
+    "title": "3D bodies",
+    "modelLabel": "The 3D document, by its path from the board's folder",
+    "modelPlaceholder": "../cad/Assembly.3d.tsx",
+    "join": "Join the board's parts to this 3D document",
+    "notThreeD": "Name a 3D document in code (.3d.tsx, .3d.py or .3d.rs)",
+    "reading": "Reading the 3D document and the files it places…",
+    "empty": "Name a 3D document to join each part to its body by designator and part number.",
+    "counts": "{mapped} mapped, {mismatch} part number differs, {missing} with no body",
+    "status": {
+      "mapped": "Mapped",
+      "pn_mismatch": "Part number differs",
+      "missing": "No body"
+    },
+    "noBody": "No body",
+    "unclaimed": "{count} bodies with a part number that no part claims"
+  },
+  "bomTab": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the circuit declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "notRun": "The roll-up did not run: {reason}"
+  }
+}

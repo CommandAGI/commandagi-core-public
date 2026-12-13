@@ -1,0 +1,61 @@
+{
+  "editor": {
+    "tablesRail": "Tablas",
+    "noTables": "No se han encontrado tablas.",
+    "unavailable": "No disponible",
+    "loadingSchema": "Cargando el esquema…",
+    "browse": "Explorar",
+    "sql": "SQL",
+    "rowCount": "{count, plural, one {{formatted} fila} other {{formatted} filas}}",
+    "rowCountPending": "…",
+    "loading": "Cargando…",
+    "pickTable": "Selecciona una tabla para explorarla.",
+    "emptyTable": "La tabla está vacía.",
+    "viewBadge": "Vista",
+    "toggleColumns": "Mostrar u ocultar las columnas",
+    "kindDatabase": "Base de datos",
+    "recoverable": "Todavía puedes descargar el archivo original.",
+    "download": "Descargar",
+    "close": "Cerrar",
+    "readOnlyCopy": "Una copia de solo lectura del archivo SQLite: los cambios hechos aquí quedan en esta sesión y no se escriben en el archivo.",
+    "skippedTable": "{name}: no se puede leer aquí ({reason})"
+  },
+  "export": {
+    "button": "Exportar",
+    "tableAsCsv": "La tabla como CSV",
+    "tableAsParquet": "La tabla como Parquet",
+    "menuCsv": "Exportar la tabla como CSV",
+    "menuParquet": "Exportar la tabla como Parquet",
+    "failed": "La exportación ha fallado"
+  },
+  "console": {
+    "sqlLabel": "Consulta SQL",
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Ejecutar",
+    "engineShort": "DuckDB",
+    "engineLong": "SQL de DuckDB · resultados limitados a {cap} filas",
+    "queryFailed": "La consulta ha fallado",
+    "elapsed": "{ms} ms",
+    "staleSql": "Se muestra la última ejecución; ejecuta el SQL editado para actualizar",
+    "truncated": "Hay más filas disponibles; refina la consulta o expórtala completa",
+    "runToSee": "Ejecuta una consulta para ver los resultados.",
+    "noResults": "Todavía no hay resultados de consulta."
+  },
+  "profile": {
+    "heading": "Perfil",
+    "pick": "Selecciona una tabla o ejecuta una consulta para perfilar sus columnas.",
+    "profiling": "Perfilando {relation}…",
+    "noColumns": "No hay columnas que perfilar.",
+    "distinct": "Distintos",
+    "nulls": "Nulos",
+    "min": "Mínimo",
+    "max": "Máximo",
+    "mean": "Media",
+    "nullsWithPct": "{count} ({pct})",
+    "topValues": "Valores más frecuentes",
+    "emptyValue": "(vacío)"
+  },
+  "grid": {
+    "null": "NULL"
+  }
+}

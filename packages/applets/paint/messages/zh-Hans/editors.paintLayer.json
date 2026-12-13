@@ -1,0 +1,116 @@
+{
+  "hints": {
+    "pointText": "输入一行文字",
+    "boxText": "建立文本框",
+    "commit": "提交",
+    "maskPaint": "在蒙版上绘画：黑色隐藏，白色显示"
+  },
+  "keys": {
+    "escape": "Esc",
+    "modEnter": "Ctrl+Enter"
+  },
+  "placeholder": "Lorem Ipsum",
+  "typeLayer": "文字",
+  "character": "字符",
+  "font": "字体",
+  "style": "样式",
+  "weight": {
+    "400": "常规",
+    "700": "粗体"
+  },
+  "size": "大小",
+  "color": "颜色",
+  "align": "对齐",
+  "alignLeft": "左对齐",
+  "alignCenter": "居中",
+  "alignRight": "右对齐",
+  "box": "文本框",
+  "commitType": "提交文字",
+  "layerStyle": "图层样式",
+  "addStyle": "添加图层样式",
+  "styles": {
+    "dropShadow": "投影",
+    "innerShadow": "内阴影",
+    "outerGlow": "外发光",
+    "stroke": "描边",
+    "colorOverlay": "颜色叠加",
+    "gradientOverlay": "渐变叠加",
+    "innerGlow": "内发光",
+    "bevelEmboss": "斜面和浮雕",
+    "satin": "光泽",
+    "patternOverlay": "图案叠加"
+  },
+  "removeStyle": "移除{name}",
+  "opacity": "不透明度",
+  "angle": "角度",
+  "distance": "距离",
+  "spread": "扩展",
+  "choke": "阻塞",
+  "styleSize": "大小",
+  "position": "位置",
+  "positions": {
+    "outside": "外部",
+    "inside": "内部",
+    "center": "居中"
+  },
+  "from": "起点",
+  "to": "终点",
+  "blend": "混合模式",
+  "gradientAlign": "对齐",
+  "alignCanvas": "画布",
+  "alignWithLayer": "图层",
+  "mask": "图层蒙版",
+  "maskTitle": "{layer}，图层蒙版",
+  "addMask": "添加图层蒙版",
+  "invertMask": "反相",
+  "disableMask": "停用",
+  "enableMask": "启用",
+  "applyMask": "应用",
+  "deleteMask": "删除蒙版",
+  "applyFailed": "无法应用蒙版：{message}",
+  "channels": "通道",
+  "channel": {
+    "rgb": "RGB",
+    "r": "红",
+    "g": "绿",
+    "b": "蓝",
+    "a": "Alpha"
+  },
+  "showChannel": "显示{name}",
+  "hideChannel": "隐藏{name}",
+  "tracking": "字距",
+  "leading": "行距",
+  "pattern": "图案",
+  "patterns": {
+    "checks": "棋盘",
+    "stripes": "条纹",
+    "dots": "点",
+    "grid": "网格"
+  },
+  "source": "源",
+  "sources": {
+    "edge": "边缘",
+    "center": "居中"
+  },
+  "bevelStyle": "样式",
+  "bevelStyles": {
+    "inner": "内斜面",
+    "outer": "外斜面",
+    "emboss": "浮雕"
+  },
+  "depth": "深度",
+  "direction": "方向",
+  "directions": {
+    "up": "上",
+    "down": "下"
+  },
+  "soften": "柔化",
+  "altitude": "高度",
+  "highlight": "高光",
+  "shadow": "阴影",
+  "invert": "反相",
+  "on": "开",
+  "off": "关",
+  "highlightBlend": "高光混合模式",
+  "shadowBlend": "阴影混合模式"
+}

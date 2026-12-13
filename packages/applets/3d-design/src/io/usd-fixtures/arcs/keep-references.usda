@@ -1,0 +1,13 @@
+#usda 1.0
+(
+    defaultPrim = "Part"
+    metersPerUnit = 0.001
+    subLayers = [@./weak-stack.usda@]
+    upAxis = "Z"
+)
+
+over Mesh "Part" (
+    append references = @./body-b.usda@</Body>
+)
+{
+}

@@ -1,0 +1,16 @@
+{
+  "CFBundleDisplayName": "CommandAGI",
+  "NSCameraUsageDescription": "CommandAGI diffuse votre caméra en mode travailleur visible et peut prendre une photo quand vous touchez le déclencheur à l’écran. Il utilise aussi la profondeur LiDAR d’ARKit sur les appareils compatibles.",
+  "NSMicrophoneUsageDescription": "CommandAGI diffuse votre micro en mode travailleur pour que l’agent puisse entendre votre environnement.",
+  "NSBluetoothAlwaysUsageDescription": "CommandAGI utilise le Bluetooth pour trouver et configurer les caméras à proximité, connecter des périphériques de force ou tactiles en mode travailleur, et vous laisser sélectionner des données temporaires en lecture seule depuis des appareils BLE proches.",
+  "NSLocationWhenInUseUsageDescription": "CommandAGI utilise la position pour lire votre réseau Wi-Fi actuel lors de la configuration d’une caméra proche et, si vous activez séparément la position de l’appareil, pour fournir votre position actuelle à votre agent.",
+  "NSHealthShareUsageDescription": "Avec votre autorisation, CommandAGI lit un résumé de bien-être limité (pas, énergie active, fréquence cardiaque, sommeil et entraînements) quand un agent le demande pendant que cet appareil est en ligne.",
+  "NSHealthUpdateUsageDescription": "CommandAGI n’écrit pas dans Santé. Il lit seulement le résumé de bien-être que vous autorisez.",
+  "NSContactsUsageDescription": "Quand vous connectez Contacts, CommandAGI peut rechercher et enregistrer des contacts pour votre agent pendant que cet appareil est en ligne.",
+  "NSCalendarsUsageDescription": "Quand vous connectez Calendriers, CommandAGI peut lire et enregistrer des événements pour votre agent pendant que cet appareil est en ligne.",
+  "NSRemindersUsageDescription": "Quand vous connectez Rappels, CommandAGI peut lire et enregistrer des rappels pour votre agent pendant que cet appareil est en ligne.",
+  "NSCalendarsFullAccessUsageDescription": "Quand vous connectez Calendriers, CommandAGI peut lire et enregistrer des événements pour votre agent pendant que cet appareil est en ligne.",
+  "NSRemindersFullAccessUsageDescription": "Quand vous connectez Rappels, CommandAGI peut lire et enregistrer des rappels pour votre agent pendant que cet appareil est en ligne.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Autorisez CommandAGI à accéder à votre position.",
+  "NSLocationAlwaysUsageDescription": "Autorisez CommandAGI à accéder à votre position."
+}

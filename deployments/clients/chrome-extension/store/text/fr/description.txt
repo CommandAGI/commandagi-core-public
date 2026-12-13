@@ -1,0 +1,27 @@
+CommandAGI met ce navigateur sur votre compte comme une machine à part entière, pour que vos agents puissent voir et utiliser vos onglets.
+
+SE CONNECTER
+Cliquez sur Se connecter dans la fenêtre de la barre d'outils. Une fenêtre Chrome s'ouvre sur commandagi.com, où vous vous connectez et approuvez « CommandAGI pour Chrome ». C'est tout : aucune app de bureau n'est nécessaire. L'extension garde seulement ce qui renouvelle la connexion de ce navigateur, jamais une clé de votre compte. Vous pouvez y mettre fin à tout moment dans Apps connectées, ou avec Dissocier.
+
+VOS ONGLETS
+Un agent à qui vous donnez une autorisation peut lister vos onglets et voir celui que vous regardez, observer ou lire n'importe lequel, et y cliquer, taper et ouvrir des pages. Les clics et les frappes passent par le protocole DevTools de Chrome : une page les reçoit comme une vraie saisie, dans vos propres sessions connectées. Chrome affiche une barre tant qu'un onglet est piloté ; annulez-la et l'agent s'arrête aussitôt sur cet onglet.
+
+VOUS DÉCIDEZ
+Se connecter ne donne le contrôle à aucun agent. Ce qu'un agent peut faire avec ce navigateur, ce sont vos autorisations permanentes sur CommandAGI qui le disent, et chaque action est enregistrée avant d'être envoyée.
+
+UN ROBOT FILAIRE
+La fenêtre du robot garde un port série ouvert pour un robot en USB, pour que le port survive à l'onglet. Vous choisissez le port une fois.
+
+CE QU'ELLE NE PEUT PAS FAIRE
+Elle ne peut pas toucher votre ordinateur : pas de fichiers, pas de programmes, pas de saisie hors du navigateur. Elle n'injecte aucun script dans les pages. Pour mettre tout votre ordinateur sur CommandAGI, installez l'app de bureau ; quand elle tourne, cette extension lui confie les onglets.
+
+LES PERMISSIONS DEMANDÉES
+- debugger : de vrais événements souris et clavier, des captures d'onglet et une page lue en texte.
+- tabs : titres et adresses des onglets, pour qu'un agent les liste et que vous en épingliez un.
+- identity : la fenêtre de connexion.
+- native messaging : pour détecter l'app de bureau CommandAGI et s'effacer devant elle.
+- storage : la connexion de ce navigateur et votre onglet épinglé.
+- api.commandagi.com, 127.0.0.1 et localhost : pour mettre ce navigateur sur votre compte, ou l'associer à l'app CommandAGI de cet ordinateur.
+
+Assistance : https://commandagi.com/support
+Confidentialité : https://commandagi.com/legal/privacy

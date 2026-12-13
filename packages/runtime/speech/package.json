@@ -1,0 +1,14 @@
+{
+  "name": "@commandagi/speech",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Dictation for the workbench's prompt bars: Moonshine speech to text in the page (Transformers.js on onnxruntime-web), the model and runtime served from the page's own origin.",
+  "exports": {
+    ".": "./src/dictation.js"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.2.0"
+  }
+}

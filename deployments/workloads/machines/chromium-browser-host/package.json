@@ -1,0 +1,16 @@
+{
+  "name": "@commandagi/chromium-browser-host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "selfcheck": "node src/selfcheck.mjs",
+    "test": "node --test src/*.test.mjs",
+    "test:thread": "node --import tsx --test test/thread-call.test.ts"
+  },
+  "dependencies": {
+    "playwright": "1.49.1",
+    "ws": "^8.18.0"
+  }
+}

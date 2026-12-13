@@ -1,0 +1,45 @@
+{
+  "name": "@commandagi/app-sheets",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "CommandAGI Sheet editor (a workbook, `.sheet.tsx` in code): core (grid document, formula engine, recalc, query, XLSX import/export — pure TS, shared by the web editor and the headless sheets-eval service) plus the web editor UI (React). Core is server-safe; UI depends on appkit-ui + app-data.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./document": "./src/document.ts",
+    "./query": "./src/query.ts",
+    "./recalc": "./src/recalc.ts",
+    "./xlsx": "./src/xlsx.ts",
+    "./formula": "./src/formula/index.ts",
+    "./ui": "./src/ui/SheetEditor.tsx",
+    "./ui/io": "./src/ui/io.ts",
+    "./ui/SheetSummary": "./src/ui/SheetSummary.tsx",
+    "./ui/data/surfaceShape": "./src/ui/data/surfaceShape.ts",
+    "./app": "./src/app.ts",
+    "./tools": "./src/tools.ts",
+    "./operations": "./src/operations.ts",
+    "./range-operations": "./src/range-operations.ts",
+    "./elements": "./src/elements.ts",
+    "./code-source": "./src/code-source.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test $(find . -path ./node_modules -prune -o -path ./eval -prune -o -name \"*.test.ts\" -print)"
+  },
+  "dependencies": {
+    "@commandagi/app-data": "workspace:*",
+    "@commandagi/document": "workspace:*",
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "nanoid": "^5.1.11",
+    "react": "^19.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.2",
+    "typescript": "^5.7.0"
+  }
+}

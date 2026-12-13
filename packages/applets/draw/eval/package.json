@@ -1,0 +1,29 @@
+{
+  "name": "commandagi-draw-eval",
+  "version": "0.1.0",
+  "license": "MIT",
+  "optionalEnv": [
+    "DRAW_EVAL_TOKEN"
+  ],
+  "private": true,
+  "type": "module",
+  "description": "Headless Draw rasterizer. Renders the op graph a drawing's code (.draw.tsx) declares (the universal 2D scene-graph — brush strokes / shapes / text / connectors / placed & raster images) to PNG with the EXACT browser canvas renderer (deployments/platform/cloudflare/web-app-worker/src/editors/draw/render.ts) via @napi-rs/canvas. The render half of the editor-observation plane (docs/architecture/platform/EDITOR_OBSERVATION.md) for Draw.",
+  "scripts": {
+    "prepare-engine": "node scripts/prepare.mjs",
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "typecheck": "node scripts/prepare.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "@salusoft89/planegcs": "1.1.7",
+    "clipper-lib": "^6.4.2",
+    "fflate": "^0.8.3",
+    "nanoid": "^5.1.11",
+    "tsx": "^4.22.4"
+  },
+  "devDependencies": {
+    "@types/clipper-lib": "^6.4.0",
+    "typescript": "^5.7.2"
+  }
+}

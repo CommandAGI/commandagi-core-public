@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="commandagi_a11y_label">CommandAGI control</string>
+  <string name="commandagi_a11y_description">Lets CommandAGI read and control only apps you select during a time-limited control session. Android permission alone does not start a session. An ongoing notification includes Stop, and you can revoke the durable permission here anytime.</string>
+  <string name="commandagi_a11y_channel">CommandAGI device control</string>
+  <string name="commandagi_a11y_channel_description">Shows while CommandAGI can read or control selected apps</string>
+  <string name="commandagi_a11y_active">CommandAGI control is active</string>
+  <string name="commandagi_a11y_active_text">Selected apps may be read or controlled. Tap Stop to end the session.</string>
+  <string name="commandagi_a11y_stop">Stop</string>
+</resources>

@@ -1,0 +1,2078 @@
+/*
+ * CommandAGI design tokens.
+ * Clean, minimal, flat, monochrome by default. Surfaces are warm-neutral; the single
+ * configurable --accent variable drives every accent. Default state is monochrome
+ * (near-black ink in light, near-white in dark). Set --accent (e.g. mint) to re-theme
+ * the whole product — every accent flows from this one variable.
+ *
+ * Light is the default brand surface; dark is fully supported.
+ * Status colors (good/warn/bad) are the only semantic-color exceptions to monochrome.
+ */
+
+:root {
+  /* surfaces — light (ComputaCo warm neutral palette: calm stone frame, crisp white sheet) */
+  --bg: #ffffff;
+  --bg-elev: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f5f5f3;
+  --panel-3: #e9e8e4;
+
+  /* Semantic layer fields — the OS's planes (see docs/DESIGN.md "the three layers").
+     Reads as: background < evidence (recessive, data-dense) < surface (lifted, inhabited);
+     selected is the one accent-tinted plane. Objects with real identity/state sit on --surface;
+     the proof layer (streams, events, receipts) sits on the quieter --evidence. */
+  --surface: #ffffff; /* operational / world surface — lifted off the background */
+  --surface-2: #f5f5f3; /* nested / secondary operational surface */
+  --evidence: #f5f5f3; /* proof plane — quiet, recessive, tabular */
+  --selected: #e9e8e4; /* genuine selection state (soft warm pill) */
+  --selected-line: var(--accent);
+
+  /* text */
+  --text: #111111;
+  --text-strong: #111111;
+  --text-soft: #3a3a3a;
+  --muted: #67655f;
+
+  /* lines */
+  --line: #e6e5e0;
+  --line-strong: #d3d1ca;
+  /* The quietest rule we draw: row separators inside a dense table or a dock pane, where a full --line
+     between every one of twenty-five rows reads as a grid rather than as a list. It is a REAL token
+     because `border-line-soft` was already being written in seven places against no definition at all —
+     an unknown Tailwind class falls back to the framework default (#e5e7eb), which is off-palette in
+     light and a bright hairline that glows in dark. */
+  --line-soft: #efeeea;
+
+  /* brand — monochrome by default; configurable via the single --accent var.
+     --accent-soft is the tinted surface, --accent-on is readable text on --accent. */
+  --accent: #0a0a09;
+  --accent-soft: #f0f0ec;
+  --accent-on: #ffffff;
+  /* secondary accents collapse to neutral grays in the monochrome default */
+  --accent-2: #6b6b64;
+  --accent-3: #6b6b64;
+  --accent-4: #6b6b64;
+
+  /* marketing substrate — the one place outside --good/--warn/--bad where colour is allowed.
+     These are ART pigments for the per-section field bands on the public pages (see
+     deployments/platform/cloudflare/web-app-worker/src/components/FieldBand.tsx): the fibres are always --field-ink composited over the
+     section's own background, and cool/warm appear only where the field's level sets are doing
+     work. --field-paper is the reference paper the ink was tuned against (FieldMark tiles).
+     Cool = sensing and knowing. Warm = doing and getting. Product UI never uses these.
+     The two GAINS are the master volume for every band on every marketing page — change them here
+     rather than reaching for a per-section intensity, which only sets a band's share of this.
+
+     --field-accent-pull is how far both pigments are dragged toward --accent before they are used.
+     It exists because --accent is USER-SET: someone who picks a warm accent and then scrolls a page
+     whose bands are fixed teal and rust gets a page arguing with itself. Pulling both pigments
+     toward their accent keeps the page theirs, and at the monochrome default (a near-black accent)
+     it also does the right thing — it desaturates the pigments toward the page's own ink, which is
+     what "colour only where the field is doing work" is supposed to look like. The mix happens in
+     FieldBand's readPalette(), not here, because these are read as plain hex. */
+  --field-paper: #fbfbf9;
+  --field-ink: #3c3c39;
+  --field-cool: #2b7488;
+  --field-warm: #b0512c;
+  --field-accent-pull: 0.34;
+  --field-ink-gain: 0.148;
+  --field-pigment-gain: 0.4;
+
+  /* status — semantic exceptions, kept colorful so states read as states */
+  --good: #16a34a;
+  --warn: #d97706;
+  --bad: #dc2626;
+  /* UNREAD — a fifth semantic exception, as narrow as COMMERCE below: it marks exactly one thing, an
+     item carrying something the viewer has not acknowledged (an unread notification). Blue precisely
+     because it is otherwise absent from status — good/warn/bad already own green/amber/red, so blue is
+     the one hue left that cannot be misread as "healthy", "needs attention" or "broken". Deliberately a
+     different blue from --buy (a commerce-only control colour, never a state) so the two are never
+     mistaken for each other if they ever appear near one another. */
+  --unread: #0284c7;
+  --unread-soft: #e0f2fe;
+  /* COMMERCE — the fourth semantic exception, and the narrowest. It marks exactly one thing: a control
+     that SPENDS MONEY in one tap (the instant-buy button on a marketplace tile). It is deliberately not
+     --accent: the accent is user-set and monochrome by default, so a buy button drawn in it would be
+     indistinguishable from every other primary control on the screen — and the one control where a
+     mistaken tap costs the user real credits is the one that must never be mistakable. The hue is the
+     conventional commerce blue for the same reason the status colours are conventional: recognition
+     beats novelty when the cost of misreading is money. Nothing else may use it. */
+  --buy: #1f6feb;
+  --buy-on: #ffffff;
+  /* Its counterpart, and the only other commerce colour: a control that costs NOTHING to press —
+     a free "Get", or an agreement whose money (if any) settles after both sides sign. Green because
+     the pair has to be legible at a glance on a tile that may show either: blue takes money now,
+     green does not. It is NOT --good, even though the hue is close, and the difference is load-
+     bearing — --good is a STATE (this thing is healthy) and gets brighter in dark mode so it reads
+     against a dark field, which is the opposite of what a filled button needs from its background.
+     Reusing it would leave a green pill with white text failing contrast in dark mode. */
+  --get: #15803d;
+  --get-on: #ffffff;
+  --good-soft: #dcfce7;
+  --warn-soft: #fef3c7;
+  --bad-soft: #fee2e2;
+
+  /* radii — squircle scale */
+  --r-xs: 4px;
+  --r-sm: 5px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px; /* THE HOUSE RADIUS — `rounded-2xl` (and its aliases lg/xl/3xl) resolve here */
+  /* CORNERS NEST (owner, 2026-11-06): a frame's radius is the radius of the boxes inside it plus the gap between them,
+     r_outer = r_inner + gap, so the two corners share one centre and circumscribe each other. A frame that holds
+     house-radius boxes is `rounded-sheet p-nest`: its radius is computed from the house radius and the gap, never
+     restated. A box inside it that fills its width (a list, a notice, a row-filling button) takes the house radius. */
+  --gap-nest: 16px;
+  --r-sheet: calc(var(--r-xl) + var(--gap-nest)); /* 26px: the Sheet, and every frame of house-radius boxes */
+  --r-pill: 999px;
+  /* Command bar corner radius: matches the 44px single-line pill's 22px end-cap so the multiline bar and
+     its floating quick-command / attach menus above it share one seamless corner geometry. */
+  --radius-prompt: 22px;
+
+  /* Canonical consumer-friendly UI typography scale (shared with packages/appkit/workbench/style.css; docs/regions.md § typography) */
+  --fs-micro: 11.5px;
+  --fs-caption: 13px;
+  --fs-ui: 14px;
+  --fs-body: 15px;
+  --fs-composer: 16px;
+  --fs-title: 17px;
+  --fs-heading: 21px;
+  --fw-composer: 450;
+  /* THE CHAT MEASURE: the transcript, the composer, the prompt cards and an inline artifact all share
+     this one width, so they share a left edge (they were 680 / 768 / 560). */
+  --chat-measure: 48rem;
+
+  /* buttons — derive from the accent so they re-theme with one variable */
+  --btn-primary-bg: var(--accent);
+  --btn-primary-fg: var(--accent-on);
+
+  /* fields */
+  --input-bg: #ffffff;
+  --input-border: #e3e2db;
+
+  /* shadows — flat: a hairline ring carries the edge; shadows are a whisper for depth order only */
+  --shadow-xs: 0 1px 2px rgba(20, 20, 18, 0.04);
+  --shadow-sm: 0 1px 3px rgba(20, 20, 18, 0.05), 0 0 0 1px rgba(20, 20, 18, 0.12);
+  --shadow-md: 0 2px 8px rgba(20, 20, 18, 0.06), 0 0 0 1px rgba(20, 20, 18, 0.12);
+  --shadow-lg: 0 4px 16px rgba(20, 20, 18, 0.08), 0 0 0 1px rgba(20, 20, 18, 0.12);
+  --shadow-prompt: 0 2px 10px rgba(20, 20, 18, 0.06), 0 0 0 1px rgba(20, 20, 18, 0.12);
+  /* menus/popovers — flat: a hairline ring does the lifting, with only a whisper of shadow */
+  --shadow-pop: 0 6px 20px rgba(20, 20, 18, 0.14), 0 1px 3px rgba(20, 20, 18, 0.10), 0 0 0 1px rgba(20, 20, 18, 0.16);
+  /* the modal (Sheet) — the one surface that floats clear of the page: a deep, soft shadow so it reads
+     as lifted off the scrim, not as a cut-out of it (owner, 2026-10-31) */
+  --shadow-sheet: 0 32px 80px rgba(20, 20, 18, 0.22), 0 8px 24px rgba(20, 20, 18, 0.12), 0 0 0 1px rgba(20, 20, 18, 0.12);
+
+  /* nav — flat, opaque (no glass) */
+  --nav-bg: var(--bg);
+
+  /* frosted-glass panes — the shell's side/bottom panes float over a full-bleed background LAYER
+     (see AppShell + ShellBackground) instead of an opaque fill, so whatever paints that layer (the
+     uniform app bg for most surfaces, a live 3D scene / 2D canvas / PCB board for editors that portal
+     into it) shows through blurred beneath the pane chrome. Color + blur are tokens so accent/HC themes
+     re-skin them; the blur is generous so a busy scene reads as a soft wash, never a distraction. */
+  --glass-bg: color-mix(in srgb, var(--bg) 64%, transparent);
+  --glass-blur: 20px;
+  --glass-saturate: 150%;
+  /* Inner planes drawn ON a frosted pane. A panel hosted in a dock must not repaint the pane opaque —
+     the dock already wears `.cagi-glass`, and a `bg-panel` root turns the stained glass back into a
+     white wall (this is exactly how the video editor's Project/Sequence tabs ended up solid while its
+     Agent tab stayed translucent). But a panel still needs to separate its own strata: a tab strip
+     above a body, a sticky table header, a timeline's track-header column.
+     These two are the pane-safe stand-ins for --panel-2 / --panel-3: same neutral, enough alpha to
+     read as a plane, transparent enough that the wash behind them survives in BOTH themes. Use
+     `bg-glass-raise` / `bg-glass-raise-2` (or the vars in scoped editor CSS) — never `bg-panel` — for
+     anything inside a dock. */
+  --glass-raise: color-mix(in srgb, var(--panel-2) 55%, transparent);
+  --glass-raise-2: color-mix(in srgb, var(--panel-3) 55%, transparent);
+
+  /* THE LENS — the glass a floating object is made of (see `.cagi-lens` below). Thinner than a pane:
+     content is meant to be SEEN passing under it, so the tint is a smoke, not a wash, and the blur is
+     small because blur destroys exactly the structure the refraction bends. `--lens-gloss` is the
+     specular along the top edge; `--lens-rim` the fresnel darkening at the bevel; the two chroma stops
+     are the dispersion ring — red where light enters, blue where it leaves — which is the ONE place
+     colour appears on a monochrome surface, and it appears there because it is optics, not palette. */
+  /* AT REST and WHILE TYPING. The bar was clear as glass — a field you could read the page through,
+     which is the wrong trade for the one surface a person is about to put words into. Both stops are
+     glass; the difference is how much of the page survives underneath. `--lens-bg-strong` is applied
+     by `:focus-within`, so a bar being typed in quietly firms up and settles back when it is left. */
+  --lens-bg: color-mix(in srgb, var(--bg-elev) 66%, transparent);
+  --lens-bg-strong: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  --lens-blur: 14px; /* homogeneous, applied BEFORE the lens bends the rim */
+  --lens-blur-flat: 18px; /* where the SVG filter cannot run, or motion is reduced */
+  --lens-saturate: 1.4;
+  --lens-rim: color-mix(in srgb, var(--text-strong) 11%, transparent);
+  --lens-gloss: rgba(255, 255, 255, 0.7);
+  --lens-chroma-r: rgba(255, 72, 48, 0.32);
+  --lens-chroma-b: rgba(56, 120, 255, 0.34);
+
+  /* terminal — a distinct console surface that follows the theme (light in light mode, not a black box).
+     Slightly deeper than --panel so the console reads as its own plane; --term-fg is the default ink. */
+  --term-bg: #f4f4ef;
+  --term-fg: #26261f;
+  --term-selection: rgba(10, 10, 9, 0.14);
+
+  /* THE app-header metric (see components/appHeader.tsx). Two vars, no arithmetic at the call site:
+     `--cagi-header-content-h` is the row of controls; `--cagi-header-row-h` is that row PLUS the 1px
+     hairline beneath it. The main header sets the first (StickyHeader draws the hairline below it);
+     the sidebar / collapsed-rail / right-dock strips set the second (their border-b is inside the box),
+     so the line runs continuously across all four.
+
+     Taller on a phone: the top bar is the app's ONLY navigation affordance (there is no bottom tab
+     bar), so the hamburger, the title and the two dock toggles need a comfortable row — 52px of
+     content gives every control a ≥44px target without cramping. From `md` up the sidebar is permanent
+     and the bar competes with content for vertical space, so it returns to the tight 40+1.
+     It lives here, not in JS, because it changes at a BREAKPOINT and the shell composes
+     `--cagi-header-h` from an inline style, which cannot carry a media query. */
+  --cagi-header-content-h: 52px;
+  --cagi-header-row-h: 53px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.2, 0.5, 1);
+  /* Two interaction tiers: micro-interactions (state/hover/feedback) land in 140–220ms; structural
+     transitions (page/section/shared-element morphs) take 350–600ms with an interruptible ease-out. */
+  --dur-fast: 140ms;
+  --dur-micro: 180ms;
+  --dur-med: 240ms;
+  --dur-struct: 420ms;
+  --dur-rise: 400ms;
+
+  /* sun-cast tile outline (.sun-ring) — one global light direction, measured clockwise from north
+     (36deg = NNE). The ring's base is the ordinary hairline; the lit side fades toward the surface
+     (light theme: a darker ring whose sunward edge lightens away; dark theme: a lighter ring whose
+     sunward edge brightens toward the ink). A whisper of physicality, never a bevel. */
+  --sun-angle: 36deg;
+  --sun-ring-base: var(--line);
+  --sun-ring-lit: color-mix(in oklab, var(--line) 30%, var(--bg));
+
+  /* the kit's checkbox and radio (.cagi-check, at the end of this file): every colour from the theme above */
+  --check-on: var(--accent);
+  --check-mark: var(--accent-on);
+  --check-edge: var(--muted);
+  --check-edge-hover: var(--text-soft);
+  --check-ground: var(--input-bg);
+  --check-ring: color-mix(in srgb, var(--accent) 40%, transparent);
+  --check-dur: var(--dur-micro);
+  --check-ease: var(--ease-out);
+  --check-spring: var(--ease-spring);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Warm ComputaCo dark: calm charcoal frame and softly lifted work sheet. */
+  --bg: #151514;
+  --bg-elev: #1d1d1b;
+  --panel: #1d1d1b;
+  --panel-2: #272725;
+  --panel-3: #292927;
+
+  --text: #ededea;
+  --text-strong: #f5f5f2;
+  --text-soft: #c9c8c3;
+  --muted: #9b9992;
+
+  --line: #30302d;
+  --line-strong: #46463f;
+  --line-soft: #282826;
+
+  /* semantic layer fields (dark) — background < evidence (recessive) < surface (lifted) */
+  --surface: #1d1d1b;
+  --surface-2: #272725;
+  --evidence: #151514;
+  --selected: #292927;
+  --selected-line: var(--accent);
+
+  /* monochrome default in dark = near-white ink */
+  --accent: #fafafa;
+  --accent-soft: #1f1f23;
+  --accent-on: #0a0a09;
+  --accent-2: #9a9a94;
+  --accent-3: #9a9a94;
+  --accent-4: #9a9a94;
+
+  /* marketing substrate — light fibres on the dark sheet; pigment lifted so it survives
+     against a near-black paper without ever reading as a glow. */
+  --field-paper: #08080a;
+  --field-ink: #a9a9b6;
+  --field-cool: #5cb6d0;
+  --field-warm: #e08256;
+  /* Pulled less hard than in light: the default dark accent is near-WHITE, and dragging a pigment
+     toward white desaturates it far faster than dragging it toward near-black does. */
+  --field-accent-pull: 0.22;
+  --field-ink-gain: 0.12;
+  --field-pigment-gain: 0.368;
+
+  --good: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --unread: #38bdf8;
+  --unread-soft: #0c2a38;
+  --buy: #4d9dff;
+  --buy-on: #08131f;
+  --get: #3ecf7a;
+  --get-on: #06170d;
+  --good-soft: #0f2c1b;
+  --warn-soft: #2c220c;
+  --bad-soft: #2c1414;
+
+  --input-bg: #0e0e11;
+  --input-border: #2a2a32;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --shadow-lg: 0 4px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --shadow-prompt: 0 2px 12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  /* menus/popovers — flat: a hairline ring does the lifting, with only a whisper of shadow */
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.18);
+  --shadow-sheet: 0 32px 80px rgba(0, 0, 0, 0.7), 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.16);
+
+  --nav-bg: var(--bg);
+
+  /* glass (dark) — a touch more transparent, lifted off the deep background. The raised planes carry a
+     little more alpha here: in dark the wash behind them is near-black, so a 55% plane would all but
+     vanish and the strata it exists to separate would read as one surface. */
+  --glass-bg: color-mix(in srgb, var(--bg-elev) 56%, transparent);
+  --glass-raise: color-mix(in srgb, var(--panel-2) 68%, transparent);
+  --glass-raise-2: color-mix(in srgb, var(--panel-3) 68%, transparent);
+  /* lens (dark): a lighter smoke so the object lifts off the deep background, a fainter gloss (there
+     is less light to catch), and a rim drawn in white rather than ink. */
+  --lens-bg: color-mix(in srgb, var(--panel-2) 44%, transparent);
+  --lens-rim: rgba(255, 255, 255, 0.09);
+  --lens-gloss: rgba(255, 255, 255, 0.16);
+  --lens-chroma-r: rgba(255, 88, 64, 0.4);
+  --lens-chroma-b: rgba(80, 140, 255, 0.42);
+
+  /* terminal (dark) — the classic near-black console. */
+  --term-bg: #0a0a09;
+  --term-fg: #d6d6d0;
+  --term-selection: rgba(250, 250, 250, 0.22);
+
+  /* dark: the ring itself is the (lighter-than-bg) hairline; the sunward edge brightens further. */
+  --sun-ring-base: var(--line);
+  --sun-ring-lit: color-mix(in oklab, var(--line) 45%, var(--text));
+
+  color-scheme: dark;
+}
+
+/* ── High-contrast variants (WCAG AAA-leaning). Pure black/white ink, near-black/white lines, and a
+   heavier accent, for low-vision use and bright/dim environments. Only the color-carrying tokens are
+   overridden; radii/motion/shadows inherit from :root. ── */
+[data-theme="light-hc"] {
+  --field-ink-gain: 0;
+  --field-pigment-gain: 0;
+  --field-paper: #ffffff;
+  --bg: #ffffff;
+  --bg-elev: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f2f2f2;
+  --panel-3: #e6e6e6;
+
+  --surface: #ffffff;
+  --surface-2: #f2f2f2;
+  --evidence: #f4f4f4;
+  --selected: #e2e2e2;
+  --selected-line: #000000;
+
+  --text: #000000;
+  --text-strong: #000000;
+  --text-soft: #1a1a1a;
+  --muted: #3a3a3a;
+
+  --line: #000000;
+  --line-strong: #000000;
+  /* No soft rules here — a high-contrast theme exists to refuse them, so it collapses to --line. */
+  --line-soft: #000000;
+
+  --accent: #000000;
+  --accent-soft: #e2e2e2;
+  --accent-on: #ffffff;
+  --accent-2: #1a1a1a;
+  --accent-3: #1a1a1a;
+  --accent-4: #1a1a1a;
+
+  --good: #036e2f;
+  --warn: #8a4b00;
+  --bad: #b00000;
+  --unread: #0a4d8c;
+  --unread-soft: #cfeaf7;
+  --buy: #0b4fbe;
+  --buy-on: #ffffff;
+  --get: #045c27;
+  --get-on: #ffffff;
+  --good-soft: #cdeed6;
+  --warn-soft: #f5e0bf;
+  --bad-soft: #f5cccc;
+  --input-bg: #ffffff;
+  --input-border: #000000;
+
+  --nav-bg: #ffffff;
+  /* high-contrast: panes stay opaque with no blur (legibility over aesthetics) — and so do the raised
+     planes inside them, for the same reason. */
+  --glass-bg: var(--bg);
+  --glass-blur: 0px;
+  --glass-raise: var(--panel-2);
+  --glass-raise-2: var(--panel-3);
+  --lens-bg: var(--bg-elev);
+  --lens-blur: 0px;
+  --lens-blur-flat: 0px;
+  --lens-saturate: 1;
+  --lens-rim: var(--line-strong);
+  --lens-gloss: transparent;
+  --lens-chroma-r: transparent;
+  --lens-chroma-b: transparent;
+  --term-bg: #ffffff;
+  --term-fg: #000000;
+  --term-selection: rgba(0, 0, 0, 0.28);
+
+  --sun-ring-base: var(--line);
+  --sun-ring-lit: var(--line);
+  color-scheme: light;
+}
+
+[data-theme="dark-hc"] {
+  --field-ink-gain: 0;
+  --field-pigment-gain: 0;
+  --field-paper: #000000;
+  --bg: #000000;
+  --bg-elev: #0a0a0a;
+  --panel: #0a0a0a;
+  --panel-2: #141414;
+  --panel-3: #1f1f1f;
+
+  --surface: #0a0a0a;
+  --surface-2: #141414;
+  --evidence: #050505;
+  --selected: #26262e;
+  --selected-line: #ffffff;
+
+  --text: #ffffff;
+  --text-strong: #ffffff;
+  --text-soft: #ededed;
+  --muted: #cccccc;
+
+  --line: #ffffff;
+  --line-strong: #ffffff;
+  --line-soft: #ffffff;
+
+  --accent: #ffffff;
+  --accent-soft: #26262e;
+  --accent-on: #000000;
+  --accent-2: #ededed;
+  --accent-3: #ededed;
+  --accent-4: #ededed;
+
+  --good: #4ade80;
+  --warn: #fbbf24;
+  --bad: #ff6b6b;
+  --unread: #38bdf8;
+  --unread-soft: #0c2a38;
+  --buy: #7ab8ff;
+  --buy-on: #000000;
+  --get: #6ee79b;
+  --get-on: #000000;
+  --good-soft: #0f2c1b;
+  --warn-soft: #2c220c;
+  --bad-soft: #2c1414;
+  --input-bg: #000000;
+  --input-border: #ffffff;
+
+  --nav-bg: #000000;
+  /* high-contrast: panes stay opaque with no blur (legibility over aesthetics) — and so do the raised
+     planes inside them, for the same reason. */
+  --glass-bg: var(--bg);
+  --glass-blur: 0px;
+  --glass-raise: var(--panel-2);
+  --glass-raise-2: var(--panel-3);
+  --lens-bg: var(--bg-elev);
+  --lens-blur: 0px;
+  --lens-blur-flat: 0px;
+  --lens-saturate: 1;
+  --lens-rim: var(--line-strong);
+  --lens-gloss: transparent;
+  --lens-chroma-r: transparent;
+  --lens-chroma-b: transparent;
+  --term-bg: #000000;
+  --term-fg: #ffffff;
+  --term-selection: rgba(255, 255, 255, 0.32);
+
+  --sun-ring-base: var(--line);
+  --sun-ring-lit: var(--line);
+  color-scheme: dark;
+}
+
+/* The desktop header metric (see --cagi-header-row-h above). Declared once, outside the theme blocks,
+   so every theme — light, dark and both high-contrast variants — inherits the same geometry. */
+@media (min-width: 768px) {
+  :root {
+    --cagi-header-content-h: 40px;
+    --cagi-header-row-h: 41px;
+  }
+}
+
+* {
+  border-color: var(--line);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── THE PROMPT BAR (PromptBar) ──────────────────────────────────────────────────────────────────
+   One bar in every app and pane (docs/wave-i.md §1). At rest a small pill, 5 × 100 px, centred; on hover
+   or focus it opens into a rounded pill with a soft glow. Opaque while focus is in it, a little
+   transparent otherwise. The root is the hit area at rest (a little larger than the pill, so it is easy
+   to reach) and the full column when open; both are in flow, so nothing above is ever covered. */
+.cagi-prompt {
+  --cagi-prompt-rest-w: 100px;
+  --cagi-prompt-rest-h: 5px;
+  --cagi-prompt-glow: color-mix(in srgb, var(--accent) 22%, transparent);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-inline: auto;
+  /* Its own box takes the pointer back from a pass-through layer it sits on (a fixed rail, a stage). */
+  pointer-events: auto;
+  transition:
+    width var(--dur-med) var(--ease-out),
+    padding var(--dur-med) var(--ease-out);
+}
+.cagi-prompt[data-state="rest"] {
+  width: calc(var(--cagi-prompt-rest-w) + 3rem);
+  padding-block: 8px;
+  cursor: text;
+}
+.cagi-prompt-bar {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  background: color-mix(in srgb, var(--panel) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent),
+    0 4px 18px var(--cagi-prompt-glow);
+  interpolate-size: allow-keywords;
+  transition:
+    width var(--dur-med) var(--ease-out),
+    height var(--dur-med) var(--ease-out),
+    border-radius var(--dur-med) var(--ease-out),
+    background-color var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out);
+}
+.cagi-prompt[data-state="rest"] .cagi-prompt-bar {
+  width: var(--cagi-prompt-rest-w);
+  height: var(--cagi-prompt-rest-h);
+  overflow: hidden;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--text-soft) 42%, transparent);
+  box-shadow: none;
+}
+.cagi-prompt[data-state="rest"]:hover .cagi-prompt-bar {
+  background: color-mix(in srgb, var(--text-soft) 70%, transparent);
+}
+/* Opening, the bar takes its own colour at once: the pill's grey, eased while the bar grew, was a grey flash across
+   the middle of the pane (owner, 2026-11-18). */
+.cagi-prompt[data-state="open"] .cagi-prompt-bar {
+  transition-property: width, height, border-radius, border-color, box-shadow;
+}
+.cagi-prompt[data-focused] .cagi-prompt-bar {
+  background: var(--panel);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent),
+    0 6px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.cagi-prompt[data-multiline] .cagi-prompt-bar {
+  /* A rounded rectangle matching the single-line pill's end-cap radius, not a tall pill, once the text wraps. */
+  border-radius: var(--radius-prompt, 22px);
+}
+/* Quick-command and attach menus anchored directly above the command bar: exact matching corner radius,
+   clean overflow clipping, and concentrically inset row hover radius (r_inner = r_outer - pad). */
+.cagi-prompt-menu {
+  border-radius: var(--radius-prompt, 22px);
+  padding: 6px;
+  overflow-x: hidden;
+}
+.cagi-prompt-menu-item {
+  border-radius: calc(var(--radius-prompt, 22px) - 6px);
+}
+.cagi-prompt-menu .cagi-prompt-menu-label {
+  font-size: var(--fs-composer, 16px);
+  font-weight: 500;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+.cagi-prompt-face {
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+.cagi-prompt[data-state="rest"] .cagi-prompt-face {
+  opacity: 0;
+  pointer-events: none;
+}
+.cagi-prompt-row {
+  display: flex;
+  gap: 2px;
+  min-height: 44px;
+  padding: 5px 5px 5px 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cagi-prompt,
+  .cagi-prompt-bar,
+  .cagi-prompt-face {
+    transition: none;
+  }
+}
+/* Screen-centered dock for the quick appear/disappear prompt bar (QuickCommandBar):
+   portalled to document.body and anchored to the bottom center of the viewport so split panes,
+   sidebars, and pane CSS containment (`contain: layout`) never shift or clip it. */
+.cagi-prompt-screen {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + var(--cagi-bottom-h, 0px) + var(--cagi-rail-h, 0px));
+  transform: translateX(-50%);
+  z-index: 32;
+  width: min(42rem, calc(100vw - 2rem));
+  max-width: 42rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+/* The field: a contenteditable that wraps and scrolls inside the bar (its scrollbar hidden).
+   Sized and weighted for effortless reading (--fs-composer 16px, --fw-composer 450, antialiased). */
+.ca-composer {
+  font-size: var(--fs-composer, 16px);
+  font-weight: var(--fw-composer, 450);
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: none;
+  scrollbar-width: none;
+}
+.ca-composer::-webkit-scrollbar {
+  display: none;
+}
+/* The placeholder (the typewriter's phrase) breaks lines exactly as the field would: the same rule, the same
+   font and the same width, so the box the field grows to is the box the phrase needs. It was one clipped
+   line, and a narrow bar cut the phrase with an ellipsis before its end. */
+.cagi-prompt-ghost {
+  font-size: var(--fs-composer, 16px);
+  font-weight: var(--fw-composer, 450);
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Hold composer size and weight above Tailwind's `.cagi-app .text-base` (0,2,0) in appkit.css. */
+.cagi-prompt .cagi-prompt-bar .ca-composer,
+.cagi-prompt .cagi-prompt-bar .cagi-prompt-ghost {
+  font-size: var(--fs-composer, 16px);
+  font-weight: var(--fw-composer, 450);
+  line-height: 1.45;
+}
+
+/* Machine type — the proof-layer voice. Reserve for machine state, identifiers, events, prices, and
+   measurements (never for prose). Mono + tabular figures so columns of numbers align and identifiers
+   read as machine-authored, not written. Pair with text-muted/text-soft for the quiet register. */
+.font-machine {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+
+/* Display tracking — for actual theses and outcomes only (large headlines). Tightens the setting so
+   big type reads as a deliberate statement without reaching for a theatrical editorial serif. */
+.text-display {
+  letter-spacing: -0.024em;
+  font-feature-settings: "ss01" 1;
+}
+
+/* squircle helper — now a plain rounded rect. We deliberately keep only a whisper of superellipse on
+   the measured <Squircle> component (n≈2.5); the CSS class stays a simple large border-radius so the
+   two read identically as near-rounded-rects (no native corner-shape bulge). */
+.squircle {
+  border-radius: var(--r-lg);
+}
+
+/* Sun-cast tile outline. A 1px ring painted by a conic gradient whose peak sits at --sun-angle
+   (default 36deg east-of-north), decaying CONTINUOUSLY around the ring — no per-side steps. The
+   gradient fills the whole box and is masked down to the border ring (two mask layers composited
+   with `exclude`: everything minus the content box), so it follows the element's own border-radius
+   exactly. Replaces `border border-line` on tiles: keep the element borderless and rely on the
+   ::before ring; state borders (selection accents) still win by adding a real border on top. */
+.sun-ring {
+  position: relative;
+}
+.sun-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from calc(var(--sun-angle, 36deg) + 180deg),
+    var(--sun-ring-base) 0deg,
+    var(--sun-ring-base) 60deg,
+    color-mix(in oklab, var(--sun-ring-base) 60%, var(--sun-ring-lit)) 130deg,
+    var(--sun-ring-lit) 180deg,
+    color-mix(in oklab, var(--sun-ring-base) 60%, var(--sun-ring-lit)) 230deg,
+    var(--sun-ring-base) 300deg,
+    var(--sun-ring-base) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Frosted-glass pane surface. The shell's LHS / RHS / bottom panes AND its top header bar wear this so
+   the full-bleed background layer beneath them (the uniform app bg for most surfaces; a live 3D scene /
+   2D canvas / PCB board for editors that portal into it via <ShellBackground>) shows through blurred —
+   and, for the sticky header, so does the page's own content as it scrolls beneath. Token-driven
+   (see the --glass-* tokens above) so accent + high-contrast themes re-skin it; where backdrop-filter
+   is unsupported it degrades to an opaque pane so nothing ever renders unreadable. */
+.cagi-glass {
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cagi-glass {
+    background-color: var(--bg);
+  }
+}
+
+/* A pane that also REFRACTS what scrolls beneath it — the shell header. Same sheet as `.cagi-glass`
+   (add both classes), plus the thin-bar lens: three displacement passes at three refractive indices
+   (GlassLens.tsx), so the bottom edge of the bar bends the page it covers and splits it red/blue
+   exactly where the bevel is steep. Frost first, then bend, at the pane's own blur.
+   Only bars wear it: a full-height dock over a live scene would pay for the filter at the scene's
+   frame rate and show nothing on its flat wash. */
+@supports (backdrop-filter: url(#cagi-lens-bar)) {
+  .cagi-glass-refract {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate))
+      url(#cagi-lens-bar);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) url(#cagi-lens-bar);
+  }
+}
+
+/* THE LENS — what a FLOATING OBJECT is made of: the composer pill, the quick-command pill, a toolbar
+   over a live viewport, a toast. Where `.cagi-glass` is a pane the shell is built from, this is a slab
+   of glass laid on top of content that keeps moving underneath it. Four things make it read as glass
+   rather than as a translucent card, and each is a token above so the themes re-skin it:
+     1. NO BORDER. The edge is a fresnel wash a few px wide (real glass goes denser at a grazing angle)
+        plus a 1px dispersion ring, red where the light enters and blue where it leaves.
+     2. A SPECULAR along the top edge (inset gloss) and a shadow along the bottom — the slab has depth.
+     3. REFRACTION: the backdrop runs through the thin-bar lens, so tile edges and text passing under
+        the pill bend at its bevel and split into their red and blue components there.
+     4. A HOMOGENEOUS blur, applied before the bend: the whole pane is frosted the same, and the lens
+        works on the frosted image at the rim. The flat path (no SVG-filter support, or reduced
+        motion) gets the same tint and a slightly heavier blur, so legibility never depends on it.
+   Callers keep their `border` class for box-size stability; this sets the border transparent. */
+.cagi-lens {
+  position: relative;
+  border-color: transparent;
+  background: var(--lens-bg);
+  /* The fresnel is an INSET shadow, not four edge gradients: a shadow follows the pill's corners,
+     while a gradient per box edge darkens a rectangle inside a capsule. */
+  box-shadow:
+    inset 0 1px 0 var(--lens-gloss),
+    inset 0 -1px 0 color-mix(in srgb, var(--text-strong) 7%, transparent),
+    inset 0 0 14px var(--lens-rim),
+    var(--shadow-prompt);
+  -webkit-backdrop-filter: blur(var(--lens-blur-flat)) saturate(var(--lens-saturate));
+  backdrop-filter: blur(var(--lens-blur-flat)) saturate(var(--lens-saturate));
+  transition: background var(--dur-med) var(--ease-out);
+}
+/* TYPING FIRMS IT UP. `:focus-within` rather than a prop, because it is true of any lens that holds a
+   field — the composer, a search bar in a toolbar — and a class the caller has to remember to pass is
+   a rule that holds where somebody remembered. */
+.cagi-lens:focus-within {
+  background: var(--lens-bg-strong);
+}
+/* The dispersion ring: a 1px gradient ring (padding-box minus content-box) that takes no layout. */
+.cagi-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    var(--lens-chroma-r) 0%,
+    transparent 30%,
+    transparent 70%,
+    var(--lens-chroma-b) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+/* Frost first, then bend: functions apply left to right, so the lens works on the blurred image and
+   the rim stays a crisp bend of a soft backdrop rather than a smear of a sharp one. */
+@supports (backdrop-filter: url(#cagi-lens-bar)) {
+  .cagi-lens {
+    -webkit-backdrop-filter: blur(var(--lens-blur)) saturate(var(--lens-saturate))
+      url(#cagi-lens-bar) brightness(1.02);
+    backdrop-filter: blur(var(--lens-blur)) saturate(var(--lens-saturate)) url(#cagi-lens-bar)
+      brightness(1.02);
+  }
+}
+/* REDUCED MOTION NO LONGER DROPS THE REFRACTION, and that is a correction rather than a preference.
+   `prefers-reduced-motion` is a request about ANIMATION — things that move, spin, parallax or fly in.
+   The lens is static geometry: a bevel that bends what is behind it, identical from one frame to the
+   next unless the page beneath scrolls, which is the user's own motion and not ours. Dropping it here
+   meant a person who had asked for calmer animation silently got a DIFFERENT MATERIAL, and on the
+   platforms where that preference defaults on (a low-power mode, some OS accessibility defaults) that
+   was most of them — which is why the bar "had no ior" on machines that could run it perfectly well.
+   What genuinely cannot run it still falls back: the `@supports` gate above is a capability test, and
+   a backdrop that cannot be filtered at all goes opaque below. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cagi-lens {
+    background: var(--bg-elev);
+  }
+}
+/* ─── THE COMPOSER RAIL ─────────────────────────────────────────────────────────────────────────
+   The foot of a page that has a prompt bar and a launcher ("+ New") beside it (the Files home). The bar
+   rests and opens by itself (PromptBar, above); the field only gives it the column MINUS the launcher,
+   so the open bar never runs under "+ New". The launcher sits at the right end of the content area,
+   outside the flow, so the field stays centred on the column's true midpoint.
+
+   WIDTH-CONSTRAINED IS A CONTAINER QUESTION, not a device one: these rules key on the rail's OWN
+   inline size. */
+.cagi-composer-rail {
+  container-type: inline-size;
+  container-name: composer;
+}
+.cagi-composer-row {
+  --cagi-composer-gap: 0.5rem;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--cagi-composer-gap);
+}
+.cagi-composer-field {
+  min-width: 0;
+  width: calc(100% - 2 * (var(--cagi-composer-trailing-w, 0px) + var(--cagi-composer-gap)));
+  max-width: var(--chat-measure);
+}
+.cagi-composer-trailing {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+@container composer (max-width: 640px) {
+  /* The field takes whatever the launcher leaves, and the launcher rejoins the flow at the end of the row. */
+  .cagi-composer-field {
+    width: auto;
+    max-width: none;
+    flex: 1 1 0%;
+  }
+  .cagi-composer-trailing {
+    position: static;
+  }
+}
+
+/* The lens definitions are markup, not a surface — they must never take part in layout. */
+.glass-lens-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The shell's interactive STAGE layer (see ShellStage). A surface promoted here is pinned to the whole
+   content viewport — full width (ignoring the pane gutters) and from just below the app header down to
+   the bottom — at z-20: ABOVE the gutter-confined foreground (<main>, z-10) so it stays the topmost,
+   fully-interactive hit target in the centre, but BELOW the frosted side/bottom panes (z-30+) so it
+   bleeds under them. A CSS promotion, not a portal, so toggling it never remounts the element. */
+.cagi-stage-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: var(--cagi-header-h, 0px);
+  z-index: 20;
+}
+
+/* Chrome INSIDE a promoted stage that must stay within the pane-squeezed column instead of bleeding
+   under the fixed side panes — the FocusFrame tool row, the node-graph dock strip. The shell publishes
+   the live pane gutters as --cagi-stage-gutter-l/r (0 when a pane is absent: immersive drops the nav,
+   the right dock only reserves a gutter when it has content and isn't collapsed), and the margins apply
+   only at the breakpoints where the panes actually DOCK (md: nav, lg: right dock) — below those they're
+   overlay drawers, so nothing squeezes. Scoped under .cagi-stage-layer so the same markup is a no-op
+   when the editor renders in place (a window, an inactive tab, outside the shell). */
+@media (min-width: 768px) {
+  .cagi-stage-layer .cagi-stage-inset {
+    margin-left: var(--cagi-stage-gutter-l, 0px);
+  }
+}
+@media (min-width: 1024px) {
+  .cagi-stage-layer .cagi-stage-inset {
+    margin-right: var(--cagi-stage-gutter-r, 0px);
+  }
+}
+
+/* The SAFE VIEWPORT of a promoted stage, for a box that CENTRES its content — the editor's loading
+   square, its crash notice, "this file can't be opened". A stage bleeds under the frosted panes on
+   purpose (the world keeps going under the glass), but a centred brand mark has no reason to: centred
+   in the full bleed it sits half a bottom pane too low and half a nav too far left, and the logo reads
+   as misaligned against everything else on screen. This insets the CONTENT BOX by the live panes, so
+   `place-items-center` centres in the region the viewer can actually see.
+
+   PADDING, not margin, so an opaque overlay still PAINTS full-bleed — the loader's `bg-bg` has to keep
+   covering the editor booting underneath, which would otherwise show through the frosted pane.
+
+   Same gutters and the same breakpoint gating as `.cagi-stage-inset` (nav docks at md, right dock at
+   lg; below those they are overlay drawers). The bottom pane docks at every width, so its inset is
+   unconditional. A no-op off the stage, where the surface is already sized
+   `100dvh − --cagi-header-h − --cagi-bottom-h` and its centre is the safe centre already. */
+.cagi-stage-layer .cagi-stage-safe-area {
+  padding-bottom: var(--cagi-bottom-h, 0px);
+}
+@media (min-width: 768px) {
+  .cagi-stage-layer .cagi-stage-safe-area {
+    padding-left: var(--cagi-stage-gutter-l, 0px);
+  }
+}
+@media (min-width: 1024px) {
+  .cagi-stage-layer .cagi-stage-safe-area {
+    padding-right: var(--cagi-stage-gutter-r, 0px);
+  }
+}
+
+/* ── THE TOOL RIBBON ───────────────────────────────────────────────────────────────────────────────
+ *
+ * ONE shape for the dense, grouped tool row a real editor grows: 3D's modelling ribbon and its sketch
+ * ribbon, EDA's board and schematic rows. They arrived as two independent stylesheets inside two editor
+ * packages, drifting apart by every number — 44x42 tiles against 30x34, captions at 6.5px against 7.5px,
+ * group names under the buttons in one and leading them in the other — and neither could be tuned
+ * without tuning the other by hand. The components are `Ribbon` / `RibbonGroup` / `RibbonButton` in
+ * `@commandagi/appkit-ui`; this is the one place their measurements live.
+ *
+ * THE GROUP NAME LEADS. It cost 13px of height per group when it sat under the tiles, centred beneath a
+ * hairline — the most expensive real estate in the app, spent on a word you read once. Leading, it costs
+ * ~34px of width once and no height at all. (vibeCAD's own ribbon does the same: 9px uppercase mono,
+ * 4px right margin, tiles inline after it.) No rule between groups either — the name is the delimiter,
+ * and a hairline per group is more chrome than the thing it separates. `RibbonSeparator` exists for the
+ * ribbon whose groups are unnamed.
+ *
+ * THE TILE IS 34x34, and its caption is 7.5px SMALL-CAPS on TWO reserved lines. Labels are authored
+ * capitalised ("Fillet Face"), so the first letter stays a full cap and the rest drop to small capitals —
+ * a caption instead of shouting, at a size where every glyph is 7px tall. Two lines are RESERVED on
+ * every tile (34px = 1 + 14 glyph + 2 + two ~7px lines + 1) so a one-line caption never shortens the
+ * tile and the glyph row stays aligned across the whole ribbon.
+ *
+ * IT IS DENSE ON PURPOSE, and the density is not what was wrong with it. Every caption in the 3D ribbon
+ * was being sheared mid-word — "SketcGeneraFilleChamfFilleChamf" — and the obvious reading was that a
+ * 30px box cannot hold a word. It was the WRONG reading, and widening the tile to 48px "fixed" it by
+ * covering two real bugs: the cascade tie below (the caption was rendering at the ENGINE's 12px, not
+ * this rule's 7.5px) and `align-items` (a centred column flex container sizes a bare text node to
+ * max-content, so it never wrapped at ANY width). With both fixed, the compact tile carries every label
+ * in the 3D ribbon with room to spare.
+ *
+ * 34 RATHER THAN 30 IS THE ONE MEASURED CONCESSION: at 30x34 exactly one label in the corpus still
+ * clips ("Circular Pattern"), and at 34x34 none of the 41 do. Measured, not estimated — build the real
+ * label set at a grid of sizes and count `scrollWidth > clientWidth`. Re-measure before changing any
+ * number here; a caption that silently truncates has no ellipsis to warn you.
+ *
+ * THE GLYPH IS SIZED HERE, not by each editor's markup. Every applet passes `size={14}` to lucide,
+ * which writes width/height ATTRIBUTES — CSS wins over those, so the tone owns the number and four
+ * editors converge on it instead of forty call sites drifting.
+ *
+ * AT REST THE GLYPH IS `--text-soft`, NOT `--muted`. A ribbon is not secondary chrome; it is the app's
+ * primary verbs. Muted plus the 0.35 disabled step (most of a CAD ribbon is disabled until something is
+ * selected — 27 of 3D's 34 tiles on an empty document) put the resting state at ~12% contrast, which is
+ * how a full toolbar comes to look like an empty strip.
+ *
+ * The tile rule matches a group's own `button` children AND a button one level down, because a popover
+ * trigger is wrapped in its own positioning div — while a popover's ITEMS, two levels down, are rows of
+ * text and are deliberately left alone.
+ *
+ * EVERY RULE IS SCOPED UNDER `.cagi-ribbon`, AND THAT IS LOAD-BEARING, NOT TIDINESS. A ported engine
+ * always has a generic `.<root> button` of its own — `.threed-root button` sets font-size, colour,
+ * padding and align-items — which is (0,1,1), exactly the specificity `.cagi-ribbon-group > button`
+ * had. A tie is decided by source order, and an engine's stylesheet arrives through a component import,
+ * i.e. AFTER the global one. So the 3D ribbon silently took its geometry from here and its TYPOGRAPHY
+ * from the engine: 12px text in a 34px box, which `overflow: hidden` then sheared to four characters.
+ * Nothing about that reads as a cascade problem on screen — it reads as a broken toolbar. The extra
+ * class puts every rule at (0,2,1) so the promise this component makes ("swap two containers and the
+ * ported engine gets the shape") is one the cascade can actually keep. */
+.cagi-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+/* WRAP vs SCROLL is the editor's call and it is a real trade. A wrapping ribbon shows every tool at
+   once and can grow to several rows; a scrolling one is exactly one row tall and hides its tail. EDA
+   learned the second the hard way (its row once wrapped into a 40vh blob over the canvas); 3D wraps,
+   because a modelling ribbon you have to scroll is a ribbon you stop reaching into. */
+.cagi-ribbon-wrap {
+  flex-wrap: wrap;
+}
+.cagi-ribbon-scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.cagi-ribbon .cagi-ribbon-group {
+  display: flex;
+  align-items: center;
+  /* A little air between tiles (owner, 2026-10-29): touching tiles read as one slab. */
+  gap: 3px;
+  padding: 0 6px;
+  margin-right: 5px;
+  flex-shrink: 0;
+}
+.cagi-ribbon .cagi-ribbon-group:last-child {
+  margin-right: 0;
+}
+.cagi-ribbon .cagi-ribbon-label {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: 4px;
+  flex-shrink: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.cagi-ribbon .cagi-ribbon-tile,
+.cagi-ribbon .cagi-ribbon-group > button,
+.cagi-ribbon .cagi-ribbon-group > * > button {
+  display: inline-flex;
+  flex-direction: column;
+  /* STRETCH, and this is the line that makes the caption a caption. The tile is a COLUMN flex
+     container, so the caption's width is its CROSS size — under `align-items: center` a bare text node
+     becomes an anonymous flex item sized to MAX-CONTENT, which ignores the tile's width entirely: the
+     word never wraps, it overflows and `overflow: hidden` shears it mid-letter. Stretching gives the
+     caption the tile's width to wrap inside, and `text-align: center` below still centres it. The glyph
+     keeps its own centring through the auto inline margins in the brutal rule. */
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 2px;
+  width: 34px;
+  height: 34px;
+  padding: 1px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 7.5px;
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  font-variant-caps: small-caps;
+  text-align: center;
+  white-space: normal;
+  /* Break at spaces, and mid-word only when a word truly cannot fit alone — never split a word just to
+     drop two characters onto the next line. */
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition:
+    background var(--dur-fast, 140ms),
+    color var(--dur-fast, 140ms);
+}
+/* A HOVER PLATE, against the house rule that a naked button signals through colour alone: a tile in a
+   grid of fifty is not a naked button, and colour cannot say which cell the pointer is in when the
+   glyph is 14px and the caption is 7.5px.
+
+   `--glass-raise`, not `--panel-2`: the tool row is a FROSTED surface (FocusFrame's row wears
+   `.cagi-glass`, and a floating one lies over the live viewport), so an opaque plate punches a solid
+   chip through the wash under the pointer — the same way a `bg-panel` panel body turns a dock back into
+   a white wall. `--glass-raise` is the pane-safe stand-in for exactly this (tokens above); off glass it
+   still reads as the same plate, one step lighter. */
+.cagi-ribbon .cagi-ribbon-tile:hover:not(:disabled),
+.cagi-ribbon .cagi-ribbon-group > button:hover:not(:disabled),
+.cagi-ribbon .cagi-ribbon-group > * > button:hover:not(:disabled) {
+  background: var(--glass-raise);
+  color: var(--text-strong);
+}
+/* DISABLED IS THE COMMON CASE HERE, not the exception — most of a CAD ribbon waits on a selection — so
+   it has to read as "this tool exists and needs something" rather than as blank space. 0.45 on
+   `--text-soft` lands near `--muted`, which is what a resting secondary control looks like; the 0.35 it
+   replaced was measured against a `--muted` base and took the tile out of sight entirely. */
+.cagi-ribbon .cagi-ribbon-tile:disabled,
+.cagi-ribbon .cagi-ribbon-group > button:disabled,
+.cagi-ribbon .cagi-ribbon-group > * > button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* The chosen tile is the accent colour alone: no plate and no line under it (owner, 2026-11-21). The shell's
+   `html button[aria-pressed=true]` draws a pressed control's underline and squares its corners; a ribbon tile is
+   pressed too, so it is taken back here. */
+.cagi-ribbon .cagi-ribbon-tile.active,
+.cagi-ribbon .cagi-ribbon-group > button.active,
+.cagi-ribbon .cagi-ribbon-group > * > button.active,
+.cagi-ribbon .cagi-ribbon-group > button[aria-pressed="true"],
+.cagi-ribbon .cagi-ribbon-group > * > button[aria-pressed="true"] {
+  color: var(--accent);
+  background: transparent;
+  box-shadow: none;
+}
+.cagi-ribbon .cagi-ribbon-tile > svg,
+.cagi-ribbon .cagi-ribbon-group > button > svg,
+.cagi-ribbon .cagi-ribbon-group > * > button > svg {
+  flex-shrink: 0;
+  /* pull the caption up so it overlaps the icon's lower padding */
+  margin-bottom: -1px;
+}
+/* THE BRUTAL GLYPH IS 17px, set here and not at the call site. Every applet writes `size={14}` on its
+   lucide icons, which lands as width/height ATTRIBUTES that CSS overrides — so the tone owns the number
+   once instead of four editors drifting through forty call sites. Scoped to brutal: a friendly toolbar's
+   glyph sits beside its label at 12px text and is sized by its own rule. */
+.cagi-ribbon-brutal .cagi-ribbon-tile > svg,
+.cagi-ribbon-brutal .cagi-ribbon-group > button > svg,
+.cagi-ribbon-brutal .cagi-ribbon-group > * > button > svg {
+  width: 14px;
+  height: 14px;
+  /* The tile stretches its children so the caption can wrap (see the tile rule); the glyph centres
+     itself instead of inheriting that stretch. Auto margins, not `align-self: center`, because they
+     also centre a glyph whose own width is smaller than the box. */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* A labelled control in the row — EDA's Layer / Net / Grid pickers. The bare `> label` is a convenience
+   for a ported engine whose `<label>Grid<select/></label>` predates this component, and it is scoped to
+   the BRUTAL tone on purpose: a friendly toolbar's labels are colour swatches and brush sliders, which
+   must not be re-cast as 8px uppercase field captions. */
+.cagi-ribbon .cagi-ribbon-field,
+.cagi-ribbon-brutal .cagi-ribbon-group > label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  margin: 0 2px;
+  flex-shrink: 0;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.cagi-ribbon .cagi-ribbon-field select,
+.cagi-ribbon .cagi-ribbon-field input,
+.cagi-ribbon-brutal .cagi-ribbon-group > label select,
+.cagi-ribbon-brutal .cagi-ribbon-group > label input,
+.cagi-ribbon-brutal .cagi-ribbon-group > input {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 2px 4px;
+  height: 22px;
+  max-width: 132px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm, 5px);
+  color: var(--text);
+}
+/* A group divider stops 10% short of the row's top and bottom (owner, 2026-10-29: "an elegant air gap"). The line is
+   a background sized to 80% of the stretched box, because a percentage margin resolves against the WIDTH. The shell's
+   `.tool-sep` and the 3D row's group rule draw the same inset. */
+.cagi-ribbon .cagi-ribbon-sep {
+  width: 1px;
+  align-self: stretch;
+  min-height: 20px;
+  margin: 0 4px;
+  background: linear-gradient(var(--line), var(--line)) center / 1px 80% no-repeat;
+  flex-shrink: 0;
+}
+
+/* ── TONE: brutal (above) vs friendly ─────────────────────────────────────────────────────────────
+ *
+ * Two families of editor, two toolbars, and the difference is not decoration. A TECHNICAL editor — 3D,
+ * EDA, the video studio, the image editor — has fifty-odd named operations that must all be reachable
+ * and identifiable, so its ribbon is a dense square grid with a caption on every tile: brutal, and right.
+ * A CREATIVE editor — Draw, Decks — has a dozen tools the user already knows by their glyph, and wants
+ * the canvas to feel like paper, so its toolbar is rounded, roomier, icon-first, with the selected tool
+ * carrying an accent fill. That is what Draw already looked like; this is that look, named and shared,
+ * rather than a second toolbar implementation that happens to agree today.
+ *
+ * The tone is set ONCE on the row and inherited by every group and tile under it. */
+.cagi-ribbon-friendly .cagi-ribbon-tile,
+.cagi-ribbon-friendly .cagi-ribbon-group > button,
+.cagi-ribbon-friendly .cagi-ribbon-group > * > button {
+  flex-direction: row;
+  /* Back to centre: the brutal tile stretches so its stacked caption can wrap, but a friendly tool is a
+     glyph and a word on ONE line, where stretch would top-align both against the taller of them. */
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: var(--r-md, 6px);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-caps: normal;
+}
+.cagi-ribbon-friendly .cagi-ribbon-tile:hover:not(:disabled),
+.cagi-ribbon-friendly .cagi-ribbon-group > button:hover:not(:disabled),
+.cagi-ribbon-friendly .cagi-ribbon-group > * > button:hover:not(:disabled) {
+  /* Pane-safe, for the same reason as the brutal plate above. */
+  background: var(--glass-raise);
+  color: var(--text-strong);
+}
+/* The selected tool takes an accent FILL rather than a tint: a creative toolbar has one tool active at a
+   time and that fact should be readable from across the room. */
+.cagi-ribbon-friendly .cagi-ribbon-tile.active,
+.cagi-ribbon-friendly .cagi-ribbon-group > button.active,
+.cagi-ribbon-friendly .cagi-ribbon-group > * > button.active {
+  background: var(--accent);
+  color: var(--accent-on);
+  box-shadow: var(--shadow-xs);
+}
+.cagi-ribbon-friendly .cagi-ribbon-tile > svg,
+.cagi-ribbon-friendly .cagi-ribbon-group > button > svg,
+.cagi-ribbon-friendly .cagi-ribbon-group > * > button > svg {
+  margin-bottom: 0;
+}
+.cagi-ribbon-friendly .cagi-ribbon-label {
+  font-family: inherit;
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-right: 6px;
+}
+/* ── TONE: dense — the CAD row (EDA) ──────────────────────────────────────────────────────────────
+ *
+ * A board or schematic editor's tools are known by their glyph, as KiCad's are. The tile is a 26px glyph
+ * button; its caption stays in the DOM as its name (and the tooltip says it with the shortcut) but is not
+ * drawn. Group names are not drawn either: a hairline divides the groups. A field is a label over an
+ * underline (a toolbar field; the right dock's fields are boxes, § property rows below). */
+.cagi-ribbon-dense {
+  gap: 0;
+}
+.cagi-ribbon-dense .cagi-ribbon-group {
+  padding: 0 4px;
+  margin-right: 0;
+  gap: 1px;
+}
+.cagi-ribbon-dense .cagi-ribbon-group + .cagi-ribbon-group {
+  border-left: 1px solid var(--line);
+}
+.cagi-ribbon-dense .cagi-ribbon-label,
+.cagi-ribbon-dense .cagi-ribbon-tile > span,
+.cagi-ribbon-dense .cagi-ribbon-group > button > span,
+.cagi-ribbon-dense .cagi-ribbon-group > * > button > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cagi-ribbon-dense .cagi-ribbon-tile,
+.cagi-ribbon-dense .cagi-ribbon-group > button,
+.cagi-ribbon-dense .cagi-ribbon-group > * > button {
+  position: relative;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: var(--r-sm, 5px);
+  /* A ported tile writes its caption as a bare text node beside the glyph (`<Save/> Save`), which no `> span` rule
+     reaches. Zero type keeps that text as the tile's accessible name and draws only the glyph. */
+  font-size: 0;
+}
+.cagi-ribbon-dense .cagi-ribbon-tile > svg,
+.cagi-ribbon-dense .cagi-ribbon-group > button > svg,
+.cagi-ribbon-dense .cagi-ribbon-group > * > button > svg {
+  width: 16px;
+  height: 16px;
+  margin: 0 auto;
+}
+.cagi-ribbon-dense .cagi-ribbon-field,
+.cagi-ribbon-dense .cagi-ribbon-group > label {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  margin: 0 3px;
+  font-size: 9px;
+}
+.cagi-ribbon-dense .cagi-ribbon-field select,
+.cagi-ribbon-dense .cagi-ribbon-field input,
+.cagi-ribbon-dense .cagi-ribbon-group > label select,
+.cagi-ribbon-dense .cagi-ribbon-group > label input,
+.cagi-ribbon-dense .cagi-ribbon-group > input {
+  height: 22px;
+  max-width: 112px;
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.cagi-ribbon-dense .cagi-ribbon-field select:focus,
+.cagi-ribbon-dense .cagi-ribbon-field input:focus,
+.cagi-ribbon-dense .cagi-ribbon-group > label select:focus,
+.cagi-ribbon-dense .cagi-ribbon-group > label input:focus,
+.cagi-ribbon-dense .cagi-ribbon-group > input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+/* OVERFLOW: menu. One row that never wraps; the children past its width are hidden and drawn again in a
+   menu under the "More tools" tile at the end. The row takes the width it is given (`min-width: 0`), never
+   the width of its content, or there would be nothing to overflow. */
+.cagi-ribbon-menu {
+  flex-wrap: nowrap;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: visible;
+}
+.cagi-ribbon-menu > .cagi-ribbon-overflowed {
+  display: none;
+}
+.cagi-ribbon-more {
+  position: relative;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.cagi-ribbon-more[hidden] {
+  display: none;
+}
+.cagi-ribbon-overflow {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  width: max-content;
+  max-width: min(340px, 90vw);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 6px);
+  background: var(--panel);
+  box-shadow: var(--shadow-lg);
+}
+.cagi-ribbon-overflow[hidden] {
+  display: none;
+}
+.cagi-ribbon-dense .cagi-ribbon-overflow > .cagi-ribbon-group:first-child,
+.cagi-ribbon-dense .cagi-ribbon-overflow > .cagi-ribbon-group {
+  border-left: none;
+}
+.cagi-ribbon-overflow > .cagi-ribbon-sep {
+  display: none;
+}
+
+/* ── PROPERTY ROWS ───────────────────────────────────────────────────────────────────────────────
+ *
+ * The right dock's one grammar (docs/regions.md § property rows), for the kit's parts (`InspectorSection`,
+ * `FieldRow`, `InspectorEmpty`) and for any panel that wears `.cagi-inspector`:
+ *
+ *   - one inset, `--rdock-inset` (the shell sets it on the dock; 14px, the 3D inspector's): a section's title and its
+ *     rows start on it, so no label touches the dock's wall;
+ *   - a property is one grid row, `--rdock-cols` (the shell's: the label column, then a value column of 48%); the
+ *     fields in the value column share it, so every field of a section has the same width and the same right edge;
+ *   - a field is a box (a hairline, 2px corners, 24px high), as the kit's NumberField, SelectField and ColorField. */
+.cagi-section-head {
+  padding-inline-start: var(--rdock-inset, 14px);
+}
+.cagi-section-body,
+.cagi-panel-empty {
+  padding-inline: var(--rdock-inset, 14px);
+}
+.cagi-section-body .cagi-panel-empty {
+  padding-inline: 0;
+}
+.cagi-field-value > [data-field-box] {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.cagi-field-value > [data-field-box] > [data-field-frame] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100% !important;
+}
+
+/* `.cagi-inspector`: a panel of plain controls (EDA's sheet, placement and board panels). Each `<label>` that holds
+ * its text and one value is a property row; inside `.cagi-inspector-row` (two values side by side: X | Y) the label
+ * stays above its value. Text inputs, number inputs, selects and combo boxes are the same box. */
+.cagi-inspector {
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.cagi-inspector :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: none;
+  text-align: start;
+}
+.cagi-inspector input[type="number"] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.cagi-inspector textarea {
+  height: auto;
+  min-height: 52px;
+  padding-block: 4px;
+}
+.cagi-inspector :is(input, select, textarea):hover {
+  border-color: var(--line-strong);
+}
+.cagi-inspector :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.cagi-inspector :is(input, select, textarea):disabled {
+  color: var(--muted);
+  border-style: dotted;
+}
+.cagi-inspector input[type="file"] {
+  max-width: 100%;
+  font-size: 11px;
+  color: var(--muted);
+}
+.cagi-inspector input[type="file"]::file-selector-button {
+  margin-right: 6px;
+  padding: 2px 8px;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.cagi-inspector label {
+  display: grid;
+  grid-template-columns: var(--rdock-cols, minmax(0, 1fr) minmax(0, 48%));
+  align-items: center;
+  column-gap: 8px;
+  min-height: 28px;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 11.5px;
+}
+/* A label that only names a choice (a checkbox and its words) is not a property row. */
+.cagi-inspector label:has(> :is(input[type="checkbox"], input[type="radio"])) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+/* Two values side by side: each label above its value, each value an equal share. */
+.cagi-inspector .cagi-inspector-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+.cagi-inspector .cagi-inspector-row > label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-height: 0;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.cagi-inspector fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.cagi-inspector legend {
+  padding: 0;
+}
+
+/* On a phone the tile is 44px in BOTH axes — the desktop 34x34 is below the touch-target minimum in
+   docs/product/DESIGN.md. It only ever GROWS here: a phone override that shrank an axis would take a
+   line off the caption, and truncation is what this shape exists to prevent. The ribbon wraps or
+   scrolls rather than shrinking its targets. */
+@media (max-width: 640px) {
+  .cagi-ribbon .cagi-ribbon-tile,
+  .cagi-ribbon .cagi-ribbon-group > button,
+  .cagi-ribbon .cagi-ribbon-group > * > button {
+    width: 44px;
+    height: 44px;
+  }
+  /* AFTER the brutal phone rule, not before it. Both are two classes plus a type, so the cascade is
+     decided by source order alone — with friendly first, a creative toolbar's pill tools would come out
+     of a phone as 48px squares. 44 and not 40: the friendly pill is thumbed exactly as the brutal
+     tile is, and 40 was below the same floor (measured at 390px on Draw's sketch sub-tools). */
+  .cagi-ribbon-friendly .cagi-ribbon-tile,
+  .cagi-ribbon-friendly .cagi-ribbon-group > button,
+  .cagi-ribbon-friendly .cagi-ribbon-group > * > button {
+    width: auto;
+    min-width: 44px;
+    height: 44px;
+  }
+}
+
+/* The dock-toggle glyphs (Icons.PanelRight / PanelBottom) draw their pane as a separate path tagged
+   `.cagi-panel-ink`, and it is EMPTY until the control that owns the toggle inks it — that control
+   writes `[&_.cagi-panel-ink]:fill-current` on itself, responsively where the meaning of "on" changes
+   with the breakpoint (below lg the right dock is a drawer that is open; at lg+ it is a rail that is
+   expanded). A filled-vs-outline glyph is a SHAPE difference, which is the only thing that reads as
+   state at 20px — the previous signal was a text-colour step identical to the one hover makes. */
+.cagi-panel-ink {
+  fill: none;
+}
+
+/* The SPLIT VIEWPORT's safe columns (@commandagi/appkit-ui/viewport PaneGrid). A pane grid on a promoted
+   stage runs edge to edge and the frosted panes lie over it — which is right at 1x1, where the model
+   keeps going under the glass, and wrong for the DIVIDERS: even fractions of the full width put the
+   outer columns mostly under a pane. So the grid measures its cells on the pane-free column and hands
+   the gutter to the outer columns as overhang. Same publisher as `--cagi-stage-inset`, same breakpoint
+   gating (nav docks at md, right dock at lg) — and a no-op off the stage, where the grid is plain 1fr. */
+.cagi-pane-grid {
+  --cagi-pane-gutter-l: 0px;
+  --cagi-pane-gutter-r: 0px;
+}
+@media (min-width: 768px) {
+  .cagi-stage-layer .cagi-pane-grid {
+    --cagi-pane-gutter-l: var(--cagi-stage-gutter-l, 0px);
+  }
+}
+@media (min-width: 1024px) {
+  .cagi-stage-layer .cagi-pane-grid {
+    --cagi-pane-gutter-r: var(--cagi-stage-gutter-r, 0px);
+  }
+}
+
+/* ── The transport bar responds to ITS OWN width, never the viewport's ─────────────────────────────
+ *
+ * The shared TransportBar (appkit-ui) lives inside a pane: the bottom hood, a docked inspector, a
+ * clip editor's footer. Its width therefore has almost nothing to do with the window's — a 1600px
+ * desktop can hand it 380px, and on that bar every `sm:` breakpoint reads as "plenty of room" and
+ * keeps the scrub rail inline, squeezed against nine buttons and a 23-character timecode. That is the
+ * uncomfortable playbar: measured against the wrong box.
+ *
+ * So the bar is a query CONTAINER and its own pieces respond to it. Three steps down, each removing
+ * the thing that has become the least useful at that width:
+ *   ≤ 560px  the rail drops to its own full-width row (it is the control you actually aim at)
+ *   ≤ 420px  the jump-to-start / jump-to-end pair goes (Home/End still do it, and the rail is right
+ *            there) — the four remaining keys are step · play · step · loop
+ *   ≤ 320px  the "/ total" half of the readout goes; the position is what changes.
+ * Nothing shrinks below a 44px touch target at any width. */
+.cagi-transport {
+  container-type: inline-size;
+  container-name: transport;
+}
+.cagi-transport-readout {
+  white-space: nowrap;
+}
+/* A transport key that is on (Loop) or has the keyboard is told by its colour, never by a frame: the shell's
+   `html button[aria-pressed=true]` underline and its `:focus-visible` outline drew a square around a round key. */
+html .cagi-transport .cagi-transport-button[aria-pressed="true"] {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 999px;
+}
+.cagi-transport .cagi-transport-button:focus-visible {
+  outline: none;
+}
+/* Each rule is written as a DESCENDANT of the bar — `.cagi-transport .x`, not `.x`. Both of the
+ * properties that matter here are also set by a Tailwind utility on the same element (`flex-1` writes
+ * the `flex` shorthand, and the buttons are `grid`), and a single class ties on specificity, so the
+ * utility layer won on source order alone: measured on the deployed build, `order: 99` landed while
+ * `flex-basis: 100%` and `display: none` silently did not. Two classes outrank one, and the `flex`
+ * shorthand is what actually overrides a shorthand. */
+@container transport (max-width: 560px) {
+  .cagi-transport .cagi-transport-rail {
+    order: 99;
+    flex: 1 1 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+@container transport (max-width: 420px) {
+  .cagi-transport .cagi-transport-jump {
+    display: none;
+  }
+}
+@container transport (max-width: 320px) {
+  .cagi-transport .cagi-transport-total {
+    display: none;
+  }
+}
+
+/* Floating chrome over a promoted spatial stage needs the same pane-safe behavior as an in-flow
+   `.cagi-stage-inset`, but it cannot be wrapped/inset without also shrinking the canvas it controls.
+   These directional utilities move ONLY the chrome while leaving the canvas full-bleed. `translate`
+   is the independent transform property, so it composes with an app's existing `transform` (notably
+   top-centred pills using `translateX(-50%)`).
+
+   Use:
+     - safe-left   for controls anchored to the stage's left edge,
+     - safe-right  for controls anchored to its right edge,
+     - safe-center for controls centred in the stage.
+
+   Below each pane's docking breakpoint it is a modal drawer rather than a permanent gutter, so no
+   translation is applied; the open drawer intentionally owns that screen region. */
+@media (min-width: 768px) {
+  .cagi-stage-layer .cagi-stage-safe-left {
+    translate: var(--cagi-stage-gutter-l, 0px) 0;
+  }
+  .cagi-stage-layer .cagi-stage-safe-center {
+    translate: var(--cagi-stage-center-md-x, 0px) 0;
+  }
+}
+@media (min-width: 1024px) {
+  .cagi-stage-layer .cagi-stage-safe-right {
+    translate: calc(0px - var(--cagi-stage-gutter-r, 0px)) 0;
+  }
+  .cagi-stage-layer .cagi-stage-safe-center {
+    translate: var(--cagi-stage-center-lg-x, 0px) 0;
+  }
+}
+
+/* selection halo — silhouette-following selected state. The filter (SelectionHaloDefs, mounted
+   once at the app root) traces the element's own alpha mask, inflates it ~3px and tints it with
+   the accent at low opacity — so a squircle plate, a folder glyph, or a signature app/connection
+   mark each glow in their OWN shape instead of a rounded rect. */
+.select-halo {
+  filter: url(#cagi-select-halo);
+}
+.select-halo-flood {
+  flood-color: var(--accent);
+  flood-opacity: 0.32;
+}
+
+/* mobile safe-area helpers (viewport-fit=cover is set on the root) */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+.pb-safe-2 {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
+}
+
+/* animated audio waveform baseline */
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* accent-aware pulse ring (respects the configurable --accent) */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sheet entrance: a bottom-sheet slide-up on mobile, a gentle rise as a centered card on desktop.
+   The "elastic" settle is delivered by the drag spring-back transition (see Sheet.tsx), so the
+   entrance itself stays a clean ease-out. */
+.ca-sheet {
+  animation: sheet-up 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (min-width: 640px) {
+  .ca-sheet {
+    animation: rise 0.18s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ── THE OPERATION PANEL ──────────────────────────────────────────────────────────────────────────
+ *
+ * An operation's panel (OpPanel, packages/appkit/appkit-ui/opPanel.tsx): a floating form that stays until it is applied or closed.
+ *
+ * Every rule is scoped under `.cagi-op-panel` or `.cagi-op-dock`. An editor's own stylesheet arrives after this one
+ * and has a generic `.<root> button` / `.<root> label.field` rule at (0,1,1); two classes keep these rules ahead
+ * of it (the `.cagi-ribbon` block above has the same trap). */
+
+.cagi-op-panel {
+  position: absolute;
+  z-index: 60;
+  width: 300px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 6px);
+  box-shadow: var(--shadow-pop);
+  color: var(--text);
+  overflow: hidden;
+}
+.cagi-op-dock .cagi-op-panel.is-minimized {
+  position: static;
+  width: auto;
+  /* A flex item keeps its z-index while static: under every open panel and sheet. */
+  z-index: 0;
+}
+/* At phone width a panel is a bottom sheet over the editor's lower part: its whole width, at most 60% of its height,
+   the form scrolling inside. It does not drag. */
+.cagi-op-dock .cagi-op-panel.is-sheet {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  max-height: 60%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-md, 6px) var(--r-md, 6px) 0 0;
+  border-bottom: none;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.cagi-op-panel.is-sheet .cagi-op-head {
+  cursor: default;
+  min-height: 40px;
+}
+.cagi-op-panel.is-sheet .cagi-op-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cagi-op-panel .cagi-op-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 12px;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.cagi-op-panel.is-minimized .cagi-op-head {
+  border-bottom: none;
+  cursor: default;
+}
+.cagi-op-panel .cagi-op-title {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cagi-op-panel .cagi-op-title svg {
+  width: 14px;
+  height: 14px;
+}
+/* A label with two wordings (opPanel.tsx): the button's short caption, and the operation's full name in the
+   panel's title. */
+[data-op-full],
+.cagi-op-panel .cagi-op-title [data-op-short] {
+  display: none;
+}
+.cagi-op-panel .cagi-op-title [data-op-full] {
+  display: inline;
+}
+.cagi-op-panel .cagi-op-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.cagi-op-panel .cagi-op-btn:hover {
+  color: var(--text);
+}
+.cagi-op-panel .cagi-op-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  color: var(--text);
+}
+/* A touch pointer needs a target of its own size. */
+@media (pointer: coarse) {
+  .cagi-op-panel .cagi-op-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+.cagi-op-panel .cagi-op-body {
+  padding: 8px 12px 12px;
+}
+.cagi-op-panel .cagi-op-body[hidden] {
+  display: none;
+}
+
+/* The form: one row per field, the label on the left and every control on one right edge. */
+.cagi-op-panel .cagi-op-body label.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.cagi-op-panel .cagi-op-body label.field input:not([type="checkbox"]),
+.cagi-op-panel .cagi-op-body label.field select {
+  width: 120px;
+  padding: 5px 8px;
+  background: var(--input-bg, var(--panel));
+  border: 1px solid var(--input-border, var(--line));
+  border-radius: var(--r-sm, 5px);
+  color: var(--text);
+  font-size: 12px;
+}
+.cagi-op-panel .cagi-op-body label.field input:focus,
+.cagi-op-panel .cagi-op-body label.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.cagi-op-panel .cagi-op-body label.field input[type="checkbox"] {
+  margin-inline-start: auto;
+}
+.cagi-op-panel .cagi-op-body .cagi-op-note {
+  margin: 2px 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.cagi-op-panel .cagi-op-body button.primary {
+  width: 100%;
+  margin-top: 6px;
+  /* The panel's own button look: an editor without a stylesheet for buttons (paint, photo) shows it the same. */
+  padding: 5px 8px;
+  border-radius: var(--r-sm, 5px);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cagi-op-panel .cagi-op-body button.primary:disabled {
+  opacity: 0.45;
+}
+
+/* One layer over the editor holds every panel, so minimizing never remounts a form: an open panel is placed in it,
+   a minimized one drops into this row along the bottom edge. On a promoted stage the row keeps out from under the
+   docked side panes, with the same gutters and breakpoints as `.cagi-stage-inset`. */
+.cagi-op-dock {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  /* Centred: the corners hold the editors' own chrome (EDA's Layers, 3D's bodies). */
+  justify-content: center;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  gap: 6px;
+  padding: 12px;
+  pointer-events: none;
+}
+.cagi-op-dock > * {
+  pointer-events: auto;
+}
+/* A host's column (`data-op-stack`, panel.ts stackOf): the dock hands its panels to the column, which lays them out
+   one under another with the host's own cards. */
+.cagi-op-dock.is-stack {
+  display: contents;
+}
+.cagi-op-dock.is-stack .cagi-op-panel {
+  position: relative;
+  width: auto;
+  max-width: none;
+  flex: none;
+}
+@media (min-width: 768px) {
+  .cagi-stage-layer .cagi-op-dock {
+    padding-left: calc(12px + var(--cagi-stage-gutter-l, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  .cagi-stage-layer .cagi-op-dock {
+    padding-right: calc(12px + var(--cagi-stage-gutter-r, 0px));
+  }
+}
+/* THE CHECKBOX AND THE RADIO (docs/regions.md § naked components, "the kit's checkbox"). A native input with
+   `appearance: none`, so the keyboard, forms and screen readers keep the browser's behaviour; this rule only draws it.
+   The input is the 24px hit area; its negative margin keeps its footprint the 16px box it draws, so a row does not
+   grow (the 4px after the box is the space before its words).
+   ::before is the box, ::after the mark (a tick, the indeterminate bar, the radio's dot). Colours are the --check-*
+   tokens each stylesheet derives from its theme. This block is the same text in packages/appkit/ui/src/styles/tokens.css
+   and packages/appkit/workbench/style.css (tests/workbench/checkbox.test.mjs holds them equal). `:root` lifts it over the
+   shell's element rules (`input { height; padding; border-bottom }`, `.details input { width }`). */
+:root input.cagi-check[type] {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  max-width: none;
+  margin-block: -4px;
+  margin-inline: -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  accent-color: auto;
+}
+:root input.cagi-check[type]::before,
+:root input.cagi-check[type]::after {
+  content: "";
+  grid-area: 1 / 1;
+  place-self: center;
+  box-sizing: border-box;
+}
+:root input.cagi-check[type]::before {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--check-edge);
+  border-radius: 5px;
+  background: var(--check-ground);
+  transition:
+    background-color var(--check-dur) var(--check-ease),
+    border-color var(--check-dur) var(--check-ease),
+    box-shadow var(--check-dur) var(--check-ease);
+}
+:root input.cagi-check[type]::after {
+  width: 10px;
+  height: 10px;
+  background: var(--check-mark);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+  transform: scale(0);
+  transition: transform var(--check-dur) var(--check-spring);
+}
+:root input.cagi-check[type="radio"]::before {
+  border-radius: 50%;
+}
+:root input.cagi-check[type="radio"]::after {
+  width: 6px;
+  height: 6px;
+  clip-path: circle(50%);
+}
+:root input.cagi-check[type="checkbox"]:indeterminate::after {
+  clip-path: inset(40% 5% round 1px);
+}
+:root input.cagi-check[type]:hover::before {
+  border-color: var(--check-edge-hover);
+}
+/* A radio group with nothing chosen also matches :indeterminate, so only a checkbox fills on it. */
+:root input.cagi-check[type]:checked::before,
+:root input.cagi-check[type="checkbox"]:indeterminate::before {
+  border-color: var(--check-on);
+  background: var(--check-on);
+}
+:root input.cagi-check[type]:checked::after,
+:root input.cagi-check[type="checkbox"]:indeterminate::after {
+  transform: scale(1);
+}
+:root input.cagi-check[type]:focus-visible::before {
+  box-shadow:
+    0 0 0 2px var(--check-ground),
+    0 0 0 4px var(--check-ring);
+}
+:root input.cagi-check[type]:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+:root input.cagi-check[type]:disabled::before {
+  border-color: var(--check-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root input.cagi-check[type]::before,
+  :root input.cagi-check[type]::after {
+    transition: none;
+  }
+}
+/* end of the checkbox */

@@ -1,0 +1,54 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@commandagi/document": ["vendor/appkit-core/index.ts"],
+      // EXPLICIT, because the wildcard below is ambiguous for exactly this one specifier: it maps
+      // `.../package` onto the DIRECTORY vendor/appkit-core/package, which sits next to
+      // vendor/appkit-core/package.json — and extension probing finds the .json first, yielding a module
+      // with none of the expected named exports ("does not provide an export named 'ASSETS_DIR'", a
+      // crash-on-init that only shows up in the container, where there is no workspace symlink to
+      // resolve through instead). Point at the index file so there is nothing to guess.
+      "@commandagi/document/package": ["vendor/appkit-core/package/index.ts"],
+      "@commandagi/document/*": ["vendor/appkit-core/*"],
+      // The time algebra `@commandagi/document/time` is built on. Only src/time.ts is ever
+      // loaded (it imports nothing), so no core dependency comes along for the ride.
+      "@commandagi/primitives/*": ["vendor/primitives/src/*"],
+      // The two zero-dependency leaves `@commandagi/document` imports at runtime. Vendored
+      // separately: core re-exports them, but document's own source names the bare specifiers.
+      "@commandagi/node-kinds": ["vendor/node-kinds/src/index.ts"],
+      "@commandagi/time": ["vendor/time/src/index.ts"],
+      "@commandagi/app-pdf/compose": ["vendor/app-pdf/compose.ts"],
+      "@commandagi/app-docs": ["vendor/app-docs/index.ts"],
+      "@commandagi/app-docs/*": ["vendor/app-docs/*"]
+    },
+    "allowJs": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": false,
+
+    // TWO STRICT FLAGS BACK ON, because `vendor/` is RESOLVED and therefore COMPILED — the comment
+    // below is about what is REPORTED, not about what tsc walks — and every vendored package was
+    // WRITTEN under full `strict`. Code written that way does not merely tolerate strictness, it
+    // DEPENDS on it: a `let x;` that gets its type from control flow (TypeScript's "evolving any")
+    // only gets it when `noImplicitAny` is on. Under a bare `strict: false` such a variable stays
+    // plain `any`, member access on it degrades to `unknown`, and the vendored file reports errors
+    // that DO NOT EXIST in the package it was copied from. `strictNullChecks` is not optional here
+    // either: `noImplicitAny` alone widens `() => undefined` to an implicit `any` return and simply
+    // relocates the failure. The Lambda's OWN sources are checked more tightly as a result, which is
+    // the direction to be wrong in.
+    // docs/records/findings/2026-08-28-strict-false-mis-checks-vendored-strict-source.md
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+
+    "noEmit": true
+  },
+  // `vendor` is RESOLVED (via `paths` above) but not CHECKED. It is a verbatim copy of the package's
+  // whole `src/` — including editor UI this Lambda never loads — so including it buries the errors that
+  // are real under hundreds about JSX in a build with no `--jsx`. What matters is that the Lambda's OWN
+  // code typechecks against the engine it vendors.
+  "include": ["src", "scripts"]
+}

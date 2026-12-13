@@ -1,0 +1,61 @@
+{
+  "editor": {
+    "tablesRail": "テーブル",
+    "noTables": "テーブルが見つかりません。",
+    "unavailable": "利用できません",
+    "loadingSchema": "スキーマを読み込んでいます…",
+    "browse": "閲覧",
+    "sql": "SQL",
+    "rowCount": "{count, plural, one {{formatted} 行} other {{formatted} 行}}",
+    "rowCountPending": "…",
+    "loading": "読み込み中…",
+    "pickTable": "閲覧するテーブルを選択してください。",
+    "emptyTable": "テーブルは空です。",
+    "viewBadge": "ビュー",
+    "toggleColumns": "列の表示を切り替え",
+    "kindDatabase": "データベース",
+    "recoverable": "元のファイルは引き続きダウンロードできます。",
+    "download": "ダウンロード",
+    "close": "閉じる",
+    "readOnlyCopy": "SQLite ファイルの読み取り専用コピーです。ここでの変更はこのセッション内に残り、ファイルには書き込まれません。",
+    "skippedTable": "{name}: ここでは読み取れません ({reason})"
+  },
+  "export": {
+    "button": "エクスポート",
+    "tableAsCsv": "テーブルを CSV として",
+    "tableAsParquet": "テーブルを Parquet として",
+    "menuCsv": "テーブルを CSV としてエクスポート",
+    "menuParquet": "テーブルを Parquet としてエクスポート",
+    "failed": "エクスポートに失敗しました"
+  },
+  "console": {
+    "sqlLabel": "SQL クエリ",
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "実行",
+    "engineShort": "DuckDB",
+    "engineLong": "DuckDB SQL · 結果は {cap} 行までです",
+    "queryFailed": "クエリに失敗しました",
+    "elapsed": "{ms} ミリ秒",
+    "staleSql": "前回の実行結果を表示しています。編集した SQL を実行して更新してください",
+    "truncated": "さらに行があります。クエリを絞り込むか、全体をエクスポートしてください",
+    "runToSee": "クエリを実行すると結果が表示されます。",
+    "noResults": "クエリの結果はまだありません。"
+  },
+  "profile": {
+    "heading": "プロファイル",
+    "pick": "テーブルを選択するか、クエリを実行して列をプロファイルしてください。",
+    "profiling": "{relation} をプロファイルしています…",
+    "noColumns": "プロファイルする列がありません。",
+    "distinct": "一意",
+    "nulls": "NULL",
+    "min": "最小",
+    "max": "最大",
+    "mean": "平均",
+    "nullsWithPct": "{count} ({pct})",
+    "topValues": "上位の値",
+    "emptyValue": "(空)"
+  },
+  "grid": {
+    "null": "NULL"
+  }
+}

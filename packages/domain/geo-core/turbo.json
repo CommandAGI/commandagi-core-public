@@ -1,0 +1,16 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/domain/geo-core/src/geodesy.ts",
+        "$TURBO_ROOT$/packages/domain/document/package/pack.ts",
+        "$TURBO_ROOT$/packages/domain/document/package/unpack.ts",
+        "$TURBO_ROOT$/packages/domain/document/package/types.ts",
+        "$TURBO_ROOT$/packages/domain/document/package.json",
+        "$TURBO_ROOT$/pnpm-lock.yaml"
+      ]
+    }
+  }
+}

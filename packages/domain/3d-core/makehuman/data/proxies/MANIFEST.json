@@ -1,0 +1,315 @@
+{
+  "source": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+  "license": "CC0-1.0",
+  "attribution": "MakeHuman Community system assets, released CC0 in September 2020. Copyright (C) 2020 Data Collection AB, Joel Palmius, Jonas Hauquier.",
+  "proxies": [
+    {
+      "path": "hair/afro01.json.gz",
+      "sha256": "5e27fb6dd26bb837c773bbe392642e3a82910ad227d36bb0002ccabe5640d0a6",
+      "vertices": 2196,
+      "faces": 1096,
+      "source": {
+        "hair/afro01/afro01.mhclo": "9977bd4507e2dd1408504b7a39a6f585ffa2d3ba3aa40ad4bdc2844884bbebb5",
+        "hair/afro01/afro01.obj": "8344fffef15120a05a89219f31184ca2958537223fa885c885137ad1e97edcb8",
+        "hair/afro01/afro_diffuse.png": "dc0db7dd8a13802f02303ca7e49844b219e09db134471b7061538a8af8f7c7fb"
+      }
+    },
+    {
+      "path": "hair/bob01.json.gz",
+      "sha256": "4a4b434531f9e05d450a530566aad9d02ea5e9b85c6271c76589093f515b652d",
+      "vertices": 5203,
+      "faces": 4237,
+      "source": {
+        "hair/bob01/bob01.mhclo": "a295b11ab6c7808afa1e01d0c79fb595bbbd7885f65252766486c9fcf6d158c5",
+        "hair/bob01/bob01.obj": "d7fb73806f47ee37ba3c37bcfadff40a91ba99635d08c3e02d94b4acbf97c231",
+        "hair/bob01/bob01_diffuse.png": "2b38bc7a028e06e8e633accb7fe2dd1b2bacbb9d32463df73f39f82e63ef9009"
+      }
+    },
+    {
+      "path": "hair/bob02.json.gz",
+      "sha256": "0e25034fb5284aa77d10b73cc4d58fb141a12df92e4aaaf52dea72de34038aba",
+      "vertices": 1653,
+      "faces": 1124,
+      "source": {
+        "hair/bob02/bob02.mhclo": "a48dcf87c6a618f9c6e90fcb00eed07cd59ab024d8d994606fa1b070da515b96",
+        "hair/bob02/bob02.obj": "30d44038836d786364eb4134a9259cf93ca0c707f883861b0135ebfb149caa08",
+        "hair/bob02/bob02_diffuse.png": "38c88e6f71631356591f09b1f17a1bb5a99c3bb095b1a29003f1dc3d3e839b0d"
+      }
+    },
+    {
+      "path": "hair/braid01.json.gz",
+      "sha256": "c28c597faacdb31cfb9a916cd98dff06489fb8762766513d0198bfd717205c0f",
+      "vertices": 4493,
+      "faces": 2759,
+      "source": {
+        "hair/braid01/braid01.mhclo": "e350614dab32230c47d67e7747079b89859d36e62a890ca47890f068eca4f7a9",
+        "hair/braid01/braid01.obj": "ad0b449c80244452bc8d437f5d59c25ec2ac17b2eb35e1ae2d9531fc00b73b0a",
+        "hair/braid01/braid01_diffuse.png": "24c0d2a639f04704734c3e38af97d110777c1b203e5a10c66a5c89563643a018"
+      }
+    },
+    {
+      "path": "hair/long01.json.gz",
+      "sha256": "daf404fbbd6e6868a7b601c4ef68036f01d46973aada83680e353f702ee8c2de",
+      "vertices": 3239,
+      "faces": 2054,
+      "source": {
+        "hair/long01/long01.mhclo": "94ecbebfd834da2cbee2ce90b730972590eb22a252ecd9592038ea736e063646",
+        "hair/long01/long01.obj": "7f1d6dadbdf9e96435251955d6657e77ea5433c9bc7c85a5c5f5e4eae0cb9a8c",
+        "hair/long01/long01_diffuse.png": "e8dc25d90f8f62467e8630420e1240a400d070054fb7c3f1d3f7bf3e457d6c2c"
+      }
+    },
+    {
+      "path": "hair/ponytail01.json.gz",
+      "sha256": "40b6d896ec62693cd7c9eed0f16cf1c3a028f6151bffe541cda4aeb9dfbe9d8b",
+      "vertices": 3718,
+      "faces": 2676,
+      "source": {
+        "hair/ponytail01/ponytail01.mhclo": "97fc50b12bcb3b1c7b33edddd8d427a2604ffb06fe79b31132bf47f82d7afbac",
+        "hair/ponytail01/ponytail01.obj": "d9f5fe96fbedbc8006220d87aad0e4a33d15286eb6b21f5929661cdc490ebf5a",
+        "hair/ponytail01/ponytail01_diffuse.png": "dcb364300cac06ce8bef91b2f7c0970baf310898bbdd06b0c6b884ee9306eb97"
+      }
+    },
+    {
+      "path": "hair/short01.json.gz",
+      "sha256": "bcb954d2e2ab493d9d5b11c88884d95f65b6c3bdf752fc0c2292f6fa2ba2a20c",
+      "vertices": 2984,
+      "faces": 1839,
+      "source": {
+        "hair/short01/short01.mhclo": "ae1ffaa98da5753b803b3a173bede4895d2215e6bb94763f3765a71f0e984f35",
+        "hair/short01/short01.obj": "d998d8416f9b5d5591f1d756f4d292288d000a6951bc0f4d2e8e72727bbc44fa",
+        "hair/short01/short01_diffuse.png": "f34a0957184e3d1e911ed59245f874f8d4843f61ee44ff49f43edb4be0196949"
+      }
+    },
+    {
+      "path": "hair/short02.json.gz",
+      "sha256": "843fbdc132c3ff94e6299af87e6765fbbf77110e778759f955fba916e3069500",
+      "vertices": 1755,
+      "faces": 1672,
+      "source": {
+        "hair/short02/short02.mhclo": "625736cdb73e6d094df6e5a2df18f371781f1d2cd37b0ae15795c5d7051c3ec2",
+        "hair/short02/short02.obj": "48f979114adfa712165a69cc55c45a70831af1fb3cba8e2a89120f0c87407b64",
+        "hair/short02/short02_diffuse.png": "47fe33831a3929567c733356dd66243116e05df2ace1f884ddca0080b728229f"
+      }
+    },
+    {
+      "path": "hair/short03.json.gz",
+      "sha256": "61221cdc579460b059d2b8da4041e28f845e21023bd909ce3426feb85e618171",
+      "vertices": 1011,
+      "faces": 961,
+      "source": {
+        "hair/short03/short03.mhclo": "d80bbb8fd9b06721c481756fb3e1d6dce04fcfc9ca8a379edd4ea3c0d81ed17f",
+        "hair/short03/short03.obj": "4a9fc385718f2c46fb328ab99d33e3a946cecdb717987c8b324cf2466b59bd9c",
+        "hair/short03/short03_diffuse.png": "fe6ed0bb14498a48a2e8fc07e80e2a6f62c8b67686fcd0a7a570d345faec97da"
+      }
+    },
+    {
+      "path": "hair/short04.json.gz",
+      "sha256": "565059a8957e65609ae5521c28966af4303fb02ce2e9d99b01a073d781d52bf0",
+      "vertices": 865,
+      "faces": 525,
+      "source": {
+        "hair/short04/short04.mhclo": "d60640aa4c4ffce1aa269647ba436b6ee0bb21bb948f927b84e27a48d2107157",
+        "hair/short04/short04.obj": "676964a133ee35ffcea1195382bf75542da7a298931e4001bc7b0d7b707225de",
+        "hair/short04/short04_diffuse.png": "0bef7fc0e403db5a40fabb2111ebfa6f7e8158e204c6e56b8da98e9ef527846e"
+      }
+    },
+    {
+      "path": "clothes/female_casualsuit01.json.gz",
+      "sha256": "1cdc2b270c93f1dbd7aa35f9582702561df81c9adc012cea7bd0e0e21d1b51f9",
+      "vertices": 2197,
+      "faces": 2118,
+      "source": {
+        "clothes/female_casualsuit01/female_casualsuit01.mhclo": "8a17e4edceeb22ef30ce102ed05fb3463ca0eeb61addc7811f4867fde5963fa4",
+        "clothes/female_casualsuit01/female_casualsuit01.obj": "b6cfaf08b291fe10ea312d37e98d5e328eced5828bdb6f96ecac6bf4ababe652",
+        "clothes/female_casualsuit01/female_casualsuit01_diffuse.png": "414d46afa55fba09ad0913484d57df2ba6b597dc8193595a13a12436137dc21b"
+      }
+    },
+    {
+      "path": "clothes/female_casualsuit02.json.gz",
+      "sha256": "1ac1c0129ee53a90c1d9b5d038a5e3fe3deda8eaa817753c4bc7023dc7a6dfff",
+      "vertices": 2876,
+      "faces": 2744,
+      "source": {
+        "clothes/female_casualsuit02/female_casualsuit02.mhclo": "dbbce782dcb95f2dc9d9b70fe66629c9a177fe0a8d14fd546961ed01eeb556c8",
+        "clothes/female_casualsuit02/female_casualsuit02.obj": "569ce1a79f61c1a213fd813d14da656863e6832badaa41225543fcba93bbe1ce",
+        "clothes/female_casualsuit02/female_casualsuit02_diffuse.png": "23bd3c8e4df3993fe3bdb849daba7a4dd0476f3a28fd8402cd28abbb26666f49"
+      }
+    },
+    {
+      "path": "clothes/female_elegantsuit01.json.gz",
+      "sha256": "5e84ca167c4143602f87731994421af909200d9e4bcc64987230cb8a03ab2861",
+      "vertices": 2205,
+      "faces": 2096,
+      "source": {
+        "clothes/female_elegantsuit01/female_elegantsuit01.mhclo": "8ed657dbc49466e6a485993cfdcfd7b6ac30a0f44408dfd38de7a649477d8928",
+        "clothes/female_elegantsuit01/female_elegantsuit01.obj": "3b46cef6d63968954dc00c39ede649d76c05e5d36fe9f9c677349c88fd424de9",
+        "clothes/female_elegantsuit01/female_elegantsuit01_diffuse.png": "ebe6f2afcbaadbe56d5cee6e00bab45e97ce482f0be0e34491d16ca5f98b38ac"
+      }
+    },
+    {
+      "path": "clothes/female_sportsuit01.json.gz",
+      "sha256": "779948a7b5b74b148356885779cdb93c62de09bc1fdcabfed87fc936ab5020fa",
+      "vertices": 1797,
+      "faces": 1718,
+      "source": {
+        "clothes/female_sportsuit01/female_sportsuit01.mhclo": "6df057d3116db93afbbbb6d692f92cce84aa16db699f47dd14e825d07c6fd42f",
+        "clothes/female_sportsuit01/female_sportsuit01.obj": "fd529bb8dd6a994c1e9a3fb2fd8b236f52c0cc7cebb1f6fd9328953d9df6d6ff",
+        "clothes/female_sportsuit01/female_sportsuit01_diffuse.png": "00910e3e85b3dcf48d1aa827b4c075cdc77689989423ff4f75bc67f2e86cc588"
+      }
+    },
+    {
+      "path": "clothes/male_casualsuit01.json.gz",
+      "sha256": "4da7832fcbc1861a8ceb910227a8e18f8432d3cce155ca37f5694e46703a1651",
+      "vertices": 8426,
+      "faces": 8336,
+      "source": {
+        "clothes/male_casualsuit01/male_casualsuit01.mhclo": "78503ed7f56c149843d85e06e1164bc6871ce7319b2ef689237046352cc90de4",
+        "clothes/male_casualsuit01/male_casualsuit01.obj": "001921d237e408c35103720d046aa37f9c5512db1a179a5ede6a065cd504ba89",
+        "clothes/male_casualsuit01/male_casualsuit01_diffuse.png": "3fd0bba5dcbdea0ac427f644a6c7c298938f7369b8f96626621ce1e88989394e"
+      }
+    },
+    {
+      "path": "clothes/male_casualsuit02.json.gz",
+      "sha256": "0424d340c977e4cafd9cf0bc29a478dcc07714791ff86118d919305de21889f0",
+      "vertices": 2136,
+      "faces": 2060,
+      "source": {
+        "clothes/male_casualsuit02/male_casualsuit02.mhclo": "f9e6821704a1508a02d5e416b2360785b705cfe5a130c359021a4b4570dcc43a",
+        "clothes/male_casualsuit02/male_casualsuit02.obj": "e07cbd1a43d21bd700e6598f01f74341a9dd66eac4e035c8be8de2650eac380f",
+        "clothes/male_casualsuit02/male_casualsuit02_diffuse.png": "8e1e63c471a8eb6ea8be48f2d540c15c81d2e7744ff80c8fdac86a6e6fde3179"
+      }
+    },
+    {
+      "path": "clothes/male_casualsuit03.json.gz",
+      "sha256": "32a2a0742c0be7bb4af4e8f4b3bfe9b215d156dc9cf0f091863b292d16c91ed1",
+      "vertices": 2499,
+      "faces": 2400,
+      "source": {
+        "clothes/male_casualsuit03/male_casualsuit03.mhclo": "ce796e4cc6ac312e0426d793ccc874d0d94c085e1c06764fe096ec8d59ae94c5",
+        "clothes/male_casualsuit03/male_casualsuit03.obj": "c55e02caa1f04126606eee5ac704637e9d3461bd527f26ade65e01973dc7aabb",
+        "clothes/male_casualsuit03/male_casualsuit03_diffuse.png": "d9079ed2e52d23e1ccce53ddc3d4397e48883729f9324c97c2737f4f79af5153"
+      }
+    },
+    {
+      "path": "clothes/male_casualsuit04.json.gz",
+      "sha256": "a1333f9239b8f6e1f3b63a4db4e5ac218ebdb88da8f2c9663183cac24af94534",
+      "vertices": 1696,
+      "faces": 1620,
+      "source": {
+        "clothes/male_casualsuit04/male_casualsuit04.mhclo": "8c1a2d3272cd51ba03f0840d593eddc6325d3d2c4c8529f8203d2c2cad3d0cef",
+        "clothes/male_casualsuit04/male_casualsuit04.obj": "9a56b7b1cb27589233dc048e8ccf1fd93d03f3a5c01a668f0e8a189ebdea7a34",
+        "clothes/male_casualsuit04/male_casualsuit04_diffuse.png": "eb33337f43b006159773ab2fdff1293f51f72c3d0d24c132c2272b4deff9bcbe"
+      }
+    },
+    {
+      "path": "clothes/male_casualsuit05.json.gz",
+      "sha256": "b1c1df7a3ef040837401a00dcd2bd7b41d1f2598a3584e135fe6797e8d345bd5",
+      "vertices": 3195,
+      "faces": 2998,
+      "source": {
+        "clothes/male_casualsuit05/male_casualsuit05.mhclo": "df41c9fba3da054e35b964706ad2f8d189e65cc00a45f4a34f65235946f647f0",
+        "clothes/male_casualsuit05/male_casualsuit05.obj": "6069dd8b828591c16f74678c235387954775b815b5b77640d24fb7c9541b85c2",
+        "clothes/male_casualsuit05/male_casualsuit05_diffuse.png": "d4345efe9332c23e9302f5a3bca8c895004be841b5ebea593c96189870e3852a"
+      }
+    },
+    {
+      "path": "clothes/male_casualsuit06.json.gz",
+      "sha256": "4b34c368c9a93aecfab9a239a18259d415fee64d167febc3e62b631787229352",
+      "vertices": 3708,
+      "faces": 3584,
+      "source": {
+        "clothes/male_casualsuit06/male_casualsuit06.mhclo": "9cebda22a0fa57fc556a1a77723f59b176724dc7e987c01214283677444ddcc5",
+        "clothes/male_casualsuit06/male_casualsuit06.obj": "9a86386435d7557a520320b8db4cd0ffe4755040044d1925c2b5730b864a603e",
+        "clothes/male_casualsuit06/male_casualsuit06_diffuse.png": "e9a581e0d4eb64c7a031886f2faf109a4703a3046a5fcc97ea9ce9112e99a344"
+      }
+    },
+    {
+      "path": "clothes/male_elegantsuit01.json.gz",
+      "sha256": "ad4e4d7b0d5ad0595e353b5977b901a1f3a4f64edb4da4fe5cc54278960449c7",
+      "vertices": 7613,
+      "faces": 7478,
+      "source": {
+        "clothes/male_elegantsuit01/male_elegantsuit01.mhclo": "6e725b0adac1a07173a14e15207d0b0125d5510455ef6dee756b5fa1c51cccef",
+        "clothes/male_elegantsuit01/male_elegantsuit01.obj": "3f6dfc8c10de6160b1e23aad6b4b201b7651914bf3ea5bc8a8aba03e0c0298ea",
+        "clothes/male_elegantsuit01/male_elegantsuit01_diffuse.png": "eba3c9b662a35f145f28c8932fe96c01db258080daf1a1c09807def5497e3420"
+      }
+    },
+    {
+      "path": "clothes/male_worksuit01.json.gz",
+      "sha256": "56b26cca001c987d4f9dbe0270990f1a583105f37b14500b1b99567cccc5e69f",
+      "vertices": 3763,
+      "faces": 3493,
+      "source": {
+        "clothes/male_worksuit01/male_worksuit01.mhclo": "77561689f0e9eb13537f67e0582ce4e8b93fc7291ea87f57fd86b38b9114d4e1",
+        "clothes/male_worksuit01/male_worksuit01.obj": "d8ef4bf71aa6bd386958921c17e0eed263ef63abc8b50a2c8be6d482f6e1d3f7",
+        "clothes/male_worksuit01/male_worksuit01_diffuse.png": "4b59b50f7a8a0325c33e86e29f160f59b2385a6f413fccc88287a1c951c39901"
+      }
+    },
+    {
+      "path": "clothes/shoes01.json.gz",
+      "sha256": "f81bb7b9486150101f4567cbe78a56f32b312515ce1f1cd41ef83483d7bec79e",
+      "vertices": 1722,
+      "faces": 1660,
+      "source": {
+        "clothes/shoes01/shoes01.mhclo": "7994e38f7cdcee0bd5f55101660badcce0162fcdfc7f432218dd1eb301626252",
+        "clothes/shoes01/shoes01.obj": "eac355a842a8eb8ae2f09fac8dd18a877a24ef2521ed2d6bf38559b42ce4b49a",
+        "clothes/shoes01/shoes01_diffuse.png": "50c9a406a7f1cb6aa7b42912348e78f09d0252aa3963c8229cf18dfe8353cdbf"
+      }
+    },
+    {
+      "path": "clothes/shoes02.json.gz",
+      "sha256": "baa776fc56cb1d7ff36c5af7dddbdb39e5b6cb04c4991229a8dffa1fc0e062d1",
+      "vertices": 1594,
+      "faces": 1532,
+      "source": {
+        "clothes/shoes02/shoes02.mhclo": "0d447fd6b7415d6b2603e91697336ee51ac2f00ef85878d6667e9acfb45a20fe",
+        "clothes/shoes02/shoes02.obj": "5726aabac42ff489998d0a769545dea013961bbb71b9c6024d75170181a98818",
+        "clothes/shoes02/shoes02_diffuse.png": "efef94ea34b0e0c2283095cb47a9e0389b55449c61a4f4972d0ad4d2bf06b4f0"
+      }
+    },
+    {
+      "path": "clothes/shoes03.json.gz",
+      "sha256": "b3775bd5f76fbd4aef4811d707bc4a314260121aa275970652952a065b619ede",
+      "vertices": 2222,
+      "faces": 2064,
+      "source": {
+        "clothes/shoes03/shoes03.mhclo": "5a388e18e6759db99bcc8c7d062a2b3bed02eecd32705731ba90063a6e35265b",
+        "clothes/shoes03/shoes03.obj": "b03f46c0b5cdc38e4472e4747ba267f101e1e8ae88656180b1334986646108b2",
+        "clothes/shoes03/shoes03_diffuse.png": "fe8216fbd0c34ecd3ac0e1a01970a4ccf844417be5fd1d72c527c9209256db93"
+      }
+    },
+    {
+      "path": "clothes/shoes04.json.gz",
+      "sha256": "8efbedf668e3a497e2a10d1027f5fbe46aecca248f0c98c9cbd16499661223e9",
+      "vertices": 1722,
+      "faces": 1660,
+      "source": {
+        "clothes/shoes04/shoes04.mhclo": "88223bf0c6168e85fd118015e4ca61612c6b35f42a79d7ce5df1864f1a6f715e",
+        "clothes/shoes04/shoes04.obj": "eac355a842a8eb8ae2f09fac8dd18a877a24ef2521ed2d6bf38559b42ce4b49a",
+        "clothes/shoes04/shoes04_diffuse.png": "dc3d3c294ba5bf4a47a7840172154ce7ab587ff0737ace0712c4cc310089c232"
+      }
+    },
+    {
+      "path": "clothes/shoes05.json.gz",
+      "sha256": "c51d779a6be7f150013a3e2f1aaec129af3b29e680f66b98da543e4518234c9c",
+      "vertices": 1594,
+      "faces": 1532,
+      "source": {
+        "clothes/shoes05/shoes05.mhclo": "75fc467264b085d7a05ce0c9b5628bb364b246392c59524c556fa09f92b6cb16",
+        "clothes/shoes05/shoes05.obj": "5726aabac42ff489998d0a769545dea013961bbb71b9c6024d75170181a98818",
+        "clothes/shoes05/shoes05_diffuse.png": "7fe5ea2600f6578cdf017da3392ae13aedabea8e8cc1dd6302a8f57e8fb7e5af"
+      }
+    },
+    {
+      "path": "clothes/shoes06.json.gz",
+      "sha256": "d6e3536ebdc88cf4c3e9a3ccb74fa74ddfb1172f2682d2a0831989e3bc880886",
+      "vertices": 1594,
+      "faces": 1532,
+      "source": {
+        "clothes/shoes06/shoes06.mhclo": "c39144d8d9073474fb00a098954e6c4d8cc68c95ff6404eb3a984dd7870be3fd",
+        "clothes/shoes06/shoes06.obj": "5726aabac42ff489998d0a769545dea013961bbb71b9c6024d75170181a98818",
+        "clothes/shoes06/shoes06_diffuse.png": "0be0432efcd3be47c8e6f0015acd7f685735190be6bb8533ceca60b56cc269d1"
+      }
+    }
+  ]
+}

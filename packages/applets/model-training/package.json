@@ -1,0 +1,20 @@
+{
+  "name": "@commandagi/app-model-training",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Model Training — the data-collection + fine-tuning app. Holds its manifest AND its VM BUNDLE (run.sh + collect/distill/vendor .py), uploaded to the platform Drive at apps/training/ — a deployed constant that does NOT follow this directory.",
+  "exports": {
+    "./manifest": "./src/manifest.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@commandagi/primitives": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,27 @@
+O CommandAGI coloca este navegador na sua conta como uma máquina própria, para que seus agentes possam ver e usar suas abas.
+
+ENTRAR
+Clique em Entrar no pop-up da barra de ferramentas. Uma janela do Chrome abre em commandagi.com, onde você entra e aprova o "CommandAGI para Chrome". Só isso: não é preciso o app para computador. A extensão guarda só o que renova a conexão deste navegador, nunca uma chave da sua conta. Você pode encerrar a qualquer momento em Apps conectados, ou com Desparear.
+
+SUAS ABAS
+Um agente a quem você der permissão pode listar suas abas e ver qual você está olhando, observar ou ler qualquer uma, e clicar, digitar e abrir páginas nelas. Cliques e teclas passam pelo protocolo DevTools do Chrome, então a página os recebe como entrada real, nas suas próprias sessões conectadas. O Chrome mostra uma barra enquanto uma aba é controlada; cancele-a e o agente para naquela aba na hora.
+
+VOCÊ DECIDE
+Entrar não dá controle a nenhum agente. O que um agente pode fazer com este navegador é o que dizem suas permissões permanentes no CommandAGI, e cada ação é registrada antes de ser enviada.
+
+UM ROBÔ COM CABO
+A janela do robô mantém aberta uma porta serial para um robô em USB, assim a porta sobrevive à aba. Você escolhe a porta uma vez.
+
+O QUE ELA NÃO FAZ
+Ela não toca no seu computador: nada de arquivos, programas ou entrada fora do navegador. Não injeta scripts nas páginas. Se quiser o computador inteiro no CommandAGI, instale o app para computador; quando ele roda, esta extensão entrega as abas a ele.
+
+AS PERMISSÕES QUE PEDE
+- debugger: eventos reais de mouse e teclado, capturas de abas e uma página lida como texto.
+- tabs: títulos e endereços das abas, para um agente listá-las e você fixar uma.
+- identity: a janela de entrada.
+- native messaging: para detectar o app CommandAGI para computador e dar a vez a ele.
+- storage: a conexão deste navegador e sua aba fixada.
+- api.commandagi.com, 127.0.0.1 e localhost: para colocar este navegador na sua conta, ou pareá-lo com o app CommandAGI deste computador.
+
+Suporte: https://commandagi.com/support
+Privacidade: https://commandagi.com/legal/privacy

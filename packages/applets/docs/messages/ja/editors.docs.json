@@ -1,0 +1,165 @@
+{
+  "editor": {
+    "error": {
+      "loadFailed": "ドキュメントを読み込めませんでした（{status}）。",
+      "imagesMissing": "次の画像を読み込めなかったため、見つからない画像として表示しています: {paths}",
+      "cannotWriteImages": "このホストは、このドキュメントが持つ {count} 件の画像ファイルを書き込めないため、保存されませんでした。",
+      "cannotWriteImage": "このホストは、ページの横に画像を書き込めません。",
+      "docxLosses": "文書の一部はページのブロックになっていません：{parts}。",
+      "cannotWritePage": "このホストは文書の隣にページファイル（.page.tsx）を書き込めないため、保存されませんでした。"
+    },
+    "loading": "開いています…",
+    "download": "ダウンロード",
+    "close": "閉じる",
+    "formatBar": "書式",
+    "format": {
+      "style": "スタイル",
+      "bold": "太字",
+      "italic": "斜体",
+      "underline": "下線",
+      "strikethrough": "取り消し線",
+      "inlineCode": "インラインコード"
+    },
+    "styles": {
+      "text": "テキスト",
+      "heading1": "見出し 1",
+      "heading2": "見出し 2",
+      "heading3": "見出し 3",
+      "quote": "引用",
+      "code": "コード",
+      "bulleted": "箇条書きリスト",
+      "numbered": "番号付きリスト",
+      "checklist": "チェックリスト"
+    },
+    "align": {
+      "left": "左揃え",
+      "center": "中央揃え",
+      "right": "右揃え",
+      "justify": "両端揃え"
+    },
+    "block": {
+      "moveUp": "上に移動",
+      "moveDown": "下に移動",
+      "delete": "ブロックを削除"
+    },
+    "insert": {
+      "rule": "罫線を挿入",
+      "picture": "画像"
+    },
+    "groups": {
+      "format": "書式",
+      "paragraph": "段落",
+      "insert": "挿入",
+      "view": "表示",
+      "file": "ファイル",
+      "edit": "編集"
+    },
+    "panels": {
+      "properties": "プロパティ",
+      "outline": "アウトライン",
+      "pages": "ページ"
+    },
+    "properties": {
+      "paragraph": "段落",
+      "align": "配置",
+      "page": "ページ",
+      "paper": "用紙",
+      "typeface": "書体",
+      "title": "タイトル",
+      "readOnly": "この文書は読み取り専用です。設定する項目はありません。"
+    },
+    "paper": {
+      "letter": "レター",
+      "a4": "A4"
+    },
+    "typeface": {
+      "sans": "ゴシック",
+      "serif": "明朝",
+      "mono": "等幅"
+    },
+    "status": {
+      "page": "ページ",
+      "pageOf": "{count} ページ中 {page} ページ",
+      "words": "{count, plural, one {# 語} other {# 語}}",
+      "onePage": "1 ページ"
+    },
+    "hints": {
+      "enterKeys": "Enter",
+      "enter": "新しい段落",
+      "shiftEnterKeys": "Shift+Enter",
+      "shiftEnter": "改行",
+      "commands": "コマンドを検索",
+      "newLine": "新しい行",
+      "leaveCodeKeys": "空の行で Enter",
+      "leaveCode": "コードブロックを抜ける"
+    },
+    "outline": {
+      "untitledHeading": "無題の見出し",
+      "empty": "見出しがここに表示されます。"
+    },
+    "menu": {
+      "exportHtml": "HTML として書き出す",
+      "exportMarkdown": "Markdown として書き出す",
+      "exportPdf": "PDF として書き出す"
+    },
+    "selectionPalette": {
+      "copy": "コピー",
+      "replaceWith": "次に置き換え",
+      "replaceUpload": "画像をアップロード…"
+    },
+    "findReplace": {
+      "counting": "数えています…",
+      "matches": "{count, plural, =0 {一致なし} one {# 件一致} other {# 件一致}}",
+      "replaced": "{count, plural, one {# 件置き換え済み} other {# 件置き換え済み}}"
+    },
+    "losses": {
+      "picture": "{count} 個の画像：コードのページは画像ファイルを名指ししますが、画像はファイルとして書き出されていません",
+      "table": "{count} 個の表：各セルは独立した段落として読み込まれます",
+      "footnote": "{count} 個の脚注：ページに脚注はありません"
+    }
+  },
+  "blocks": {
+    "placeholder": {
+      "heading1": "見出し 1",
+      "heading2": "見出し 2",
+      "heading3": "見出し 3",
+      "quote": "引用",
+      "code": "コード",
+      "listItem": "リスト項目",
+      "todo": "ToDo",
+      "paragraph": "ここに入力…"
+    },
+    "markDone": "完了にする",
+    "markNotDone": "未完了にする",
+    "image": "画像"
+  },
+  "operations": {
+    "link": {
+      "label": "リンク",
+      "description": "テキストをリンクにします。選択したテキスト、またはエージェントの場合はページ内で最初に出現する同じテキストが、指定したアドレスに移動します。",
+      "params": {
+        "text": "テキスト",
+        "href": "アドレス"
+      }
+    },
+    "insertImage": {
+      "label": "画像を挿入",
+      "description": "ページに独立したブロックとして画像を入れます。ページの横にある画像ファイル、または http(s) アドレスを指定できます。",
+      "params": {
+        "src": "画像",
+        "alt": "代替テキスト",
+        "after": "このブロックの後"
+      }
+    },
+    "findReplace": {
+      "label": "検索と置換",
+      "description": "ページ内の一致する文字列をすべて置き換えます。一致は 1 つのテキストの範囲内にあるものだけが対象で、書式の境界をまたぐ一致は含みません。",
+      "params": {
+        "find": "検索",
+        "replace": "次に置き換え",
+        "matchCase": "大文字と小文字を区別",
+        "wholeWord": "単語単位で一致"
+      }
+    }
+  }
+}

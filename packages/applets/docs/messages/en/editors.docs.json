@@ -1,0 +1,165 @@
+{
+  "editor": {
+    "error": {
+      "loadFailed": "Couldn't load the document ({status}).",
+      "imagesMissing": "These images could not be read and are shown as missing: {paths}",
+      "cannotWriteImages": "This host cannot write the {count} image file(s) this document owns, so it was not saved.",
+      "cannotWriteImage": "This host cannot write the picture beside the page.",
+      "docxLosses": "Some of the document has no block in a page: {parts}.",
+      "cannotWritePage": "This host cannot write the page file (.page.tsx) beside the document, so it was not saved."
+    },
+    "loading": "Opening…",
+    "download": "Download",
+    "close": "Close",
+    "formatBar": "Format",
+    "format": {
+      "style": "Style",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "strikethrough": "Strikethrough",
+      "inlineCode": "Inline code"
+    },
+    "styles": {
+      "text": "Text",
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "heading3": "Heading 3",
+      "quote": "Quote",
+      "code": "Code",
+      "bulleted": "Bulleted list",
+      "numbered": "Numbered list",
+      "checklist": "Checklist"
+    },
+    "align": {
+      "left": "Align left",
+      "center": "Center",
+      "right": "Align right",
+      "justify": "Justify"
+    },
+    "block": {
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "delete": "Delete block"
+    },
+    "insert": {
+      "rule": "Insert rule",
+      "picture": "Picture"
+    },
+    "groups": {
+      "format": "Format",
+      "paragraph": "Paragraph",
+      "insert": "Insert",
+      "view": "View",
+      "file": "File",
+      "edit": "Edit"
+    },
+    "panels": {
+      "properties": "Properties",
+      "outline": "Outline",
+      "pages": "Pages"
+    },
+    "properties": {
+      "paragraph": "Paragraph",
+      "align": "Align",
+      "page": "Page",
+      "paper": "Paper",
+      "typeface": "Typeface",
+      "title": "Title",
+      "readOnly": "This document is read-only: there is nothing to set."
+    },
+    "paper": {
+      "letter": "Letter",
+      "a4": "A4"
+    },
+    "typeface": {
+      "sans": "Sans",
+      "serif": "Serif",
+      "mono": "Mono"
+    },
+    "status": {
+      "page": "Page",
+      "pageOf": "Page {page} of {count}",
+      "words": "{count, plural, one {# word} other {# words}}",
+      "onePage": "1 page"
+    },
+    "hints": {
+      "enterKeys": "Enter",
+      "enter": "new paragraph",
+      "shiftEnterKeys": "Shift+Enter",
+      "shiftEnter": "line break",
+      "commands": "find a command",
+      "newLine": "new line",
+      "leaveCodeKeys": "Enter on an empty line",
+      "leaveCode": "leave the code block"
+    },
+    "outline": {
+      "untitledHeading": "Untitled heading",
+      "empty": "Headings appear here."
+    },
+    "menu": {
+      "exportHtml": "Export as HTML",
+      "exportMarkdown": "Export as Markdown",
+      "exportPdf": "Export as PDF"
+    },
+    "selectionPalette": {
+      "copy": "Copy",
+      "replaceWith": "Replace with",
+      "replaceUpload": "Upload image…"
+    },
+    "findReplace": {
+      "counting": "Counting…",
+      "matches": "{count, plural, =0 {No matches} one {# match} other {# matches}}",
+      "replaced": "{count, plural, one {# replaced} other {# replaced}}"
+    },
+    "losses": {
+      "picture": "{count} picture(s): a page in code names an image file, and the pictures were not written as files",
+      "table": "{count} table(s): each cell reads as its own paragraph",
+      "footnote": "{count} footnote(s): a page has no footnote"
+    }
+  },
+  "blocks": {
+    "placeholder": {
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "heading3": "Heading 3",
+      "quote": "Quote",
+      "code": "Code",
+      "listItem": "List item",
+      "todo": "To-do",
+      "paragraph": "Write something…"
+    },
+    "markDone": "Mark done",
+    "markNotDone": "Mark not done",
+    "image": "Image"
+  },
+  "operations": {
+    "link": {
+      "label": "Link",
+      "description": "Make text a link: the selected text, or for an agent its first occurrence in the page, goes to the address.",
+      "params": {
+        "text": "Text",
+        "href": "Address"
+      }
+    },
+    "insertImage": {
+      "label": "Insert image",
+      "description": "Put an image in the page as a block of its own: an image file beside the page, or an http(s) address.",
+      "params": {
+        "src": "Image",
+        "alt": "Alt text",
+        "after": "After block"
+      }
+    },
+    "findReplace": {
+      "label": "Find and replace",
+      "description": "Replace every match of a text in the page. A match lies within one run of text, not across the edge of a mark.",
+      "params": {
+        "find": "Find",
+        "replace": "Replace with",
+        "matchCase": "Match case",
+        "wholeWord": "Whole word"
+      }
+    }
+  }
+}

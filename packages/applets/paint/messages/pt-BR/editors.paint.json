@@ -1,0 +1,603 @@
+{
+  "editor": {
+    "loading": "Carregando {name}",
+    "graphTitle": "Pintura",
+    "exported": "Exportado como {format}",
+    "lockedLayer": "Esta camada está bloqueada. Desbloqueie-a em Camadas para pintar nela.",
+    "notPixels": "Selecione uma camada de pixels para pintar nela.",
+    "toolOptions": "Opções da ferramenta",
+    "error": {
+      "open": "Não foi possível abrir {fileName}: {message}",
+      "save": "Não foi possível salvar: {message}",
+      "export": "Falha na exportação: {message}",
+      "referenceUnavailable": "Não foi possível ler essa imagem.",
+      "referenceFailed": "Não foi possível colocar a imagem: {message}",
+      "missingPixels": "O arquivo de imagem {file}, indicado no código, não pode ser lido.",
+      "notCode": "{name} não é um documento de pintura em código (.paint.tsx).",
+      "placeNeedsHost": "Este host não pode gravar o arquivo de imagem ao lado do documento."
+    },
+    "groups": {
+      "draw": "Desenhar",
+      "color": "Cor",
+      "navigate": "Navegar",
+      "tools": "Ferramentas",
+      "edit": "Editar",
+      "layer": "Camada",
+      "view": "Exibir",
+      "file": "Arquivo",
+      "select": "Selecionar"
+    },
+    "tools": {
+      "symmetry": "Simetria"
+    },
+    "hint": {
+      "brush": "Pinta com a cor de primeiro plano",
+      "smudge": "Empurra a tinta ao longo do traço",
+      "eraser": "Remove a tinta da camada",
+      "eyedropper": "Escolhe uma cor da imagem",
+      "hand": "Move a visualização",
+      "zoom": "Aproxima e afasta a visualização"
+    },
+    "cmd": {
+      "smaller": "Pincel menor",
+      "larger": "Pincel maior",
+      "undo": "Desfazer",
+      "redo": "Refazer",
+      "zoomIn": "Aproximar",
+      "zoomOut": "Afastar",
+      "fit": "Ajustar à tela",
+      "actual": "100%"
+    },
+    "panels": {
+      "color": "Cor"
+    },
+    "keys": {
+      "click": "Clique",
+      "altClick": "Alt+Clique",
+      "drag": "Arrastar",
+      "spaceDrag": "Espaço+Arrastar"
+    },
+    "hints": {
+      "paint": "para pintar",
+      "erase": "para apagar",
+      "smudge": "para borrar",
+      "size": "tamanho do pincel",
+      "pan": "para mover",
+      "pickForeground": "para escolher a cor de primeiro plano",
+      "pickBackground": "escolhe a cor de fundo",
+      "zoomIn": "para aproximar",
+      "zoomOut": "para afastar"
+    },
+    "library": {
+      "tab": "Biblioteca",
+      "unavailable": "Este host não tem biblioteca.",
+      "notAPicture": "{name} não é uma imagem que uma pintura possa colocar."
+    }
+  },
+  "color": {
+    "wheel": "Matiz e saturação",
+    "value": "Valor",
+    "hex": "Hex",
+    "rgb": "RGB",
+    "rgbValue": "R{r} G{g} B{b}",
+    "eyedropper": "Conta-gotas",
+    "swatches": "Amostras",
+    "addSwatch": "Salvar cor atual",
+    "useSwatch": "Usar {hex}",
+    "recent": "Recentes"
+  },
+  "selectTools": {
+    "nothingToMove": "Selecione uma camada para mover.",
+    "locked": "Esta camada está bloqueada. Desbloqueie-a em Camadas para alterá-la.",
+    "shapeName": "{shape} {n}",
+    "shapes": {
+      "rect": "Retângulo",
+      "ellipse": "Elipse",
+      "polygon": "Polígono",
+      "line": "Linha"
+    },
+    "groups": {
+      "select": "Selecionar",
+      "modify": "Modificar",
+      "edit": "Editar"
+    },
+    "hint": {
+      "move": "Move a camada ou os pixels selecionados",
+      "marquee": "Seleciona um retângulo",
+      "ellipseMarquee": "Seleciona uma elipse",
+      "lasso": "Seleciona uma área à mão livre",
+      "polygonLasso": "Seleciona uma área de bordas retas",
+      "wand": "Seleciona os pixels de cor parecida",
+      "crop": "Recorta a tela em um retângulo",
+      "gradient": "Pinta uma mistura de cores",
+      "bucket": "Preenche os pixels de cor parecida",
+      "rect": "Desenha uma camada retangular",
+      "ellipse": "Desenha uma camada elíptica",
+      "polygon": "Desenha uma camada poligonal",
+      "line": "Desenha uma camada de linha"
+    },
+    "cmd": {
+      "all": "Selecionar tudo",
+      "none": "Desmarcar",
+      "inverse": "Inverter seleção",
+      "feather": "Suavizar",
+      "expand": "Expandir",
+      "contract": "Contrair",
+      "nudgeLeft": "Deslocar para a esquerda",
+      "nudgeRight": "Deslocar para a direita",
+      "nudgeUp": "Deslocar para cima",
+      "nudgeDown": "Deslocar para baixo",
+      "clear": "Limpar os pixels selecionados",
+      "freeTransform": "Transformação livre",
+      "transformCommit": "Aplicar a transformação",
+      "transformCancel": "Cancelar a transformação"
+    },
+    "cropDone": "Concluir",
+    "cropCancel": "Cancelar",
+    "closeLasso": "Feche o laço",
+    "cancel": "Cancelar",
+    "options": {
+      "gradient": "Gradiente",
+      "addStop": "Clique para adicionar uma parada de cor",
+      "fgToBg": "Do primeiro plano ao fundo",
+      "width": "L",
+      "height": "A",
+      "modify": "Modificar em"
+    },
+    "keys": {
+      "click": "Clique",
+      "drag": "Arrastar",
+      "shift": "Shift",
+      "alt": "Alt",
+      "doubleClick": "Clique duplo",
+      "enter": "Enter",
+      "arrows": "Setas"
+    },
+    "hints": {
+      "marquee": "para selecionar um retângulo",
+      "ellipseMarquee": "para selecionar uma elipse",
+      "lasso": "para desenhar a seleção",
+      "polygonLasso": "para adicionar um canto",
+      "wand": "para selecionar uma cor",
+      "add": "adiciona",
+      "subtract": "subtrai",
+      "close": "fecha",
+      "move": "para mover a camada",
+      "moveSelection": "para mover os pixels selecionados",
+      "crop": "as bordas do quadro",
+      "cropDone": "recorta",
+      "bucket": "para preencher",
+      "gradient": "do início até a cor final",
+      "shape": "para desenhar a forma",
+      "square": "mantém quadrado",
+      "nudge": "para deslocar 1 px (Shift: 10)",
+      "transform": "Arraste uma alça para dimensionar, a de cima para girar e o interior para mover; Enter aplica"
+    },
+    "modifyNone": "Crie uma seleção primeiro.",
+    "modifyInverted": "Uma seleção invertida não tem borda para alterar; faça-a de novo.",
+    "clearNeedsPixels": "Só uma camada de pixels tem pixels para limpar",
+    "transformNeedsPixels": "Só uma camada de pixels pode ser transformada",
+    "transformFrame": "Moldura de transformação livre"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "Ajustes",
+      "image": "Imagem",
+      "file": "Arquivo",
+      "filters": "Filtros"
+    },
+    "canvasSize": {
+      "label": "Tamanho da tela…",
+      "description": "Muda o tamanho da tela; a imagem mantém os seus pixels e fica na âncora.",
+      "params": {
+        "width": "Largura",
+        "height": "Altura",
+        "anchor": "Âncora"
+      }
+    },
+    "addExposure": {
+      "label": "Exposição",
+      "description": "Adiciona uma camada de ajuste de Exposição: exposição em stops, um deslocamento e um gama, em luz linear.",
+      "params": {
+        "ev": "Exposição",
+        "offset": "Deslocamento",
+        "gamma": "Gama"
+      }
+    },
+    "addLevels": {
+      "label": "Níveis",
+      "description": "Adiciona uma camada de ajuste de Níveis: pontos de preto e de branco de entrada, um gama dos meios-tons e a faixa de saída.",
+      "params": {
+        "channel": "Canal",
+        "inBlack": "Preto de entrada",
+        "inWhite": "Branco de entrada",
+        "gamma": "Gama",
+        "outBlack": "Preto de saída",
+        "outWhite": "Branco de saída"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "Vermelho",
+          "g": "Verde",
+          "b": "Azul"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "Curvas",
+      "description": "Adiciona uma camada de ajuste de Curvas: curvas de tom para o composto e para cada canal. A curva é desenhada na camada depois que ela for adicionada."
+    },
+    "addHsl": {
+      "label": "Matiz/Saturação",
+      "description": "Adiciona uma camada de ajuste de Matiz/Saturação: gira os matizes e muda a saturação e a luminosidade.",
+      "params": {
+        "hue": "Matiz",
+        "saturation": "Saturação",
+        "lightness": "Luminosidade"
+      }
+    },
+    "addVibrance": {
+      "label": "Vibrança",
+      "description": "Adiciona uma camada de ajuste de Vibrança: a vibrança realça mais as cores apagadas do que as saturadas.",
+      "params": {
+        "vibrance": "Vibrança",
+        "saturation": "Saturação"
+      }
+    },
+    "addColorBalance": {
+      "label": "Equilíbrio de cores",
+      "description": "Adiciona uma camada de ajuste de Equilíbrio de Cores: deslocamentos ciano–vermelho, magenta–verde e amarelo–azul nas sombras, nos meios-tons e nas luzes.",
+      "params": {
+        "shadows": "Sombras",
+        "midtones": "Meios-tons",
+        "highlights": "Luzes",
+        "preserveLuminosity": "Preservar luminosidade"
+      }
+    },
+    "addBlackWhite": {
+      "label": "Preto e branco",
+      "description": "Adiciona uma camada de ajuste de Preto e Branco: quanto cada matiz soma ao cinza.",
+      "params": {
+        "red": "Vermelhos",
+        "yellow": "Amarelos",
+        "green": "Verdes",
+        "cyan": "Ciano",
+        "blue": "Azuis",
+        "magenta": "Magentas"
+      }
+    },
+    "addInvert": {
+      "label": "Inverter",
+      "description": "Adiciona uma camada de ajuste de Inverter: cada canal invertido."
+    },
+    "addThreshold": {
+      "label": "Limiar",
+      "description": "Adiciona uma camada de ajuste de Limiar: preto abaixo do nível, branco acima dele.",
+      "params": {
+        "level": "Nível"
+      }
+    },
+    "addPosterize": {
+      "label": "Posterizar",
+      "description": "Adiciona uma camada de ajuste de Posterizar: cada canal em poucos degraus.",
+      "params": {
+        "levels": "Níveis"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "Desfoque gaussiano",
+      "description": "Adiciona um filtro de Desfoque Gaussiano a uma camada pintada: o que está pintado sob ela fica desfocado; os traços não mudam.",
+      "params": {
+        "layer": "Camada",
+        "radius": "Raio"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "Máscara de nitidez",
+      "description": "Adiciona um filtro de Máscara de Nitidez a uma camada pintada: a diferença em relação a um desfoque, somada de volta ao que está pintado sob ela.",
+      "params": {
+        "layer": "Camada",
+        "radius": "Raio",
+        "amount": "Quantidade",
+        "threshold": "Limite"
+      }
+    },
+    "addSharpen": {
+      "label": "Aumentar nitidez",
+      "description": "Adiciona um filtro de Aumentar Nitidez a uma camada pintada: aumenta a nitidez do que está pintado sob ela.",
+      "params": {
+        "layer": "Camada",
+        "amount": "Quantidade"
+      }
+    },
+    "addNoise": {
+      "label": "Adicionar ruído",
+      "description": "Adiciona um filtro de Ruído a uma camada pintada: granulação sobre o que está pintado sob ela.",
+      "params": {
+        "layer": "Camada",
+        "amount": "Quantidade",
+        "monochrome": "Monocromático",
+        "seed": "Semente"
+      }
+    },
+    "export": {
+      "label": "Exportar…",
+      "description": "Achata a pintura e a salva como arquivo PNG, JPEG ou WebP; o documento não muda.",
+      "params": {
+        "format": "Formato",
+        "quality": "Qualidade"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "tools": {
+    "brush": {
+      "label": "Pincel",
+      "options": {
+        "preset": "Pincel",
+        "size": "Tamanho",
+        "hardness": "Dureza",
+        "opacity": "Opacidade",
+        "flow": "Fluxo",
+        "symmetry": "Simetria"
+      },
+      "values": {
+        "preset": {
+          "round": "Redondo",
+          "soft": "Macio",
+          "flat": "Chato",
+          "dryInk": "Tinta seca",
+          "texture": "Textura"
+        }
+      }
+    },
+    "smudge": {
+      "label": "Borrar",
+      "options": {
+        "size": "Tamanho",
+        "strength": "Intensidade",
+        "symmetry": "Simetria"
+      }
+    },
+    "eraser": {
+      "label": "Borracha",
+      "options": {
+        "size": "Tamanho",
+        "hardness": "Dureza",
+        "opacity": "Opacidade",
+        "flow": "Fluxo",
+        "symmetry": "Simetria"
+      }
+    },
+    "marquee": {
+      "label": "Moldura retangular",
+      "options": {
+        "mode": "Modo de seleção",
+        "feather": "Esfumar"
+      },
+      "values": {
+        "mode": {
+          "new": "Nova seleção",
+          "add": "Adicionar à seleção",
+          "subtract": "Subtrair da seleção",
+          "intersect": "Interseção com a seleção"
+        }
+      }
+    },
+    "ellipse-marquee": {
+      "label": "Moldura elíptica",
+      "options": {
+        "mode": "Modo de seleção",
+        "feather": "Esfumar"
+      },
+      "values": {
+        "mode": {
+          "new": "Nova seleção",
+          "add": "Adicionar à seleção",
+          "subtract": "Subtrair da seleção",
+          "intersect": "Interseção com a seleção"
+        }
+      }
+    },
+    "lasso": {
+      "label": "Laço",
+      "options": {
+        "mode": "Modo de seleção",
+        "feather": "Esfumar"
+      },
+      "values": {
+        "mode": {
+          "new": "Nova seleção",
+          "add": "Adicionar à seleção",
+          "subtract": "Subtrair da seleção",
+          "intersect": "Interseção com a seleção"
+        }
+      }
+    },
+    "polygon-lasso": {
+      "label": "Laço poligonal",
+      "options": {
+        "mode": "Modo de seleção",
+        "feather": "Esfumar"
+      },
+      "values": {
+        "mode": {
+          "new": "Nova seleção",
+          "add": "Adicionar à seleção",
+          "subtract": "Subtrair da seleção",
+          "intersect": "Interseção com a seleção"
+        }
+      }
+    },
+    "wand": {
+      "label": "Varinha mágica",
+      "options": {
+        "mode": "Modo de seleção",
+        "tolerance": "Tolerância",
+        "contiguous": "Contíguo"
+      },
+      "values": {
+        "mode": {
+          "new": "Nova seleção",
+          "add": "Adicionar à seleção",
+          "subtract": "Subtrair da seleção",
+          "intersect": "Interseção com a seleção"
+        }
+      }
+    },
+    "bucket": {
+      "label": "Balde de tinta",
+      "options": {
+        "tolerance": "Tolerância",
+        "contiguous": "Contíguo",
+        "opacity": "Opacidade"
+      }
+    },
+    "gradient": {
+      "label": "Gradiente",
+      "options": {
+        "shape": "Tipo de gradiente",
+        "opacity": "Opacidade"
+      },
+      "values": {
+        "shape": {
+          "linear": "Linear",
+          "radial": "Radial"
+        }
+      }
+    },
+    "rect": {
+      "label": "Retângulo",
+      "options": {
+        "fill": "Preenchimento",
+        "stroke": "Contorno",
+        "strokeWidth": "Espessura do contorno",
+        "strokeStyle": "Estilo do contorno",
+        "fillStyle": "Estilo do preenchimento"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Sólido",
+          "dashed": "Tracejado",
+          "dotted": "Pontilhado"
+        },
+        "fillStyle": {
+          "color": "Cor",
+          "none": "Nenhum"
+        }
+      }
+    },
+    "ellipse": {
+      "label": "Elipse",
+      "options": {
+        "fill": "Preenchimento",
+        "stroke": "Contorno",
+        "strokeWidth": "Espessura do contorno",
+        "strokeStyle": "Estilo do contorno",
+        "fillStyle": "Estilo do preenchimento"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Sólido",
+          "dashed": "Tracejado",
+          "dotted": "Pontilhado"
+        },
+        "fillStyle": {
+          "color": "Cor",
+          "none": "Nenhum"
+        }
+      }
+    },
+    "polygon": {
+      "label": "Polígono",
+      "options": {
+        "fill": "Preenchimento",
+        "stroke": "Contorno",
+        "strokeWidth": "Espessura do contorno",
+        "sides": "Lados",
+        "strokeStyle": "Estilo do contorno",
+        "fillStyle": "Estilo do preenchimento"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Sólido",
+          "dashed": "Tracejado",
+          "dotted": "Pontilhado"
+        },
+        "fillStyle": {
+          "color": "Cor",
+          "none": "Nenhum"
+        }
+      }
+    },
+    "line": {
+      "label": "Linha",
+      "options": {
+        "color": "Cor",
+        "weight": "Espessura",
+        "strokeStyle": "Estilo do contorno"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Sólido",
+          "dashed": "Tracejado",
+          "dotted": "Pontilhado"
+        }
+      }
+    },
+    "move": {
+      "label": "Mover",
+      "options": {
+        "autoSelect": "Seleção automática"
+      }
+    },
+    "crop": {
+      "label": "Recortar",
+      "options": {
+        "aspect": "Proporção"
+      },
+      "values": {
+        "aspect": {
+          "original": "Original",
+          "free": "Livre",
+          "1:1": "1:1",
+          "4:5": "4:5",
+          "3:2": "3:2",
+          "16:9": "16:9"
+        }
+      }
+    },
+    "eyedropper": {
+      "label": "Conta-gotas"
+    },
+    "hand": {
+      "label": "Mão"
+    },
+    "zoom": {
+      "label": "Zoom"
+    },
+    "type": {
+      "label": "Texto"
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "Superior esquerdo",
+      "top": "Superior",
+      "topRight": "Superior direito",
+      "left": "Esquerda",
+      "center": "Centro",
+      "right": "Direita",
+      "bottomLeft": "Inferior esquerdo",
+      "bottom": "Inferior",
+      "bottomRight": "Inferior direito"
+    }
+  }
+}

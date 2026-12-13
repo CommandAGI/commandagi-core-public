@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "CommandAGI";
+"NSCameraUsageDescription" = "CommandAGI diffuse votre caméra en mode travailleur lorsque vous rendez cet ordinateur disponible.";
+"NSMicrophoneUsageDescription" = "CommandAGI diffuse votre micro en mode travailleur lorsque vous rendez cet ordinateur disponible.";

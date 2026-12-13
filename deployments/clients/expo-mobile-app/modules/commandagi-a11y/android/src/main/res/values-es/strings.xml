@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="commandagi_a11y_label">Control de CommandAGI</string>
+  <string name="commandagi_a11y_description">Permite que CommandAGI lea y controle solo las apps que selecciones durante una sesión de control de tiempo limitado. El permiso de Android por sí solo no inicia una sesión. Una notificación permanente incluye Detener, y puedes revocar aquí el permiso duradero en cualquier momento.</string>
+  <string name="commandagi_a11y_channel">Control de dispositivos de CommandAGI</string>
+  <string name="commandagi_a11y_channel_description">Se muestra mientras CommandAGI puede leer o controlar las apps seleccionadas</string>
+  <string name="commandagi_a11y_active">El control de CommandAGI está activo</string>
+  <string name="commandagi_a11y_active_text">Las apps seleccionadas pueden leerse o controlarse. Toca Detener para terminar la sesión.</string>
+  <string name="commandagi_a11y_stop">Detener</string>
+</resources>

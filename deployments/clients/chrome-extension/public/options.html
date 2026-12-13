@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="optionsTitle">CommandAGI — what this extension can and cannot do</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body class="page">
+    <h1 data-i18n="optionsHeading">What this extension can and cannot do</h1>
+    <p class="lede" data-i18n="optionsLede">
+      Sign in and pairing are in the toolbar popup. This page exists because a machine that will click things on
+      your behalf owes you a plain account of its reach, and because every permission it asks for
+      should be checkable against something it actually does.
+    </p>
+
+    <h2 data-i18n="optionsAccount">Account</h2>
+    <p data-i18n="optionsAccountBody">Where Sign in goes. Leave it at commandagi.com unless you work on CommandAGI itself.</p>
+    <select id="platform">
+      <option value="production" data-i18n="optionsPlatformProduction">commandagi.com</option>
+      <option value="dev" data-i18n="optionsPlatformDev">dev.commandagi.com</option>
+      <option value="local" data-i18n="optionsPlatformLocal">this computer (localhost)</option>
+    </select>
+
+    <h2 data-i18n="optionsReach">Reach</h2>
+    <table>
+      <tbody>
+        <tr>
+          <th data-i18n="optionsTabs">Your tabs</th>
+          <td data-i18n="optionsTabsBody">
+            Yes, fully. Clicks and keystrokes are delivered through the DevTools protocol, so pages
+            receive them as real user input rather than the synthetic kind many sites ignore. Chrome
+            shows a banner on any tab being driven; dismissing it stops the machine reaching that
+            tab immediately.
+          </td>
+        </tr>
+        <tr>
+          <th data-i18n="optionsScreen">Your screen</th>
+          <td data-i18n="optionsScreenBody">
+            Every tab of this browser, for an agent you give a grant: it can list them, see which one you
+            are looking at, and watch any of them. Never the desktop, never another application, never a
+            window outside the browser.
+          </td>
+        </tr>
+        <tr>
+          <th data-i18n="optionsRobot">A wired robot</th>
+          <td data-i18n="optionsRobotBody">
+            Yes, over USB serial, from the robot window. You pick the port once; the permission is
+            held by the extension afterwards, so it does not ask again.
+          </td>
+        </tr>
+        <tr>
+          <th data-i18n="optionsComputer">Your computer</th>
+          <td>
+            <strong data-i18n="optionsComputerNo">No.</strong>
+            <span data-i18n="optionsComputerBody">
+              No browser extension can inject input into the operating system, and this one does not
+              pretend otherwise: it declares no filesystem, no shell and no desktop input, so an agent
+              planning against it can see the limit rather than discovering it. If you want your whole
+              computer on the platform, install the desktop app — and if you already have, this
+              extension registers nothing and simply hands it the tabs.
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 data-i18n="optionsPermissions">Permissions, and what calls them</h2>
+    <table>
+      <tbody>
+        <tr>
+          <th><code>debugger</code></th>
+          <td data-i18n="optionsDebuggerBody">
+            Trusted mouse and key events, tab screenshots, and reading the page as text. One
+            transport for all three; it is why input works on sites that reject scripted clicks.
+          </td>
+        </tr>
+        <tr>
+          <th><code>tabs</code></th>
+          <td data-i18n="optionsTabsPermBody">
+            Tab titles and addresses, so the machine can list them and you can pin one.
+          </td>
+        </tr>
+        <tr>
+          <th><code>identity</code></th>
+          <td data-i18n="optionsIdentityBody">
+            Signing in: a Chrome window where you sign in to CommandAGI and approve this browser.
+          </td>
+        </tr>
+        <tr>
+          <th><code>nativeMessaging</code></th>
+          <td data-i18n="optionsNativeBody">
+            Detecting the CommandAGI desktop app, so this extension defers to it instead of adding a
+            duplicate machine to your fleet.
+          </td>
+        </tr>
+        <tr>
+          <th><code>storage</code></th>
+          <td data-i18n="optionsStorageBody">
+            Your pairing and your pinned tab. Chrome shuts an idle extension down within seconds, so
+            without this you would pair again every time.
+          </td>
+        </tr>
+        <tr>
+          <th data-i18n="optionsSiteAccess">Site access</th>
+          <td>
+            <strong data-i18n="optionsSiteNone">CommandAGI only.</strong>
+            <span data-i18n="optionsSiteBody">
+              This extension reads and changes no data on any site and injects no scripts into pages. It
+              reaches 127.0.0.1 and localhost only to present a pairing code to the CommandAGI host on
+              this computer.
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

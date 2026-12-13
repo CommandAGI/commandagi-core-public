@@ -1,0 +1,3920 @@
+{
+  "viewport": {
+    "dimension": {
+      "length": "قيمة البُعد",
+      "angle": "الزاوية بالدرجات"
+    },
+    "curve": {
+      "point": "النقطة {index} من {curve}",
+      "startTangent": "مماس البداية لـ {curve}",
+      "endTangent": "مماس النهاية لـ {curve}"
+    }
+  },
+  "domainBar": {
+    "ariaLabel": "المجال",
+    "domains": {
+      "solid": {
+        "label": "مجسم",
+        "hint": "B-rep ثلاثي الأبعاد بارامتري"
+      },
+      "mesh": {
+        "label": "شبكة",
+        "hint": "شبكات مثلثات (WRL/GLB/OBJ/STL)"
+      },
+      "volume": {
+        "label": "حجم",
+        "hint": "Gaussian splats وأحجام voxel وسحب نقاط وهياكل عظمية"
+      },
+      "simulate": {
+        "label": "محاكاة",
+        "hint": "الديناميكا — شغّل التصميم كمحاكاة فيزيائية"
+      },
+      "touch": {
+        "label": "Touch",
+        "hint": "Touch the live world with a finger: press a pin, a part or a socket, drag it, and push pins into sockets. Two fingers turn and zoom the view."
+      }
+    },
+    "makeHuman": {
+      "label": "جسم الإنسان",
+      "hint": "الشبكة الأساسية hm08 من MakeHuman، مُشكّلة بأهدافها الكبرى — سطح تشريحي حقيقي بمفاصل وأوزان جلد خاصة بـ MakeHuman، تُعاد توليده من المعاملات عند كل إعادة بناء."
+    },
+    "added": "أُضيف {name}",
+    "place": {
+      "serverless": "On a server",
+      "container": "In a server container",
+      "moving": "Moving to a server",
+      "back": "Moving back to this page",
+      "refused": "Stays here: {reason}",
+      "why": "The simulation runs here: {why}"
+    }
+  },
+  "library": {
+    "unavailable": "المكتبة غير متاحة هنا.",
+    "notAModel": "{name} ليس نموذجًا ثلاثي الأبعاد يمكن لهذا المستند وضعه.",
+    "noModel": "{name} has no 3D model to place: its definition names none.",
+    "notDrawn": "{name} is placed, but nothing of it is drawn: {reason}"
+  },
+  "sculptMode": {
+    "defaultFeatureName": "نحت"
+  },
+  "app": {
+    "importFile": {
+      "multiSelectError": "حدِّد ملف نموذج مع ملفات المادة والمخزن المؤقت والملمس المرافقة له.",
+      "multiPreviewNotice": "يعرض مستورد الترويسة نموذجًا واحدًا في كل مرة؛ يُستخدم النموذج الأول المحدد.",
+      "readError": "تعذّرت قراءة هذا الملف: {error}"
+    },
+    "save": {
+      "error": "تعذّر الحفظ: {error}"
+    },
+    "simulation": {
+      "launching": "جارٍ تشغيل المحاكاة…",
+      "launchFailed": "فشل التشغيل: {error}",
+      "launchGenericFailed": "تعذّر تشغيل المحاكاة.",
+      "defaultTitle": "التصميم",
+      "commandIgnored": "Command not read ({problem})",
+      "commandRefused": "The simulation refused {verb} at {at} s: {reason}",
+      "routeInside": "{person} cannot do goal {goal} ({do}): the place [{x}, {y}] m is in furniture",
+      "routeNoWay": "{person} cannot do goal {goal} ({do}): no way to [{x}, {y}] m round the furniture"
+    },
+    "rightTabs": {
+      "object": "الكائن",
+      "studio": "الاستوديو",
+      "checks": "الفحوص",
+      "bom": "BOM",
+      "changes": "التغييرات",
+      "drawing": "الرسم"
+    },
+    "leftPanels": {
+      "tree": "الشجرة",
+      "library": "المكتبة"
+    },
+    "simToolband": {
+      "group": "محاكاة",
+      "pauseTitle": "إيقاف المحاكاة مؤقتًا",
+      "pause": "إيقاف مؤقت",
+      "playTitle": "شغّل التصميم كمحاكاة فيزيائية",
+      "resume": "استئناف",
+      "play": "تشغيل",
+      "stepTitle": "التقدم خطوة واحدة",
+      "step": "خطوة",
+      "resetTitle": "إعادة الضبط إلى الوضعية المُعدّة",
+      "reset": "إعادة ضبط"
+    },
+    "header": {
+      "save": "حفظ",
+      "import": "استيراد",
+      "export": "تصدير",
+      "animate": "تحريك",
+      "importTitle": "استيراد ملف ({formats})",
+      "exportSelectedTitle": "تصدير الجزء المحدد",
+      "exportSceneTitle": "تصدير الاستوديو بالكامل",
+      "sketch2d": "2D",
+      "sketch2dTitle": "عرض هذا الرسم التخطيطي مسطحًا، بعدين",
+      "exportSketchTitle": "تصدير هذا الرسم التخطيطي (DXF وSVG وPDF)"
+    },
+    "rebuilding": "جارٍ إعادة البناء…",
+    "buildingParts": "جارٍ بناء {names}… {done} من {total}",
+    "lastBuildShown": "Showing the last build; the new one is building…",
+    "draftShown": "Drawn on this page; the exact build is on its way…",
+    "modeBanner": {
+      "sketch": "رسم تخطيطي",
+      "sketchConfirm": "إنهاء الرسم التخطيطي",
+      "sculpt": "نحت",
+      "sculptConfirm": "الاعتماد كجسم شبكي",
+      "paint": "تلوين",
+      "paintConfirm": "تطبيق الطلاء"
+    },
+    "kernelError": "تعذّر تحميل النواة: {error}",
+    "hostCodeFailed": {
+      "title": "{source} did not run",
+      "exited": "{source} exited with {code}",
+      "lastGood": "The body shown is the last good result, not one made with the values shown.",
+      "noResult": "No result was made with these values, and there is no earlier one to show.",
+      "stderr": "The program's error output"
+    },
+    "rebuildFailure": {
+      "title": "لم تُعَد بناء المجسمات",
+      "retry": "إعادة المحاولة",
+      "retrying": "جارٍ إعادة المحاولة…",
+      "dismiss": "تجاهل"
+    },
+    "kernelRecovery": {
+      "undo": "التراجع عن آخر تغيير",
+      "reload": "إعادة تحميل المحرر"
+    }
+  },
+  "paintMode": {
+    "stickerImage": "صورة ملصق",
+    "clearAllPaint": "مسح كل الطلاء",
+    "clear": "مسح"
+  },
+  "fabrication": {
+    "title": "التصنيع",
+    "error": {
+      "dismissLabel": "تجاهل"
+    },
+    "making": {
+      "label": "التصنيع:",
+      "wholeModel": "النموذج كاملًا",
+      "selectPrompt": "حدِّد وجهًا / حوافّ"
+    },
+    "target": {
+      "selectedFace": "الوجه المحدد",
+      "edgesCount": "{count, plural, one {حافة # واحدة} other {# حافة}}"
+    },
+    "operationSelect": {
+      "ariaLabel": "العملية"
+    },
+    "profileSelect": {
+      "ariaLabel": "الملف الشخصي"
+    },
+    "groups": {
+      "print": "طباعة",
+      "drill": "ثقب",
+      "mill": "تفريز",
+      "cut": "قص"
+    },
+    "produceButton": {
+      "running": "{verb}…",
+      "cutSelection": "{verb} {target}",
+      "selectFaceToCut": "حدِّد وجهًا للقص",
+      "produceBody": "{verb} الجسم المحدد",
+      "produceWhole": "{verb} النموذج كاملًا"
+    },
+    "hints": {
+      "selectFace": "حدِّد وجهًا مستويًا (أو حوافّ متصلة) في منفذ العرض لقصّه.",
+      "needsGeometry": "ابنِ جسمًا صلبًا أولًا — التصنيع يحتاج إلى هندسة.",
+      "camServer": "تعمل عمليات الإزالة على خادم CAM (FreeCAD Path) — اضبط CAM_URL لتفعيلها.",
+      "planarNote": "يتتبع محيط الوجه المحدد (أو الحوافّ) — يُولَّد داخل المتصفح دون خادم."
+    },
+    "errors": {
+      "saveLinkFailed": "تعذّر حفظ الرابط.",
+      "listFilesFailed": "تعذّر عرض ملفات Drive الخاص بك.",
+      "modelNotReady": "النموذج غير جاهز بعد.",
+      "noProfileParams": "ليس لملف القص هذا أي معاملات.",
+      "no2dProfile": "تعذّر استخراج ملف ثنائي الأبعاد — اختر وجهًا مستويًا واحدًا، أو حوافّ تشكّل مسارًا.",
+      "cutSaveFailed": "أُنشئ القص، لكن تعذّر حفظ الملف.",
+      "cutFailedFallback": "فشل القص.",
+      "nothingToMake": "لا شيء لتصنيعه — النموذج لا يحتوي على أجسام صلبة بعد.",
+      "noMesh": "الجسم المحدد لا يحتوي على شبكة — اختر جسمًا صلبًا، أو ألغِ التحديد للنموذج كاملًا.",
+      "stepExportFailed": "تعذّر تصدير الهندسة إلى STEP.",
+      "notConfigured": "يعمل {label} على خادم لم يُضبط بعد (اضبط {envVar}).",
+      "verbFailedFallback": "فشل {verb}.",
+      "gcodeSaveFailed": "نجح {verb}، لكن تعذّر حفظ ملف G-code."
+    },
+    "outputs": {
+      "header": "المخرجات",
+      "attachButton": "إرفاق",
+      "empty": "لا توجد مخرجات تصنيع بعد. قطّع الجزء، أو أرفِق ملف .gcode أو شبكة أو .cam.tsx موجودًا.",
+      "openTitle": "فتح المخرج",
+      "profileSuffix": "· {value}",
+      "scopeModel": "النموذج",
+      "scopeBoundTitle": "مرتبط بجسم",
+      "scopeWholeTitle": "النموذج كاملًا",
+      "detachLabel": "فصل",
+      "defaultBodyName": "جسم"
+    },
+    "attachPicker": {
+      "linkTo": "ربط بـ {target}",
+      "theModel": "النموذج",
+      "closeLabel": "إغلاق",
+      "empty": "لا توجد ملفات .gcode أو شبكة أو .cam.tsx في Drive الخاص بك بعد."
+    }
+  },
+  "toolbar": {
+    "groups": {
+      "new": "جديد",
+      "create": "إنشاء",
+      "modify": "تعديل",
+      "features": "الميزات",
+      "primitives": "الأشكال الأولية",
+      "convert": "تحويل",
+      "pattern": "نمط",
+      "sheetMetal": "Sheet metal",
+      "weldment": "Weldments",
+      "surface": "Surface"
+    },
+    "sketch": {
+      "button": "رسم تخطيطي",
+      "title": "رسم تخطيطي — ثم اختر مستوى مرجعيًا أو وجهًا للرسم عليه"
+    },
+    "generate": {
+      "trigger": "توليد",
+      "title": "توليد محتوى ثلاثي الأبعاد بنماذج الذكاء الاصطناعي",
+      "tasks": {
+        "imageToSplat": "صورة ← Gaussian Splat",
+        "meshToSplat": "نموذج ← Gaussian Splat",
+        "imageTo3d": "صورة ← نموذج ثلاثي الأبعاد",
+        "textTo3d": "نص ← نموذج ثلاثي الأبعاد"
+      }
+    },
+    "modify": {
+      "mateFlush": "محاذاة مستوية",
+      "mateFlushTitle": "محاذاة: انقل جسم الوجه الثاني المحدد ليستوي على الوجه الأول (وجوه متوازية)"
+    },
+    "convert": {
+      "trigger": "تحويل",
+      "titleReady": "حوّل التحديد إلى تمثيل آخر",
+      "toMesh": "إلى شبكة",
+      "toPoints": "إلى سحابة نقاط",
+      "toSplat": "إلى Gaussian Splat",
+      "titlePick": "Convert a body, a mesh, a point cloud or a splat to another representation: choose one, then pick the body"
+    },
+    "fields": {
+      "planeFront": "أمامي (XZ)",
+      "planeTop": "علوي (XY)",
+      "planeRight": "أيمن (YZ)"
+    },
+    "wire": {
+      "label": "سلك",
+      "title": "مدّ سلكًا بين منفذين: انقر حيث يبدأ ثم حيث ينتهي"
+    }
+  },
+  "propertiesPanel": {
+    "sectionTitle": "المحدد",
+    "emptyHint": "حدِّد ميزة لتعديل معاملاتها.",
+    "export": {
+      "drawingTitle": "رسم {name}",
+      "drawingTitleGeneric": "رسم التحديد",
+      "drawingButton": "إنشاء رسم",
+      "exportTitle": "تصدير {name}",
+      "exportTitleGeneric": "تصدير التحديد",
+      "exportButton": "تصدير الكائن",
+      "defaultSelectionName": "الجسم المحدد"
+    },
+    "sketchInfo": {
+      "points": "النقاط: {count}",
+      "segments": "القطع: {count}",
+      "constraints": "القيود: {count}",
+      "regions": "المناطق: {count}",
+      "solveStatus": {
+        "ok": "سليم",
+        "under": "ناقص",
+        "over": "زائد",
+        "inconsistent": "غير متّسق"
+      },
+      "fullyDefined": "محدد بالكامل",
+      "free": "{count, plural, one {درجة حرية # متبقية} other {# درجات حرية متبقية}}",
+      "conflicting": "متعارض: {list}",
+      "redundant": "زائد عن الحاجة: {list}",
+      "problems": "{count, plural, one {مشكلة بنيوية # واحدة} other {# مشكلات بنيوية}}"
+    },
+    "conductor": {
+      "layer": "الطبقة",
+      "thickness": "السُمك النهائي",
+      "realised": "التوصيل المُنفَّذ",
+      "net": "الشبكة",
+      "noNet": "ليس على أي شبكة",
+      "unbound": "{point} ينتهي في الهواء — اجذبه إلى وسادة وإلا فلن يكون متصلًا",
+      "dangling": "الربط يشير إلى الوسادة {pad}، وهي لم تعد موجودة",
+      "stranded": "الربط يشير إلى النقطة {point}، والتشغيل الحالي لم يعد يمر بها",
+      "conductivity": "الموصلية",
+      "iacs": "100% IACS (نحاس مُلدّن)",
+      "alsoOnNet": "على هذه الشبكة أيضًا",
+      "notJoined": "الطرفان على شبكتين مختلفتين — في هذا التشغيل انقطاع"
+    },
+    "planar": {
+      "free": "وضع حر — غير مثبّت على مستوى",
+      "plane": "مثبّت على",
+      "u": "u (مم)",
+      "v": "v (مم)",
+      "rotation": "الدوران (°)",
+      "side": "الجانب",
+      "top": "الجانب العمودي",
+      "bottom": "الجانب البعيد",
+      "hold": "تثبيت على المستوى",
+      "holdNone": "لا يحتوي هذا المستند على مستوى مرجعي لتثبيته عليه — أضف واحدًا أولًا",
+      "holdPick": "اختر مستوى…",
+      "release": "فك التثبيت"
+    },
+    "mesh": {
+      "title": "معدِّلات الشبكة",
+      "input": "الشبكة المدخلة",
+      "choose": "اختر شبكة",
+      "operator": "المُشغِّل",
+      "target": "الشبكة الهدف",
+      "next": "المعدِّل التالي",
+      "add": "إضافة معدِّل",
+      "limits": "شبكات المثلثات المستوردة ونواتج المعدِّلات. التغييرات غير المدعومة في البنية أو المظهر تُبلغ بخطأ؛ ويبقى المصدر قابلًا للتحرير.",
+      "kinds": {
+        "displace": "إزاحة على طول الأعمدة",
+        "smooth": "تنعيم",
+        "subdivide": "تقسيم",
+        "solidify": "تصليب",
+        "shrinkwrap": "لفّ بالانكماش"
+      }
+    },
+    "code": {
+      "declared": "معلنة في {file}: للقراءة فقط هنا. تُحرَّر ميزاتها في الشيفرة.",
+      "declaredWritable": "معلنة في {file}. يُكتب كل تعديل هنا فيها.",
+      "editTheCode": "تحرير الشيفرة",
+      "parameters": "المعاملات",
+      "changes": "يغيّر {names}، المعلنة في {file}"
+    }
+  },
+  "sketchToolbar": {
+    "groups": {
+      "draw": "Draw",
+      "edit": "Edit",
+      "create": "إنشاء",
+      "tools": "الأدوات",
+      "modify": "تعديل",
+      "snap": "الالتقاط",
+      "constraints": "القيود",
+      "sketch": "رسم تخطيطي"
+    },
+    "modify": {
+      "mirrorX": "انعكاس X",
+      "mirrorXTitle": "عكس التحديد حول المحور X",
+      "mirrorY": "انعكاس Y",
+      "mirrorYTitle": "عكس التحديد حول المحور Y",
+      "mirrorLine": "خط الانعكاس",
+      "mirrorLineTitle": "عكس التحديد عبر خط محدد",
+      "construction": "إنشائي",
+      "constructionTitle": "تبديل الهندسة الإنشائية (المرجعية)",
+      "project": "إسقاط",
+      "projectTitleNone": "لا توجد أجسام مبنية قبل هذا الرسم لإسقاطها",
+      "projectTitleSelected": "إسقاط حواف الجسم المحدد — تبقى مرتبطة وتتبع النموذج",
+      "projectTitleAll": "إسقاط حواف كل الأجسام السابقة — تبقى مرتبطة وتتبع النموذج",
+      "pin": "تثبيت…",
+      "pinTitle": "ثبّت هذه النقطة على موضع في النموذج",
+      "pinTitleNone": "لا توجد أجسام مبنية قبل هذا الرسم لتثبيت النقطة عليها",
+      "pinTitleNoPoint": "حدِّد نقطة رسم واحدة لتثبيتها",
+      "unpin": "فك التثبيت",
+      "unpinTitle": "حرّر هذه النقطة من {label} وأعدها إلى الحلّال",
+      "unproject": "فك الربط",
+      "unprojectTitle": "أزِل كل الإسقاطات ({count}) والهندسة التي تولّدها"
+    },
+    "snap": {
+      "enable": "الالتقاط",
+      "enableTitle": "تفعيل الالتقاط",
+      "endpoint": "النهاية",
+      "endpointTitle": "الالتقاط إلى نقاط النهاية",
+      "midpoint": "المنتصف",
+      "midpointTitle": "الالتقاط إلى نقاط المنتصف",
+      "grid": "الشبكة",
+      "gridTitle": "الالتقاط إلى الشبكة",
+      "gridSizeTitle": "حجم الشبكة",
+      "auto": "تلقائي",
+      "autoTitle": "إضافة قيود أفقية/رأسية تلقائيًا أثناء الرسم",
+      "model": "النموذج",
+      "modelTitle": "الالتقاط إلى النموذج المُسقط على هذا المستوى — الزوايا ومراكز الثقوب ومنتصفات الحواف",
+      "modelEdge": "على الحافة",
+      "modelEdgeTitle": "الالتقاط أيضًا إلى أي نقطة على حافة مُسقطة من النموذج",
+      "autoOnce": "تقييد تلقائي",
+      "autoOnceTitle": "تثبيت الخطوط المرسومة أفقية أو رأسية ودمج النقاط في موضع واحد، مرة واحدة (التحديد أو الرسم كله)"
+    },
+    "constraints": {
+      "coincident": {
+        "label": "متطابق",
+        "hint": "نقطتان"
+      },
+      "horizontal": {
+        "label": "أفقي",
+        "hint": "خط واحد"
+      },
+      "vertical": {
+        "label": "رأسي",
+        "hint": "خط واحد"
+      },
+      "parallel": {
+        "label": "متوازٍ",
+        "hint": "خطان"
+      },
+      "perpendicular": {
+        "label": "متعامد",
+        "hint": "خطان"
+      },
+      "tangent": {
+        "label": "مماس",
+        "hint": "خط + منحنٍ أو منحنيان"
+      },
+      "equal": {
+        "label": "متساوٍ",
+        "hint": "خطان أو دائرتان"
+      },
+      "midpoint": {
+        "label": "منتصف",
+        "hint": "نقطة + خط"
+      },
+      "pointOnLine": {
+        "label": "نقطة على خط",
+        "hint": "نقطة + خط"
+      },
+      "pointOnCircle": {
+        "label": "نقطة على دائرة",
+        "hint": "نقطة + دائرة/قوس"
+      },
+      "symmetric": {
+        "label": "متماثل",
+        "hint": "نقطتان + خط"
+      },
+      "distance": {
+        "label": "المسافة",
+        "hint": "نقطتان"
+      },
+      "horizontalDistance": {
+        "label": "مسافة أفقية",
+        "hint": "نقطتان"
+      },
+      "verticalDistance": {
+        "label": "مسافة رأسية",
+        "hint": "نقطتان"
+      },
+      "angle": {
+        "label": "الزاوية",
+        "hint": "خطان"
+      },
+      "radius": {
+        "label": "نصف القطر",
+        "hint": "دائرة/قوس واحد"
+      },
+      "deleteTitle": "حذف المحدد",
+      "diameter": {
+        "label": "القطر",
+        "hint": "دائرة/قوس واحد"
+      },
+      "concentric": {
+        "label": "متحد المركز",
+        "hint": "دائرتان/قوسان"
+      },
+      "collinear": {
+        "label": "على استقامة واحدة",
+        "hint": "خطان"
+      },
+      "pointLineDistance": {
+        "label": "Point to line",
+        "hint": "point + line"
+      },
+      "arcLength": {
+        "label": "Arc length",
+        "hint": "1 arc"
+      },
+      "conicRho": {
+        "label": "Conic rho",
+        "hint": "1 conic"
+      },
+      "fix": {
+        "label": "تثبيت/تحرير",
+        "hint": "نقاط أو مقاطع"
+      },
+      "ordinateX": {
+        "label": "Ordinate X",
+        "hint": "datum point, then a point"
+      },
+      "ordinateY": {
+        "label": "Ordinate Y",
+        "hint": "datum point, then a point"
+      },
+      "axisAngle": {
+        "label": "Angle to axis",
+        "hint": "1 line"
+      },
+      "chamferDistance": {
+        "label": "Chamfer distance",
+        "hint": "chamfer + a line it joins"
+      }
+    },
+    "status": {
+      "ok": "محدد بالكامل",
+      "under": "غير مقيّد بما فيه الكفاية",
+      "over": "مقيّد أكثر من اللازم",
+      "inconsistent": "غير متّسق",
+      "empty": "رسم تخطيطي فارغ",
+      "free": "{count, plural, one {درجة حرية # متبقية} other {# درجات حرية متبقية}}",
+      "conflicting": "متعارضة: {list}",
+      "redundant": "زائدة: {list}",
+      "selectConstraints": "حدد هذه القيود",
+      "constraintRef": "{label} #{n}",
+      "selectionDefined": "التحديد محدد بالكامل",
+      "selectionFree": "{count, plural, one {التحديد: درجة حرية واحدة حرة} two {التحديد: درجتان حرتان} few {التحديد: # درجات حرة} many {التحديد: # درجة حرة} other {التحديد: # درجة حرة}}",
+      "refusedConflict": "{label} refused: it conflicts with {list}",
+      "refusedRepeat": "{label} refused: {list} already hold it"
+    },
+    "text": {
+      "addFont": "Add a font…",
+      "addFontTitle": "Add a TrueType, OpenType or WOFF file to the design's folder as a typeface"
+    }
+  },
+  "synthesisPanel": {
+    "title": "تركيب الهدف",
+    "hint": "صف القطعة التي تحتاجها؛ يبني تطبيق 3D مخطط الميزات لتحقيقها.",
+    "baseShapeLabel": "الشكل الأساسي",
+    "baseShapes": {
+      "plate": "لوح",
+      "block": "كتلة",
+      "cylinder": "أسطوانة"
+    },
+    "fields": {
+      "width": "العرض",
+      "height": "الارتفاع",
+      "thickness": "السُّمك",
+      "diameter": "القطر",
+      "cols": "الأعمدة",
+      "rows": "الصفوف",
+      "spacingX": "المسافة X",
+      "spacingY": "المسافة Y",
+      "holeDiameter": "قطر الثقب",
+      "depth": "العمق",
+      "radius": "نصف القطر",
+      "targetVolumeValue": "القيمة (mm³)"
+    },
+    "toggles": {
+      "boltPattern": "نمط مسامير",
+      "centralBore": "ثقب مركزي",
+      "pocket": "جيب",
+      "filletVerticalEdges": "تدوير الحواف الرأسية",
+      "shell": "قشرة",
+      "targetVolume": "الحجم المستهدف"
+    },
+    "synthesizeButton": "تركيب",
+    "presetsLabel": "الإعدادات المسبقة",
+    "presets": {
+      "mountingPlate": "لوح تثبيت",
+      "enclosureBase": "قاعدة الغلاف",
+      "flangedBushing": "جلبة بشفة"
+    },
+    "report": {
+      "title": "تقرير التركيب",
+      "stepsLabel": "الخطوات",
+      "measurementsLabel": "القياسات",
+      "optimizedParametersLabel": "المعاملات المحسّنة",
+      "warningsLabel": "التحذيرات",
+      "satisfied": "مطابق",
+      "unsatisfied": "غير مطابق"
+    }
+  },
+  "annotationsPanel": {
+    "sectionTitle": "التعليقات التوضيحية",
+    "hint": "اختر أوجهًا أو حوافّ، ثم أضف بُعدًا أو ملاحظة أو مرجعًا أو إطار تفاوت هندسي (GD&T) أو تشطيب سطح. ترتبط هذه العناصر بالهندسة وتبقى بعد إعادة البناء.",
+    "addButtons": {
+      "dimension": {
+        "label": "بُعد",
+        "title": "المسافة الخطية بين وجهين أو حافتين محددين"
+      },
+      "diameter": {
+        "label": "Ø قطر",
+        "title": "قطر حافة دائرية محددة"
+      },
+      "radius": {
+        "label": "R نصف قطر",
+        "title": "نصف قطر حافة دائرية محددة"
+      },
+      "angle": {
+        "label": "زاوية",
+        "title": "الزاوية بين وجهين محددين"
+      },
+      "note": {
+        "label": "ملاحظة",
+        "title": "ملاحظة مع خط إرشادي عند التحديد"
+      },
+      "datum": {
+        "label": "مرجع",
+        "title": "تسمية مرجع (A/B/C…) عند التحديد"
+      },
+      "controlFrame": {
+        "label": "إطار تحكم",
+        "title": "إطار تحكم تفاوت هندسي (GD&T) عند التحديد"
+      },
+      "surfaceFinish": {
+        "label": "تشطيب السطح",
+        "title": "رمز تشطيب السطح (Ra) عند التحديد"
+      },
+      "size": {
+        "label": "Size",
+        "title": "A size of the picked feature: a thickness, a length, a cone's angle"
+      },
+      "datumTarget": {
+        "label": "Datum target",
+        "title": "A datum target (A1) on the picked face, for the last datum letter"
+      }
+    },
+    "empty": "لا توجد تعليقات توضيحية بعد.",
+    "row": {
+      "visibilityToggleTitle": "تبديل الظهور دون حذف",
+      "deleteTitle": "حذف التعليق التوضيحي",
+      "labelOverridePlaceholder": "تجاوز التسمية"
+    },
+    "kinds": {
+      "linearDimension": "بُعد خطي",
+      "radialDimension": "بُعد نصف قطري",
+      "angularDimension": "بُعد زاوي",
+      "note": "ملاحظة",
+      "datumFeature": "ميزة مرجعية",
+      "featureControlFrame": "إطار تحكم",
+      "surfaceFinish": "تشطيب السطح",
+      "sizeDimension": "Size dimension",
+      "datumTarget": "Datum target"
+    },
+    "gdt": {
+      "straightness": "استقامة",
+      "flatness": "استواء",
+      "circularity": "استدارة",
+      "cylindricity": "أسطوانية",
+      "profileLine": "شكل خط",
+      "profileSurface": "شكل سطح",
+      "angularity": "زاوية ميل",
+      "perpendicularity": "عمودية",
+      "parallelism": "توازي",
+      "position": "موضع",
+      "concentricity": "تمركز",
+      "symmetry": "تماثل",
+      "circularRunout": "تشغيل دائري",
+      "totalRunout": "تشغيل كلي"
+    },
+    "editor": {
+      "datumLetterLabel": "الحرف",
+      "datumLetterTitle": "حرف المرجع",
+      "characteristicTitle": "الخاصية الهندسية",
+      "toleranceLabel": "تفاوت",
+      "toleranceTitle": "منطقة التفاوت (mm)",
+      "diameterZoneTitle": "منطقة تفاوت القطر Ø",
+      "datumsLabel": "المراجع",
+      "datumsTitle": "مراجع البيانات (حروف، مثل A B C)",
+      "roughnessTitle": "خشونة Ra (µm)",
+      "requirementTitle": "متطلب التشغيل",
+      "requirementOptions": {
+        "any": "أي عملية",
+        "required": "إزالة المادة مطلوبة",
+        "prohibited": "إزالة المادة ممنوعة"
+      },
+      "axisLabel": "على طول",
+      "axisTitle": "قِس المسافة على أحد محاور النموذج، أو المسافة الحقيقية",
+      "axisOptions": {
+        "true": "المسافة الحقيقية"
+      },
+      "toleranceWayLabel": "التفاوت",
+      "toleranceWayTitle": "كيف يمكن أن يتغير المقاس: انحرافات، أو فئة من جداول ISO 286 وISO 492، أو أساسي",
+      "toleranceWays": {
+        "none": "بلا",
+        "deviations": "انحرافات +/-",
+        "class": "فئة (H7، g6 …)",
+        "basic": "أساسي (دقيق)"
+      },
+      "upperLabel": "الحد الأعلى",
+      "lowerLabel": "الحد الأدنى",
+      "classLabel": "الفئة",
+      "classTitle": "فئة تفاوت: فئة ISO 286 (H7 لثقب، وg6 لعمود) أو فئة ISO 492 للتجويف أو الخارج أو العرض",
+      "moreLabel": "More",
+      "moreTitle": "The rarer fields: modifiers, notes, limits, zones, the segment of a composite frame",
+      "measureLabel": "Measure",
+      "measureTitle": "What the size is, by its AP242 name: thickness, curve length, angular size …",
+      "valueLabel": "Value",
+      "valueTitle": "The size it states (mm, or radians for an angular size)",
+      "limitsLabel": "Limits",
+      "limitsTitle": "Write the tolerance as its limits (35.2 / 34.8), not as deviations from the nominal",
+      "notesLabel": "Notes",
+      "notesTitle": "Its dimensional notes by their AP242 names (auxiliary, statistical …), separated by commas",
+      "modifiersLabel": "Modifiers",
+      "dimensionModifiersTitle": "Its dimension modifiers by their AP242 names (controlled radius, square, continuous feature …), separated by commas",
+      "noValueLabel": "No value",
+      "noValueTitle": "The dimension states no value",
+      "datumOfLabel": "Datum",
+      "datumOfTitle": "This size is also a datum feature: its letter",
+      "propertyLabel": "Property",
+      "propertyTitle": "The property a STEP file holds the note as (semantic text); empty for a note of the drawing only",
+      "targetLabel": "Target",
+      "targetTitle": "The target's number: the 1 of A1",
+      "frameModifiersTitle": "Its tolerance modifiers by their AP242 names (free_state, tangent_plane, common_zone …), separated by commas",
+      "zoneLabel": "Zone",
+      "zoneTitle": "The zone's form when it is not a Ø zone (spherical, within a circle …)",
+      "unequalTitle": "An unequally disposed zone (UZ): its displacement (mm)",
+      "projectedTitle": "A projected zone (Ⓟ): its length (mm)",
+      "perUnitLabel": "per",
+      "perUnitTitle": "A tolerance per unit length: the length it applies to (mm)",
+      "maximumLabel": "Max",
+      "maximumTitle": "The largest the tolerance may grow to when a modifier lets it (mm)",
+      "segmentOfLabel": "Segment of",
+      "segmentOfTitle": "This frame is the lower segment of a composite frame: that frame's id"
+    },
+    "defaults": {
+      "noteText": "ملاحظة"
+    },
+    "picked": "المحدد: {list}",
+    "pickedNone": "لم يُحدَّد شيء: انقر على وجه أو حافة (Shift يضيف عنصرًا).",
+    "corner": {
+      "label": "اختر زاوية",
+      "waiting": "انقر على زاوية…",
+      "title": "يعرض زوايا المجسمات كنقاط؛ النقر قرب زاوية يضيف ذلك الرأس إلى الاختيارات",
+      "clear": "{count, plural, one {إسقاط الزاوية} other {إسقاط # زوايا}}"
+    }
+  },
+  "exportModal": {
+    "title": "تصدير",
+    "sections": {
+      "parts": "القطع",
+      "format": "الصيغة",
+      "quality": "الجودة",
+      "quad": "Quad mesh"
+    },
+    "parts": {
+      "selectAll": "الكل",
+      "selectNone": "لا شيء",
+      "empty": "لا توجد قطع بعد.",
+      "meshBadge": "شبكة",
+      "defaultBodyName": "الجسم {number}",
+      "defaultMeshName": "الشبكة {number}"
+    },
+    "formats": {
+      "step": {
+        "label": "STEP (.step)",
+        "hint": "حدود B-rep دقيقة، الأفضل لتبادل ثلاثي الأبعاد"
+      },
+      "stl": {
+        "label": "STL (.stl)",
+        "hint": "شبكة، للطباعة ثلاثية الأبعاد وبرامج التقطيع"
+      },
+      "3mf": {
+        "label": "3MF (.3mf)",
+        "hint": "حزمة شبكة، كل جسم كائن مسمّى، بالمليمترات"
+      },
+      "obj": {
+        "label": "OBJ (.obj)",
+        "hint": "شبكة، لأدوات DCC (Blender، …)"
+      },
+      "gltf": {
+        "label": "glTF (.gltf)",
+        "hint": "شبكة، للويب والوقت الفعلي"
+      },
+      "glb": {
+        "label": "GLB (.glb)",
+        "hint": "شبكة، للويب والوقت الفعلي (ثنائي)"
+      },
+      "iges": {
+        "label": "IGES (.igs)",
+        "hint": "أسطح دقيقة، للرسم ثلاثي الأبعاد القديم"
+      },
+      "urdf": {
+        "label": "URDF (.zip)",
+        "hint": "Robot description — a link per body, a joint per joint, STL meshes"
+      },
+      "dxf": {
+        "label": "DXF (.dxf)",
+        "hint": "هندسة CAD دقيقة: خطوط وأقواس ودوائر وقطوع ناقصة ومنحنيات مُسلسلة"
+      },
+      "dxfLines": {
+        "label": "DXF · خطوط متعددة (.dxf)",
+        "hint": "خطوط وأقواس فقط، لآلات القطع بالليزر وبرامج CAM التي لا تقرأ المنحنيات المُسلسلة"
+      },
+      "sketchSvg": {
+        "label": "SVG (.svg)",
+        "hint": "رسم متجه مع القيود والأبعاد، بمقياس 1:1"
+      },
+      "sketchPdf": {
+        "label": "PDF (.pdf)",
+        "hint": "رسم متجه قابل للطباعة، بمقياس 1:1"
+      },
+      "quad": {
+        "label": "Quad mesh (.obj, .glb)",
+        "hint": "Quads made from the exact B-rep: an OBJ with a group for each CAD face, and a GLB"
+      }
+    },
+    "quality": {
+      "draft": "مسودة",
+      "standard": "قياسي",
+      "fine": "دقيق",
+      "hint": "الأدق = أوجه أصغر وملف أكبر. تحتفظ الشبكات المستوردة بدقتها الخاصة."
+    },
+    "quad": {
+      "allQuads": "All quads",
+      "quadDominant": "Mostly quads",
+      "coarse": "Coarse",
+      "medium": "Medium",
+      "fine": "Fine",
+      "edge": "Edge length",
+      "edgeLength": "Edge length",
+      "mm": "mm",
+      "hint": "Coarse, medium and fine set the size from the part: 20, 40 or 80 edges along its diagonal."
+    },
+    "errors": {
+      "selectPart": "حدد قطعة واحدة على الأقل.",
+      "needsBrepBodies": "تحتاج هذه الصيغة إلى أجسام B-rep صلبة، والقطع المحددة شبكات. اختر STL أو OBJ أو glTF أو GLB بدلًا منها.",
+      "nothingToExport": "لا يوجد ما يُصدَّر.",
+      "noSketch": "هذا المخطط لم يعد موجودًا.",
+      "notExact": "لا يزال هذا الجزء قيد البناء. صدّره عند انتهاء البناء.",
+      "quadSize": "The edge length is a length in mm, more than 0.",
+      "quadFailed": "The quad mesh was not made: {reason}"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "export": "تصدير",
+      "exporting": "جارٍ التصدير…"
+    },
+    "close": "إغلاق"
+  },
+  "threeDEditor": {
+    "featureGraphTitle": "ميزات ثلاثية الأبعاد",
+    "importSaveNeedsHost": "يحتاج هذا النموذج المستورد إلى مضيف Drive ليُحفظ بصيغة .3d.tsx.",
+    "importedModelDefaultName": "نموذج مستورد",
+    "saveAsCreateFailed": "تعذّر إنشاء {nativeName}.",
+    "kernelLoadFailed": "فشل تحميل نواة 3D.",
+    "fetchFailed": "فشل جلب الملف ({status})",
+    "errorCard": {
+      "message": "تعذّر فتح {fileName}: {error}",
+      "close": "إغلاق"
+    },
+    "code": {
+      "notWritable": "لا يمكن كتابة {file} هنا.",
+      "tracingNumbers": "جارٍ تحديد الأرقام في الملف التي تضبط هذه القيمة ({runs} تشغيلًا حتى الآن). سيُطبَّق تعديلك عند الانتهاء."
+    }
+  },
+  "modelGenerateDialog": {
+    "captureFailed": "تعذّر التقاط نافذة العرض.",
+    "fillRequired": "املأ المدخلات المطلوبة.",
+    "notConfigured": "هذا النموذج غير مُعدّ على هذا النشر بعد.",
+    "loadResultFailed": "تم التوليد، لكن تعذّر تحميل بيانات النتيجة.",
+    "cantPlace": "تعذّر وضع النتيجة في هذا المحرر.",
+    "generationFailed": "فشل التوليد.",
+    "optionalSuffix": " (اختياري)",
+    "recaptureViewButton": "إعادة التقاط العرض",
+    "captureViewButton": "التقاط العرض الحالي",
+    "changeImageButton": "تغيير الصورة",
+    "addImageButton": "إضافة صورة",
+    "removeButton": "إزالة",
+    "seedPlaceholder": "عشوائي",
+    "unavailableNotice": "التوليد غير متاح على هذا النشر بعد، إذ لم تُعدّ مفاتيح المزوّد.",
+    "modelLabel": "النموذج",
+    "nonCommercialNotice": "ترخيص غير تجاري، للاستخدام الشخصي أو التقييم.",
+    "placedResult": "تم وضع النتيجة. أبقِها، أو تخلَّ عنها وحاول مرة أخرى.",
+    "discard": "تجاهل",
+    "regenerate": "إعادة التوليد",
+    "keep": "إبقاء",
+    "cancel": "إلغاء",
+    "generate": "توليد",
+    "generating": "جارٍ التوليد…",
+    "close": "إغلاق"
+  },
+  "constraintsPanel": {
+    "title": "القيود (التجميع)",
+    "addPartTitle": "إضافة ملف قطعة كمكوّن مرتبط",
+    "addPartButton": "+ قطعة",
+    "enableHint": "فعّل محلل <strong>القيود</strong> أعلاه لحل هذه العلاقات مباشرة. التجميع هو عقدة ديناميكيات القيود (مواضع المكوّنات تدخل، والاتجاهات التي تحقق العلاقات تخرج).",
+    "emptyParts": "لا توجد قطع. اربط مكوّنًا من نوع .3d.tsx أو STEP أو WRL أو glTF أو OBJ أو STL.",
+    "openPartTitle": "افتح هذه القطعة في علامة التبويب الخاصة بها",
+    "openPartButton": "فتح",
+    "removeComponentTitle": "إزالة المكوّن",
+    "placementLabel": "الوضع: {name}",
+    "matesLabel": "العلاقات",
+    "solveTitle": "حل العلاقات الآن",
+    "solveButton": "حل",
+    "noMates": "لا توجد علاقات.",
+    "mateKinds": {
+      "coincident": "متطابق",
+      "offset": "إزاحة"
+    },
+    "removeMateTitle": "إزالة العلاقة",
+    "addPartsHint": "أضف قطعتين أو أكثر لإنشاء علاقة.",
+    "componentAPlaceholder": "المكوّن A…",
+    "componentBPlaceholder": "المكوّن B…",
+    "addMateButton": "إضافة علاقة",
+    "pickerTitle": "إضافة قطعة",
+    "pickerEmpty": "لم يُعثر على قطع 3D في Drive الخاص بك.",
+    "pickerCancel": "إلغاء",
+    "sharedSuffix": " (مشترك)",
+    "posLabel": "الموضع",
+    "scaleLabel": "المقياس",
+    "resetButton": "إعادة ضبط",
+    "refused": "Not placed: {reason}"
+  },
+  "environmentPanel": {
+    "sectionTitle": "البيئة",
+    "addSpeciesButtonTitle": "إضافة نوع كيميائي",
+    "hint": "شروط حدود بوحدات SI متاحة للحلول. هذه المدخلات غير مُتحقَّق منها لمحاكاة الأعضاء أو الأوعية الدموية أو الفسيولوجية.",
+    "fields": {
+      "dryBulbTemperature": "درجة حرارة الجاف (°C)",
+      "absolutePressure": "الضغط المطلق (kPa)",
+      "relativeHumidity": "الرطوبة النسبية (%)",
+      "meanRadiant": "متوسط الإشعاع (°C)",
+      "gravity": "الجاذبية (m/s²)",
+      "bulkFlow": "التدفق الكلي (m/s)",
+      "turbulenceIntensity": "شدة الاضطراب",
+      "turbulenceScale": "مقياس الاضطراب (m)",
+      "heatTransfer": "انتقال الحرارة (W/m²·K)",
+      "massTransfer": "انتقال الكتلة (m/s)"
+    },
+    "speciesSectionTitle": "الأنواع الكيميائية",
+    "speciesNameAriaLabel": "اسم {id}",
+    "speciesDetailsTitle": "{name}: show or hide its values",
+    "removeSpeciesTitle": "إزالة {name}",
+    "defaultSpeciesName": "النوع {number}",
+    "speciesFields": {
+      "moleFraction": "الكسر المولي",
+      "concentration": "التركيز (mol/m³)",
+      "molarMass": "الكتلة المولية (kg/mol)"
+    },
+    "provenanceSectionTitle": "المصدر",
+    "provenanceFields": {
+      "validation": "التحقق",
+      "source": "المصدر",
+      "method": "الطريقة"
+    },
+    "validationOptions": {
+      "unvalidated": "غير مُتحقَّق منه",
+      "estimated": "مُقدَّر",
+      "measured": "مقاس",
+      "validated": "مُتحقَّق منه"
+    }
+  },
+  "dynamicsPanel": {
+    "sectionDynamics": "الديناميكيات",
+    "sectionSources": "المصادر",
+    "sectionBodies": "الأجسام",
+    "primaryOnLabel": "■ الفيزياء تعمل، أوقفها",
+    "primaryOffLabel": "▶ تشغيل الفيزياء",
+    "primaryOnTitle": "إعادة التصادم إلى وضع التشغيل فقط",
+    "primaryOffTitle": "الجاذبية والتصادم ومستوى أرضي، تعمل مباشرة أثناء التحرير",
+    "primaryOnHint": "تسقط الأجسام وتصطدم وتستقر مباشرة. اسحب جسمًا لدفعه، ولا يمكنه المرور عبر الأجسام الأخرى.",
+    "primaryOffHint": "بنقرة واحدة: الجاذبية والتصادم ومستوى أرضي، تعمل مباشرة أثناء التحرير.",
+    "noGeometryHint": "أضف جسمًا لترى تأثير الفيزياء.",
+    "whenEachRuns": "متى يعمل كل منها",
+    "families": {
+      "constraint": {
+        "label": "التجميع",
+        "hint": "تتحرك القطع لتحقيق علاقاتها"
+      },
+      "rigid": {
+        "label": "التصادم",
+        "hint": "تلامس صلب مع صوت نقر عند الاصطدام"
+      },
+      "soft": {
+        "label": "المرونة",
+        "hint": "تنحني الأجسام اللينة القابلة للتشوه"
+      },
+      "cloth": {
+        "label": "القماش",
+        "hint": "ينسدل القماش الرقيق ويتثنى"
+      },
+      "rod": {
+        "label": "القضبان",
+        "hint": "الأسلاك والأطراف والخيوط والشعر تنحني وترتد وتحتفظ بانحناء بعد حد الخضوع"
+      },
+      "fluid": {
+        "label": "الموائع",
+        "hint": "يتدفق الماء فوق هندستك"
+      },
+      "em": {
+        "label": "الكهرومغناطيسية",
+        "hint": "الشحنات والتيارات تولّد حقول E/B"
+      },
+      "thermal": {
+        "label": "الحرارة",
+        "hint": "تنتقل الحرارة عبر المشهد وتنتشر فيه"
+      },
+      "scalar-transport": {
+        "label": "النقل",
+        "hint": "تحمل الرياح كمية قياسية وتنتشر بالانتشار"
+      },
+      "electroquasistatic": {
+        "label": "التيار",
+        "hint": "تيار مستقر عبر الموصلات — الجهد وهبوط جهد IR"
+      },
+      "reaction": {
+        "label": "الكيمياء",
+        "hint": "يتفاعل نوعان وينتشران فيشكلان أنماط تورينغ"
+      },
+      "molecular": {
+        "label": "جزيئي",
+        "hint": "ذرات تجذبها حقول القوى الجزيئية"
+      },
+      "particles": {
+        "label": "الجسيمات",
+        "hint": "يتراكم الرمل والحطام والمسحوق"
+      },
+      "optics": {
+        "label": "البصريات",
+        "hint": "نقل الضوء — المصابيح وأشعة الليزر والحزم. تقرأ الكواشف الإشعاع والقدرة."
+      },
+      "pyro": {
+        "label": "الألعاب النارية",
+        "hint": "نجوم مشتعلة — يأتي اللون من ملح المعدن ودرجة حرارة الاحتراق، لا من عينة لون."
+      },
+      "choreography": {
+        "label": "تنسيق الأسراب",
+        "hint": "مسارات بأقل تسارع لأسطول من الطائرات المسيّرة، مع غلاف فصل مُثبت."
+      },
+      "activationAria": "تفعيل {label}"
+    },
+    "activation": {
+      "off": {
+        "short": "إيقاف",
+        "label": "معطّل",
+        "hint": "لا يعمل أبدًا"
+      },
+      "animation": {
+        "short": "رسوم",
+        "label": "أثناء الرسوم المتحركة",
+        "hint": "يعمل أثناء تشغيل الخط الزمني للرسوم المتحركة"
+      },
+      "simulation": {
+        "short": "محاكاة",
+        "label": "أثناء المحاكاة",
+        "hint": "يعمل أثناء تشغيل الرسوم المتحركة أو التشغيل"
+      },
+      "always": {
+        "short": "تشغيل",
+        "label": "تشغيل دائم",
+        "hint": "يعمل باستمرار، بما في ذلك أثناء التحرير"
+      }
+    },
+    "gravityTitle": "كل شيء يسقط بوزنه",
+    "gravityLabel": "الجاذبية",
+    "groundTitle": "مستوى أرضي لا نهائي تستقر عليه الأجسام",
+    "groundLabel": "المستوى الأرضي",
+    "advanced": "متقدم",
+    "runtimeLabel": "التشغيل",
+    "runtimeTitle": "مكان تشغيل المحاكاة — الخادم هو المرجع المعتمد؛ معاينة العميل اختيارية",
+    "runtimeAuto": "تلقائي",
+    "runtimeClient": "معاينة العميل",
+    "runtimeBackend": "الخادم (المرجع المعتمد)",
+    "sourceKinds": {
+      "fluid": {
+        "button": "مصدر ماء",
+        "buttonLower": "مصدر ماء",
+        "display": "ماء"
+      },
+      "heat": {
+        "button": "مصدر حرارة",
+        "buttonLower": "مصدر حرارة",
+        "display": "حرارة"
+      },
+      "em": {
+        "button": "مصدر كهرومغناطيسي",
+        "buttonLower": "مصدر كهرومغناطيسي",
+        "display": "كهرومغناطيسي"
+      },
+      "reactant": {
+        "button": "مصدر متفاعل",
+        "buttonLower": "مصدر متفاعل",
+        "display": "متفاعل"
+      },
+      "wind": {
+        "button": "رياح",
+        "buttonLower": "رياح",
+        "display": "رياح"
+      },
+      "light": {
+        "button": "مصدر ضوء",
+        "buttonLower": "مصدر ضوء",
+        "display": "ضوء"
+      }
+    },
+    "sources": {
+      "addTitle": "إضافة {kind} عند نقطة الأصل",
+      "emptyHint": "لا توجد مصادر. أضف باعثًا للماء أو الحرارة أو الكهرومغناطيسية أو المتفاعلات أو الرياح أو الضوء أعلاه.",
+      "toggleTitle": "تبديل هذا الباعث دون حذفه",
+      "rateTitle": "معدل الانبعاث",
+      "rateLabel": "المعدل",
+      "radiusTitle": "نصف القطر الفعّال (مم)",
+      "removeTitle": "إزالة المصدر"
+    },
+    "bodies": {
+      "emptyHint": "لا توجد أجسام للمحاكاة بعد.",
+      "defaultName": "الجسم {index}",
+      "pinTitle": "تثبيت هذا الجسم (غير قابل للحركة)",
+      "fixedLabel": "ثابت",
+      "solverTitle": "محلل الفيزياء لهذا الجسم",
+      "playHint": "اضغط «تشغيل» في شريط الأدوات للتنفيذ. يشغّل الخادم المحاكاة المعتمدة، ويعكسها العميل لتغذية راجعة فورية.",
+      "solverOf": "Physics solver of {name}",
+      "fixedOf": "{name} is fixed"
+    },
+    "bodySolvers": {
+      "rigid": "صلب",
+      "soft": "جسم مرن",
+      "cloth": "قماش",
+      "particles": "جسيمات"
+    },
+    "place": {
+      "section": "Place",
+      "emptyHint": "A latitude and longitude put this world on the real Earth: its gravity follows the place, and the view draws the real ground around the camera.",
+      "placedHint": "This world stands at {lat}°, {lon}°. Its frame is valid {km} km from there; the ground beyond is drawn, not simulated.",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "stand": "Stand the world here",
+      "standTitle": "Georeference this document at the latitude and longitude above",
+      "remove": "Remove the place",
+      "removeTitle": "Make this document a design in an abstract box again",
+      "capturesHint": "A captured place is Gaussian splats of a real place: a capture folder's capture.json, or one .ply or .spz file. It is drawn where its pose puts it, with its capture date and source; it is never live.",
+      "captureSrc": "Capture file",
+      "captureAdd": "Add the captured place",
+      "captureAddTitle": "Draw this capture in the world: a capture folder's capture.json, or a .ply or .spz file placed at the world's origin",
+      "captureNotOne": "Not a capture: give a capture folder's capture.json, a .ply or a .spz",
+      "captureRemove": "Remove {id}"
+    },
+    "cloth": {
+      "section": "Cloth",
+      "fabric": "Fabric",
+      "fabricTitle": "The materials row the fabric is read from: its areal density, its tension along the course and the wale, its shear and bending",
+      "fabricOwnGrade": "The body's own grade",
+      "collidesWith": "Collides with",
+      "collideWith": "Collide with {name}",
+      "collidesNamed": "Collides with the {count} bodies ticked",
+      "collidesNear": "Collides with the bodies near it (tick bodies to name its group)",
+      "pressure": "Contact pressure: up to {max} Pa",
+      "onBody": "On {name}: presses with {press} N over {area} cm²; net {net} N (z {fz} N)",
+      "limited": "Preview: the fabric is stiffer than the preview's steps resolve, so it acts stiffer than it is. Record a run for its forces."
+    },
+    "ops": {
+      "section": "Plant",
+      "simulated": "Simulated",
+      "basisTitle": "Every number here comes from a simulated run: never a measurement of a real plant",
+      "readout": "Takt {takt} s · {rate} finished an hour · {wip} in process · {completed} finished · OEE {oee}",
+      "bottleneck": "Bottleneck: {station}",
+      "waiting": "No station limits it: the plant waits for work",
+      "early": "Too early to name a bottleneck",
+      "rule": {
+        "active": "The bottleneck is the station with the largest share of its time working or down, the least held up by its neighbours",
+        "demand": "Every station is active under 85% of its time, so no station limits the plant",
+        "none": "The first window has not closed yet"
+      },
+      "state": {
+        "idle": "Idle",
+        "starved": "Starved",
+        "ready": "Ready",
+        "active": "Active",
+        "blocked": "Blocked",
+        "faulted": "Faulted",
+        "maintenance": "Maintenance",
+        "e-stopped": "E-stopped"
+      },
+      "stationTitle": "{state}. Over the window: active {active}, blocked {blocked}, starved or waiting {starved}, down {down}; {done} done, {scrap} scrapped. Simulated.",
+      "stationNote": "{queue} waiting · OEE {oee}",
+      "location": "{location}: {count} of {capacity}",
+      "order": "Order {order}: {done} of {qty}",
+      "live": "As it runs",
+      "playedAt": "Played back at {time}",
+      "playback": "A moment of the run to show",
+      "editThere": "To change the plant, open this file with Simulation"
+    },
+    "savePhysics": "احفظ هذا الإعداد في الملف",
+    "savePhysicsHint": "الفيزياء مفعّلة لك وحدك. احفظها في الملف ليُفتح الملف بها."
+  },
+  "featureTree": {
+    "datumPlanesLabel": "المستويات المرجعية",
+    "newSketchOnTitle": "رسم جديد على {name}",
+    "datumBadge": "مرجع",
+    "featuresLabel": "الميزات",
+    "sketchEditTitle": "{name} — انقر نقرًا مزدوجًا للتحرير",
+    "suppressTitle": "كبت",
+    "unsuppressTitle": "إلغاء الكبت",
+    "codeBadge": "شيفرة",
+    "hostCodeLastResult": "Last result",
+    "hostCodeLastResultTitle": "{source} runs on a local host (the desktop app, or commandagi daemon). This page has none, so it shows the last result the folder holds: it was not run with the values shown here.",
+    "moveUpTitle": "نقل لأعلى",
+    "moveDownTitle": "نقل لأسفل",
+    "deleteFeatureTitle": "حذف",
+    "dynamicsLabel": "الديناميكا",
+    "toggleFamilyTitle": "{enabled, select, true {تعطيل} other {تفعيل}} عائلة {family}",
+    "armaturesLabel": "الهياكل العظمية",
+    "armatureTitle": "{name} — {count, plural, one {# عظمة} other {# عظمات}}",
+    "boneTitle": "العظمة {name}",
+    "deleteArmatureTitle": "حذف الهيكل العظمي",
+    "annotationsLabel": "التعليقات التوضيحية",
+    "showAnnotationTitle": "إظهار",
+    "hideAnnotationTitle": "إخفاء",
+    "deleteAnnotationTitle": "حذف",
+    "moveUpPinnedTitle": "لا يمكن النقل فوق الميزة التي يُثبَّت عليها هذا الرسم",
+    "deleteFeaturePinnedTitle": "حذف — الرسوم المثبتة على هذه الميزة ({count}) ستبقى معلقة",
+    "curveStartPlane": "مستوى البداية لـ {name}"
+  },
+  "threeDTimeline": {
+    "defaultBodyName": "الجسم {number}",
+    "channels": {
+      "px": "الموضع س",
+      "py": "الموضع ص",
+      "pz": "الموضع ع",
+      "rx": "الدوران س",
+      "ry": "الدوران ص",
+      "rz": "الدوران ع",
+      "scale": "المقياس",
+      "value": "القيمة"
+    },
+    "keyBody": "مفتاح الجسم",
+    "keyBodyTooltip": "إضافة إطار مفتاحي للجسم المحدد عند مؤشر التشغيل",
+    "selectBodyFirst": "حدّد جسمًا في وضع الكائنات أولًا",
+    "track": "المسار",
+    "bodyTransform": "تحويل الجسم",
+    "allBodiesAdded": "أُضيفت كل الأجسام",
+    "parameter": "المعامل",
+    "allParametersAdded": "أُضيفت كل المعاملات",
+    "noParameters": "لا توجد معاملات",
+    "bone": "العظمة",
+    "allBonesAdded": "أُضيفت كل العظام",
+    "emptySubmenu": "لا يوجد شيء هنا بعد.",
+    "previewRefused": "رُفضت المعاينة عند {time} ث",
+    "previewRefusedDetail": "{reason} يعرض النموذج التصميم الأصلي حتى يصل مؤشر التشغيل إلى وقت تُعاينه فيه العينات بشكل سليم."
+  },
+  "viewCube": {
+    "stageTitle": "اسحب للدوران · انقر وجهًا للمحاذاة",
+    "viewsButton": "العروض",
+    "viewNames": {
+      "top": "أعلى",
+      "bottom": "أسفل",
+      "front": "أمام",
+      "back": "خلف",
+      "left": "يسار",
+      "right": "يمين",
+      "iso": "متساوي القياس"
+    },
+    "fit": "ملاءمة",
+    "fitSelection": "ملاءمة التحديد",
+    "saveView": "حفظ العرض الحالي…",
+    "viewName": "العرض {number}",
+    "applyViewTitle": "تطبيق العرض",
+    "deleteViewTitle": "حذف العرض",
+    "exploded": "منفصل",
+    "animate": "تحريك",
+    "animateTitle": "تحريك العرض المنفصل",
+    "stopTitle": "إيقاف تحريك الانفصال"
+  },
+  "rigPanel": {
+    "title": "الهيكل · الرسوم المتحركة الهيكلية",
+    "noArmatureHint": "الهيكل العظمي هو تسلسل عظام يشوّه شبكة مرتبطة به (التغليف بالمزج الخطي). اربط شبكة محددة تلقائيًا بنقرة واحدة، أو ابنِ هيكلًا عظمة تلو الأخرى أدناه.",
+    "autoRigButton": {
+      "label": "✳ ربط تلقائي للشبكة المحددة",
+      "title": "بناء سلسلة عظام على المحور الأطول لهذه الشبكة وربطها (أوزان تلقائية)"
+    },
+    "selectMeshHint": "حدّد جسم شبكة لربطه تلقائيًا بنقرة واحدة.",
+    "boneCount": "{count, plural, one {# عظمة} other {# عظمات}}",
+    "deleteArmatureTitle": "حذف الهيكل العظمي",
+    "newArmatureButton": "هيكل عظمي جديد",
+    "bonesHeading": "العظام — {name}",
+    "noBones": "لا توجد عظام بعد.",
+    "rootOption": "(الجذر)",
+    "parentBoneTitle": "العظمة الأم",
+    "deleteBoneTitle": "حذف العظمة",
+    "addBoneButton": "إضافة عظمة",
+    "skinHeading": "التغليف",
+    "unbindButton": "فك ربط الشبكة المحددة",
+    "bindButton": {
+      "label": "ربط الشبكة المحددة (أوزان تلقائية)",
+      "enabledTitle": "ربط تلقائي حسب المسافة إلى غلاف العظام",
+      "disabledTitle": "حدّد شبكة أو جسمًا مُقسّمًا أولًا"
+    },
+    "skinnedCount": "{count, plural, one {# شبكة مغلفة بهذا الهيكل} other {# شبكة مغلفة بهذا الهيكل}}",
+    "poseHeading": "الوضعية",
+    "poseToggle": {
+      "enter": "الدخول إلى وضع الوضعية",
+      "exit": "الخروج من وضع الوضعية"
+    },
+    "keyPoseButton": {
+      "label": "تسجيل الوضعية كإطار مفتاحي",
+      "title": "تسجيل الوضعية الحالية كإطار مفتاحي عند t={time} ث"
+    },
+    "resetPoseButton": "إعادة ضبط الوضعية",
+    "personRigHint": "A person's rig is its joints: pose a bone and each turns only as far as its joint allows. Key pose writes the pose into the file.",
+    "poseHint": "في وضع الوضعية، انقر عظمة في المنظر ثم أدرها بالأداة. امسح الخط الزمني للرسوم المتحركة، ثم اضغط “تسجيل الوضعية” لإنشاء إطار مفتاحي.",
+    "dynamicsHeading": "الديناميكا",
+    "ragdollToggle": {
+      "simulate": "محاكاة (دمية متهاوية)",
+      "stop": "إيقاف الدمية المتهاوية"
+    },
+    "ragdollHint": "تعامل الدمية المتهاوية كل عظمة كجسم صلب مرتبط بمفاصل كروية، وتسقط تحت محرك الديناميكا الحي، ثم تغلّف الشبكة من العظام المحاكاة. معاينة خفيفة (بلا حدود للمفاصل أو المحركات أو التصادم الذاتي)."
+  },
+  "optimizePanel": {
+    "title": "التحسين",
+    "hint": "اضبط المعاملات لبلوغ أهداف محددة (الحجم، الكتلة، المقاس…).",
+    "setupButton": "إعداد التحسين",
+    "objectivesLabel": "الأهداف",
+    "noObjectivesHint": "لا توجد أهداف — أضف ما يجب أن تحققه القطعة.",
+    "objKinds": {
+      "volume": "الحجم (مم³)",
+      "mass": "الكتلة (غ)",
+      "bboxX": "البعد الحدّي س (مم)",
+      "bboxY": "البعد الحدّي ص (مم)",
+      "bboxZ": "البعد الحدّي ع (مم)",
+      "surfaceArea": "مساحة السطح (مم²)",
+      "expr": "تعبير"
+    },
+    "exprPlaceholder": "مثال: volume / bboxZ",
+    "targetValueTitle": "القيمة المستهدفة",
+    "weightTitle": "الوزن",
+    "removeTitle": "إزالة",
+    "addObjectiveButton": "+ هدف",
+    "parametersLabel": "المعاملات",
+    "noParamsHint": "لا توجد معاملات قابلة للضبط — اختر حقول الميزات لضبطها.",
+    "featurePlaceholder": "ميزة…",
+    "fieldPlaceholder": "حقل…",
+    "minPlaceholder": "الأدنى",
+    "maxPlaceholder": "الأقصى",
+    "addParameterButton": "+ معامل",
+    "autoLabel": "تلقائي",
+    "autoTitle": "إعادة التحسين عند تغيّر أي ميزة مُدخلة",
+    "runButton": "تحسين الآن",
+    "resultLabel": "النتيجة",
+    "resultConverged": "تقارب ✓",
+    "resultEvals": "{count, plural, one {# تقييم} other {# تقييمًا}}",
+    "runningButton": "جارٍ التحسين…",
+    "cancelButton": "إلغاء"
+  },
+  "viewBar": {
+    "grid": "الشبكة",
+    "edges": "الحواف",
+    "orthographic": "Orthographic",
+    "shading": "Shading",
+    "field": "Field",
+    "falloff": "Falloff",
+    "legend": "Scale",
+    "background": "Background",
+    "sectionPlane": "Plane",
+    "sectionPosition": "Offset {value} mm",
+    "shadeModeTitle": "وضع تظليل السطح",
+    "shadeModes": {
+      "material": {
+        "label": "مادة",
+        "hint": "تظليل مادي قائم على الفيزياء"
+      },
+      "flat": {
+        "label": "مسطح",
+        "hint": "تظليل مطفأ بأوجه مسطحة (بلا انعكاسات)"
+      },
+      "wireframe": {
+        "label": "سلكي",
+        "hint": "أسلاك فقط"
+      },
+      "field": {
+        "label": "حقل",
+        "hint": "تلوين السطح بحقل حراري أو كهرومغناطيسي تحليلي"
+      },
+      "density": {
+        "label": "الكثافة",
+        "hint": "تلوين كل جسم حسب كثافة مادته"
+      }
+    },
+    "fieldTitle": "حقل تحليلي (تصوير، وليس حلًا بالعناصر المحدودة)",
+    "fieldKinds": {
+      "thermalRadial": "حراري (شعاعي)",
+      "emiPoint": "تداخل كهرومغناطيسي (مصدر نقطي)",
+      "gradientZ": "تدرّج ع",
+      "gradientX": "تدرّج س",
+      "gradientY": "تدرّج ص"
+    },
+    "falloffTitle": "التلاشي {value} مم",
+    "legendTitle": "من البارد إلى الساخن (من البنفسجي إلى الأحمر)",
+    "sourceFromFace": "المصدر من الوجه",
+    "sourceFromFaceTitle": "ضبط مصدر الحقل على مركز الوجه المحدد",
+    "centerReset": "المركز ✕",
+    "centerResetTitle": "إعادة ضبط مصدر الحقل إلى مركز النموذج",
+    "orthoTitle": "متعامد / منظوري",
+    "backgroundTitle": "خلفية المشهد",
+    "bgPresets": {
+      "none": "بلا",
+      "studio": "استوديو",
+      "natural": "طبيعي",
+      "home": "منزل",
+      "store": "متجر",
+      "warehouse": "مستودع",
+      "factory": "مصنع",
+      "space": "فضاء",
+      "grid": "شبكة"
+    },
+    "customImage": "صورة مخصصة",
+    "uploadImage": "رفع صورة…",
+    "gizmos": {
+      "translate": "نقل",
+      "rotate": "تدوير",
+      "scale": "تحجيم"
+    },
+    "gizmoTitle": "أداة التحكم: {label}",
+    "snap": "محاذاة",
+    "snapTitle": "محاذاة أداة التحكم إلى شبكة {size} مم / 15° (Alt+سحب = نسخ)",
+    "curveSnapTitle": "محاذاة مقابض المنحنى إلى شبكة {size} مم",
+    "sectionTitle": "عرض المقطع",
+    "section": "مقطع",
+    "facePlaneClear": "مستوى الوجه ✕",
+    "facePlaneClearTitle": "استخدام وجه كمستوى مقطع (مسح)",
+    "fromFace": "من وجه",
+    "fromFaceTitle": "مقطع بالنسبة إلى الوجه المحدد",
+    "flip": "قلب",
+    "flipTitle": "قلب الجانب",
+    "sketches": "الرسوم",
+    "sketchesTitle": "إظهار الرسوم فوق النموذج"
+  },
+  "threeDScene": {
+    "loading": "جارٍ تحميل ثلاثي الأبعاد…",
+    "unresolvedLinkedModels": "{count, plural, one {نموذج مرتبط واحد غير محلول} other {# نماذج مرتبطة غير محلولة}}"
+  },
+  "checksPanel": {
+    "title": "الفحوصات",
+    "declaredNone": "لا يعلن هذا التصميم عن أي فحوص. يحدد عنصر <check> في شيفرته ما يجب أن يجتازه؛ ثم تُشغَّل الفحوص بعد كل تعديل.",
+    "addInterference": "إضافة فحص تداخل",
+    "noService": "خدمة التصميم ثلاثي الأبعاد غير متاحة هنا، لذلك لم تُشغَّل الفحوص",
+    "running": "جارٍ الفحص…",
+    "notRun": "لم تُشغَّل الفحوص: {reason}",
+    "show": "إظهار في المنظر",
+    "hide": "إخفاء من المنظر",
+    "summary": "أخطاء: {errors}، تحذيرات: {warnings}، مقبولة أو مسموح بها: {accepted}",
+    "rollupCost": "تكلفة الوحدة عند {quantity}: {total}",
+    "rollupUnpriced": "{count, plural, one {# جزء بلا سعر} other {# أجزاء بلا سعر}}",
+    "rollupLead": "أطول مدة توريد: {days} يومًا ({line})",
+    "rollupLeadUnknown": "مدة التوريد غير معروفة",
+    "rollupPending": "{count, plural, one {# تصميم يحدد عنصرًا} other {# تصميمات تحدد عناصر}} يُسعَّر بواسطة commandagi check",
+    "status": {
+      "passed": "نجح",
+      "warned": "تحذيرات",
+      "failed": "فشل",
+      "skipped": "لم يُشغَّل"
+    },
+    "severity": {
+      "error": "خطأ",
+      "warning": "تحذير",
+      "info": "ملاحظة"
+    },
+    "acceptRefused": "قبول {id} مرفوض: {reason}",
+    "acceptedBy": "مقبول من {id}",
+    "permittedBy": "مسموح به بواسطة {id}",
+    "at": "في {world}، ضمن إطاره الخاص {local}",
+    "accept": "قبول…",
+    "reason": "لماذا هذا صحيح عمدًا",
+    "acceptConfirm": "قبول",
+    "cancel": "إلغاء",
+    "passed": "نجحت كل الفحوص المعلنة.",
+    "addToleranceCheck": "إضافة فحص سماحيات",
+    "addCheck": "إضافة الفحص",
+    "kinds": {
+      "tolerances": "كل السماحيات والقراءات الإحداثية",
+      "fit": "ملاءمة (ثقب وعمود)",
+      "stackup": "سلسلة أبعاد (سلسلة من المقاسات)",
+      "interference": "تداخل",
+      "clearance": "خلوص",
+      "holes": "ثقوب فارغة",
+      "fasteners": "مثبتات",
+      "edges": "حواف حادة",
+      "symmetry": "تماثل",
+      "printability": "قابلية الطباعة",
+      "mill": "التفريز",
+      "sourcing": "التوريد",
+      "process": "كيفية التصنيع",
+      "assembly": "التجميع",
+      "inspection": "الفحص",
+      "compliance": "الامتثال",
+      "shipping": "الشحن",
+      "lifecycle": "دورة الحياة",
+      "chemicals": "مواد كيميائية للعملية",
+      "cost": "التكلفة"
+    },
+    "hole": "الثقب",
+    "shaft": "العمود",
+    "intent": "الملاءمة المقصودة",
+    "intents": {
+      "clearance": "خلوص",
+      "transition": "انتقالية",
+      "interference": "تداخل"
+    },
+    "chain": "السلسلة",
+    "chainTitle": "حدود مثل +depth -width -0.5*bore، كل منها بُعد في المستند: {sizes}",
+    "limitMin": "على الأقل (مم)",
+    "limitMax": "على الأكثر (مم)",
+    "method": "يُقيَّم بواسطة",
+    "methods": {
+      "worstCase": "أسوأ حالة",
+      "rss": "RSS",
+      "monteCarlo": "مونت كارلو"
+    },
+    "fitResult": "ملاءمة {fit} من نوع {kind}: الخلوص من {min} إلى {max} مم (المقصود: {intent})",
+    "stackNominal": "البُعد الإغلاقي عند الاسمي: {nominal} مم",
+    "stackWorstCase": "أسوأ حالة: من {min} إلى {max} مم",
+    "stackRss": "RSS: من {min} إلى {max} مم",
+    "stackMonteCarlo": "مونت كارلو ({samples} عينة، ±3σ): من {min} إلى {max} مم؛ {outside}% خارج الحد",
+    "contributor": "المقاس",
+    "sensitivity": "الحساسية",
+    "size": "الاسمي والسماحية",
+    "worstShare": "من أسوأ حالة",
+    "rssShare": "من RSS",
+    "kind": "نوع الفحص",
+    "removeCheck": "إزالة الفحص {id}",
+    "declared": {
+      "params": {
+        "minVolume": "أصغر حجم مشترك (مم³)",
+        "min": "أصغر خلوص",
+        "maxRadius": "أكبر نصف قطر لثقب",
+        "angle": "حادّ من (بالدرجات)",
+        "breakWidth": "كسر أضيق من",
+        "plane": "مستوى المرآة",
+        "tolerance": "السماحية",
+        "severity": "الشدة",
+        "bodies": "الأجسام"
+      },
+      "options": {
+        "device": "تعريف الجهاز",
+        "tools": "أقطار الأدوات"
+      },
+      "values": {
+        "severity": {
+          "error": "خطأ",
+          "warning": "تحذير"
+        },
+        "plane": {
+          "yz": "YZ",
+          "xz": "XZ",
+          "xy": "XY"
+        }
+      }
+    },
+    "addDeclaredCheck": "إضافة فحص"
+  },
+  "changesPanel": {
+    "title": "التغييرات",
+    "noHost": "لا يحتوي درايف هذا الملف على مضيف لمقارنة إصداراته. افتح الملف من مجلد على هذا الحاسوب.",
+    "since": "ما تفعله التعديلات منذ {version}، آخر إيداع للملف.",
+    "comparing": "جارٍ مقارنة النسختين…",
+    "notCompared": "لم تُقارن: {reason}",
+    "same": "لا تغيير منذ آخر إيداع.",
+    "massDelta": "الكتلة {delta} غ",
+    "facesMoved": "{count, plural, one {وجه واحد نُقل} other {# وجهًا نُقل}}",
+    "costDelta": "التكلفة {delta} {currency}",
+    "parameter": "المعامل {name}: من {from} إلى {to} {unit}",
+    "featureAdded": "أُضيفت الميزة {name} ({type})",
+    "featureRemoved": "أُزيلت الميزة {name} ({type})",
+    "bodyAdded": "أُضيف الجسم {name}: {volume} mm³",
+    "bodyRemoved": "أُزيل الجسم {name}: {volume} mm³",
+    "mass": "الكتلة {from} → {to} g ({delta} g)",
+    "volume": "الحجم {from} → {to} mm³ ({delta})",
+    "size": "المقاس {from} → {to} mm",
+    "faces": "الأوجه: {moved} منقولة، {reshaped} معاد تشكيلها، {added} مضافة، {removed} محذوفة",
+    "faceMoved": "الوجه {index} نُقل {offset} mm على طول متجهه العمودي",
+    "faceTurned": "الوجه {index} من {feature} دار {angle}°",
+    "legend": "في المنظر: الأوجه المنقولة زرقاء، والأوجه المعاد تشكيلها فيروزية، والأوجه المستديرة بنفسجية، والأوجه المضافة خضراء. النقاط الحمراء هي مواضع الأوجه المحذوفة."
+  },
+  "measurePanel": {
+    "title": "القياس",
+    "kernelNotReady": "النواة غير جاهزة.",
+    "notExact": "تظهر القياسات عند انتهاء بناء هذا التغيير.",
+    "modelSectionTitle": "النموذج",
+    "rows": {
+      "bodies": "الأجسام",
+      "totalVolume": "الحجم الكلي",
+      "totalArea": "المساحة الكلية",
+      "totalMass": "الكتلة الكلية",
+      "centerOfMass": "مركز الكتلة",
+      "volume": "الحجم",
+      "material": "المادة",
+      "mass": "الكتلة",
+      "surfaceArea": "مساحة السطح",
+      "boundingBox": "الصندوق المحيط",
+      "bboxDiagonal": "قطر الصندوق المحيط",
+      "bboxMin": "أدنى نقطة للصندوق المحيط",
+      "bboxMax": "أقصى نقطة للصندوق المحيط",
+      "distance": "المسافة",
+      "angle": "الزاوية",
+      "minClearance": "أدنى خلوص",
+      "faceAngle": "زاوية الوجه"
+    },
+    "hints": {
+      "measureHint": "خصائص الكتلة للجسم المحدد. اختر وجهين أو حافتين للمسافة والزاوية.",
+      "selectBody": "حدد جسمًا لرؤية خصائص كتلته.",
+      "oneEntitySelected": "تم تحديد عنصر واحد. اختر عنصرًا آخر.",
+      "noEntitiesSelected": "لم تُحدَّد أي أوجه أو حواف.",
+      "noInterference": "لم يُكتشف أي تداخل."
+    },
+    "interference": {
+      "sectionTitle": "التداخل",
+      "checkButton": "فحص التداخل ({count, plural, one {جسم واحد} two {جسمان} few {# أجسام} many {# جسمًا} other {# جسم}})",
+      "bodyFallback": "الجسم {number}"
+    }
+  },
+  "materialsPanel": {
+    "title": "المواد",
+    "noBodiesHint": "لا توجد أجسام بعد.",
+    "defaultBodyName": "الجسم {number}",
+    "fields": {
+      "body": "الجسم",
+      "color": "اللون",
+      "metalness": "المعدنية",
+      "roughness": "الخشونة",
+      "envIntensity": "شدة البيئة"
+    },
+    "presets": {
+      "aluminum": "ألومنيوم",
+      "steel": "فولاذ",
+      "plastic": "بلاستيك",
+      "brass": "نحاس أصفر",
+      "copper": "نحاس",
+      "chrome": "كروم",
+      "rubber": "مطاط",
+      "custom": "مخصص"
+    },
+    "electrical": {
+      "title": "كهربائي",
+      "conductivity": "الموصلية",
+      "thickness": "السماكة النهائية",
+      "dielectric": "ثابت العزل εr",
+      "hint": "يُصرَّح به على الموصل، ولا يُفترض أبدًا."
+    }
+  },
+  "placementEditor": {
+    "title": "الوضع",
+    "placedTitle": "النقل في {file}",
+    "posLabel": "الموضع",
+    "rotLabel": "الدوران°",
+    "scaleLabel": "المقياس",
+    "resetTitle": "إعادة ضبط الوضع",
+    "resetButton": "إعادة ضبط"
+  },
+  "importModal": {
+    "title": "استيراد",
+    "unsupported": {
+      "cantImport": "لا يمكن استيراد <strong>.{ext}</strong> مباشرةً.",
+      "defaultMessage": "لم يحتوِ هذا الملف على هندسة يستطيع تطبيق التصميم ثلاثي الأبعاد قراءتها. صدّره بصيغة STEP أو OBJ أو GLB مستقلة بذاتها، ثم حاول مرة أخرى."
+    },
+    "sections": {
+      "file": "الملف",
+      "name": "الاسم",
+      "importAs": "الاستيراد كـ"
+    },
+    "brepHint": "B-rep دقيق · {format}، يُستورد كجسم صلب.",
+    "meshHint": "شبكة · {verts} رؤوس · {tris} مثلثات · {size} mm",
+    "meshBody": {
+      "label": "جسم شبكي",
+      "hint": "سطح مثلثي للطلاء والنحت والتصدير."
+    },
+    "pointCloud": {
+      "label": "{recommended, select, true {سحابة نقاط (موصى بها)} other {سحابة نقاط}}",
+      "hint": "الرؤوس فقط. المصدر يحتوي على {pointsCandidate, select, true {لا أوجه} other {أوجه، ويمكنك إسقاطها}}."
+    },
+    "defaultBrepName": "استيراد {format}",
+    "defaultPointCloudName": "سحابة نقاط",
+    "defaultMeshName": "شبكة مستوردة",
+    "close": "إغلاق",
+    "cancel": "إلغاء",
+    "importButton": "استيراد",
+    "nativeHint": "رسم بياني أصلي قابل للتحرير · {count} عقدة مصدر ومُعدِّل."
+  },
+  "threeDSummary": {
+    "readError": "تعذّرت قراءة الجزء",
+    "loadingLabel": "جارٍ تحميل الجزء…",
+    "featureCount": "{count, plural, one {ميزة واحدة} two {ميزتان} few {# ميزات} many {# ميزة} other {# ميزة}}",
+    "timelineLabel": "الخط الزمني",
+    "noFeaturesLabel": "لا توجد ميزات.",
+    "suppressedBadge": "مكبوتة",
+    "errorBadge": "خطأ",
+    "parametersLabel": "المعاملات",
+    "featureTypes": {
+      "sketch": "رسم تخطيطي",
+      "extrude": "بثق",
+      "revolve": "دوران",
+      "sweep": "تمرير",
+      "loft": "تجسير",
+      "fillet": "تدوير",
+      "chamfer": "شطف",
+      "shell": "تجويف",
+      "hole": "ثقب",
+      "pattern": "نمط",
+      "mirror": "انعكاس",
+      "boolean": "عملية منطقية",
+      "draft": "ميلان"
+    }
+  },
+  "rightPanel": {
+    "launchSection": {
+      "title": "المحاكاة",
+      "launchButton": "تشغيل المحاكاة…",
+      "secondsLabel": "Seconds to simulate",
+      "commandsLabel": "Commands (one JSON object per line)",
+      "commandsPlaceholder": "For example {example}",
+      "commandProblems": "Commands not read: {problems}"
+    },
+    "replaySection": {
+      "title": "Replay a run",
+      "runLabel": "Run of this design",
+      "pickRun": "Pick a run to replay",
+      "noRuns": "No run of this design yet",
+      "refresh": "List the runs again",
+      "clear": "Stop the replay",
+      "frameLabel": "Frame of the run",
+      "frameAt": "Frame {frame} of {frames} · {seconds} s",
+      "unmapped": "{count} bodies of the run are not in this design: {ids}",
+      "missing": "{count} bodies have no mesh here: {ids}",
+      "jointsRefused": "The jointed bodies stand where their own frames put them: {reason}",
+      "jointAtRad": "Joint {joint}: {value} rad",
+      "jointAtMm": "Joint {joint}: {value} mm",
+      "noFrames": "This run recorded no simulation frames.",
+      "flightsHere": "Flights in this place",
+      "scenesHere": "Runs of the scenes placed here",
+      "worldRuns": "Runs of the world this models"
+    },
+    "trackReplaySection": {
+      "title": "Replay recorded tracks",
+      "recordingLabel": "Recorded track stream",
+      "pickRecording": "Pick a recording to replay",
+      "noRecordings": "No recorded track stream beside this document",
+      "recordingRow": "{name} · {kind}, {tracks} tracks",
+      "kinds": {
+        "aircraft": "Aircraft",
+        "vessel": "Vessels",
+        "satellite": "Satellites",
+        "vehicle": "Ground vehicles"
+      },
+      "refresh": "List the recordings again",
+      "clear": "Return the tracks to real time",
+      "at": "Drawn at {time}",
+      "span": "Recorded {start} to {end}",
+      "timeBar": "The time bar scrubs, plays and pauses this replay.",
+      "noTimeBar": "This page has no time bar: the replay stays at the instant it was given."
+    },
+    "rideSection": {
+      "title": "Ride",
+      "subjectLabel": "What the camera rides",
+      "pickSubject": "Pick a track or a unit to ride",
+      "noSubjects": "Nothing to ride is drawn here yet",
+      "row": "{name} · {timing}",
+      "kinds": {
+        "aircraft": "Aircraft",
+        "vessel": "Vessels",
+        "satellite": "Satellites",
+        "vehicle": "Ground vehicles",
+        "body": "Units and bodies of this document"
+      },
+      "timings": {
+        "live": "Live",
+        "recorded": "Recorded",
+        "simulated": "Simulated",
+        "document": "in this document"
+      },
+      "viewLabel": "How the camera rides it",
+      "views": {
+        "chase": "Chase: behind and above it",
+        "cockpit": "Cockpit: at it, looking where it points",
+        "orbit": "Orbit: circling it (drag to move round it)"
+      },
+      "ride": "Ride it",
+      "stop": "Stop riding",
+      "refresh": "List what is drawn again",
+      "now": "Riding {target} · {view}"
+    }
+  },
+  "scenePanel": {
+    "sectionTitle": "المشهد",
+    "createDrawingButton": "إنشاء رسم",
+    "exportSceneButton": "تصدير المشهد",
+    "noBodiesHint": "لا توجد أجسام بعد."
+  },
+  "backdropPanel": {
+    "title": "الخلفية",
+    "hint": "مشهد ثلاثي الأبعاد حول النموذج. يدور مع الكاميرا. الانعكاسات لا تتغير.",
+    "presets": {
+      "none": "بلا",
+      "studio": "استوديو",
+      "natural": "طبيعي",
+      "home": "منزل",
+      "store": "متجر",
+      "warehouse": "مستودع",
+      "factory": "مصنع",
+      "space": "فضاء",
+      "grid": "شبكة"
+    }
+  },
+  "modeBanner": {
+    "cancelTitle": "إلغاء (Esc)",
+    "done": "تم"
+  },
+  "sketchPlanePrompt": {
+    "title": "اختر مستوى أو وجهًا"
+  },
+  "layers": {
+    "label": "الأجسام",
+    "groups": "المجموعات",
+    "grid": "الشبكة",
+    "edges": "الحواف",
+    "section": "المقطع العرضي",
+    "sectionHint": "اقطع المشهد بمستوى تسحبه في منطقة العرض."
+  },
+  "sketchPinPrompt": {
+    "title": "انقر على النموذج للتثبيت عليه",
+    "kindLabel": "ما يُثبَّت عليه",
+    "anchorLabel": "أي نقطة منه",
+    "cancel": "إلغاء التثبيت",
+    "kinds": {
+      "vertex": {
+        "label": "رأس",
+        "hint": "ثبّت على ركن من النموذج"
+      },
+      "edge": {
+        "label": "حافة",
+        "hint": "ثبّت على نقطة من امتداد الحافة المسطح"
+      },
+      "face": {
+        "label": "وجه",
+        "hint": "ثبّت على نقطة من امتداد الوجه المسطح"
+      },
+      "body": {
+        "label": "جسم",
+        "hint": "ثبّت على نقطة من امتداد الجسم الصلب كله المسطح"
+      }
+    },
+    "anchors": {
+      "vertex": "رأس",
+      "centroid": "مركز الثقل",
+      "center": "المركز",
+      "minU": "الحافة اليسرى",
+      "maxU": "الحافة اليمنى",
+      "minV": "الحافة السفلية",
+      "maxV": "الحافة العلوية",
+      "minU_minV": "أسفل اليسار",
+      "maxU_minV": "أسفل اليمين",
+      "minU_maxV": "أعلى اليسار",
+      "maxU_maxV": "أعلى اليمين"
+    }
+  },
+  "derivedOverlayPanel": {
+    "title": "الطبقات المشتقة",
+    "empty": "لم يُشتق شيء من هذا التصميم بعد.",
+    "stale": "قديمة",
+    "marks": "{count} علامات",
+    "neverSaved": "تُحسب الطبقات المشتقة من التصميم ولا تُحفظ معه أبدًا. عند إعادة فتح هذا المستند لا تظهر أي طبقة حتى تُعاد حسابها.",
+    "trust": {
+      "trusted": "موثوقة",
+      "degraded": "متدهورة",
+      "unreliable": "غير موثوقة"
+    },
+    "moved": {
+      "added": "أُضيفت ميزة",
+      "removed": "حُذفت ميزة",
+      "changed": "تغيّرت ميزة",
+      "planes": "تحرّك مستوى مرجعي",
+      "parameters": "تغيّر معامل مرتبط",
+      "document": "تغيّرت إعدادات البيئة أو الديناميكا أو الجسم"
+    },
+    "dismiss": "تجاهل"
+  },
+  "sceneConstraints": {
+    "title": "قيود المشهد",
+    "scope": "قيّد رؤوس الشبكة المؤلَّفة وحوافها ومثلثاتها، وعناصر الرسم التخطيطي، والمستويات المرجعية، أو نقاط مرساة المسار المستوي كله. اختر مصدرًا وهدفًا، ثم اختر الإحداثيات التي يجوز للحلّال تغييرها. لا تُدعم معرّفات B-rep المولَّدة وهندسة الأجزاء المرتبطة. يطبّق الحل تعديلًا واحدًا قابلًا للتراجع، ويحفظه الزر حفظ.",
+    "invalid": "مرجع المشهد غير صالح",
+    "unsatisfied": "تعذّر استيفاء جميع العلاقات. حُفظ المصدر كما هو.",
+    "refused": "رفض الحلّال هذا المصدر. لم يُطبَّق أي تعديل.",
+    "failed": "فشل حل المشهد",
+    "targetA": "الهدف A",
+    "targetB": "الهدف B",
+    "relation": "العلاقة",
+    "value": "المسافة (mm) أو الزاوية (درجات)",
+    "tolerance": "التسامح المطلق",
+    "addRelation": "إضافة علاقة",
+    "variables": "الإحداثيات التي يجوز للحلّال تغييرها",
+    "feature": "الميزة المصدر",
+    "field": "الإحداثي",
+    "selectFeature": "اختر المصدر",
+    "selectField": "اختر الإحداثي",
+    "minimum": "الحد الأدنى",
+    "maximum": "الحد الأقصى",
+    "addVariable": "إضافة إحداثي",
+    "remove": "حذف",
+    "residual": "الخطأ المطلق الحالي",
+    "solve": "حل المشهد",
+    "solving": "جارٍ الحل…",
+    "cancel": "إلغاء",
+    "unavailable": "يتطلب حل المشهد مستندًا أصليًا مدعومًا بالسحابة وخدمة حوسبة ثلاثية الأبعاد متاحة.",
+    "selectTarget": "اختر الهدف",
+    "relations": {
+      "distance": "المسافة",
+      "coincident": "التطابق",
+      "parallel": "التوازي (الاتجاه نفسه)",
+      "perpendicular": "التعامد",
+      "angle": "الزاوية",
+      "pointOnPlane": "نقطة على مستوى"
+    },
+    "targets": {
+      "vertex": "رأس المصدر",
+      "edge": "حافة المصدر",
+      "face": "مثلث المصدر",
+      "point": "نقطة الرسم التخطيطي",
+      "line": "خط الرسم التخطيطي",
+      "plane": "المستوى المرجعي",
+      "midpoint": "نقطة منتصف المسار كله",
+      "edgeLeft": "الحافة اليسرى للمسار كله",
+      "edgeRight": "الحافة اليمنى للمسار كله"
+    }
+  },
+  "sketchView2D": {
+    "title": "{name} · 2D",
+    "fit": "ملاءمة للعرض",
+    "zoomIn": "تكبير",
+    "zoomOut": "تصغير",
+    "export": "تصدير الرسم التخطيطي",
+    "close": "إغلاق العرض ثنائي الأبعاد",
+    "canvasLabel": "رسم تخطيطي، {segments, plural, one {قطعة واحدة} two {قطعتان} few {# قطع} many {# قطعة} other {# قطعة}}",
+    "empty": "لم يُرسم شيء في هذا الرسم التخطيطي بعد.",
+    "dropped": "{count, plural, one {عنصر واحد لم يُرسم} two {عنصران لم يُرسما} few {# عناصر لم تُرسم} many {# عنصرًا لم يُرسم} other {# عنصر لم يُرسم}}"
+  },
+  "operations": {
+    "extrude": {
+      "label": "بثق",
+      "description": "يبثق مناطق الرسم التخطيطي إلى مجسم صلب.",
+      "params": {
+        "profile": "المقطع",
+        "distance": "المسافة",
+        "symmetric": "متماثل",
+        "reverse": "عكس الاتجاه",
+        "distance2": "المسافة 2",
+        "draftAngle": "زاوية الميلان",
+        "through": "عبر الكل",
+        "upToFace": "حتى الوجه",
+        "operation": "العملية",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "revolve": {
+      "label": "دوران",
+      "description": "يدير مناطق الرسم التخطيطي حول محور ليصنع مجسمًا صلبًا.",
+      "params": {
+        "profile": "المقطع",
+        "axis": "المحور",
+        "angle": "الزاوية",
+        "reverse": "عكس الاتجاه",
+        "operation": "العملية",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "sweep": {
+      "label": "تمرير",
+      "description": "يمرّر مقطع رسم تخطيطي على امتداد مسار رسم تخطيطي أو منحنى في الفضاء.",
+      "params": {
+        "profile": "المقطع",
+        "path": "المسار",
+        "frame": "الإطار",
+        "up": "اتجاه الأعلى",
+        "guide": "منحنى التوجيه",
+        "twist": "الالتواء",
+        "operation": "العملية",
+        "surface": "Surface (no inside)"
+      },
+      "values": {
+        "frame": {
+          "minimal": "أدنى",
+          "frenet": "فرينيه",
+          "up": "أعلى ثابت",
+          "guide": "منحنى التوجيه"
+        }
+      }
+    },
+    "curve": {
+      "label": "منحنى",
+      "description": "منحنى في الفضاء يتبعه التمرير: منحنى سلس عبر نقاط، أو خط متعدد بانحناءات، أو حلزون.",
+      "params": {
+        "kind": "النوع",
+        "points": "النقاط",
+        "startTangent": "مماس البداية",
+        "endTangent": "مماس النهاية",
+        "tangents": "المماسات الداخلية",
+        "tangentScale": "مقياس المماس",
+        "closed": "مغلق",
+        "bendRadius": "نصف قطر الانحناء",
+        "origin": "الأصل",
+        "axis": "المحور",
+        "radius": "نصف القطر",
+        "pitch": "الخطوة",
+        "turns": "اللفات",
+        "rightHanded": "يميني",
+        "start": "اتجاه البداية",
+        "xAxis": "محور x لمستوى البداية"
+      },
+      "values": {
+        "kind": {
+          "spline": "منحنى سلس",
+          "polyline": "خط متعدد",
+          "helix": "حلزون"
+        }
+      },
+      "items": {
+        "tangents": {
+          "at": "النقطة",
+          "direction": "الاتجاه"
+        }
+      }
+    },
+    "rod": {
+      "label": "قضيب",
+      "description": "سلك أو طرف توصيل أو خيط أو شعرة أو كابل مسطح: قضيب مرن له مقطعه ومادته، وطرفاه مثبتان في منافذ أو على أجسام، وتحاكيه عائلة القضبان.",
+      "params": {
+        "points": "النقاط",
+        "strands": "الخيوط",
+        "material": "المادة",
+        "section": "المقطع",
+        "from": "من",
+        "to": "إلى",
+        "length": "الطول",
+        "slack": "الارتخاء",
+        "up": "اتجاه العرض",
+        "segment": "المسافة بين العقد",
+        "file": "ملف الخيوط",
+        "pins": "نقاط التثبيت",
+        "guides": "خيوط إرشادية"
+      },
+      "items": {
+        "from": {
+          "port": "المنفذ",
+          "body": "الجسم",
+          "hold": "التثبيت"
+        },
+        "to": {
+          "port": "المنفذ",
+          "body": "الجسم",
+          "hold": "التثبيت"
+        },
+        "pins": {
+          "strand": "خيط",
+          "along": "على طول",
+          "at": "عند"
+        }
+      }
+    },
+    "loft": {
+      "label": "تجسير",
+      "description": "ينشئ مجسمًا صلبًا عبر مقطعين أو أكثر من مقاطع الرسم التخطيطي.",
+      "params": {
+        "profiles": "المقاطع",
+        "ruled": "مستقيم الأضلاع",
+        "closed": "مغلق",
+        "operation": "العملية",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "fillet": {
+      "label": "تدوير الحواف",
+      "description": "يدوّر الحواف المحددة.",
+      "params": {
+        "edges": "الحواف",
+        "radius": "نصف القطر",
+        "radius2": "نصف القطر النهائي"
+      }
+    },
+    "chamfer": {
+      "label": "شطف",
+      "description": "يشطف الحواف المحددة.",
+      "params": {
+        "edges": "الحواف",
+        "distance": "المسافة",
+        "distance2": "المسافة 2"
+      }
+    },
+    "shell": {
+      "label": "تجويف",
+      "description": "يفرّغ الجسم ويفتح الأوجه المحددة.",
+      "params": {
+        "faces": "الأوجه",
+        "thickness": "السماكة",
+        "outward": "نحو الخارج"
+      }
+    },
+    "box": {
+      "label": "صندوق",
+      "description": "يضيف صندوقًا.",
+      "params": {
+        "center": "المركز",
+        "size": "الحجم",
+        "operation": "العملية"
+      }
+    },
+    "import": {
+      "label": "استيراد",
+      "description": "يضمّن مجسمًا صلبًا بصيغة STEP أو IGES في الجزء."
+    },
+    "externalPart": {
+      "label": "جزء مرتبط",
+      "description": "يضع جزءًا من ملف آخر في هذا الجزء، مرتبطًا به: يظهر هنا أي تعديل يُجرى على ذلك الملف."
+    },
+    "cylinder": {
+      "label": "أسطوانة",
+      "description": "يضيف أسطوانة.",
+      "params": {
+        "center": "المركز",
+        "axis": "المحور",
+        "radius": "نصف القطر",
+        "height": "الارتفاع",
+        "operation": "العملية"
+      }
+    },
+    "sphere": {
+      "label": "كرة",
+      "description": "يضيف كرة.",
+      "params": {
+        "center": "المركز",
+        "radius": "نصف القطر",
+        "operation": "العملية"
+      }
+    },
+    "cone": {
+      "label": "مخروط",
+      "description": "يضيف مخروطًا أو مخروطًا مبتور القمة.",
+      "params": {
+        "center": "المركز",
+        "axis": "المحور",
+        "radius1": "نصف القطر القاعدي",
+        "radius2": "نصف القطر النهائي",
+        "height": "الارتفاع",
+        "operation": "العملية"
+      }
+    },
+    "makeHuman": {
+      "label": "جسم بشري",
+      "description": "يضيف جسمًا من MakeHuman يُشكَّل بمنزلقات الماكرو.",
+      "params": {
+        "gender": "الجنس",
+        "age": "العمر",
+        "muscle": "العضلات",
+        "weight": "الوزن",
+        "height": "الطول",
+        "proportions": "النسب",
+        "cupsize": "مقاس الكأس",
+        "firmness": "الصلابة",
+        "african": "أفريقي",
+        "asian": "آسيوي",
+        "caucasian": "قوقازي",
+        "subdivision": "التقسيم"
+      }
+    },
+    "linearPattern": {
+      "label": "نمط خطي",
+      "description": "ينسخ أجسام ميزة على طول اتجاه أو اتجاهين.",
+      "params": {
+        "seedFeature": "الميزة",
+        "direction": "الاتجاه",
+        "spacing": "التباعد",
+        "count": "العدد",
+        "direction2": "الاتجاه 2",
+        "spacing2": "التباعد 2",
+        "count2": "العدد 2",
+        "operation": "Operation"
+      }
+    },
+    "circularPattern": {
+      "label": "نمط دائري",
+      "description": "ينسخ أجسام ميزة حول محور.",
+      "params": {
+        "seedFeature": "الميزة",
+        "axis": "المحور",
+        "count": "العدد",
+        "angle": "الزاوية",
+        "operation": "Operation"
+      }
+    },
+    "pathPattern": {
+      "label": "نمط على مسار",
+      "description": "ينسخ أجسام ميزة على امتداد مسار رسم تخطيطي.",
+      "params": {
+        "seedFeature": "الميزة",
+        "path": "المسار",
+        "count": "العدد",
+        "alignToPath": "المحاذاة مع المسار",
+        "operation": "Operation"
+      }
+    },
+    "mirror": {
+      "label": "انعكاس",
+      "description": "يعكس أجسام ميزة، أو كل الأجسام، عبر مستوى.",
+      "params": {
+        "seedFeature": "الميزة",
+        "plane": "المستوى",
+        "keepOriginal": "الإبقاء على الأصل"
+      }
+    },
+    "datumPlane": {
+      "label": "مستوى مرجعي",
+      "description": "يضيف مستوى على إزاحة من مستوى آخر.",
+      "params": {
+        "base": "الأساس",
+        "offset": "الإزاحة",
+        "angle": "الزاوية",
+        "method": "Placed by",
+        "base2": "Second plane",
+        "edge": "Edge",
+        "edge2": "Second edge",
+        "axis": "Axis",
+        "point": "Point",
+        "point2": "Second point",
+        "point3": "Third point",
+        "face": "Face",
+        "along": "Along the edge"
+      }
+    },
+    "draft": {
+      "label": "ميلان",
+      "description": "يُميل الأوجه المحددة.",
+      "params": {
+        "faces": "الأوجه",
+        "angle": "الزاوية",
+        "pullDirection": "اتجاه السحب"
+      }
+    },
+    "hole": {
+      "label": "ثقب",
+      "description": "يحفر ثقبًا في الوجه المحدد.",
+      "params": {
+        "face": "الوجه",
+        "positions": "المواضع",
+        "sketch": "رسم المواضع",
+        "diameter": "القطر",
+        "through": "عبر الكل",
+        "depth": "العمق",
+        "style": "النمط",
+        "headDiameter": "قطر الرأس",
+        "headDepth": "عمق الرأس",
+        "size": "المقاس القياسي",
+        "tolerance": "التسامح",
+        "spare": "احتياطي (يُترك فارغًا)",
+        "thread": "اللولب",
+        "threadDepth": "Thread depth",
+        "threadKind": "نوع اللولب"
+      },
+      "items": {
+        "tolerance": {
+          "upper": "الانحراف العلوي",
+          "lower": "الانحراف السفلي",
+          "class": "فئة التسامح",
+          "basic": "بُعد أساسي"
+        }
+      },
+      "values": {
+        "threadKind": {
+          "cosmetic": "Cosmetic",
+          "modeled": "Modelled"
+        }
+      }
+    },
+    "transform": {
+      "label": "نقل الميزة",
+      "description": "ينقل أجسام ميزة ويديرها.",
+      "params": {
+        "seedFeature": "الميزة",
+        "translate": "النقل",
+        "rotateAxis": "محور الدوران",
+        "rotateAngle": "زاوية الدوران"
+      }
+    },
+    "sheetMetal": {
+      "label": "Sheet metal rules",
+      "description": "The sheet's thickness, bend radius, K-factor and bend relief, which every sheet-metal feature of the part uses.",
+      "params": {
+        "thickness": "Thickness",
+        "bendRadius": "Bend radius",
+        "kFactor": "K-factor",
+        "relief": "Relief",
+        "reliefWidth": "Relief width",
+        "reliefDepth": "Relief depth",
+        "cornerRelief": "Corner relief",
+        "cornerReliefSize": "Corner relief size",
+        "gaugeTable": "Gauge table",
+        "gauge": "Gauge",
+        "gauges": "Custom gauges"
+      },
+      "items": {
+        "gauges": {
+          "gauge": "Gauge",
+          "thickness": "Thickness",
+          "bendRadius": "Bend radius",
+          "kFactor": "K-factor"
+        }
+      }
+    },
+    "sheetCorner": {
+      "label": "Corner relief",
+      "description": "Sets the relief where two flanges' bends meet at one corner.",
+      "params": {
+        "flanges": "Flanges",
+        "relief": "Relief",
+        "size": "Size"
+      }
+    },
+    "sheetConvert": {
+      "label": "Convert to sheet metal",
+      "description": "Makes a thin-walled part sheet metal: its walls become flanges on the base wall picked.",
+      "params": {
+        "face": "Base face",
+        "bendRadius": "Bend radius"
+      }
+    },
+    "sheetBase": {
+      "label": "Base flange",
+      "description": "Makes a closed sketch profile into a sheet as thick as the rules say.",
+      "params": {
+        "profile": "Profile",
+        "thickness": "Thickness",
+        "reverse": "Reverse"
+      }
+    },
+    "sheetFlange": {
+      "label": "شفة",
+      "description": "يثني جدارًا من الصفيح المعدني لأعلى من الحافة المحددة.",
+      "params": {
+        "edge": "الحافة",
+        "length": "الطول",
+        "angle": "الزاوية",
+        "thickness": "السماكة",
+        "bendRadius": "نصف قطر الثني",
+        "position": "Bend position",
+        "startOffset": "Start offset",
+        "endOffset": "End offset"
+      }
+    },
+    "sheetHem": {
+      "label": "Hem",
+      "description": "Folds the sheet's edge right back on itself.",
+      "params": {
+        "edge": "Edge",
+        "length": "Length",
+        "gap": "Gap",
+        "thickness": "Thickness"
+      }
+    },
+    "sheetFold": {
+      "label": "Fold",
+      "description": "Bends a flat sheet along a line sketched on it.",
+      "params": {
+        "sketch": "Sketch",
+        "line": "Line",
+        "angle": "Angle",
+        "bendRadius": "Bend radius",
+        "flip": "Flip side",
+        "reverse": "Reverse"
+      }
+    },
+    "sheetForm": {
+      "label": "Bead or louvre",
+      "description": "Presses a bead or a louvre into a flat sheet along a line sketched on it.",
+      "params": {
+        "kind": "Kind",
+        "sketch": "Sketch",
+        "line": "Line",
+        "width": "Width",
+        "depth": "Depth",
+        "thickness": "Thickness",
+        "reverse": "Reverse",
+        "flip": "Flip side"
+      }
+    },
+    "unfold": {
+      "label": "النمط المسطح",
+      "description": "يفرد حواف الصفيحة المعدنية إلى نمط مسطح.",
+      "params": {
+        "kFactor": "معامل K",
+        "bends": "Bends"
+      }
+    },
+    "sheetRefold": {
+      "label": "Refold",
+      "description": "Bends again what an unfold flattened, with what was cut across it.",
+      "params": {
+        "unfold": "Unfold"
+      }
+    },
+    "frameMember": {
+      "label": "Frame member",
+      "description": "Sweeps a structural section along the lines of a sketch, one member per line, trimmed where two meet.",
+      "params": {
+        "sketch": "Sketch",
+        "segments": "Lines",
+        "section": "Section",
+        "size": "Size",
+        "corner": "Corners",
+        "rotate": "Rotate",
+        "joint": "Joints"
+      }
+    },
+    "endCap": {
+      "label": "End cap",
+      "description": "Closes the open end of a frame member with a plate.",
+      "params": {
+        "face": "End face",
+        "thickness": "Thickness",
+        "inside": "Inside the tube",
+        "member": "Member",
+        "segment": "Line",
+        "end": "End"
+      },
+      "values": {
+        "end": {
+          "start": "Start",
+          "end": "End",
+          "both": "Both"
+        }
+      }
+    },
+    "wrapText": {
+      "label": "لف",
+      "description": "يلف قالبًا ثنائي الأبعاد حول وجه أسطواني، بارز أو محفور.",
+      "params": {
+        "depth": "العمق",
+        "mode": "الوضع"
+      },
+      "values": {
+        "mode": {
+          "emboss": "بروز",
+          "engrave": "نقش"
+        }
+      }
+    },
+    "deleteFace": {
+      "label": "حذف الوجه",
+      "description": "يزيل الأوجه المختارة ويُصلح الجسم.",
+      "params": {
+        "faces": "الأوجه"
+      }
+    },
+    "fullRound": {
+      "label": "تقويس كامل",
+      "description": "يستبدل الوجه الشريطي المختار بمزج كروي متدحرج.",
+      "params": {
+        "face": "الوجه"
+      }
+    },
+    "dome": {
+      "label": "قبة",
+      "description": "يحدّب الوجه المختار.",
+      "params": {
+        "face": "الوجه",
+        "height": "الارتفاع",
+        "rings": "النعومة"
+      }
+    },
+    "copyBody": {
+      "label": "نسخ الجسم",
+      "description": "ينسخ جسمًا، مُزاحًا ومُدارًا.",
+      "params": {
+        "bodyId": "الجسم",
+        "translate": "النقل",
+        "rotateAxis": "محور الدوران",
+        "rotateAngle": "زاوية الدوران",
+        "count": "العدد"
+      }
+    },
+    "thread": {
+      "label": "لولبة",
+      "description": "يقطع أو يرفع لولبة على الوجه الأسطواني المختار.",
+      "params": {
+        "face": "الوجه",
+        "pitch": "الخطوة",
+        "length": "الطول",
+        "depth": "العمق",
+        "internal": "داخلي",
+        "rightHanded": "يمين الاتجاه"
+      }
+    },
+    "coil": {
+      "label": "لفيفة",
+      "description": "يمرر مقطعًا من الرسم على شكل حلزوني حول محور.",
+      "params": {
+        "profile": "المقطع",
+        "axis": "المحور",
+        "pitch": "الخطوة",
+        "turns": "عدد اللفات",
+        "rightHanded": "يمين الاتجاه",
+        "operation": "العملية"
+      }
+    },
+    "combine": {
+      "label": "دمج",
+      "description": "يضم كل الأجسام أو يطرحها أو يتقاطع معها.",
+      "params": {
+        "operation": "العملية"
+      },
+      "values": {
+        "operation": {
+          "union": "اتحاد",
+          "subtract": "طرح",
+          "intersect": "تقاطع"
+        }
+      }
+    },
+    "offsetFaces": {
+      "label": "إزاحة الأوجه",
+      "description": "يدفع الأوجه المختارة أو يسحبها على طول أعمدتها.",
+      "params": {
+        "faces": "الأوجه",
+        "distance": "المسافة"
+      }
+    },
+    "thicken": {
+      "label": "تسميك",
+      "description": "يزيد (+) أو يقلل (−) كل جسم بالتساوي.",
+      "params": {
+        "distance": "المسافة",
+        "bodies": "Surfaces",
+        "symmetric": "Both sides"
+      }
+    },
+    "split": {
+      "label": "تقسيم",
+      "description": "يقطع الأجسام إلى قطع بمستوى.",
+      "params": {
+        "plane": "المستوى"
+      }
+    },
+    "scale": {
+      "label": "تحجيم",
+      "description": "يحجم كل الأجسام بالتساوي حول نقطة.",
+      "params": {
+        "factor": "المعامل",
+        "center": "المركز"
+      }
+    },
+    "rib": {
+      "label": "ضلع تقوية",
+      "description": "يصنع جدارًا بسماكة محددة على طول سلسلة الرسم.",
+      "params": {
+        "sketch": "الرسم",
+        "thickness": "السماكة",
+        "depth": "العمق",
+        "bothSides": "الجانبان",
+        "operation": "العملية"
+      }
+    },
+    "sketch": {
+      "label": "رسم",
+      "description": "يضيف رسمًا ثنائي الأبعاد على مستوى أو وجه: نقاط وقطاعات وقيود."
+    },
+    "code": {
+      "label": "قطعة برمجية",
+      "description": "يضيف القطعة التي يعلنها ملف برمجي (TS أو JS أو Python أو Rust، مع SDK من CommandAGI)."
+    },
+    "subdivBody": {
+      "label": "جسم تقسيم السطح",
+      "description": "يضيف جسم تقسيم سطح Catmull-Clark من شبكة تحكم."
+    },
+    "meshBody": {
+      "label": "جسم شبكي",
+      "description": "يضيف جسمًا من شبكة مثلثات."
+    },
+    "meshModifier": {
+      "label": "مُعدِّل الشبكة",
+      "description": "يعدّل شبكة أخرى: إزاحة أو تنعيم أو تقسيم أو تصليب أو تقليص غلاف.",
+      "params": {
+        "distance": "المسافة (mm)",
+        "normalWeighting": "ترجيح الأعمدة",
+        "thickness": "السماكة (mm)",
+        "levels": "مستويات التقسيم",
+        "limitSurface": "الإسقاط على سطح الحد",
+        "iterations": "التكرارات",
+        "factor": "المعامل",
+        "preserveBoundary": "الحفاظ على الحد",
+        "offset": "الإزاحة (mm)"
+      },
+      "values": {
+        "normalWeighting": {
+          "area": "مساحة المثلث",
+          "angle": "زاوية زاوية المضلع"
+        }
+      }
+    },
+    "generate": {
+      "label": "توليد",
+      "description": "نموذج توليدي كخطوة من خطوات القطعة؛ تصبح نتيجته ميزة مستقلة."
+    },
+    "pointCloud": {
+      "label": "سحابة نقاط",
+      "description": "يضيف سحابة نقاط."
+    },
+    "gaussianSplat": {
+      "label": "رذاذ غاوسي",
+      "description": "يضيف حجمًا من رذاذات غاوسية."
+    },
+    "molecule": {
+      "label": "جزيء",
+      "description": "يضيف ذرات وروابط."
+    },
+    "skeleton": {
+      "label": "هيكل شجري",
+      "description": "يضيف شجرة من العقد ذات أنصاف أقطار (خلية عصبية، أو وعاء دموي)."
+    },
+    "volume": {
+      "label": "حجم",
+      "description": "يضيف حجمًا من البكسلات الحجمية (CT وMRI والمجهر)."
+    },
+    "graph": {
+      "label": "رسم بياني",
+      "description": "يضيف عقدًا عند مواضع ثلاثية الأبعاد ترتبط بحواف."
+    },
+    "pcbTrace": {
+      "label": "مسار",
+      "description": "يضيف مسارًا نحاسيًا على طول نقاط من رسم.",
+      "params": {
+        "rule": "قاعدة التوجيه",
+        "bias": "انحياز الزوايا",
+        "width": "العرض (mm)"
+      }
+    },
+    "generateVia": {
+      "label": "ثقب توصيل",
+      "description": "يضيف ثقوب توصيل مطلية عبر الطبقات النحاسية.",
+      "params": {
+        "drillMm": "المثقاب (mm)",
+        "padDiameterMm": "قطر الوسادة Ø (mm)"
+      }
+    },
+    "platedHole": {
+      "label": "ثقب مطلي",
+      "description": "يضيف ثقوبًا مطلية عابرة مع وسادات.",
+      "params": {
+        "drillMm": "المثقاب (mm)",
+        "padDiameterMm": "قطر الوسادة Ø (mm)"
+      }
+    },
+    "copperPour": {
+      "label": "تعبئة نحاسية",
+      "description": "يملأ منطقة مغلقة من طبقة نحاسية."
+    },
+    "embossText": {
+      "label": "بروز",
+      "description": "يرفع نصًا من الوجه المختار، أو يحفره فيه.",
+      "params": {
+        "face": "الوجه",
+        "text": "النص",
+        "size": "الحجم",
+        "depth": "العمق",
+        "mode": "الوضع",
+        "wrap": "اللف حول الوجه"
+      },
+      "values": {
+        "mode": {
+          "emboss": "بروز",
+          "engrave": "نقش"
+        }
+      }
+    },
+    "filletAllEdges": {
+      "label": "تقويس كل الحواف",
+      "description": "يقوس كل حافة في كل جسم.",
+      "params": {
+        "radius": "نصف القطر"
+      }
+    },
+    "chamferAllEdges": {
+      "label": "شطف كل الحواف",
+      "description": "يشطف كل حافة في كل جسم.",
+      "params": {
+        "distance": "المسافة"
+      }
+    },
+    "sketchOffset": {
+      "label": "إزاحة",
+      "description": "يضيف نسخة من هندسة الرسم المحددة على مسافة منها.",
+      "params": {
+        "entities": "Geometry",
+        "distance": "المسافة"
+      }
+    },
+    "sketchMove": {
+      "label": "نقل",
+      "description": "ينقل هندسة الرسم المحددة، أو نسخة منها.",
+      "params": {
+        "entities": "Geometry",
+        "across": "أفقيًا",
+        "up": "عموديًا",
+        "copy": "نسخ"
+      }
+    },
+    "sketchPattern": {
+      "label": "نمط",
+      "description": "ينسخ هندسة الرسم المحددة في صفوف وأعمدة.",
+      "params": {
+        "entities": "Geometry",
+        "across": "التباعد الأفقي",
+        "up": "التباعد العمودي",
+        "columns": "الأعمدة",
+        "rows": "الصفوف"
+      }
+    },
+    "sketchCircularPattern": {
+      "label": "نمط دائري",
+      "description": "ينسخ هندسة الرسم المحددة حول مركز.",
+      "params": {
+        "entities": "Geometry",
+        "centerX": "المركز س",
+        "centerY": "المركز ص",
+        "count": "النسخ",
+        "sweep": "زاوية المسح"
+      }
+    },
+    "sketchText": {
+      "label": "نص",
+      "description": "يضيف مخططات حروف نص إلى الرسم.",
+      "params": {
+        "text": "النص",
+        "size": "الحجم",
+        "font": "Typeface",
+        "x": "Start X",
+        "y": "Start Y",
+        "angle": "Angle"
+      }
+    },
+    "sketchScale": {
+      "label": "Scale",
+      "description": "Scales the selected sketch geometry about a point, or a copy of it; the dimensions within it scale too.",
+      "params": {
+        "entities": "Geometry",
+        "factor": "Factor",
+        "centerX": "Centre X",
+        "centerY": "Centre Y",
+        "copy": "Copy"
+      }
+    },
+    "sketchEquation": {
+      "label": "Equation curve",
+      "description": "Adds a curve drawn by x(t) and y(t) over a range of t.",
+      "params": {
+        "id": "Curve",
+        "x": "x(t)",
+        "y": "y(t)",
+        "from": "t from",
+        "to": "t to",
+        "points": "Points"
+      }
+    },
+    "sketchInsertDrawing": {
+      "label": "Insert drawing",
+      "description": "Reads a DXF or SVG drawing into the sketch, at its size in its units."
+    },
+    "saveView": {
+      "label": "حفظ العرض",
+      "description": "يحفظ كاميرا باسم داخل المستند: قائمة العروض تطبّقه.",
+      "params": {
+        "name": "الاسم",
+        "camera": "الكاميرا",
+        "ride": "Ride"
+      },
+      "items": {
+        "ride": {
+          "target": "Rides",
+          "view": "View"
+        }
+      }
+    },
+    "datumAxis": {
+      "label": "Datum axis",
+      "description": "Adds a construction axis: a round face's axis, at right angles to a face, where two planes meet, through two points, or along an edge.",
+      "params": {
+        "method": "Placed by",
+        "face": "Face",
+        "edge": "Edge",
+        "plane": "First plane",
+        "plane2": "Second plane",
+        "point": "Point",
+        "point2": "Second point"
+      }
+    },
+    "datumPoint": {
+      "label": "Datum point",
+      "description": "Adds a construction point: at a corner, where an edge meets a plane, where three planes meet, or at a circle's or a sphere's centre.",
+      "params": {
+        "method": "Placed by",
+        "point": "Point",
+        "edge": "Edge",
+        "face": "Sphere",
+        "plane": "First plane",
+        "plane2": "Second plane",
+        "plane3": "Third plane"
+      }
+    },
+    "trimSurface": {
+      "label": "Trim",
+      "description": "Cuts a surface by a plane and keeps one side.",
+      "params": {
+        "body": "Surface",
+        "tool": "Cutting plane",
+        "keepFront": "Keep the side the plane faces",
+        "toolBody": "Cutting surface"
+      }
+    },
+    "untrimSurface": {
+      "label": "Untrim",
+      "description": "Fills the openings cut into a surface's faces.",
+      "params": {
+        "body": "Surface",
+        "edges": "Openings (an edge of each)"
+      }
+    },
+    "extendSurface": {
+      "label": "Extend",
+      "description": "Grows a surface past its open edges.",
+      "params": {
+        "edges": "Open edges",
+        "distance": "Distance"
+      }
+    },
+    "stitch": {
+      "label": "Stitch",
+      "description": "Joins surfaces that share their edges into one body; a solid when they close a volume.",
+      "params": {
+        "bodies": "Surfaces",
+        "tolerance": "Gap tolerance"
+      }
+    },
+    "offsetSurface": {
+      "label": "Offset surface",
+      "description": "Makes a surface at a distance from a surface, along its normal.",
+      "params": {
+        "body": "Surface",
+        "distance": "Distance"
+      }
+    },
+    "replaceFace": {
+      "label": "Replace face",
+      "description": "Replaces a face of a solid by a surface: the faces next to it are continued to the surface.",
+      "params": {
+        "face": "Face",
+        "surface": "Surface"
+      }
+    }
+  },
+  "values": {
+    "RideView": {
+      "chase": "Chase",
+      "cockpit": "Cockpit",
+      "orbit": "Orbit"
+    },
+    "BooleanMode": {
+      "new": "جسم جديد",
+      "add": "إضافة",
+      "cut": "قطع",
+      "intersect": "تقاطع"
+    },
+    "HoleStyle": {
+      "simple": "بسيط",
+      "counterbore": "تجويف غائر",
+      "countersink": "تجويف مخروطي",
+      "tapped": "Tapped"
+    },
+    "RoutingRule": {
+      "45": "45°",
+      "90": "90° (مانهاتن)",
+      "any": "أي زاوية"
+    },
+    "RouteBias": {
+      "x-first": "على طول u أولًا",
+      "y-first": "على طول v أولًا"
+    },
+    "ManufacturingProcess": {
+      "cnc-milling": "فرز CNC",
+      "cnc-turning": "خراطة CNC",
+      "laser-cutting": "قطع بالليزر",
+      "waterjet-cutting": "قطع بالماء عالي الضغط",
+      "sheet-metal-bending": "ثني الصفائح المعدنية",
+      "extrusion": "بثق",
+      "casting": "صب",
+      "injection-moulding": "حقن قالب",
+      "fdm-printing": "طباعة FDM",
+      "sla-printing": "طباعة SLA",
+      "sls-printing": "طباعة SLS",
+      "mjf-printing": "طباعة MJF",
+      "welding": "لحام",
+      "grinding": "تجليخ",
+      "manual": "صنع يدويًا",
+      "purchased": "مشترى",
+      "other": "أخرى",
+      "glass-working": "تشغيل الزجاج",
+      "saw-cutting": "القطع بالمنشار",
+      "reference": "للمرجع فقط"
+    },
+    "RodHold": {
+      "solder": "لحام",
+      "crimp": "كبس",
+      "insert": "إدخال",
+      "pin": "مسمار"
+    },
+    "QuantityUnit": {
+      "each": "قطعة",
+      "g": "g",
+      "kg": "kg",
+      "m": "m",
+      "mm": "mm",
+      "ml": "ml"
+    },
+    "CellChemistry": {
+      "alkaline": "قلوية",
+      "lithium": "ليثيوم (Li-FeS2)",
+      "nimh": "نيكل-هيدريد معدني",
+      "li-ion": "أيونات الليثيوم",
+      "li-polymer": "بوليمر الليثيوم",
+      "lifepo4": "فوسفات حديد الليثيوم"
+    },
+    "SheetRelief": {
+      "none": "None",
+      "rectangular": "Rectangular",
+      "obround": "Obround"
+    },
+    "SheetFormKind": {
+      "bead": "Bead",
+      "louvre": "Louvre"
+    },
+    "FlangePosition": {
+      "outside": "Bend outside",
+      "materialInside": "Material inside",
+      "materialOutside": "Material outside"
+    },
+    "FrameProfile": {
+      "squareTube": "Square tube",
+      "rectTube": "Rectangular tube",
+      "angle": "Angle",
+      "channel": "Channel",
+      "roundTube": "Round tube"
+    },
+    "FrameCorner": {
+      "miter": "Miter",
+      "butt": "Butt",
+      "none": "None"
+    },
+    "DatumPlaneMethod": {
+      "offset": "Offset or angle",
+      "midplane": "Midplane",
+      "twoEdges": "Two edges",
+      "axisPoint": "Axis and point",
+      "threePoints": "Three points",
+      "tangent": "Tangent",
+      "alongPath": "Along an edge",
+      "perpendicular": "Perpendicular"
+    },
+    "DatumAxisMethod": {
+      "cylinder": "Round face's axis",
+      "perpendicular": "Perpendicular to a face",
+      "twoPlanes": "Two planes",
+      "twoPoints": "Two points",
+      "edge": "Along an edge"
+    },
+    "DatumPointMethod": {
+      "vertex": "At a point",
+      "edgePlane": "Edge and plane",
+      "threePlanes": "Three planes",
+      "center": "Centre"
+    },
+    "CornerRelief": {
+      "none": "None",
+      "square": "Square",
+      "round": "Round",
+      "tear": "Tear"
+    },
+    "GaugeTable": {
+      "steel": "Steel",
+      "stainless": "Stainless steel",
+      "aluminium": "Aluminium",
+      "custom": "Custom"
+    },
+    "FrameJoint": {
+      "trim": "Trim to member",
+      "cope": "Cope",
+      "butt": "Butt",
+      "none": "None"
+    }
+  },
+  "tools": {
+    "sculpt": {
+      "label": "فرشاة النحت",
+      "options": {
+        "brush": "الفرشاة",
+        "radius": "نصف القطر",
+        "strength": "القوة",
+        "invert": "عكس"
+      },
+      "values": {
+        "brush": {
+          "grab": "قبض",
+          "draw": "رسم",
+          "smooth": "تنعيم",
+          "inflate": "نفخ",
+          "pinch": "قرص",
+          "flatten": "تسوية"
+        }
+      }
+    },
+    "paint": {
+      "label": "طلاء",
+      "options": {
+        "tool": "الأداة",
+        "color": "اللون",
+        "width": "العرض",
+        "fill": "التعبئة",
+        "text": "النص المراد وضعه"
+      },
+      "values": {
+        "tool": {
+          "move": "نقل / تدوير",
+          "brush": "فرشاة",
+          "line": "خط",
+          "rect": "مستطيل",
+          "ellipse": "بيضاوي",
+          "text": "نص",
+          "sticker": "ملصق",
+          "eraser": "محو"
+        }
+      }
+    },
+    "volume": {
+      "label": "حجم",
+      "options": {
+        "render": "العرض",
+        "iso": "العتبة"
+      },
+      "values": {
+        "render": {
+          "slices": "شرائح",
+          "iso": "سطح متساوي القيمة"
+        }
+      }
+    },
+    "sketch-polygon": {
+      "label": "مضلع",
+      "options": {
+        "sides": "الأضلاع",
+        "mode": "النوع"
+      },
+      "values": {
+        "mode": {
+          "inscribed": "محاط",
+          "circumscribed": "محيط",
+          "edge": "بالضلع"
+        }
+      }
+    },
+    "sketch-fillet": {
+      "label": "تقويس",
+      "options": {
+        "radius": "نصف القطر"
+      }
+    },
+    "sketch-chamfer": {
+      "label": "شطف",
+      "options": {
+        "mode": "Kind",
+        "distance": "المسافة",
+        "distance2": "المسافة 2",
+        "angle": "Angle"
+      },
+      "values": {
+        "mode": {
+          "equal": "Equal distance",
+          "twoDistances": "Two distances",
+          "distanceAngle": "Distance and angle"
+        }
+      }
+    },
+    "sketch-select": {
+      "label": "تحديد"
+    },
+    "sketch-line": {
+      "label": "خط"
+    },
+    "sketch-rectangle": {
+      "label": "مستطيل",
+      "options": {
+        "mode": "النوع"
+      },
+      "values": {
+        "mode": {
+          "corner": "نقطتان",
+          "center": "المركز",
+          "threePoint": "3 نقاط"
+        }
+      }
+    },
+    "sketch-circle": {
+      "label": "دائرة",
+      "options": {
+        "mode": "النوع"
+      },
+      "values": {
+        "mode": {
+          "center": "المركز",
+          "twoPoint": "نقطتان",
+          "threePoint": "3 نقاط",
+          "twoTangent": "2-tangent",
+          "threeTangent": "3-tangent"
+        }
+      }
+    },
+    "sketch-arc": {
+      "label": "قوس (مركز)",
+      "options": {
+        "mode": "النوع"
+      },
+      "values": {
+        "mode": {
+          "center": "المركز",
+          "tangent": "مماس"
+        }
+      }
+    },
+    "sketch-arc3": {
+      "label": "قوس بثلاث نقاط"
+    },
+    "sketch-ellipse": {
+      "label": "بيضاوي",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "full": "Ellipse",
+          "arc": "Elliptical arc"
+        }
+      }
+    },
+    "sketch-slot": {
+      "label": "فتحة",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "centerToCenter": "Centre to centre",
+          "overall": "Overall",
+          "centerPoint": "Centre point",
+          "threePointArc": "3-point arc",
+          "centerPointArc": "Centre-point arc"
+        }
+      }
+    },
+    "sketch-conic": {
+      "label": "Conic",
+      "options": {
+        "rho": "Rho"
+      }
+    },
+    "sketch-break": {
+      "label": "Break"
+    },
+    "sketch-divide": {
+      "label": "Divide",
+      "options": {
+        "count": "Pieces"
+      }
+    },
+    "sketch-blend": {
+      "label": "Blend curve"
+    },
+    "sketch-spline": {
+      "label": "منحنى سبلاين",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "fit": "Fit points",
+          "controlPoints": "Control points"
+        }
+      }
+    },
+    "sketch-trim": {
+      "label": "قص"
+    },
+    "sketch-extend": {
+      "label": "مد"
+    },
+    "sketch-split": {
+      "label": "تقسيم"
+    },
+    "sketch-dimension": {
+      "label": "بُعد",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "smart": "Smart",
+          "ordinate": "Ordinate",
+          "angleToAxis": "Angle to axis",
+          "chamfer": "Chamfer"
+        }
+      }
+    },
+    "sketch-text": {
+      "label": "Text",
+      "options": {
+        "text": "Words",
+        "font": "Typeface",
+        "size": "Height",
+        "angle": "Angle"
+      },
+      "values": {
+        "font": {
+          "liberation-sans": "Liberation Sans",
+          "noto-serif": "Noto Serif",
+          "noto-sans-mono": "Noto Sans Mono"
+        }
+      }
+    }
+  },
+  "picks": {
+    "face": "اختر وجهًا…",
+    "edge": "اختر حافة…",
+    "corner": "اختر حافة أو وجهًا أو رأسًا…",
+    "view": "العرض الآن",
+    "profile": "Pick a sketch or a profile…",
+    "axis": "Pick an axis: a straight edge…",
+    "plane": "Pick a plane: a flat face…",
+    "sketch": "Pick a sketch…",
+    "sketchEntities": "Pick points and segments of the sketch…",
+    "path": "Pick a path: a sketch…",
+    "body": "Pick a body…",
+    "feature": "Pick the body of a feature…",
+    "twoFaces": "Pick two faces of two bodies…",
+    "point": "Pick a point: a corner, an edge or a face…"
+  },
+  "inspector": {
+    "params": {
+      "name": "الاسم",
+      "suppressed": "مكبوت"
+    }
+  },
+  "engineeringPanel": {
+    "title": "البيانات الهندسية",
+    "pickBody": "حدد جسمًا لتحديد ما هو مصنوع منه وكيف.",
+    "name": "اسم الجسم",
+    "material": "درجة المادة",
+    "noMaterial": "بلا درجة",
+    "materialRow": "الكثافة {density} g/cm³. المصدر: {source}",
+    "materialNotShipped": "{id} غير موجود في جدول المواد المرفق: يجب أن يحتويه جدول في هذا المجلد.",
+    "massDeclared": "الكتلة {grams} g (مُعلنة: {source})",
+    "massFromDensity": "الكتلة {grams} g (الحجم × كثافة الدرجة)",
+    "massUnknown": "لا كتلة: أعطِ درجة مادة أو كتلة موزونة.",
+    "params": {
+      "partNumber": "رقم القطعة",
+      "description": "الوصف",
+      "designation": "التسمية",
+      "process": "العملية",
+      "finish": "التشطيب",
+      "mass": "الكتلة الموزونة",
+      "processName": "اسم العملية",
+      "manufacturer": "الشركة المصنعة",
+      "mpn": "رقم قطعة الشركة المصنعة",
+      "datasheet": "ورقة البيانات",
+      "suppliers": "الموردون",
+      "alternates": "مصادر بديلة",
+      "make": "طريقة التصنيع",
+      "inspection": "الفحص",
+      "compliance": "الامتثال",
+      "shipping": "الشحن",
+      "lifecycle": "دورة الحياة",
+      "chemical": "مادة كيميائية للعملية",
+      "envelope": "غلاف قطعة مشتراة",
+      "mountingHoles": "ثقوب التثبيت",
+      "need": "الحاجة لكل طلب",
+      "lead": "مخرج الكابل",
+      "view": "ما يُرى من الخارج",
+      "cells": "الخلايا التي يحملها",
+      "clear": "يمرر الضوء"
+    },
+    "items": {
+      "mass": {
+        "grams": "غرامات",
+        "source": "المصدر"
+      },
+      "suppliers": {
+        "name": "المورد",
+        "sku": "رقم قطعة المورد",
+        "url": "الصفحة",
+        "currency": "العملة",
+        "priceBreaks": "شرائح الأسعار",
+        "moq": "الحد الأدنى للطلب",
+        "orderMultiple": "مضاعف الطلب",
+        "pack": "ما تحويه الوحدة المبيعة",
+        "leadTimeDays": "مدة التوريد (أيام)",
+        "stock": "المخزون",
+        "source": "المصدر",
+        "date": "تاريخ القراءة",
+        "supplier": "ملف المورد",
+        "confidence": "درجة الثقة",
+        "dates": "تواريخ القراءة",
+        "incoming": "مخزون في الطريق",
+        "kind": "نوع العرض",
+        "leadTimeDaysHigh": "مدة التوريد، الحد الأعلى (أيام)",
+        "pool": "مخزون مشترك",
+        "preorder": "متاح للحجز المسبق",
+        "samplesDays": "أيام حتى العينات",
+        "service": "الخدمة",
+        "tooling": "تكلفة القوالب",
+        "via": "يُشترى عبر"
+      },
+      "priceBreaks": {
+        "quantity": "من الكمية",
+        "unitPrice": "سعر الوحدة",
+        "unitPriceHigh": "سعر الوحدة، الحد الأعلى"
+      },
+      "alternates": {
+        "manufacturer": "الشركة المصنعة",
+        "mpn": "رقم قطعة الشركة المصنعة",
+        "note": "ملاحظة",
+        "approved": "معتمد",
+        "datasheet": "ورقة البيانات",
+        "differences": "الفروق",
+        "suppliers": "الموردون"
+      },
+      "mountingHoles": {
+        "at": "الموضع",
+        "axis": "المحور",
+        "diameter": "القطر",
+        "depth": "العمق"
+      },
+      "make": {
+        "device": "الجهاز",
+        "shop": "الورشة",
+        "flow": "مسار العملية",
+        "parameters": "معاملات العملية",
+        "setupMinutes": "وقت الإعداد",
+        "cycleMinutes": "زمن الدورة",
+        "ratePerHour": "التكلفة بالساعة",
+        "ratePerHourHigh": "التكلفة بالساعة، الحد الأعلى",
+        "currency": "العملة",
+        "leadTimeDays": "مدة التوريد (أيام)",
+        "setups": "التثبيتات (محاور عمود الدوران)",
+        "stock": "الخامة المصنوع منها"
+      },
+      "inspection": {
+        "dimensions": "الأبعاد المطلوب فحصها",
+        "procedure": "الإجراء",
+        "acceptance": "معيار القبول",
+        "sampling": "أخذ العينات",
+        "electrical": "الاختبار الكهربائي",
+        "minutes": "وقت الفحص",
+        "ratePerHour": "التكلفة بالساعة",
+        "currency": "العملة"
+      },
+      "dimensions": {
+        "name": "الاسم",
+        "nominal": "القيمة الاسمية",
+        "plus": "التسامح الموجب",
+        "minus": "التسامح السالب",
+        "unit": "الوحدة",
+        "method": "يقاس بواسطة"
+      },
+      "compliance": {
+        "rohs": "RoHS",
+        "rohsExemption": "إعفاء RoHS",
+        "reach": "REACH",
+        "conflictMinerals": "معادن النزاع",
+        "eccn": "تصنيف التصدير (ECCN)",
+        "certifications": "الشهادات"
+      },
+      "shipping": {
+        "hsCode": "رمز النظام المنسق",
+        "origin": "بلد المنشأ",
+        "hazmat": "البضائع الخطرة",
+        "packaged": "الحجم والكتلة بعد التغليف",
+        "packaging": "التغليف"
+      },
+      "packaged": {
+        "size": "الحجم",
+        "grams": "غرامات"
+      },
+      "lifecycle": {
+        "status": "الحالة",
+        "lastTimeBuy": "آخر موعد للشراء",
+        "onHand": "المتوفر",
+        "reorderPoint": "نقطة إعادة الطلب",
+        "source": "المصدر",
+        "date": "تاريخ القراءة"
+      },
+      "chemical": {
+        "substance": "المادة",
+        "cas": "رقم CAS",
+        "hazard": "فئة الخطر",
+        "litres": "اللترات المتوفرة",
+        "kilograms": "الكيلوغرامات المتوفرة",
+        "containmentLitres": "احتواء الانسكاب",
+        "exhaust": "الشفط",
+        "exhaustFlow": "Exhaust flow",
+        "interlocks": "الأقفال البينية",
+        "sds": "صحيفة بيانات السلامة",
+        "shutoff": "قطع عند التسرب"
+      },
+      "stock": {
+        "name": "ما يُشترى",
+        "partNumber": "رقم القطعة",
+        "perPart": "الكمية لكل قطعة",
+        "unit": "الوحدة",
+        "suppliers": "من يبيعه"
+      },
+      "dates": {
+        "incoming": "تاريخ قراءة الوارد",
+        "leadTimeDays": "تاريخ قراءة مدة التوريد",
+        "preorder": "تاريخ قراءة الحجز المسبق",
+        "priceBreaks": "تاريخ قراءة شرائح الأسعار",
+        "stock": "تاريخ قراءة المخزون"
+      },
+      "incoming": {
+        "date": "تاريخ الوصول",
+        "quantity": "الكمية"
+      },
+      "need": {
+        "attrition": "معدل الفاقد",
+        "attritionMin": "أدنى فاقد",
+        "multiple": "مضاعف الطلب",
+        "spares": "قطع احتياطية لكل طلب"
+      },
+      "view": {
+        "at": "المنتصف",
+        "facing": "ينظر باتجاه",
+        "diameter": "قطر المساحة",
+        "size": "حجم المساحة",
+        "coneDeg": "نصف زاوية المخروط"
+      },
+      "cells": {
+        "count": "الخلايا على التوالي",
+        "chemistry": "الكيمياء",
+        "size": "حجم الخلية"
+      }
+    },
+    "values": {
+      "electrical": {
+        "none": "لا يوجد",
+        "flying-probe": "مسبار متحرك",
+        "fixture": "تجهيزة اختبار"
+      },
+      "unit": {
+        "mm": "مم",
+        "um": "ميكرومتر",
+        "nm": "نانومتر",
+        "deg": "°"
+      },
+      "rohs": {
+        "compliant": "متوافق",
+        "exempt": "معفى",
+        "non-compliant": "غير متوافق",
+        "unknown": "غير معروف"
+      },
+      "reach": {
+        "compliant": "متوافق",
+        "non-compliant": "غير متوافق",
+        "unknown": "غير معروف",
+        "svhc": "يحتوي على مادة SVHC"
+      },
+      "conflictMinerals": {
+        "none": "لا يوجد",
+        "unknown": "غير معروف",
+        "reported": "مُبلَّغ عنها"
+      },
+      "status": {
+        "active": "نشطة",
+        "nrnd": "غير موصى بها للتصاميم الجديدة",
+        "eol": "نهاية العمر",
+        "obsolete": "متقادمة"
+      },
+      "confidence": {
+        "firm": "مؤكد",
+        "indication": "تقديري"
+      },
+      "kind": {
+        "broker": "دفعة وسيط",
+        "listing": "عرض بيع",
+        "quote": "عرض سعر",
+        "stock": "مخزون"
+      }
+    },
+    "materialRowFrom": "الكثافة {density} g/cm³. المصدر: {source}. الجدول: {table}"
+  },
+  "fastenersPanel": {
+    "title": "وصلات التثبيت",
+    "none": "لا يضع هذا التصميم أي وصلات تثبيت.",
+    "clamps": "يشد {clamped} إلى {into}",
+    "remove": "إزالة",
+    "insert": "إدراج وصلة تثبيت…",
+    "screw": "برغي",
+    "thread": "لولبة",
+    "hole": "ثقب",
+    "picking": "انقر في العرض…",
+    "repick": "اختر مرة أخرى",
+    "pickHole": "اختر الثقب",
+    "at": "يستند عند {at}، والساق على طول {axis}",
+    "clamped": "يشد",
+    "pickClamped": "أضف قطعة مشدودة",
+    "receiver": "داخل",
+    "nutInstead": "الصامولة",
+    "pickReceiver": "اختر القطعة المستقبلة",
+    "nut": "صامولة",
+    "noNut": "بلا صامولة (مستقبِل ملولب)",
+    "washer": "حلقة تسطيح تحت الرأس",
+    "fit": "ملاءمة بخلوص",
+    "fits": {
+      "close": "محكم",
+      "normal": "عادي",
+      "loose": "واسع"
+    },
+    "length": "الطول (mm)",
+    "useSuggested": "استخدم {length} mm",
+    "clampDepth": "سماكة القطع المشدودة {depth} mm على طول البرغي.",
+    "needs": {
+      "hole": "اختر حافة فتحة الثقب التي يدخلها البرغي، من جهة الرأس.",
+      "receiver": "اختر القطعة التي يُربط فيها البرغي، أو اختر صامولة.",
+      "length": "أعطِ طول البرغي."
+    },
+    "checking": "جارٍ فحص المجموعة…",
+    "notRun": "لم يُجرَ فحص وصلات التثبيت: {reason}",
+    "passes": "{id} ينجح في فحص وصلات التثبيت.",
+    "insertConfirm": "إدراج",
+    "cancel": "إلغاء",
+    "noService": "خدمة تصميم ثلاثي الأبعاد غير متاحة هنا، لذلك لم يُجرَ فحص وصلات التثبيت",
+    "pickRim": "اختر الحافة الدائرية لثقب، أو الوجه المحيط به.",
+    "pickOneRim": "يحتوي هذا الوجه على أكثر من ثقب: اختر الحافة الدائرية للثقب الذي يدخله البرغي.",
+    "alreadyClamped": "{name} مشدود بالفعل.",
+    "receiverIsClamped": "{name} مشدود: القطعة المستقبلة قطعة أخرى.",
+    "standards": {
+      "iso-4762": "برغي رأس أسطواني داخلي سداسي ISO 4762",
+      "iso-4017": "برغي رأس سداسي ISO 4017",
+      "iso-4014": "مسمار رأس سداسي ISO 4014",
+      "iso-7380-1": "برغي رأس زري ISO 7380-1",
+      "iso-10642": "برغي رأس مخروطي ISO 10642",
+      "iso-4032": "صامولة سداسية ISO 4032",
+      "iso-4035": "صامولة سداسية رقيقة ISO 4035"
+    },
+    "pickPoint": "اختر نقطة",
+    "pickFace": "اختر نقطة على وجه أحد الأجزاء."
+  },
+  "drawingsPanel": {
+    "title": "أوراق الرسم",
+    "sheet": "ورقة",
+    "none": "لا تحتوي هذه التصميم على ورقة رسم.",
+    "newSheet": "ورقة جديدة",
+    "waiting": "تُرسم الورقة عند إعادة بناء القطعة.",
+    "page": "الورقة {n} من {count}",
+    "exporting": "جارٍ التصدير…",
+    "export": {
+      "svg": "تصدير SVG",
+      "pdf": "تصدير PDF",
+      "dxf": "تصدير DXF"
+    },
+    "sheetSection": "الورقة",
+    "fit": "ملاءمة للورقة",
+    "removeSheet": "إزالة الورقة",
+    "viewsSection": "العروض",
+    "views": {
+      "front": "أمامي",
+      "top": "علوي",
+      "right": "الجانب الأيمن",
+      "left": "الجانب الأيسر",
+      "bottom": "سفلي",
+      "back": "خلفي",
+      "iso": "متساوي القياس",
+      "section": "مقطع",
+      "detail": "تفصيل"
+    },
+    "detailOf": "من {of}، نصف القطر {radius} mm",
+    "removeView": "إزالة العرض {id}",
+    "viewKind": "العرض",
+    "sectionNormal": "القطع عبر",
+    "cutHole": "محور الثقب المختار",
+    "pickHoleAt": "اختر الثقب الذي يُقطع على محوره…",
+    "pickPoint": "اختر نقطة على القطعة…",
+    "addView": "إضافة عرض",
+    "dimensionsSection": "الأبعاد",
+    "dimensionsHint": "اختر على القطعة. تعرض كل ورقة بُعدًا في العروض التي يقع فيها، مقاسًا على القطعة المعاد بناؤها.",
+    "picks": {
+      "linear": {
+        "0": "اختر الوجه أو الحافة أو الرأس الأول…",
+        "1": "اختر الوجه أو الحافة أو الرأس الثاني…"
+      },
+      "diameter": {
+        "0": "اختر حافة دائرية…"
+      },
+      "radius": {
+        "0": "اختر حافة دائرية…"
+      },
+      "angle": {
+        "0": "اختر الوجه الأول…",
+        "1": "اختر الوجه الثاني…"
+      },
+      "aligned": {
+        "0": "Pick the first face, edge or corner…",
+        "1": "Pick the second face, edge or corner…"
+      }
+    },
+    "add": {
+      "linear": "خطي",
+      "diameter": "قطر",
+      "radius": "نصف قطر",
+      "angle": "زاوية",
+      "aligned": "Aligned"
+    },
+    "dimensions": {
+      "linear": "خطي",
+      "diameter": "قطر",
+      "radius": "نصف قطر",
+      "angle": "زاوية",
+      "aligned": "Aligned"
+    },
+    "removeDimension": "إزالة البُعد",
+    "inNoView": "(ليس في أي عرض من هذه الورقة)",
+    "titleSection": "كتلة العنوان",
+    "fromDocument": "من المستند: {title}، الرقم {number}، المادة {material}، الكتلة {mass}",
+    "noRebuild": "لم تُعَد بناء القطعة بعد.",
+    "detailNeedsView": "التفصيل يكبّر منظورًا متعامدًا: أضف واحدًا أولًا.",
+    "pickCircle": "اختر حافة دائرية، أو وجهًا فيه ثقب واحد.",
+    "pickOneCircle": "لهذا الوجه أكثر من ثقب: اختر الحافة الدائرية التي تقصدها.",
+    "params": {
+      "name": "الاسم",
+      "size": "الورق",
+      "scale": "المقياس",
+      "projection": "الإسقاط",
+      "hiddenLines": "الخطوط المخفية",
+      "holeCallouts": "تسميات الثقوب",
+      "overallDimensions": "الأبعاد الكلية",
+      "partsList": "Parts list and balloons"
+    },
+    "values": {
+      "size": {
+        "A4": "A4",
+        "A3": "A3",
+        "A2": "A2",
+        "A1": "A1",
+        "A0": "A0",
+        "ANSI A": "ANSI A",
+        "ANSI B": "ANSI B",
+        "ANSI C": "ANSI C",
+        "ANSI D": "ANSI D",
+        "ANSI E": "ANSI E"
+      },
+      "projection": {
+        "first-angle": "الزاوية الأولى",
+        "third-angle": "الزاوية الثالثة"
+      }
+    },
+    "items": {
+      "title": {
+        "title": "العنوان",
+        "drawingNumber": "رقم الرسم",
+        "revision": "المراجعة",
+        "drawnBy": "رسمه",
+        "checkedBy": "راجعه",
+        "date": "التاريخ",
+        "company": "الشركة",
+        "tolerance": "التفاوت العام"
+      }
+    },
+    "print": "Print"
+  },
+  "selectorEditor": {
+    "facesThat": "الأوجه التي تكون: {query}",
+    "edgesThat": "الحواف التي تكون: {query}",
+    "everything": "كلها",
+    "andPicked": "و{count} مختارة",
+    "chosen": "{count} مختارة الآن",
+    "cannotRead": "لا يمكن قراءته",
+    "pickedFace": "الوجه المحدد عند {at}",
+    "pickedEdge": "الحافة المحددة عند {at}",
+    "chooseByQuery": "الاختيار باستعلام",
+    "remove": "إزالة",
+    "removeTest": "إزالة الاختبار {test}",
+    "testToAdd": "إضافة اختبار…",
+    "addTest": "إضافة",
+    "boxMin": "أصغر زاوية",
+    "boxMax": "أكبر زاوية",
+    "atLeast": "على الأقل",
+    "atMost": "على الأكثر",
+    "or": "أو",
+    "branch": "خيار {n}",
+    "addBranch": "إضافة خيار",
+    "removeBranch": "إزالة هذا الخيار",
+    "tests": {
+      "geometry": "النوع",
+      "normal": "الاتجاه",
+      "parallel": "بمحاذاة",
+      "perpendicular": "بزاوية قائمة على",
+      "axis": "حول المحور",
+      "radius": "نصف القطر (mm)",
+      "area": "المساحة (mm²)",
+      "length": "الطول (mm)",
+      "at": "عبر النقطة",
+      "inBox": "المركز داخل الصندوق",
+      "farthest": "الأبعد على طول",
+      "createdBy": "أنشأه",
+      "ofFace": "الأوجه المحيطة التي تكون",
+      "not": "ليس",
+      "any": "أحد"
+    },
+    "says": {
+      "geometry": "{value}",
+      "normal": "باتجاه {value}",
+      "parallel": "بمحاذاة {value}",
+      "perpendicular": "بزاوية قائمة على {value}",
+      "axis": "حول محور بمحاذاة {value}",
+      "radius": "نصف القطر {value} mm",
+      "area": "المساحة {value} mm²",
+      "length": "الطول {value} mm",
+      "at": "عبر {value}",
+      "inBox": "متمركز في {value}",
+      "farthest": "الأبعد على طول {value}",
+      "createdBy": "أنشأها {value}",
+      "ofFace": "الأوجه المحيطة التي تكون {value}",
+      "not": "ليس {value}",
+      "any": "أحد: {value}"
+    },
+    "geometry": {
+      "plane": "مستوية",
+      "cylinder": "أسطوانة",
+      "cone": "مخروط",
+      "sphere": "كرة",
+      "torus": "حلقي",
+      "spline": "سطح أو منحنى حر",
+      "other": "نوع آخر",
+      "line": "مستقيم",
+      "circle": "دائرة",
+      "arc": "قوس",
+      "ellipse": "قطع ناقص"
+    }
+  },
+  "interferencePanel": {
+    "title": "التداخل",
+    "clearance": "الخلوص (mm)",
+    "noClearance": "لا يوجد",
+    "run": "إظهار التقرير",
+    "stop": "إخفاء التقرير",
+    "noBuild": "لم يُبنَ النموذج بعد.",
+    "badClearance": "الخلوص مسافة بالمليمترات، 0 أو أكثر.",
+    "failed": "تعذّر إنشاء التقرير: {reason}",
+    "summary": "{pairs} زوجًا تمت مقارنتها: {clashes} متعارض، {engagements} متشابك في سنّ لولب، {close} أقرب من الخلوص",
+    "clash": "{a} و{b} يتشاركان {volume} mm³ ({outside} mm³ خارج كل سنّ لولب)",
+    "engagement": "{a} و{b} يتشابكان في سنّ لولب ({threads}): {volume} mm³",
+    "close": "{a} و{b} تفصلهما مسافة {distance} mm",
+    "unmeasured": "لم تُقس {a} و{b}: {reason}",
+    "clear": "لا يوجد زوج يتشارك حجمًا.",
+    "show": "إظهار",
+    "hide": "إخفاء",
+    "noService": "لا يمكن الوصول إلى خدمة ثلاثية الأبعاد من هنا، لذا تعذّر إنشاء التقرير."
+  },
+  "jointsPanel": {
+    "title": "المفاصل",
+    "add": "+ مِفصل",
+    "addTitle": "اربط جسمين: يتحرك أحدهما بالنسبة إلى الآخر",
+    "noBodies": "أضف جسمًا لربطه: المِفصل يربط جسمين.",
+    "emptyHint": "لا مفاصل: كل جسم يتحرك وحده. أضف مِفصلًا لصنع مفصل أو انزلاق أو إدارة.",
+    "joint": "المِفصل {index}",
+    "removeTitle": "إزالة هذا المِفصل",
+    "kind": "النوع",
+    "kindTitle": "كيف يمكن للجسمين أن يتحركا أحدهما بالنسبة إلى الآخر",
+    "moves": "المتحرك",
+    "movesTitle": "الجسم الذي يتحرك",
+    "relativeTo": "بالنسبة إلى",
+    "relativeToTitle": "الجسم الذي يتحرك بالنسبة إليه؛ العالم يثبّته",
+    "world": "العالم",
+    "axis": "المحور",
+    "axisTitle": "المحور الذي يدور حوله أو ينزلق على طوله",
+    "anchor": "المرتكز",
+    "anchorTitle": "نقطة على محور المِفصل، بالمليمتر",
+    "anchorAria": "مرتكز {axis} (مم)",
+    "limits": "الحدود",
+    "limitsTitle": "طرفا الحركة: راديان حيث يدور، ومليمتر حيث ينزلق",
+    "limitAria": "حد {end}",
+    "from": "من",
+    "to": "إلى",
+    "drive": "الإدارة",
+    "driveTitle": "ما يحرّكه: موضع أو سرعة مأمورة، أو قوة",
+    "target": "الهدف",
+    "targetTitle": "إلى أين تأخذه الإدارة: راديان، مم، أو راد/ث، مم/ث",
+    "gain": "الصلابة",
+    "gainTitle": "مدى ثبات الإدارة على هدفها",
+    "missingBody": "هذا المِفصل يسمّي {body}، وهو ليس جسمًا في هذا التصميم.",
+    "movingHint": "{a} يتحرك بالنسبة إلى {b}.",
+    "kinds": {
+      "revolute": "دوران (مِفصل دوراني)",
+      "prismatic": "انزلاق (مِفصل انزلاقي)",
+      "cylindrical": "دوران وانزلاق (أسطواني)",
+      "screw": "Turn that advances (screw)",
+      "planar": "انزلاق في مستوى (مستوٍ)",
+      "spherical": "أي دوران (كروي)",
+      "universal": "دورانان (عام)",
+      "fixed": "مثبّت (ثابت)"
+    },
+    "drives": {
+      "none": "بلا",
+      "position": "تثبيت موضع",
+      "velocity": "تثبيت سرعة",
+      "torque": "الدفع بقوة"
+    },
+    "faces": "Faces",
+    "pickTitle": "Pick a face of each body in the view: the joint takes its anchor and axis from the first",
+    "pickMoving": "Pick a face of the moving body",
+    "pickOther": "Pick a face of the body it moves relative to",
+    "pickingMoving": "Click a face of the moving body.",
+    "pickingOther": "Click a face of the other body.",
+    "pickNoBody": "That face is not on a body of this design.",
+    "faceLabel": "Face of {body}",
+    "noFace": "No face",
+    "facesHint": "Faces: {a}; {b}.",
+    "pitch": "Pitch",
+    "pitchTitle": "How far the screw advances along its axis in one turn, in mm",
+    "home": "Home",
+    "homeTitle": "Where the joint sits when the design is assembled: radians where it turns, mm where it slides",
+    "homeTravel": "Home slide (mm)",
+    "homeTravelTitle": "Where the slide of a cylindrical joint sits when the design is assembled, in mm",
+    "refused": "Not placed: {reason}"
+  },
+  "bomPanel": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the document declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "running": "Pricing the roll-up…",
+    "notRun": "The roll-up did not run: {reason}"
+  },
+  "rodTool": {
+    "start": "انقر المنفذ الذي يبدأ منه السلك",
+    "end": "من {port}: انقر المنفذ الذي ينتهي عنده السلك",
+    "material": "السلك"
+  },
+  "operationPreview": {
+    "failed": "The preview failed: {message}",
+    "afterApply": "Preview after Apply."
+  },
+  "matrixStatus": {
+    "bar": "حالة الخريطة",
+    "reality": {
+      "live": "مباشر",
+      "recorded": "مسجَّل",
+      "simulated": "محاكى"
+    },
+    "realityTitle": {
+      "live": "مباشر: الصورة هي اللحظة الحالية مع المسارات المباشرة",
+      "recorded": "مسجَّل: الصورة تسجيل يُعاد تشغيله",
+      "simulated": "محاكى: الصورة تشغيل محاكى"
+    },
+    "realityLabel": "الواقع",
+    "scale": "المقياس عند النقطة المعروضة",
+    "camera": "الكاميرا {height}",
+    "cameraLabel": "ارتفاع الكاميرا",
+    "elevation": "الأرض {height}",
+    "elevationLabel": "ارتفاع الأرض",
+    "imagery": "الصور {date}",
+    "imageryPublished": "تاريخ نشر الصور {date}",
+    "imageryUndated": "الصور بلا تاريخ",
+    "imageryMixed": "العرض يجمع تواريخ مختلفة",
+    "imageryLabel": "تاريخ الصور",
+    "noGround": "لا توجد أرض هنا",
+    "pointer": "تحت المؤشر",
+    "centre": "في مركز العرض",
+    "credits": "إسناد البيانات",
+    "licence": "الترخيص {licence}",
+    "layer": {
+      "imagery": "الصور",
+      "elevation": "الارتفاع",
+      "water": "المياه",
+      "buildings": "المباني",
+      "trees": "الأشجار",
+      "aircraft": "الطائرات",
+      "vessel": "السفن",
+      "satellite": "الأقمار الصناعية",
+      "vehicle": "المركبات"
+    }
+  },
+  "walk": {
+    "label": "Walk",
+    "hint": "Walk in first person: click where to stand, then W A S D or the thumbpad. Esc pauses, Esc again leaves.",
+    "spawn": "Click where to stand",
+    "runTitle": "Walk in {name}",
+    "notAPerson": "{unit} is no person of the live world",
+    "saveFirst": "Save the design first: the walk file names it by its address",
+    "noPane": "This view cannot open the walk file in its pane",
+    "notWritten": "The walk file was not written: {reason}",
+    "noWorld": "The live world did not start, so there is nobody to walk",
+    "show": "Show the walker (H)",
+    "hide": "Hide the walker (H)",
+    "leave": "Leave walk mode",
+    "loadingGround": "Loading the ground…",
+    "starting": "Starting the walk…",
+    "paused": "Click to walk · Esc to leave",
+    "pausedTouch": "Tap to walk · ✕ to leave",
+    "fallen": "The walker fell",
+    "standUp": "Stand up",
+    "keys": "Mouse looks · W A S D walk · Shift runs · C crouches · Esc pauses",
+    "keysMatrix": "Mouse looks · W A S D walk · Shift runs · C crouches · H shows or hides · Esc pauses",
+    "crouch": "Crouch",
+    "thumbpad": "Walk: push to move, to the edge to run",
+    "notStarted": "The walk did not start: {reason}",
+    "peopleHere": "Here: {names}",
+    "nobodyHere": "Nobody near you is shown",
+    "youHidden": "Nobody sees you: show your walker to be seen",
+    "youShown": "Everyone near you sees your walker, never your real location"
+  }
+}

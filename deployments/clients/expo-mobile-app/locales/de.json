@@ -1,0 +1,16 @@
+{
+  "CFBundleDisplayName": "CommandAGI",
+  "NSCameraUsageDescription": "CommandAGI überträgt Ihre Kamera im sichtbaren Worker-Modus und kann ein Foto aufnehmen, wenn Sie auf den Auslöser auf dem Bildschirm tippen. Auf unterstützten Geräten nutzt es auch die LiDAR-Tiefe von ARKit.",
+  "NSMicrophoneUsageDescription": "CommandAGI überträgt Ihr Mikrofon im Worker-Modus, damit der Agent Ihre Umgebung hören kann.",
+  "NSBluetoothAlwaysUsageDescription": "CommandAGI nutzt Bluetooth, um Kameras in der Nähe zu finden und einzurichten, im Worker-Modus Kraft- oder Tastsensoren zu verbinden und Sie vorübergehende, schreibgeschützte Daten von BLE-Geräten in der Nähe auswählen zu lassen.",
+  "NSLocationWhenInUseUsageDescription": "CommandAGI nutzt den Standort, um bei der Einrichtung einer Kamera in der Nähe Ihr aktuelles WLAN zu lesen und, wenn Sie den Gerätestandort gesondert aktivieren, Ihrem Agenten Ihren aktuellen Standort zu geben.",
+  "NSHealthShareUsageDescription": "Mit Ihrer Erlaubnis liest CommandAGI eine begrenzte Gesundheitsübersicht (Schritte, aktive Energie, Herzfrequenz, Schlaf und Trainings), wenn ein Agent sie anfordert, während dieses Gerät online ist.",
+  "NSHealthUpdateUsageDescription": "CommandAGI schreibt nicht in Health. Es liest nur die Gesundheitsübersicht, die Sie erlauben.",
+  "NSContactsUsageDescription": "Wenn Sie Kontakte verbinden, kann CommandAGI für Ihren Agenten Kontakte suchen und speichern, während dieses Gerät online ist.",
+  "NSCalendarsUsageDescription": "Wenn Sie Kalender verbinden, kann CommandAGI für Ihren Agenten Termine lesen und speichern, während dieses Gerät online ist.",
+  "NSRemindersUsageDescription": "Wenn Sie Erinnerungen verbinden, kann CommandAGI für Ihren Agenten Erinnerungen lesen und speichern, während dieses Gerät online ist.",
+  "NSCalendarsFullAccessUsageDescription": "Wenn Sie Kalender verbinden, kann CommandAGI für Ihren Agenten Termine lesen und speichern, während dieses Gerät online ist.",
+  "NSRemindersFullAccessUsageDescription": "Wenn Sie Erinnerungen verbinden, kann CommandAGI für Ihren Agenten Erinnerungen lesen und speichern, während dieses Gerät online ist.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Erlauben Sie CommandAGI den Zugriff auf Ihren Standort.",
+  "NSLocationAlwaysUsageDescription": "Erlauben Sie CommandAGI den Zugriff auf Ihren Standort."
+}

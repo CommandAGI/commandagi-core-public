@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# turbo task cache (machine-local)
+.turbo/
+.DS_Store

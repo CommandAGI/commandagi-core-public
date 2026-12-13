@@ -1,0 +1,56 @@
+// Written by scripts/music/samples.mts build: do not edit. One violin, bowed with vibrato, soft and loud
+import type { SampleSet } from "./types";
+
+export const violin: SampleSet = {
+ "name": "violin",
+ "title": "One violin, bowed with vibrato, soft and loud",
+ "family": "strings",
+ "sound": "acoustic",
+ "role": "melodic",
+ "held": true,
+ "damped": false,
+ "release": 0.3,
+ "layers": [0.6, 1],
+ "velocityCurve": 1.3,
+ "low": 55,
+ "high": 100,
+ "zones": [
+  { "file": "55-1.wav", "layer": 0, "root": 54.97, "gainDb": -6.46, "seconds": 5.957, "attack": 0.255, "loop": [1.45, 4.5073], "tail": 4.627 },
+  { "file": "55-2.wav", "layer": 1, "root": 54.99, "gainDb": -2.72, "seconds": 6.629, "attack": 0.015, "loop": [1.26, 4.4803], "tail": 4.6 },
+  { "file": "57-2.wav", "layer": 1, "root": 56.99, "gainDb": -3.97, "seconds": 6.263, "attack": 0.005, "loop": [1.45, 4.5846], "tail": 4.705 },
+  { "file": "57-1.wav", "layer": 0, "root": 57.04, "gainDb": -0.37, "seconds": 6.076, "attack": 0.135, "loop": [1.78, 4.753], "tail": 4.873 },
+  { "file": "60-2.wav", "layer": 1, "root": 60.1, "gainDb": -7.17, "seconds": 5.247, "attack": 0.035, "loop": [1.03, 4.2171], "tail": 4.337 },
+  { "file": "60-1.wav", "layer": 0, "root": 60.19, "gainDb": -5.47, "seconds": 5.788, "attack": 0.255, "loop": [1.4, 4.5732], "tail": 4.693 },
+  { "file": "64-1.wav", "layer": 0, "root": 64.01, "gainDb": -4.11, "seconds": 5.005, "attack": 0.195, "loop": [1.19, 4.0246], "tail": 4.145 },
+  { "file": "64-2.wav", "layer": 1, "root": 64.01, "gainDb": -1.86, "seconds": 5.523, "attack": 0.025, "loop": [0.87, 4.0937], "tail": 4.214 },
+  { "file": "67-1.wav", "layer": 0, "root": 67, "gainDb": -3.48, "seconds": 4.927, "attack": 0.255, "loop": [0.9, 3.8267], "tail": 3.947 },
+  { "file": "67-2.wav", "layer": 1, "root": 67.01, "gainDb": -4.45, "seconds": 4.817, "attack": 0.085, "loop": [0.68, 3.8138], "tail": 3.934 },
+  { "file": "69-1.wav", "layer": 0, "root": 69.06, "gainDb": -1.3, "seconds": 5.552, "attack": 0.195, "loop": [1.24, 4.3141], "tail": 4.434 },
+  { "file": "69-2.wav", "layer": 1, "root": 69.07, "gainDb": -0.94, "seconds": 5.509, "attack": 0.045, "loop": [0.64, 3.8122], "tail": 3.932 },
+  { "file": "72-1.wav", "layer": 0, "root": 71.96, "gainDb": -7.5, "seconds": 5.39, "attack": 0.255, "loop": [1.4, 4.6246], "tail": 4.745 },
+  { "file": "72-2.wav", "layer": 1, "root": 72.04, "gainDb": -6.91, "seconds": 4.679, "attack": 0.045, "loop": [1.19, 4.0693], "tail": 4.189 },
+  { "file": "76-1.wav", "layer": 0, "root": 76.07, "gainDb": -3.44, "seconds": 6.017, "attack": 0.255, "loop": [1.95, 5.1276], "tail": 5.248 },
+  { "file": "76-2.wav", "layer": 1, "root": 76.17, "gainDb": -2, "seconds": 5.595, "attack": 0.025, "loop": [1.57, 4.5871], "tail": 4.707 },
+  { "file": "79-2.wav", "layer": 1, "root": 79.02, "gainDb": -1.42, "seconds": 5.169, "attack": 0.025, "loop": [1.32, 4.482], "tail": 4.602 },
+  { "file": "79-1.wav", "layer": 0, "root": 79.04, "gainDb": -0.4, "seconds": 5.451, "attack": 0.255, "loop": [1.55, 4.7706], "tail": 4.891 },
+  { "file": "81-1.wav", "layer": 0, "root": 80.99, "gainDb": -0.69, "seconds": 5.088, "attack": 0.225, "loop": [1.82, 3.7437], "tail": 3.864 },
+  { "file": "81-2.wav", "layer": 1, "root": 81.07, "gainDb": -4.12, "seconds": 6.328, "attack": 0.025, "loop": [1.77, 4.9684], "tail": 5.088 },
+  { "file": "84-2.wav", "layer": 1, "root": 83.87, "gainDb": -0.82, "seconds": 5.489, "attack": 0.055, "loop": [1.6, 4.789], "tail": 4.909 },
+  { "file": "84-1.wav", "layer": 0, "root": 83.96, "gainDb": -0.39, "seconds": 5.504, "attack": 0.245, "loop": [1.59, 4.7717], "tail": 4.892 },
+  { "file": "88-1.wav", "layer": 0, "root": 88.02, "gainDb": -1.41, "seconds": 4.821, "attack": 0.255, "loop": [0.9, 3.6207], "tail": 3.741 },
+  { "file": "88-2.wav", "layer": 1, "root": 88.19, "gainDb": -1.93, "seconds": 4.629, "attack": 0.055, "loop": [0.7, 3.9299], "tail": 4.05 },
+  { "file": "91-2.wav", "layer": 1, "root": 91.09, "gainDb": -0.2, "seconds": 5.16, "attack": 0.025, "loop": [1.47, 4.4827], "tail": 4.603 },
+  { "file": "91-1.wav", "layer": 0, "root": 91.13, "gainDb": -1.98, "seconds": 5.835, "attack": 0.255, "loop": [1.95, 5.0873], "tail": 5.207 },
+  { "file": "93-1.wav", "layer": 0, "root": 93.04, "gainDb": -0.68, "seconds": 6.159, "attack": 0.255, "loop": [2, 5.23], "tail": 5.35 },
+  { "file": "93-2.wav", "layer": 1, "root": 93.14, "gainDb": -1.29, "seconds": 5.527, "attack": 0.015, "loop": [1.46, 4.6275], "tail": 4.747 },
+  { "file": "96-2.wav", "layer": 1, "root": 96.03, "gainDb": -2.01, "seconds": 5.42, "attack": 0.015, "loop": [1.66, 4.8318], "tail": 4.952 },
+  { "file": "96-1.wav", "layer": 0, "root": 96.07, "gainDb": -1.12, "seconds": 5.394, "attack": 0.035, "loop": [1.63, 4.5892], "tail": 4.709 }
+ ],
+ "source": {
+  "name": "VSCO-2 Community Edition (Versilian Studios)",
+  "url": "https://github.com/sgossner/VSCO-2-CE",
+  "licence": "CC0 1.0 Universal",
+  "revision": "440300901dfe9275fd84e0b7763af1f8443ae62e"
+ },
+ "bytes": 29097804
+};

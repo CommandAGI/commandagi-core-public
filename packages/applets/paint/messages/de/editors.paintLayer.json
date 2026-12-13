@@ -1,0 +1,116 @@
+{
+  "hints": {
+    "pointText": "für eine Textzeile",
+    "boxText": "für ein Textfeld",
+    "commit": "zum Übernehmen",
+    "maskPaint": "zum Malen der Maske: Schwarz blendet aus, Weiß blendet ein"
+  },
+  "keys": {
+    "escape": "Esc",
+    "modEnter": "Ctrl+Enter"
+  },
+  "placeholder": "Lorem Ipsum",
+  "typeLayer": "Text",
+  "character": "Zeichen",
+  "font": "Schrift",
+  "style": "Stil",
+  "weight": {
+    "400": "Regular",
+    "700": "Fett"
+  },
+  "size": "Größe",
+  "color": "Farbe",
+  "align": "Ausrichtung",
+  "alignLeft": "Links",
+  "alignCenter": "Mitte",
+  "alignRight": "Rechts",
+  "box": "Feld",
+  "commitType": "Art der Übernahme",
+  "layerStyle": "Ebenenstil",
+  "addStyle": "Ebenenstil hinzufügen",
+  "styles": {
+    "dropShadow": "Schlagschatten",
+    "innerShadow": "Innenschatten",
+    "outerGlow": "Äußeres Leuchten",
+    "innerGlow": "Schein nach innen",
+    "bevelEmboss": "Abgeflachte Kante und Relief",
+    "satin": "Glanz",
+    "stroke": "Kontur",
+    "colorOverlay": "Farbüberlagerung",
+    "gradientOverlay": "Verlaufsüberlagerung",
+    "patternOverlay": "Musterüberlagerung"
+  },
+  "removeStyle": "{name} entfernen",
+  "opacity": "Deckkraft",
+  "angle": "Winkel",
+  "distance": "Abstand",
+  "spread": "Ausbreitung",
+  "choke": "Begrenzung",
+  "styleSize": "Größe",
+  "position": "Position",
+  "positions": {
+    "outside": "Außen",
+    "inside": "Innen",
+    "center": "Mitte"
+  },
+  "from": "Von",
+  "to": "Bis",
+  "blend": "Modus",
+  "gradientAlign": "Ausrichtung",
+  "alignCanvas": "Arbeitsfläche",
+  "alignWithLayer": "Ebene",
+  "mask": "Ebenenmaske",
+  "maskTitle": "{layer}, Ebenenmaske",
+  "addMask": "Ebenenmaske hinzufügen",
+  "invertMask": "Invertieren",
+  "disableMask": "Ausschalten",
+  "enableMask": "Einschalten",
+  "applyMask": "Anwenden",
+  "deleteMask": "Maske löschen",
+  "applyFailed": "Die Maske konnte nicht angewendet werden: {message}",
+  "channels": "Kanäle",
+  "channel": {
+    "rgb": "RGB",
+    "r": "Rot",
+    "g": "Grün",
+    "b": "Blau",
+    "a": "Alpha"
+  },
+  "showChannel": "{name} anzeigen",
+  "hideChannel": "{name} ausblenden",
+  "tracking": "Laufweite",
+  "leading": "Zeilenabstand",
+  "pattern": "Muster",
+  "patterns": {
+    "checks": "Schachbrett",
+    "stripes": "Streifen",
+    "dots": "Punkte",
+    "grid": "Raster"
+  },
+  "source": "Quelle",
+  "sources": {
+    "edge": "Kante",
+    "center": "Mitte"
+  },
+  "bevelStyle": "Stil",
+  "bevelStyles": {
+    "inner": "Abgeflachte Kante innen",
+    "outer": "Abgeflachte Kante außen",
+    "emboss": "Relief"
+  },
+  "depth": "Tiefe",
+  "direction": "Richtung",
+  "directions": {
+    "up": "Oben",
+    "down": "Unten"
+  },
+  "soften": "Weichzeichnen",
+  "altitude": "Höhe",
+  "highlight": "Lichter",
+  "shadow": "Schatten",
+  "invert": "Umkehren",
+  "on": "Ein",
+  "off": "Aus",
+  "highlightBlend": "Modus für Lichter",
+  "shadowBlend": "Modus für Schatten"
+}

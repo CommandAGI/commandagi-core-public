@@ -1,0 +1,165 @@
+{
+  "editor": {
+    "error": {
+      "loadFailed": "无法加载文档（{status}）。",
+      "imagesMissing": "无法读取这些图片，显示为缺失：{paths}",
+      "cannotWriteImages": "此主机无法写入该文档拥有的 {count} 个图片文件，因此未保存。",
+      "cannotWriteImage": "此主机无法在页面旁写入图片。",
+      "docxLosses": "文档的一部分在页面中没有对应的块：{parts}。",
+      "cannotWritePage": "此主机无法在文档旁写入页面文件（.page.tsx），因此未保存。"
+    },
+    "loading": "正在打开…",
+    "download": "下载",
+    "close": "关闭",
+    "formatBar": "格式",
+    "format": {
+      "style": "样式",
+      "bold": "粗体",
+      "italic": "斜体",
+      "underline": "下划线",
+      "strikethrough": "删除线",
+      "inlineCode": "行内代码"
+    },
+    "styles": {
+      "text": "正文",
+      "heading1": "标题 1",
+      "heading2": "标题 2",
+      "heading3": "标题 3",
+      "quote": "引用",
+      "code": "代码",
+      "bulleted": "项目符号列表",
+      "numbered": "编号列表",
+      "checklist": "清单"
+    },
+    "align": {
+      "left": "左对齐",
+      "center": "居中",
+      "right": "右对齐",
+      "justify": "两端对齐"
+    },
+    "block": {
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "delete": "删除块"
+    },
+    "insert": {
+      "rule": "插入分隔线",
+      "picture": "图片"
+    },
+    "groups": {
+      "format": "格式",
+      "paragraph": "段落",
+      "insert": "插入",
+      "view": "视图",
+      "file": "文件",
+      "edit": "编辑"
+    },
+    "panels": {
+      "properties": "属性",
+      "outline": "大纲",
+      "pages": "页面"
+    },
+    "properties": {
+      "paragraph": "段落",
+      "align": "对齐",
+      "page": "页面",
+      "paper": "纸张",
+      "typeface": "字体",
+      "title": "标题",
+      "readOnly": "此文档为只读：没有可设置的内容。"
+    },
+    "paper": {
+      "letter": "Letter",
+      "a4": "A4"
+    },
+    "typeface": {
+      "sans": "无衬线",
+      "serif": "衬线",
+      "mono": "等宽"
+    },
+    "status": {
+      "page": "页",
+      "pageOf": "第 {page} 页，共 {count} 页",
+      "words": "{count} 字",
+      "onePage": "1 页"
+    },
+    "hints": {
+      "enterKeys": "Enter",
+      "enter": "新段落",
+      "shiftEnterKeys": "Shift+Enter",
+      "shiftEnter": "换行",
+      "commands": "查找命令",
+      "newLine": "换行",
+      "leaveCodeKeys": "在空行按 Enter",
+      "leaveCode": "离开代码块"
+    },
+    "outline": {
+      "untitledHeading": "无标题",
+      "empty": "标题会显示在这里。"
+    },
+    "menu": {
+      "exportHtml": "导出为 HTML",
+      "exportMarkdown": "导出为 Markdown",
+      "exportPdf": "导出为 PDF"
+    },
+    "selectionPalette": {
+      "copy": "复制",
+      "replaceWith": "替换为",
+      "replaceUpload": "上传图片…"
+    },
+    "findReplace": {
+      "counting": "正在统计…",
+      "matches": "{count, plural, =0 {没有匹配项} other {# 处匹配}}",
+      "replaced": "{count, plural, other {已替换 # 处}}"
+    },
+    "losses": {
+      "picture": "{count} 张图片：代码中的页面以图像文件命名图片，而这些图片没有写为文件",
+      "table": "{count} 个表格：每个单元格读作独立段落",
+      "footnote": "{count} 个脚注：页面没有脚注"
+    }
+  },
+  "blocks": {
+    "placeholder": {
+      "heading1": "标题 1",
+      "heading2": "标题 2",
+      "heading3": "标题 3",
+      "quote": "引用",
+      "code": "代码",
+      "listItem": "列表项",
+      "todo": "待办事项",
+      "paragraph": "写点什么…"
+    },
+    "markDone": "标记为已完成",
+    "markNotDone": "标记为未完成",
+    "image": "图片"
+  },
+  "operations": {
+    "link": {
+      "label": "链接",
+      "description": "将文本设为链接：所选文本（对代理而言是其在页面中的首次出现）指向该地址。",
+      "params": {
+        "text": "文本",
+        "href": "地址"
+      }
+    },
+    "insertImage": {
+      "label": "插入图片",
+      "description": "在页面中插入一张图片，作为单独的块：页面旁的图片文件，或 http(s) 地址。",
+      "params": {
+        "src": "图片",
+        "alt": "替代文本",
+        "after": "在此块之后"
+      }
+    },
+    "findReplace": {
+      "label": "查找和替换",
+      "description": "替换页面中某段文本的每一处匹配。匹配位于同一段文本内，不跨越标记的边界。",
+      "params": {
+        "find": "查找",
+        "replace": "替换为",
+        "matchCase": "区分大小写",
+        "wholeWord": "全字匹配"
+      }
+    }
+  }
+}

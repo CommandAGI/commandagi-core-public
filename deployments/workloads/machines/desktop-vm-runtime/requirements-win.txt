@@ -1,0 +1,9 @@
+# Windows runtime deps — superset of requirements.txt minus python-xlib (X11-only).
+# Install on the Windows VM with: pip install -r requirements-win.txt
+websockets==13.1
+Pillow==11.0.0
+requests==2.32.3
+mss==9.0.2
+pyautogui==0.9.54
+pygetwindow==0.0.9
+uiautomation==2.0.20

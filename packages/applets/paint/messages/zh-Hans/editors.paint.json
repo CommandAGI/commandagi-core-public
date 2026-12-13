@@ -1,0 +1,603 @@
+{
+  "editor": {
+    "loading": "正在加载 {name}",
+    "graphTitle": "绘画",
+    "exported": "已导出 {format}",
+    "lockedLayer": "该图层已锁定。在“图层”中解锁后才能在上面绘画。",
+    "notPixels": "请选择一个像素图层再绘画。",
+    "toolOptions": "工具选项",
+    "error": {
+      "open": "无法打开 {fileName}：{message}",
+      "save": "无法保存：{message}",
+      "export": "导出失败：{message}",
+      "referenceUnavailable": "无法读取该图片。",
+      "referenceFailed": "无法置入图片：{message}",
+      "missingPixels": "无法读取代码中指定的图像文件 {file}。",
+      "notCode": "{name} 不是代码形式的绘画文档（.paint.tsx）。",
+      "placeNeedsHost": "此主机无法在文档旁写入图片文件。"
+    },
+    "groups": {
+      "draw": "绘制",
+      "color": "颜色",
+      "navigate": "导航",
+      "tools": "工具",
+      "edit": "编辑",
+      "layer": "图层",
+      "view": "视图",
+      "file": "文件",
+      "select": "选择"
+    },
+    "tools": {
+      "symmetry": "对称"
+    },
+    "hint": {
+      "brush": "用前景色绘画",
+      "smudge": "沿笔触推动颜料",
+      "eraser": "擦除图层上的颜料",
+      "eyedropper": "从画面中拾取颜色",
+      "hand": "移动视图",
+      "zoom": "放大和缩小"
+    },
+    "cmd": {
+      "smaller": "缩小画笔",
+      "larger": "放大画笔",
+      "undo": "撤销",
+      "redo": "重做",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "fit": "适合屏幕",
+      "actual": "100%"
+    },
+    "panels": {
+      "color": "颜色"
+    },
+    "keys": {
+      "click": "单击",
+      "altClick": "Alt+单击",
+      "drag": "拖动",
+      "spaceDrag": "空格+拖动"
+    },
+    "hints": {
+      "paint": "以绘画",
+      "erase": "以擦除",
+      "smudge": "以涂抹",
+      "size": "画笔大小",
+      "pan": "以平移",
+      "pickForeground": "以拾取前景色",
+      "pickBackground": "拾取背景色",
+      "zoomIn": "以放大",
+      "zoomOut": "以缩小"
+    },
+    "library": {
+      "tab": "库",
+      "unavailable": "此主机没有库。",
+      "notAPicture": "{name} 不是绘画可以放置的图片。"
+    }
+  },
+  "color": {
+    "wheel": "色相与饱和度",
+    "value": "明度",
+    "hex": "十六进制",
+    "rgb": "RGB",
+    "rgbValue": "R{r} G{g} B{b}",
+    "eyedropper": "取色器",
+    "swatches": "色板",
+    "addSwatch": "保存当前颜色",
+    "useSwatch": "使用 {hex}",
+    "recent": "最近使用"
+  },
+  "selectTools": {
+    "nothingToMove": "请选择要移动的图层。",
+    "locked": "该图层已锁定。请在“图层”中解锁后再更改。",
+    "shapeName": "{shape} {n}",
+    "shapes": {
+      "rect": "矩形",
+      "ellipse": "椭圆",
+      "polygon": "多边形",
+      "line": "直线"
+    },
+    "groups": {
+      "select": "选择",
+      "modify": "修改",
+      "edit": "编辑"
+    },
+    "hint": {
+      "move": "移动图层或选中的像素",
+      "marquee": "选择一个矩形",
+      "ellipseMarquee": "选择一个椭圆",
+      "lasso": "徒手选择区域",
+      "polygonLasso": "选择直边区域",
+      "wand": "选择颜色相近的像素",
+      "crop": "把画布裁剪为矩形",
+      "gradient": "绘制颜色渐变",
+      "bucket": "填充颜色相近的像素",
+      "rect": "绘制矩形图层",
+      "ellipse": "绘制椭圆图层",
+      "polygon": "绘制多边形图层",
+      "line": "绘制直线图层"
+    },
+    "cmd": {
+      "all": "全选",
+      "none": "取消选择",
+      "inverse": "反选",
+      "feather": "羽化",
+      "expand": "扩展",
+      "contract": "收缩",
+      "nudgeLeft": "向左微移",
+      "nudgeRight": "向右微移",
+      "nudgeUp": "向上微移",
+      "nudgeDown": "向下微移",
+      "clear": "清除选中的像素",
+      "freeTransform": "自由变换",
+      "transformCommit": "应用变换",
+      "transformCancel": "取消变换"
+    },
+    "cropDone": "完成",
+    "cropCancel": "取消",
+    "closeLasso": "闭合套索",
+    "cancel": "取消",
+    "options": {
+      "gradient": "渐变",
+      "addStop": "点按以添加色标",
+      "fgToBg": "前景色到背景色",
+      "width": "宽",
+      "height": "高",
+      "modify": "修改量"
+    },
+    "keys": {
+      "click": "点按",
+      "drag": "拖动",
+      "shift": "Shift",
+      "alt": "Alt",
+      "doubleClick": "双击",
+      "enter": "Enter",
+      "arrows": "方向键"
+    },
+    "hints": {
+      "marquee": "选择矩形",
+      "ellipseMarquee": "选择椭圆",
+      "lasso": "绘制选区",
+      "polygonLasso": "添加拐角",
+      "wand": "选择颜色",
+      "add": "添加",
+      "subtract": "减去",
+      "close": "闭合",
+      "move": "移动图层",
+      "moveSelection": "移动选中的像素",
+      "crop": "调整框的边缘",
+      "cropDone": "裁剪",
+      "bucket": "填充",
+      "gradient": "从起点颜色到终点颜色",
+      "shape": "绘制形状",
+      "square": "保持正方形",
+      "nudge": "微移 1 像素（Shift：10）",
+      "transform": "拖动控制点缩放，拖动上方控制点旋转，拖动内部移动；回车应用"
+    },
+    "modifyNone": "请先建立选区。",
+    "modifyInverted": "反选的选区没有边界可修改；请重新建立。",
+    "clearNeedsPixels": "只有像素图层有可清除的像素",
+    "transformNeedsPixels": "只有像素图层可以变换",
+    "transformFrame": "自由变换框"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "调整",
+      "image": "图像",
+      "file": "文件",
+      "filters": "滤镜"
+    },
+    "canvasSize": {
+      "label": "画布大小…",
+      "description": "更改画布大小；图像保留其像素并位于锚点处。",
+      "params": {
+        "width": "宽度",
+        "height": "高度",
+        "anchor": "锚点"
+      }
+    },
+    "addExposure": {
+      "label": "曝光",
+      "description": "添加曝光调整图层：以档为单位的曝光、偏移和伽马，在线性光中计算。",
+      "params": {
+        "ev": "曝光",
+        "offset": "偏移",
+        "gamma": "伽马"
+      }
+    },
+    "addLevels": {
+      "label": "色阶",
+      "description": "添加色阶调整图层：输入黑白点、中间调伽马和输出范围。",
+      "params": {
+        "channel": "通道",
+        "inBlack": "输入黑色",
+        "inWhite": "输入白色",
+        "gamma": "伽马",
+        "outBlack": "输出黑色",
+        "outWhite": "输出白色"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "红",
+          "g": "绿",
+          "b": "蓝"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "曲线",
+      "description": "添加曲线调整图层：复合通道与各通道的色调曲线。添加后在图层上绘制曲线。"
+    },
+    "addHsl": {
+      "label": "色相/饱和度",
+      "description": "添加色相/饱和度调整图层：旋转色相，更改饱和度和明度。",
+      "params": {
+        "hue": "色相",
+        "saturation": "饱和度",
+        "lightness": "明度"
+      }
+    },
+    "addVibrance": {
+      "label": "自然饱和度",
+      "description": "添加自然饱和度调整图层：自然饱和度对柔和颜色的提升多于饱和颜色。",
+      "params": {
+        "vibrance": "自然饱和度",
+        "saturation": "饱和度"
+      }
+    },
+    "addColorBalance": {
+      "label": "色彩平衡",
+      "description": "添加色彩平衡调整图层：阴影、中间调和高光的青–红、洋红–绿、黄–蓝偏移。",
+      "params": {
+        "shadows": "阴影",
+        "midtones": "中间调",
+        "highlights": "高光",
+        "preserveLuminosity": "保持明度"
+      }
+    },
+    "addBlackWhite": {
+      "label": "黑白",
+      "description": "添加黑白调整图层：每种色相对灰度的贡献。",
+      "params": {
+        "red": "红色",
+        "yellow": "黄色",
+        "green": "绿色",
+        "cyan": "青色",
+        "blue": "蓝色",
+        "magenta": "洋红"
+      }
+    },
+    "addInvert": {
+      "label": "反相",
+      "description": "添加反相调整图层：反转每个通道。"
+    },
+    "addThreshold": {
+      "label": "阈值",
+      "description": "添加阈值调整图层：低于色阶为黑，高于为白。",
+      "params": {
+        "level": "色阶"
+      }
+    },
+    "addPosterize": {
+      "label": "色调分离",
+      "description": "添加色调分离调整图层：每个通道分为几个色阶。",
+      "params": {
+        "levels": "色阶"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "高斯模糊",
+      "description": "为绘画图层添加高斯模糊滤镜：模糊其下已绘制的内容；笔触不变。",
+      "params": {
+        "layer": "图层",
+        "radius": "半径"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "USM 锐化",
+      "description": "为绘画图层添加 USM 锐化滤镜：与模糊结果的差值，加回其下已绘制的内容。",
+      "params": {
+        "layer": "图层",
+        "radius": "半径",
+        "amount": "数量",
+        "threshold": "阈值"
+      }
+    },
+    "addSharpen": {
+      "label": "锐化",
+      "description": "为绘画图层添加锐化滤镜：锐化其下已绘制的内容。",
+      "params": {
+        "layer": "图层",
+        "amount": "数量"
+      }
+    },
+    "addNoise": {
+      "label": "添加杂色",
+      "description": "为绘画图层添加杂色滤镜：在其下已绘制的内容上加颗粒。",
+      "params": {
+        "layer": "图层",
+        "amount": "数量",
+        "monochrome": "单色",
+        "seed": "种子"
+      }
+    },
+    "export": {
+      "label": "导出…",
+      "description": "将绘画合并并保存为 PNG、JPEG 或 WebP 文件；文档不变。",
+      "params": {
+        "format": "格式",
+        "quality": "质量"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "tools": {
+    "brush": {
+      "label": "画笔",
+      "options": {
+        "preset": "画笔",
+        "size": "大小",
+        "hardness": "硬度",
+        "opacity": "不透明度",
+        "flow": "流量",
+        "symmetry": "对称"
+      },
+      "values": {
+        "preset": {
+          "round": "圆形",
+          "soft": "柔和",
+          "flat": "扁平",
+          "dryInk": "干墨",
+          "texture": "纹理"
+        }
+      }
+    },
+    "smudge": {
+      "label": "涂抹",
+      "options": {
+        "size": "大小",
+        "strength": "强度",
+        "symmetry": "对称"
+      }
+    },
+    "eraser": {
+      "label": "橡皮擦",
+      "options": {
+        "size": "大小",
+        "hardness": "硬度",
+        "opacity": "不透明度",
+        "flow": "流量",
+        "symmetry": "对称"
+      }
+    },
+    "marquee": {
+      "label": "矩形选框",
+      "options": {
+        "mode": "选区模式",
+        "feather": "羽化"
+      },
+      "values": {
+        "mode": {
+          "new": "新选区",
+          "add": "添加到选区",
+          "subtract": "从选区减去",
+          "intersect": "与选区交叉"
+        }
+      }
+    },
+    "ellipse-marquee": {
+      "label": "椭圆选框",
+      "options": {
+        "mode": "选区模式",
+        "feather": "羽化"
+      },
+      "values": {
+        "mode": {
+          "new": "新选区",
+          "add": "添加到选区",
+          "subtract": "从选区减去",
+          "intersect": "与选区交叉"
+        }
+      }
+    },
+    "lasso": {
+      "label": "套索",
+      "options": {
+        "mode": "选区模式",
+        "feather": "羽化"
+      },
+      "values": {
+        "mode": {
+          "new": "新选区",
+          "add": "添加到选区",
+          "subtract": "从选区减去",
+          "intersect": "与选区交叉"
+        }
+      }
+    },
+    "polygon-lasso": {
+      "label": "多边形套索",
+      "options": {
+        "mode": "选区模式",
+        "feather": "羽化"
+      },
+      "values": {
+        "mode": {
+          "new": "新选区",
+          "add": "添加到选区",
+          "subtract": "从选区减去",
+          "intersect": "与选区交叉"
+        }
+      }
+    },
+    "wand": {
+      "label": "魔棒",
+      "options": {
+        "mode": "选区模式",
+        "tolerance": "容差",
+        "contiguous": "连续"
+      },
+      "values": {
+        "mode": {
+          "new": "新选区",
+          "add": "添加到选区",
+          "subtract": "从选区减去",
+          "intersect": "与选区交叉"
+        }
+      }
+    },
+    "bucket": {
+      "label": "油漆桶",
+      "options": {
+        "tolerance": "容差",
+        "contiguous": "连续",
+        "opacity": "不透明度"
+      }
+    },
+    "gradient": {
+      "label": "渐变",
+      "options": {
+        "shape": "渐变类型",
+        "opacity": "不透明度"
+      },
+      "values": {
+        "shape": {
+          "linear": "线性",
+          "radial": "径向"
+        }
+      }
+    },
+    "rect": {
+      "label": "矩形",
+      "options": {
+        "fill": "填充",
+        "stroke": "描边",
+        "strokeWidth": "描边宽度",
+        "strokeStyle": "描边样式",
+        "fillStyle": "填充样式"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "实线",
+          "dashed": "虚线",
+          "dotted": "点线"
+        },
+        "fillStyle": {
+          "color": "颜色",
+          "none": "无"
+        }
+      }
+    },
+    "ellipse": {
+      "label": "椭圆",
+      "options": {
+        "fill": "填充",
+        "stroke": "描边",
+        "strokeWidth": "描边宽度",
+        "strokeStyle": "描边样式",
+        "fillStyle": "填充样式"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "实线",
+          "dashed": "虚线",
+          "dotted": "点线"
+        },
+        "fillStyle": {
+          "color": "颜色",
+          "none": "无"
+        }
+      }
+    },
+    "polygon": {
+      "label": "多边形",
+      "options": {
+        "fill": "填充",
+        "stroke": "描边",
+        "strokeWidth": "描边宽度",
+        "sides": "边数",
+        "strokeStyle": "描边样式",
+        "fillStyle": "填充样式"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "实线",
+          "dashed": "虚线",
+          "dotted": "点线"
+        },
+        "fillStyle": {
+          "color": "颜色",
+          "none": "无"
+        }
+      }
+    },
+    "line": {
+      "label": "直线",
+      "options": {
+        "color": "颜色",
+        "weight": "粗细",
+        "strokeStyle": "描边样式"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "实线",
+          "dashed": "虚线",
+          "dotted": "点线"
+        }
+      }
+    },
+    "move": {
+      "label": "移动",
+      "options": {
+        "autoSelect": "自动选择"
+      }
+    },
+    "crop": {
+      "label": "裁剪",
+      "options": {
+        "aspect": "比例"
+      },
+      "values": {
+        "aspect": {
+          "original": "原始",
+          "free": "自由",
+          "1:1": "1:1",
+          "4:5": "4:5",
+          "3:2": "3:2",
+          "16:9": "16:9"
+        }
+      }
+    },
+    "eyedropper": {
+      "label": "吸管"
+    },
+    "hand": {
+      "label": "抓手"
+    },
+    "zoom": {
+      "label": "缩放"
+    },
+    "type": {
+      "label": "文字"
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "左上",
+      "top": "上",
+      "topRight": "右上",
+      "left": "左",
+      "center": "居中",
+      "right": "右",
+      "bottomLeft": "左下",
+      "bottom": "下",
+      "bottomRight": "右下"
+    }
+  }
+}

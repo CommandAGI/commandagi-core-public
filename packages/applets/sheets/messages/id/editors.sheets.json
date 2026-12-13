@@ -1,0 +1,269 @@
+{
+  "editor": {
+    "loading": "Membuka…",
+    "loadFailed": "Berkas tidak bisa dimuat ({status}).",
+    "download": "Unduh",
+    "close": "Tutup",
+    "readOnlyDataset": "Kumpulan data hanya-baca — kueri data ini; simpan buku kerja untuk menambah lembar yang bisa diedit.",
+    "undo": "Batalkan (⌘Z)",
+    "redo": "Ulangi (⌘⇧Z)",
+    "tablesRail": "Tabel",
+    "menuSave": "Simpan (.sheet.tsx)",
+    "csvNeedsResult": "Buka {sheet} dan jalankan kuerinya dulu: CSV dari lembar data berisi hasil yang ditampilkan.",
+    "clearFilter": "Hapus filter"
+  },
+  "tabs": {
+    "rename": "Ganti nama lembar",
+    "moveLeft": "Pindah ke kiri",
+    "moveRight": "Pindah ke kanan",
+    "delete": "Hapus lembar",
+    "actionsFor": "Tindakan untuk {name}",
+    "add": "Tambah lembar",
+    "addDataSource": "Tambah sumber data",
+    "addDataSourceTitle": "Tambah sumber data (permukaan / URL HTTP)",
+    "emptySubmenu": "Belum ada apa-apa di sini."
+  },
+  "panels": {
+    "column": "Kolom {column}",
+    "noTables": "Tidak ada tabel.",
+    "toggleColumns": "Tampilkan atau sembunyikan kolom",
+    "viewBadge": "Tampilan",
+    "cell": "Sel",
+    "content": "Isi",
+    "emptyCell": "Kosong",
+    "numberFormatLabel": "Format angka",
+    "style": "Gaya",
+    "wrap": "Bungkus teks",
+    "alignLabel": "Rata",
+    "clearCell": "Hapus sel",
+    "pivot": "Pivot",
+    "chart": "Bagan",
+    "align": {
+      "left": "Kiri",
+      "center": "Tengah",
+      "right": "Kanan"
+    },
+    "numberFormat": {
+      "general": "Umum",
+      "number": "Angka",
+      "int": "Bilangan bulat",
+      "currency": "Mata uang",
+      "percent": "Persen",
+      "date": "Tanggal"
+    },
+    "deleteChart": "Hapus bagan",
+    "deletePivot": "Hapus tabel pivot",
+    "filter": "Filter · {range}",
+    "removeCriterion": "Hapus uji untuk kolom {column}",
+    "clearFilter": "Hapus filter",
+    "filterTest": {
+      "equals": "adalah",
+      "notEquals": "bukan",
+      "contains": "Berisi",
+      "greater": "lebih besar dari",
+      "less": "lebih kecil dari",
+      "blank": "kosong",
+      "notBlank": "tidak kosong"
+    },
+    "bold": "Tebal",
+    "italic": "Miring"
+  },
+  "chartAria": {
+    "bar": "Bagan batang",
+    "line": "Bagan garis",
+    "area": "Bagan area",
+    "scatter": "Bagan sebaran",
+    "pie": "Bagan lingkaran"
+  },
+  "grid": {
+    "formulaError": "Galat rumus",
+    "formulaPlaceholder": "Masukkan nilai atau =RUMUS",
+    "filtered": "Kolom ini difilter",
+    "openChart": "{name} — klik dua kali untuk membukanya di tampilan Bagan"
+  },
+  "selectionPalette": {
+    "copy": "Salin",
+    "bold": "Tebal",
+    "italic": "Miring",
+    "formatHint": "Format angka",
+    "alignHint": "Rata",
+    "mixed": "Campuran",
+    "autofitColumn": "Sesuaikan lebar kolom otomatis",
+    "deleteRange": "Hapus isi"
+  },
+  "data": {
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Jalankan",
+    "liveSurface": "Permukaan langsung · <name>{engine}</name> — proyeksi hanya-baca.",
+    "refresh": "Muat ulang",
+    "rowCount": "{count, plural, one {{formatted} baris} other {{formatted} baris}}",
+    "elapsed": "{ms} md",
+    "capped": "Dibatasi",
+    "runToSee": "Jalankan kueri untuk melihat hasil.",
+    "noResults": "Belum ada hasil."
+  },
+  "pivotView": {
+    "dataSheet": "Tabel pivot membaca sel dari lembar kisi. Untuk mengelompokkan lembar data, gunakan GROUP BY di kuerinya.",
+    "none": "{sheet} tidak punya tabel pivot.",
+    "insert": "Tabel pivot",
+    "pivots": "Tabel pivot dari lembar ini",
+    "problem": "Tabel pivot ini tidak bisa ditampilkan: {message}"
+  },
+  "chartView": {
+    "needNumeric": "Rentang bagan tidak punya baris di bawah judulnya.",
+    "dataSheet": "Bagan membaca sel dari lembar kisi. Lembar data tidak punya sel.",
+    "none": "{sheet} tidak punya bagan.",
+    "insert": "Sisipkan bagan",
+    "charts": "Bagan dari lembar ini",
+    "problem": "Bagan ini tidak bisa digambar: {message}"
+  },
+  "source": {
+    "title": "Tambah sumber data",
+    "tabSurface": "Permukaan",
+    "tabRemote": "URL HTTP",
+    "endpointUrl": "URL endpoint",
+    "urlPlaceholder": "https://example.com/data.parquet",
+    "urlHint": "Menghasilkan CSV, JSON, NDJSON, atau Parquet. Diambil di server (tanpa CORS) lalu dimuat ke mesin di peramban — bisa dikueri penuh dengan SQL.",
+    "addSource": "Tambah sumber",
+    "surface": {
+      "threads": {
+        "label": "Percakapan",
+        "hint": "Eksekusi agen dan dunia Anda"
+      },
+      "drive": {
+        "label": "Berkas drive",
+        "hint": "Semua yang ada di drive Anda"
+      },
+      "snapshots": {
+        "label": "Cuplikan",
+        "hint": "Kondisi mesin yang direkam"
+      },
+      "devices": {
+        "label": "Perangkat",
+        "hint": "Kamera, lengan robot, host"
+      },
+      "notifications": {
+        "label": "Notifikasi",
+        "hint": "Umpan kotak masuk Anda"
+      },
+      "credits": {
+        "label": "Riwayat kredit",
+        "hint": "Entri buku besar"
+      },
+      "marketplace": {
+        "label": "Daftar saya",
+        "hint": "Penawaran pasar Anda"
+      }
+    },
+    "close": "Tutup"
+  },
+  "summary": {
+    "readFailed": "Buku kerja tidak bisa dibaca",
+    "loading": "Memuat buku kerja…",
+    "extent": "{rows}×{cols}",
+    "cells": "{count, plural, one {{formatted} sel} other {{formatted} sel}}",
+    "formulas": "{count, plural, one {{formatted} rumus} other {{formatted} rumus}}",
+    "dataSheet": "Data · {kind}"
+  },
+  "operations": {
+    "sortRange": {
+      "label": "Urutkan",
+      "description": "Urutkan baris dalam sebuah rentang menurut salah satu kolomnya. Baris bergerak bersama; rumus di baris yang dipindah tetap menunjuk ke barisnya sendiri. Sel kosong ditaruh di akhir.",
+      "params": {
+        "sheet": "Lembar",
+        "range": "Rentang",
+        "by": "Urutkan menurut kolom",
+        "descending": "Terbesar dulu",
+        "header": "Baris pertama adalah judul"
+      }
+    },
+    "pivotTable": {
+      "label": "Tabel pivot",
+      "description": "Buat tabel pivot dari sebuah rentang: elemen <pivot> dalam kode lembar yang mengelompokkan baris menurut satu bidang (dan opsional bidang kedua, sebagai kolom) lalu menjumlahkan bidang ketiga. Tampilan Pivot menghitungnya dari sel setiap kali sel berubah; tidak ada yang dihitung ke dalam berkas.",
+      "params": {
+        "sheet": "Lembar",
+        "range": "Rentang sumber",
+        "rows": "Baris",
+        "columns": "Kolom",
+        "value": "Nilai",
+        "aggregate": "Agregat",
+        "name": "Nama"
+      }
+    },
+    "export": {
+      "label": "Ekspor",
+      "description": "Ekspor buku kerja: buku kerja Excel (.xlsx: setiap lembar kisi, rumus sebagai rumus Excel dengan hasilnya, format angka, dan gaya dasar; filter sebagai rentangnya dan baris tersembunyi; tabel pivot sebagai lembar berisi nilai; tanpa bagan) atau nilai satu lembar sebagai CSV. Di server, hasilnya dikembalikan sebagai base64 beserta apa yang tidak disimpan format itu. Jika muncul galat, tidak ada berkas.",
+      "params": {
+        "format": "Format",
+        "sheet": "Lembar"
+      },
+      "values": {
+        "format": {
+          "xlsx": "Excel (.xlsx)",
+          "csv": "CSV"
+        }
+      }
+    },
+    "insertChart": {
+      "label": "Sisipkan bagan",
+      "description": "Sisipkan bagan dari sebuah rentang lembar: elemen <chart> dalam kode lembar. Baris pertama rentang menamai bidang; satu bidang memberi label pada titik dan setiap bidang seri digambar. Tampilan Bagan menampilkan dan mengubahnya; tidak ada yang dihitung ke dalam berkas.",
+      "params": {
+        "sheet": "Lembar",
+        "range": "Rentang",
+        "kind": "Jenis",
+        "category": "Kategori (label)",
+        "series": "Seri (nilai)",
+        "title": "Judul",
+        "at": "Di sel",
+        "name": "Nama"
+      }
+    },
+    "filter": {
+      "label": "Filter",
+      "description": "Filter lembar menurut uji satu kolom: elemen <filter> dalam kode lembar, dengan satu <criterion> per kolom. Baris di bawah judul rentang yang gagal uji disembunyikan; tidak ada yang dihapus. Uji kolom sebelumnya diganti.",
+      "params": {
+        "sheet": "Lembar",
+        "range": "Rentang",
+        "column": "Kolom",
+        "test": "Simpan baris yang",
+        "value": "Nilai"
+      }
+    }
+  },
+  "values": {
+    "AggFn": {
+      "sum": "Jumlah",
+      "count": "Hitung",
+      "avg": "Rata-rata",
+      "min": "Minimum",
+      "max": "Maksimum",
+      "first": "Pertama"
+    },
+    "ChartKind": {
+      "bar": "Batang",
+      "line": "Garis",
+      "area": "Area",
+      "scatter": "Sebaran",
+      "pie": "Lingkaran"
+    },
+    "FilterTest": {
+      "equals": "adalah",
+      "notEquals": "bukan",
+      "contains": "Berisi",
+      "greater": "lebih besar dari",
+      "less": "lebih kecil dari",
+      "blank": "kosong",
+      "notBlank": "tidak kosong"
+    }
+  },
+  "exportLosses": {
+    "title": "Tidak disimpan oleh format ini",
+    "charts": "{count, plural, one {# bagan tidak ada di berkas.} other {# bagan tidak ada di berkas.}}",
+    "pivots": "{count, plural, one {# tabel pivot ditulis sebagai lembar berisi nilai.} other {# tabel pivot ditulis sebagai lembar berisi nilai.}}",
+    "filterCriteria": "{count, plural, one {Filter di # lembar menyimpan rentangnya dan baris tersembunyinya, bukan ujinya.} other {Filter di # lembar menyimpan rentangnya dan baris tersembunyinya, bukan ujinya.}}",
+    "dataSheets": "{count, plural, one {# lembar data tidak ada di berkas.} other {# lembar data tidak ada di berkas.}}",
+    "csvOneSheet": "{count, plural, one {# lembar lain tidak ada di berkas.} other {# lembar lain tidak ada di berkas.}}",
+    "csvValues": "{count, plural, one {# sel kehilangan rumus atau formatnya: berkas berisi nilai.} other {# sel kehilangan rumus atau formatnya: berkas berisi nilai.}}",
+    "csvFilter": "Berkas berisi setiap baris: filter tidak diterapkan."
+  }
+}

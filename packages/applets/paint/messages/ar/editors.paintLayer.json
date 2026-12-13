@@ -1,0 +1,116 @@
+{
+  "hints": {
+    "pointText": "لسطر نص",
+    "boxText": "لمربع نص",
+    "commit": "للتأكيد",
+    "maskPaint": "للرسم على القناع: الأسود يخفي، والأبيض يُظهر"
+  },
+  "keys": {
+    "escape": "Esc",
+    "modEnter": "Ctrl+Enter"
+  },
+  "placeholder": "Lorem Ipsum",
+  "typeLayer": "نص",
+  "character": "الحرف",
+  "font": "الخط",
+  "style": "النمط",
+  "weight": {
+    "400": "عادي",
+    "700": "عريض"
+  },
+  "size": "الحجم",
+  "color": "اللون",
+  "align": "المحاذاة",
+  "alignLeft": "يسار",
+  "alignCenter": "وسط",
+  "alignRight": "يمين",
+  "box": "مربع",
+  "commitType": "تأكيد النص",
+  "layerStyle": "نمط الطبقة",
+  "addStyle": "إضافة نمط طبقة",
+  "styles": {
+    "dropShadow": "ظل خارجي",
+    "innerShadow": "ظل داخلي",
+    "outerGlow": "توهج خارجي",
+    "innerGlow": "توهج داخلي",
+    "bevelEmboss": "شطب ونقش بارز",
+    "satin": "ساتان",
+    "stroke": "حد",
+    "colorOverlay": "تراكب لوني",
+    "gradientOverlay": "تراكب تدرج",
+    "patternOverlay": "تراكب نمط"
+  },
+  "removeStyle": "إزالة {name}",
+  "opacity": "العتامة",
+  "angle": "الزاوية",
+  "distance": "المسافة",
+  "spread": "الانتشار",
+  "choke": "الخنق",
+  "styleSize": "الحجم",
+  "position": "الموضع",
+  "positions": {
+    "outside": "خارج",
+    "inside": "داخل",
+    "center": "وسط"
+  },
+  "from": "من",
+  "to": "إلى",
+  "blend": "الوضع",
+  "gradientAlign": "المحاذاة",
+  "alignCanvas": "اللوحة",
+  "alignWithLayer": "الطبقة",
+  "mask": "قناع الطبقة",
+  "maskTitle": "{layer}، قناع الطبقة",
+  "addMask": "إضافة قناع طبقة",
+  "invertMask": "عكس",
+  "disableMask": "إيقاف",
+  "enableMask": "تشغيل",
+  "applyMask": "تطبيق",
+  "deleteMask": "حذف القناع",
+  "applyFailed": "تعذّر تطبيق القناع: {message}",
+  "channels": "القنوات",
+  "channel": {
+    "rgb": "RGB",
+    "r": "أحمر",
+    "g": "أخضر",
+    "b": "أزرق",
+    "a": "ألفا"
+  },
+  "showChannel": "إظهار {name}",
+  "hideChannel": "إخفاء {name}",
+  "tracking": "تباعد الأحرف",
+  "leading": "تباعد الأسطر",
+  "pattern": "النمط",
+  "patterns": {
+    "checks": "رقعة شطرنج",
+    "stripes": "خطوط",
+    "dots": "نقاط",
+    "grid": "شبكة"
+  },
+  "source": "المصدر",
+  "sources": {
+    "edge": "الحافة",
+    "center": "المركز"
+  },
+  "bevelStyle": "النمط",
+  "bevelStyles": {
+    "inner": "شطب داخلي",
+    "outer": "شطب خارجي",
+    "emboss": "نقش بارز"
+  },
+  "depth": "العمق",
+  "direction": "الاتجاه",
+  "directions": {
+    "up": "أعلى",
+    "down": "أسفل"
+  },
+  "soften": "تنعيم",
+  "altitude": "الارتفاع",
+  "highlight": "الإضاءة",
+  "shadow": "الظل",
+  "invert": "عكس",
+  "on": "تشغيل",
+  "off": "إيقاف",
+  "highlightBlend": "وضع مزج الإضاءة",
+  "shadowBlend": "وضع مزج الظل"
+}

@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["CommandagiEdgeModule"]
+  },
+  "android": {
+    "modules": ["com.commandagi.edge.CommandagiEdgeModule"]
+  }
+}

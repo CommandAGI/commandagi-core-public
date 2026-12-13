@@ -1,0 +1,48 @@
+{
+  "name": "@commandagi/computer-host-daemon",
+  "version": "0.1.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Register your computer with CommandAGI: the platform link the local host embeds. It streams the screen and executes remote control through the local host's computer driver, with a rental standby mode.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommandAGI/commandagi-core-public.git",
+    "directory": "deployments/clients/computer-host-daemon"
+  },
+  "homepage": "https://commandagi.com",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "node esbuild.mjs && tsc -p tsconfig.json --emitDeclarationOnly --declarationMap --outDir dist",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo",
+    "build:types": "tsc -p tsconfig.json --emitDeclarationOnly --declarationMap --outDir dist"
+  },
+  "dependencies": {
+    "get-windows": "^9.3.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@commandagi/host-core": "workspace:*",
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "@commandagi/fs-core": "workspace:*"
+  },
+  "author": "CommandAGI",
+  "keywords": [
+    "commandagi",
+    "remote-control",
+    "screen-capture",
+    "automation",
+    "daemon",
+    "host",
+    "agent"
+  ],
+  "sideEffects": false
+}

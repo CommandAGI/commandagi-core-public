@@ -1,0 +1,16 @@
+{
+  "CFBundleDisplayName": "CommandAGI",
+  "NSCameraUsageDescription": "O CommandAGI transmite sua câmera no modo trabalhador visível e pode tirar uma foto quando você toca no obturador na tela. Também usa a profundidade LiDAR do ARKit nos dispositivos compatíveis.",
+  "NSMicrophoneUsageDescription": "O CommandAGI transmite seu microfone no modo trabalhador para que o agente possa ouvir o ambiente ao seu redor.",
+  "NSBluetoothAlwaysUsageDescription": "O CommandAGI usa Bluetooth para encontrar e configurar câmeras próximas, conectar periféricos de força ou táteis no modo trabalhador e permitir que você selecione dados temporários somente leitura de dispositivos BLE próximos.",
+  "NSLocationWhenInUseUsageDescription": "O CommandAGI usa a localização para ler sua rede Wi-Fi atual durante a configuração de câmeras próximas e, quando você ativa separadamente a localização do dispositivo, para informar sua localização atual ao seu agente.",
+  "NSHealthShareUsageDescription": "Com sua permissão, o CommandAGI lê um resumo limitado de bem-estar (passos, energia ativa, frequência cardíaca, sono e treinos) quando um agente pede enquanto este dispositivo está on-line.",
+  "NSHealthUpdateUsageDescription": "O CommandAGI não grava no Saúde. Ele só lê o resumo de bem-estar que você permite.",
+  "NSContactsUsageDescription": "Quando você conecta os Contatos, o CommandAGI pode pesquisar e salvar contatos para o seu agente enquanto este dispositivo está on-line.",
+  "NSCalendarsUsageDescription": "Quando você conecta os Calendários, o CommandAGI pode ler e salvar eventos para o seu agente enquanto este dispositivo está on-line.",
+  "NSRemindersUsageDescription": "Quando você conecta os Lembretes, o CommandAGI pode ler e salvar lembretes para o seu agente enquanto este dispositivo está on-line.",
+  "NSCalendarsFullAccessUsageDescription": "Quando você conecta os Calendários, o CommandAGI pode ler e salvar eventos para o seu agente enquanto este dispositivo está on-line.",
+  "NSRemindersFullAccessUsageDescription": "Quando você conecta os Lembretes, o CommandAGI pode ler e salvar lembretes para o seu agente enquanto este dispositivo está on-line.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Permita que o CommandAGI acesse sua localização.",
+  "NSLocationAlwaysUsageDescription": "Permita que o CommandAGI acesse sua localização."
+}

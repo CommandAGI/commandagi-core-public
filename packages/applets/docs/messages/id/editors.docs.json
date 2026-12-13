@@ -1,0 +1,165 @@
+{
+  "editor": {
+    "error": {
+      "loadFailed": "Dokumen tidak dapat dimuat ({status}).",
+      "imagesMissing": "Gambar-gambar ini tidak dapat dibaca dan ditampilkan sebagai hilang: {paths}",
+      "cannotWriteImages": "Host ini tidak dapat menulis {count} berkas gambar milik dokumen ini, jadi dokumen tidak disimpan.",
+      "cannotWriteImage": "Host ini tidak dapat menulis gambar di samping halaman.",
+      "docxLosses": "Sebagian dokumen tidak punya blok di halaman: {parts}.",
+      "cannotWritePage": "Host ini tidak dapat menulis berkas halaman (.page.tsx) di samping dokumen, jadi tidak disimpan."
+    },
+    "loading": "Membuka…",
+    "download": "Unduh",
+    "close": "Tutup",
+    "formatBar": "Format",
+    "format": {
+      "style": "Gaya",
+      "bold": "Tebal",
+      "italic": "Miring",
+      "underline": "Garis bawah",
+      "strikethrough": "Coret",
+      "inlineCode": "Kode sebaris"
+    },
+    "styles": {
+      "text": "Teks",
+      "heading1": "Judul 1",
+      "heading2": "Judul 2",
+      "heading3": "Judul 3",
+      "quote": "Kutipan",
+      "code": "Kode",
+      "bulleted": "Daftar berpoin",
+      "numbered": "Daftar bernomor",
+      "checklist": "Daftar periksa"
+    },
+    "align": {
+      "left": "Rata kiri",
+      "center": "Tengah",
+      "right": "Rata kanan",
+      "justify": "Rata kiri-kanan"
+    },
+    "block": {
+      "moveUp": "Pindah ke atas",
+      "moveDown": "Pindah ke bawah",
+      "delete": "Hapus blok"
+    },
+    "insert": {
+      "rule": "Sisipkan garis",
+      "picture": "Gambar"
+    },
+    "groups": {
+      "format": "Format",
+      "paragraph": "Paragraf",
+      "insert": "Sisipkan",
+      "view": "Tampilan",
+      "file": "Berkas",
+      "edit": "Edit"
+    },
+    "panels": {
+      "properties": "Properti",
+      "outline": "Garis besar",
+      "pages": "Halaman"
+    },
+    "properties": {
+      "paragraph": "Paragraf",
+      "align": "Perataan",
+      "page": "Halaman",
+      "paper": "Kertas",
+      "typeface": "Huruf",
+      "title": "Judul",
+      "readOnly": "Dokumen ini hanya-baca: tidak ada yang bisa diatur."
+    },
+    "paper": {
+      "letter": "Letter",
+      "a4": "A4"
+    },
+    "typeface": {
+      "sans": "Sans",
+      "serif": "Serif",
+      "mono": "Mono"
+    },
+    "status": {
+      "page": "Halaman",
+      "pageOf": "Halaman {page} dari {count}",
+      "words": "{count, plural, one {# kata} other {# kata}}",
+      "onePage": "1 halaman"
+    },
+    "hints": {
+      "enterKeys": "Enter",
+      "enter": "paragraf baru",
+      "shiftEnterKeys": "Shift+Enter",
+      "shiftEnter": "pemisah baris",
+      "commands": "cari perintah",
+      "newLine": "baris baru",
+      "leaveCodeKeys": "Enter pada baris kosong",
+      "leaveCode": "keluar dari blok kode"
+    },
+    "outline": {
+      "untitledHeading": "Judul tanpa nama",
+      "empty": "Judul akan muncul di sini."
+    },
+    "menu": {
+      "exportHtml": "Ekspor sebagai HTML",
+      "exportMarkdown": "Ekspor sebagai Markdown",
+      "exportPdf": "Ekspor sebagai PDF"
+    },
+    "selectionPalette": {
+      "copy": "Salin",
+      "replaceWith": "Ganti dengan",
+      "replaceUpload": "Unggah gambar…"
+    },
+    "findReplace": {
+      "counting": "Menghitung…",
+      "matches": "{count, plural, =0 {Tidak ada hasil} one {# hasil} other {# hasil}}",
+      "replaced": "{count, plural, one {# diganti} other {# diganti}}"
+    },
+    "losses": {
+      "picture": "{count} gambar: halaman dalam kode menyebut berkas gambar, dan gambarnya tidak ditulis sebagai berkas",
+      "table": "{count} tabel: setiap sel dibaca sebagai paragrafnya sendiri",
+      "footnote": "{count} catatan kaki: halaman tidak punya catatan kaki"
+    }
+  },
+  "blocks": {
+    "placeholder": {
+      "heading1": "Judul 1",
+      "heading2": "Judul 2",
+      "heading3": "Judul 3",
+      "quote": "Kutipan",
+      "code": "Kode",
+      "listItem": "Item daftar",
+      "todo": "Tugas",
+      "paragraph": "Tulis sesuatu…"
+    },
+    "markDone": "Tandai selesai",
+    "markNotDone": "Tandai belum selesai",
+    "image": "Gambar"
+  },
+  "operations": {
+    "link": {
+      "label": "Tautan",
+      "description": "Jadikan teks sebagai tautan: teks yang dipilih, atau untuk agen kemunculan pertamanya di halaman, mengarah ke alamat.",
+      "params": {
+        "text": "Teks",
+        "href": "Alamat"
+      }
+    },
+    "insertImage": {
+      "label": "Sisipkan gambar",
+      "description": "Letakkan gambar di halaman sebagai blok tersendiri: berkas gambar di samping halaman, atau alamat http(s).",
+      "params": {
+        "src": "Gambar",
+        "alt": "Teks alternatif",
+        "after": "Setelah blok"
+      }
+    },
+    "findReplace": {
+      "label": "Cari dan ganti",
+      "description": "Ganti setiap kecocokan sebuah teks di halaman. Kecocokan berada dalam satu rangkaian teks, tidak melintasi batas tanda.",
+      "params": {
+        "find": "Cari",
+        "replace": "Ganti dengan",
+        "matchCase": "Bedakan huruf besar/kecil",
+        "wholeWord": "Kata utuh"
+      }
+    }
+  }
+}

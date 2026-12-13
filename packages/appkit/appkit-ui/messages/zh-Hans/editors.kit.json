@@ -1,0 +1,579 @@
+{
+  "editorLabel": {
+    "draw": "绘图",
+    "paint": "绘画",
+    "sheets": "表格",
+    "3d-design": "三维",
+    "video": "影音工作室",
+    "music": "音乐工作室",
+    "eda": "电路 / PCB",
+    "data": "数据",
+    "docs": "文档",
+    "decks": "幻灯片",
+    "code": "代码"
+  },
+  "mode": {
+    "switcherLabel": "编辑器模式",
+    "byEditor": {
+      "draw": {
+        "paint": {
+          "label": "绘画",
+          "hint": "富有表现力的位图与笔刷操作"
+        },
+        "vector": {
+          "label": "矢量",
+          "hint": "钢笔、形状与精确节点"
+        },
+        "diagram": {
+          "label": "图示",
+          "hint": "形状、连接线与便签"
+        },
+        "schematic": {
+          "label": "原理图",
+          "hint": "元件符号与绑定到引脚的连线"
+        },
+        "photo": {
+          "label": "照片",
+          "hint": "调整、滤镜与裁剪位图"
+        },
+        "slides": {
+          "label": "幻灯片",
+          "hint": "多页演示与放映"
+        }
+      },
+      "sheets": {
+        "grid": {
+          "label": "网格",
+          "hint": "单元格与公式"
+        },
+        "data": {
+          "label": "数据",
+          "hint": "查询大数据与平台数据源"
+        },
+        "pivot": {
+          "label": "数据透视",
+          "hint": "分组与聚合"
+        },
+        "chart": {
+          "label": "图表",
+          "hint": "可视化一个区域"
+        }
+      },
+      "3d-design": {
+        "object": {
+          "label": "实体",
+          "hint": "实体与特征零件建模"
+        },
+        "sketch": {
+          "label": "草图",
+          "hint": "带约束的二维草图"
+        },
+        "sculpt": {
+          "label": "雕刻",
+          "hint": "用笔刷雕刻网格化的实体"
+        },
+        "paint": {
+          "label": "绘制",
+          "hint": "在模型上绘制矢量、文字与贴花"
+        }
+      },
+      "video": {
+        "sequence": {
+          "label": "序列",
+          "hint": "时间线 / 非线性剪辑"
+        },
+        "video": {
+          "label": "片段",
+          "hint": "单个片段的变换、调色与特效"
+        },
+        "audio": {
+          "label": "音频",
+          "hint": "波形：修剪、增益、淡变与混音"
+        }
+      },
+      "eda": {
+        "overview": {
+          "label": "概览",
+          "hint": "项目摘要"
+        },
+        "pcb": {
+          "label": "PCB",
+          "hint": "电路板布局编辑器"
+        },
+        "sch": {
+          "label": "原理图",
+          "hint": "原理图绘制"
+        },
+        "3d": {
+          "label": "三维",
+          "hint": "电路板三维视图"
+        },
+        "setup": {
+          "label": "设置",
+          "hint": "电路板设置与层叠"
+        },
+        "fab": {
+          "label": "制造",
+          "hint": "制造与绘图输出"
+        },
+        "surfaces": {
+          "label": "表面",
+          "hint": "在 CAD 面上放置和布线"
+        },
+        "assembly": {
+          "label": "装配",
+          "hint": "相互连接的电路板"
+        }
+      }
+    }
+  },
+  "selectionPalette": {
+    "label": "选择操作",
+    "emptySubmenu": "这里还没有内容。"
+  },
+  "import": {
+    "banner": "从 <name>{from}</name> 导入 — 保存时将写入 {native} 文件。"
+  },
+  "files": {
+    "empty": "没有相关文件。",
+    "nameLabel": "文件名",
+    "renameFailed": "无法重命名",
+    "rename": "重命名",
+    "renameNamed": "重命名 {name}",
+    "delete": "删除",
+    "deleteNamed": "删除 {name}"
+  },
+  "params": {
+    "title": "参数",
+    "none": "此素材没有参数 — 将按原样插入。",
+    "cancel": "取消",
+    "insert": "插入"
+  },
+  "timeline": {
+    "noTracks": "还没有轨道。",
+    "addKeyHint": "双击添加关键帧",
+    "keyHint": "{at} — 拖动可移动，右键或 Shift+单击可删除",
+    "keyHintValued": "{at} · {value} — 拖动可移动，右键或 Shift+单击可删除"
+  },
+  "transport": {
+    "stop": "停止并回到开头",
+    "jumpStart": "跳到开头（Home）",
+    "stepBack": "后退一步（←）",
+    "play": "播放（空格）",
+    "pause": "暂停（空格）",
+    "stepForward": "前进一步（→）",
+    "jumpEnd": "跳到结尾（End）",
+    "loop": "循环（L）",
+    "playhead": "播放头",
+    "zoomOut": "缩小（−）",
+    "zoomIn": "放大（+）",
+    "speed": "播放速度",
+    "chooseSpeed": "选择播放速度",
+    "customSpeed": "自定义播放速度",
+    "customSpeedPlaceholder": "自定义",
+    "paused": "已暂停",
+    "pauseOption": "暂停",
+    "rate": "{rate}×",
+    "runningHint": "正在以 {rate}× 播放 — 点击可暂停",
+    "pausedHint": "已暂停 — 点击可继续"
+  },
+  "studio": {
+    "template": {
+      "hb-exercise-response": {
+        "label": "运动响应",
+        "question": "心率、血压与血氧如何随需求上升而变化？",
+        "varies": "运动强度"
+      },
+      "hb-heat-ladder": {
+        "label": "热应激梯度",
+        "question": "环境温度升到多少时，体温调节就跟不上了？",
+        "varies": "气温"
+      },
+      "hb-altitude": {
+        "label": "海拔序列",
+        "question": "随着吸入氧含量下降，通气能代偿到什么程度？",
+        "varies": "吸入氧浓度"
+      },
+      "hb-body-form": {
+        "label": "体型对比",
+        "question": "同一套方案在不同体型上读数会不同吗？",
+        "varies": "受试者体型参数"
+      },
+      "hb-acute-conditions": {
+        "label": "急性状况面板",
+        "question": "四种不同的急性应激，从同一基线出发会如何分化？",
+        "varies": "状况预设"
+      },
+      "chem-notations": {
+        "label": "一个分子，三种表示法",
+        "question": "同一个分子，从 SMILES、molfile 和 XYZ 中读出来的结果一致吗？",
+        "varies": "表示法"
+      },
+      "chem-aromatic-redox": {
+        "label": "五元芳香族系列",
+        "question": "替换单个杂原子会让氧化电位移动多少？",
+        "varies": "结构"
+      },
+      "chem-model-comparison": {
+        "label": "模型对比",
+        "question": "四个溶剂化／logP 模型对同一个分子的结论一致吗？",
+        "varies": "预测模型"
+      },
+      "chem-temperature-ladder": {
+        "label": "温度阶梯",
+        "question": "从冰冻到高温，同一个分子的运动是什么样子？",
+        "varies": "温度"
+      },
+      "chem-analgesic-panel": {
+        "label": "镇痛药组合",
+        "question": "四种常见镇痛药在分配系数和分子尺寸上有何差异？",
+        "varies": "结构"
+      },
+      "chem-electron-cloud": {
+        "label": "电子云研究",
+        "question": "不同键级下的总电子密度有何差异？",
+        "varies": "结构"
+      },
+      "geo-shock-panel": {
+        "label": "地缘经济冲击面板",
+        "question": "四种不同的冲击——海峡封锁、出口管制、关税、减产——与同一条基线相比表现如何？",
+        "varies": "冲击类型"
+      },
+      "geo-chokepoint-severity": {
+        "label": "咽喉要道封锁强度（霍尔木兹）",
+        "question": "当霍尔木兹海峡的封锁程度从 30% 升至 90%，剂量—反应关系是怎样的？",
+        "varies": "封锁强度"
+      },
+      "phys-medium-ladder": {
+        "label": "热传导阶梯",
+        "question": "来自一对恒温源的热量在金属、玻璃和水中分别能传到多远？",
+        "varies": "材料"
+      },
+      "bio-division-ladder": {
+        "label": "从生长到分裂",
+        "question": "细胞多快能达到分裂面积？不生长时它会分裂吗？",
+        "varies": "生长速率"
+      },
+      "bio-adhesion-ladder": {
+        "label": "粘附与铺展",
+        "question": "随着界面张力下降，一对粘附的细胞会铺展到什么程度？",
+        "varies": "粘附强度"
+      },
+      "brain-drive-ladder": {
+        "label": "带对照的驱动阶梯",
+        "question": "相对于仅有驱动，连接结构额外贡献了多少？完全没有驱动时又会怎样？",
+        "varies": "外部驱动"
+      }
+    },
+    "templateGallery": {
+      "startFromAnExperiment": "从一个实验开始",
+      "eachOneIsACohort": "每一个都是一组仅在单一变量上不同的{noun} —— 这正是真实实验方案的形态。之后你可以随意修改。",
+      "variesVariable": "变化变量：{variable}",
+      "countNoun": "{count} 个{noun}",
+      "writesProjectFiles": "写入项目文件"
+    },
+    "panes": {
+      "noTrialSelected": "请在网格中或“参数”标签页中选择一个{noun}以查看其数值。",
+      "definitionLabel": "定义",
+      "nothingSelected": "点击视图中的某个对象 —— 原子、器官、国家 —— 其详情将显示在此处。",
+      "inTrial": "位于 <styled>{trialName}</styled>",
+      "compareShowsEvery": "对比会并排显示每一个{noun}，包括隐藏的。添加第二个{noun}即可查看差异。",
+      "readoutHeader": "读数",
+      "hiddenBadge": "已隐藏",
+      "valueHeader": "数值",
+      "factHeader": "属性",
+      "noTrialSelectedTitle": "未选择任何内容",
+      "nothingSelectedTitle": "未选择任何内容",
+      "nothingToPickTitle": "此处无可选取的对象",
+      "sourceLabel": "来源",
+      "reference": {
+        "label": "对比",
+        "hint": "右侧列用于比较每个数值的基准",
+        "optBand": "声明的范围",
+        "hintBand": "探针",
+        "optCohort": "本队列",
+        "hintCohort": "z",
+        "optNone": "无",
+        "noDataset": "未挂载数据集 —— 请在“数据”标签页中添加",
+        "colTrials": "本实验中的试验",
+        "colDistribution": "分布",
+        "moreTrials": "更多试验",
+        "headBand": "正常",
+        "headTrial": "Δ 对比 {name}",
+        "headCohort": "z 对比队列",
+        "headDataset": "百分位 · {label}",
+        "strapLabelBand": "范围",
+        "strapBand": "每个探针自行声明的区间 —— 仅供说明，既非人群数据，也绝非诊断阈值。",
+        "strapLabelTrial": "对比",
+        "strapTrial": "试验“{name}”，同一模拟时刻。",
+        "strapLabelCohort": "队列",
+        "strapCohort": "本实验全部 {count} 个试验（含已隐藏）的均值 ± σ。它描述的是这个网格，而非其他任何范围。",
+        "strapLabelDataset": "数据集",
+        "strapDataset": "在 {label} 中的百分位 —— {count} 条测量，按读数匹配。该比较的可靠性取决于这个文件。"
+      },
+      "time": {
+        "scrub": "读取本试验在此前某一时刻的数值",
+        "live": "实时",
+        "scrubbed": "读取",
+        "toLive": "回到实时",
+        "samples": "{count} 个样本",
+        "samplesTruncated": "最近 {count} 个样本"
+      },
+      "allPicked": "全部 {count} 项"
+    },
+    "trialGrid": {
+      "nothingToObserveYet": "暂无可观察内容",
+      "experimentHoldsTrials": "一个实验包含多个{plural}。添加一个后它会在此处获得自己的视图；之后添加的每一个都会复制前一个{singular}的参数，以便你一次只改变一项内容。",
+      "everyTrialHidden": "所有{noun}均已隐藏。它们仍在运行并出现在对比中 —— 可在“参数”标签页中通过眼睛图标重新显示。",
+      "reframe": "重新取景",
+      "viewSettingsFor": "{name} 的视图设置",
+      "detailsFor": "{name} 的详情",
+      "backToTheGrid": "返回网格",
+      "fillTheViewArea": "填充视图区域"
+    },
+    "parametersPanel": {
+      "noTrialsYet": "暂无{plural}。添加一个以开始实验 —— 之后添加的每个{singular}都会复制其设置，以便你一次只更改一项内容。",
+      "newTrial": "新建{noun}",
+      "experimentDefaults": "实验默认值",
+      "everyTrialThatHasNotSetItsOwn": "每个尚未设置自己数值的{noun}",
+      "collapseTrial": "收起 {name}",
+      "expandTrial": "展开 {name}",
+      "selectTrial": "选择 {name}",
+      "renameTrial": "重命名 {name}",
+      "hideTrialInGrid": "在网格中隐藏 {name}",
+      "showTrialInGrid": "在网格中显示 {name}",
+      "deleteTrial": "删除 {name}",
+      "followingExperimentDefaults": "遵循实验默认值。此处的任何更改仅适用于此{noun}。",
+      "settingsOfItsOwn": "{count} 项自有设置",
+      "everythingElseFollowsExperiment": "—— 其余内容仍遵循实验设置。"
+    },
+    "paramControls": {
+      "aboutGroup": "关于{label}",
+      "resetToExperimentDefault": "将 {label} 重置为实验默认值",
+      "choosePlaceholder": "请选择……",
+      "nothingHereYet": "此处暂无内容。",
+      "oneAtATime": "每次一项",
+      "one": "单选"
+    },
+    "viewSettingsSheet": {
+      "lightingStudio": "影棚",
+      "lightingClinical": "临床",
+      "lightingInspection": "检查",
+      "lightingSoft": "柔和",
+      "lightingDramatic": "戏剧化",
+      "skyboxMatchTheme": "匹配主题",
+      "skyboxNone": "无",
+      "skyboxStudio": "影棚",
+      "skyboxNatural": "自然",
+      "skyboxHome": "居家",
+      "skyboxStore": "商店",
+      "skyboxWarehouse": "仓库",
+      "skyboxFactory": "工厂",
+      "skyboxSpace": "太空",
+      "viewOfTrial": "视图 · {name}",
+      "view": "视图",
+      "presentation": "呈现方式",
+      "environment": "环境",
+      "lighting": "光照",
+      "skybox": "天空盒",
+      "ground": "地面",
+      "groundNote": "在主体下方添加一个承接阴影的地面。",
+      "orthographic": "正交投影",
+      "orthographicNote": "平行投影 —— 不同深度的尺寸保持可比性。",
+      "grid": "网格",
+      "viewsPerRow": "每行视图数",
+      "everyViewInExperiment": "此实验中的所有视图",
+      "thisViewOnly": "仅此视图",
+      "useExperimentsViewSettings": "使用实验的视图设置",
+      "followsExperimentHint": "此视图跟随实验设置 —— 包括其图层 —— 更改实验设置仍会影响它。",
+      "keepsOwnSettingsHint": "此视图会为你在下方所做的更改保留自己的设置，以及在“参数”中为其设置的任何图层；其余内容仍跟随实验设置。",
+      "fewerViewsPerRow": "减少每行视图数",
+      "moreViewsPerRow": "增加每行视图数",
+      "oneWideViewPerRow": "每行一个宽视图",
+      "viewsPerRowCount": "每行 {count} 个视图",
+      "close": "关闭",
+      "howThisOpens": "打开方式",
+      "openViewFromDocument": "按实验作者的设置打开。你在此处的更改仅对你自己生效。",
+      "openViewFromYou": "从你上次离开的位置打开。重置即可按作者的设置查看。",
+      "openViewSaveAsMyDefault": "设为我的默认",
+      "openViewSaveAsDocument": "保存为实验的视图",
+      "openViewReset": "重置为实验的视图"
+    },
+    "toolbar": {
+      "moreViewOptions": "更多视图选项",
+      "more": "更多",
+      "view": "视图",
+      "speedCappedLabel": "速度受限",
+      "speedCapped": "以 {achieved}× 运行",
+      "speedCappedHint": "请求了 {requested}× — 此求解器目前只能维持 {achieved}×。"
+    },
+    "dataPanel": {
+      "named": "Named in this experiment",
+      "unavailable": "The library is not available here."
+    }
+  },
+  "viewport": {
+    "layers": "图层",
+    "showAll": "全部显示",
+    "hideAll": "全部隐藏",
+    "noLayers": "这里暂时没有可显示或隐藏的内容。",
+    "layerCount": "{count, plural, other {# 项}}",
+    "splitLabel": "拆分视图",
+    "splitTo": "拆分为 {layout}",
+    "paneLabel": "窗格 {n}",
+    "paneView": "窗格 {n} 视图"
+  },
+  "regions": {
+    "panelActionsBar": {
+      "panelTools": "面板工具",
+      "appTools": "应用工具",
+      "moreTools": "更多工具",
+      "moreOptions": "更多{label}选项",
+      "emptySubmenu": "这里还没有内容。"
+    }
+  },
+  "creative": {
+    "tools": "工具",
+    "foreground": "前景色",
+    "background": "背景色",
+    "swapColors": "交换颜色 (X)",
+    "defaultColors": "默认颜色 (D)",
+    "reset": "重置{name}",
+    "turnOn": "开启{name}",
+    "turnOff": "关闭{name}",
+    "collapse": "折叠{name}",
+    "expand": "展开{name}",
+    "scrub": "拖动以更改，或输入数值",
+    "scrubAtMin": "已到最小值：{value}",
+    "scrubAtMax": "已到最大值：{value}",
+    "pickColor": "选择颜色",
+    "noFile": "未选择文件",
+    "chooseFile": "选择{name}",
+    "quickActions": "快速操作",
+    "layers": "图层",
+    "showLayer": "显示{name}",
+    "hideLayer": "隐藏{name}",
+    "lockLayer": "锁定{name}",
+    "unlockLayer": "解锁{name}",
+    "effects": "效果",
+    "showEffects": "显示{name}的效果",
+    "hideEffects": "隐藏{name}的效果",
+    "filterKind": "按类型筛选",
+    "allKinds": "全部",
+    "blendMode": "混合模式",
+    "opacity": "不透明度：",
+    "fill": "填充：",
+    "layerCount": "{count} 个图层",
+    "zoom": "缩放",
+    "zoomPresets": "缩放预设",
+    "fit": "适合",
+    "previous": "上一个",
+    "next": "下一个",
+    "findTools": "查找工具和命令",
+    "noMatch": "没有与“{query}”匹配的工具或命令",
+    "searchLabel": "工具和命令",
+    "allTools": "全部工具",
+    "dismiss": "关闭",
+    "selected": "已选择 {count} 项",
+    "clearSelection": "清除选择",
+    "rating": "{count, plural, =0 {无星级} other {# 星}}",
+    "flagged": "已标记",
+    "rejected": "已拒绝",
+    "moreActions": "更多操作",
+    "fieldLabel": "{label}：",
+    "fillColor": "填充 (X)",
+    "strokeColor": "描边 (X)",
+    "swapFillStroke": "互换填充和描边 (Shift+X)",
+    "defaultFillStroke": "默认填充和描边 (D)",
+    "noPaint": "无 (/)",
+    "layerMask": "{name} 的图层蒙版",
+    "targetLayer": "定位 {name}",
+    "targetedLayer": "已定位 {name}"
+  },
+  "opPanel": {
+    "minimize": "最小化",
+    "restore": "还原",
+    "close": "关闭",
+    "minimizeOp": "最小化{name}",
+    "restoreOp": "还原{name}",
+    "closeOp": "关闭{name}"
+  },
+  "operations": {
+    "apply": "应用",
+    "cancel": "取消",
+    "failed": "无法应用：{message}",
+    "useSelection": "使用所选",
+    "addItem": "添加到{field}",
+    "removeItem": "移除{item}",
+    "item": "{field} {index}",
+    "nothingPicked": "未选取",
+    "pickInView": "在视图中选取…",
+    "picked": "已选取 {count} 个",
+    "set": "设置{field}",
+    "json": "JSON 值",
+    "invalidJson": "这不是有效的 JSON。",
+    "errors": {
+      "required": "必填。",
+      "type": "必须是 {expected}。",
+      "integer": "必须是整数。",
+      "enum": "必须是以下之一：{expected}。",
+      "const": "必须是 {expected}。",
+      "minimum": "至少为 {expected}。",
+      "maximum": "最多为 {expected}。",
+      "exclusiveMinimum": "必须大于 {expected}。",
+      "exclusiveMaximum": "必须小于 {expected}。",
+      "minItems": "至少需要 {expected} 项。",
+      "maxItems": "最多 {expected} 项。",
+      "additional": "不是它的字段之一。",
+      "pattern": "格式不正确。",
+      "anyOf": "不符合任何允许的形式。"
+    },
+    "useSelectionFor": "将所选用于{field}",
+    "filter": "筛选{field}",
+    "addTo": "添加到{field}",
+    "choose": "选择…",
+    "chooseFor": "选择{field}",
+    "recordName": "{field}中的名称",
+    "recordValue": "{name}的值",
+    "recordNewName": "{field}中的新名称"
+  },
+  "bomTable": {
+    "quantity": "Quantity",
+    "partNumber": "Part",
+    "partNumberTitle": "The part number, else the manufacturer part number (MPN)",
+    "name": "Name",
+    "qty": "Qty",
+    "supplier": "Supplier",
+    "unit": "Unit",
+    "unitTitle": "The unit price the roll-up chose at a quantity of {quantity}",
+    "extended": "Ext.",
+    "extendedTitle": "What the line adds to one product: its order at the chosen quantity, over that quantity",
+    "made": "made",
+    "noPrice": "No price",
+    "rodNoMaterial": "No material stated",
+    "rodLength": "{length} mm",
+    "rodStrands": "{strands, plural, one {# strand} other {# strands}}",
+    "rodFrom": "Start held on {on} ({kind})",
+    "rodTo": "End held on {on} ({kind})",
+    "lines": "{lines, plural, one {# line} other {# lines}}, {parts, plural, one {# part} other {# parts}}",
+    "extendedTotal": "Lines at {quantity}: {total} per product",
+    "rollupTotal": "Roll-up total with process, assembly and inspection: {total}",
+    "unpriced": "{count, plural, one {# line has no price} other {# lines have no price}}",
+    "pending": "{count, plural, one {# design an item names is} other {# designs items name are}} priced by commandagi check",
+    "short": "Short",
+    "shortTitle": "Units the offers do not cover at a quantity of {quantity}",
+    "shortOf": "{short} of {need} not covered",
+    "needOf": "The order for {quantity} makes {need}: {use} used, the rest spares, attrition or a panel's",
+    "qtyAndNeed": "{qty} ({need})",
+    "through": "{offer} through {via}",
+    "shortLines": "{count, plural, one {# line is short} other {# lines are short}} at {quantity}",
+    "shortLine": "{part}: {covered} of {need} covered, {short} short.",
+    "shortNext": "Next: {offers}.",
+    "shortNoOffer": "No other offer fills it.",
+    "indication": "an indication, not a price",
+    "notApproved": "Not approved",
+    "useOf": "{use} × {quantity} = {total}",
+    "buys": "{offer}: buy {ordered} × {pack}",
+    "buysCount": "{offer}: buy {ordered}"
+  }
+}

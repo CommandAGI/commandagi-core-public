@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="commandagi_a11y_label">Kendali CommandAGI</string>
+  <string name="commandagi_a11y_description">Mengizinkan CommandAGI membaca dan mengendalikan hanya aplikasi yang Anda pilih selama sesi kendali berbatas waktu. Izin Android saja tidak memulai sesi. Notifikasi yang terus tampil menyertakan Hentikan, dan Anda dapat mencabut izin tetap ini di sini kapan saja.</string>
+  <string name="commandagi_a11y_channel">Kendali perangkat CommandAGI</string>
+  <string name="commandagi_a11y_channel_description">Tampil selama CommandAGI dapat membaca atau mengendalikan aplikasi yang dipilih</string>
+  <string name="commandagi_a11y_active">Kendali CommandAGI aktif</string>
+  <string name="commandagi_a11y_active_text">Aplikasi yang dipilih dapat dibaca atau dikendalikan. Ketuk Hentikan untuk mengakhiri sesi.</string>
+  <string name="commandagi_a11y_stop">Hentikan</string>
+</resources>

@@ -1,0 +1,36 @@
+{
+  "name": "commandagi-3d-design-eval",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Headless 3D geometry service (OCCT). Rebuilds a 3D document's feature graph (the graph a .3d.tsx declares) with the exact browser kernel, returns a low-poly GLB + exact measure (bbox/volume). The render half of the editor-observation plane (docs/architecture/platform/EDITOR_OBSERVATION.md).",
+  "scripts": {
+    "prepare-engine": "node scripts/prepare.mjs",
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "selfcheck": "tsx scripts/selfcheck.ts && tsx --test scripts/rod-file.test.ts scripts/sketch-hole-nesting.test.ts scripts/mesh-consumers.test.ts scripts/blender-result.test.ts scripts/optimizer-interruption.test.ts scripts/optimizer-lifetime.test.ts scripts/rebuilds-shapes.test.ts scripts/rebuilds-frontier.test.ts scripts/observe-cache.test.ts scripts/current-body.test.ts scripts/parts-by-address.test.ts scripts/cancelled-request.test.ts scripts/kernel-reset.test.ts scripts/feature-moves.test.ts scripts/stable-body-ids.test.ts scripts/pattern-booleans.test.ts scripts/pattern-bodies.test.ts scripts/deck-plate.test.ts scripts/drawing-hlr.test.ts scripts/draft-plane.test.ts scripts/sheet-unfold.test.ts scripts/sheet-metal.test.ts scripts/sheet-forms.test.ts scripts/shell-validity.test.ts scripts/optimizer-unmeasured.test.ts scripts/face-picks.test.ts scripts/hole-field-mesh.test.ts scripts/kernel-forms.test.ts scripts/many-holes.test.ts scripts/selector-edit.test.ts scripts/planar-face.test.ts scripts/scene-constraints.test.ts scripts/no-user-timing.test.ts scripts/delete-keeps-views.test.ts scripts/mesh-once.test.ts scripts/observe-incremental.test.ts scripts/branch-cache.test.ts scripts/brep-frontier.test.ts scripts/document-session.test.ts scripts/split-build.test.ts scripts/sketch-face-pick.test.ts scripts/frontier-engine.test.ts scripts/body-stream.test.ts",
+    "selfcheck:corpus": "tsx --test scripts/engineering.test.ts scripts/exact-volume.test.ts scripts/engine-parity.test.ts scripts/engine-trap.test.ts scripts/sweep-in-space.test.ts scripts/step-pmi.test.ts scripts/step-pmi-nist.test.ts scripts/feature-cache.test.ts scripts/rebuild-yielding.test.ts scripts/nested-assembly.test.ts scripts/placed-builds.test.ts scripts/mesh-hold.test.ts scripts/instances.test.ts scripts/sources.test.ts scripts/assembly-check-memory.test.ts scripts/corrugated-sheet.test.ts scripts/vibecad-samples.test.ts scripts/vibecad-drawing.test.ts scripts/kept-build-read.test.ts scripts/frontier-cache.test.ts scripts/literal-edit.test.ts scripts/page-split.test.ts scripts/door-stream.test.ts scripts/delete-instant.test.ts scripts/result-contract.test.ts scripts/edit-spans.test.ts scripts/focus-residency.test.ts scripts/open-preview.test.ts",
+    "validate-standard-parts": "tsx scripts/validate-standard-parts.ts",
+    "typecheck": "node scripts/prepare.mjs && tsc --noEmit",
+    "selfcheck:native": "tsx --test scripts/blender-capability.test.ts scripts/blender-import.test.ts scripts/blender-sandbox.test.ts scripts/import-formats.test.ts scripts/step-session.test.ts scripts/rust-sandbox.test.ts",
+    "selfcheck:unsandboxed": "tsx --test scripts/import-formats.test.ts scripts/step-session.test.ts",
+    "rust-seed": "node scripts/rust-seed.mjs",
+    "selfcheck:imports": "node scripts/prepare.mjs && tsx --test scripts/import-formats.test.ts scripts/step-session.test.ts scripts/interchange-roundtrip.test.ts"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "@salusoft89/planegcs": "1.1.7",
+    "brotli": "1.3.3",
+    "clipper-lib": "^6.4.2",
+    "delaunator": "5.1.0",
+    "fflate": "^0.8.3",
+    "nanoid": "^5.1.11",
+    "occt-wasm": "https://pub-b6a15fe2a2a844b29538c2e91a569c52.r2.dev/occt-wasm/occt-wasm-5.7.1-commandagi.4.tgz",
+    "sucrase": "^3.35.1",
+    "three": "0.184.0",
+    "tsx": "^4.22.4",
+    "zod": "3.25.76",
+    "zustand": "^5.0.14"
+  }
+}

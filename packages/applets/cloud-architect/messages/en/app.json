@@ -1,0 +1,197 @@
+{
+  "app": {
+    "cloud": {
+      "applet": {
+        "tabs": {
+          "files": "Files",
+          "resources": "Resources",
+          "providers": "Providers",
+          "properties": "Properties",
+          "ai": "AI",
+          "docs": "Docs",
+          "plan": "Plan",
+          "import": "Import"
+        },
+        "error": {
+          "title": "Couldn't open this project",
+          "body": "Your files are unreachable right now.",
+          "retry": "Try again"
+        },
+        "loading": "Loading project…"
+      },
+      "architectureCanvas": {
+        "empty": {
+          "filesWithRoot": "<strong>{name}</strong> has no Terraform files.",
+          "filesNoRoot": "This project has no Terraform files.",
+          "filesHint": "Add a <code>.tf</code> file and its resources appear here as you type.",
+          "newFileAction": "New main.tf",
+          "sampleAction": "Start from a sample stack"
+        },
+        "emptyGraph": {
+          "title": "No resources yet.",
+          "hint": "Add a <code>resource</code> block to a <code>.tf</code> file to see your architecture here."
+        },
+        "node": {
+          "kindData": "Data",
+          "kindModule": "Mod"
+        },
+        "controls": {
+          "zoomIn": "Zoom in",
+          "zoomOut": "Zoom out",
+          "fitTitle": "Fit to view",
+          "fitAriaLabel": "Fit architecture to view"
+        },
+        "status": {
+          "summary": "{resources, plural, one {# resource} other {# resources}} · {links, plural, one {# link} other {# links}} · Ctrl/⌘-scroll to zoom"
+        }
+      },
+      "filesPanel": {
+        "newFileName": "New file name:",
+        "newFileTitle": "New file",
+        "newFileAriaLabel": "New Terraform file",
+        "projectFallback": "Project",
+        "saveError": "Cloud Architect couldn't save that file. Your edit is still open; please retry.",
+        "editHint": "Edit the HCL — the diagram updates as you type.",
+        "close": "Close",
+        "stateSaving": "Saving…",
+        "stateError": "Not saved",
+        "stateSaved": "Saved to Drive",
+        "stateIdle": "Drive project"
+      },
+      "providersPanel": {
+        "intro": "Connect a platform so agents can plan and apply against it.",
+        "inUseTitle": "In this project",
+        "connect": "Connect",
+        "getCredentials": "Get credentials",
+        "docs": "Docs"
+      },
+      "resourcesPanel": {
+        "emptyState": "No resources parsed yet."
+      },
+      "inspectorPanel": {
+        "projectTitle": "Project",
+        "resources": "Resources",
+        "dependencies": "Dependencies",
+        "providers": "Providers",
+        "emptyHint": "Select a resource on the diagram or in the Resources tree to inspect it.",
+        "type": "Type",
+        "provider": "Provider",
+        "category": "Category",
+        "source": "Source",
+        "attributes": "Attributes",
+        "notes": "Notes",
+        "dependsOn": "Depends on",
+        "usedBy": "Used by",
+        "sourceUml": "Imported from a diagram, line {line}",
+        "sourceManual": "Added manually"
+      },
+      "aiPanel": {
+        "reviewIntent": "Review this Terraform architecture and suggest improvements: {resources}",
+        "noResourcesDefined": "No resources are defined yet.",
+        "heading": "Insights",
+        "isolatedResource": "{name} is isolated — nothing depends on it and it depends on nothing.",
+        "untaggedResources": "{count, plural, one {# AWS resource has no tags} other {# AWS resources have no tags}} — consider a common tagging convention.",
+        "databaseCheck": "{name} is a database — confirm backups and it sits in a private subnet.",
+        "multiCloud": "Multi-cloud: {count, plural, one {# provider} other {# providers}} in one project. Keep credentials scoped per provider.",
+        "noIssues": "No structural issues found in the current graph.",
+        "askAgent": "Ask an agent to improve this"
+      },
+      "docsPanel": {
+        "terraformPlan": "Terraform plan",
+        "title": "Documentation",
+        "selectPrompt": "Select a resource for its exact reference. General guides:",
+        "resourceOn": "A <cat>{category}</cat> resource on {provider}.",
+        "typeReference": "{type} reference",
+        "providerDocs": "{label} provider docs",
+        "resourcesGuide": "Terraform resources guide",
+        "gettingStarted": "Terraform — getting started",
+        "hclReference": "HCL language reference",
+        "mermaidReference": "Mermaid class diagram reference",
+        "providersHeading": "Providers"
+      },
+      "importPanel": {
+        "hint": "Paste a Mermaid class diagram (UML). Preview it, review the diff against the current system, then apply it — nothing is written to your .tf files or any live infrastructure.",
+        "placeholder": "classDiagram\n  class Checkout '{'\n    '<<Service>>'\n    +id\n  '}'",
+        "previewButton": "Preview",
+        "clearButton": "Clear",
+        "degradationsHeading": "Not represented",
+        "diffHeading": "Diff",
+        "diffSummary": "+{added} -{removed} ~{modified} →{renamed}",
+        "noChanges": "No changes from the current system.",
+        "applyButton": "Apply within the schema",
+        "scopeNote": "Applying updates the diagram only. It does not write Terraform and does not touch live infrastructure.",
+        "kind": {
+          "added": "Added",
+          "removed": "Removed",
+          "renamed": "Renamed",
+          "modified": "Modified",
+          "unchanged": "Unchanged"
+        },
+        "renameEvidence": "{method} match, {confidence}% confidence"
+      },
+      "planPanel": {
+        "title": "Plan & diagnostics",
+        "runButton": "Run structural preview",
+        "emptyState": "Run a structural preview to inspect dependency order and source-level risks."
+      },
+      "diagnostic": {
+        "parseFailed": "Failed to parse {path}",
+        "noResources": "No resources found. Add a `resource` block to see it on the diagram.",
+        "parsed": "Parsed {resources, plural, one {# resource} other {# resources}}, {dependencies, plural, one {# dependency} other {# dependencies}} across {files, plural, one {# file} other {# files}}.",
+        "unsupportedDiagramType": "Not a Mermaid class diagram — start the text with `classDiagram`.",
+        "noClasses": "No classes found. Add a `class` block to see it on the diagram.",
+        "parsedUml": "Imported {resources, plural, one {# class} other {# classes}} and {relations, plural, one {# relation} other {# relations}} from the diagram.",
+        "methodsNotRepresented": "{resource}: {count, plural, one {# method is} other {# methods are}} not represented — a deployable-system schema has no field for behavior.",
+        "unparsedLine": "Line {line} could not be understood and was skipped: {text}",
+        "styleIgnored": "Line {line}: style/classDef directives are not represented.",
+        "linkIgnored": "Line {line}: a click/link directive is not represented.",
+        "layoutDirectiveIgnored": "Line {line}: a layout direction directive is not represented — this canvas lays itself out.",
+        "extraStereotypeIgnored": "{resource}: a second stereotype «{stereotype}» is ignored — only the first is kept."
+      },
+      "plan": {
+        "header": "Structural plan preview — derived from source; no provider APIs were called.",
+        "create": "  + create {address}{dependencies, plural, =0 {} one { · after # dependency} other { · after # dependencies}}",
+        "read": "  <= read {address}{dependencies, plural, =0 {} one { · after # dependency} other { · after # dependencies}}",
+        "expand": "  ~ expand {address}{dependencies, plural, =0 {} one { · after # dependency} other { · after # dependencies}}",
+        "publiclyReachable": "  ! {address} appears publicly reachable; verify the intended ingress boundary.",
+        "noBackup": "  ! {address} has no visible backup or point-in-time recovery setting.",
+        "noEncryption": "  ! {address} has no visible encryption-at-rest setting.",
+        "isolated": "  ! {address} is isolated from the known dependency graph.",
+        "summary": "Preview: {creates} create, {reads} read, {modules, plural, one {# module} other {# modules}}; 0 change and 0 destroy inferred without prior state."
+      },
+      "provider": {
+        "aws": {
+          "label": "AWS",
+          "blurb": "EC2, VPC, S3, RDS, Lambda, ECS/EKS — the full Amazon Web Services surface."
+        },
+        "gcp": {
+          "label": "Google Cloud",
+          "blurb": "Compute Engine, Cloud Run, GKE, BigQuery, Cloud Storage."
+        },
+        "azure": {
+          "label": "Azure",
+          "blurb": "Virtual Machines, App Service, AKS, Cosmos DB, Blob Storage."
+        },
+        "cloudflare": {
+          "label": "Cloudflare",
+          "blurb": "DNS, CDN, Workers, R2, Zero Trust."
+        },
+        "kubernetes": {
+          "label": "Kubernetes",
+          "blurb": "Deployments, Services, ConfigMaps — against any cluster."
+        },
+        "github": {
+          "label": "GitHub",
+          "blurb": "Repos, Actions, environments, org settings as code."
+        },
+        "datadog": {
+          "label": "Datadog",
+          "blurb": "Monitors, dashboards, SLOs."
+        }
+      },
+      "page": {
+        "title": "Cloud Architect"
+      }
+    }
+  }
+}

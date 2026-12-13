@@ -1,0 +1,269 @@
+{
+  "editor": {
+    "loading": "開いています…",
+    "loadFailed": "ファイルを読み込めませんでした（{status}）。",
+    "download": "ダウンロード",
+    "close": "閉じる",
+    "readOnlyDataset": "読み取り専用のデータセットです。問い合わせを実行してください。編集できるシートを追加するには、ブックを保存します。",
+    "undo": "元に戻す（⌘Z）",
+    "redo": "やり直す（⌘⇧Z）",
+    "tablesRail": "テーブル",
+    "menuSave": "保存（.sheet.tsx）",
+    "csvNeedsResult": "{sheet} を開き、まず問い合わせを実行してください。データシートの CSV には、表示されている結果が含まれます。",
+    "clearFilter": "フィルターを解除"
+  },
+  "tabs": {
+    "rename": "シート名を変更",
+    "moveLeft": "左に移動",
+    "moveRight": "右に移動",
+    "delete": "シートを削除",
+    "actionsFor": "{name} の操作",
+    "add": "シートを追加",
+    "addDataSource": "データソースを追加",
+    "addDataSourceTitle": "データソースを追加（サーフェス / HTTP URL）",
+    "emptySubmenu": "まだ何もありません。"
+  },
+  "panels": {
+    "column": "{column} 列",
+    "noTables": "テーブルはありません。",
+    "toggleColumns": "列の表示を切り替え",
+    "viewBadge": "ビュー",
+    "cell": "セル",
+    "content": "内容",
+    "emptyCell": "空",
+    "numberFormatLabel": "数値の書式",
+    "style": "スタイル",
+    "wrap": "折り返し",
+    "alignLabel": "配置",
+    "clearCell": "セルをクリア",
+    "pivot": "ピボット",
+    "chart": "グラフ",
+    "align": {
+      "left": "左",
+      "center": "中央",
+      "right": "右"
+    },
+    "numberFormat": {
+      "general": "標準",
+      "number": "数値",
+      "int": "整数",
+      "currency": "通貨",
+      "percent": "パーセント",
+      "date": "日付"
+    },
+    "deleteChart": "グラフを削除",
+    "deletePivot": "ピボットテーブルを削除",
+    "filter": "フィルター · {range}",
+    "removeCriterion": "列 {column} の条件を削除",
+    "clearFilter": "フィルターを解除",
+    "filterTest": {
+      "equals": "に等しい",
+      "notEquals": "に等しくない",
+      "contains": "を含む",
+      "greater": "より大きい",
+      "less": "より小さい",
+      "blank": "空白である",
+      "notBlank": "空白ではない"
+    },
+    "bold": "太字",
+    "italic": "斜体"
+  },
+  "chartAria": {
+    "bar": "棒グラフ",
+    "line": "折れ線グラフ",
+    "area": "面グラフ",
+    "scatter": "散布図",
+    "pie": "円グラフ"
+  },
+  "grid": {
+    "formulaError": "数式エラー",
+    "formulaPlaceholder": "値または =数式を入力",
+    "filtered": "この列はフィルターされています",
+    "openChart": "{name} — ダブルクリックでグラフビューに開きます"
+  },
+  "selectionPalette": {
+    "copy": "コピー",
+    "bold": "太字",
+    "italic": "斜体",
+    "formatHint": "数値の書式",
+    "alignHint": "配置",
+    "mixed": "混在",
+    "autofitColumn": "列幅を自動調整",
+    "deleteRange": "内容をクリア"
+  },
+  "data": {
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "実行",
+    "liveSurface": "ライブサーフェス · <name>{engine}</name> — 読み取り専用の投影です。",
+    "refresh": "更新",
+    "rowCount": "{count, plural, one {{formatted} 行} other {{formatted} 行}}",
+    "elapsed": "{ms} ms",
+    "capped": "上限に達しました",
+    "runToSee": "問い合わせを実行すると、結果が表示されます。",
+    "noResults": "結果はまだありません。"
+  },
+  "pivotView": {
+    "dataSheet": "ピボットテーブルは、グリッドシートのセルを読み取ります。データシートをグループ化するには、その問い合わせで GROUP BY を使ってください。",
+    "none": "{sheet} にはピボットテーブルがありません。",
+    "insert": "ピボットテーブル",
+    "pivots": "このシートのピボットテーブル",
+    "problem": "このピボットテーブルは表示できません：{message}"
+  },
+  "chartView": {
+    "needNumeric": "グラフの範囲に、見出しの下の行がありません。",
+    "dataSheet": "グラフは、グリッドシートのセルを読み取ります。データシートにはセルがありません。",
+    "none": "{sheet} にはグラフがありません。",
+    "insert": "グラフを挿入",
+    "charts": "このシートのグラフ",
+    "problem": "このグラフは描画できません：{message}"
+  },
+  "source": {
+    "title": "データソースを追加",
+    "tabSurface": "サーフェス",
+    "tabRemote": "HTTP URL",
+    "endpointUrl": "エンドポイント URL",
+    "urlPlaceholder": "https://example.com/data.parquet",
+    "urlHint": "CSV、JSON、NDJSON、Parquet を返します。サーバー側で取得し（CORS の制約なし）、ブラウザー内のエンジンに読み込みます。すべて SQL で問い合わせできます。",
+    "addSource": "ソースを追加",
+    "surface": {
+      "threads": {
+        "label": "会話",
+        "hint": "エージェントの実行とワールド"
+      },
+      "drive": {
+        "label": "ドライブのファイル",
+        "hint": "ドライブ内のすべて"
+      },
+      "snapshots": {
+        "label": "スナップショット",
+        "hint": "取得したマシンの状態"
+      },
+      "devices": {
+        "label": "デバイス",
+        "hint": "カメラ、アーム、ホスト"
+      },
+      "notifications": {
+        "label": "通知",
+        "hint": "受信トレイのフィード"
+      },
+      "credits": {
+        "label": "クレジット履歴",
+        "hint": "台帳の項目"
+      },
+      "marketplace": {
+        "label": "マイ出品",
+        "hint": "あなたのマーケットプレイスの提供"
+      }
+    },
+    "close": "閉じる"
+  },
+  "summary": {
+    "readFailed": "ブックを読み込めませんでした",
+    "loading": "ブックを読み込んでいます…",
+    "extent": "{rows}×{cols}",
+    "cells": "{count, plural, one {{formatted} セル} other {{formatted} セル}}",
+    "formulas": "{count, plural, one {{formatted} 件の数式} other {{formatted} 件の数式}}",
+    "dataSheet": "データ · {kind}"
+  },
+  "operations": {
+    "sortRange": {
+      "label": "並べ替え",
+      "description": "範囲の行を、いずれかの列で並べ替えます。行は一緒に移動します。移動した行の数式は、元の行を参照し続けます。空白のセルは最後になります。",
+      "params": {
+        "sheet": "シート",
+        "range": "範囲",
+        "by": "並べ替える列",
+        "descending": "大きい順",
+        "header": "最初の行は見出しです"
+      }
+    },
+    "pivotTable": {
+      "label": "ピボットテーブル",
+      "description": "範囲のピボットテーブルを作成します。シートのコードに <pivot> 要素を作り、行を 1 つのフィールドでグループ化し（任意で 2 つ目を列として）、3 つ目の値を集計します。ピボットビューは、セルが変わるたびに計算します。ファイルには何も計算されて保存されません。",
+      "params": {
+        "sheet": "シート",
+        "range": "元の範囲",
+        "rows": "行",
+        "columns": "列",
+        "value": "値",
+        "aggregate": "集計",
+        "name": "名前"
+      }
+    },
+    "export": {
+      "label": "エクスポート",
+      "description": "ブックをエクスポートします。Excel ブック（.xlsx：すべてのグリッドシート、結果付きの Excel 数式、数値の書式と基本的なスタイル、範囲と非表示の行としてのフィルター、値のシートとしてのピボットテーブル。グラフは含みません）、または 1 つのシートの値を CSV で出力します。サーバーはファイルを base64 で返します。また、その形式で保持されなかったものも返します。エラーが返された場合、ファイルは作成されていません。",
+      "params": {
+        "format": "形式",
+        "sheet": "シート"
+      },
+      "values": {
+        "format": {
+          "xlsx": "Excel（.xlsx）",
+          "csv": "CSV"
+        }
+      }
+    },
+    "insertChart": {
+      "label": "グラフを挿入",
+      "description": "シートの範囲のグラフを挿入します。シートのコードに <chart> 要素を作ります。範囲の最初の行はフィールド名になります。1 つのフィールドが点のラベルになり、系列のフィールドはそれぞれ描画されます。グラフビューで表示と編集ができます。ファイルには何も計算されて保存されません。",
+      "params": {
+        "sheet": "シート",
+        "range": "範囲",
+        "kind": "種類",
+        "category": "カテゴリ（ラベル）",
+        "series": "系列（値）",
+        "title": "タイトル",
+        "at": "配置先のセル",
+        "name": "名前"
+      }
+    },
+    "filter": {
+      "label": "フィルター",
+      "description": "1 つの列の条件で、シートをフィルターします。シートのコードに <filter> 要素を作り、列ごとに <criterion> を 1 つ置きます。見出しの下の範囲の行のうち、条件を満たさない行は非表示になります。何も削除されません。列の以前の条件は置き換えられます。",
+      "params": {
+        "sheet": "シート",
+        "range": "範囲",
+        "column": "列",
+        "test": "次の行を残す条件",
+        "value": "値"
+      }
+    }
+  },
+  "values": {
+    "AggFn": {
+      "sum": "合計",
+      "count": "件数",
+      "avg": "平均",
+      "min": "最小",
+      "max": "最大",
+      "first": "先頭"
+    },
+    "ChartKind": {
+      "bar": "棒",
+      "line": "折れ線",
+      "area": "面",
+      "scatter": "散布図",
+      "pie": "円"
+    },
+    "FilterTest": {
+      "equals": "に等しい",
+      "notEquals": "に等しくない",
+      "contains": "を含む",
+      "greater": "より大きい",
+      "less": "より小さい",
+      "blank": "空白である",
+      "notBlank": "空白ではない"
+    }
+  },
+  "exportLosses": {
+    "title": "この形式では保持されません",
+    "charts": "{count, plural, one {# 件のグラフはファイルに含まれません。} other {# 件のグラフはファイルに含まれません。}}",
+    "pivots": "{count, plural, one {# 件のピボットテーブルは、値のシートとして書き出されます。} other {# 件のピボットテーブルは、値のシートとして書き出されます。}}",
+    "filterCriteria": "{count, plural, one {# 件のシートのフィルターは、範囲と非表示の行を保持しますが、条件は保持しません。} other {# 件のシートのフィルターは、範囲と非表示の行を保持しますが、条件は保持しません。}}",
+    "dataSheets": "{count, plural, one {# 件のデータシートはファイルに含まれません。} other {# 件のデータシートはファイルに含まれません。}}",
+    "csvOneSheet": "{count, plural, one {# 件のほかのシートはファイルに含まれません。} other {# 件のほかのシートはファイルに含まれません。}}",
+    "csvValues": "{count, plural, one {# 個のセルは数式または書式を失います。ファイルには値が入ります。} other {# 個のセルは数式または書式を失います。ファイルには値が入ります。}}",
+    "csvFilter": "ファイルにはすべての行が入ります。フィルターは適用されません。"
+  }
+}

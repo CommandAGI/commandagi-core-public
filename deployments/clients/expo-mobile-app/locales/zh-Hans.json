@@ -1,0 +1,16 @@
+{
+  "CFBundleDisplayName": "CommandAGI",
+  "NSCameraUsageDescription": "CommandAGI 会在可见的工作者模式下传输你的摄像头画面，并在你点按屏幕上的快门时拍摄一张照片。在支持的设备上，它还会使用 ARKit LiDAR 深度数据。",
+  "NSMicrophoneUsageDescription": "CommandAGI 会在工作者模式下传输你的麦克风声音，让智能体能听到你周围的环境。",
+  "NSBluetoothAlwaysUsageDescription": "CommandAGI 使用蓝牙来查找并设置附近的摄像头、在工作者模式下连接力觉或触觉外设，并让你从附近的 BLE 设备中选择临时的只读数据。",
+  "NSLocationWhenInUseUsageDescription": "CommandAGI 使用位置信息来在设置附近摄像头时读取你当前的 Wi-Fi 网络；当你另外开启设备位置时，也会向你的智能体提供当前位置。",
+  "NSHealthShareUsageDescription": "经你允许，当智能体在此设备在线时提出请求，CommandAGI 会读取一份有限的健康摘要：步数、活动能量、心率、睡眠和体能训练。",
+  "NSHealthUpdateUsageDescription": "CommandAGI 不会写入“健康”。它只读取你允许的健康摘要。",
+  "NSContactsUsageDescription": "当你连接“通讯录”后，CommandAGI 可以在此设备在线时为你的智能体搜索和保存联系人。",
+  "NSCalendarsUsageDescription": "当你连接“日历”后，CommandAGI 可以在此设备在线时为你的智能体读取和保存日程。",
+  "NSRemindersUsageDescription": "当你连接“提醒事项”后，CommandAGI 可以在此设备在线时为你的智能体读取和保存提醒事项。",
+  "NSCalendarsFullAccessUsageDescription": "当你连接“日历”后，CommandAGI 可以在此设备在线时为你的智能体读取和保存日程。",
+  "NSRemindersFullAccessUsageDescription": "当你连接“提醒事项”后，CommandAGI 可以在此设备在线时为你的智能体读取和保存提醒事项。",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "允许 CommandAGI 访问你的位置。",
+  "NSLocationAlwaysUsageDescription": "允许 CommandAGI 访问你的位置。"
+}

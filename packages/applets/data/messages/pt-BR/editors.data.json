@@ -1,0 +1,61 @@
+{
+  "editor": {
+    "tablesRail": "Tabelas",
+    "noTables": "Nenhuma tabela encontrada.",
+    "unavailable": "Indisponível",
+    "loadingSchema": "Carregando esquema…",
+    "browse": "Navegar",
+    "sql": "SQL",
+    "rowCount": "{count, plural, one {{formatted} linha} other {{formatted} linhas}}",
+    "rowCountPending": "…",
+    "loading": "Carregando…",
+    "pickTable": "Selecione uma tabela para navegar.",
+    "emptyTable": "Tabela vazia.",
+    "viewBadge": "Visão",
+    "toggleColumns": "Alternar colunas",
+    "kindDatabase": "Banco de dados",
+    "recoverable": "Você ainda pode baixar o arquivo bruto.",
+    "download": "Baixar",
+    "close": "Fechar",
+    "readOnlyCopy": "Uma cópia somente leitura do arquivo SQLite: as alterações feitas aqui ficam nesta sessão e não são gravadas no arquivo.",
+    "skippedTable": "{name}: não legível aqui ({reason})"
+  },
+  "export": {
+    "button": "Exportar",
+    "tableAsCsv": "Tabela como CSV",
+    "tableAsParquet": "Tabela como Parquet",
+    "menuCsv": "Exportar tabela como CSV",
+    "menuParquet": "Exportar tabela como Parquet",
+    "failed": "Falha na exportação"
+  },
+  "console": {
+    "sqlLabel": "Consulta SQL",
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Executar",
+    "engineShort": "DuckDB",
+    "engineLong": "DuckDB SQL · resultados limitados a {cap} linhas",
+    "queryFailed": "Falha na consulta",
+    "elapsed": "{ms} ms",
+    "staleSql": "Mostrando a última execução; execute o SQL editado para atualizar",
+    "truncated": "Há mais linhas disponíveis; refine a consulta ou exporte o resultado completo",
+    "runToSee": "Execute uma consulta para ver os resultados.",
+    "noResults": "Ainda não há resultados de consulta."
+  },
+  "profile": {
+    "heading": "Perfil",
+    "pick": "Selecione uma tabela ou execute uma consulta para criar o perfil de suas colunas.",
+    "profiling": "Criando o perfil de {relation}…",
+    "noColumns": "Não há colunas para criar o perfil.",
+    "distinct": "Distintos",
+    "nulls": "Nulos",
+    "min": "Mín",
+    "max": "Máx",
+    "mean": "Média",
+    "nullsWithPct": "{count} ({pct})",
+    "topValues": "Valores mais frequentes",
+    "emptyValue": "(vazio)"
+  },
+  "grid": {
+    "null": "NULL"
+  }
+}

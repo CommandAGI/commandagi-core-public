@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- USB host (OTG) is required to drive a wired robot; declared optional so the app still installs
+       on devices without it (the module just reports no robot attached). -->
+  <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+</manifest>

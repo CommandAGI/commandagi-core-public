@@ -1,0 +1,77 @@
+{
+  "operations": {
+    "create": {
+      "label": "Tugas baru",
+      "description": "Tugas adalah dokumen `.task.tsx` dalam kode (folder default `Tasks/`), dan itulah sumber kebenarannya; indeks yang dibaca kueri diturunkan darinya. `assignees` berupa `user:<id>` atau `agent:<id>`: tugas yang ditugaskan ke agen adalah pekerjaan yang bisa dijalankan. `parentId` menyarangkannya sebagai subtugas (subtugas adalah tugas: bidang yang sama, berkas sendiri). `projects` berisi id dokumen proyek; satu tugas boleh berada di banyak proyek.",
+      "params": {
+        "title": "Judul",
+        "glyph": "Glif",
+        "status": "Status",
+        "priority": "Prioritas",
+        "assignees": "Penerima tugas",
+        "projects": "Proyek",
+        "blockedBy": "Terhambat oleh",
+        "labels": "Label",
+        "startAt": "Mulai",
+        "dueAt": "Tenggat",
+        "body": "Rincian",
+        "threadId": "Percakapan",
+        "parentId": "Subtugas dari",
+        "dir": "Folder",
+        "taskKey": "Kunci"
+      },
+      "values": {
+        "status": {
+          "todo": "Belum dikerjakan",
+          "doing": "Sedang dikerjakan",
+          "blocked": "Terhambat",
+          "done": "Selesai",
+          "cancelled": "Dibatalkan"
+        },
+        "priority": {
+          "none": "Tanpa prioritas",
+          "low": "Rendah",
+          "medium": "Sedang",
+          "high": "Tinggi",
+          "urgent": "Mendesak"
+        }
+      }
+    },
+    "update": {
+      "label": "Perbarui tugas",
+      "description": "Mengubah tugas (atau subtugas: keduanya sama) berdasarkan id. Hanya bidang yang Anda kirim yang berubah; daftar menggantikan daftar lama. Status done atau cancelled menutup tugas dan mencatat `closedAt`; membuka kembali menghapusnya. Penulisan yang kalah dalam balapan dengan suntingan lain ditolak (409 atau 412) dan tidak pernah digabung: baca tugas lagi dengan task_get, lalu coba lagi."
+    },
+    "assign": {
+      "label": "Penerima tugas",
+      "description": "Tetapkan siapa yang bertanggung jawab atas tugas yang masih terbuka. Daftar menggantikan daftar tugas.",
+      "params": {
+        "assignees": "Penerima tugas"
+      }
+    },
+    "setProjects": {
+      "label": "Proyek",
+      "description": "Tetapkan proyek tempat tugas yang masih terbuka berada. Daftar menggantikan daftar tugas.",
+      "params": {
+        "projects": "Proyek"
+      }
+    },
+    "setBlockedBy": {
+      "label": "Terhambat oleh",
+      "description": "Tetapkan tugas yang harus selesai sebelum tugas yang masih terbuka. Daftar menggantikan daftar tugas.",
+      "params": {
+        "blockedBy": "Terhambat oleh"
+      }
+    }
+  },
+  "errors": {
+    "changed": "Tugas berubah sejak halaman ini membacanya, jadi tidak ada yang ditulis. Muat ulang lalu coba lagi.",
+    "unversioned": "Tugas ini dimuat tanpa versi, jadi tidak dapat diubah dengan aman. Muat ulang halaman terlebih dahulu.",
+    "notCreated": "Tugas tidak dibuat.",
+    "notSaved": "Perubahan tidak disimpan.",
+    "offline": "Tidak ada yang ditulis: Anda mungkin sedang luring."
+  },
+  "picks": {
+    "agent": "Agen",
+    "notResolved": "Belum terselesaikan"
+  }
+}

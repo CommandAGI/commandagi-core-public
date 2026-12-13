@@ -1,0 +1,61 @@
+{
+  "editor": {
+    "tablesRail": "الجداول",
+    "noTables": "لم يُعثر على جداول.",
+    "unavailable": "غير متاح",
+    "loadingSchema": "جارٍ تحميل المخطط…",
+    "browse": "استعراض",
+    "sql": "SQL",
+    "rowCount": "{count, plural, zero {{formatted} صف} one {{formatted} صف واحد} two {{formatted} صفّان} few {{formatted} صفوف} many {{formatted} صفًا} other {{formatted} صف}}",
+    "rowCountPending": "…",
+    "loading": "جارٍ التحميل…",
+    "pickTable": "اختر جدولًا لاستعراضه.",
+    "emptyTable": "الجدول فارغ.",
+    "viewBadge": "عرض",
+    "toggleColumns": "إظهار الأعمدة أو إخفاؤها",
+    "kindDatabase": "قاعدة بيانات",
+    "recoverable": "يمكنك تنزيل الملف الأصلي.",
+    "download": "تنزيل",
+    "close": "إغلاق",
+    "readOnlyCopy": "نسخة للقراءة فقط من ملف SQLite: تبقى التغييرات التي تُجرى هنا في هذه الجلسة ولا تُكتب في الملف.",
+    "skippedTable": "{name}: غير قابل للقراءة هنا ({reason})"
+  },
+  "export": {
+    "button": "تصدير",
+    "tableAsCsv": "الجدول بصيغة CSV",
+    "tableAsParquet": "الجدول بصيغة Parquet",
+    "menuCsv": "تصدير الجدول بصيغة CSV",
+    "menuParquet": "تصدير الجدول بصيغة Parquet",
+    "failed": "فشل التصدير"
+  },
+  "console": {
+    "sqlLabel": "استعلام SQL",
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "تشغيل",
+    "engineShort": "DuckDB",
+    "engineLong": "DuckDB SQL · النتائج محدودة بـ {cap} صف",
+    "queryFailed": "فشل الاستعلام",
+    "elapsed": "{ms} ملي ثانية",
+    "staleSql": "يُعرض آخر تشغيل؛ شغّل SQL المعدّل لتحديث النتائج",
+    "truncated": "توجد صفوف إضافية؛ حدّد الاستعلام أو صدّر النتائج الكاملة",
+    "runToSee": "شغّل استعلامًا لعرض النتائج.",
+    "noResults": "لا توجد نتائج استعلام بعد."
+  },
+  "profile": {
+    "heading": "الملف التعريفي",
+    "pick": "اختر جدولًا أو شغّل استعلامًا لتحليل أعمدته.",
+    "profiling": "جارٍ تحليل {relation}…",
+    "noColumns": "لا توجد أعمدة للتحليل.",
+    "distinct": "قيم فريدة",
+    "nulls": "قيم فارغة",
+    "min": "الأدنى",
+    "max": "الأعلى",
+    "mean": "المتوسط",
+    "nullsWithPct": "{count} ({pct})",
+    "topValues": "أعلى القيم",
+    "emptyValue": "(فارغ)"
+  },
+  "grid": {
+    "null": "NULL"
+  }
+}

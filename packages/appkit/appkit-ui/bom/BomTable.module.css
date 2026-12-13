@@ -1,0 +1,82 @@
+/* The BOM tab's table (BomTable.tsx), in the shell's tokens: the 3D, schematic and board editors draw it the same way.
+   A line of the linked selection is marked, picked strongly and pointed at lightly. */
+.quantity {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 11px;
+}
+.scroll {
+  max-height: 50vh;
+  overflow: auto;
+  margin: 0 8px;
+  border: 1px solid var(--line, #e9e8e1);
+  border-radius: var(--r-sm, 8px);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  table-layout: fixed;
+}
+.table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel-2, #f5f5f1);
+  color: var(--muted, #87867d);
+  font-weight: 500;
+  text-align: start;
+  padding: 3px 4px;
+}
+.table td {
+  padding: 2px 4px;
+  border-top: 1px solid var(--line, #e9e8e1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.table .num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.table tbody tr {
+  cursor: pointer;
+}
+.table tbody tr.pointed {
+  background: var(--panel-2, #f5f5f1);
+}
+.table tbody tr.picked {
+  background: var(--accent-soft, rgba(0, 0, 0, 0.08));
+  color: var(--text, inherit);
+}
+.totals {
+  padding: 6px 12px;
+  font-size: 11px;
+  color: var(--muted, #87867d);
+}
+/* A line its offers do not cover at the chosen quantity, and the list of what is short under the table. */
+.table tbody tr.short td:nth-child(5) {
+  color: var(--danger, #b3261e);
+  font-weight: 600;
+}
+.shortTotal {
+  color: var(--danger, #b3261e);
+}
+.shortages {
+  margin: 0 12px 8px;
+  text-align: start;
+  padding-inline-start: 16px;
+  font-size: 11px;
+  color: var(--text, inherit);
+}
+.shortages li {
+  margin: 2px 0;
+}
+.rod {
+  display: block;
+  color: var(--muted, #77766f);
+  font-size: 0.85em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

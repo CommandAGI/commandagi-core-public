@@ -1,0 +1,349 @@
+{
+  "app": {
+    "code": {
+      "app": {
+        "agentGate": {
+          "attachFailed": "{count, plural, one {{label} couldn't be attached to the new workspace.} other {# computers couldn't be attached to the new workspace.}}",
+          "pickAgentBody": "Create or select one of your agents to start the workspace.",
+          "pickAgentTitle": "Pick an agent first",
+          "startFailedTitle": "Couldn't start the agent"
+        },
+        "agentReconnecting": "The workspace is reconnecting. Please send that message again.",
+        "buttons": {
+          "commit": "Commit",
+          "couldntOpenFile": "Couldn't open this file",
+          "explain": "Explain",
+          "improve": "Improve",
+          "previewUnavailable": "Preview unavailable",
+          "run": "Run",
+          "save": "Save",
+          "saveCopy": "Save copy",
+          "tryAgain": "Try again"
+        },
+        "closeTab": {
+          "bodyUnsavedLoss": "Your unsaved changes to this file will be lost.",
+          "bodyUntitledLoss": "This file has never been saved, so its contents will be lost.",
+          "confirmTitle": "Close {label} without saving?",
+          "discardChanges": "Discard changes"
+        },
+        "commitChanges": {
+          "commitRejectedTabs": "The commit was rejected. Your edits are still in their tabs.",
+          "nothingToCommit": "Nothing to commit.",
+          "pushedWhileCommitting": "Someone pushed while this commit was in flight. Try again.",
+          "staleFiles": "{count, plural, one {{path} was opened before the latest push to {slug}. Reopen and merge the latest version before committing.} other {# files were opened before the latest push to {slug}. Reopen and merge the latest version before committing.}}"
+        },
+        "commitFile": {
+          "branchMovedBody": "Someone pushed to this branch since you opened the file. Reopen it to get the latest version — your edits are still here in the tab.",
+          "branchMovedTitle": "The branch moved",
+          "commitRejectedBody": "The commit was rejected. Your edits are still in the tab.",
+          "confirmCommit": "Commit",
+          "couldNotCommitTitle": "Couldn't commit",
+          "promptBody": "Commits directly to {slug} — no machine involved.",
+          "promptInitialValue": "Update {file}",
+          "promptTitle": "Commit message"
+        },
+        "common": {
+          "ok": "OK"
+        },
+        "computerConnect": {
+          "failedTitle": "Couldn't open that computer"
+        },
+        "connectMenu": {
+          "computersHeading": "Computers",
+          "phonesHeading": "Phones",
+          "registerEmbodiment": "Register a device…",
+          "savedState": "{name} (saved state)",
+          "virtualMachine": "Virtual machine"
+        },
+        "emptyEditor": {
+          "connectComputer": "Connect computer",
+          "hint": "Nothing open yet. Start a new file with ＋, open one from the Explorer, or ask the agent to work on this folder. Connect a computer only when you need native binaries or a live screen.",
+          "newFile": "New file",
+          "newTerminal": "New terminal"
+        },
+        "emptySubmenu": "Nothing here yet.",
+        "explainPrompt": {
+          "withoutSelection": "Explain the active file and its role in this folder.",
+          "withSelection": "Explain the selected code and call out any risks."
+        },
+        "fileLoad": {
+          "couldNotLoad": "Couldn't load {name}.",
+          "recoveredStale": "Recovered edits for {name}, but the saved file also changed. Review before replacing it.",
+          "recoveredSuccess": "Recovered unsaved edits for {name}."
+        },
+        "goToLine": {
+          "confirm": "Go",
+          "placeholder": "Line number",
+          "title": "Go to line"
+        },
+        "headerButtons": {
+          "newTerminal": "New terminal",
+          "streamsAgent": "Streams & Agent",
+          "streamsAgentWithLabel": "Streams & Agent · {label}"
+        },
+        "improvePrompt": {
+          "withoutSelection": "Review and improve the active file. Preserve behavior and verify the change.",
+          "withSelection": "Improve the selected code. Preserve behavior, explain the change, and verify it."
+        },
+        "machineConnected": "{label} connected to Code.",
+        "merge": {
+          "applyMerge": "Apply merge",
+          "banner": "The saved file changed. Review local, base, and remote versions before saving.",
+          "base": "Base",
+          "keepLocal": "Keep local",
+          "local": "Local",
+          "mergedResult": "Merged result",
+          "remote": "Remote",
+          "useRemote": "Use remote"
+        },
+        "newAgent": {
+          "confirmLabel": "Create",
+          "createFailedTitle": "Couldn't create the agent",
+          "placeholder": "Agent name",
+          "promptTitle": "New agent"
+        },
+        "newTab": {
+          "gitHistory": "Git History",
+          "newFile": "New File",
+          "newNotebook": "New Notebook",
+          "newTerminal": "New Terminal",
+          "openEllipsis": "Open…"
+        },
+        "newTabButton": {
+          "newFileAria": "New file"
+        },
+        "newTerminalTitle": {
+          "plain": "Terminal {n}",
+          "withLang": "{lang} {n}"
+        },
+        "notebook": {
+          "createFailed": "Couldn't create the notebook."
+        },
+        "outline": {
+          "title": "Outline"
+        },
+        "panels": {
+          "actions": "Actions",
+          "agent": "Agent",
+          "embodiments": "Devices",
+          "explorer": "Explorer",
+          "issues": "Issues",
+          "outline": "Outline",
+          "problems": "Problems ({count})",
+          "releases": "Releases",
+          "search": "Search",
+          "sourceControl": "Source Control",
+          "terminal": "Terminal"
+        },
+        "recoveredCopy": {
+          "confirmLabel": "Save copy",
+          "errorToast": "Couldn't save the recovered copy. Your draft is still here.",
+          "promptBody": "The original changed since this draft was made. Saving a copy preserves both versions.",
+          "promptTitle": "Save recovered edits as a copy",
+          "successToast": "{name} saved. The newer original was left untouched."
+        },
+        "repoFile": {
+          "binaryReadOnly": "This is a binary file and cannot be edited as text.",
+          "couldNotLoadGeneric": "Couldn't load this repository file.",
+          "couldNotLoadPath": "Couldn't load {path}."
+        },
+        "runButton": {
+          "openHint": "Open a script, or add {path}",
+          "run": "Run {file}",
+          "runBare": "Run",
+          "runConfigsAria": "Run configurations",
+          "runTitleHint": "Open a runnable file to run it",
+          "serverless": "Serverless",
+          "theOpenFile": "the open file"
+        },
+        "runConfig": {
+          "genericError": "Couldn't run that configuration.",
+          "notInProject": "{file} is not in this folder.",
+          "notRunnable": "{file} is not a runnable script."
+        },
+        "save": {
+          "changed412": "The file changed after you opened it. Your edits are still here; reload and merge before saving.",
+          "conflictBeforeSave": "This recovered draft is based on an older revision. Copy your edits, reload the file, and merge before saving.",
+          "genericFailed": "Couldn't save {name}. Your edits are still here."
+        },
+        "saveAs": {
+          "confirmLabel": "Save",
+          "errorToast": "Couldn't save {name}. Your draft is still here.",
+          "placeholder": "notes.md",
+          "promptTitle": "Save as"
+        },
+        "statusBar": {
+          "committed": "Committed",
+          "committing": "Committing…",
+          "conflict": "Conflict",
+          "joining": "Joining live edit…",
+          "notSaved": "Not saved",
+          "repoPath": "{slug} · {path}",
+          "saved": "Saved",
+          "saveFailed": "Save failed",
+          "saving": "Saving…",
+          "syncedLive": "Synced live",
+          "syncedMultiple": "Synced · {peers} editing",
+          "syncing": "Syncing…",
+          "syncingMultiple": "Syncing · {peers} editing",
+          "uncommitted": "Uncommitted",
+          "unsavedSuffix": "{name} · unsaved"
+        },
+        "switchWorkspace": {
+          "confirmBody": "Save or close the unsaved files in this workspace first, or switch and leave their recovery drafts here.",
+          "confirmLabel": "Switch workspace",
+          "confirmTitle": "Switch workspace?",
+          "folderGone": "Couldn't open /{path}. That folder no longer exists.",
+          "pickFolder": "A Code project is a folder — pick one to open."
+        },
+        "tabLabel": {
+          "computer": "Computer",
+          "gitHistory": "Git History"
+        },
+        "terminalDock": {
+          "chooseTargetTitle": "Choose terminal target",
+          "killAria": "Kill {title}",
+          "killTitle": "Kill terminal",
+          "moreAria": "More actions for {title}",
+          "moreTitle": "More",
+          "moveAria": "Move {title} to main area",
+          "moveToBottomPanel": "Move to bottom panel",
+          "moveToMain": "Move to main area",
+          "newTerminalTitle": "New terminal"
+        },
+        "terminalMenu": {
+          "bashNoComputer": "Bash (no computer)",
+          "newComputer": "New computer…",
+          "newTerminalHeading": "New Terminal",
+          "pinHeading": "Pin to launcher",
+          "tasksHeading": "Tasks"
+        },
+        "untitledName": "Untitled-{n}",
+        "workspace": {
+          "openFiles": "Open files",
+          "unsavedFiles": "Unsaved files"
+        }
+      },
+      "bodies": {
+        "terminal": {
+          "notAttached": "{label} is not attached to this workspace. Reconnect it to resume this terminal.",
+          "preparing": "Preparing {label}…"
+        },
+        "computer": {
+          "notConnected": "Not connected."
+        },
+        "notebook": {
+          "loadError": "Couldn't load this notebook.",
+          "recoveredStale": "Recovered notebook cells are based on an older revision. Review before saving.",
+          "recovered": "Recovered unsaved notebook cells.",
+          "conflictBeforeSave": "These recovered cells are based on an older notebook. Reload and merge before saving.",
+          "saveError412": "This notebook changed after you opened it. Review the three-way merge before saving.",
+          "saveErrorGeneric": "Couldn't save this notebook. Your cells are still here.",
+          "mergeLoadFailed": "The latest notebook could not be loaded for merge. Your local notebook is still preserved.",
+          "saved": "Notebook saved.",
+          "resolveConflictMarkers": "Resolve every conflict marker before applying the notebook merge.",
+          "loadedLatest": "Loaded the latest notebook.",
+          "keptLocal": "Kept the local notebook. Save to replace the latest revision.",
+          "mergeApplied": "Notebook merge applied. Save when ready.",
+          "mergeInvalid": "The merged notebook is not valid.",
+          "computerUnavailable": "The selected computer is unavailable. Reconnect it or choose Serverless Python.",
+          "serverlessRunError": "Serverless Python could not run this cell.",
+          "cellRunError": "Can't run this cell: {reason}.",
+          "executionFailed": "Execution failed.",
+          "outputNoDisplayableData": "Output has no displayable data.",
+          "title": "Notebook",
+          "executionTargetLabel": "Execution target",
+          "executionTargetTitle": "Choose where notebook cells run",
+          "serverlessOption": "Serverless Python · persistent session",
+          "computerOption": "{name} · isolated process",
+          "unavailable": "Unavailable",
+          "runAll": "Run all",
+          "restartSessionLabel": "Restart Python session and clear outputs",
+          "clearOutputsLabel": "Clear notebook outputs",
+          "clearOutputsTitle": "Clear outputs",
+          "statusSaving": "Saving…",
+          "statusSaveFailed": "Save failed",
+          "statusUnsaved": "Unsaved",
+          "statusSaved": "Saved",
+          "save": "Save",
+          "empty": "Empty notebook — add a cell below.",
+          "addCode": "Code",
+          "addMarkdown": "Markdown",
+          "addRaw": "Raw",
+          "noShellOrTerminal": "This host exposes no shell or terminal.",
+          "executionTimedOut": "Execution timed out after {seconds, plural, one {# second} other {# seconds}}."
+        },
+        "notebookMerge": {
+          "description": "The notebook changed remotely. Independent edits are already combined below; resolve any marked overlap.",
+          "useRemote": "Use remote",
+          "keepLocal": "Keep local",
+          "applyMerge": "Apply merge",
+          "local": "Local",
+          "base": "Base",
+          "remote": "Remote",
+          "mergedLabel": "Merged notebook JSON"
+        },
+        "notebookCell": {
+          "typeCode": "Code",
+          "typeCodeExecuted": "Code [{n}]",
+          "typeRaw": "Raw",
+          "typeMarkdown": "Markdown",
+          "runCell": "Run cell",
+          "changeCellType": "Change cell type",
+          "addCellBelow": "Add cell below",
+          "moveCellUp": "Move cell up",
+          "moveCellDown": "Move cell down",
+          "deleteCell": "Delete cell",
+          "outputAlt": "Cell output"
+        },
+        "gitHistory": {
+          "noReadPath": "This machine exposes no shell and no readable filesystem, so its git history can't be read. Export the repo's folder from the host to browse it without a shell.",
+          "noRepoFound": "No git repository found in the folders this machine exports.",
+          "notExported": "This machine doesn't export the repository's folder, so it can't be read without a shell.",
+          "embodimentOffline": "The machine is offline.",
+          "noFileBrokerWithReason": "{reason}. It exposes no readable filesystem either, so there's no way to read its history.",
+          "noCommitsYet": "This repository has no commits yet.",
+          "couldNotReadRepo": "Couldn't read this repository.",
+          "couldNotReadGitHistory": "Couldn't read git history.",
+          "couldNotLoadCommit": "Couldn't load this commit.",
+          "mergeBadge": "Merge",
+          "mergeCommitTitle": "Merge commit",
+          "noComputerEmbodiment": "{label} has no computer device.",
+          "preparing": "Preparing {label}…",
+          "openHostedOrConnect": "Open a hosted repository from Source Control, or connect a computer.",
+          "title": "History",
+          "detached": "Detached",
+          "refreshLabel": "Refresh history",
+          "refreshTitle": "Refresh",
+          "hostedTitle": "Served by CommandAGI — no machine in the path",
+          "hostedBadge": "Hosted · serverless",
+          "parsedTitle": "Read by parsing .git — this host exposes no shell",
+          "parsedBadge": "No shell · parsed .git",
+          "branchesCount": "{count, plural, one {# branch} other {# branches}}",
+          "tagsCount": "{count, plural, one {# tag} other {# tags}}",
+          "truncatedTitle": "The commit cap stopped the walk before the history was exhausted",
+          "truncatedBadge": "Truncated",
+          "selectCommitPrompt": "Select a commit to see its changes.",
+          "headBranchTitle": "HEAD → {branch}",
+          "currentBranchTitle": "Current branch",
+          "refKindBranch": "Branch",
+          "refKindRemote": "Remote branch",
+          "refKindTag": "Tag",
+          "dateUnknown": "Unknown",
+          "parsedDiffNote": "— read without a shell by parsing .git; connect a shell for the full diff.",
+          "emptyDiff": "(empty)",
+          "justNow": "Just now",
+          "minutesAgo": "{count, number}m ago",
+          "hoursAgo": "{count, number}h ago",
+          "daysAgo": "{count, number}d ago",
+          "monthsAgo": "{count, number}mo ago",
+          "yearsAgo": "{count, number}y ago",
+          "timedOut": "Reading git history timed out after {seconds, plural, one {# second} other {# seconds}}."
+        }
+      },
+      "editor": {
+        "syntaxError": "Syntax error."
+      }
+    }
+  }
+}

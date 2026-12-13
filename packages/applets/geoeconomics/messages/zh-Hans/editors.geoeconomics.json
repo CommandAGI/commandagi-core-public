@@ -1,0 +1,192 @@
+{
+  "bar": {
+    "label": "项目操作",
+    "short": {
+      "createScenario": "新建",
+      "runScenario": "运行",
+      "importWorldbank": "世界银行",
+      "importEnergy": "能源",
+      "importTrade": "贸易",
+      "importUsTrade": "美国贸易",
+      "importMinerals": "矿产",
+      "calibrateModel": "校准",
+      "planWhatIf": "What if",
+      "importPlanningData": "Planning data",
+      "compareRun": "Compare"
+    }
+  },
+  "groups": {
+    "scenarios": "情景",
+    "data": "数据",
+    "models": "模型"
+  },
+  "operations": {
+    "createScenario": {
+      "label": "新建情景",
+      "description": "把情景写成项目文件夹中的文件：scenarios/<name>/<name>.scenario.tsx，每个冲击一个 .shock.tsx 文件。它绑定与冲击相符的模型（关税或贸易协定：trade-gravity；出口管制或供应链迁移：input-output-propagation；其他：commodity-shock），项目没有该模型的文件时会写入。返回 { path, model, events }。用“运行情景”操作运行它。",
+      "params": {
+        "name": "名称",
+        "baselineDate": "基准月份",
+        "horizonEnd": "最后月份",
+        "events": "冲击"
+      },
+      "items": {
+        "events": {
+          "eventType": "类型",
+          "targets": "目标",
+          "start": "开始月份",
+          "durationMonths": "持续时间",
+          "magnitude": "幅度"
+        }
+      },
+      "values": {
+        "eventType": {
+          "tariff": "关税",
+          "sanction": "制裁",
+          "export-control": "出口管制",
+          "port-closure": "港口关闭",
+          "route-disruption": "航线中断",
+          "pipeline-disruption": "管道中断",
+          "production-shock": "生产冲击",
+          "demand-shock": "需求冲击",
+          "commodity-shock": "大宗商品冲击",
+          "infrastructure": "基础设施",
+          "capacity-expansion": "产能扩张",
+          "interest-rate": "利率",
+          "currency": "货币",
+          "tax": "税收",
+          "subsidy": "补贴",
+          "trade-agreement": "贸易协定",
+          "political-crisis": "政治危机",
+          "conflict": "冲突",
+          "ceasefire": "停火",
+          "migration-policy": "移民政策",
+          "natural-disaster": "自然灾害",
+          "technology-adoption": "技术采用",
+          "productivity": "生产率",
+          "reserve-accumulation": "储备积累",
+          "reserve-release": "储备释放",
+          "supply-chain-relocation": "供应链迁移"
+        }
+      }
+    },
+    "runScenario": {
+      "label": "运行情景",
+      "description": "用情景的事件、参数集和项目的数据集（各按其声明的角色）运行情景的模型，并把这次运行写成 simulations/<情景的文件夹>/ 下的 .simulation 文件。返回 { simulation, status, deltas, warnings }。模型缺少它读取的数据集时，运行完成但没有 deltas，并在 warnings 中说明。",
+      "params": {
+        "scenario": "情景"
+      }
+    },
+    "importWorldbank": {
+      "label": "从世界银行导入",
+      "description": "把世界银行的一个指标（每个国家的最新值）导入为 datasets/imported/<indicator>.dataset，并在其上建立地图图层 layers/imported/<indicator>.geolayer.tsx。GDP（NY.GDP.MKTP.CD）是 trade-gravity 模型读取的数据集。返回 { dataset, layer, countries }。",
+      "params": {
+        "indicator": "指标"
+      }
+    },
+    "importEnergy": {
+      "label": "导入能源统计",
+      "description": "把美国能源信息署（EIA）国际能源统计的一个序列（每个国家的最新年度值）导入为 datasets/imported/ 下的 .dataset，并在其上建立地图图层。返回 { dataset, layer, countries, unmapped }。",
+      "params": {
+        "series": "序列"
+      }
+    },
+    "importTrade": {
+      "label": "导入世界贸易",
+      "description": "从 UN Comtrade 把每个国家对世界的商品出口或进口总额（美元，年度）导入为 datasets/imported/ 下的 .dataset，并在其上建立地图图层。返回 { dataset, layer, countries, unmapped }。",
+      "params": {
+        "series": "序列"
+      }
+    },
+    "importUsTrade": {
+      "label": "按伙伴导入美国贸易",
+      "description": "从美国人口普查局把美国对每个伙伴国的出口或进口（美元，年度）导入为 datasets/imported/ 下的 .dataset，并在其上建立地图图层。返回 { dataset, layer, countries, unmapped }。",
+      "params": {
+        "series": "序列"
+      }
+    },
+    "importMinerals": {
+      "label": "导入矿产产量",
+      "description": "从美国地质调查局（USGS）的 Mineral Commodity Summaries 把一种关键矿产的各国矿山产量导入为 datasets/imported/ 下的 .dataset，并在其上建立地图图层。返回 { dataset, layer, countries, unmapped }。",
+      "params": {
+        "commodity": "矿产"
+      }
+    },
+    "calibrateModel": {
+      "label": "校准模型",
+      "description": "用网格搜索把模型的参数拟合到它有记录的历史事件（先看冲击的方向，再看误差的大小）。把拟合结果写入 .geomodel.tsx 文件的 validation 字段，并把拟合值写成 model-presets/<runtime>-calibrated.geoparams.tsx。返回 { mae, directionAccuracy, baselineMae, preset }。",
+      "params": {
+        "model": "模型"
+      }
+    },
+    "planWhatIf": {
+      "label": "Ask a what-if",
+      "description": "Asks a planning question at a place: a chokepoint closed (logistics), a site's catchment (retail and real estate), a plant lost (energy), a hazard's exposure (insurance), or a road or rail line added (government). Writes the question's scenario under scenarios/<name>/ (its .shock.tsx at the places named and the model's .geomodel.tsx), imports the data the model needs when the project lacks it, runs it, and returns { scenario, simulation, status, imported, comparison }: the baseline beside the scenario for each quantity, with its unit, its 10th to 90th percentile, the sources read, the assumptions and what the model does not know.",
+      "params": {
+        "template": "Question",
+        "name": "Name",
+        "targets": "Where",
+        "magnitude": "Size",
+        "durationMonths": "Duration",
+        "start": "Start month"
+      }
+    },
+    "importPlanningData": {
+      "label": "Import planning data",
+      "description": "Imports the data a planning question reads as a .dataset under datasets/imported/: IMF PortWatch's mean daily transits and capacity of each chokepoint over the last year, the U.S. Census Bureau's 2020 centres of population of every census tract, or WRI's Global Power Plant Database. Returns { datasets, rows }.",
+      "params": {
+        "data": "Data"
+      }
+    },
+    "compareRun": {
+      "label": "Compare with the baseline",
+      "description": "Reads a run (a .simulation file) as a comparison: for each place and quantity the baseline, the scenario (the median of its draws), its 10th and 90th percentiles and its unit, with the sources it read, its assumptions, what its model does not know and its warnings.",
+      "params": {
+        "simulation": "Run"
+      }
+    }
+  },
+  "values": {
+    "EnergySeries": {
+      "petroleum-production": "石油产量",
+      "petroleum-consumption": "石油消费量",
+      "natural-gas-production": "天然气产量",
+      "primary-energy-production": "一次能源产量",
+      "primary-energy-consumption": "一次能源消费量"
+    },
+    "TradeSeriesId": {
+      "merchandise-exports": "出口",
+      "merchandise-imports": "进口"
+    },
+    "UsTradeSeries": {
+      "us-exports-by-partner": "美国出口",
+      "us-imports-by-partner": "美国进口"
+    },
+    "MineralCommodityId": {
+      "rare-earths": "稀土",
+      "lithium": "锂",
+      "cobalt": "钴",
+      "copper": "铜",
+      "nickel": "镍",
+      "graphite": "石墨",
+      "manganese": "锰",
+      "platinum-group": "铂族金属",
+      "bauxite": "铝土矿",
+      "niobium": "铌",
+      "gallium": "镓",
+      "antimony": "锑"
+    },
+    "PlanningQuestion": {
+      "chokepoint-closure": "A chokepoint closes",
+      "site-catchment": "A site's catchment",
+      "plant-outage": "A power plant is lost",
+      "hazard-exposure": "A hazard's exposure",
+      "infrastructure-link": "A new road or rail line"
+    },
+    "PlanningDataKind": {
+      "chokepoint-transits": "Chokepoint transits (IMF PortWatch)",
+      "population-centers": "Population by census tract (U.S. Census)",
+      "power-plants": "Power plants (WRI)"
+    }
+  }
+}

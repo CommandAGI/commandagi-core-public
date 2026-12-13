@@ -1,0 +1,33 @@
+/* First-run guides (guides.js; docs/regions.md § guides): a callout beside a real control, never a modal. The layer
+   takes no pointer events, so the page under it works as usual; only the callout itself takes presses. */
+.guide-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.guide-ring { position: fixed; border: 2px solid hsl(var(--brand)); border-radius: 8px; box-shadow: 0 0 0 4px hsl(var(--brand) / .18); pointer-events: none; }
+.guide { position: fixed; width: min(300px, calc(100vw - 32px)); padding: 14px 16px 10px; pointer-events: auto;
+  background: hsl(var(--bg-2)); color: hsl(var(--text-1)); border: 1px solid hsl(var(--border-2)); border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-float); font: var(--fs-body, 14px)/1.5 var(--font-sans); text-align: start; }
+:root[data-theme=light] .guide { background: hsl(var(--bg-0)); }
+.guide-title { margin: 0 0 4px; font-size: var(--fs-title, 16px); font-weight: 600; letter-spacing: 0; }
+.guide-text { margin: 0; color: hsl(var(--text-2)); }
+.guide-foot { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.guide-grow { flex: 1; }
+.guide-dots { display: inline-flex; gap: 4px; }
+.guide-dot { width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--text-4)); }
+.guide-dot.on { background: hsl(var(--brand)); }
+.guide button { height: 28px; padding: 0 10px; border-radius: var(--radius-control); font-size: var(--fs-ui, 13px); }
+.guide .guide-off { display: block; height: 24px; margin: 8px 0 0; padding: 0; color: hsl(var(--text-3)); background: none; text-decoration: underline; text-underline-offset: 2px; }
+.guide .guide-skip { color: hsl(var(--text-2)); }
+.guide .guide-off:hover { color: hsl(var(--text-1)); background: none; }
+.guide-arrow { position: absolute; width: 10px; height: 10px; background: inherit; border: inherit; border-width: 1px 0 0 1px; transform: translate(-50%, -50%) rotate(45deg); }
+.guide[data-side=below] .guide-arrow { top: 0; }
+.guide[data-side=above] .guide-arrow { top: 100% !important; transform: translate(-50%, -50%) rotate(225deg); }
+.guide[data-side=right] .guide-arrow { left: 0 !important; transform: translate(-50%, -50%) rotate(-45deg); }
+.guide[data-side=left] .guide-arrow { left: 100% !important; transform: translate(-50%, -50%) rotate(135deg); }
+/* A phone: a sheet at the foot of the screen, over the content and clear of the home indicator. */
+.guide.guide-sheet { left: 16px !important; right: 16px; top: auto !important; bottom: calc(16px + env(safe-area-inset-bottom)); width: auto; }
+.guide.guide-sheet button { height: 36px; }
+.guide-live { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .guide { animation: guide-in .16s ease-out; }
+  @keyframes guide-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+@media (forced-colors: active) { .guide { border: 1px solid CanvasText; } .guide-ring { border-color: Highlight; } }

@@ -1,0 +1,19 @@
+{
+  "name": "@commandagi/app-marketplace",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The marketplace app's declaration. A navigation surface — its implementation is the route at deployments/platform/cloudflare/web-app-worker/src/routes/app/marketplace/, per docs/operations/REPO_LAYOUT.md.",
+  "exports": {
+    "./app": "./src/app.ts",
+    "./tools": "./src/tools.ts",
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

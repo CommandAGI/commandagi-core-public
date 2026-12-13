@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "CommandAGI"
+  },
+  "extDescription": {
+    "message": "اجعل هذا المتصفح جهازًا مستقلًا على CommandAGI: يتحكم الوكلاء في علامات التبويب، ويحصل الروبوت السلكي على منفذ يدوم بعد إغلاقها."
+  },
+  "pageLang": {
+    "message": "ar"
+  },
+  "pageDir": {
+    "message": "rtl"
+  },
+  "actionTitle": {
+    "message": "CommandAGI"
+  },
+  "popupLede": {
+    "message": "هذا المتصفح، بوصفه جهازًا في أسطولك."
+  },
+  "popupLinkPlaceholder": {
+    "message": "الصق رابط الاتصال"
+  },
+  "popupPair": {
+    "message": "إقران هذا المتصفح"
+  },
+  "popupPin": {
+    "message": "تثبيت علامة التبويب هذه"
+  },
+  "popupUnpin": {
+    "message": "إلغاء تثبيت علامة التبويب هذه"
+  },
+  "popupRobot": {
+    "message": "توصيل روبوت"
+  },
+  "popupUnpair": {
+    "message": "إلغاء الإقران"
+  },
+  "statusRole": {
+    "message": "الدور"
+  },
+  "statusRoleDefer": {
+    "message": "علامات تبويب لتطبيق سطح المكتب"
+  },
+  "statusRoleRegister": {
+    "message": "هذا المتصفح جهاز"
+  },
+  "statusRoleChecking": {
+    "message": "جارٍ التحقق…"
+  },
+  "statusWhy": {
+    "message": "السبب"
+  },
+  "statusPaired": {
+    "message": "مقترن"
+  },
+  "statusPairedYes": {
+    "message": "نعم"
+  },
+  "statusPairedNot": {
+    "message": "ليس بعد — سجّل الدخول أو الصق رابط اتصال"
+  },
+  "statusStatus": {
+    "message": "الحالة"
+  },
+  "statusScreen": {
+    "message": "الشاشة"
+  },
+  "statusScreenNone": {
+    "message": "لا توجد علامة تبويب يمكن التحكم فيها (لا يمكن تصحيح صفحة chrome://)"
+  },
+  "statusUntitled": {
+    "message": "(بلا عنوان)"
+  },
+  "statusScreenPinned": {
+    "message": "$1 · مثبتة"
+  },
+  "statusLastError": {
+    "message": "آخر خطأ"
+  },
+  "panelNoAnswer": {
+    "message": "لم تستجب العملية الخلفية للإضافة"
+  },
+  "roleNoDesktop": {
+    "message": "لا يوجد تطبيق CommandAGI لسطح المكتب على هذا الكمبيوتر — هذا المتصفح جهاز مستقل."
+  },
+  "roleNotRunning": {
+    "message": "تطبيق CommandAGI لسطح المكتب مثبت لكنه لا يعمل ($1) — هذا المتصفح جهاز مستقل."
+  },
+  "roleBridgeClosed": {
+    "message": "أُغلق الاتصال بتطبيق سطح المكتب — هذا المتصفح جهاز مستقل."
+  },
+  "roleBridgeClosedBecause": {
+    "message": "أُغلق الاتصال بتطبيق سطح المكتب ($1) — هذا المتصفح جهاز مستقل."
+  },
+  "roleDefer": {
+    "message": "متصل بتطبيق CommandAGI لسطح المكتب — فهو يدير هذا الكمبيوتر، وتمنحه هذه الإضافة علامات التبويب."
+  },
+  "robotTitle": {
+    "message": "CommandAGI — روبوت"
+  },
+  "robotHeading": {
+    "message": "روبوت سلكي"
+  },
+  "robotLede": {
+    "message": "أبقِ هذه النافذة مفتوحة ما دامت الذراع تعمل — يحتاج المنفذ التسلسلي إلى صفحة، وهذه هي."
+  },
+  "robotNotConnected": {
+    "message": "غير متصل"
+  },
+  "robotLinkPlaceholder": {
+    "message": "الصق رابط اتصال الروبوت"
+  },
+  "robotStart": {
+    "message": "توصيل الذراع"
+  },
+  "robotStop": {
+    "message": "إيقاف وفصل الطاقة"
+  },
+  "robotNoWebSerial": {
+    "message": "هذا المتصفح لا يدعم WebSerial (Chromium فقط)"
+  },
+  "robotReconnecting": {
+    "message": "جارٍ إعادة الاتصال بالذراع التي تملك هذه الإضافة صلاحية الوصول إليها…"
+  },
+  "robotPickPort": {
+    "message": "اختر منفذ USB الخاص بالذراع…"
+  },
+  "robotStopped": {
+    "message": "توقف — الذراع مفصولة عن الطاقة"
+  },
+  "optionsTitle": {
+    "message": "CommandAGI — ما تستطيع هذه الإضافة فعله وما لا تستطيع"
+  },
+  "optionsHeading": {
+    "message": "ما تستطيع هذه الإضافة فعله وما لا تستطيع"
+  },
+  "optionsLede": {
+    "message": "تسجيل الدخول والاقتران في النافذة المنبثقة لشريط الأدوات. توجد هذه الصفحة لأن آلة ستنقر نيابة عنك تدين لك بشرح واضح لمداها، ولأن كل إذن تطلبه يجب أن يكون قابلًا للتحقق مقابل شيء تفعله فعلًا."
+  },
+  "optionsReach": {
+    "message": "النطاق"
+  },
+  "optionsTabs": {
+    "message": "علامات التبويب لديك"
+  },
+  "optionsTabsBody": {
+    "message": "نعم، بالكامل. تُرسَل النقرات وضغطات المفاتيح عبر بروتوكول DevTools، فتستقبلها الصفحات كإدخال حقيقي من المستخدم لا كالإدخال الاصطناعي الذي تتجاهله مواقع كثيرة. يعرض Chrome شريطًا على كل علامة تبويب يجري التحكم فيها؛ وإغلاقه يمنع الجهاز فورًا من الوصول إليها."
+  },
+  "optionsScreen": {
+    "message": "شاشتك"
+  },
+  "optionsScreenBody": {
+    "message": "كل علامة تبويب في هذا المتصفح، لوكيل تمنحه إذنًا: يستطيع عرضها ومعرفة أيها تنظر إليه ومشاهدة أي منها. لا سطح المكتب أبدًا، ولا تطبيق آخر، ولا نافذة خارج المتصفح."
+  },
+  "optionsRobot": {
+    "message": "روبوت سلكي"
+  },
+  "optionsRobotBody": {
+    "message": "نعم، عبر منفذ USB التسلسلي، من نافذة الروبوت. تختار المنفذ مرة واحدة؛ وبعدها تحتفظ الإضافة بالإذن فلا تسأل مجددًا."
+  },
+  "optionsComputer": {
+    "message": "حاسوبك"
+  },
+  "optionsComputerNo": {
+    "message": "لا."
+  },
+  "optionsComputerBody": {
+    "message": "لا تستطيع أي إضافة للمتصفح إدخال أوامر إلى نظام التشغيل، وهذه الإضافة لا تدّعي خلاف ذلك: فهي لا تعلن عن نظام ملفات ولا shell ولا إدخال لسطح المكتب، فيرى الوكيل الذي يخطط بها الحدّ بدل أن يكتشفه لاحقًا. إن أردت وضع حاسوبك كله على المنصة، فثبّت تطبيق سطح المكتب — وإن كان مثبتًا، فلن تسجّل هذه الإضافة شيئًا وستكتفي بتسليمه علامات التبويب."
+  },
+  "optionsPermissions": {
+    "message": "الأذونات، وما يستخدمها"
+  },
+  "optionsDebuggerBody": {
+    "message": "أحداث فأرة ولوحة مفاتيح موثوقة، ولقطات شاشة لعلامات التبويب، وقراءة الصفحة كنص. قناة واحدة للثلاثة؛ ولهذا يعمل الإدخال على المواقع التي ترفض النقرات البرمجية."
+  },
+  "optionsTabsPermBody": {
+    "message": "عناوين علامات التبويب وروابطها، كي يتمكن الجهاز من سردها وتتمكن أنت من تثبيت إحداها."
+  },
+  "optionsNativeBody": {
+    "message": "اكتشاف تطبيق CommandAGI لسطح المكتب، كي تترك هذه الإضافة له المهمة بدل إضافة جهاز مكرر إلى أسطولك."
+  },
+  "optionsStorageBody": {
+    "message": "الإقران وعلامة التبويب المثبتة. يوقف Chrome الإضافة الخاملة خلال ثوانٍ، فبدون هذا ستضطر إلى الإقران من جديد في كل مرة."
+  },
+  "optionsSiteAccess": {
+    "message": "الوصول إلى المواقع"
+  },
+  "optionsSiteNone": {
+    "message": "CommandAGI فقط."
+  },
+  "optionsSiteBody": {
+    "message": "لا تقرأ هذه الإضافة أي بيانات على أي موقع ولا تغيّرها، ولا تحقن نصوصًا برمجية في الصفحات. تصل إلى واجهة CommandAGI البرمجية لإضافة هذا المتصفح إلى حسابك، وإلى 127.0.0.1 وlocalhost للاقتران بتطبيق CommandAGI على هذا الحاسوب."
+  },
+  "pairNothing": {
+    "message": "لم يُلصق شيء"
+  },
+  "pairNoFragment": {
+    "message": "لا يحمل هذا الرابط بيانات اعتماد بعد '#'"
+  },
+  "pairNoHost": {
+    "message": "لا يسمّي هذا الرابط أي مضيف (#h=<host>&n=<name>&k=<code>)"
+  },
+  "pairBadCode": {
+    "message": "رمز هذا الرابط مفقود أو تالف"
+  },
+  "pairUnreachable": {
+    "message": "لم يُجب أي مضيف CommandAGI على $1: اقرن المتصفح بالمضيف على هذا الحاسوب"
+  },
+  "pairRefused": {
+    "message": "رفض $1 الاقتران: $2"
+  },
+  "pairNoCredential": {
+    "message": "أجاب $1 دون بيانات اعتماد للجهاز"
+  },
+  "pairDeferring": {
+    "message": "يمنح هذا المتصفح علاماته لتطبيق CommandAGI لسطح المكتب، لذا لا يُقرن كجهاز مستقل"
+  },
+  "hostGreeting": {
+    "message": "هذا المتصفح متاح على CommandAGI."
+  },
+  "hostSocketError": {
+    "message": "فشل الاتصال بـ CommandAGI؛ تجري إعادة الاتصال"
+  },
+  "hostUnhandled": {
+    "message": "لا يستطيع هذا المتصفح تنفيذ '$1'"
+  },
+  "robotNotPaired": {
+    "message": "ألصق رابط اقتران الذراع أولاً"
+  },
+  "robotPairedWith": {
+    "message": "مقترن بـ $1"
+  },
+  "popupSignIn": {
+    "message": "تسجيل الدخول إلى CommandAGI"
+  },
+  "popupOrLink": {
+    "message": "أو اقترن بتطبيق CommandAGI على هذا الحاسوب:"
+  },
+  "statusSignedIn": {
+    "message": "مسجّل الدخول إلى $1"
+  },
+  "signInClosed": {
+    "message": "أُغلقت نافذة تسجيل الدخول قبل موافقتك"
+  },
+  "signInRefused": {
+    "message": "لم توافق على CommandAGI for Chrome"
+  },
+  "signInFailed": {
+    "message": "فشل تسجيل الدخول ($1)"
+  },
+  "signInStateMismatch": {
+    "message": "لم يكن رد تسجيل الدخول لهذا الطلب: سجّل الدخول مرة أخرى"
+  },
+  "signInUnreachable": {
+    "message": "لم يستجب CommandAGI على $1"
+  },
+  "signInEnded": {
+    "message": "أُنهي تسجيل دخول هذا المتصفح (التطبيقات المتصلة): سجّل الدخول مرة أخرى"
+  },
+  "signOutFailed": {
+    "message": "تم تسجيل الخروج هنا، لكن تعذّر إنهاء تسجيل الدخول ($1): أزل CommandAGI for Chrome من التطبيقات المتصلة"
+  },
+  "optionsAccount": {
+    "message": "الحساب"
+  },
+  "optionsAccountBody": {
+    "message": "وجهة تسجيل الدخول. اتركه commandagi.com ما لم تكن تعمل على CommandAGI نفسه."
+  },
+  "optionsPlatformProduction": {
+    "message": "commandagi.com"
+  },
+  "optionsPlatformDev": {
+    "message": "dev.commandagi.com"
+  },
+  "optionsPlatformLocal": {
+    "message": "هذا الحاسوب (localhost)"
+  },
+  "optionsIdentityBody": {
+    "message": "تسجيل الدخول: نافذة Chrome تسجّل فيها الدخول إلى CommandAGI وتوافق على هذا المتصفح. تحتفظ الإضافة فقط بما يجدّد اتصال هذا المتصفح، ولا شيء غيره من حسابك."
+  }
+}

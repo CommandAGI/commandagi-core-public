@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "CommandAGI"
+  },
+  "extDescription": {
+    "message": "Ajoutez ce navigateur à CommandAGI comme machine à part entière : les agents pilotent vos onglets, un robot filaire garde son port."
+  },
+  "pageLang": {
+    "message": "fr"
+  },
+  "pageDir": {
+    "message": "ltr"
+  },
+  "actionTitle": {
+    "message": "CommandAGI"
+  },
+  "popupLede": {
+    "message": "Ce navigateur, comme une machine de votre parc."
+  },
+  "popupLinkPlaceholder": {
+    "message": "Collez le lien de connexion"
+  },
+  "popupPair": {
+    "message": "Associer ce navigateur"
+  },
+  "popupPin": {
+    "message": "Épingler cet onglet"
+  },
+  "popupUnpin": {
+    "message": "Désépingler cet onglet"
+  },
+  "popupRobot": {
+    "message": "Connecter un robot"
+  },
+  "popupUnpair": {
+    "message": "Dissocier"
+  },
+  "statusRole": {
+    "message": "Rôle"
+  },
+  "statusRoleDefer": {
+    "message": "Onglets pour l’application de bureau"
+  },
+  "statusRoleRegister": {
+    "message": "Ce navigateur est une machine"
+  },
+  "statusRoleChecking": {
+    "message": "Vérification…"
+  },
+  "statusWhy": {
+    "message": "Raison"
+  },
+  "statusPaired": {
+    "message": "Associé"
+  },
+  "statusPairedYes": {
+    "message": "oui"
+  },
+  "statusPairedNot": {
+    "message": "pas encore — connectez-vous ou collez un lien de connexion"
+  },
+  "statusStatus": {
+    "message": "État"
+  },
+  "statusScreen": {
+    "message": "Écran"
+  },
+  "statusScreenNone": {
+    "message": "aucun onglet pilotable (une page chrome:// ne peut pas être déboguée)"
+  },
+  "statusUntitled": {
+    "message": "(sans titre)"
+  },
+  "statusScreenPinned": {
+    "message": "$1 · épinglé"
+  },
+  "statusLastError": {
+    "message": "Dernière erreur"
+  },
+  "panelNoAnswer": {
+    "message": "le processus d’arrière-plan de l’extension n’a pas répondu"
+  },
+  "roleNoDesktop": {
+    "message": "Aucune application de bureau CommandAGI sur cet ordinateur — ce navigateur est sa propre machine."
+  },
+  "roleNotRunning": {
+    "message": "L’application de bureau CommandAGI est installée mais ne tourne pas ($1) — ce navigateur est sa propre machine."
+  },
+  "roleBridgeClosed": {
+    "message": "Le pont vers l’application de bureau s’est fermé — ce navigateur est sa propre machine."
+  },
+  "roleBridgeClosedBecause": {
+    "message": "Le pont vers l’application de bureau s’est fermé ($1) — ce navigateur est sa propre machine."
+  },
+  "roleDefer": {
+    "message": "Connecté à l’application de bureau CommandAGI — elle gère cet ordinateur, et cette extension lui confie les onglets."
+  },
+  "robotTitle": {
+    "message": "CommandAGI — robot"
+  },
+  "robotHeading": {
+    "message": "Robot filaire"
+  },
+  "robotLede": {
+    "message": "Gardez cette fenêtre ouverte tant que le bras est actif : un port série a besoin d’une page, et c’est celle-ci."
+  },
+  "robotNotConnected": {
+    "message": "non connecté"
+  },
+  "robotLinkPlaceholder": {
+    "message": "Collez le lien de connexion du robot"
+  },
+  "robotStart": {
+    "message": "Connecter le bras"
+  },
+  "robotStop": {
+    "message": "Arrêter et mettre hors tension"
+  },
+  "robotNoWebSerial": {
+    "message": "ce navigateur n’a pas WebSerial (Chromium uniquement)"
+  },
+  "robotReconnecting": {
+    "message": "reconnexion au bras auquel cette extension a déjà accès…"
+  },
+  "robotPickPort": {
+    "message": "choisissez le port USB du bras…"
+  },
+  "robotStopped": {
+    "message": "arrêté — le bras est hors tension"
+  },
+  "optionsTitle": {
+    "message": "CommandAGI — ce que cette extension peut et ne peut pas faire"
+  },
+  "optionsHeading": {
+    "message": "Ce que cette extension peut et ne peut pas faire"
+  },
+  "optionsLede": {
+    "message": "La connexion et l'association sont dans la fenêtre de la barre d'outils. Cette page existe parce qu'une machine qui cliquera pour vous vous doit un compte clair de sa portée, et parce que chaque permission demandée doit pouvoir être vérifiée par quelque chose qu'elle fait vraiment."
+  },
+  "optionsReach": {
+    "message": "Portée"
+  },
+  "optionsTabs": {
+    "message": "Vos onglets"
+  },
+  "optionsTabsBody": {
+    "message": "Oui, entièrement. Les clics et les frappes passent par le protocole DevTools : les pages les reçoivent comme une vraie saisie de l’utilisateur, et non comme la saisie synthétique que beaucoup de sites ignorent. Chrome affiche un bandeau sur chaque onglet piloté ; le fermer empêche aussitôt la machine d’atteindre cet onglet."
+  },
+  "optionsScreen": {
+    "message": "Votre écran"
+  },
+  "optionsScreenBody": {
+    "message": "Chaque onglet de ce navigateur, pour un agent à qui vous donnez une autorisation : il peut les lister, voir celui que vous regardez et observer n'importe lequel. Jamais le bureau, jamais une autre application, jamais une fenêtre hors du navigateur."
+  },
+  "optionsRobot": {
+    "message": "Un robot filaire"
+  },
+  "optionsRobotBody": {
+    "message": "Oui, en série USB, depuis la fenêtre du robot. Vous choisissez le port une fois ; l’autorisation est ensuite conservée par l’extension, qui ne redemande pas."
+  },
+  "optionsComputer": {
+    "message": "Votre ordinateur"
+  },
+  "optionsComputerNo": {
+    "message": "Non."
+  },
+  "optionsComputerBody": {
+    "message": "Aucune extension de navigateur ne peut injecter de saisie dans le système d’exploitation, et celle-ci ne prétend pas le contraire : elle ne déclare ni système de fichiers, ni shell, ni saisie sur le bureau, si bien qu’un agent qui planifie avec elle voit la limite au lieu de la découvrir. Pour mettre tout votre ordinateur sur la plateforme, installez l’application de bureau ; si c’est déjà fait, cette extension n’enregistre rien et lui confie simplement les onglets."
+  },
+  "optionsPermissions": {
+    "message": "Autorisations, et ce qui s’en sert"
+  },
+  "optionsDebuggerBody": {
+    "message": "Événements souris et clavier de confiance, captures des onglets et lecture de la page en texte. Un seul canal pour les trois ; c’est pourquoi la saisie fonctionne sur les sites qui refusent les clics scriptés."
+  },
+  "optionsTabsPermBody": {
+    "message": "Titres et adresses des onglets, pour que la machine puisse les lister et que vous puissiez en épingler un."
+  },
+  "optionsNativeBody": {
+    "message": "Détecter l’application de bureau CommandAGI, pour que cette extension s’efface devant elle au lieu d’ajouter une machine en double à votre parc."
+  },
+  "optionsStorageBody": {
+    "message": "Votre association et votre onglet épinglé. Chrome arrête une extension inactive en quelques secondes ; sans cela, vous devriez l’associer à chaque fois."
+  },
+  "optionsSiteAccess": {
+    "message": "Accès aux sites"
+  },
+  "optionsSiteNone": {
+    "message": "CommandAGI seulement."
+  },
+  "optionsSiteBody": {
+    "message": "Cette extension ne lit et ne modifie aucune donnée sur aucun site et n'injecte aucun script dans les pages. Elle contacte l'API de CommandAGI pour mettre ce navigateur sur votre compte, et 127.0.0.1 et localhost pour s'associer à l'app CommandAGI de cet ordinateur."
+  },
+  "pairNothing": {
+    "message": "rien n'a été collé"
+  },
+  "pairNoFragment": {
+    "message": "ce lien n'a pas d'identifiants après le '#'"
+  },
+  "pairNoHost": {
+    "message": "ce lien ne nomme aucun hôte (#h=<host>&n=<name>&k=<code>)"
+  },
+  "pairBadCode": {
+    "message": "le code de ce lien manque ou est mal formé"
+  },
+  "pairUnreachable": {
+    "message": "aucun hôte CommandAGI n'a répondu à $1 : associez-vous à l'hôte de cet ordinateur"
+  },
+  "pairRefused": {
+    "message": "$1 a refusé l'association : $2"
+  },
+  "pairNoCredential": {
+    "message": "$1 a répondu sans identifiant d'appareil"
+  },
+  "pairDeferring": {
+    "message": "ce navigateur confie ses onglets à l'application de bureau CommandAGI, il ne s'associe donc pas comme machine à part"
+  },
+  "hostGreeting": {
+    "message": "Ce navigateur est disponible sur CommandAGI."
+  },
+  "hostSocketError": {
+    "message": "la connexion à CommandAGI a échoué ; reconnexion"
+  },
+  "hostUnhandled": {
+    "message": "ce navigateur ne peut pas faire '$1'"
+  },
+  "robotNotPaired": {
+    "message": "collez d'abord le lien d'association du bras"
+  },
+  "robotPairedWith": {
+    "message": "associé à $1"
+  },
+  "popupSignIn": {
+    "message": "Se connecter à CommandAGI"
+  },
+  "popupOrLink": {
+    "message": "Ou associer avec l'app CommandAGI de cet ordinateur :"
+  },
+  "statusSignedIn": {
+    "message": "connecté à $1"
+  },
+  "signInClosed": {
+    "message": "la fenêtre de connexion s'est fermée avant votre accord"
+  },
+  "signInRefused": {
+    "message": "vous n'avez pas approuvé CommandAGI pour Chrome"
+  },
+  "signInFailed": {
+    "message": "la connexion a échoué ($1)"
+  },
+  "signInStateMismatch": {
+    "message": "la réponse de connexion ne correspondait pas à cette demande : reconnectez-vous"
+  },
+  "signInUnreachable": {
+    "message": "CommandAGI n'a pas répondu à $1"
+  },
+  "signInEnded": {
+    "message": "la connexion de ce navigateur a été arrêtée (Apps connectées) : reconnectez-vous"
+  },
+  "signOutFailed": {
+    "message": "déconnecté ici, mais la connexion n'a pas pu être arrêtée ($1) : retirez CommandAGI pour Chrome dans Apps connectées"
+  },
+  "optionsAccount": {
+    "message": "Compte"
+  },
+  "optionsAccountBody": {
+    "message": "Où va la connexion. Laissez commandagi.com sauf si vous travaillez sur CommandAGI."
+  },
+  "optionsPlatformProduction": {
+    "message": "commandagi.com"
+  },
+  "optionsPlatformDev": {
+    "message": "dev.commandagi.com"
+  },
+  "optionsPlatformLocal": {
+    "message": "cet ordinateur (localhost)"
+  },
+  "optionsIdentityBody": {
+    "message": "Connexion : une fenêtre Chrome où vous vous connectez à CommandAGI et approuvez ce navigateur. L'extension garde seulement ce qui renouvelle la connexion de ce navigateur, rien d'autre de votre compte."
+  }
+}

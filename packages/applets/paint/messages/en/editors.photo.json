@@ -1,0 +1,379 @@
+{
+  "editor": {
+    "loading": "Loading {name}",
+    "graphTitle": "Photo",
+    "exported": "Exported {format}",
+    "groups": {
+      "tools": "Tools",
+      "edit": "Edit",
+      "develop": "Develop",
+      "layer": "Layer",
+      "view": "View",
+      "file": "File",
+      "navigate": "Navigate"
+    },
+    "hint": {
+      "crop": "Crops and straightens the photo",
+      "hand": "Moves the view",
+      "zoom": "Zooms in and out"
+    },
+    "cmd": {
+      "undo": "Undo",
+      "redo": "Redo",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit on screen",
+      "actual": "100%"
+    },
+    "error": {
+      "fetch": "Couldn't load the file (HTTP {status})",
+      "open": "Couldn't open {fileName}: {message}",
+      "save": "Couldn't save: {message}",
+      "export": "Export failed: {message}",
+      "importNeedsHost": "This host cannot write a photo in code beside the picture.",
+      "saveAsFailed": "Couldn't create {name}.",
+      "missingPixels": "The image file {file} that the code names cannot be read.",
+      "notCode": "{name} is not a photo in code (.img.tsx) or an image."
+    }
+  },
+  "layers": {
+    "blend": {
+      "normal": "Normal",
+      "multiply": "Multiply",
+      "screen": "Screen",
+      "overlay": "Overlay",
+      "darken": "Darken",
+      "lighten": "Lighten",
+      "color-dodge": "Color dodge",
+      "color-burn": "Color burn",
+      "hard-light": "Hard light",
+      "soft-light": "Soft light",
+      "difference": "Difference",
+      "exclusion": "Exclusion",
+      "hue": "Hue",
+      "saturation": "Saturation",
+      "color": "Color",
+      "luminosity": "Luminosity"
+    }
+  },
+  "studio": {
+    "adjust": {
+      "exposure": "Exposure",
+      "levels": "Levels",
+      "curves": "Curves",
+      "hsl": "Hue/Saturation",
+      "vibrance": "Vibrance",
+      "colorBalance": "Color balance",
+      "blackWhite": "Black & white",
+      "invert": "Invert",
+      "threshold": "Threshold",
+      "posterize": "Posterize",
+      "develop": "Develop"
+    },
+    "filter": {
+      "gaussianBlur": "Gaussian blur",
+      "unsharpMask": "Unsharp mask",
+      "sharpen": "Sharpen",
+      "noise": "Noise"
+    },
+    "properties": "Properties",
+    "layers": "Layers",
+    "addFilter": "Add filter",
+    "document": "Document",
+    "canvasSize": "Canvas",
+    "pixelLayer": "Pixels",
+    "solidColor": "Solid color",
+    "gradient": "Gradient",
+    "group": "Group",
+    "strokes": "{count, plural, one {# stroke} other {# strokes}}",
+    "layerCount": "{count, plural, one {# layer} other {# layers}}",
+    "layerN": "Layer {n}",
+    "colorFillN": "Color fill {n}",
+    "newLayer": "New layer",
+    "newFillLayer": "New fill layer",
+    "newAdjustmentLayer": "New adjustment layer",
+    "deleteLayer": "Delete layer",
+    "addMask": "Add a gradient mask",
+    "removeMask": "Remove the mask",
+    "mask": "Mask",
+    "maskStart": "Start",
+    "maskEnd": "End",
+    "invertMask": "Invert",
+    "shape": "Shape",
+    "linear": "Linear",
+    "radial": "Radial",
+    "color": "Color",
+    "position": "Position",
+    "clipToBelow": "Clip to the layer below",
+    "kindPixels": "Pixel layers",
+    "kindAdjustments": "Adjustment layers",
+    "kindFills": "Fill layers",
+    "removeFilter": "Remove {name}",
+    "radius": "Radius",
+    "amount": "Amount",
+    "threshold": "Threshold",
+    "channel": "Channel",
+    "rgb": "RGB",
+    "red": "Red",
+    "green": "Green",
+    "blue": "Blue",
+    "yellow": "Yellow",
+    "cyan": "Cyan",
+    "magenta": "Magenta",
+    "offset": "Offset",
+    "gamma": "Gamma",
+    "hue": "Hue",
+    "saturation": "Saturation",
+    "lightness": "Lightness",
+    "vibrance": "Vibrance",
+    "tone": "Tone",
+    "shadows": "Shadows",
+    "midtones": "Midtones",
+    "highlights": "Highlights",
+    "cyanRed": "Cyan–Red",
+    "magentaGreen": "Magenta–Green",
+    "yellowBlue": "Yellow–Blue",
+    "preserveLuminosity": "Preserve luminosity",
+    "thresholdLevel": "Level",
+    "levels": "Levels",
+    "curve": "Tone curve",
+    "curvePoint": "Point {n}: input {input}, output {output}",
+    "inputLevels": "Input levels",
+    "outputLevels": "Output levels",
+    "inputBlack": "Input black",
+    "inputWhite": "Input white",
+    "outputBlack": "Output black",
+    "outputWhite": "Output white",
+    "exposure": "Exposure",
+    "contrast": "Contrast",
+    "whites": "Whites",
+    "blacks": "Blacks",
+    "temperature": "Temperature",
+    "tint": "Tint",
+    "dehaze": "Dehaze",
+    "vignette": "Vignette",
+    "grain": "Grain",
+    "edit": "Edit",
+    "histogram": "Histogram",
+    "auto": "Auto",
+    "bw": "B&W",
+    "blackAndWhite": "Black and white",
+    "reset": "Reset",
+    "resetEdit": "Reset the edit",
+    "profile": "Profile",
+    "profileColor": "Color",
+    "profileMono": "Monochrome",
+    "light": "Light",
+    "effects": "Effects",
+    "cropFrame": "Crop frame, {width} × {height} px",
+    "cropDone": "Done",
+    "cropCancel": "Cancel",
+    "straighten": "Straighten",
+    "beforeAfter": "Before / After",
+    "before": "Before",
+    "after": "After",
+    "filmstrip": "Filmstrip",
+    "rating": "Rating",
+    "rateN": "{count, plural, =0 {No stars} one {# star} other {# stars}}",
+    "reject": "Rejected",
+    "cannotRate": "{name} cannot carry a rating: only a PNG, a JPEG or a WebP holds one in its own XMP.",
+    "pick": "Picked",
+    "placeTitle": "Place a photo from this folder",
+    "placeNone": "This folder has no photo to place. Put an image beside this file.",
+    "placeName": "Place {name}",
+    "keys": {
+      "click": "Click",
+      "altClick": "Alt+Click",
+      "drag": "Drag"
+    },
+    "hints": {
+      "pan": "to pan",
+      "zoomIn": "to zoom in",
+      "zoomOut": "to zoom out",
+      "beforeAfter": "before and after",
+      "rate": "stars",
+      "cropDrag": "a handle to crop, inside to move",
+      "cropDone": "to crop",
+      "cropCancel": "to cancel"
+    },
+    "shapeLayer": "Shape",
+    "texture": "Texture",
+    "clarity": "Clarity",
+    "rotateLeft": "Rotate left",
+    "rotateRight": "Rotate right",
+    "canvasSizeEdit": "Change…",
+    "newGradientFillLayer": "New gradient fill layer",
+    "gradientFillN": "Gradient fill {n}"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "Adjustments",
+      "image": "Image",
+      "file": "File",
+      "filters": "Filters"
+    },
+    "canvasSize": {
+      "label": "Canvas size…",
+      "description": "Make the canvas a new size; the picture keeps its pixels and sits at the anchor.",
+      "params": {
+        "width": "Width",
+        "height": "Height",
+        "anchor": "Anchor"
+      }
+    },
+    "addExposure": {
+      "label": "Exposure",
+      "description": "Add an Exposure adjustment layer: exposure in stops, an offset and a gamma, in linear light.",
+      "params": {
+        "ev": "Exposure",
+        "offset": "Offset",
+        "gamma": "Gamma"
+      }
+    },
+    "addLevels": {
+      "label": "Levels",
+      "description": "Add a Levels adjustment layer: input black and white points, a midtone gamma and the output range.",
+      "params": {
+        "channel": "Channel",
+        "inBlack": "Input black",
+        "inWhite": "Input white",
+        "gamma": "Gamma",
+        "outBlack": "Output black",
+        "outWhite": "Output white"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "Red",
+          "g": "Green",
+          "b": "Blue"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "Curves",
+      "description": "Add a Curves adjustment layer: tone curves for the composite and each channel. Its curve is drawn on the layer after it is added."
+    },
+    "addHsl": {
+      "label": "Hue/Saturation",
+      "description": "Add a Hue/Saturation adjustment layer: turn the hues, and change the saturation and the lightness.",
+      "params": {
+        "hue": "Hue",
+        "saturation": "Saturation",
+        "lightness": "Lightness"
+      }
+    },
+    "addVibrance": {
+      "label": "Vibrance",
+      "description": "Add a Vibrance adjustment layer: vibrance lifts the muted colours more than the saturated ones.",
+      "params": {
+        "vibrance": "Vibrance",
+        "saturation": "Saturation"
+      }
+    },
+    "addColorBalance": {
+      "label": "Color balance",
+      "description": "Add a Color Balance adjustment layer: cyan–red, magenta–green and yellow–blue shifts of the shadows, midtones and highlights.",
+      "params": {
+        "shadows": "Shadows",
+        "midtones": "Midtones",
+        "highlights": "Highlights",
+        "preserveLuminosity": "Preserve luminosity"
+      }
+    },
+    "addBlackWhite": {
+      "label": "Black & white",
+      "description": "Add a Black & White adjustment layer: how much each hue adds to the grey.",
+      "params": {
+        "red": "Reds",
+        "yellow": "Yellows",
+        "green": "Greens",
+        "cyan": "Cyans",
+        "blue": "Blues",
+        "magenta": "Magentas"
+      }
+    },
+    "addInvert": {
+      "label": "Invert",
+      "description": "Add an Invert adjustment layer: every channel inverted."
+    },
+    "addThreshold": {
+      "label": "Threshold",
+      "description": "Add a Threshold adjustment layer: black below the level, white above it.",
+      "params": {
+        "level": "Level"
+      }
+    },
+    "addPosterize": {
+      "label": "Posterize",
+      "description": "Add a Posterize adjustment layer: each channel in a few steps.",
+      "params": {
+        "levels": "Levels"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "Gaussian Blur",
+      "description": "Add a Gaussian Blur filter to a pixel layer; the layer's pixels are not changed.",
+      "params": {
+        "layer": "Layer",
+        "radius": "Radius"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "Unsharp Mask",
+      "description": "Add an Unsharp Mask filter to a pixel layer: the difference from a blur, added back.",
+      "params": {
+        "layer": "Layer",
+        "radius": "Radius",
+        "amount": "Amount",
+        "threshold": "Threshold"
+      }
+    },
+    "addSharpen": {
+      "label": "Sharpen",
+      "description": "Add a Sharpen filter to a pixel layer.",
+      "params": {
+        "layer": "Layer",
+        "amount": "Amount"
+      }
+    },
+    "addNoise": {
+      "label": "Add Noise",
+      "description": "Add a Noise filter to a pixel layer: grain that is the same for the same seed and position.",
+      "params": {
+        "layer": "Layer",
+        "amount": "Amount",
+        "monochrome": "Monochrome",
+        "seed": "Seed"
+      }
+    },
+    "export": {
+      "label": "Export…",
+      "description": "Flatten the photo and save it as a PNG, JPEG or WebP file; the document is unchanged.",
+      "params": {
+        "format": "Format",
+        "quality": "Quality"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "Top left",
+      "top": "Top",
+      "topRight": "Top right",
+      "left": "Left",
+      "center": "Center",
+      "right": "Right",
+      "bottomLeft": "Bottom left",
+      "bottom": "Bottom",
+      "bottomRight": "Bottom right"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+// Fixture for the MDL → PNG PBR fallback: this module names the textures an exporter would bake into
+// the asset folder. The importer does not evaluate MDL; it reads these paths and binds the PNGs.
+mdl 1.7;
+
+export material OmniPBR() = material(
+  surface: material_surface(
+    scattering: df::weighted_layer(
+      weight: 1.0,
+      layer: df::diffuse_reflection_bsdf(
+        tint: texture_2d("Textures/panel_alb.png", tex_coord: state::texture_coordinate(1))
+      )
+    )
+  ),
+  normal: texture_2d("Textures/panel_nor.png", tex_coord: state::texture_coordinate(1)),
+  roughness: texture_2d("Textures/panel_orm.png")
+);

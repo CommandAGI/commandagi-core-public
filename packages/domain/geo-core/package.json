@@ -1,0 +1,311 @@
+{
+  "name": "@commandagi/geo-core",
+  "version": "0.1.0",
+  "//private": "Not published, and now it SAYS so. geo-core is named by no publish workflow (publish-packages.yml ships the authoring line — node-kinds/time/units/graphics/document/draw; publish-sdks.yml ships the client) and has never been on npm, but it carried no `private` flag — and a manifest that merely OMITS the flag is not a decision anyone made. If it should ship, add it to a workflow and drop this: one line, deliberately.",
+  "private": true,
+  "description": "The CommandAGI geo substrate: entities, source-attributed observations, tracks, stream-backed source descriptors, layer projections, scenes, annotations, alerts, shareable views, a renderer-agnostic LOD/render policy, and geospatial market terms. Headless — no renderer, no network, no React.",
+  "license": "MIT",
+  "author": "CommandAGI",
+  "homepage": "https://commandagi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommandAGI/commandagi-core-public.git",
+    "directory": "packages/domain/geo-core"
+  },
+  "keywords": [
+    "commandagi",
+    "geo",
+    "geospatial",
+    "wgs84",
+    "observation",
+    "provenance",
+    "track",
+    "correlation",
+    "crosswalk",
+    "layer"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./wgs84": "./src/wgs84.ts",
+    "./polygon": "./src/polygon.ts",
+    "./terrain": "./src/terrain.ts",
+    "./terrain-stream": "./src/terrain-stream.ts",
+    "./region-prefetch": "./src/region-prefetch.ts",
+    "./pending-answer": "./src/pending-answer.ts",
+    "./ground-photos": "./src/ground-photos.ts",
+    "./ground-sources": "./src/ground-sources.ts",
+    "./tiff": "./src/tiff.ts",
+    "./heights-code": "./src/heights-code.ts",
+    "./features-simplify": "./src/features-simplify.ts",
+    "./buildings": "./src/buildings.ts",
+    "./ground-patch": "./src/ground-patch.ts",
+    "./building-fill": "./src/building-fill.ts",
+    "./landsd-heights": "./src/landsd-heights.ts",
+    "./facade-style": "./src/facade-style.ts",
+    "./bridges": "./src/bridges.ts",
+    "./suspension-bridge": "./src/suspension-bridge.ts",
+    "./bridge-models": "./src/bridge-models.ts",
+    "./overture-parquet": "./src/overture-parquet.ts",
+    "./canopy": "./src/canopy.ts",
+    "./canopy-height": "./src/canopy-height.ts",
+    "./land-cover": "./src/land-cover.ts",
+    "./mapped-trees": "./src/mapped-trees.ts",
+    "./night-lights": "./src/night-lights.ts",
+    "./trees-tile": "./src/trees-tile.ts",
+    "./water": "./src/water.ts",
+    "./water-surface": "./src/water-surface.ts",
+    "./tide": "./src/tide.ts",
+    "./cudem": "./src/cudem.ts",
+    "./cudem-fixture": "./src/cudem-fixture.ts",
+    "./osm-extract": "./src/osm-extract.ts",
+    "./splats": "./src/splats.ts",
+    "./facades": "./src/facades.ts",
+    "./kinematics": "./src/kinematics.ts",
+    "./ride-camera": "./src/ride-camera.ts",
+    "./sgp4": "./src/sgp4.ts",
+    "./geodesy": "./src/geodesy.ts",
+    "./entity": "./src/entity.ts",
+    "./observation": "./src/observation.ts",
+    "./track": "./src/track.ts",
+    "./source": "./src/source.ts",
+    "./stream": "./src/stream.ts",
+    "./availability": "./src/availability.ts",
+    "./crosswalk": "./src/crosswalk.ts",
+    "./layer": "./src/layer.ts",
+    "./scene": "./src/scene.ts",
+    "./annotation": "./src/annotation.ts",
+    "./alert": "./src/alert.ts",
+    "./view": "./src/view.ts",
+    "./render": "./src/render.ts",
+    "./market-geo": "./src/market-geo.ts",
+    "./lens": "./src/lens.ts",
+    "./lens-catalog": "./src/lens-catalog.ts",
+    "./lens-readers": "./src/lens-readers.ts",
+    "./lens-regions": "./src/lens-regions.ts",
+    "./iso-numeric": "./src/iso-numeric.ts"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./wgs84": {
+        "types": "./dist/wgs84.d.ts",
+        "import": "./dist/wgs84.js"
+      },
+      "./polygon": {
+        "types": "./dist/polygon.d.ts",
+        "import": "./dist/polygon.js"
+      },
+      "./terrain": {
+        "types": "./dist/terrain.d.ts",
+        "import": "./dist/terrain.js"
+      },
+      "./terrain-stream": {
+        "types": "./dist/terrain-stream.d.ts",
+        "import": "./dist/terrain-stream.js"
+      },
+      "./region-prefetch": {
+        "types": "./dist/region-prefetch.d.ts",
+        "import": "./dist/region-prefetch.js"
+      },
+      "./pending-answer": {
+        "types": "./dist/pending-answer.d.ts",
+        "import": "./dist/pending-answer.js"
+      },
+      "./ground-sources": {
+        "types": "./dist/ground-sources.d.ts",
+        "import": "./dist/ground-sources.js"
+      },
+      "./tiff": {
+        "types": "./dist/tiff.d.ts",
+        "import": "./dist/tiff.js"
+      },
+      "./heights-code": {
+        "types": "./dist/heights-code.d.ts",
+        "import": "./dist/heights-code.js"
+      },
+      "./features-simplify": {
+        "types": "./dist/features-simplify.d.ts",
+        "import": "./dist/features-simplify.js"
+      },
+      "./buildings": {
+        "types": "./dist/buildings.d.ts",
+        "import": "./dist/buildings.js"
+      },
+      "./ground-patch": {
+        "types": "./dist/ground-patch.d.ts",
+        "import": "./dist/ground-patch.js"
+      },
+      "./building-fill": {
+        "types": "./dist/building-fill.d.ts",
+        "import": "./dist/building-fill.js"
+      },
+      "./facade-style": {
+        "types": "./dist/facade-style.d.ts",
+        "import": "./dist/facade-style.js"
+      },
+      "./bridges": {
+        "types": "./dist/bridges.d.ts",
+        "import": "./dist/bridges.js"
+      },
+      "./suspension-bridge": {
+        "types": "./dist/suspension-bridge.d.ts",
+        "import": "./dist/suspension-bridge.js"
+      },
+      "./bridge-models": {
+        "types": "./dist/bridge-models.d.ts",
+        "import": "./dist/bridge-models.js"
+      },
+      "./overture-parquet": {
+        "types": "./dist/overture-parquet.d.ts",
+        "import": "./dist/overture-parquet.js"
+      },
+      "./canopy": {
+        "types": "./dist/canopy.d.ts",
+        "import": "./dist/canopy.js"
+      },
+      "./canopy-height": {
+        "types": "./dist/canopy-height.d.ts",
+        "import": "./dist/canopy-height.js"
+      },
+      "./land-cover": {
+        "types": "./dist/land-cover.d.ts",
+        "import": "./dist/land-cover.js"
+      },
+      "./mapped-trees": {
+        "types": "./dist/mapped-trees.d.ts",
+        "import": "./dist/mapped-trees.js"
+      },
+      "./night-lights": {
+        "types": "./dist/night-lights.d.ts",
+        "import": "./dist/night-lights.js"
+      },
+      "./trees-tile": {
+        "types": "./dist/trees-tile.d.ts",
+        "import": "./dist/trees-tile.js"
+      },
+      "./water": {
+        "types": "./dist/water.d.ts",
+        "import": "./dist/water.js"
+      },
+      "./water-surface": {
+        "types": "./dist/water-surface.d.ts",
+        "import": "./dist/water-surface.js"
+      },
+      "./tide": {
+        "types": "./dist/tide.d.ts",
+        "import": "./dist/tide.js"
+      },
+      "./cudem": {
+        "types": "./dist/cudem.d.ts",
+        "import": "./dist/cudem.js"
+      },
+      "./osm-extract": {
+        "types": "./dist/osm-extract.d.ts",
+        "import": "./dist/osm-extract.js"
+      },
+      "./splats": {
+        "types": "./dist/splats.d.ts",
+        "import": "./dist/splats.js"
+      },
+      "./facades": {
+        "types": "./dist/facades.d.ts",
+        "import": "./dist/facades.js"
+      },
+      "./kinematics": {
+        "types": "./dist/kinematics.d.ts",
+        "import": "./dist/kinematics.js"
+      },
+      "./sgp4": {
+        "types": "./dist/sgp4.d.ts",
+        "import": "./dist/sgp4.js"
+      },
+      "./geodesy": {
+        "types": "./dist/geodesy.d.ts",
+        "import": "./dist/geodesy.js"
+      },
+      "./entity": {
+        "types": "./dist/entity.d.ts",
+        "import": "./dist/entity.js"
+      },
+      "./observation": {
+        "types": "./dist/observation.d.ts",
+        "import": "./dist/observation.js"
+      },
+      "./track": {
+        "types": "./dist/track.d.ts",
+        "import": "./dist/track.js"
+      },
+      "./source": {
+        "types": "./dist/source.d.ts",
+        "import": "./dist/source.js"
+      },
+      "./stream": {
+        "types": "./dist/stream.d.ts",
+        "import": "./dist/stream.js"
+      },
+      "./availability": {
+        "types": "./dist/availability.d.ts",
+        "import": "./dist/availability.js"
+      },
+      "./crosswalk": {
+        "types": "./dist/crosswalk.d.ts",
+        "import": "./dist/crosswalk.js"
+      },
+      "./layer": {
+        "types": "./dist/layer.d.ts",
+        "import": "./dist/layer.js"
+      },
+      "./scene": {
+        "types": "./dist/scene.d.ts",
+        "import": "./dist/scene.js"
+      },
+      "./annotation": {
+        "types": "./dist/annotation.d.ts",
+        "import": "./dist/annotation.js"
+      },
+      "./alert": {
+        "types": "./dist/alert.d.ts",
+        "import": "./dist/alert.js"
+      },
+      "./view": {
+        "types": "./dist/view.d.ts",
+        "import": "./dist/view.js"
+      },
+      "./render": {
+        "types": "./dist/render.d.ts",
+        "import": "./dist/render.js"
+      },
+      "./market-geo": {
+        "types": "./dist/market-geo.d.ts",
+        "import": "./dist/market-geo.js"
+      }
+    }
+  },
+  "dependencies": {
+    "@commandagi/time": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "world-atlas": "^2.0.2"
+  }
+}

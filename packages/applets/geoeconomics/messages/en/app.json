@@ -1,0 +1,419 @@
+{
+  "app": {
+    "geo": {
+      "demo": {
+        "datasets": {
+          "energyOilProductionSource": "EIA / IEA (illustrative)",
+          "energyImportDependencySource": "IEA net-import share (illustrative)",
+          "industrialOutputSource": "World Bank value-added (illustrative)",
+          "gdpSource": "IMF WEO (illustrative)",
+          "semiconductorExposureSource": "Composite exposure to Taiwan advanced-node output (illustrative)",
+          "chopointthroughputSource": "EIA world oil transit chokepoints (illustrative)",
+          "oilFlowsSource": "Bilateral crude flows (illustrative)",
+          "fabCapacitySource": "Advanced-node fab capacity (illustrative)",
+          "mineralOutputSource": "USGS mineral commodity summaries (illustrative)",
+          "inflationSource": "IMF CPI inflation (illustrative)",
+          "rareEarthExposureSource": "Reliance on Chinese rare-earth / processing supply (illustrative)"
+        },
+        "units": {
+          "gdpShare": "share of GDP"
+        },
+        "scenarios": {
+          "hormuzClosureNote": "Six-month partial closure; magnitude = share of transiting supply removed.",
+          "rareEarthExportControlsNote": "30% cut in rare-earth export volume. v1 uses the energy model as an approximation only.",
+          "usChinaTariffsNote": "25% tariff on US↔China trade; gravity re-prices flows and diverts trade to third countries.",
+          "regionalEnergyShockNote": "Sustained 40% cut in Russian crude output over 12 months."
+        }
+      },
+      "templates": {
+        "severityPackNote": "Six-month closure removing {percent}% of transiting supply. Magnitude is the ONLY difference between the trials in this pack."
+      },
+      "studio": {
+        "entity": {
+          "kindLabel": "Kind",
+          "provenance": "Selected on the map; values come from the enabled layers at the current time."
+        },
+        "sources": {
+          "impactLabel": "Scenario impact (latest run)"
+        },
+        "controls": {
+          "openingView": {
+            "label": "Opening view",
+            "hint": "Save this camera and this date range as the project's opening view. The studio writes them into the project's .geo.tsx; a value its code computes is refused.",
+            "failed": "The opening view was not saved: {error}"
+          },
+          "view": {
+            "label": "View",
+            "options": {
+              "globe": "Globe",
+              "map": "Map",
+              "chart": "Chart",
+              "table": "Table"
+            }
+          },
+          "resolution": {
+            "label": "Resolution"
+          },
+          "palette": {
+            "label": "Territory colouring",
+            "note": "Applied only where no layer already colours a territory. Adjacent territories never share a tone.",
+            "options": {
+              "none": "None",
+              "mono": "Monochrome",
+              "paper": "Paper",
+              "atlas": "Atlas",
+              "slate": "Slate"
+            }
+          },
+          "fill": {
+            "label": "Fill layer",
+            "note": "Which territorial layer the fill colours by."
+          },
+          "borders": {
+            "label": "Territory borders",
+            "hint": "Draw the boundaries between territories."
+          },
+          "outline": {
+            "label": "Border layer",
+            "note": "Which territorial layer's boundaries are drawn. Borders inside one territory are not borders."
+          },
+          "territoryLayers": {
+            "nation": {
+              "label": "Nations",
+              "note": "Every country polygon is its own territory (Natural Earth)."
+            },
+            "region": {
+              "label": "Regions",
+              "note": "Countries grouped by the world region the bundled data places them in; a country the table does not carry stays its own territory."
+            }
+          }
+        },
+        "error": {
+          "title": "{fileName} isn't a readable geo project",
+          "unreadable": "Couldn't read {name}.",
+          "invalid": "{detail}"
+        },
+        "loading": "Loading project…",
+        "trial": {
+          "structureLabel": "Structure",
+          "baselineNote": "The baseline applies no events. Every other trial's numbers are a delta against this one, which is why it is a trial rather than the absence of one.",
+          "editEvents": "Edit events",
+          "run": "Run",
+          "runProgress": "{percent}%",
+          "saveSimulation": "Save as a simulation",
+          "saveSimulationHint": "Write this trial as a design ('<name>'/'<name>'.3d.tsx) in this project's folder: its entities, relations and systems, with each place where the map puts it. The workbench's globe, graph, charts and run replay read that file, and the studio's trial stays the source it is saved from.",
+          "recordRun": "Record the run",
+          "recordRunHint": "Save this trial as a design and record its run beside it ('<name>'/runs/). The run steps one rate period at a time for the trial's horizon of {periods} periods, on the same engine. It records who started it, and the design's run replay plays it."
+        },
+        "trialSingular": "Trial",
+        "trialPlural": "Trials",
+        "sharedStack": "Project layer stack",
+        "trials": {
+          "baselineName": "Baseline",
+          "untitled": "Trial"
+        },
+        "params": {
+          "scenario": {
+            "label": "Scenario",
+            "baselineNote": "The baseline runs no events. It is what every other trial is measured against.",
+            "note": "The events file this trial applies.",
+            "events": "Events",
+            "placeholder": "Choose a scenario…"
+          },
+          "source": {
+            "label": "Data",
+            "note": "Which data this trial reads. Several trials may read the same source — that is how one territory is studied under different dynamics.",
+            "field": "Source",
+            "placeholder": "Choose a source…"
+          },
+          "dynamics": {
+            "label": "Dynamics",
+            "note": "What RUNS over this trial's entities. Two trials that differ here are two computations of the same world — which is what the grid is for.",
+            "engaged": "Engaged",
+            "complementarity": "Complementarity λ"
+          },
+          "model": {
+            "label": "Model",
+            "note": "Per trial, so two trials can differ only in which model ran.",
+            "field": "Impact model",
+            "placeholder": "Choose a model…",
+            "horizon": "Horizon",
+            "horizonUnit": " mo",
+            "elasticity": "Elasticity"
+          }
+        },
+        "readouts": {
+          "deltaGdp": "ΔGDP · modelled",
+          "routes": "Routes · modelled",
+          "affected": "Affected entities · modelled",
+          "warnings": "Warnings"
+        },
+        "caption": {
+          "advancing": "{running} of {total} advancing · t+{periods}{period}",
+          "declaredNotExecuting": "{count, plural, one {# declared, not executing} other {# declared, not executing}}",
+          "notRun": "Not run",
+          "running": "Running {percent}%",
+          "completeAt": "Complete · {date}",
+          "complete": "Complete"
+        },
+        "facts": {
+          "scenario": "Scenario",
+          "scenarioBaseline": "Baseline (no events)",
+          "source": "Source",
+          "dynamics": "Dynamics",
+          "dynamicsNone": "None — a map, not a simulation",
+          "model": "Model",
+          "modelUnset": "Not set",
+          "horizon": "Horizon",
+          "horizonMonths": "{count, plural, one {# month} other {# months}}",
+          "elasticity": "Elasticity",
+          "complementarity": "Complementarity λ",
+          "simulated": "Simulated",
+          "simulatedValue": "t+{periods} {period}",
+          "stageAdvancing": "Advancing · {level}",
+          "run": "Run",
+          "status": "Status"
+        },
+        "status": {
+          "queued": "Queued",
+          "running": "Running",
+          "complete": "Complete",
+          "failed": "Failed",
+          "cancelled": "Cancelled"
+        }
+      },
+      "report": {
+        "save": "Save",
+        "close": "Close report",
+        "unsaved": "Unsaved",
+        "empty": "Empty report — insert blocks below.",
+        "insertLabel": "Insert",
+        "insertText": "Text",
+        "newTextBlockSeed": "Write here…",
+        "insertActiveScenario": "Active scenario",
+        "insertLatestSimulation": "Latest simulation",
+        "insertCurrentView": "Current view",
+        "mapViewTitle": "Map view",
+        "removeBlock": "Remove block",
+        "frozenState": "Frozen",
+        "liveState": "Live",
+        "unfreezeTitle": "Unfreeze (go live)",
+        "freezeTitle": "Freeze this snapshot",
+        "sourceHash": "Source hash {hash}",
+        "resolving": "(resolving…)",
+        "refType": {
+          "scenario": "Scenario",
+          "simulation": "Simulation",
+          "view": "View",
+          "dataset": "Dataset"
+        },
+        "scenarioSummary": "Scenario · {start}→{end} · {count, plural, one {# event} other {# events}} · tags: {tags}",
+        "simulationSummary": "Simulation · {status} · top impacts: {impacts}",
+        "simulationStatusLine": "{status} · {count, plural, one {# delta} other {# deltas}}",
+        "viewSummary": "Saved map view (camera + layers + time).",
+        "viewRestore": "Restore this view",
+        "datasetSummary": "Dataset · {units} · {count, plural, one {# observation} other {# observations}} · {source}"
+      },
+      "trial": {
+        "table": {
+          "entityHeader": "Entity"
+        },
+        "emptyState": {
+          "title": "No data to tabulate",
+          "hint": "Give this trial a source, engage a dynamic, or enable a layer."
+        }
+      },
+      "fileLayers": {
+        "projectLayers": "Project layers",
+        "empty": "No layers in this project yet. A layer is a `.geolayer.tsx` file over a dataset — add one from the Data tab.",
+        "scenarioImpact": "Scenario impact",
+        "hideLayer": "Hide {name}",
+        "showLayer": "Show {name}",
+        "derivedTitle": "Derived from the latest completed run, not a file",
+        "runBadge": "Run",
+        "reorderLower": "Draw {name} lower in the stack",
+        "opacity": "Opacity",
+        "opacityAria": "{name} opacity",
+        "entitiesCount": "{count, plural, one {# entity} other {# entities}}",
+        "loading": "Loading…",
+        "noRun": "No completed run to map yet.",
+        "noValues": "This layer resolved to no values."
+      },
+      "chartsDock": {
+        "emptyTitle": "No data to chart",
+        "emptyHint": "Enable a layer, or engage a dynamic, to see charts here.",
+        "overTime": "{layer} over time"
+      },
+      "graph": {
+        "closeGraph": "Close graph",
+        "loading": "Loading graph…",
+        "counts": "{nodeCount, plural, one {# node} other {# nodes}} · {edgeCount, plural, one {# edge} other {# edges}}"
+      },
+      "shared": {
+        "qualityMixed": "Mixed",
+        "quality": {
+          "observed": "Observed",
+          "estimated": "Estimated",
+          "interpolated": "Interpolated",
+          "forecast": "Forecast",
+          "simulated": "Simulated",
+          "missing": "Missing"
+        }
+      },
+      "timeline": {
+        "pause": "Pause",
+        "play": "Play",
+        "shockArm": "Add targets to this {type} shock: click a place on the globe",
+        "shockDisarm": "Stop adding targets to this {type} shock",
+        "stepBack": "Step back",
+        "stepForward": "Step forward",
+        "track": "Timeline"
+      },
+      "resolvedLayers": {
+        "impactLayerName": "Scenario impact"
+      },
+      "stageGraph": {
+        "dynamics": {
+          "impact": {
+            "label": "Shock propagation"
+          },
+          "flow": {
+            "label": "Stock and flow"
+          },
+          "game": {
+            "label": "Strategic response"
+          }
+        },
+        "groups": {
+          "entities": "Places",
+          "nations": "Nations by world region",
+          "points": "Infrastructure and establishments",
+          "project": "Declared by this project",
+          "blocs": "World regions (aggregated)",
+          "resolution": "Resolution",
+          "structure": "Stage subjects",
+          "logic": "Engagement",
+          "dynamics": "Dynamics",
+          "coupling": "Exchanges",
+          "output": "Output"
+        },
+        "nodes": {
+          "regionGroup": "{region} · {count}",
+          "nations": "Nations · {count}",
+          "pointKind": "{kind} · {count} ({level})",
+          "projectLevel": "Project {level} · {count}",
+          "entities": "Entities",
+          "blocs": "World regions · {count}",
+          "world": "World",
+          "rungPlaces": "{level} places",
+          "inStructureAt": "In the structure · {level} · {count}",
+          "coverage": "In the structure",
+          "census": "Census",
+          "router": "Engaged stages",
+          "stage": "{dynamics} · {level}",
+          "couple": "{quantity} · {level}",
+          "coupleAcross": "{quantity} · {from} → {to}",
+          "map": "Map"
+        },
+        "router": {
+          "case": "{dynamics} at {level}"
+        },
+        "rungs": {
+          "bloc": "Bloc",
+          "nation": "Nation",
+          "region": "Region",
+          "agency": "Agency",
+          "firm": "Firm",
+          "household": "Household",
+          "individual": "Individual"
+        },
+        "pointKinds": {
+          "port": "Ports",
+          "chokepoint": "Chokepoints",
+          "facility": "Facilities",
+          "mine": "Mines"
+        },
+        "quantities": {
+          "stock": "Stock",
+          "inflow": "Inflow",
+          "supply-loss": "Supply loss",
+          "output-requirement": "Output requirement",
+          "output-share": "Output share",
+          "effort": "Effort",
+          "restriction": "Restriction"
+        },
+        "levels": {
+          "blocHint": "Aggregated from the world region each bundled country declares.",
+          "stagedHint": "Backed by the bundled first-party world data.",
+          "unstagedHint": "No first-party data at this rung — a project's own datasets stage it by declaring `entityLevel: \"{level}\"`."
+        }
+      },
+      "simulation": {
+        "stage": {
+          "unsatisfiable": "Unsatisfiable — {error}",
+          "executing": "Executing — stepped by this studio, {steps} {period} in.",
+          "noStageParams": "Declared, not executing — this trial's data carries no structure for {solver} to run on.",
+          "nothingToDo": "Declared, not executing — the structure reached {solver}, but it holds nothing this dynamic reads.",
+          "noMembers": "Declared, not executing — no place at this rung was routed for the stage to govern.",
+          "noFactory": "Declared, not executing — no {solver} solver is registered in this build.",
+          "noInstance": "Declared, not executing — no instance exists for this stage.",
+          "phaseDisabled": "Declared, not executing — this family is switched off for the document.",
+          "drivenNatively": "Executing outside this schedule.",
+          "declared": "Declared, not executing."
+        },
+        "coupling": {
+          "exchanging": "Exchanging {quantity} over {count, plural, one {# member} other {# members}}.",
+          "ambiguousLineage": "Declared, not delivering — {count, plural, one {# pair} other {# pairs}} of {quantity} in the fine→coarse direction, so several members would have to be combined into one. Whether {quantity} adds, averages or does neither is a statement this model has not made; an aggregate node is where to make it.",
+          "tooFewGoverningAcross": "Declared, not delivering — {count, plural, one {# coarse↔fine pair} other {# coarse↔fine pairs}} of {quantity} matched by lineage, but neither end governs a member of this link.",
+          "tooFewGoverning": "Declared, not delivering — fewer than two live stages govern any member of this link.",
+          "mixedScale": "Declared, not delivering — an end of this link spans two rungs, so neither side is the coarse one.",
+          "crossLadder": "Declared, not delivering — the two ends sit on different scale ladders, which cannot be ordered.",
+          "endsNotLive": "Declared, not delivering — one of the two stages this link joins is not executing.",
+          "dropped": "Declared, not delivering — {reason}."
+        }
+      },
+      "series": {
+        "quality": {
+          "observed": "Measured",
+          "estimated": "Estimated",
+          "interpolated": "Interpolated",
+          "forecast": "Forecast",
+          "simulated": "Simulated",
+          "missing": "Missing",
+          "mixed": "Mixed provenance"
+        },
+        "quantities": {
+          "inflow": "Inflow",
+          "outflow": "Outflow",
+          "stock": "Position",
+          "withheld": "Withheld",
+          "output": "Output requirement",
+          "finalDemand": "Final demand",
+          "effort": "Equilibrium effort",
+          "stake": "Stake"
+        },
+        "latestRun": "the latest completed run",
+        "readout": {
+          "total": "Total {label} · {quality}",
+          "mean": "Mean {label} · {quality}"
+        },
+        "seriesName": "{label} · {quality}"
+      },
+      "network": {
+        "note": {
+          "noFlows": "No bilateral flows in this trial's data, so it has no structure to simulate over. A dynamic needs a `route`-kind dataset — one whose observations are keyed `ORIGIN>DEST`.",
+          "unitMismatch": "{source} carries flows in {units}, not {unit} — a network has one unit, so it was left out.",
+          "flowsFrom": "Flows from {sources}, in {unit}.",
+          "noRatePeriod": "No source declares the rate's time denominator (`metadata.ratePeriod`), so a step advances the model by exactly one rate period rather than by a calendar span.",
+          "roleUnitMismatch": "{source} declares role “{role}” but is denominated in {units}, not {unit}. A {role} in a different unit would change every number the model emits, so it was rejected.",
+          "roleAccepted": "{source} → {role}.",
+          "noEdges": "Every flow row named an origin or destination this project cannot place, so the network has no edges. An entity outside the bundled world needs its dataset to declare `metadata.entityLevel`.",
+          "noFinalDemand": "No dataset declares `final-demand`, so shock propagation has no demand vector to propagate.",
+          "noStakes": "No dataset declares `stake`, so strategic response has no payoffs to find a fixed point of.",
+          "multipleRungs": "The structure names entities at {count} rungs ({rungs}); each engaged dynamic runs once per rung, with flows to the other rungs booked to a boundary account.",
+          "placesDeclared": "{count, plural, one {# place} other {# places}} this project declares, at {level} scale."
+        }
+      }
+    }
+  }
+}

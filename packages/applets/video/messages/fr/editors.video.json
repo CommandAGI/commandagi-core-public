@@ -1,0 +1,815 @@
+{
+  "videoEditor": {
+    "menu": {
+      "export": "Exporter…",
+      "exitEditor": "Quitter l’éditeur"
+    },
+    "loadError": {
+      "close": "Fermer"
+    },
+    "errors": {
+      "couldNotLoad": "Impossible de charger {fileName}",
+      "unsupportedMedia": "Ce format de média n’est pas pris en charge par l’éditeur.",
+      "importNeedsHost": "Enregistrer cet import demande un hôte capable de créer un fichier à côté.",
+      "saveAsFailed": "Impossible de créer {name}."
+    },
+    "toast": {
+      "openFailed": "Échec de l’ouverture : {message}",
+      "saveFailed": "Échec de l’enregistrement : {message}",
+      "projectSaved": "Projet enregistré"
+    },
+    "loading": "Chargement de {name}",
+    "untitledProject": "Projet sans titre",
+    "header": {
+      "export": "Exporter",
+      "exportTitle": "Exporter la séquence sous forme de fichier vidéo (MP4, WebM ou GIF)"
+    },
+    "code": {
+      "missingMedia": "Ces fichiers média sont absents à côté du code : {files}",
+      "compositionCycle": "{chain} : une composition qui s’inclut elle-même est refusée",
+      "artboardFollowed": "{files} now show the artboard {name}",
+      "artboardNotFollowed": "{files} may still name the artboard {from}: change it to {to} in the code"
+    },
+    "panels": {
+      "controls": "Contrôles d’effet",
+      "color": "Couleur",
+      "effects": "Effets",
+      "project": "Projet",
+      "audio": "Mélangeur audio"
+    },
+    "groups": {
+      "tools": "Outils",
+      "playback": "Lecture",
+      "edit": "Montage",
+      "marks": "Repères",
+      "sequence": "Séquence",
+      "view": "Affichage"
+    },
+    "commands": {
+      "play": "Lire ou mettre en pause",
+      "shuttleBack": "Lire en arrière",
+      "shuttleStop": "Arrêter",
+      "shuttleForward": "Lire en avant",
+      "markIn": "Marquer l’entrée",
+      "markOut": "Marquer la sortie",
+      "clearInOut": "Effacer l’entrée et la sortie",
+      "addMarker": "Ajouter un repère",
+      "previousMarker": "Aller au repère précédent",
+      "nextMarker": "Aller au repère suivant",
+      "split": "Couper à la tête de lecture",
+      "rippleTrimStart": "Rogner le début à la tête de lecture avec décalage",
+      "rippleTrimEnd": "Rogner la fin à la tête de lecture avec décalage",
+      "delete": "Supprimer",
+      "rippleDelete": "Supprimer avec décalage",
+      "duplicate": "Dupliquer",
+      "copy": "Copier",
+      "cut": "Couper",
+      "paste": "Coller à la tête de lecture",
+      "addTitle": "Ajouter un titre",
+      "addAdjustment": "Ajouter un calque de réglage",
+      "addMidiClip": "Ajouter un clip MIDI",
+      "addVideoTrack": "Ajouter une piste vidéo",
+      "addAudioTrack": "Ajouter une piste audio",
+      "addMidiTrack": "Ajouter une piste MIDI",
+      "snapping": "Activer ou désactiver l’aimantation",
+      "zoomIn": "Zoom avant sur la timeline",
+      "zoomOut": "Zoom arrière sur la timeline",
+      "zoomFit": "Ajuster la séquence à la timeline",
+      "insert": "Insérer la source",
+      "overwrite": "Écraser avec la source",
+      "fitToFill": "Ajuster la source pour remplir la plage du programme",
+      "matchFrame": "Trouver l’image correspondante",
+      "closeSource": "Fermer le moniteur source",
+      "detachAudio": "Détacher l’audio"
+    },
+    "hints": {
+      "click": "Cliquer",
+      "drag": "Glisser",
+      "altDrag": "Alt+glisser",
+      "select": "un clip pour le sélectionner",
+      "move": "pour le déplacer, un bord pour le rogner",
+      "slip": "pour changer ce que le clip montre",
+      "ctrlDrag": "Ctrl+glisser",
+      "rearrange": "pour l’insérer à une coupe et fermer l’espace",
+      "rippleTrim": "un bord pour rogner et refermer l’espace",
+      "rippleToPlayhead": "rogner jusqu’à la tête de lecture",
+      "razor": "un clip pour le couper à cet endroit",
+      "splitAtPlayhead": "couper à la tête de lecture",
+      "hand": "pour déplacer la timeline",
+      "type": "le moniteur de programme pour ajouter un titre à cet endroit",
+      "backToSelect": "retour à la sélection",
+      "markSource": "marquer l’entrée et la sortie de la source",
+      "insert": "l’insère à la tête de lecture",
+      "overwrite": "écrase à partir de la tête de lecture",
+      "backToProgram": "retour au programme"
+    },
+    "facts": {
+      "fps": "{fps} i/s"
+    }
+  },
+  "export": {
+    "progress": "{phase} — {percent} %",
+    "empty": "La timeline est vide",
+    "cancelled": "Exportation annulée",
+    "complete": "Exportation terminée — {format} enregistré dans votre Drive",
+    "cancel": "Annuler",
+    "emptyPart": "Il n’y a rien entre « De » et « À ». Modifiez-les, ou désactivez-les pour exporter toute la vidéo.",
+    "noArtboard": "The video has no artboard named {name}",
+    "artboardOf": "{name} ({width} × {height})",
+    "artboardShown": "The frame the monitor shows"
+  },
+  "centerViewer": {
+    "backToProgram": "Retour au programme (Échap)",
+    "title": {
+      "audio": "Éditeur de forme d’onde",
+      "midiPiano": "Éditeur piano",
+      "midiNotation": "Partition",
+      "curves": "Éditeur de courbes",
+      "default": "Éditeur"
+    }
+  },
+  "rightPanel": {
+    "tabs": {
+      "controls": "Contrôles d’effet"
+    },
+    "group": {
+      "text": "Texte",
+      "shape": "Forme",
+      "transition": "Transition",
+      "animation": "Entrée et sortie",
+      "motion": "Mouvement",
+      "audio": "Audio",
+      "midi": "Instrument MIDI",
+      "keyframes": "Images clés",
+      "settings": "Séquence",
+      "markers": "Repères",
+      "parameters": "Paramètres",
+      "opacity": "Opacité",
+      "speed": "Vitesse",
+      "crop": "Recadrage",
+      "source": "Source",
+      "trim": "Glissement et ondulation",
+      "artboardCrop": "Artboard crop",
+      "artboardInputs": "Artboard inputs"
+    },
+    "transform": {
+      "blendModes": {
+        "normal": "Normal",
+        "add": "Addition (Dodge linéaire)",
+        "screen": "Écran",
+        "multiply": "Produit",
+        "lighten": "Éclaircir",
+        "darken": "Assombrir",
+        "overlay": "Incrustation",
+        "softLight": "Lumière tamisée",
+        "hardLight": "Lumière crue",
+        "difference": "Différence",
+        "exclusion": "Exclusion",
+        "colorDodge": "Éclaircissement des couleurs",
+        "colorBurn": "Assombrissement des couleurs",
+        "hue": "Teinte",
+        "saturation": "Saturation",
+        "color": "Couleur",
+        "luminosity": "Luminosité"
+      }
+    },
+    "animation": {
+      "intro": "Entrée",
+      "outro": "Sortie",
+      "introTime": "Durée d’entrée",
+      "outroTime": "Durée de sortie",
+      "presetNames": {
+        "none": "Aucun",
+        "fade": "Fondu",
+        "slideL": "Glissement ← (depuis la gauche)",
+        "slideR": "Glissement → (depuis la droite)",
+        "slideU": "Glissement ↑ (depuis le haut)",
+        "slideD": "Glissement ↓ (depuis le bas)",
+        "pop": "Apparition (échelle)",
+        "rise": "Montée (élévation + fondu)",
+        "spin": "Rotation"
+      }
+    },
+    "transition": {
+      "type": "Type",
+      "duration": "Durée",
+      "alignment": "Alignement",
+      "alignCenter": "Centrer sur la coupe",
+      "alignStart": "Commencer à la coupe",
+      "alignEnd": "Finir à la coupe",
+      "color": "Couleur",
+      "shape": "Forme",
+      "shapeNames": {
+        "0": "Cercle",
+        "1": "Carré",
+        "2": "Losange",
+        "3": "Étoile",
+        "4": "Croix",
+        "5": "Hexagone",
+        "6": "Fleur",
+        "7": "Stores",
+        "8": "Rayures",
+        "9": "Anneaux"
+      }
+    },
+    "effects": {
+      "remove": "Retirer {name}",
+      "reorder": "Déplacer {name} dans la chaîne (glisser, ou Alt+↑ / Alt+↓)"
+    },
+    "text": {
+      "content": "Contenu",
+      "fontSize": "Taille de police",
+      "color": "Couleur",
+      "align": "Alignement",
+      "alignLeft": "Gauche",
+      "alignCenter": "Centre",
+      "alignRight": "Droite",
+      "style": "Style",
+      "background": "Arrière-plan",
+      "backgroundTransparent": "Transparent",
+      "backgroundSolid": "Plein",
+      "outline": "Contour",
+      "typewriter": "Machine à écrire",
+      "bold": "Gras",
+      "italic": "Italique"
+    },
+    "shape": {
+      "emoji": "Emoji",
+      "fill": "Remplissage",
+      "stroke": "Contour",
+      "strokeWidth": "Épaisseur du contour"
+    },
+    "motion": {
+      "position": "Position",
+      "positionX": "Position X",
+      "positionY": "Position Y",
+      "scale": "Échelle",
+      "scaleHeight": "Échelle en hauteur",
+      "scaleWidth": "Échelle en largeur",
+      "rotation": "Rotation",
+      "anchor": "Point d’ancrage",
+      "fit": "Ajuster au cadre",
+      "fitLetterbox": "Ajuster (bandes noires)",
+      "fitFill": "Remplir (recadrer)",
+      "fitStretch": "Étirer"
+    },
+    "audio": {
+      "volume": "Volume",
+      "fadeIn": "Fondu d’entrée",
+      "fadeOut": "Fondu de sortie"
+    },
+    "midi": {
+      "instrument": "Instrument",
+      "gain": "Gain",
+      "notes": "Notes",
+      "instrumentNames": {
+        "grandPiano": "Piano à queue",
+        "electricPiano": "Piano électrique",
+        "synthLead": "Synthé lead",
+        "synthPad": "Synthé pad",
+        "strings": "Cordes",
+        "organ": "Orgue",
+        "bass": "Basse",
+        "pluck": "Pincé",
+        "bell": "Cloche"
+      }
+    },
+    "project": {
+      "presetNames": {
+        "hd1080": "1080p 16:9",
+        "hd720": "720p 16:9",
+        "uhd4k": "4K UHD",
+        "vertical": "Vertical 9:16",
+        "square": "Carré 1:1"
+      },
+      "width": "Largeur",
+      "height": "Hauteur",
+      "frameRate": "Cadence d’images",
+      "fpsOption": "{count} i/s",
+      "background": "Arrière-plan",
+      "custom": "Personnalisé",
+      "frameSize": "Taille du cadre",
+      "size": "Largeur × hauteur"
+    },
+    "markers": {
+      "color": "Couleur de {name}",
+      "empty": "Appuyez sur M pour ajouter un repère à la tête de lecture.",
+      "jump": "Aller au repère",
+      "name": "Nom du repère",
+      "remove": "Retirer {name}"
+    },
+    "keyframes": {
+      "easingNames": {
+        "linear": "Linéaire",
+        "easeIn": "Accélération",
+        "easeOut": "Décélération",
+        "easeInOut": "Accélération-décélération",
+        "hold": "Maintien",
+        "bezier": "Bézier"
+      },
+      "graph": "Éditeur de graphe",
+      "newKeys": "Nouvelles images clés",
+      "mixed": "Mixte",
+      "easing": "Interpolation",
+      "bezier": "Bézier",
+      "handleOut": "Bezier handle: leaving the key",
+      "handleIn": "Bezier handle: arriving at the next key"
+    },
+    "clip": {
+      "name": "Nom du clip",
+      "duration": "Durée du clip"
+    },
+    "keys": {
+      "add": "Ajouter une image clé à la tête de lecture",
+      "remove": "Retirer l’image clé à la tête de lecture",
+      "animate": "Animer {name}",
+      "stopAnimating": "Arrêter d’animer {name} (supprime ses images clés)",
+      "previous": "Aller à l’image clé précédente",
+      "next": "Aller à l’image clé suivante",
+      "lane": "Images clés de {name}",
+      "at": "Image clé à {time} s",
+      "copy": "Copier",
+      "delete": "Supprimer"
+    },
+    "opacity": {
+      "opacity": "Opacité",
+      "blend": "Mode de fusion"
+    },
+    "speed": {
+      "speed": "Vitesse"
+    },
+    "crop": {
+      "left": "Gauche",
+      "top": "Haut",
+      "right": "Droite",
+      "bottom": "Bas"
+    },
+    "source": {
+      "file": "Fichier",
+      "frame": "Image",
+      "frameRate": "Cadence d’images",
+      "fps": "{fps} i/s",
+      "fpsUnknown": "Non déclarée",
+      "duration": "Durée",
+      "replace": "Replace media",
+      "replaceFailed": "Could not replace the media: {message}",
+      "wrongKind": "{name} is not the same kind of media as this clip"
+    },
+    "trim": {
+      "slipBy": "Glisser de",
+      "rippleBy": "Rognage ondulé",
+      "edge": "Bord",
+      "start": "Début",
+      "end": "Fin"
+    },
+    "artboardCrop": {
+      "reset": "Show the whole page",
+      "hint": "Artboard crop · drag the edges or corners to crop the page",
+      "unresolved": "The drawing is not loaded yet, so its page cannot be cropped.",
+      "rect": "{width} × {height} at {x}, {y}",
+      "whole": "The whole page"
+    },
+    "override": {
+      "title": "On {artboard}",
+      "some": "Edits change this clip on {artboard} only. {count} properties differ there.",
+      "none": "Edits change this clip on {artboard} only.",
+      "reset": "Use the clip's own {name} on {artboard}",
+      "keysOf": "{name} keys",
+      "noKeys": "{name}: no keys here"
+    },
+    "composition": {
+      "title": "Composition",
+      "artboard": "Artboard",
+      "ownFrame": "The video's own frame",
+      "artboardOf": "{name} ({width} × {height})",
+      "missing": "{name} (not in that video)"
+    }
+  },
+  "timeline": {
+    "toolbar": {
+      "addMarker": "Ajouter un repère (M)",
+      "addVideoTrack": "Piste vidéo",
+      "addAudioTrack": "Piste audio",
+      "addMidiTrack": "Piste MIDI",
+      "snapping": "Aimantation",
+      "addTrack": "Ajouter une piste",
+      "zoom": "Zoom de la timeline (double-clic : ajuster)"
+    },
+    "trackHeader": {
+      "mute": "Couper le son de {name}",
+      "lock": "Verrouiller {name}",
+      "solo": "Solo {name}",
+      "output": "Afficher {name} dans le programme",
+      "patch": "Cible {name} pour la source",
+      "untarget": "Stop sending the source to {name}"
+    },
+    "workArea": {
+      "rangeIn": "Entrée de la plage — glisser pour ajuster",
+      "rangeOut": "Sortie de la plage — glisser pour ajuster"
+    },
+    "transition": {
+      "title": "Transition : {name} ({duration} s)"
+    },
+    "actions": {
+      "label": "Clip sélectionné",
+      "split": "Couper à la tête de lecture (S)",
+      "delete": "Supprimer (Suppr)",
+      "rippleDelete": "Supprimer avec décalage (Maj+Suppr)",
+      "duplicate": "Dupliquer",
+      "trimStartToPlayhead": "Rogner le début jusqu’à la tête de lecture",
+      "trimEndToPlayhead": "Rogner la fin jusqu’à la tête de lecture",
+      "addEffect": "Ajouter un effet",
+      "detachAudio": "Détacher l’audio dans un clip son",
+      "more": "More actions",
+      "link": "Link picture and sound (Ctrl+L)",
+      "unlink": "Unlink picture and sound (Ctrl+L)"
+    }
+  },
+  "midiEditor": {
+    "ariaLabel": "Vue MIDI",
+    "views": {
+      "piano": "Éditeur piano",
+      "sheet": "Partition",
+      "tab": "Tablature guitare"
+    }
+  },
+  "library": {
+    "toast": {
+      "selectClip": "Sélectionnez un clip, ou glissez-le sur un clip",
+      "selectSoundClip": "Sélectionnez d’abord un clip avec du son"
+    },
+    "transitions": {
+      "names": {
+        "none": "Aucune",
+        "cut": "Coupe",
+        "crossDissolve": "Fondu enchaîné",
+        "fadeToBlack": "Fondu au noir",
+        "fadeToWhite": "Fondu au blanc",
+        "dipToColor": "Fondu vers une couleur",
+        "wipeLeft": "Essuyage gauche",
+        "wipeRight": "Essuyage droite",
+        "wipeUp": "Essuyage haut",
+        "wipeDown": "Essuyage bas",
+        "diagonalWipe": "Essuyage diagonal",
+        "barnDoors": "Portes de grange",
+        "iris": "Iris (cercle)",
+        "diamond": "Losange",
+        "clockWipe": "Essuyage horloge",
+        "pixelDissolve": "Fondu pixélisé",
+        "pushLeft": "Poussée gauche",
+        "pushRight": "Poussée droite",
+        "slideUp": "Glissement haut",
+        "slideDown": "Glissement bas",
+        "zoomIn": "Zoom avant",
+        "zoomBlur": "Zoom flou",
+        "glitch": "Glitch",
+        "kineticMatte": "Matte cinétique",
+        "shapeWipe": "Essuyage par forme"
+      }
+    },
+    "effects": {
+      "categories": {
+        "color": "Couleur",
+        "blur": "Flou",
+        "stylize": "Stylisation",
+        "distort": "Déformation",
+        "keying": "Incrustation",
+        "mask": "Masque"
+      },
+      "names": {
+        "brightnessContrast": "Luminosité / Contraste",
+        "saturation": "Saturation",
+        "hueRotate": "Rotation de teinte",
+        "gaussianBlur": "Flou gaussien",
+        "sharpen": "Netteté",
+        "pixelate": "Pixelisation",
+        "chromaKey": "Fond vert (incrustation chroma)",
+        "twist": "Torsion / Tourbillon",
+        "wave": "Déformation ondulée",
+        "mirror": "Miroir / Kaléidoscope",
+        "vignette": "Vignettage",
+        "glow": "Halo / Bloom",
+        "grayscale": "Niveaux de gris",
+        "sepia": "Sépia",
+        "invert": "Inverser",
+        "posterize": "Posterisation",
+        "edges": "Détection de contours",
+        "chromaticAberration": "Aberration chromatique",
+        "bulge": "Bombement / Pincement",
+        "colorWheels": "Couleur 3 voies (Lift / Gamma / Gain)",
+        "duotone": "Duotone",
+        "mask": "Masque de forme",
+        "lut": "LUT (.cube)"
+      }
+    },
+    "titles": {
+      "presets": {
+        "headline": {
+          "name": "Titre",
+          "text": "Titre"
+        },
+        "subtitle": {
+          "name": "Sous-titre",
+          "text": "Texte du sous-titre"
+        },
+        "lowerThird": {
+          "name": "Bandeau",
+          "text": "Nom\nFonction"
+        },
+        "caption": {
+          "name": "Légende",
+          "text": "Légende"
+        },
+        "bigBold": {
+          "name": "Gras grand format",
+          "text": "GRAND"
+        }
+      }
+    },
+    "clipart": {
+      "shapeNames": {
+        "rect": "Rectangle",
+        "ellipse": "Ellipse",
+        "triangle": "Triangle",
+        "star": "Étoile",
+        "heart": "Cœur",
+        "arrow": "Flèche",
+        "speech": "Bulle"
+      }
+    },
+    "groups": {
+      "videoEffects": "Effets vidéo",
+      "transitions": "Transitions vidéo",
+      "titles": "Titres",
+      "shapes": "Formes",
+      "audioEffects": "Effets audio"
+    },
+    "search": "Rechercher des effets",
+    "noMatch": "Aucun résultat.",
+    "audioEffects": {
+      "add": "Ajouter un effet audio…",
+      "names": {
+        "lowpass": "Passe-bas",
+        "highpass": "Passe-haut",
+        "bandpass": "Passe-bande",
+        "compressor": "Compresseur",
+        "reverb": "Réverbération",
+        "delay": "Délai",
+        "distortion": "Distorsion",
+        "eq": "Égaliseur",
+        "gain": "Gain",
+        "denoise": "Denoise",
+        "loudness": "Loudness"
+      },
+      "params": {
+        "frequency": "Fréquence",
+        "q": "Q",
+        "threshold": "Seuil",
+        "ratio": "Ratio",
+        "attack": "Attaque",
+        "release": "Relâchement",
+        "decay": "Déclin",
+        "mix": "Mixage",
+        "time": "Temps",
+        "feedback": "Rétroaction",
+        "amount": "Drive",
+        "gain": "Gain",
+        "lowGain": "Grave",
+        "midGain": "Médium",
+        "highGain": "Aigu",
+        "reduction": "Reduction",
+        "floor": "Noise floor",
+        "target": "Target",
+        "peak": "Peak"
+      }
+    }
+  },
+  "project": {
+    "toolbar": {
+      "importTitle": "Importer des médias…",
+      "importLabel": "Importer des médias",
+      "importingStart": "Importation…",
+      "importingCount": "Importation {done}/{total}",
+      "importingNamed": "Importation {done}/{total} — {name}"
+    },
+    "toast": {
+      "noMediaFound": "Aucun média pris en charge trouvé",
+      "importFailed": "Échec de l’importation : {message}",
+      "notVideoProject": "{name} n’est pas un projet vidéo",
+      "couldntLoad": "Impossible de charger {name}",
+      "unsupportedMedia": "Média non pris en charge",
+      "noTrack": "{kind, select, audio {Aucune piste audio} video {Aucune piste vidéo} other {Aucune piste {kind}}}",
+      "addedComposition": "{name} ajouté",
+      "addedArtboard": "Plan de travail {name} ajouté",
+      "notDrawing": "{name} n'est pas un dessin avec une page à afficher",
+      "compositionCycle": "{chain} : une composition qui s'inclut elle-même est refusée",
+      "replaced": "Replaced with {name}",
+      "pickClip": "Select a clip on the timeline to replace its media",
+      "wrongKind": "{name} is not the same kind of media as the selected clip"
+    },
+    "library": {
+      "dropToImport": "Déposer pour importer",
+      "nestedImportTitle": "Importer {name}",
+      "search": "Rechercher",
+      "remove": "Retirer du projet",
+      "noMatch": "Aucun résultat",
+      "empty": "Importez des médias ou déposez des fichiers ici",
+      "inFolder": "Dans ce dossier",
+      "addFile": "{path} : cliquez pour le placer à la tête de lecture",
+      "items": "{count, plural, one {# élément} other {# éléments}}",
+      "replace": "Replace the selected clip's media with this"
+    },
+    "title": "Projet",
+    "columns": {
+      "name": "Nom",
+      "size": "Taille",
+      "duration": "Durée"
+    }
+  },
+  "mixer": {
+    "mute": "Couper le son de {name}",
+    "solo": "Isoler {name}",
+    "level": "Niveau",
+    "empty": "Aucune piste ne contient encore de son.",
+    "master": "Principal",
+    "meters": "Indicateurs audio",
+    "effects": "Effets audio de {name}",
+    "fx": "Fx",
+    "fxCount": "Fx {count}"
+  },
+  "color": {
+    "title": "Couleur",
+    "empty": "Sélectionnez un clip pour l’étalonner.",
+    "scopes": "Analyseurs",
+    "basic": "Correction de base",
+    "color": "Couleur",
+    "light": "Lumière",
+    "temperature": "Température",
+    "hue": "Teinte",
+    "saturation": "Saturation",
+    "exposure": "Exposition",
+    "contrast": "Contraste",
+    "brightness": "Luminosité",
+    "histogram": "Histogramme",
+    "waveform": "Forme d’onde (luma)",
+    "vectorscope": "Vectorscope",
+    "creative": "Créatif",
+    "look": "Style",
+    "lookNone": "Aucun",
+    "intensity": "Intensité",
+    "lutFile": "LUT",
+    "lutChoose": "Choisir un fichier .cube",
+    "lutUnreadable": "{name} : ce n'est pas une LUT 3D .cube"
+  },
+  "monitor": {
+    "scrub": "Position du programme",
+    "playhead": "Tête de lecture",
+    "duration": "Durée de la séquence",
+    "zoom": "Zoom du moniteur",
+    "fit": "Ajuster",
+    "markIn": "Marquer l’entrée",
+    "markOut": "Marquer la sortie",
+    "goIn": "Aller à l’entrée",
+    "goOut": "Aller à la sortie",
+    "stepBack": "Reculer d’une image",
+    "stepForward": "Avancer d’une image",
+    "play": "Lecture",
+    "pause": "Pause",
+    "loop": "Boucle",
+    "monitors": "Moniteurs",
+    "sourceOf": "Source : {name}",
+    "programOf": "Programme : {name}",
+    "closeSource": "Fermer la source",
+    "sourceScrub": "Position de la source",
+    "sourcePlayhead": "Tête de lecture de la source",
+    "insert": "Insérer",
+    "overwrite": "Écraser",
+    "fitToFill": "Ajuster pour remplir",
+    "fitRefused": "La source marquée ne peut pas remplir cette plage à une vitesse que le lecteur peut afficher.",
+    "inOutDuration": "De l’entrée à la sortie",
+    "editRefused": "La source ne peut pas être insérée : visez une piste déverrouillée de son type (les cellules à gauche des en-têtes de piste) et marquez son entrée avant sa sortie.",
+    "artboard": "Artboard",
+    "artboardOwn": "Video {width} × {height}",
+    "artboardOf": "{name} {width} × {height}",
+    "addArtboard": "Add a {ratio} artboard",
+    "addArtboardNone": "Every artboard size is added",
+    "removeArtboard": "Remove the artboard {name} and its overrides",
+    "renameArtboard": "Rename the artboard {name}",
+    "renameArtboardTaken": "An artboard is already named {name}"
+  },
+  "operations": {
+    "render": {
+      "label": "Exporter",
+      "description": "Écrit la vidéo dans un fichier : MP4, WebM ou GIF animé ; la vidéo entière, ou la partie comprise entre un début et une fin. L’éditeur écrit le fichier à côté de la vidéo. Lors d’un appel d’un agent, le rendu se fait sur le serveur et renvoie les octets du fichier ; si l’appel échoue, aucun fichier n’est créé.",
+      "params": {
+        "format": "Format",
+        "quality": "Qualité",
+        "start": "Du",
+        "end": "Au",
+        "artboard": "Artboard"
+      },
+      "values": {
+        "format": {
+          "mp4": "MP4",
+          "webm": "WebM",
+          "gif": "GIF"
+        },
+        "quality": {
+          "high": "Élevée",
+          "medium": "Moyenne",
+          "low": "Faible"
+        }
+      }
+    },
+    "addTrack": {
+      "label": "Ajouter une piste",
+      "description": "Ajoute une piste vidéo, audio ou MIDI vide au-dessus des autres pistes de son type."
+    },
+    "addTextClip": {
+      "label": "Ajouter un titre",
+      "description": "Place un clip de titre sur une piste vidéo à un moment donné, pour une durée donnée, avec ses mots et son style. Il se décale après un clip qu'il chevaucherait."
+    },
+    "addClipFromAsset": {
+      "label": "Placer un média",
+      "description": "Place sur une piste, à un moment donné, un média que le code de la vidéo désigne déjà. Il se décale après un clip qu'il chevaucherait. Les nouveaux médias ne s'importent que dans l'éditeur du navigateur."
+    },
+    "addEffect": {
+      "label": "Ajouter un effet",
+      "description": "Superpose un effet GPU à un clip, avec ses paramètres numériques."
+    },
+    "updateClip": {
+      "label": "Mettre à jour le clip",
+      "description": "Définit des champs d'un clip : son nom, son début, sa durée, son point d'entrée, sa vitesse, son opacité, son volume, son mode de fusion, son ajustement, sa transformation, sa couleur, son recadrage, les mots et le style d'un titre, et ses animations d'entrée et de sortie. Un champ omis garde sa valeur."
+    },
+    "removeClip": {
+      "label": "Retirer le clip",
+      "description": "Retire un clip de la chronologie. Les clips qui le suivent restent à leur place."
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "Sélection"
+    },
+    "ripple": {
+      "label": "Montage en cascade"
+    },
+    "roll": {
+      "label": "Rolling edit"
+    },
+    "razor": {
+      "label": "Lame"
+    },
+    "slip": {
+      "label": "Glissement"
+    },
+    "hand": {
+      "label": "Main"
+    },
+    "type": {
+      "label": "Texte"
+    }
+  },
+  "stripGraph": {
+    "label": "How {name} is made",
+    "close": "Close (Esc)",
+    "ops": {
+      "source": "Source",
+      "turns": "Speaker turns",
+      "clip": "Clip",
+      "fader": "Fader",
+      "out": "Program out"
+    },
+    "madeBy": "Made by",
+    "runs": "Runs",
+    "offline": "Export only",
+    "offlineHint": "The headless render runs this; the preview plays the sound without it.",
+    "turnOn": "Turn {name} on",
+    "turnOff": "Turn {name} off",
+    "volume": "Volume",
+    "facts": {
+      "length": "Length",
+      "take": "Take",
+      "pass": "Pass",
+      "turns": "Turns",
+      "says": "Says",
+      "note": "Note",
+      "in": "In",
+      "out": "Out",
+      "at": "At",
+      "scale": "Scale",
+      "x": "X",
+      "y": "Y",
+      "dB": "dB",
+      "frame": "Frame"
+    }
+  },
+  "frameComment": {
+    "open": "Comment on this frame",
+    "hint": "Drag a region of the picture, draw on it if you like, and say what to change. The agent edits the video's code.",
+    "placeholder": "What should change here?",
+    "send": "Send to the agent",
+    "cancel": "Cancel",
+    "sent": "Sent to the agent: frame {frame}",
+    "stillFailed": "The still of the frame could not be written, so the request goes without it"
+  }
+}

@@ -1,0 +1,1679 @@
+{
+ "engine": "occt",
+ "build": "OCCT 8.0.1 (occt-wasm 5.7.1-commandagi.3)",
+ "date": "2026-11-14T04:31:50.771Z",
+ "runs": 100,
+ "sweeps": "full",
+ "fixtures": {
+  "F01": {
+   "status": "pass",
+   "values": {
+    "result.volume": 7931.327412287183,
+    "result.faces": 7,
+    "result.edges": 15,
+    "result.vertices": 10
+   },
+   "failing": [],
+   "digests": {
+    "d5a7ea0e1bf9a2fd": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 146
+  },
+  "F02": {
+   "status": "pass",
+   "values": {
+    "result.volume": 7261.63994157405,
+    "result.faces": 26,
+    "result.edges": 56,
+    "result.vertices": 24
+   },
+   "failing": [],
+   "digests": {
+    "fc836aa400c81814": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 302
+  },
+  "F03": {
+   "status": "pass",
+   "values": {
+    "result.volume": 13071.874907796378,
+    "result.faces": 6,
+    "result.edges": 8,
+    "result.vertices": 5
+   },
+   "failing": [],
+   "digests": {
+    "d71075a4c21275f9": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 1366
+  },
+  "F04": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "occt has no fillet:G2",
+    "op": "fillet:G2"
+   },
+   "values": {
+    "refused": "fillet:G2:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "fbb7d27d426a3b10": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 13
+  },
+  "F05": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "occt has no fillet:G2",
+    "op": "fillet:G2"
+   },
+   "values": {
+    "refused": "fillet:G2:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "fbb7d27d426a3b10": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 434
+  },
+  "F06": {
+   "status": "pass",
+   "values": {
+    "hole-first.volume": 20245.18816813939,
+    "hole-first.faces": 47,
+    "hole-first.edges": 135,
+    "hole-first.vertices": 90,
+    "fillet-first.volume": 20245.18816813939,
+    "fillet-first.faces": 47,
+    "fillet-first.edges": 135,
+    "fillet-first.vertices": 90
+   },
+   "failing": [],
+   "digests": {
+    "acd13d0f796a2764": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 1349
+  },
+  "F07": {
+   "status": "pass",
+   "values": {
+    "result.volume": 20245.1881681394,
+    "result.faces": 47,
+    "result.edges": 137,
+    "result.vertices": 91
+   },
+   "failing": [],
+   "digests": {
+    "df990a9c2a346aa5": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 679
+  },
+  "F08": {
+   "status": "fail",
+   "values": {
+    "fillet-first.volume": 20245.173248259525,
+    "fillet-first.faces": 47,
+    "fillet-first.edges": 138,
+    "fillet-first.vertices": 92,
+    "hole-first.volume": 20245.009461298465,
+    "hole-first.faces": 49,
+    "hole-first.edges": 142,
+    "hole-first.vertices": 94
+   },
+   "failing": [
+    {
+     "name": "hole first equals fillet first",
+     "ok": false,
+     "detail": "20245.009461298465 vs 20245.173248259525 (rel 8.09e-6, allowed 0.000001)"
+    }
+   ],
+   "digests": {
+    "bbe221456f27a1b9": 100
+   },
+   "statuses": {
+    "fail": 100
+   },
+   "ms": 711
+  },
+  "F09": {
+   "status": "refuse",
+   "refusal": {
+    "code": "kernel_error",
+    "message": "Shell operation failed: kernel returned an invalid body",
+    "op": "shell"
+   },
+   "values": {
+    "refused": "shell:kernel_error"
+   },
+   "failing": [],
+   "digests": {
+    "4fe473bbbf46bd1b": 100
+   },
+   "statuses": {
+    "refuse": 100
+   },
+   "ms": 159
+  },
+  "F10": {
+   "status": "pass",
+   "values": {
+    "result.volume": 19647.173946382034,
+    "result.faces": 20,
+    "result.edges": 40,
+    "result.vertices": 24
+   },
+   "failing": [],
+   "digests": {
+    "21f6f819822e3d74": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 136
+  },
+  "F11": {
+   "status": "pass",
+   "values": {
+    "A.volume": 3858.6283305884585,
+    "A.faces": 9,
+    "A.edges": 21,
+    "A.vertices": 14,
+    "union.volume": 7717.256661176916,
+    "union.faces": 14,
+    "union.edges": 34,
+    "union.vertices": 20
+   },
+   "failing": [],
+   "digests": {
+    "6980ac5fca41810f": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 131
+  },
+  "F12": {
+   "status": "pass",
+   "values": {
+    "A.volume": 999.9999999999998,
+    "A.faces": 6,
+    "A.edges": 12,
+    "A.vertices": 8,
+    "B.volume": 999.9999999999998,
+    "B.faces": 6,
+    "B.edges": 12,
+    "B.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "ac039890b1702288": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 24
+  },
+  "F13": {
+   "status": "pass",
+   "values": {
+    "result.volume": 1414.213562373095,
+    "result.faces": 6,
+    "result.edges": 12,
+    "result.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "6f8a819b074f50fe": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 19
+  },
+  "F14": {
+   "status": "pass",
+   "values": {
+    "home.volume": 10965.559510546038,
+    "home.faces": 9,
+    "home.edges": 17,
+    "home.vertices": 11,
+    "moved.volume": 10965.559510546038,
+    "moved.faces": 9,
+    "moved.edges": 17,
+    "moved.vertices": 11
+   },
+   "failing": [],
+   "digests": {
+    "2bd40b7e4d3708e4": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 531
+  },
+  "F15": {
+   "status": "fail",
+   "values": {
+    "theta=0.volume": 8887.756483076144,
+    "theta=0.faces": 52,
+    "theta=0.edges": 152,
+    "theta=0.vertices": 102,
+    "theta=3.volume": 8887.75648307614,
+    "theta=3.faces": 52,
+    "theta=3.edges": 152,
+    "theta=3.vertices": 102,
+    "theta=6": "refused:invalid_result",
+    "theta=9.volume": 8887.756483076148,
+    "theta=9.faces": 53,
+    "theta=9.edges": 153,
+    "theta=9.vertices": 102,
+    "theta=12.volume": 8887.756483076171,
+    "theta=12.faces": 53,
+    "theta=12.edges": 153,
+    "theta=12.vertices": 102,
+    "theta=15.volume": 8887.756483076102,
+    "theta=15.faces": 53,
+    "theta=15.edges": 153,
+    "theta=15.vertices": 102,
+    "theta=18.volume": 8887.75648307612,
+    "theta=18.faces": 53,
+    "theta=18.edges": 153,
+    "theta=18.vertices": 102,
+    "theta=21.volume": 8887.75648307609,
+    "theta=21.faces": 53,
+    "theta=21.edges": 153,
+    "theta=21.vertices": 102,
+    "theta=24.volume": 8887.75648307613,
+    "theta=24.faces": 53,
+    "theta=24.edges": 153,
+    "theta=24.vertices": 102,
+    "theta=27.volume": 8887.75648307615,
+    "theta=27.faces": 53,
+    "theta=27.edges": 153,
+    "theta=27.vertices": 102,
+    "theta=30.volume": 8887.75648307616,
+    "theta=30.faces": 53,
+    "theta=30.edges": 153,
+    "theta=30.vertices": 102,
+    "theta=33.volume": 8887.756483076175,
+    "theta=33.faces": 53,
+    "theta=33.edges": 153,
+    "theta=33.vertices": 102,
+    "theta=36.volume": 8887.756483076137,
+    "theta=36.faces": 53,
+    "theta=36.edges": 153,
+    "theta=36.vertices": 102,
+    "theta=39.volume": 8887.756483076166,
+    "theta=39.faces": 53,
+    "theta=39.edges": 153,
+    "theta=39.vertices": 102,
+    "theta=42.volume": 8887.756483076137,
+    "theta=42.faces": 53,
+    "theta=42.edges": 153,
+    "theta=42.vertices": 102,
+    "theta=45.volume": 8887.75648307616,
+    "theta=45.faces": 53,
+    "theta=45.edges": 153,
+    "theta=45.vertices": 102,
+    "theta=48.volume": 8887.756483076144,
+    "theta=48.faces": 53,
+    "theta=48.edges": 153,
+    "theta=48.vertices": 102,
+    "theta=51.volume": 8887.756483076162,
+    "theta=51.faces": 53,
+    "theta=51.edges": 153,
+    "theta=51.vertices": 102,
+    "theta=54.volume": 8887.756483076153,
+    "theta=54.faces": 53,
+    "theta=54.edges": 153,
+    "theta=54.vertices": 102,
+    "theta=57.volume": 8887.756483076126,
+    "theta=57.faces": 53,
+    "theta=57.edges": 153,
+    "theta=57.vertices": 102,
+    "theta=60.volume": 8887.756483076146,
+    "theta=60.faces": 53,
+    "theta=60.edges": 153,
+    "theta=60.vertices": 102,
+    "theta=63.volume": 8887.756483076126,
+    "theta=63.faces": 53,
+    "theta=63.edges": 153,
+    "theta=63.vertices": 102,
+    "theta=66": "refused:kernel_error",
+    "theta=69.volume": 8887.75648307613,
+    "theta=69.faces": 52,
+    "theta=69.edges": 152,
+    "theta=69.vertices": 102,
+    "theta=72.volume": 8887.756483076142,
+    "theta=72.faces": 52,
+    "theta=72.edges": 152,
+    "theta=72.vertices": 102,
+    "built": "23/25",
+    "failed thetas": "6,66",
+    "volume spread (rel)": 9.619131906848232e-15
+   },
+   "failing": [
+    {
+     "name": "every seam position builds",
+     "ok": false,
+     "detail": "failed at 6, 66"
+    }
+   ],
+   "digests": {
+    "4bbba8c5cf5283bd": 100
+   },
+   "statuses": {
+    "fail": 100
+   },
+   "ms": 6358
+  },
+  "F16": {
+   "status": "pass",
+   "values": {
+    "theta=0.volume": 8114.258983344698,
+    "theta=0.faces": 90,
+    "theta=0.edges": 210,
+    "theta=0.vertices": 126,
+    "theta=3.volume": 8114.258984956033,
+    "theta=3.faces": 90,
+    "theta=3.edges": 210,
+    "theta=3.vertices": 126,
+    "theta=6.volume": 8114.258985111014,
+    "theta=6.faces": 90,
+    "theta=6.edges": 210,
+    "theta=6.vertices": 126,
+    "theta=9.volume": 8114.258983344697,
+    "theta=9.faces": 88,
+    "theta=9.edges": 203,
+    "theta=9.vertices": 122,
+    "theta=12.volume": 8114.258983344733,
+    "theta=12.faces": 88,
+    "theta=12.edges": 203,
+    "theta=12.vertices": 122,
+    "theta=15.volume": 8114.258983344767,
+    "theta=15.faces": 88,
+    "theta=15.edges": 203,
+    "theta=15.vertices": 122,
+    "theta=18.volume": 8114.258983344752,
+    "theta=18.faces": 88,
+    "theta=18.edges": 203,
+    "theta=18.vertices": 122,
+    "theta=21.volume": 8114.258983344731,
+    "theta=21.faces": 88,
+    "theta=21.edges": 203,
+    "theta=21.vertices": 122,
+    "theta=24.volume": 8114.258983344731,
+    "theta=24.faces": 88,
+    "theta=24.edges": 203,
+    "theta=24.vertices": 122,
+    "theta=27.volume": 8114.258983344744,
+    "theta=27.faces": 88,
+    "theta=27.edges": 203,
+    "theta=27.vertices": 122,
+    "theta=30.volume": 8114.258983344743,
+    "theta=30.faces": 88,
+    "theta=30.edges": 203,
+    "theta=30.vertices": 122,
+    "theta=33.volume": 8114.258983289358,
+    "theta=33.faces": 88,
+    "theta=33.edges": 203,
+    "theta=33.vertices": 122,
+    "theta=36.volume": 8114.258983344756,
+    "theta=36.faces": 88,
+    "theta=36.edges": 203,
+    "theta=36.vertices": 122,
+    "theta=39.volume": 8114.25898330067,
+    "theta=39.faces": 88,
+    "theta=39.edges": 203,
+    "theta=39.vertices": 122,
+    "theta=42.volume": 8114.258983344785,
+    "theta=42.faces": 88,
+    "theta=42.edges": 203,
+    "theta=42.vertices": 122,
+    "theta=45.volume": 8114.25898334479,
+    "theta=45.faces": 88,
+    "theta=45.edges": 203,
+    "theta=45.vertices": 122,
+    "theta=48.volume": 8114.258983344747,
+    "theta=48.faces": 88,
+    "theta=48.edges": 203,
+    "theta=48.vertices": 122,
+    "theta=51.volume": 8114.258983344751,
+    "theta=51.faces": 88,
+    "theta=51.edges": 203,
+    "theta=51.vertices": 122,
+    "theta=54.volume": 8114.258983344796,
+    "theta=54.faces": 88,
+    "theta=54.edges": 203,
+    "theta=54.vertices": 122,
+    "theta=57.volume": 8114.258983344712,
+    "theta=57.faces": 88,
+    "theta=57.edges": 203,
+    "theta=57.vertices": 122,
+    "theta=60.volume": 8114.258983344785,
+    "theta=60.faces": 88,
+    "theta=60.edges": 203,
+    "theta=60.vertices": 122,
+    "theta=63.volume": 8114.2589833447555,
+    "theta=63.faces": 88,
+    "theta=63.edges": 203,
+    "theta=63.vertices": 122,
+    "theta=66.volume": 8114.258985110999,
+    "theta=66.faces": 90,
+    "theta=66.edges": 210,
+    "theta=66.vertices": 126,
+    "theta=69.volume": 8114.258984955946,
+    "theta=69.faces": 90,
+    "theta=69.edges": 210,
+    "theta=69.vertices": 126,
+    "theta=72.volume": 8114.258983344796,
+    "theta=72.faces": 90,
+    "theta=72.edges": 210,
+    "theta=72.vertices": 126,
+    "built": "25/25",
+    "failed thetas": "none",
+    "volume spread (rel)": 2.2450060385723957e-10
+   },
+   "failing": [],
+   "digests": {
+    "960c868cb6485882": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 78507
+  },
+  "F17": {
+   "status": "pass",
+   "values": {
+    "result.volume": 6000,
+    "result.faces": 6,
+    "result.edges": 12,
+    "result.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "0fd6eeb364729e37": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 230
+  },
+  "F18": {
+   "status": "pass",
+   "values": {
+    "result.volume": 9.077049926967565e-10,
+    "result.faces": 26,
+    "result.edges": 56,
+    "result.vertices": 24
+   },
+   "failing": [],
+   "digests": {
+    "91f2e84bdde072f4": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 176
+  },
+  "F19": {
+   "status": "lie",
+   "values": {
+    "pair 1": "207.3592688|6.269031625|144.5274157",
+    "pair 2": "320.7429057|64.84998903|236.7429057",
+    "pair 3": "226.0000000|9.000000000|166.0000000",
+    "pair 4": "117.9645943|0.000000000|30.00000000",
+    "pair 5": "303.4247780|9.424777961|9.424777961",
+    "pair 6": "45.13274123|0.000000000|20.00000000",
+    "pair 7": "141.2370044|9.559442975|103.5378926",
+    "pair 8": "190.3957118|0.9759575654|140.3957118",
+    "pair 9": "205.4786352|133.8133714|35.83263191",
+    "pair 10": "163.3628180|0.000000000|62.83185307",
+    "pair 11": "310.0286366|81.29877568|170.0286366",
+    "pair 12": "31.41592654|0.000000000|6.283185307",
+    "pair 13": "209.0619298|0.000000000|8.000000000",
+    "pair 14": "100.0000000|0.000000000|72.00000000",
+    "pair 15": "165.0000000|35.00000000|109.0000000",
+    "pair 16": "72.00000000|16.00000000|48.00000000",
+    "pair 17: cut: non-manifold edges": 1,
+    "pair 17": "60.84955592|18.84955592|23.15044408",
+    "pair 18": "320.0000000|0.000000000|245.0000000",
+    "pair 19": "213.0334643|3.736428821|197.3255010",
+    "pair 20": "91.50000000|37.50000000|46.50000000",
+    "pair 21": "332.0000000|84.00000000|236.0000000",
+    "pair 22": "175.0000000|15.00000000|145.0000000",
+    "pair 23": "66.28318531|0.000000000|60.00000000",
+    "pair 24": "48.30629532|6.826445910|23.17355409",
+    "pair 25": "53.65496869|1.477772540|23.65496869",
+    "pair 26": "308.0000000|70.00000000|210.0000000",
+    "pair 27": "159.0000000|4.000000000|59.00000000",
+    "pair 28": "477.0906749|8.608436900|29.09067494",
+    "pair 29: cut: non-manifold edges": 1,
+    "pair 29": "70.28318531|12.56637061|51.43362939",
+    "pair 30": "213.2779769|7.252988064|112.7470119",
+    "pair 31": "172.0000000|28.00000000|4.000000000",
+    "pair 32": "154.4270435|12.07736715|129.2943023",
+    "pair 33": "222.0000000|30.00000000|75.00000000",
+    "pair 34": "90.82852278|4.304218450|65.69578155",
+    "pair 35": "305.4798494|20.21926243|17.47984941",
+    "pair 36": "306.5663706|12.56637061|281.4336294",
+    "pair 37": "135.4247780|9.424777961|9.424777961",
+    "pair 38": "258.7539034|2.308026407|198.7539034",
+    "pair 39: cut: non-manifold edges": 1,
+    "pair 39": "401.3349388|34.52343845|49.47656155",
+    "pair 40": "100.5309649|0.000000000|87.96459430",
+    "pair 41": "367.8166123|84.57272979|166.7546825",
+    "pair 42": "183.7079633|0.000000000|15.70796327",
+    "pair 43": "140.0000000|0.000000000|28.00000000",
+    "pair 44": "149.7472141|16.75719652|124.6144729",
+    "pair 45": "246.0270994|5.034830422|44.96516958",
+    "pair 46": "47.12388980|0.000000000|9.424777961",
+    "pair 47: fuse: non-manifold edges": 1,
+    "pair 47": "163.3628180|0.000000000|169.6460033",
+    "pair 48": "130.0000000|0.000000000|70.00000000",
+    "pair 49": "216.3557838|0.01588560576|74.98411439",
+    "pair 50": "96.00000000|0.000000000|48.00000000",
+    "pair 51": "141.0000000|0.000000000|45.00000000",
+    "pair 52": "376.3097016|66.65486258|74.71680683",
+    "pair 53": "232.4778564|9.424777961|6.283185307",
+    "pair 54": "280.0000000|32.00000000|88.00000000",
+    "pair 55": "105.4247780|0.000000000|9.424777961",
+    "pair 56": "282.5000000|17.50000000|222.5000000",
+    "pair 57": "191.9320849|3.466138836|71.93208485",
+    "pair 58": "253.1893721|31.63362955|168.3663705",
+    "pair 59": "186.0000000|18.00000000|18.00000000",
+    "pair 60": "216.7698931|0.000000000|197.9203372",
+    "pair 61": "301.5928947|9.424777961|0.000000000",
+    "pair 62": "79.69911184|0.000000000|42.00000000",
+    "pair 63": "116.0000000|0.000000000|84.00000000",
+    "pair 64": "508.0924400|40.43852487|407.5614751",
+    "pair 65": "229.6991118|0.000000000|37.69911184",
+    "pair 66": "234.1946711|24.00000000|202.1946711",
+    "pair 67: fuse: non-manifold edges": 1,
+    "pair 67": "227.9645943|0.000000000|140.0000000",
+    "pair 68": "72.25663103|0.000000000|15.70796327",
+    "pair 69": "307.5999302|195.0548943|56.27251795",
+    "pair 70": "262.7964474|0.000000000|112.0000000",
+    "pair 71": "268.2743339|9.424777961|28.27433388",
+    "pair 72": "62.28318531|0.000000000|56.00000000",
+    "pair 73": "142.0000000|6.000000000|42.00000000",
+    "pair 74": "339.2920066|0.000000000|113.0973355",
+    "pair 75": "402.0000000|0.000000000|192.0000000",
+    "pair 76": "265.1327412|0.000000000|240.0000000",
+    "pair 77": "244.0792232|9.292446240|102.7075538",
+    "pair 78": "402.9388630|24.31773790|377.8061218",
+    "pair 79": "93.00000000|0.000000000|48.00000000",
+    "pair 80": "348.5663706|6.283185307|329.7168147",
+    "pair 81": "45.42477796|0.000000000|9.424777961",
+    "pair 82": "194.5094145|19.11888595|93.97844958",
+    "pair 83": "270.1380922|40.87958047|72.21775506",
+    "pair 84": "416.8861044|75.64486050|24.88610441",
+    "pair 85": "272.7145868|21.20575041|74.79424959",
+    "pair 86": "32.63404088|1.923478308|23.20926292",
+    "pair 87": "106.9955743|7.853981634|10.99557429",
+    "pair 88": "212.5000000|7.500000000|52.50000000",
+    "pair 89": "111.2831853|0.000000000|6.283185307",
+    "pair 90": "431.0000000|35.00000000|175.0000000",
+    "pair 91: fuse: non-manifold edges": 1,
+    "pair 91": "155.7079633|0.000000000|140.0000000",
+    "pair 92": "448.0000000|21.99114858|0.000000000",
+    "pair 93": "217.3760080|31.99566139|109.3760080",
+    "pair 94": "437.0141480|34.84422925|317.0141480",
+    "pair 95": "252.9574189|48.63547580|51.89548912",
+    "pair 96": "413.9475715|7.910805750|343.9475715",
+    "pair 97": "348.2836970|50.54815609|12.28369699",
+    "pair 98": "66.89737016|2.527407804|57.47259220",
+    "pair 99": "47.12388980|0.000000000|21.99114858",
+    "pair 100": "234.6007169|19.86828801|149.7777153",
+    "pair 101: fuse: non-manifold edges": 1,
+    "pair 101": "187.3982237|0.000000000|75.39822369",
+    "pair 102": "438.5511346|143.0417601|158.5511346",
+    "pair 103": "49.69911184|0.000000000|37.69911184",
+    "pair 104": "277.9203372|0.000000000|80.00000000",
+    "pair 105": "307.8159269|5.281408668|107.8159269",
+    "pair 106: fuse: non-manifold edges": 1,
+    "pair 106": "159.7079633|0.000000000|15.70796327",
+    "pair 107": "281.0619298|0.000000000|201.0619298",
+    "pair 108": "244.1109870|66.90668569|17.91631595",
+    "pair 109": "124.0000000|0.000000000|100.0000000",
+    "pair 110": "37.69911184|0.000000000|12.56637061",
+    "pair 111": "279.7011887|7.130664360|216.8693356",
+    "pair 112": "109.5000000|22.50000000|49.50000000",
+    "pair 113": "189.9031154|29.74288787|20.25711213",
+    "pair 114": "236.6546569|26.17719615|36.65465692",
+    "pair 115": "206.5821922|35.06381111|36.93618889",
+    "pair 116": "295.6209187|56.23745850|44.29350642",
+    "pair 117": "728.1242453|57.99961436|326.0003856",
+    "pair 118": "65.42477796|0.000000000|9.424777961",
+    "pair 119": "139.3753287|8.589265636|79.37532866",
+    "pair 120": "155.3982237|0.000000000|80.00000000",
+    "pair 121": "108.0000000|0.000000000|24.00000000",
+    "pair 122": "219.2041580|19.89317755|93.20415798",
+    "pair 123": "336.6632754|38.13317194|185.8668281",
+    "pair 124": "137.0973355|0.000000000|113.0973355",
+    "pair 125": "184.6163705|46.21548254|121.7845175",
+    "pair 126: fuse: non-manifold edges": 1,
+    "pair 126": "189.9911486|0.000000000|168.0000000",
+    "pair 127": "366.1323829|26.56669881|224.7607135",
+    "pair 128": "157.0000000|0.000000000|45.00000000",
+    "pair 129": "178.9253597|9.570199473|78.39439483",
+    "pair 130": "109.1327412|0.000000000|84.00000000",
+    "pair 131": "216.0000000|0.000000000|48.00000000",
+    "pair 132": "316.3675223|79.47315204|146.7215190",
+    "pair 133": "330.8047548|28.52265744|222.8047548",
+    "pair 134": "189.9911486|0.000000000|21.99114858",
+    "pair 135": "153.0000000|0.000000000|48.00000000",
+    "pair 136": "499.7280112|20.13036596|147.8696340",
+    "pair 137": "148.6481559|41.88280900|48.11719100",
+    "pair 138": "307.8760801|0.000000000|301.5928947",
+    "pair 139": "277.0000000|5.000000000|247.0000000",
+    "pair 140": "301.5928947|50.26548246|50.26548246",
+    "pair 141": "188.7475281|18.59758707|132.1988603",
+    "pair 142": "452.3893421|100.5309649|50.26548246",
+    "pair 143": "334.2425874|8.589265636|54.24258744",
+    "pair 144": "148.8230016|28.27433388|35.72566612",
+    "pair 145": "429.6991118|62.83185307|37.69911184",
+    "pair 146": "325.8170802|88.87315011|212.7197446",
+    "pair 147": "262.0076851|27.63831822|92.36168178",
+    "pair 148": "122.0000000|0.000000000|80.00000000",
+    "pair 149": "149.3969664|1.399480940|99.13148397",
+    "pair 150": "92.26548246|0.000000000|50.26548246",
+    "pair 151": "190.0000000|21.00000000|154.0000000",
+    "pair 152": "132.5663706|0.000000000|120.0000000",
+    "pair 153": "352.0000000|0.000000000|288.0000000",
+    "pair 154": "114.0000000|0.000000000|64.00000000",
+    "pair 155": "129.4247780|0.000000000|9.424777961",
+    "pair 156": "15.70796327|9.424777961|6.283185307",
+    "pair 157": "74.26548246|0.000000000|50.26548246",
+    "pair 158": "264.6247569|6.171690497|144.6247569",
+    "pair 159": "334.8346738|67.28918582|133.7727440",
+    "pair 160": "318.9313845|16.39602778|234.9313845",
+    "pair 161": "237.5057142|8.414622954|189.5057142",
+    "pair 162": "232.0000000|0.000000000|64.00000000",
+    "pair 163": "132.5663706|0.000000000|12.56637061",
+    "pair 164": "262.1946711|0.000000000|226.1946711",
+    "pair 165": "241.9026343|0.000000000|226.1946711",
+    "pair 166: cut: non-manifold edges": 2,
+    "pair 166": "275.8452258|87.48218651|24.51781349",
+    "pair 167": "265.4247780|0.000000000|9.424777961",
+    "pair 168": "379.6747966|22.44906303|78.08190188",
+    "pair 169": "106.0000000|0.000000000|70.00000000",
+    "pair 170": "361.4784257|220.1144690|81.47842570",
+    "pair 171": "267.0353756|6.283185307|245.0442270",
+    "pair 172": "174.0000000|54.00000000|6.000000000",
+    "pair 173": "210.4867078|12.56637061|9.424777961",
+    "pair 174: cut: non-manifold edges": 1,
+    "pair 174": "124.9841472|7.582223413|112.4177766",
+    "pair 175": "198.0000000|0.000000000|30.00000000",
+    "pair 176": "192.0000000|0.000000000|150.0000000",
+    "pair 177": "495.2143161|92.11309621|159.2143161",
+    "pair 178: fuse: non-manifold edges": 1,
+    "pair 178": "254.4690049|0.000000000|84.82300165",
+    "pair 179": "112.6991118|0.000000000|37.69911184",
+    "pair 180": "199.4161266|13.95554278|127.4161266",
+    "pair 181": "251.3274123|12.56637061|0.000000000",
+    "pair 182": "233.0536224|13.74282502|137.0536224",
+    "pair 183": "560.3641299|42.82165963|158.2402702",
+    "pair 184": "224.0000000|32.00000000|64.00000000",
+    "pair 185": "169.4247780|12.56637061|9.424777961",
+    "pair 186": "311.7717297|3.626494032|236.3735060",
+    "pair 187": "236.9418960|6.456327675|161.5436723",
+    "pair 188": "360.0000000|56.00000000|40.00000000",
+    "pair 189": "400.0000000|50.00000000|190.0000000",
+    "pair 190": "365.0000000|45.00000000|45.00000000",
+    "pair 191": "143.0973355|0.000000000|113.0973355",
+    "pair 192": "305.0842590|9.075006395|292.5178883",
+    "pair 193": "97.38937226|0.000000000|87.96459430",
+    "pair 194": "43.98229715|0.000000000|18.84955592",
+    "pair 195": "250.7812343|2.041767369|82.78123428",
+    "pair 196": "50.26548246|0.000000000|25.13274123",
+    "pair 197": "187.9991475|34.79729983|115.9991475",
+    "pair 198": "96.28318531|0.000000000|90.00000000",
+    "pair 199": "381.0000000|35.00000000|285.0000000",
+    "pair 200": "655.6439623|43.68345002|207.6439623",
+    "pairs checked": 200
+   },
+   "failing": [
+    {
+     "name": "pair 47: fuse passes the kernel's own validity check",
+     "ok": false,
+     "detail": "the independent check passed; the kernel's own did not",
+     "lie": true
+    },
+    {
+     "name": "pair 47: V(A∪B) + V(A∩B) = V(A) + V(B)",
+     "ok": false,
+     "detail": "163.36281798666923 + 0 vs 169.64600329384882 + 6.2831853071795845"
+    }
+   ],
+   "digests": {
+    "d5ab0c5201d5e533": 100
+   },
+   "statuses": {
+    "lie": 100
+   },
+   "ms": 14724
+  },
+  "F20": {
+   "status": "pass",
+   "values": {
+    "folded.volume": 6942.477796076942,
+    "folded.faces": 22,
+    "folded.edges": 44,
+    "folded.vertices": 24,
+    "flat.volume": 6904.77868423386,
+    "flat.faces": 14,
+    "flat.edges": 28,
+    "flat.vertices": 16,
+    "one flange.volume": 3282.743338823081,
+    "one flange.faces": 14,
+    "one flange.edges": 28,
+    "one flange.vertices": 16,
+    "two flanges.volume": 4165.486677646162,
+    "two flanges.faces": 22,
+    "two flanges.edges": 44,
+    "two flanges.vertices": 24,
+    "end flat.volume": 4165.486677646162,
+    "end flat.faces": 14,
+    "end flat.edges": 28,
+    "end flat.vertices": 16
+   },
+   "failing": [],
+   "digests": {
+    "e007e5a8ee126ea3": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 191
+  },
+  "F21": {
+   "status": "pass",
+   "values": {
+    "home.volume": 20245.18816813939,
+    "home.faces": 47,
+    "home.edges": 135,
+    "home.vertices": 90,
+    "moved.volume": 20245.18816813939,
+    "moved.faces": 47,
+    "moved.edges": 135,
+    "moved.vertices": 90
+   },
+   "failing": [],
+   "digests": {
+    "114bfe4bd9c02d4b": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 754
+  },
+  "F22": {
+   "status": "pass",
+   "values": {
+    "order 0.volume": 19999.999999999993,
+    "order 0.faces": 36,
+    "order 0.edges": 82,
+    "order 0.vertices": 48,
+    "order 1.volume": 19999.999999999993,
+    "order 1.faces": 36,
+    "order 1.edges": 82,
+    "order 1.vertices": 48,
+    "order 2.volume": 19999.999999999993,
+    "order 2.faces": 36,
+    "order 2.edges": 82,
+    "order 2.vertices": 48
+   },
+   "failing": [],
+   "digests": {
+    "e7b3fb2c9f64420a": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 172
+  },
+  "F23": {
+   "status": "pass",
+   "values": {},
+   "failing": [],
+   "digests": {
+    "e3b0c44298fc1c14": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 1262
+  },
+  "F24": {
+   "status": "pass",
+   "values": {},
+   "failing": [],
+   "digests": {
+    "e3b0c44298fc1c14": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 20
+  },
+  "F25": {
+   "status": "pass",
+   "values": {
+    "result.volume": 7960,
+    "result.faces": 7,
+    "result.edges": 15,
+    "result.vertices": 10
+   },
+   "failing": [],
+   "digests": {
+    "3f95505e91d4f3b2": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 21
+  },
+  "F26": {
+   "status": "pass",
+   "values": {
+    "cylinder.volume": 2001.1945203366986,
+    "cylinder.faces": 3,
+    "cylinder.edges": 3,
+    "cylinder.vertices": 2,
+    "sphere.volume": 3053.6280592892786,
+    "sphere.faces": 1,
+    "sphere.edges": 3,
+    "sphere.vertices": 2,
+    "frustum.volume": 1117.3597871267698,
+    "frustum.faces": 3,
+    "frustum.edges": 3,
+    "frustum.vertices": 2
+   },
+   "failing": [],
+   "digests": {
+    "153f6fbbb4382abf": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 236
+  },
+  "F27": {
+   "status": "pass",
+   "values": {
+    "prism.volume": 3500.000000000001,
+    "prism.faces": 10,
+    "prism.edges": 24,
+    "prism.vertices": 16,
+    "revolved.volume": 1206.3715789784806,
+    "revolved.faces": 4,
+    "revolved.edges": 6,
+    "revolved.vertices": 4
+   },
+   "failing": [],
+   "digests": {
+    "9713efc76343f704": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 51
+  },
+  "F28": {
+   "status": "pass",
+   "values": {
+    "mirrored.volume": 7261.63994157405,
+    "mirrored.faces": 26,
+    "mirrored.edges": 56,
+    "mirrored.vertices": 24,
+    "scaled.volume": 58093.1195325924,
+    "scaled.faces": 26,
+    "scaled.edges": 56,
+    "scaled.vertices": 24
+   },
+   "failing": [],
+   "digests": {
+    "e92a4d1a51c2c194": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 540
+  },
+  "F29": {
+   "status": "pass",
+   "values": {
+    "union.volume": 2999.9999999999986,
+    "union.faces": 15,
+    "union.edges": 33,
+    "union.vertices": 20
+   },
+   "failing": [],
+   "digests": {
+    "253ed5ea6f209c37": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 19
+  },
+  "F30": {
+   "status": "pass",
+   "values": {},
+   "failing": [],
+   "digests": {
+    "e3b0c44298fc1c14": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 5
+  },
+  "F31": {
+   "status": "pass",
+   "values": {
+    "line.volume": 376.99111843077515,
+    "line.faces": 3,
+    "line.edges": 3,
+    "line.vertices": 2,
+    "arc.volume": 394.7841760435742,
+    "arc.faces": 3,
+    "arc.edges": 3,
+    "arc.vertices": 2
+   },
+   "failing": [],
+   "digests": {
+    "ec3dd37d4f396e7c": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 142
+  },
+  "F32": {
+   "status": "pass",
+   "values": {
+    "loft.volume": 520.0000000000001,
+    "loft.faces": 6,
+    "loft.edges": 12,
+    "loft.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "eec505eb32d69668": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 38
+  },
+  "F33": {
+   "status": "pass",
+   "values": {
+    "drafted.volume": 3660.2510342237065,
+    "drafted.faces": 6,
+    "drafted.edges": 12,
+    "drafted.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "0fd2f553deb74b02": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 15
+  },
+  "F34": {
+   "status": "pass",
+   "values": {
+    "written.volume": 7261.63994157405,
+    "written.faces": 26,
+    "written.edges": 56,
+    "written.vertices": 24,
+    "read.volume": 7261.639941573979,
+    "read.faces": 26,
+    "read.edges": 56,
+    "read.vertices": 24
+   },
+   "failing": [],
+   "digests": {
+    "7d9fe41eb708c29c": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 549
+  },
+  "F35": {
+   "status": "fail",
+   "values": {
+    "fillet history": "uuukuuk"
+   },
+   "failing": [
+    {
+     "name": "one generated face",
+     "ok": false,
+     "detail": "[\"unknown\",\"unknown\",\"unknown\",\"kept\",\"unknown\",\"unknown\",\"kept\"]"
+    }
+   ],
+   "digests": {
+    "50257bdf65f875ab": 100
+   },
+   "statuses": {
+    "fail": 100
+   },
+   "ms": 28
+  },
+  "F36": {
+   "status": "pass",
+   "values": {
+    "flange.volume": 3282.743338823081,
+    "flange.faces": 14,
+    "flange.edges": 28,
+    "flange.vertices": 16
+   },
+   "failing": [],
+   "digests": {
+    "49cc11489cca3f39": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 44
+  },
+  "F37": {
+   "status": "pass",
+   "values": {
+    "inside.volume": 346.8141502220527,
+    "inside.faces": 14,
+    "inside.edges": 28,
+    "inside.vertices": 16,
+    "outside.volume": 384.51326206513045,
+    "outside.faces": 14,
+    "outside.edges": 28,
+    "outside.vertices": 16
+   },
+   "failing": [],
+   "digests": {
+    "e990a8b4e2eb3873": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 46
+  },
+  "F38": {
+   "status": "pass",
+   "values": {
+    "grown.volume": 11187.492558246617,
+    "grown.faces": 26,
+    "grown.edges": 48,
+    "grown.vertices": 24,
+    "shrunk.volume": 2496,
+    "shrunk.faces": 6,
+    "shrunk.edges": 12,
+    "shrunk.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "606fc7f62b730ae2": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 180
+  },
+  "F39": {
+   "status": "pass",
+   "values": {
+    "minimal.volume": 248.73209397000204,
+    "minimal.faces": 3,
+    "minimal.edges": 3,
+    "minimal.vertices": 2,
+    "frenet.volume": 248.73206609890914,
+    "frenet.faces": 3,
+    "frenet.edges": 3,
+    "frenet.vertices": 2
+   },
+   "failing": [],
+   "digests": {
+    "e5fc0697f5be0839": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 3353
+  },
+  "F40": {
+   "status": "pass",
+   "values": {
+    "hose.volume": 710.2062465006417,
+    "hose.faces": 4,
+    "hose.edges": 6,
+    "hose.vertices": 4,
+    "scaled.volume": 710.2062465006417,
+    "scaled.faces": 4,
+    "scaled.edges": 6,
+    "scaled.vertices": 4
+   },
+   "failing": [],
+   "digests": {
+    "51cec82c578d1250": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 9950
+  },
+  "F41": {
+   "status": "pass",
+   "values": {
+    "wire.volume": 964.2673634350994,
+    "wire.faces": 11,
+    "wire.edges": 19,
+    "wire.vertices": 10
+   },
+   "failing": [],
+   "digests": {
+    "b6142057c876d7e6": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 842
+  },
+  "F42": {
+   "status": "pass",
+   "values": {
+    "twisted bar.volume": 359.9998249405372,
+    "twisted bar.faces": 6,
+    "twisted bar.edges": 12,
+    "twisted bar.vertices": 8,
+    "yarn.volume": 395.6290921131417,
+    "yarn.faces": 6,
+    "yarn.edges": 12,
+    "yarn.vertices": 8,
+    "twisted yarn.volume": 395.6264149805887,
+    "twisted yarn.faces": 6,
+    "twisted yarn.edges": 12,
+    "twisted yarn.vertices": 8,
+    "strip.volume": 189.69911184307747,
+    "strip.faces": 14,
+    "strip.edges": 28,
+    "strip.vertices": 16
+   },
+   "failing": [],
+   "digests": {
+    "e6282ba8cdef45ae": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 462
+  },
+  "F43": {
+   "status": "pass",
+   "values": {},
+   "failing": [],
+   "digests": {
+    "e3b0c44298fc1c14": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 34
+  },
+  "F44": {
+   "status": "pass",
+   "values": {
+    "ring.volume": 4994.690350851266,
+    "ring.faces": 7,
+    "ring.edges": 15,
+    "ring.vertices": 10,
+    "disc.volume": 1005.3096491487335,
+    "disc.faces": 3,
+    "disc.edges": 3,
+    "disc.vertices": 2,
+    "both.volume": 6000,
+    "both.faces": 8,
+    "both.edges": 14,
+    "both.vertices": 10
+   },
+   "failing": [],
+   "digests": {
+    "b58cc705e6fdaa4a": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 55
+  },
+  "F45": {
+   "status": "pass",
+   "values": {
+    "hole groove.volume": 58.97322478133471,
+    "hole groove.faces": 5,
+    "hole groove.edges": 9,
+    "hole groove.vertices": 6,
+    "hole stock.volume": 4460.707993412302,
+    "hole stock.faces": 7,
+    "hole stock.edges": 15,
+    "hole stock.vertices": 10,
+    "hole threaded.volume": 4421.8660508212115,
+    "hole threaded.faces": 33,
+    "hole threaded.edges": 82,
+    "hole threaded.vertices": 51,
+    "shaft groove.volume": 55.537891320957655,
+    "shaft groove.faces": 5,
+    "shaft groove.edges": 9,
+    "shaft groove.vertices": 6,
+    "shaft stock.volume": 339.29200658769764,
+    "shaft stock.faces": 3,
+    "shaft stock.edges": 3,
+    "shaft stock.vertices": 2,
+    "shaft threaded.volume": 304.84693796939433,
+    "shaft threaded.faces": 29,
+    "shaft threaded.edges": 70,
+    "shaft threaded.vertices": 43
+   },
+   "failing": [],
+   "digests": {
+    "ec580f8c83caa344": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 9720
+  },
+  "F46": {
+   "status": "pass",
+   "values": {
+    "tube.volume": 97866.89434462925,
+    "tube.faces": 5,
+    "tube.edges": 6,
+    "tube.vertices": 4,
+    "threaded at 0°.volume": 97139.81179126288,
+    "threaded at 0°.faces": 32,
+    "threaded at 0°.edges": 63,
+    "threaded at 0°.vertices": 34,
+    "threaded at -90°.volume": 97139.81177753347,
+    "threaded at -90°.faces": 32,
+    "threaded at -90°.edges": 79,
+    "threaded at -90°.vertices": 50
+   },
+   "failing": [],
+   "digests": {
+    "8c66de653762a7c0": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 7868
+  },
+  "F47": {
+   "status": "pass",
+   "values": {
+    "shaft stock.volume": 339.29200658769764,
+    "shaft stock.faces": 3,
+    "shaft stock.edges": 3,
+    "shaft stock.vertices": 2,
+    "shaft threaded.volume": 296.754743622564,
+    "shaft threaded.faces": 37,
+    "shaft threaded.edges": 87,
+    "shaft threaded.vertices": 52,
+    "hole stock.volume": 4460.707993412302,
+    "hole stock.faces": 7,
+    "hole stock.edges": 15,
+    "hole stock.vertices": 10,
+    "hole threaded.volume": 4422.544626034019,
+    "hole threaded.faces": 41,
+    "hole threaded.edges": 99,
+    "hole threaded.vertices": 60
+   },
+   "failing": [],
+   "digests": {
+    "f20272eaea3c56a7": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 6662
+  },
+  "F48": {
+   "status": "pass",
+   "values": {
+    "ring.volume": 418.4961619875201,
+    "ring.faces": 1,
+    "ring.edges": 2,
+    "ring.vertices": 1
+   },
+   "failing": [],
+   "digests": {
+    "01e47a3843d2880b": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 3346
+  },
+  "F49": {
+   "status": "pass",
+   "values": {
+    "rod.volume": 62.831853071795926,
+    "rod.faces": 3,
+    "rod.edges": 3,
+    "rod.vertices": 2,
+    "bent.volume": 65.0953329935459,
+    "bent.faces": 3,
+    "bent.edges": 3,
+    "bent.vertices": 2,
+    "arch at speed 1.volume": 68.29765845811208,
+    "arch at speed 1.faces": 3,
+    "arch at speed 1.edges": 3,
+    "arch at speed 1.vertices": 2,
+    "arch at speed 2.volume": 78.58323722703017,
+    "arch at speed 2.faces": 3,
+    "arch at speed 2.edges": 3,
+    "arch at speed 2.vertices": 2,
+    "lopsided arch.volume": 73.45267425006622,
+    "lopsided arch.faces": 3,
+    "lopsided arch.edges": 3,
+    "lopsided arch.vertices": 2
+   },
+   "failing": [],
+   "digests": {
+    "10df7f357efbfbad": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 2533
+  },
+  "F50": {
+   "status": "pass",
+   "values": {
+    "yarn.volume": 395.6290198266148,
+    "yarn.faces": 6,
+    "yarn.edges": 12,
+    "yarn.vertices": 8,
+    "strip.volume": 189.69877558805194,
+    "strip.faces": 14,
+    "strip.edges": 28,
+    "strip.vertices": 16
+   },
+   "failing": [],
+   "digests": {
+    "ed608ded7a0c98dc": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 614
+  },
+  "F51": {
+   "status": "pass",
+   "values": {
+    "copy 0.volume": 6,
+    "copy 0.faces": 6,
+    "copy 0.edges": 12,
+    "copy 0.vertices": 8,
+    "copy 1.volume": 6.0000000000000036,
+    "copy 1.faces": 6,
+    "copy 1.edges": 12,
+    "copy 1.vertices": 8,
+    "copy 2.volume": 6.000000000000007,
+    "copy 2.faces": 6,
+    "copy 2.edges": 12,
+    "copy 2.vertices": 8,
+    "copy 3.volume": 6.000000000000001,
+    "copy 3.faces": 6,
+    "copy 3.edges": 12,
+    "copy 3.vertices": 8,
+    "copy 4.volume": 6,
+    "copy 4.faces": 6,
+    "copy 4.edges": 12,
+    "copy 4.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "bbb5905f7a953922": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 60
+  },
+  "F52": {
+   "status": "pass",
+   "values": {
+    "outside.volume": 258.26548245743663,
+    "outside.faces": 14,
+    "outside.edges": 28,
+    "outside.vertices": 16,
+    "inside.volume": 220.5663706143592,
+    "inside.faces": 14,
+    "inside.edges": 28,
+    "inside.vertices": 16,
+    "a sharp L.volume": 240.00000000000006,
+    "a sharp L.faces": 10,
+    "a sharp L.edges": 20,
+    "a sharp L.vertices": 12,
+    "an oblique corner.volume": 239.9999999999999,
+    "an oblique corner.faces": 10,
+    "an oblique corner.edges": 20,
+    "an oblique corner.vertices": 12,
+    "a 3D zigzag.volume": 251.99999999999997,
+    "a 3D zigzag.faces": 14,
+    "a 3D zigzag.edges": 28,
+    "a 3D zigzag.vertices": 16,
+    "a tight 3D zigzag.volume": 248.4,
+    "a tight 3D zigzag.faces": 14,
+    "a tight 3D zigzag.edges": 28,
+    "a tight 3D zigzag.vertices": 16,
+    "spring 6.5.volume": 3572.0205294566604,
+    "spring 6.5.faces": 3,
+    "spring 6.5.edges": 3,
+    "spring 6.5.vertices": 2
+   },
+   "failing": [],
+   "digests": {
+    "5e7ac297c7081fc2": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 1216
+  },
+  "F53": {
+   "status": "pass",
+   "values": {
+    "bar.volume": 120,
+    "bar.faces": 6,
+    "bar.edges": 12,
+    "bar.vertices": 8,
+    "tube.volume": 90,
+    "tube.faces": 10,
+    "tube.edges": 24,
+    "tube.vertices": 16,
+    "bent.volume": 208.4384086403916,
+    "bent.faces": 6,
+    "bent.edges": 12,
+    "bent.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "c8a5461b914ef028": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 92
+  },
+  "F54": {
+   "status": "pass",
+   "values": {
+    "consumes lid.volume": 15315.761120048142,
+    "consumes lid.faces": 8,
+    "consumes lid.edges": 18,
+    "consumes lid.vertices": 12,
+    "consumes tower.volume": 15999.999999999996,
+    "consumes tower.faces": 6,
+    "consumes tower.edges": 12,
+    "consumes tower.vertices": 8,
+    "consumes base.volume": 15646.570826471145,
+    "consumes base.faces": 10,
+    "consumes base.edges": 18,
+    "consumes base.vertices": 12,
+    "no consumes lid.volume": 15315.761120048142,
+    "no consumes lid.faces": 8,
+    "no consumes lid.edges": 18,
+    "no consumes lid.vertices": 12,
+    "no consumes tower.volume": 15999.999999999996,
+    "no consumes tower.faces": 6,
+    "no consumes tower.edges": 12,
+    "no consumes tower.vertices": 8,
+    "no consumes base.volume": 15999.999999999996,
+    "no consumes base.faces": 6,
+    "no consumes base.edges": 12,
+    "no consumes base.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "6aa883a24a521baf": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 526
+  },
+  "F55": {
+   "status": "pass",
+   "values": {
+    "the cut's consumes a.volume": 15497.345175425633,
+    "the cut's consumes a.faces": 10,
+    "the cut's consumes a.edges": 24,
+    "the cut's consumes a.vertices": 16,
+    "the cut's consumes b.volume": 15999.999999999996,
+    "the cut's consumes b.faces": 6,
+    "the cut's consumes b.edges": 12,
+    "the cut's consumes b.vertices": 8,
+    "the pattern's own consumes a.volume": 15497.345175425633,
+    "the pattern's own consumes a.faces": 10,
+    "the pattern's own consumes a.edges": 24,
+    "the pattern's own consumes a.vertices": 16,
+    "the pattern's own consumes b.volume": 15999.999999999996,
+    "the pattern's own consumes b.faces": 6,
+    "the pattern's own consumes b.edges": 12,
+    "the pattern's own consumes b.vertices": 8,
+    "operation cut a.volume": 15497.345175425633,
+    "operation cut a.faces": 10,
+    "operation cut a.edges": 24,
+    "operation cut a.vertices": 16,
+    "operation cut b.volume": 15999.999999999996,
+    "operation cut b.faces": 6,
+    "operation cut b.edges": 12,
+    "operation cut b.vertices": 8,
+    "no consumes anywhere a.volume": 15497.345175425633,
+    "no consumes anywhere a.faces": 10,
+    "no consumes anywhere a.edges": 24,
+    "no consumes anywhere a.vertices": 16,
+    "no consumes anywhere b.volume": 15497.345175425633,
+    "no consumes anywhere b.faces": 10,
+    "no consumes anywhere b.edges": 24,
+    "no consumes anywhere b.vertices": 16
+   },
+   "failing": [],
+   "digests": {
+    "2563deb4a4c2c048": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 1013
+  },
+  "F56": {
+   "status": "pass",
+   "values": {
+    "the cut's consumes a.volume": 15623.008881569225,
+    "the cut's consumes a.faces": 9,
+    "the cut's consumes a.edges": 21,
+    "the cut's consumes a.vertices": 14,
+    "the cut's consumes b.volume": 15999.999999999996,
+    "the cut's consumes b.faces": 6,
+    "the cut's consumes b.edges": 12,
+    "the cut's consumes b.vertices": 8,
+    "the pattern's own consumes a.volume": 15623.008881569225,
+    "the pattern's own consumes a.faces": 9,
+    "the pattern's own consumes a.edges": 21,
+    "the pattern's own consumes a.vertices": 14,
+    "the pattern's own consumes b.volume": 15999.999999999996,
+    "the pattern's own consumes b.faces": 6,
+    "the pattern's own consumes b.edges": 12,
+    "the pattern's own consumes b.vertices": 8,
+    "operation cut a.volume": 15623.008881569225,
+    "operation cut a.faces": 9,
+    "operation cut a.edges": 21,
+    "operation cut a.vertices": 14,
+    "operation cut b.volume": 15999.999999999996,
+    "operation cut b.faces": 6,
+    "operation cut b.edges": 12,
+    "operation cut b.vertices": 8,
+    "no consumes anywhere a.volume": 15623.008881569225,
+    "no consumes anywhere a.faces": 9,
+    "no consumes anywhere a.edges": 21,
+    "no consumes anywhere a.vertices": 14,
+    "no consumes anywhere b.volume": 15623.008881569225,
+    "no consumes anywhere b.faces": 9,
+    "no consumes anywhere b.edges": 21,
+    "no consumes anywhere b.vertices": 14
+   },
+   "failing": [],
+   "digests": {
+    "335e2a57b7aac204": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 741
+  },
+  "F57": {
+   "status": "pass",
+   "values": {},
+   "failing": [],
+   "digests": {
+    "e3b0c44298fc1c14": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 1311
+  }
+ }
+}

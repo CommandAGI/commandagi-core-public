@@ -1,0 +1,192 @@
+{
+  "bar": {
+    "label": "Opérations du projet",
+    "short": {
+      "createScenario": "Nouveau",
+      "runScenario": "Exécuter",
+      "importWorldbank": "Banque mondiale",
+      "importEnergy": "Énergie",
+      "importTrade": "Commerce",
+      "importUsTrade": "Commerce US",
+      "importMinerals": "Minéraux",
+      "calibrateModel": "Calibrer",
+      "planWhatIf": "What if",
+      "importPlanningData": "Planning data",
+      "compareRun": "Compare"
+    }
+  },
+  "groups": {
+    "scenarios": "Scénarios",
+    "data": "Données",
+    "models": "Modèles"
+  },
+  "operations": {
+    "createScenario": {
+      "label": "Nouveau scénario",
+      "description": "Écrit un scénario sous forme de fichiers dans le dossier du projet : scenarios/<name>/<name>.scenario.tsx et un fichier .shock.tsx par choc. Il lie le modèle qui convient aux chocs (un tarif ou un accord commercial : trade-gravity ; un contrôle des exportations ou une relocalisation de chaîne d'approvisionnement : input-output-propagation ; sinon commodity-shock) et écrit le fichier de ce modèle si le projet n'en a pas. Renvoie { path, model, events }. Exécutez-le avec l'opération Exécuter le scénario.",
+      "params": {
+        "name": "Nom",
+        "baselineDate": "Mois de référence",
+        "horizonEnd": "Dernier mois",
+        "events": "Chocs"
+      },
+      "items": {
+        "events": {
+          "eventType": "Type",
+          "targets": "Cibles",
+          "start": "Mois de début",
+          "durationMonths": "Durée",
+          "magnitude": "Ampleur"
+        }
+      },
+      "values": {
+        "eventType": {
+          "tariff": "Tarif",
+          "sanction": "Sanction",
+          "export-control": "Contrôle des exportations",
+          "port-closure": "Fermeture de port",
+          "route-disruption": "Perturbation d'itinéraire",
+          "pipeline-disruption": "Perturbation de pipeline",
+          "production-shock": "Choc de production",
+          "demand-shock": "Choc de demande",
+          "commodity-shock": "Choc sur les matières premières",
+          "infrastructure": "Infrastructure",
+          "capacity-expansion": "Expansion des capacités",
+          "interest-rate": "Taux d'intérêt",
+          "currency": "Devise",
+          "tax": "Impôt",
+          "subsidy": "Subvention",
+          "trade-agreement": "Accord commercial",
+          "political-crisis": "Crise politique",
+          "conflict": "Conflit",
+          "ceasefire": "Cessez-le-feu",
+          "migration-policy": "Politique migratoire",
+          "natural-disaster": "Catastrophe naturelle",
+          "technology-adoption": "Adoption de technologies",
+          "productivity": "Productivité",
+          "reserve-accumulation": "Accumulation de réserves",
+          "reserve-release": "Libération de réserves",
+          "supply-chain-relocation": "Relocalisation de la chaîne d'approvisionnement"
+        }
+      }
+    },
+    "runScenario": {
+      "label": "Exécuter le scénario",
+      "description": "Exécute le modèle d'un scénario sur ses événements, ses jeux de paramètres et les jeux de données du projet (chacun selon le rôle qu'il déclare), puis écrit l'exécution sous forme de fichier .simulation dans simulations/<the scenario's dossier>/. Renvoie { simulation, status, deltas, warnings }. Un modèle qui n'a pas un jeu de données qu'il lit se termine sans écarts et indique lequel dans warnings.",
+      "params": {
+        "scenario": "Scénario"
+      }
+    },
+    "importWorldbank": {
+      "label": "Importer depuis la Banque mondiale",
+      "description": "Importe un indicateur de la Banque mondiale (la dernière valeur de chaque pays) sous forme de datasets/imported/<indicator>.dataset et d'une couche de carte sur celui-ci, layers/imported/<indicator>.geolayer.tsx. Le PIB (NY.GDP.MKTP.CD) est le jeu de données que lit le modèle trade-gravity. Renvoie { dataset, layer, countries }.",
+      "params": {
+        "indicator": "Indicateur"
+      }
+    },
+    "importEnergy": {
+      "label": "Importer les statistiques énergétiques",
+      "description": "Importe une série des International Energy Statistics de l'EIA des États-Unis (la dernière valeur annuelle de chaque pays) sous forme de .dataset dans datasets/imported/ et d'une couche de carte sur celui-ci. Renvoie { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "Série"
+      }
+    },
+    "importTrade": {
+      "label": "Importer le commerce mondial",
+      "description": "Importe les exportations ou importations totales de marchandises de chaque pays avec le monde depuis UN Comtrade (USD, annuel) sous forme de .dataset dans datasets/imported/ et d'une couche de carte sur celui-ci. Renvoie { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "Série"
+      }
+    },
+    "importUsTrade": {
+      "label": "Importer le commerce américain par partenaire",
+      "description": "Importe ce que les États-Unis exportent vers chaque pays partenaire, ou importent de chacun, depuis le U.S. Census Bureau (USD, annuel) sous forme de .dataset dans datasets/imported/ et d'une couche de carte sur celui-ci. Renvoie { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "Série"
+      }
+    },
+    "importMinerals": {
+      "label": "Importer la production de minéraux",
+      "description": "Importe la production minière d'un minéral critique par pays depuis les USGS Mineral Commodity Summaries sous forme de .dataset dans datasets/imported/ et d'une couche de carte sur celui-ci. Renvoie { dataset, layer, countries, unmapped }.",
+      "params": {
+        "commodity": "Minéral"
+      }
+    },
+    "calibrateModel": {
+      "label": "Calibrer le modèle",
+      "description": "Ajuste les paramètres d'un modèle à ses épisodes historiques documentés par une recherche sur grille (d'abord le sens du choc, puis l'ampleur de l'erreur). Écrit l'ajustement dans le champ validation du fichier .geomodel.tsx et les valeurs ajustées dans model-presets/<runtime>-calibrated.geoparams.tsx. Renvoie { mae, directionAccuracy, baselineMae, preset }.",
+      "params": {
+        "model": "Modèle"
+      }
+    },
+    "planWhatIf": {
+      "label": "Ask a what-if",
+      "description": "Asks a planning question at a place: a chokepoint closed (logistics), a site's catchment (retail and real estate), a plant lost (energy), a hazard's exposure (insurance), or a road or rail line added (government). Writes the question's scenario under scenarios/<name>/ (its .shock.tsx at the places named and the model's .geomodel.tsx), imports the data the model needs when the project lacks it, runs it, and returns { scenario, simulation, status, imported, comparison }: the baseline beside the scenario for each quantity, with its unit, its 10th to 90th percentile, the sources read, the assumptions and what the model does not know.",
+      "params": {
+        "template": "Question",
+        "name": "Name",
+        "targets": "Where",
+        "magnitude": "Size",
+        "durationMonths": "Duration",
+        "start": "Start month"
+      }
+    },
+    "importPlanningData": {
+      "label": "Import planning data",
+      "description": "Imports the data a planning question reads as a .dataset under datasets/imported/: IMF PortWatch's mean daily transits and capacity of each chokepoint over the last year, the U.S. Census Bureau's 2020 centres of population of every census tract, or WRI's Global Power Plant Database. Returns { datasets, rows }.",
+      "params": {
+        "data": "Data"
+      }
+    },
+    "compareRun": {
+      "label": "Compare with the baseline",
+      "description": "Reads a run (a .simulation file) as a comparison: for each place and quantity the baseline, the scenario (the median of its draws), its 10th and 90th percentiles and its unit, with the sources it read, its assumptions, what its model does not know and its warnings.",
+      "params": {
+        "simulation": "Run"
+      }
+    }
+  },
+  "values": {
+    "EnergySeries": {
+      "petroleum-production": "Production de pétrole",
+      "petroleum-consumption": "Consommation de pétrole",
+      "natural-gas-production": "Production de gaz naturel",
+      "primary-energy-production": "Production d'énergie primaire",
+      "primary-energy-consumption": "Consommation d'énergie primaire"
+    },
+    "TradeSeriesId": {
+      "merchandise-exports": "Exportations",
+      "merchandise-imports": "Importations"
+    },
+    "UsTradeSeries": {
+      "us-exports-by-partner": "Exportations US",
+      "us-imports-by-partner": "Importations US"
+    },
+    "MineralCommodityId": {
+      "rare-earths": "Terres rares",
+      "lithium": "Lithium",
+      "cobalt": "Cobalt",
+      "copper": "Cuivre",
+      "nickel": "Nickel",
+      "graphite": "Graphite",
+      "manganese": "Manganèse",
+      "platinum-group": "Métaux du groupe du platine",
+      "bauxite": "Bauxite",
+      "niobium": "Niobium",
+      "gallium": "Gallium",
+      "antimony": "Antimoine"
+    },
+    "PlanningQuestion": {
+      "chokepoint-closure": "A chokepoint closes",
+      "site-catchment": "A site's catchment",
+      "plant-outage": "A power plant is lost",
+      "hazard-exposure": "A hazard's exposure",
+      "infrastructure-link": "A new road or rail line"
+    },
+    "PlanningDataKind": {
+      "chokepoint-transits": "Chokepoint transits (IMF PortWatch)",
+      "population-centers": "Population by census tract (U.S. Census)",
+      "power-plants": "Power plants (WRI)"
+    }
+  }
+}

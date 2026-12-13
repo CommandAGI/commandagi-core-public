@@ -1,0 +1,176 @@
+{
+  "head" : {
+    "vars" : [ "cik", "item", "itemLabel", "coord", "exLabel" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q312"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-122.041944444 37.3175)"
+      },
+      "cik" : {
+        "type" : "literal",
+        "value" : "0000320193"
+      },
+      "itemLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apple Inc."
+      },
+      "exLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nasdaq"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q312"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-122.041944444 37.3175)"
+      },
+      "cik" : {
+        "type" : "literal",
+        "value" : "0000320193"
+      },
+      "itemLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apple Inc."
+      },
+      "exLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tokyo Stock Exchange"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q182477"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-121.966666666 37.35)"
+      },
+      "cik" : {
+        "type" : "literal",
+        "value" : "0001045810"
+      },
+      "itemLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nvidia"
+      },
+      "exLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nasdaq"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q297879"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.40278 51.41833)"
+      },
+      "cik" : {
+        "type" : "literal",
+        "value" : "0000937966"
+      },
+      "itemLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ASML Holding"
+      },
+      "exLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nasdaq"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q297879"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.405 51.42)"
+      },
+      "cik" : {
+        "type" : "literal",
+        "value" : "0000937966"
+      },
+      "itemLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ASML Holding"
+      },
+      "exLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nasdaq"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q297879"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.40278 51.41833)"
+      },
+      "cik" : {
+        "type" : "literal",
+        "value" : "0000937966"
+      },
+      "itemLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ASML Holding"
+      },
+      "exLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Amsterdam Stock Exchange"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q297879"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.405 51.42)"
+      },
+      "cik" : {
+        "type" : "literal",
+        "value" : "0000937966"
+      },
+      "itemLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ASML Holding"
+      },
+      "exLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Amsterdam Stock Exchange"
+      }
+    } ]
+  }
+}

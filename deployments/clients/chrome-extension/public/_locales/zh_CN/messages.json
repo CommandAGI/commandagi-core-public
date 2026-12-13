@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "CommandAGI"
+  },
+  "extDescription": {
+    "message": "把这个浏览器作为一台独立的机器接入 CommandAGI：智能体操作你的标签页，有线机器人获得一个比标签页更持久的端口。"
+  },
+  "pageLang": {
+    "message": "zh-Hans"
+  },
+  "pageDir": {
+    "message": "ltr"
+  },
+  "actionTitle": {
+    "message": "CommandAGI"
+  },
+  "popupLede": {
+    "message": "这个浏览器，作为你机群中的一台机器。"
+  },
+  "popupLinkPlaceholder": {
+    "message": "粘贴连接链接"
+  },
+  "popupPair": {
+    "message": "配对这个浏览器"
+  },
+  "popupPin": {
+    "message": "固定这个标签页"
+  },
+  "popupUnpin": {
+    "message": "取消固定这个标签页"
+  },
+  "popupRobot": {
+    "message": "连接机器人"
+  },
+  "popupUnpair": {
+    "message": "取消配对"
+  },
+  "statusRole": {
+    "message": "角色"
+  },
+  "statusRoleDefer": {
+    "message": "为桌面应用提供标签页"
+  },
+  "statusRoleRegister": {
+    "message": "这个浏览器是一台机器"
+  },
+  "statusRoleChecking": {
+    "message": "正在检查…"
+  },
+  "statusWhy": {
+    "message": "原因"
+  },
+  "statusPaired": {
+    "message": "已配对"
+  },
+  "statusPairedYes": {
+    "message": "是"
+  },
+  "statusPairedNot": {
+    "message": "尚未 — 请登录，或粘贴连接链接"
+  },
+  "statusStatus": {
+    "message": "状态"
+  },
+  "statusScreen": {
+    "message": "屏幕"
+  },
+  "statusScreenNone": {
+    "message": "没有可操作的标签页（chrome:// 页面无法调试）"
+  },
+  "statusUntitled": {
+    "message": "（无标题）"
+  },
+  "statusScreenPinned": {
+    "message": "$1 · 已固定"
+  },
+  "statusLastError": {
+    "message": "最近的错误"
+  },
+  "panelNoAnswer": {
+    "message": "扩展的后台进程没有响应"
+  },
+  "roleNoDesktop": {
+    "message": "这台电脑上没有 CommandAGI 桌面应用 — 这个浏览器是一台独立的机器。"
+  },
+  "roleNotRunning": {
+    "message": "CommandAGI 桌面应用已安装但未运行（$1）— 这个浏览器是一台独立的机器。"
+  },
+  "roleBridgeClosed": {
+    "message": "与桌面应用的连接已关闭 — 这个浏览器是一台独立的机器。"
+  },
+  "roleBridgeClosedBecause": {
+    "message": "与桌面应用的连接已关闭（$1）— 这个浏览器是一台独立的机器。"
+  },
+  "roleDefer": {
+    "message": "已连接到 CommandAGI 桌面应用 — 它管理这台电脑，这个扩展把标签页交给它。"
+  },
+  "robotTitle": {
+    "message": "CommandAGI — 机器人"
+  },
+  "robotHeading": {
+    "message": "有线机器人"
+  },
+  "robotLede": {
+    "message": "机械臂运行期间请保持此窗口打开 — 串口需要一个页面，就是这个页面。"
+  },
+  "robotNotConnected": {
+    "message": "未连接"
+  },
+  "robotLinkPlaceholder": {
+    "message": "粘贴机器人的连接链接"
+  },
+  "robotStart": {
+    "message": "连接机械臂"
+  },
+  "robotStop": {
+    "message": "停止并断电"
+  },
+  "robotNoWebSerial": {
+    "message": "这个浏览器不支持 WebSerial（仅限 Chromium）"
+  },
+  "robotReconnecting": {
+    "message": "正在重新连接此扩展已获授权的机械臂…"
+  },
+  "robotPickPort": {
+    "message": "请选择机械臂的 USB 端口…"
+  },
+  "robotStopped": {
+    "message": "已停止 — 机械臂已断电"
+  },
+  "optionsTitle": {
+    "message": "CommandAGI — 这个扩展能做什么、不能做什么"
+  },
+  "optionsHeading": {
+    "message": "这个扩展能做什么、不能做什么"
+  },
+  "optionsLede": {
+    "message": "登录和配对在工具栏弹出窗口中。此页面存在，是因为一台代你点击的机器应清楚说明它能触及的范围，而且它请求的每项权限都应能对照它实际所做的事加以核实。"
+  },
+  "optionsReach": {
+    "message": "可触及的范围"
+  },
+  "optionsTabs": {
+    "message": "你的标签页"
+  },
+  "optionsTabsBody": {
+    "message": "是的，完全可以。点击和按键通过 DevTools 协议传递，因此页面会把它们当作真实的用户输入，而不是许多网站会忽略的合成输入。Chrome 会在每个被操作的标签页上显示提示条；关闭它，机器会立即无法再触及该标签页。"
+  },
+  "optionsScreen": {
+    "message": "你的屏幕"
+  },
+  "optionsScreenBody": {
+    "message": "对于你授予权限的智能体，此浏览器的每个标签页：它可以列出标签页、知道你正在看哪一个，并查看其中任意一个。绝不涉及桌面、其他应用程序或浏览器之外的窗口。"
+  },
+  "optionsRobot": {
+    "message": "有线机器人"
+  },
+  "optionsRobotBody": {
+    "message": "可以，通过 USB 串口，在机器人窗口中进行。你只需选择一次端口；之后权限由扩展保留，不会再次询问。"
+  },
+  "optionsComputer": {
+    "message": "你的电脑"
+  },
+  "optionsComputerNo": {
+    "message": "不能。"
+  },
+  "optionsComputerBody": {
+    "message": "任何浏览器扩展都无法向操作系统注入输入，这个扩展也不假装可以：它不声明文件系统、shell 或桌面输入，因此据此规划的智能体能直接看到这个限制，而不是事后才发现。如果你想把整台电脑接入平台，请安装桌面应用；如果已经安装，这个扩展不会注册任何东西，只是把标签页交给它。"
+  },
+  "optionsPermissions": {
+    "message": "权限，以及调用它们的功能"
+  },
+  "optionsDebuggerBody": {
+    "message": "可信的鼠标和键盘事件、标签页截图，以及以文本形式读取页面。三者共用一个通道；这也是在拒绝脚本点击的网站上输入仍然有效的原因。"
+  },
+  "optionsTabsPermBody": {
+    "message": "标签页的标题和地址，以便机器列出它们，你也可以固定其中一个。"
+  },
+  "optionsNativeBody": {
+    "message": "检测 CommandAGI 桌面应用，以便这个扩展让位于它，而不是在你的机群中添加一台重复的机器。"
+  },
+  "optionsStorageBody": {
+    "message": "你的配对和你固定的标签页。Chrome 会在几秒内关闭空闲的扩展，没有这个权限，你每次都得重新配对。"
+  },
+  "optionsSiteAccess": {
+    "message": "网站访问权限"
+  },
+  "optionsSiteNone": {
+    "message": "仅 CommandAGI。"
+  },
+  "optionsSiteBody": {
+    "message": "此扩展不读取或更改任何网站的数据，也不向页面注入脚本。它访问 CommandAGI 的 API 以将此浏览器加入你的账户，并访问 127.0.0.1 和 localhost 以与本电脑上的 CommandAGI 应用配对。"
+  },
+  "pairNothing": {
+    "message": "没有粘贴任何内容"
+  },
+  "pairNoFragment": {
+    "message": "该链接在 '#' 之后没有凭据"
+  },
+  "pairNoHost": {
+    "message": "该链接没有指明主机 (#h=<host>&n=<name>&k=<code>)"
+  },
+  "pairBadCode": {
+    "message": "该链接的代码缺失或格式错误"
+  },
+  "pairUnreachable": {
+    "message": "$1 上没有 CommandAGI 主机应答：请与这台电脑上的主机配对"
+  },
+  "pairRefused": {
+    "message": "$1 拒绝了配对：$2"
+  },
+  "pairNoCredential": {
+    "message": "$1 的应答中没有设备凭据"
+  },
+  "pairDeferring": {
+    "message": "此浏览器已把标签页交给 CommandAGI 桌面应用，因此不会作为独立的机器配对"
+  },
+  "hostGreeting": {
+    "message": "此浏览器已在 CommandAGI 上可用。"
+  },
+  "hostSocketError": {
+    "message": "与 CommandAGI 的连接失败；正在重新连接"
+  },
+  "hostUnhandled": {
+    "message": "此浏览器无法执行 '$1'"
+  },
+  "robotNotPaired": {
+    "message": "请先粘贴机械臂的配对链接"
+  },
+  "robotPairedWith": {
+    "message": "已与 $1 配对"
+  },
+  "popupSignIn": {
+    "message": "登录 CommandAGI"
+  },
+  "popupOrLink": {
+    "message": "或与本电脑上的 CommandAGI 应用配对："
+  },
+  "statusSignedIn": {
+    "message": "已登录 $1"
+  },
+  "signInClosed": {
+    "message": "在你批准之前登录窗口已关闭"
+  },
+  "signInRefused": {
+    "message": "你没有批准 CommandAGI for Chrome"
+  },
+  "signInFailed": {
+    "message": "登录失败（$1）"
+  },
+  "signInStateMismatch": {
+    "message": "登录的回复不属于本次请求：请重新登录"
+  },
+  "signInUnreachable": {
+    "message": "CommandAGI 在 $1 没有回应"
+  },
+  "signInEnded": {
+    "message": "此浏览器的登录已被结束（已连接的应用）：请重新登录"
+  },
+  "signOutFailed": {
+    "message": "已在此处退出，但无法结束登录（$1）：请在“已连接的应用”中移除 CommandAGI for Chrome"
+  },
+  "optionsAccount": {
+    "message": "账户"
+  },
+  "optionsAccountBody": {
+    "message": "登录去向。除非你在开发 CommandAGI 本身，否则请保持 commandagi.com。"
+  },
+  "optionsPlatformProduction": {
+    "message": "commandagi.com"
+  },
+  "optionsPlatformDev": {
+    "message": "dev.commandagi.com"
+  },
+  "optionsPlatformLocal": {
+    "message": "本电脑（localhost）"
+  },
+  "optionsIdentityBody": {
+    "message": "登录：一个 Chrome 窗口，你在其中登录 CommandAGI 并批准此浏览器。扩展只保留用于续期此浏览器连接的内容，不保留你账户的其他任何内容。"
+  }
+}

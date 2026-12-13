@@ -1,0 +1,19 @@
+{
+  "smlibpy": {
+    "url": "https://github.com/awv-informatik/smlibpy.git",
+    "commit": "893fbe4275d158a959d612d29febaccbbf432587",
+    "release": "0.3.0",
+    "licence": "MIT"
+  },
+  "usd-brep": {
+    "url": "https://github.com/NVIDIA-Omniverse/usd-brep.git",
+    "commit": "3fd5b9548d19aa8c12c29bc9637a96d42a06f8a5",
+    "release": "1.0.1",
+    "licence": "Apache-2.0",
+    "path": "third_party/usd-brep"
+  },
+  "emsdk": {
+    "url": "https://github.com/emscripten-core/emsdk.git",
+    "version": "6.0.12"
+  }
+}

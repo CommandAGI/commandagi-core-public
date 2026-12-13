@@ -1,0 +1,603 @@
+{
+  "editor": {
+    "loading": "Loading {name}",
+    "graphTitle": "Paint",
+    "exported": "Exported {format}",
+    "lockedLayer": "That layer is locked. Unlock it in Layers to paint on it.",
+    "notPixels": "Select a pixel layer to paint on it.",
+    "toolOptions": "Tool options",
+    "error": {
+      "open": "Couldn't open {fileName}: {message}",
+      "save": "Couldn't save: {message}",
+      "export": "Export failed: {message}",
+      "referenceUnavailable": "Couldn't read that picture.",
+      "referenceFailed": "Couldn't place the picture: {message}",
+      "missingPixels": "The image file {file} that the code names cannot be read.",
+      "notCode": "{name} is not a paint document in code (.paint.tsx).",
+      "placeNeedsHost": "This host cannot write the picture's image file beside the document."
+    },
+    "groups": {
+      "draw": "Draw",
+      "color": "Color",
+      "navigate": "Navigate",
+      "tools": "Tools",
+      "edit": "Edit",
+      "layer": "Layer",
+      "view": "View",
+      "file": "File",
+      "select": "Select"
+    },
+    "tools": {
+      "symmetry": "Symmetry"
+    },
+    "hint": {
+      "brush": "Paints with the foreground color",
+      "smudge": "Pushes the paint along the stroke",
+      "eraser": "Takes paint off the layer",
+      "eyedropper": "Picks a color from the picture",
+      "hand": "Moves the view",
+      "zoom": "Zooms in and out"
+    },
+    "cmd": {
+      "smaller": "Smaller brush",
+      "larger": "Larger brush",
+      "undo": "Undo",
+      "redo": "Redo",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit on screen",
+      "actual": "100%"
+    },
+    "panels": {
+      "color": "Color"
+    },
+    "keys": {
+      "click": "Click",
+      "altClick": "Alt+Click",
+      "drag": "Drag",
+      "spaceDrag": "Space+Drag"
+    },
+    "hints": {
+      "paint": "to paint",
+      "erase": "to erase",
+      "smudge": "to smudge",
+      "size": "brush size",
+      "pan": "to pan",
+      "pickForeground": "to pick the foreground color",
+      "pickBackground": "picks the background color",
+      "zoomIn": "to zoom in",
+      "zoomOut": "to zoom out"
+    },
+    "library": {
+      "tab": "Library",
+      "unavailable": "This host has no library.",
+      "notAPicture": "{name} is not a picture a painting can place."
+    }
+  },
+  "color": {
+    "wheel": "Hue and saturation",
+    "value": "Value",
+    "hex": "Hex",
+    "rgb": "RGB",
+    "rgbValue": "R{r} G{g} B{b}",
+    "eyedropper": "Eyedropper",
+    "swatches": "Swatches",
+    "addSwatch": "Save current color",
+    "useSwatch": "Use {hex}",
+    "recent": "Recent"
+  },
+  "selectTools": {
+    "nothingToMove": "Select a layer to move.",
+    "locked": "That layer is locked. Unlock it in Layers to change it.",
+    "shapeName": "{shape} {n}",
+    "shapes": {
+      "rect": "Rectangle",
+      "ellipse": "Ellipse",
+      "polygon": "Polygon",
+      "line": "Line"
+    },
+    "groups": {
+      "select": "Select",
+      "modify": "Modify",
+      "edit": "Edit"
+    },
+    "hint": {
+      "move": "Moves the layer or the selected pixels",
+      "marquee": "Selects a rectangle",
+      "ellipseMarquee": "Selects an ellipse",
+      "lasso": "Selects a freehand area",
+      "polygonLasso": "Selects an area of straight edges",
+      "wand": "Selects the pixels of a similar color",
+      "crop": "Cuts the canvas to a rectangle",
+      "gradient": "Paints a blend of colors",
+      "bucket": "Fills the pixels of a similar color",
+      "rect": "Draws a rectangle layer",
+      "ellipse": "Draws an ellipse layer",
+      "polygon": "Draws a polygon layer",
+      "line": "Draws a line layer"
+    },
+    "cmd": {
+      "all": "Select all",
+      "none": "Deselect",
+      "inverse": "Select inverse",
+      "feather": "Feather",
+      "expand": "Expand",
+      "contract": "Contract",
+      "nudgeLeft": "Nudge left",
+      "nudgeRight": "Nudge right",
+      "nudgeUp": "Nudge up",
+      "nudgeDown": "Nudge down",
+      "clear": "Clear the selected pixels",
+      "freeTransform": "Free transform",
+      "transformCommit": "Commit the transform",
+      "transformCancel": "Cancel the transform"
+    },
+    "cropDone": "Done",
+    "cropCancel": "Cancel",
+    "closeLasso": "Close the lasso",
+    "cancel": "Cancel",
+    "options": {
+      "gradient": "Gradient",
+      "addStop": "Click to add a color stop",
+      "fgToBg": "Foreground to background",
+      "width": "W",
+      "height": "H",
+      "modify": "Modify by"
+    },
+    "keys": {
+      "click": "Click",
+      "drag": "Drag",
+      "shift": "Shift",
+      "alt": "Alt",
+      "doubleClick": "Double-click",
+      "enter": "Enter",
+      "arrows": "Arrows"
+    },
+    "hints": {
+      "marquee": "to select a rectangle",
+      "ellipseMarquee": "to select an ellipse",
+      "lasso": "to draw the selection",
+      "polygonLasso": "to add a corner",
+      "wand": "to select a color",
+      "add": "adds",
+      "subtract": "subtracts",
+      "close": "closes",
+      "move": "to move the layer",
+      "moveSelection": "to move the selected pixels",
+      "crop": "the frame's edges",
+      "cropDone": "crops",
+      "bucket": "to fill",
+      "gradient": "from the start to the end color",
+      "shape": "to draw the shape",
+      "square": "keeps it square",
+      "nudge": "to nudge 1 px (Shift: 10)",
+      "transform": "Drag a handle to scale, the handle above to turn, inside to move; Enter commits"
+    },
+    "modifyNone": "Make a selection first.",
+    "modifyInverted": "An inverted selection has no edge to change; make it again.",
+    "clearNeedsPixels": "Only a pixel layer has pixels to clear",
+    "transformNeedsPixels": "Only a pixel layer can be transformed",
+    "transformFrame": "Free transform frame"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "Adjustments",
+      "image": "Image",
+      "file": "File",
+      "filters": "Filters"
+    },
+    "canvasSize": {
+      "label": "Canvas size…",
+      "description": "Make the canvas a new size; the picture keeps its pixels and sits at the anchor.",
+      "params": {
+        "width": "Width",
+        "height": "Height",
+        "anchor": "Anchor"
+      }
+    },
+    "addExposure": {
+      "label": "Exposure",
+      "description": "Add an Exposure adjustment layer: exposure in stops, an offset and a gamma, in linear light.",
+      "params": {
+        "ev": "Exposure",
+        "offset": "Offset",
+        "gamma": "Gamma"
+      }
+    },
+    "addLevels": {
+      "label": "Levels",
+      "description": "Add a Levels adjustment layer: input black and white points, a midtone gamma and the output range.",
+      "params": {
+        "channel": "Channel",
+        "inBlack": "Input black",
+        "inWhite": "Input white",
+        "gamma": "Gamma",
+        "outBlack": "Output black",
+        "outWhite": "Output white"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "Red",
+          "g": "Green",
+          "b": "Blue"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "Curves",
+      "description": "Add a Curves adjustment layer: tone curves for the composite and each channel. Its curve is drawn on the layer after it is added."
+    },
+    "addHsl": {
+      "label": "Hue/Saturation",
+      "description": "Add a Hue/Saturation adjustment layer: turn the hues, and change the saturation and the lightness.",
+      "params": {
+        "hue": "Hue",
+        "saturation": "Saturation",
+        "lightness": "Lightness"
+      }
+    },
+    "addVibrance": {
+      "label": "Vibrance",
+      "description": "Add a Vibrance adjustment layer: vibrance lifts the muted colours more than the saturated ones.",
+      "params": {
+        "vibrance": "Vibrance",
+        "saturation": "Saturation"
+      }
+    },
+    "addColorBalance": {
+      "label": "Color balance",
+      "description": "Add a Color Balance adjustment layer: cyan–red, magenta–green and yellow–blue shifts of the shadows, midtones and highlights.",
+      "params": {
+        "shadows": "Shadows",
+        "midtones": "Midtones",
+        "highlights": "Highlights",
+        "preserveLuminosity": "Preserve luminosity"
+      }
+    },
+    "addBlackWhite": {
+      "label": "Black & white",
+      "description": "Add a Black & White adjustment layer: how much each hue adds to the grey.",
+      "params": {
+        "red": "Reds",
+        "yellow": "Yellows",
+        "green": "Greens",
+        "cyan": "Cyans",
+        "blue": "Blues",
+        "magenta": "Magentas"
+      }
+    },
+    "addInvert": {
+      "label": "Invert",
+      "description": "Add an Invert adjustment layer: every channel inverted."
+    },
+    "addThreshold": {
+      "label": "Threshold",
+      "description": "Add a Threshold adjustment layer: black below the level, white above it.",
+      "params": {
+        "level": "Level"
+      }
+    },
+    "addPosterize": {
+      "label": "Posterize",
+      "description": "Add a Posterize adjustment layer: each channel in a few steps.",
+      "params": {
+        "levels": "Levels"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "Gaussian Blur",
+      "description": "Add a Gaussian Blur filter to a painted layer: what is painted under it is blurred; the strokes are not changed.",
+      "params": {
+        "layer": "Layer",
+        "radius": "Radius"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "Unsharp Mask",
+      "description": "Add an Unsharp Mask filter to a painted layer: the difference from a blur, added back to what is painted under it.",
+      "params": {
+        "layer": "Layer",
+        "radius": "Radius",
+        "amount": "Amount",
+        "threshold": "Threshold"
+      }
+    },
+    "addSharpen": {
+      "label": "Sharpen",
+      "description": "Add a Sharpen filter to a painted layer: it sharpens what is painted under it.",
+      "params": {
+        "layer": "Layer",
+        "amount": "Amount"
+      }
+    },
+    "addNoise": {
+      "label": "Add Noise",
+      "description": "Add a Noise filter to a painted layer: grain on what is painted under it.",
+      "params": {
+        "layer": "Layer",
+        "amount": "Amount",
+        "monochrome": "Monochrome",
+        "seed": "Seed"
+      }
+    },
+    "export": {
+      "label": "Export…",
+      "description": "Flatten the painting and save it as a PNG, JPEG or WebP file; the document is unchanged.",
+      "params": {
+        "format": "Format",
+        "quality": "Quality"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "tools": {
+    "brush": {
+      "label": "Brush",
+      "options": {
+        "preset": "Brush",
+        "size": "Size",
+        "hardness": "Hardness",
+        "opacity": "Opacity",
+        "flow": "Flow",
+        "symmetry": "Symmetry"
+      },
+      "values": {
+        "preset": {
+          "round": "Round",
+          "soft": "Soft",
+          "flat": "Flat",
+          "dryInk": "Dry ink",
+          "texture": "Texture"
+        }
+      }
+    },
+    "smudge": {
+      "label": "Smudge",
+      "options": {
+        "size": "Size",
+        "strength": "Strength",
+        "symmetry": "Symmetry"
+      }
+    },
+    "eraser": {
+      "label": "Eraser",
+      "options": {
+        "size": "Size",
+        "hardness": "Hardness",
+        "opacity": "Opacity",
+        "flow": "Flow",
+        "symmetry": "Symmetry"
+      }
+    },
+    "marquee": {
+      "label": "Rectangular Marquee",
+      "options": {
+        "mode": "Selection mode",
+        "feather": "Feather"
+      },
+      "values": {
+        "mode": {
+          "new": "New selection",
+          "add": "Add to selection",
+          "subtract": "Subtract from selection",
+          "intersect": "Intersect with selection"
+        }
+      }
+    },
+    "ellipse-marquee": {
+      "label": "Elliptical Marquee",
+      "options": {
+        "mode": "Selection mode",
+        "feather": "Feather"
+      },
+      "values": {
+        "mode": {
+          "new": "New selection",
+          "add": "Add to selection",
+          "subtract": "Subtract from selection",
+          "intersect": "Intersect with selection"
+        }
+      }
+    },
+    "lasso": {
+      "label": "Lasso",
+      "options": {
+        "mode": "Selection mode",
+        "feather": "Feather"
+      },
+      "values": {
+        "mode": {
+          "new": "New selection",
+          "add": "Add to selection",
+          "subtract": "Subtract from selection",
+          "intersect": "Intersect with selection"
+        }
+      }
+    },
+    "polygon-lasso": {
+      "label": "Polygonal Lasso",
+      "options": {
+        "mode": "Selection mode",
+        "feather": "Feather"
+      },
+      "values": {
+        "mode": {
+          "new": "New selection",
+          "add": "Add to selection",
+          "subtract": "Subtract from selection",
+          "intersect": "Intersect with selection"
+        }
+      }
+    },
+    "wand": {
+      "label": "Magic Wand",
+      "options": {
+        "mode": "Selection mode",
+        "tolerance": "Tolerance",
+        "contiguous": "Contiguous"
+      },
+      "values": {
+        "mode": {
+          "new": "New selection",
+          "add": "Add to selection",
+          "subtract": "Subtract from selection",
+          "intersect": "Intersect with selection"
+        }
+      }
+    },
+    "bucket": {
+      "label": "Paint Bucket",
+      "options": {
+        "tolerance": "Tolerance",
+        "contiguous": "Contiguous",
+        "opacity": "Opacity"
+      }
+    },
+    "gradient": {
+      "label": "Gradient",
+      "options": {
+        "shape": "Gradient type",
+        "opacity": "Opacity"
+      },
+      "values": {
+        "shape": {
+          "linear": "Linear",
+          "radial": "Radial"
+        }
+      }
+    },
+    "rect": {
+      "label": "Rectangle",
+      "options": {
+        "fill": "Fill",
+        "stroke": "Stroke",
+        "strokeWidth": "Stroke width",
+        "strokeStyle": "Stroke style",
+        "fillStyle": "Fill style"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Solid",
+          "dashed": "Dashed",
+          "dotted": "Dotted"
+        },
+        "fillStyle": {
+          "color": "Color",
+          "none": "None"
+        }
+      }
+    },
+    "ellipse": {
+      "label": "Ellipse",
+      "options": {
+        "fill": "Fill",
+        "stroke": "Stroke",
+        "strokeWidth": "Stroke width",
+        "strokeStyle": "Stroke style",
+        "fillStyle": "Fill style"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Solid",
+          "dashed": "Dashed",
+          "dotted": "Dotted"
+        },
+        "fillStyle": {
+          "color": "Color",
+          "none": "None"
+        }
+      }
+    },
+    "polygon": {
+      "label": "Polygon",
+      "options": {
+        "fill": "Fill",
+        "stroke": "Stroke",
+        "strokeWidth": "Stroke width",
+        "sides": "Sides",
+        "strokeStyle": "Stroke style",
+        "fillStyle": "Fill style"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Solid",
+          "dashed": "Dashed",
+          "dotted": "Dotted"
+        },
+        "fillStyle": {
+          "color": "Color",
+          "none": "None"
+        }
+      }
+    },
+    "line": {
+      "label": "Line",
+      "options": {
+        "color": "Color",
+        "weight": "Weight",
+        "strokeStyle": "Stroke style"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Solid",
+          "dashed": "Dashed",
+          "dotted": "Dotted"
+        }
+      }
+    },
+    "move": {
+      "label": "Move",
+      "options": {
+        "autoSelect": "Auto-Select"
+      }
+    },
+    "crop": {
+      "label": "Crop",
+      "options": {
+        "aspect": "Aspect"
+      },
+      "values": {
+        "aspect": {
+          "original": "Original",
+          "free": "Free",
+          "1:1": "1:1",
+          "4:5": "4:5",
+          "3:2": "3:2",
+          "16:9": "16:9"
+        }
+      }
+    },
+    "eyedropper": {
+      "label": "Eyedropper"
+    },
+    "hand": {
+      "label": "Hand"
+    },
+    "zoom": {
+      "label": "Zoom"
+    },
+    "type": {
+      "label": "Type"
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "Top left",
+      "top": "Top",
+      "topRight": "Top right",
+      "left": "Left",
+      "center": "Center",
+      "right": "Right",
+      "bottomLeft": "Bottom left",
+      "bottom": "Bottom",
+      "bottomRight": "Bottom right"
+    }
+  }
+}

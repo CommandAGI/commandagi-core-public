@@ -1,0 +1,192 @@
+{
+  "bar": {
+    "label": "عمليات المشروع",
+    "short": {
+      "createScenario": "جديد",
+      "runScenario": "تشغيل",
+      "importWorldbank": "البنك الدولي",
+      "importEnergy": "الطاقة",
+      "importTrade": "التجارة",
+      "importUsTrade": "تجارة الولايات المتحدة",
+      "importMinerals": "المعادن",
+      "calibrateModel": "معايرة",
+      "planWhatIf": "What if",
+      "importPlanningData": "Planning data",
+      "compareRun": "Compare"
+    }
+  },
+  "groups": {
+    "scenarios": "السيناريوهات",
+    "data": "البيانات",
+    "models": "النماذج"
+  },
+  "operations": {
+    "createScenario": {
+      "label": "سيناريو جديد",
+      "description": "يكتب سيناريو كملفات في مجلد المشروع: scenarios/<name>/<name>.scenario.tsx وملف .shock.tsx واحد لكل صدمة. يربط النموذج الملائم للصدمات (تعريفة أو اتفاقية تجارية: trade-gravity؛ ضابط تصدير أو إعادة توطين سلسلة الإمداد: input-output-propagation؛ وإلا: commodity-shock)، ويكتب ملف ذلك النموذج إذا لم يكن المشروع يملكه. يعيد { path, model, events }. شغّله بعملية تشغيل السيناريو.",
+      "params": {
+        "name": "الاسم",
+        "baselineDate": "شهر المرجع",
+        "horizonEnd": "آخر شهر",
+        "events": "الصدمات"
+      },
+      "items": {
+        "events": {
+          "eventType": "النوع",
+          "targets": "الأهداف",
+          "start": "شهر البداية",
+          "durationMonths": "المدة",
+          "magnitude": "الحجم"
+        }
+      },
+      "values": {
+        "eventType": {
+          "tariff": "تعريفة",
+          "sanction": "عقوبة",
+          "export-control": "ضابط تصدير",
+          "port-closure": "إغلاق ميناء",
+          "route-disruption": "اضطراب مسار",
+          "pipeline-disruption": "اضطراب خط أنابيب",
+          "production-shock": "صدمة إنتاج",
+          "demand-shock": "صدمة طلب",
+          "commodity-shock": "صدمة سلعة",
+          "infrastructure": "بنية تحتية",
+          "capacity-expansion": "توسيع القدرة",
+          "interest-rate": "سعر الفائدة",
+          "currency": "عملة",
+          "tax": "ضريبة",
+          "subsidy": "دعم",
+          "trade-agreement": "اتفاقية تجارية",
+          "political-crisis": "أزمة سياسية",
+          "conflict": "نزاع",
+          "ceasefire": "وقف إطلاق النار",
+          "migration-policy": "سياسة الهجرة",
+          "natural-disaster": "كارثة طبيعية",
+          "technology-adoption": "تبني التكنولوجيا",
+          "productivity": "الإنتاجية",
+          "reserve-accumulation": "تراكم الاحتياطي",
+          "reserve-release": "إطلاق الاحتياطي",
+          "supply-chain-relocation": "إعادة توطين سلسلة الإمداد"
+        }
+      }
+    },
+    "runScenario": {
+      "label": "تشغيل السيناريو",
+      "description": "يشغّل نموذج السيناريو على أحداثه ومجموعات معاملاته وبيانات المشروع (كل منها بالدور الذي يعلنه)، ويكتب التشغيل كملف .simulation تحت simulations/<the scenario's مجلد>/. يعيد { simulation, status, deltas, warnings }. إذا كان النموذج يفتقد مجموعة بيانات يقرؤها، يكتمل بلا فروق ويذكر أيّها في warnings.",
+      "params": {
+        "scenario": "السيناريو"
+      }
+    },
+    "importWorldbank": {
+      "label": "الاستيراد من البنك الدولي",
+      "description": "يستورد مؤشرًا من البنك الدولي (أحدث قيمة لكل بلد) كملف datasets/imported/<indicator>.dataset وطبقة خريطة فوقه، layers/imported/<indicator>.geolayer.tsx. الناتج المحلي الإجمالي (NY.GDP.MKTP.CD) هو مجموعة البيانات التي يقرؤها نموذج trade-gravity. يعيد { dataset, layer, countries }.",
+      "params": {
+        "indicator": "المؤشر"
+      }
+    },
+    "importEnergy": {
+      "label": "استيراد إحصاءات الطاقة",
+      "description": "يستورد سلسلة من الإحصاءات الدولية للطاقة الصادرة عن إدارة معلومات الطاقة الأمريكية (EIA)، أي أحدث قيمة سنوية لكل بلد، كملف .dataset تحت datasets/imported/ وطبقة خريطة فوقه. يعيد { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "السلسلة"
+      }
+    },
+    "importTrade": {
+      "label": "استيراد التجارة العالمية",
+      "description": "يستورد إجمالي صادرات كل بلد من السلع أو وارداته مع العالم من UN Comtrade (بالدولار الأمريكي، سنويًا) كملف .dataset تحت datasets/imported/ وطبقة خريطة فوقه. يعيد { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "السلسلة"
+      }
+    },
+    "importUsTrade": {
+      "label": "استيراد التجارة الأمريكية حسب الشريك",
+      "description": "يستورد ما تصدّره الولايات المتحدة إلى كل بلد شريك، أو ما تستورده منه، من مكتب الإحصاء الأمريكي (بالدولار الأمريكي، سنويًا) كملف .dataset تحت datasets/imported/ وطبقة خريطة فوقه. يعيد { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "السلسلة"
+      }
+    },
+    "importMinerals": {
+      "label": "استيراد إنتاج المعادن",
+      "description": "يستورد إنتاج المناجم من معدن حرج لكل بلد من ملخصات USGS لسلع المعادن كملف .dataset تحت datasets/imported/ وطبقة خريطة فوقه. يعيد { dataset, layer, countries, unmapped }.",
+      "params": {
+        "commodity": "المعدن"
+      }
+    },
+    "calibrateModel": {
+      "label": "معايرة النموذج",
+      "description": "يضبط معاملات النموذج على حلقاته التاريخية الموثقة بالبحث في شبكة (اتجاه الصدمة أولًا، ثم حجم الخطأ). يكتب الضبط في حقل validation من ملف .geomodel.tsx، والقيم المضبوطة كملف model-presets/<runtime>-calibrated.geoparams.tsx. يعيد { mae, directionAccuracy, baselineMae, preset }.",
+      "params": {
+        "model": "النموذج"
+      }
+    },
+    "planWhatIf": {
+      "label": "Ask a what-if",
+      "description": "Asks a planning question at a place: a chokepoint closed (logistics), a site's catchment (retail and real estate), a plant lost (energy), a hazard's exposure (insurance), or a road or rail line added (government). Writes the question's scenario under scenarios/<name>/ (its .shock.tsx at the places named and the model's .geomodel.tsx), imports the data the model needs when the project lacks it, runs it, and returns { scenario, simulation, status, imported, comparison }: the baseline beside the scenario for each quantity, with its unit, its 10th to 90th percentile, the sources read, the assumptions and what the model does not know.",
+      "params": {
+        "template": "Question",
+        "name": "Name",
+        "targets": "Where",
+        "magnitude": "Size",
+        "durationMonths": "Duration",
+        "start": "Start month"
+      }
+    },
+    "importPlanningData": {
+      "label": "Import planning data",
+      "description": "Imports the data a planning question reads as a .dataset under datasets/imported/: IMF PortWatch's mean daily transits and capacity of each chokepoint over the last year, the U.S. Census Bureau's 2020 centres of population of every census tract, or WRI's Global Power Plant Database. Returns { datasets, rows }.",
+      "params": {
+        "data": "Data"
+      }
+    },
+    "compareRun": {
+      "label": "Compare with the baseline",
+      "description": "Reads a run (a .simulation file) as a comparison: for each place and quantity the baseline, the scenario (the median of its draws), its 10th and 90th percentiles and its unit, with the sources it read, its assumptions, what its model does not know and its warnings.",
+      "params": {
+        "simulation": "Run"
+      }
+    }
+  },
+  "values": {
+    "EnergySeries": {
+      "petroleum-production": "إنتاج النفط",
+      "petroleum-consumption": "استهلاك النفط",
+      "natural-gas-production": "إنتاج الغاز الطبيعي",
+      "primary-energy-production": "إنتاج الطاقة الأولية",
+      "primary-energy-consumption": "استهلاك الطاقة الأولية"
+    },
+    "TradeSeriesId": {
+      "merchandise-exports": "الصادرات",
+      "merchandise-imports": "الواردات"
+    },
+    "UsTradeSeries": {
+      "us-exports-by-partner": "صادرات الولايات المتحدة",
+      "us-imports-by-partner": "واردات الولايات المتحدة"
+    },
+    "MineralCommodityId": {
+      "rare-earths": "العناصر الأرضية النادرة",
+      "lithium": "الليثيوم",
+      "cobalt": "الكوبالت",
+      "copper": "النحاس",
+      "nickel": "النيكل",
+      "graphite": "الجرافيت",
+      "manganese": "المنغنيز",
+      "platinum-group": "مجموعة البلاتين",
+      "bauxite": "البوكسيت",
+      "niobium": "النيوبيوم",
+      "gallium": "الغاليوم",
+      "antimony": "الأنتيمون"
+    },
+    "PlanningQuestion": {
+      "chokepoint-closure": "A chokepoint closes",
+      "site-catchment": "A site's catchment",
+      "plant-outage": "A power plant is lost",
+      "hazard-exposure": "A hazard's exposure",
+      "infrastructure-link": "A new road or rail line"
+    },
+    "PlanningDataKind": {
+      "chokepoint-transits": "Chokepoint transits (IMF PortWatch)",
+      "population-centers": "Population by census tract (U.S. Census)",
+      "power-plants": "Power plants (WRI)"
+    }
+  }
+}

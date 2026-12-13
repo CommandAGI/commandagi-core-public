@@ -1,0 +1,54 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Materials"
+{
+    def Material "panel_mat"
+    {
+        token outputs:surface.connect = </Materials/panel_mat/PreviewSurface.outputs:surface>
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.8, 0.2, 0.1)
+            prepend color3f inputs:diffuseColor.connect = </Materials/panel_mat/Albedo.outputs:rgb>
+            float inputs:metallic = 1
+            prepend float inputs:metallic.connect = </Materials/panel_mat/ORM.outputs:b>
+            prepend normal3f inputs:normal.connect = </Materials/panel_mat/Normal.outputs:rgb>
+            float inputs:opacity = 1
+            float inputs:roughness = 0.4
+            prepend float inputs:roughness.connect = </Materials/panel_mat/ORM.outputs:g>
+            token outputs:surface
+        }
+
+        def Shader "Albedo"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/panel_alb.png@
+            token inputs:sourceColorSpace = "sRGB"
+            token outputs:rgb
+        }
+
+        def Shader "Normal"
+        {
+            uniform token info:id = "UsdUVTexture"
+            float4 inputs:bias = (-1, -1, -1, -1)
+            asset inputs:file = @../Textures/panel_nor.png@
+            float4 inputs:scale = (2, 2, 2, 2)
+            token inputs:sourceColorSpace = "raw"
+            token outputs:rgb
+        }
+
+        def Shader "ORM"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../Textures/panel_orm.png@
+            token inputs:sourceColorSpace = "raw"
+            token outputs:g
+            token outputs:b
+        }
+    }
+}

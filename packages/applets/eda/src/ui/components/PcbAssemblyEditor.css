@@ -1,0 +1,240 @@
+.eda-assembly {
+  container: pcb-assembly / inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: hsl(var(--bg-0, 0 0% 0%));
+  color: hsl(var(--text-1, 0 0% 93%));
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  --assembly-line: hsl(var(--border-1, 0 0% 10%));
+  --assembly-panel: hsl(var(--bg-1, 0 0% 2%));
+  --assembly-muted: hsl(var(--text-2, 0 0% 66%));
+}
+.eda-assembly *,
+.eda-assembly *::before,
+.eda-assembly *::after {
+  box-sizing: border-box;
+}
+.eda-assembly-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--assembly-line);
+  background: var(--assembly-panel);
+}
+.eda-assembly-title {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-inline-end: 4px;
+}
+section.eda-assembly :is(input, select, button).eda-assembly-control {
+  min-width: 0;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid var(--assembly-line);
+  border-radius: 5px;
+  background: hsl(var(--bg-0, 0 0% 0%));
+  color: inherit;
+  font: inherit;
+  line-height: 18px;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.eda-assembly button.eda-assembly-control {
+  cursor: pointer;
+  white-space: nowrap;
+}
+.eda-assembly button.eda-assembly-control:hover:not(:disabled) {
+  background: hsl(var(--bg-1, 0 0% 2%));
+}
+.eda-assembly .eda-assembly-control:focus-visible {
+  outline: 2px solid hsl(var(--brand, 45 86% 69%));
+}
+.eda-assembly .eda-assembly-control:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+/* The header's acts are glyphs, their words in the name and the tooltip (docs/regions.md § toolbars are icons). */
+section.eda-assembly .eda-assembly-header > button.eda-assembly-control {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  padding: 0;
+}
+.eda-assembly-header > input {
+  width: 155px;
+  flex: 1 1 130px;
+  max-width: 260px;
+}
+.eda-assembly-dirty {
+  width: 120px;
+  flex: 0 0 120px;
+  color: var(--assembly-muted);
+  font-size: 11px;
+}
+.eda-assembly-body {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  grid-template-areas: "inspector viewport";
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.eda-assembly-body.eda-assembly-body--hosted {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "viewport";
+}
+.eda-assembly-portal-host {
+  background: transparent;
+}
+.eda-assembly-portal-host .eda-assembly-inspector {
+  height: 100%;
+  border-inline-end: 0;
+  padding: 10px 10px 16px;
+}
+.eda-assembly-inspector {
+  grid-area: inspector;
+  overflow: auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 14px;
+  border-inline-end: 1px solid var(--assembly-line);
+  scrollbar-gutter: stable;
+}
+.eda-assembly-inspector > * + * {
+  margin-top: 12px;
+}
+.eda-assembly-description {
+  margin: 0;
+  color: var(--assembly-muted);
+  font-size: 11px;
+}
+.eda-assembly-field {
+  display: block;
+  font-size: 12px;
+}
+.eda-assembly .eda-assembly-fill {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.eda-assembly .eda-assembly-group {
+  min-width: 0;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--assembly-line);
+}
+.eda-assembly-group > * + * {
+  margin-top: 8px;
+}
+.eda-assembly-group legend {
+  padding: 0 7px 0 0;
+  font-weight: 600;
+}
+.eda-assembly-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.eda-assembly-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.eda-assembly .eda-assembly-number {
+  flex: 0 0 96px;
+  width: 96px;
+  font-variant-numeric: tabular-nums;
+}
+.eda-assembly-connections {
+  padding: 0;
+  list-style: none;
+}
+.eda-assembly-connections > li + li {
+  margin-top: 7px;
+}
+.eda-assembly-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.eda-assembly-results {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.eda-assembly-results caption {
+  text-align: start;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.eda-assembly-results th,
+.eda-assembly-results td {
+  padding: 5px 2px;
+  border-bottom: 1px solid var(--assembly-line);
+  overflow-wrap: anywhere;
+}
+.eda-assembly-net {
+  text-align: start;
+}
+.eda-assembly-voltage {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.eda-assembly-viewport {
+  grid-area: viewport;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.eda-assembly-feedback {
+  flex: 0 0 34px;
+  height: 34px;
+  overflow: auto;
+  border-top: 1px solid var(--assembly-line);
+}
+.eda-assembly-feedback p {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 11px;
+}
+.eda-assembly-error {
+  color: hsl(var(--danger, 0 100% 68%));
+}
+.eda-assembly-status {
+  color: var(--assembly-muted);
+}
+@container pcb-assembly (max-width: 650px) {
+  .eda-assembly-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(210px, 46%) minmax(0, 1fr);
+    grid-template-areas: "viewport" "inspector";
+  }
+  .eda-assembly-inspector {
+    border-inline-end: 0;
+    border-top: 1px solid var(--assembly-line);
+    padding: 12px 16px;
+  }
+  .eda-assembly-header {
+    gap: 5px;
+  }
+  .eda-assembly-title {
+    width: 100%;
+  }
+  .eda-assembly-header > input {
+    flex: 1 1 150px;
+    max-width: none;
+  }
+}

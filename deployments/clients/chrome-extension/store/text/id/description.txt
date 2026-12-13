@@ -1,0 +1,27 @@
+CommandAGI menaruh browser ini di akun Anda sebagai mesin tersendiri, agar agen Anda dapat melihat dan memakai tab Anda.
+
+MASUK
+Klik Masuk di popup bilah alat. Jendela Chrome terbuka di commandagi.com, tempat Anda masuk dan menyetujui "CommandAGI untuk Chrome". Itu saja: aplikasi desktop tidak diperlukan. Ekstensi hanya menyimpan apa yang memperbarui sambungan browser ini, tidak pernah kunci akun Anda. Anda dapat mengakhirinya kapan saja di Aplikasi terhubung, atau dengan Lepas pasangan.
+
+TAB ANDA
+Agen yang Anda beri izin dapat menampilkan daftar tab Anda dan melihat tab yang sedang Anda lihat, mengamati atau membaca tab mana pun, serta mengklik, mengetik, dan membuka halaman di dalamnya. Klik dan ketikan melewati protokol DevTools Chrome, sehingga halaman menerimanya sebagai masukan nyata, dalam sesi masuk Anda sendiri. Chrome menampilkan bilah selama tab dikendalikan; batalkan, dan agen langsung berhenti di tab itu.
+
+ANDA YANG MEMUTUSKAN
+Masuk tidak memberi kendali kepada agen mana pun. Apa yang boleh dilakukan agen dengan browser ini ditentukan oleh izin tetap Anda di CommandAGI, dan setiap tindakan dicatat sebelum dikirim.
+
+ROBOT BERKABEL
+Jendela robot menjaga port serial tetap terbuka untuk robot di USB, sehingga port bertahan lebih lama dari tab. Anda memilih port sekali.
+
+YANG TIDAK DAPAT DILAKUKANNYA
+Ekstensi ini tidak dapat menyentuh komputer Anda: tanpa file, tanpa program, tanpa masukan di luar browser. Tidak menyisipkan skrip ke halaman. Jika Anda ingin seluruh komputer di CommandAGI, pasang aplikasi desktop; saat berjalan, ekstensi ini menyerahkan tab kepadanya.
+
+IZIN YANG DIMINTA
+- debugger: peristiwa mouse dan keyboard nyata, tangkapan layar tab, dan halaman yang dibaca sebagai teks.
+- tabs: judul dan alamat tab, agar agen dapat menampilkannya dan Anda dapat menyematkan satu.
+- identity: jendela masuk.
+- native messaging: untuk mendeteksi aplikasi desktop CommandAGI dan mendahulukannya.
+- storage: sambungan browser ini dan tab yang Anda sematkan.
+- api.commandagi.com, 127.0.0.1 dan localhost: untuk menaruh browser ini di akun Anda, atau berpasangan dengan aplikasi CommandAGI di komputer ini.
+
+Dukungan: https://commandagi.com/support
+Privasi: https://commandagi.com/legal/privacy

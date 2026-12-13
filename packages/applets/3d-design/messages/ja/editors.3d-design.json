@@ -1,0 +1,3920 @@
+{
+  "viewport": {
+    "dimension": {
+      "length": "寸法の値",
+      "angle": "角度（度）"
+    },
+    "curve": {
+      "point": "{curve} の {index} 番目の点",
+      "startTangent": "{curve} の始点の接線",
+      "endTangent": "{curve} の終点の接線"
+    }
+  },
+  "domainBar": {
+    "ariaLabel": "ドメイン",
+    "domains": {
+      "solid": {
+        "label": "ソリッド",
+        "hint": "パラメトリックB-rep 3D"
+      },
+      "mesh": {
+        "label": "メッシュ",
+        "hint": "三角形メッシュ（WRL/GLB/OBJ/STL）"
+      },
+      "volume": {
+        "label": "ボリューム",
+        "hint": "ガウシアンスプラット、ボクセルボリューム、点群、スケルトン"
+      },
+      "simulate": {
+        "label": "シミュレーション",
+        "hint": "ダイナミクス — 設計を物理シミュレーションとして実行"
+      },
+      "touch": {
+        "label": "Touch",
+        "hint": "Touch the live world with a finger: press a pin, a part or a socket, drag it, and push pins into sockets. Two fingers turn and zoom the view."
+      }
+    },
+    "makeHuman": {
+      "label": "人体",
+      "hint": "MakeHuman の hm08 ベースメッシュを、そのマクロターゲットで変形したものです。関節と MakeHuman 独自のスキンウェイトを備えた実在の解剖学的表面で、再構築のたびにパラメーターから再生成されます。"
+    },
+    "added": "{name} を追加しました",
+    "place": {
+      "serverless": "On a server",
+      "container": "In a server container",
+      "moving": "Moving to a server",
+      "back": "Moving back to this page",
+      "refused": "Stays here: {reason}",
+      "why": "The simulation runs here: {why}"
+    }
+  },
+  "library": {
+    "unavailable": "ここではライブラリを使用できません。",
+    "notAModel": "{name} はこのドキュメントに配置できる 3D モデルではありません。",
+    "noModel": "{name} has no 3D model to place: its definition names none.",
+    "notDrawn": "{name} is placed, but nothing of it is drawn: {reason}"
+  },
+  "sculptMode": {
+    "defaultFeatureName": "スカルプト"
+  },
+  "app": {
+    "importFile": {
+      "multiSelectError": "モデルファイルを、そのマテリアル、バッファ、テクスチャのファイルと一緒に選択してください。",
+      "multiPreviewNotice": "ヘッダーインポーターは一度に1つのモデルだけをプレビューします。選択された最初のモデルを使用します。",
+      "readError": "そのファイルを読み込めませんでした: {error}"
+    },
+    "save": {
+      "error": "保存できませんでした: {error}"
+    },
+    "simulation": {
+      "launching": "シミュレーションを起動中…",
+      "launchFailed": "起動に失敗しました: {error}",
+      "launchGenericFailed": "シミュレーションを起動できませんでした。",
+      "defaultTitle": "設計",
+      "commandIgnored": "Command not read ({problem})",
+      "commandRefused": "The simulation refused {verb} at {at} s: {reason}",
+      "routeInside": "{person} cannot do goal {goal} ({do}): the place [{x}, {y}] m is in furniture",
+      "routeNoWay": "{person} cannot do goal {goal} ({do}): no way to [{x}, {y}] m round the furniture"
+    },
+    "rightTabs": {
+      "object": "オブジェクト",
+      "studio": "スタジオ",
+      "checks": "チェック",
+      "bom": "BOM",
+      "changes": "変更",
+      "drawing": "図面"
+    },
+    "leftPanels": {
+      "tree": "ツリー",
+      "library": "ライブラリ"
+    },
+    "simToolband": {
+      "group": "シミュレーション",
+      "pauseTitle": "シミュレーションを一時停止",
+      "pause": "一時停止",
+      "playTitle": "設計を物理シミュレーションとして実行",
+      "resume": "再開",
+      "play": "再生",
+      "stepTitle": "1ステップ進める",
+      "step": "ステップ",
+      "resetTitle": "作成時の姿勢にリセット",
+      "reset": "リセット"
+    },
+    "header": {
+      "save": "保存",
+      "import": "インポート",
+      "export": "エクスポート",
+      "animate": "アニメーション",
+      "importTitle": "ファイルをインポート（{formats}）",
+      "exportSelectedTitle": "選択したパーツをエクスポート",
+      "exportSceneTitle": "スタジオ全体をエクスポート",
+      "sketch2d": "2D",
+      "sketch2dTitle": "このスケッチを2Dで平面表示",
+      "exportSketchTitle": "このスケッチをエクスポート（DXF、SVG、PDF）"
+    },
+    "rebuilding": "再構築中…",
+    "buildingParts": "{names} を構築中… {total} 件中 {done} 件",
+    "lastBuildShown": "Showing the last build; the new one is building…",
+    "draftShown": "Drawn on this page; the exact build is on its way…",
+    "modeBanner": {
+      "sketch": "スケッチ",
+      "sketchConfirm": "スケッチを完了",
+      "sculpt": "スカルプト",
+      "sculptConfirm": "メッシュボディとして確定",
+      "paint": "ペイント",
+      "paintConfirm": "ペイントを適用"
+    },
+    "kernelError": "カーネルの読み込みに失敗しました: {error}",
+    "hostCodeFailed": {
+      "title": "{source} did not run",
+      "exited": "{source} exited with {code}",
+      "lastGood": "The body shown is the last good result, not one made with the values shown.",
+      "noResult": "No result was made with these values, and there is no earlier one to show.",
+      "stderr": "The program's error output"
+    },
+    "rebuildFailure": {
+      "title": "ソリッドを再構築できませんでした",
+      "retry": "再試行",
+      "retrying": "再試行中…",
+      "dismiss": "閉じる"
+    },
+    "kernelRecovery": {
+      "undo": "最後の変更を元に戻す",
+      "reload": "エディターを再読み込み"
+    }
+  },
+  "paintMode": {
+    "stickerImage": "ステッカー画像",
+    "clearAllPaint": "すべてのペイントを消去",
+    "clear": "消去"
+  },
+  "fabrication": {
+    "title": "製造",
+    "error": {
+      "dismissLabel": "閉じる"
+    },
+    "making": {
+      "label": "作成対象:",
+      "wholeModel": "モデル全体",
+      "selectPrompt": "面 / エッジを選択"
+    },
+    "target": {
+      "selectedFace": "選択した面",
+      "edgesCount": "{count, plural, one {# 本のエッジ} other {# 本のエッジ}}"
+    },
+    "operationSelect": {
+      "ariaLabel": "操作"
+    },
+    "profileSelect": {
+      "ariaLabel": "プロファイル"
+    },
+    "groups": {
+      "print": "印刷",
+      "drill": "穴あけ",
+      "mill": "フライス加工",
+      "cut": "切断"
+    },
+    "produceButton": {
+      "running": "{verb}中…",
+      "cutSelection": "{verb} {target}",
+      "selectFaceToCut": "切断する面を選択",
+      "produceBody": "選択したボディを{verb}",
+      "produceWhole": "モデル全体を{verb}"
+    },
+    "hints": {
+      "selectFace": "ビューポートで切断する平面（または連続したエッジ）を選択してください。",
+      "needsGeometry": "先にソリッドボディをモデリングしてください。製造にはジオメトリが必要です。",
+      "camServer": "減算加工は CAM サーバー（FreeCAD Path）で実行されます。有効にするには CAM_URL を設定してください。",
+      "planarNote": "選択した面（またはエッジ）の輪郭をたどります。ブラウザー内で生成され、サーバーは不要です。"
+    },
+    "errors": {
+      "saveLinkFailed": "リンクを保存できませんでした。",
+      "listFilesFailed": "ドライブのファイル一覧を取得できませんでした。",
+      "modelNotReady": "モデルはまだ準備ができていません。",
+      "noProfileParams": "この切断プロファイルにはパラメーターがありません。",
+      "no2dProfile": "2D プロファイルを抽出できませんでした。単一の平面、または経路を形成するエッジを選択してください。",
+      "cutSaveFailed": "切断は生成されましたが、ファイルを保存できませんでした。",
+      "cutFailedFallback": "切断に失敗しました。",
+      "nothingToMake": "作成するものがありません。モデルにソリッドボディがまだありません。",
+      "noMesh": "選択したボディにメッシュがありません。ソリッドボディを選択するか、モデル全体にするために選択を解除してください。",
+      "stepExportFailed": "ジオメトリを STEP にエクスポートできませんでした。",
+      "notConfigured": "{label} は、まだ設定されていないサーバーインスタンスで実行されます（{envVar} を設定してください）。",
+      "verbFailedFallback": "{verb}に失敗しました。",
+      "gcodeSaveFailed": "{verb}は成功しましたが、G-code ファイルを保存できませんでした。"
+    },
+    "outputs": {
+      "header": "出力",
+      "attachButton": "添付",
+      "empty": "まだ製造の出力がありません。パーツをスライスするか、既存の .gcode / メッシュ / .cam.tsx を添付してください。",
+      "openTitle": "出力を開く",
+      "profileSuffix": "· {value}",
+      "scopeModel": "モデル",
+      "scopeBoundTitle": "ボディに紐付け済み",
+      "scopeWholeTitle": "モデル全体",
+      "detachLabel": "取り外す",
+      "defaultBodyName": "ボディ"
+    },
+    "attachPicker": {
+      "linkTo": "{target} にリンク",
+      "theModel": "モデル",
+      "closeLabel": "閉じる",
+      "empty": "ドライブにまだ .gcode / メッシュ / .cam.tsx ファイルがありません。"
+    }
+  },
+  "toolbar": {
+    "groups": {
+      "new": "新規",
+      "create": "作成",
+      "modify": "編集",
+      "features": "フィーチャー",
+      "primitives": "プリミティブ",
+      "convert": "変換",
+      "pattern": "パターン",
+      "sheetMetal": "Sheet metal",
+      "weldment": "Weldments",
+      "surface": "Surface"
+    },
+    "sketch": {
+      "button": "スケッチ",
+      "title": "スケッチ — 次に基準平面または描画する面を選択"
+    },
+    "generate": {
+      "trigger": "生成",
+      "title": "AI モデルで3Dコンテンツを生成",
+      "tasks": {
+        "imageToSplat": "画像 → ガウシアンスプラット",
+        "meshToSplat": "モデル → ガウシアンスプラット",
+        "imageTo3d": "画像 → 3Dモデル",
+        "textTo3d": "テキスト → 3Dモデル"
+      }
+    },
+    "modify": {
+      "mateFlush": "面合わせ",
+      "mateFlushTitle": "合わせ: 2番目に選択した面のボディを、1番目の面に平行に密着させます（平行な面）"
+    },
+    "convert": {
+      "trigger": "変換",
+      "titleReady": "選択を別の表現に変換",
+      "toMesh": "メッシュへ",
+      "toPoints": "点群へ",
+      "toSplat": "ガウシアンスプラットへ",
+      "titlePick": "Convert a body, a mesh, a point cloud or a splat to another representation: choose one, then pick the body"
+    },
+    "fields": {
+      "planeFront": "正面 (XZ)",
+      "planeTop": "上面 (XY)",
+      "planeRight": "右側面 (YZ)"
+    },
+    "wire": {
+      "label": "電線",
+      "title": "2つのポートの間に電線を張る: 始点をクリックし、次に終点をクリック"
+    }
+  },
+  "propertiesPanel": {
+    "sectionTitle": "選択中",
+    "emptyHint": "フィーチャーを選択すると、そのパラメーターを編集できます。",
+    "export": {
+      "drawingTitle": "{name} の図面",
+      "drawingTitleGeneric": "選択の図面",
+      "drawingButton": "図面を作成",
+      "exportTitle": "{name} をエクスポート",
+      "exportTitleGeneric": "選択をエクスポート",
+      "exportButton": "オブジェクトをエクスポート",
+      "defaultSelectionName": "選択したボディ"
+    },
+    "sketchInfo": {
+      "points": "点: {count}",
+      "segments": "線分: {count}",
+      "constraints": "拘束: {count}",
+      "regions": "領域: {count}",
+      "solveStatus": {
+        "ok": "OK",
+        "under": "不足",
+        "over": "過多",
+        "inconsistent": "矛盾"
+      },
+      "fullyDefined": "完全拘束",
+      "free": "{count, plural, one {自由度が # 個残っています} other {自由度が # 個残っています}}",
+      "conflicting": "競合: {list}",
+      "redundant": "冗長: {list}",
+      "problems": "{count, plural, one {構造上の問題 # 件} other {構造上の問題 # 件}}"
+    },
+    "conductor": {
+      "layer": "層",
+      "thickness": "仕上がりの厚さ",
+      "realised": "実際の接続",
+      "net": "ネット",
+      "noNet": "どのネットにも属していません",
+      "unbound": "{point} が空中で終わっています。パッドにスナップしないと接続されません",
+      "dangling": "バインディングが、もう存在しないパッド {pad} を指しています",
+      "stranded": "バインディングが、この実行がもう通っていない点 {point} を指しています",
+      "conductivity": "導電率",
+      "iacs": "100% IACS（焼きなまし銅）",
+      "alsoOnNet": "同じネットにも属しています",
+      "notJoined": "両端が異なるネットに属しています。この実行には断線があります"
+    },
+    "planar": {
+      "free": "自由配置 — 平面に固定されていません",
+      "plane": "固定先",
+      "u": "u (mm)",
+      "v": "v (mm)",
+      "rotation": "回転 (°)",
+      "side": "側",
+      "top": "法線側",
+      "bottom": "反対側",
+      "hold": "平面に固定",
+      "holdNone": "この文書には固定できる基準平面がありません。先に追加してください",
+      "holdPick": "平面を選択…",
+      "release": "解除"
+    },
+    "mesh": {
+      "title": "メッシュ修飾子",
+      "input": "入力メッシュ",
+      "choose": "メッシュを選択",
+      "operator": "演算子",
+      "target": "対象メッシュ",
+      "next": "次の修飾子",
+      "add": "修飾子を追加",
+      "limits": "インポートした三角形メッシュと修飾子の出力です。サポートされていないトポロジーや外観の変更はエラーを報告します。元のソースは編集可能なままです。",
+      "kinds": {
+        "displace": "法線方向に変位",
+        "smooth": "スムーズ",
+        "subdivide": "細分化",
+        "solidify": "ソリッド化",
+        "shrinkwrap": "シュリンクラップ"
+      }
+    },
+    "code": {
+      "declared": "{file} で宣言されています。ここでは読み取り専用です。フィーチャーはコードで編集します。",
+      "declaredWritable": "{file} で宣言されています。ここでの各編集は、そのファイルに書き込まれます。",
+      "editTheCode": "コードを編集",
+      "parameters": "パラメーター",
+      "changes": "{file} で宣言された {names} を変更します"
+    }
+  },
+  "sketchToolbar": {
+    "groups": {
+      "draw": "Draw",
+      "edit": "Edit",
+      "create": "作成",
+      "tools": "ツール",
+      "modify": "編集",
+      "snap": "スナップ",
+      "constraints": "拘束",
+      "sketch": "スケッチ"
+    },
+    "modify": {
+      "mirrorX": "X 軸で反転",
+      "mirrorXTitle": "選択を X 軸で反転",
+      "mirrorY": "Y 軸で反転",
+      "mirrorYTitle": "選択を Y 軸で反転",
+      "mirrorLine": "線で反転",
+      "mirrorLineTitle": "選択した線を基準に選択を反転",
+      "construction": "作図線",
+      "constructionTitle": "作図線（参照用ジオメトリ）を切り替え",
+      "project": "投影",
+      "projectTitleNone": "この前に作成されたボディがないため、投影できません",
+      "projectTitleSelected": "選択したボディのエッジを投影します。リンクされたまま、モデルに追従します",
+      "projectTitleAll": "それより前のすべてのボディのエッジを投影します。リンクされたまま、モデルに追従します",
+      "pin": "固定…",
+      "pinTitle": "この点をモデル上の位置に固定",
+      "pinTitleNone": "固定できる、このスケッチより前のボディがありません",
+      "pinTitleNoPoint": "固定するにはスケッチ点を1つ選択してください",
+      "unpin": "固定解除",
+      "unpinTitle": "この点を {label} から解放し、ソルバーに戻す",
+      "unproject": "リンク解除",
+      "unprojectTitle": "{count} 件の投影と、それによって生成されたジオメトリをすべて削除"
+    },
+    "snap": {
+      "enable": "スナップ",
+      "enableTitle": "スナップを有効化",
+      "endpoint": "端点",
+      "endpointTitle": "端点にスナップ",
+      "midpoint": "中点",
+      "midpointTitle": "中点にスナップ",
+      "grid": "グリッド",
+      "gridTitle": "グリッドにスナップ",
+      "gridSizeTitle": "グリッドサイズ",
+      "auto": "自動",
+      "autoTitle": "描画中に水平/垂直の拘束を自動で追加",
+      "model": "モデル",
+      "modelTitle": "この平面に投影したモデルにスナップ — 角、穴の中心、エッジの中点",
+      "modelEdge": "エッジ上",
+      "modelEdgeTitle": "投影されたモデルのエッジ上の任意の位置にもスナップ",
+      "autoOnce": "自動拘束",
+      "autoOnceTitle": "水平・垂直に描いた線を保持し、同じ位置の点を一致させる（選択またはスケッチ全体、1回）"
+    },
+    "constraints": {
+      "coincident": {
+        "label": "一致",
+        "hint": "2点"
+      },
+      "horizontal": {
+        "label": "水平",
+        "hint": "1本の線"
+      },
+      "vertical": {
+        "label": "垂直",
+        "hint": "1本の線"
+      },
+      "parallel": {
+        "label": "平行",
+        "hint": "2本の線"
+      },
+      "perpendicular": {
+        "label": "直角",
+        "hint": "2本の線"
+      },
+      "tangent": {
+        "label": "接線",
+        "hint": "線 + 曲線、または2つの曲線"
+      },
+      "equal": {
+        "label": "等しい",
+        "hint": "2本の線または2つの円"
+      },
+      "midpoint": {
+        "label": "中点",
+        "hint": "点 + 線"
+      },
+      "pointOnLine": {
+        "label": "線上の点",
+        "hint": "点 + 線"
+      },
+      "pointOnCircle": {
+        "label": "円上の点",
+        "hint": "点 + 円/円弧"
+      },
+      "symmetric": {
+        "label": "対称",
+        "hint": "2点 + 線"
+      },
+      "distance": {
+        "label": "距離",
+        "hint": "2点"
+      },
+      "horizontalDistance": {
+        "label": "水平距離",
+        "hint": "2点"
+      },
+      "verticalDistance": {
+        "label": "垂直距離",
+        "hint": "2点"
+      },
+      "angle": {
+        "label": "角度",
+        "hint": "2本の線"
+      },
+      "radius": {
+        "label": "半径",
+        "hint": "1つの円/円弧"
+      },
+      "deleteTitle": "選択を削除",
+      "diameter": {
+        "label": "直径",
+        "hint": "1つの円/円弧"
+      },
+      "concentric": {
+        "label": "同心",
+        "hint": "2つの円/円弧"
+      },
+      "collinear": {
+        "label": "同一線上",
+        "hint": "2本の線"
+      },
+      "pointLineDistance": {
+        "label": "Point to line",
+        "hint": "point + line"
+      },
+      "arcLength": {
+        "label": "Arc length",
+        "hint": "1 arc"
+      },
+      "conicRho": {
+        "label": "Conic rho",
+        "hint": "1 conic"
+      },
+      "fix": {
+        "label": "固定/解除",
+        "hint": "点または線分"
+      },
+      "ordinateX": {
+        "label": "Ordinate X",
+        "hint": "datum point, then a point"
+      },
+      "ordinateY": {
+        "label": "Ordinate Y",
+        "hint": "datum point, then a point"
+      },
+      "axisAngle": {
+        "label": "Angle to axis",
+        "hint": "1 line"
+      },
+      "chamferDistance": {
+        "label": "Chamfer distance",
+        "hint": "chamfer + a line it joins"
+      }
+    },
+    "status": {
+      "ok": "完全拘束",
+      "under": "拘束不足",
+      "over": "過拘束",
+      "inconsistent": "矛盾",
+      "empty": "空のスケッチ",
+      "free": "{count, plural, one {自由度 # 個} other {自由度 # 個}}",
+      "conflicting": "競合: {list}",
+      "redundant": "冗長: {list}",
+      "selectConstraints": "これらの拘束を選択",
+      "constraintRef": "{label} #{n}",
+      "selectionDefined": "選択は完全に定義されています",
+      "selectionFree": "{count, plural, one {選択: 自由度 #} other {選択: 自由度 #}}",
+      "refusedConflict": "{label} refused: it conflicts with {list}",
+      "refusedRepeat": "{label} refused: {list} already hold it"
+    },
+    "text": {
+      "addFont": "Add a font…",
+      "addFontTitle": "Add a TrueType, OpenType or WOFF file to the design's folder as a typeface"
+    }
+  },
+  "synthesisPanel": {
+    "title": "ターゲット合成",
+    "hint": "必要なパーツを説明してください。3D アプリが、それを実現する機能グラフを作成します。",
+    "baseShapeLabel": "基本形状",
+    "baseShapes": {
+      "plate": "板",
+      "block": "ブロック",
+      "cylinder": "円柱"
+    },
+    "fields": {
+      "width": "幅",
+      "height": "高さ",
+      "thickness": "厚さ",
+      "diameter": "直径",
+      "cols": "列数",
+      "rows": "行数",
+      "spacingX": "X 方向の間隔",
+      "spacingY": "Y 方向の間隔",
+      "holeDiameter": "穴の直径",
+      "depth": "深さ",
+      "radius": "半径",
+      "targetVolumeValue": "値 (mm³)"
+    },
+    "toggles": {
+      "boltPattern": "ボルト穴パターン",
+      "centralBore": "中央穴",
+      "pocket": "ポケット",
+      "filletVerticalEdges": "垂直エッジにフィレット",
+      "shell": "シェル",
+      "targetVolume": "目標体積"
+    },
+    "synthesizeButton": "合成",
+    "presetsLabel": "プリセット",
+    "presets": {
+      "mountingPlate": "取付板",
+      "enclosureBase": "筐体ベース",
+      "flangedBushing": "フランジ付きブッシュ"
+    },
+    "report": {
+      "title": "合成レポート",
+      "stepsLabel": "ステップ",
+      "measurementsLabel": "測定値",
+      "optimizedParametersLabel": "最適化されたパラメーター",
+      "warningsLabel": "警告",
+      "satisfied": "OK",
+      "unsatisfied": "未達"
+    }
+  },
+  "annotationsPanel": {
+    "sectionTitle": "注釈",
+    "hint": "面やエッジを選択してから、寸法、注記、データム、GD&T の公差記入枠、または表面粗さを追加してください。注釈は形状に結び付き、再構築後も残ります。",
+    "addButtons": {
+      "dimension": {
+        "label": "寸法",
+        "title": "選択した 2 つの面またはエッジの間の直線距離"
+      },
+      "diameter": {
+        "label": "Ø 直径",
+        "title": "選択した円形エッジの直径"
+      },
+      "radius": {
+        "label": "R 半径",
+        "title": "選択した円形エッジの半径"
+      },
+      "angle": {
+        "label": "角度",
+        "title": "選択した 2 つの面の間の角度"
+      },
+      "note": {
+        "label": "注記",
+        "title": "選択箇所に引出線付きの注記"
+      },
+      "datum": {
+        "label": "データム",
+        "title": "選択箇所のデータム形体ラベル (A/B/C…)"
+      },
+      "controlFrame": {
+        "label": "公差記入枠",
+        "title": "選択箇所の GD&T 形体公差記入枠"
+      },
+      "surfaceFinish": {
+        "label": "表面粗さ",
+        "title": "選択箇所の表面粗さ (Ra) 記号"
+      },
+      "size": {
+        "label": "Size",
+        "title": "A size of the picked feature: a thickness, a length, a cone's angle"
+      },
+      "datumTarget": {
+        "label": "Datum target",
+        "title": "A datum target (A1) on the picked face, for the last datum letter"
+      }
+    },
+    "empty": "注釈はまだありません。",
+    "row": {
+      "visibilityToggleTitle": "削除せずに表示を切り替え",
+      "deleteTitle": "注釈を削除",
+      "labelOverridePlaceholder": "ラベルの上書き"
+    },
+    "kinds": {
+      "linearDimension": "直線寸法",
+      "radialDimension": "半径寸法",
+      "angularDimension": "角度寸法",
+      "note": "注記",
+      "datumFeature": "データム形体",
+      "featureControlFrame": "公差記入枠",
+      "surfaceFinish": "表面粗さ",
+      "sizeDimension": "Size dimension",
+      "datumTarget": "Datum target"
+    },
+    "gdt": {
+      "straightness": "真直度",
+      "flatness": "平面度",
+      "circularity": "真円度",
+      "cylindricity": "円筒度",
+      "profileLine": "線の輪郭度",
+      "profileSurface": "面の輪郭度",
+      "angularity": "傾斜度",
+      "perpendicularity": "直角度",
+      "parallelism": "平行度",
+      "position": "位置度",
+      "concentricity": "同心度",
+      "symmetry": "対称度",
+      "circularRunout": "円周振れ",
+      "totalRunout": "全振れ"
+    },
+    "editor": {
+      "datumLetterLabel": "記号",
+      "datumLetterTitle": "データム記号",
+      "characteristicTitle": "幾何公差の特性",
+      "toleranceLabel": "公差",
+      "toleranceTitle": "公差域 (mm)",
+      "diameterZoneTitle": "Ø 直径の公差域",
+      "datumsLabel": "データム",
+      "datumsTitle": "データムの参照 (記号, 例: A B C)",
+      "roughnessTitle": "粗さ Ra (µm)",
+      "requirementTitle": "機械加工の要件",
+      "requirementOptions": {
+        "any": "任意の加工",
+        "required": "除去が必要",
+        "prohibited": "除去を禁止"
+      },
+      "axisLabel": "方向",
+      "axisTitle": "モデルの 1 つの軸に沿った距離、または真の距離を測定します",
+      "axisOptions": {
+        "true": "真の距離"
+      },
+      "toleranceWayLabel": "公差",
+      "toleranceWayTitle": "寸法のばらつきの扱い: 偏差、ISO 286 と ISO 492 の表によるクラス、または基準寸法",
+      "toleranceWays": {
+        "none": "なし",
+        "deviations": "+/- 偏差",
+        "class": "クラス (H7, g6 …)",
+        "basic": "基準寸法 (正確)"
+      },
+      "upperLabel": "上限",
+      "lowerLabel": "下限",
+      "classLabel": "クラス",
+      "classTitle": "公差クラス: ISO 286 のクラス (穴は H7、軸は g6) または ISO 492 の内径、外径、幅",
+      "moreLabel": "More",
+      "moreTitle": "The rarer fields: modifiers, notes, limits, zones, the segment of a composite frame",
+      "measureLabel": "Measure",
+      "measureTitle": "What the size is, by its AP242 name: thickness, curve length, angular size …",
+      "valueLabel": "Value",
+      "valueTitle": "The size it states (mm, or radians for an angular size)",
+      "limitsLabel": "Limits",
+      "limitsTitle": "Write the tolerance as its limits (35.2 / 34.8), not as deviations from the nominal",
+      "notesLabel": "Notes",
+      "notesTitle": "Its dimensional notes by their AP242 names (auxiliary, statistical …), separated by commas",
+      "modifiersLabel": "Modifiers",
+      "dimensionModifiersTitle": "Its dimension modifiers by their AP242 names (controlled radius, square, continuous feature …), separated by commas",
+      "noValueLabel": "No value",
+      "noValueTitle": "The dimension states no value",
+      "datumOfLabel": "Datum",
+      "datumOfTitle": "This size is also a datum feature: its letter",
+      "propertyLabel": "Property",
+      "propertyTitle": "The property a STEP file holds the note as (semantic text); empty for a note of the drawing only",
+      "targetLabel": "Target",
+      "targetTitle": "The target's number: the 1 of A1",
+      "frameModifiersTitle": "Its tolerance modifiers by their AP242 names (free_state, tangent_plane, common_zone …), separated by commas",
+      "zoneLabel": "Zone",
+      "zoneTitle": "The zone's form when it is not a Ø zone (spherical, within a circle …)",
+      "unequalTitle": "An unequally disposed zone (UZ): its displacement (mm)",
+      "projectedTitle": "A projected zone (Ⓟ): its length (mm)",
+      "perUnitLabel": "per",
+      "perUnitTitle": "A tolerance per unit length: the length it applies to (mm)",
+      "maximumLabel": "Max",
+      "maximumTitle": "The largest the tolerance may grow to when a modifier lets it (mm)",
+      "segmentOfLabel": "Segment of",
+      "segmentOfTitle": "This frame is the lower segment of a composite frame: that frame's id"
+    },
+    "defaults": {
+      "noteText": "注記"
+    },
+    "picked": "選択中: {list}",
+    "pickedNone": "何も選択されていません: 面またはエッジをクリックしてください (Shift キーで追加)。",
+    "corner": {
+      "label": "コーナーを選択",
+      "waiting": "コーナーをクリックしてください…",
+      "title": "ソリッドのコーナーを点で表示します。近くをクリックすると、その頂点が選択に追加されます",
+      "clear": "{count, plural, other {# 個のコーナーを削除}}"
+    }
+  },
+  "exportModal": {
+    "title": "書き出し",
+    "sections": {
+      "parts": "パーツ",
+      "format": "形式",
+      "quality": "品質",
+      "quad": "Quad mesh"
+    },
+    "parts": {
+      "selectAll": "すべて",
+      "selectNone": "なし",
+      "empty": "パーツはまだありません。",
+      "meshBadge": "メッシュ",
+      "defaultBodyName": "ボディ {number}",
+      "defaultMeshName": "メッシュ {number}"
+    },
+    "formats": {
+      "step": {
+        "label": "STEP (.step)",
+        "hint": "正確な B-rep — 3D データの受け渡しに最適"
+      },
+      "stl": {
+        "label": "STL (.stl)",
+        "hint": "メッシュ — 3D プリント / スライサー向け"
+      },
+      "3mf": {
+        "label": "3MF (.3mf)",
+        "hint": "メッシュのパッケージ — 各ボディを名前付きオブジェクトとして、単位はミリメートル"
+      },
+      "obj": {
+        "label": "OBJ (.obj)",
+        "hint": "メッシュ — DCC ツール (Blender など) 向け"
+      },
+      "gltf": {
+        "label": "glTF (.gltf)",
+        "hint": "メッシュ — Web / リアルタイム向け"
+      },
+      "glb": {
+        "label": "GLB (.glb)",
+        "hint": "メッシュ — Web / リアルタイム向け (バイナリ)"
+      },
+      "iges": {
+        "label": "IGES (.igs)",
+        "hint": "正確な曲面 — 旧式の 3D 形式"
+      },
+      "urdf": {
+        "label": "URDF (.zip)",
+        "hint": "Robot description — a link per body, a joint per joint, STL meshes"
+      },
+      "dxf": {
+        "label": "DXF (.dxf)",
+        "hint": "正確な CAD 形状 — 直線、円弧、円、楕円、スプライン"
+      },
+      "dxfLines": {
+        "label": "DXF · ポリライン (.dxf)",
+        "hint": "直線と円弧のみ — スプラインを読めないレーザー加工機や CAM 向け"
+      },
+      "sketchSvg": {
+        "label": "SVG (.svg)",
+        "hint": "拘束と寸法を含むベクター図面、縮尺 1:1"
+      },
+      "sketchPdf": {
+        "label": "PDF (.pdf)",
+        "hint": "印刷可能なベクター図面、縮尺 1:1"
+      },
+      "quad": {
+        "label": "Quad mesh (.obj, .glb)",
+        "hint": "Quads made from the exact B-rep: an OBJ with a group for each CAD face, and a GLB"
+      }
+    },
+    "quality": {
+      "draft": "下書き",
+      "standard": "標準",
+      "fine": "高精細",
+      "hint": "高精細にするほど面が細かくなり、ファイルは大きくなります。インポートしたメッシュは元の解像度を保持します。"
+    },
+    "quad": {
+      "allQuads": "All quads",
+      "quadDominant": "Mostly quads",
+      "coarse": "Coarse",
+      "medium": "Medium",
+      "fine": "Fine",
+      "edge": "Edge length",
+      "edgeLength": "Edge length",
+      "mm": "mm",
+      "hint": "Coarse, medium and fine set the size from the part: 20, 40 or 80 edges along its diagonal."
+    },
+    "errors": {
+      "selectPart": "パーツを 1 つ以上選択してください。",
+      "needsBrepBodies": "この形式には実体の B-rep ボディが必要です。選択したパーツはメッシュです。代わりに STL / OBJ / glTF / GLB を選択してください。",
+      "nothingToExport": "書き出すものがありません。",
+      "noSketch": "このスケッチはもうありません。",
+      "notExact": "このパーツはまだ構築中です。構築が終わってからエクスポートしてください。",
+      "quadSize": "The edge length is a length in mm, more than 0.",
+      "quadFailed": "The quad mesh was not made: {reason}"
+    },
+    "actions": {
+      "cancel": "キャンセル",
+      "export": "書き出し",
+      "exporting": "書き出し中…"
+    },
+    "close": "閉じる"
+  },
+  "threeDEditor": {
+    "featureGraphTitle": "3D 機能",
+    "importSaveNeedsHost": "このインポートしたモデルを .3d.tsx として保存するには、Drive のホストが必要です。",
+    "importedModelDefaultName": "インポートしたモデル",
+    "saveAsCreateFailed": "{nativeName} を作成できませんでした。",
+    "kernelLoadFailed": "3D カーネルを読み込めませんでした。",
+    "fetchFailed": "ファイルを取得できませんでした ({status})",
+    "errorCard": {
+      "message": "{fileName} を開けませんでした: {error}",
+      "close": "閉じる"
+    },
+    "code": {
+      "notWritable": "{file} にはここから書き込めません。",
+      "tracingNumbers": "この値を決めるファイル内の数値を調べています(これまでに {runs} 回実行)。完了すると編集が反映されます。"
+    }
+  },
+  "modelGenerateDialog": {
+    "captureFailed": "ビューポートをキャプチャできませんでした。",
+    "fillRequired": "必須項目を入力してください。",
+    "notConfigured": "このモデルは、このデプロイではまだ設定されていません。",
+    "loadResultFailed": "生成されましたが、結果のデータを読み込めませんでした。",
+    "cantPlace": "結果をこのエディターに配置できませんでした。",
+    "generationFailed": "生成に失敗しました。",
+    "optionalSuffix": " (任意)",
+    "recaptureViewButton": "表示を再キャプチャ",
+    "captureViewButton": "現在の表示をキャプチャ",
+    "changeImageButton": "画像を変更",
+    "addImageButton": "画像を追加",
+    "removeButton": "削除",
+    "seedPlaceholder": "ランダム",
+    "unavailableNotice": "このデプロイではまだ生成を利用できません。プロバイダーのキーが設定されていません。",
+    "modelLabel": "モデル",
+    "nonCommercialNotice": "非商用ライセンス — 個人利用または評価用です。",
+    "placedResult": "結果を配置しました。保持するか、破棄してやり直してください。",
+    "discard": "破棄",
+    "regenerate": "再生成",
+    "keep": "保持",
+    "cancel": "キャンセル",
+    "generate": "生成",
+    "generating": "生成中…",
+    "close": "閉じる"
+  },
+  "constraintsPanel": {
+    "title": "拘束 (アセンブリ)",
+    "addPartTitle": "リンクされたコンポーネントとしてパーツファイルを追加",
+    "addPartButton": "+ パーツ",
+    "enableHint": "これらのはめ合いをライブで解くには、上の <strong>拘束</strong> ソルバーを有効にしてください。アセンブリは拘束ダイナミクスのノードです (コンポーネントの位置を入力し、はめ合いを満たす向きを出力します)。",
+    "emptyParts": "パーツがありません。.3d.tsx、STEP、WRL、glTF、OBJ、STL のコンポーネントをリンクしてください。",
+    "openPartTitle": "このパーツを独自のタブで開く",
+    "openPartButton": "開く",
+    "removeComponentTitle": "コンポーネントを削除",
+    "placementLabel": "配置 — {name}",
+    "matesLabel": "はめ合い",
+    "solveTitle": "今すぐはめ合いを解く",
+    "solveButton": "解く",
+    "noMates": "はめ合いはありません。",
+    "mateKinds": {
+      "coincident": "一致",
+      "offset": "オフセット"
+    },
+    "removeMateTitle": "はめ合いを削除",
+    "addPartsHint": "はめ合いを作成するには、パーツを 2 つ以上追加してください。",
+    "componentAPlaceholder": "コンポーネント A…",
+    "componentBPlaceholder": "コンポーネント B…",
+    "addMateButton": "はめ合いを追加",
+    "pickerTitle": "パーツを追加",
+    "pickerEmpty": "Drive に 3D パーツが見つかりません。",
+    "pickerCancel": "キャンセル",
+    "sharedSuffix": " (共有)",
+    "posLabel": "位置",
+    "scaleLabel": "拡大縮小",
+    "resetButton": "リセット",
+    "refused": "Not placed: {reason}"
+  },
+  "environmentPanel": {
+    "sectionTitle": "環境",
+    "addSpeciesButtonTitle": "化学種を追加",
+    "hint": "ソルバーが使える SI の境界条件です。これらの入力は、検証済みの臓器、血管、生理学のシミュレーションではありません。",
+    "fields": {
+      "dryBulbTemperature": "乾球温度 (°C)",
+      "absolutePressure": "絶対圧力 (kPa)",
+      "relativeHumidity": "相対湿度 (%)",
+      "meanRadiant": "平均放射温度 (°C)",
+      "gravity": "重力 (m/s²)",
+      "bulkFlow": "主流速度 (m/s)",
+      "turbulenceIntensity": "乱れの強さ",
+      "turbulenceScale": "乱れのスケール (m)",
+      "heatTransfer": "熱伝達率 (W/m²·K)",
+      "massTransfer": "物質移動係数 (m/s)"
+    },
+    "speciesSectionTitle": "化学種",
+    "speciesNameAriaLabel": "{id} の名前",
+    "speciesDetailsTitle": "{name}: show or hide its values",
+    "removeSpeciesTitle": "{name} を削除",
+    "defaultSpeciesName": "化学種 {number}",
+    "speciesFields": {
+      "moleFraction": "モル分率",
+      "concentration": "濃度 (mol/m³)",
+      "molarMass": "モル質量 (kg/mol)"
+    },
+    "provenanceSectionTitle": "来歴",
+    "provenanceFields": {
+      "validation": "検証",
+      "source": "出典",
+      "method": "方法"
+    },
+    "validationOptions": {
+      "unvalidated": "未検証",
+      "estimated": "推定",
+      "measured": "測定済み",
+      "validated": "検証済み"
+    }
+  },
+  "dynamicsPanel": {
+    "sectionDynamics": "動力学",
+    "sectionSources": "ソース",
+    "sectionBodies": "ボディ",
+    "primaryOnLabel": "■ 物理をオフにする",
+    "primaryOffLabel": "▶ 物理をオンにする",
+    "primaryOnTitle": "衝突をプレイ専用に戻す",
+    "primaryOffTitle": "重力、衝突、地面をオンにし、編集中もライブで動かす",
+    "primaryOnHint": "ボディがライブで落下、衝突し、静止します。ボディをドラッグして押せます。他のボディをすり抜けることはありません。",
+    "primaryOffHint": "ワンクリックで重力、衝突、地面を設定し、編集中もライブで動かします。",
+    "noGeometryHint": "ボディを追加すると物理が働きます。",
+    "whenEachRuns": "各項目の実行タイミング",
+    "families": {
+      "constraint": {
+        "label": "アセンブリ",
+        "hint": "パーツははめ合いを満たすように動きます"
+      },
+      "rigid": {
+        "label": "衝突",
+        "hint": "剛体の接触と、衝突時の接触音"
+      },
+      "soft": {
+        "label": "弾性",
+        "hint": "変形可能な軟体がたわみます"
+      },
+      "cloth": {
+        "label": "布",
+        "hint": "薄い布が垂れて折れます"
+      },
+      "rod": {
+        "label": "ロッド",
+        "hint": "電線・リード・糸・髪は曲がり、戻り、降伏点を超えると曲がりが残る"
+      },
+      "fluid": {
+        "label": "流体",
+        "hint": "水がジオメトリの上を流れます"
+      },
+      "em": {
+        "label": "電磁気",
+        "hint": "電荷と電流が E/B 場を生じます"
+      },
+      "thermal": {
+        "label": "熱",
+        "hint": "熱は、シーン内を伝導し拡散します"
+      },
+      "scalar-transport": {
+        "label": "輸送",
+        "hint": "スカラー量は風に運ばれ、拡散によって広がります"
+      },
+      "electroquasistatic": {
+        "label": "電流",
+        "hint": "導体を流れる定常電流。電位と IR ドロップ"
+      },
+      "reaction": {
+        "label": "化学反応",
+        "hint": "2 種類の物質が反応し、拡散してチューリング・パターンになります"
+      },
+      "molecular": {
+        "label": "分子",
+        "hint": "分子力場によって引き寄せられる原子"
+      },
+      "particles": {
+        "label": "粒子",
+        "hint": "砂、がれき、粉末が積もります"
+      },
+      "optics": {
+        "label": "光学",
+        "hint": "光の輸送。ランプ、レーザー、ビームを扱います。検出器は放射照度と電力を読み取ります。"
+      },
+      "pyro": {
+        "label": "花火",
+        "hint": "燃える星。色は金属塩と燃焼温度で決まり、色見本からは決まりません。"
+      },
+      "choreography": {
+        "label": "機体群の編隊制御",
+        "hint": "ドローン群の最小スナップ軌道。分離の安全範囲が証明されています。"
+      },
+      "activationAria": "{label} の有効化"
+    },
+    "activation": {
+      "off": {
+        "short": "オフ",
+        "label": "無効",
+        "hint": "実行されません"
+      },
+      "animation": {
+        "short": "アニメ",
+        "label": "アニメーション中",
+        "hint": "アニメーションのタイムラインが再生中に実行されます"
+      },
+      "simulation": {
+        "short": "シミュ",
+        "label": "シミュレーション中",
+        "hint": "アニメーションまたは再生が実行中に実行されます"
+      },
+      "always": {
+        "short": "オン",
+        "label": "常にオン",
+        "hint": "編集中も含め、継続して実行されます"
+      }
+    },
+    "gravityTitle": "すべてのものは重さに応じて落下します",
+    "gravityLabel": "重力",
+    "groundTitle": "物体が載る無限の地面",
+    "groundLabel": "地面",
+    "advanced": "詳細設定",
+    "runtimeLabel": "実行環境",
+    "runtimeTitle": "シミュレーションの実行場所。バックエンドが正であり、クライアントは任意のプレビューです",
+    "runtimeAuto": "自動",
+    "runtimeClient": "クライアントでプレビュー",
+    "runtimeBackend": "バックエンド（正）",
+    "sourceKinds": {
+      "fluid": {
+        "button": "水の発生源",
+        "buttonLower": "水の発生源",
+        "display": "水"
+      },
+      "heat": {
+        "button": "熱源",
+        "buttonLower": "熱源",
+        "display": "熱"
+      },
+      "em": {
+        "button": "EM 発生源",
+        "buttonLower": "EM 発生源",
+        "display": "EM"
+      },
+      "reactant": {
+        "button": "反応物の発生源",
+        "buttonLower": "反応物の発生源",
+        "display": "反応物"
+      },
+      "wind": {
+        "button": "風",
+        "buttonLower": "風",
+        "display": "風"
+      },
+      "light": {
+        "button": "光源",
+        "buttonLower": "光源",
+        "display": "光"
+      }
+    },
+    "sources": {
+      "addTitle": "原点に {kind} を追加",
+      "emptyHint": "発生源がありません。上で、水、熱、EM、反応物、風、または光の発生源を追加してください。",
+      "toggleTitle": "削除せずに、この発生源を切り替えます",
+      "rateTitle": "発生率",
+      "rateLabel": "率",
+      "radiusTitle": "実効半径 (mm)",
+      "removeTitle": "発生源を削除"
+    },
+    "bodies": {
+      "emptyHint": "シミュレーションする物体はまだありません。",
+      "defaultName": "物体 {index}",
+      "pinTitle": "この物体を固定します（動かせません）",
+      "fixedLabel": "固定",
+      "solverTitle": "この物体の物理ソルバー",
+      "playHint": "ツールバーの再生を押して実行します。バックエンドが正のシミュレーションを実行し、クライアントは即時のフィードバックのために同じ動きを映します。",
+      "solverOf": "Physics solver of {name}",
+      "fixedOf": "{name} is fixed"
+    },
+    "bodySolvers": {
+      "rigid": "剛体",
+      "soft": "軟体",
+      "cloth": "布",
+      "particles": "粒子"
+    },
+    "place": {
+      "section": "Place",
+      "emptyHint": "A latitude and longitude put this world on the real Earth: its gravity follows the place, and the view draws the real ground around the camera.",
+      "placedHint": "This world stands at {lat}°, {lon}°. Its frame is valid {km} km from there; the ground beyond is drawn, not simulated.",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "stand": "Stand the world here",
+      "standTitle": "Georeference this document at the latitude and longitude above",
+      "remove": "Remove the place",
+      "removeTitle": "Make this document a design in an abstract box again",
+      "capturesHint": "A captured place is Gaussian splats of a real place: a capture folder's capture.json, or one .ply or .spz file. It is drawn where its pose puts it, with its capture date and source; it is never live.",
+      "captureSrc": "Capture file",
+      "captureAdd": "Add the captured place",
+      "captureAddTitle": "Draw this capture in the world: a capture folder's capture.json, or a .ply or .spz file placed at the world's origin",
+      "captureNotOne": "Not a capture: give a capture folder's capture.json, a .ply or a .spz",
+      "captureRemove": "Remove {id}"
+    },
+    "cloth": {
+      "section": "Cloth",
+      "fabric": "Fabric",
+      "fabricTitle": "The materials row the fabric is read from: its areal density, its tension along the course and the wale, its shear and bending",
+      "fabricOwnGrade": "The body's own grade",
+      "collidesWith": "Collides with",
+      "collideWith": "Collide with {name}",
+      "collidesNamed": "Collides with the {count} bodies ticked",
+      "collidesNear": "Collides with the bodies near it (tick bodies to name its group)",
+      "pressure": "Contact pressure: up to {max} Pa",
+      "onBody": "On {name}: presses with {press} N over {area} cm²; net {net} N (z {fz} N)",
+      "limited": "Preview: the fabric is stiffer than the preview's steps resolve, so it acts stiffer than it is. Record a run for its forces."
+    },
+    "ops": {
+      "section": "Plant",
+      "simulated": "Simulated",
+      "basisTitle": "Every number here comes from a simulated run: never a measurement of a real plant",
+      "readout": "Takt {takt} s · {rate} finished an hour · {wip} in process · {completed} finished · OEE {oee}",
+      "bottleneck": "Bottleneck: {station}",
+      "waiting": "No station limits it: the plant waits for work",
+      "early": "Too early to name a bottleneck",
+      "rule": {
+        "active": "The bottleneck is the station with the largest share of its time working or down, the least held up by its neighbours",
+        "demand": "Every station is active under 85% of its time, so no station limits the plant",
+        "none": "The first window has not closed yet"
+      },
+      "state": {
+        "idle": "Idle",
+        "starved": "Starved",
+        "ready": "Ready",
+        "active": "Active",
+        "blocked": "Blocked",
+        "faulted": "Faulted",
+        "maintenance": "Maintenance",
+        "e-stopped": "E-stopped"
+      },
+      "stationTitle": "{state}. Over the window: active {active}, blocked {blocked}, starved or waiting {starved}, down {down}; {done} done, {scrap} scrapped. Simulated.",
+      "stationNote": "{queue} waiting · OEE {oee}",
+      "location": "{location}: {count} of {capacity}",
+      "order": "Order {order}: {done} of {qty}",
+      "live": "As it runs",
+      "playedAt": "Played back at {time}",
+      "playback": "A moment of the run to show",
+      "editThere": "To change the plant, open this file with Simulation"
+    },
+    "savePhysics": "この設定をファイルに保存",
+    "savePhysicsHint": "物理演算はあなたにだけ有効です。ファイルに保存すると、ファイルを開いたときに有効になります。"
+  },
+  "featureTree": {
+    "datumPlanesLabel": "基準面",
+    "newSketchOnTitle": "{name} に新しいスケッチ",
+    "datumBadge": "基準",
+    "featuresLabel": "フィーチャー",
+    "sketchEditTitle": "{name} — ダブルクリックで編集",
+    "suppressTitle": "抑制",
+    "unsuppressTitle": "抑制を解除",
+    "codeBadge": "コード",
+    "hostCodeLastResult": "Last result",
+    "hostCodeLastResultTitle": "{source} runs on a local host (the desktop app, or commandagi daemon). This page has none, so it shows the last result the folder holds: it was not run with the values shown here.",
+    "moveUpTitle": "上へ移動",
+    "moveDownTitle": "下へ移動",
+    "deleteFeatureTitle": "削除",
+    "dynamicsLabel": "動的挙動",
+    "toggleFamilyTitle": "{enabled, select, true {{family} のファミリーを無効化} other {{family} のファミリーを有効化}}",
+    "armaturesLabel": "アーマチュア",
+    "armatureTitle": "{name} — {count, plural, one {# 本のボーン} other {# 本のボーン}}",
+    "boneTitle": "ボーン {name}",
+    "deleteArmatureTitle": "アーマチュアを削除",
+    "annotationsLabel": "注釈",
+    "showAnnotationTitle": "表示",
+    "hideAnnotationTitle": "非表示",
+    "deleteAnnotationTitle": "削除",
+    "moveUpPinnedTitle": "このスケッチが固定されているフィーチャーより上には移動できません",
+    "deleteFeaturePinnedTitle": "削除 — これに固定された {count} 個のスケッチは参照先を失います",
+    "curveStartPlane": "{name} の始点平面"
+  },
+  "threeDTimeline": {
+    "defaultBodyName": "物体 {number}",
+    "channels": {
+      "px": "位置 X",
+      "py": "位置 Y",
+      "pz": "位置 Z",
+      "rx": "回転 X",
+      "ry": "回転 Y",
+      "rz": "回転 Z",
+      "scale": "スケール",
+      "value": "値"
+    },
+    "keyBody": "物体をキー登録",
+    "keyBodyTooltip": "再生ヘッドの位置に、選択した物体のキーフレームを追加します",
+    "selectBodyFirst": "先にオブジェクトモードで物体を選択してください",
+    "track": "トラック",
+    "bodyTransform": "物体の変形",
+    "allBodiesAdded": "すべての物体を追加済みです",
+    "parameter": "パラメーター",
+    "allParametersAdded": "すべてのパラメーターを追加済みです",
+    "noParameters": "パラメーターがありません",
+    "bone": "ボーン",
+    "allBonesAdded": "すべてのボーンを追加済みです",
+    "emptySubmenu": "まだ何もありません。",
+    "previewRefused": "{time} 秒でプレビューを拒否しました",
+    "previewRefusedDetail": "{reason} 再生ヘッドが正しくサンプリングできる時間に達するまで、モデルは作成された設計を表示します。"
+  },
+  "viewCube": {
+    "stageTitle": "ドラッグで軌道回転 · 面をクリックで合わせる",
+    "viewsButton": "ビュー",
+    "viewNames": {
+      "top": "上面",
+      "bottom": "底面",
+      "front": "正面",
+      "back": "背面",
+      "left": "左側面",
+      "right": "右側面",
+      "iso": "等角投影"
+    },
+    "fit": "全体表示",
+    "fitSelection": "選択を表示",
+    "saveView": "現在のビューを保存…",
+    "viewName": "ビュー {number}",
+    "applyViewTitle": "ビューを適用",
+    "deleteViewTitle": "ビューを削除",
+    "exploded": "分解",
+    "animate": "アニメーション",
+    "animateTitle": "分解ビューをアニメーション表示",
+    "stopTitle": "分解アニメーションを停止"
+  },
+  "rigPanel": {
+    "title": "リグ · スケルタルアニメーション",
+    "noArmatureHint": "アーマチュアは、バインドされたメッシュを変形させるボーンの階層です（線形ブレンドスキニング）。選択したメッシュを 1 クリックで自動リグ化するか、下でボーンを 1 本ずつ作成できます。",
+    "autoRigButton": {
+      "label": "✳ 選択したメッシュを自動リグ化",
+      "title": "このメッシュの最も長い軸に沿ってボーンチェーンを作成し、バインドします（自動ウェイト）"
+    },
+    "selectMeshHint": "メッシュの物体を選択すると、1 クリックで自動リグ化できます。",
+    "boneCount": "{count, plural, one {# 本のボーン} other {# 本のボーン}}",
+    "deleteArmatureTitle": "アーマチュアを削除",
+    "newArmatureButton": "新しいアーマチュア",
+    "bonesHeading": "ボーン — {name}",
+    "noBones": "ボーンはまだありません。",
+    "rootOption": "（ルート）",
+    "parentBoneTitle": "親ボーン",
+    "deleteBoneTitle": "ボーンを削除",
+    "addBoneButton": "ボーンを追加",
+    "skinHeading": "スキン",
+    "unbindButton": "選択したメッシュのバインドを解除",
+    "bindButton": {
+      "label": "選択したメッシュをバインド（自動ウェイト）",
+      "enabledTitle": "ボーンの包絡距離で自動バインド",
+      "disabledTitle": "先にメッシュまたはサブディビジョンの物体を選択してください"
+    },
+    "skinnedCount": "{count, plural, one {# 個のメッシュをこのアーマチュアにスキン} other {# 個のメッシュをこのアーマチュアにスキン}}",
+    "poseHeading": "ポーズ",
+    "poseToggle": {
+      "enter": "ポーズモードに入る",
+      "exit": "ポーズモードを終了"
+    },
+    "keyPoseButton": {
+      "label": "ポーズをキー登録",
+      "title": "t={time} 秒の現在のポーズをキーフレームとして登録します"
+    },
+    "resetPoseButton": "ポーズをリセット",
+    "personRigHint": "A person's rig is its joints: pose a bone and each turns only as far as its joint allows. Key pose writes the pose into the file.",
+    "poseHint": "ポーズモードでは、ビューポートでボーンをクリックし、ギズモで回転させます。アニメーションのタイムラインをスクラブし、「ポーズをキー登録」を押してキーフレームを作成します。",
+    "dynamicsHeading": "動的挙動",
+    "ragdollToggle": {
+      "simulate": "シミュレート（ラグドール）",
+      "stop": "ラグドールを停止"
+    },
+    "ragdollHint": "ラグドールは各ボーンを、ボールジョイントで連結された剛体として扱い、実行中の動力学エンジンの下で落下させます。その後、シミュレートされたボーンからメッシュをスキンします。軽量のプレビューです（関節の可動域、アクチュエーター、自己衝突はありません）。"
+  },
+  "optimizePanel": {
+    "title": "最適化",
+    "hint": "パラメーターを調整して、目標（体積、質量、寸法など）を達成します。",
+    "setupButton": "最適化を設定",
+    "objectivesLabel": "目標",
+    "noObjectivesHint": "目標がありません。パーツが達成すべき内容を追加してください。",
+    "objKinds": {
+      "volume": "体積 (mm³)",
+      "mass": "質量 (g)",
+      "bboxX": "外接 X (mm)",
+      "bboxY": "外接 Y (mm)",
+      "bboxZ": "外接 Z (mm)",
+      "surfaceArea": "表面積 (mm²)",
+      "expr": "式"
+    },
+    "exprPlaceholder": "例: volume / bboxZ",
+    "targetValueTitle": "目標値",
+    "weightTitle": "重み",
+    "removeTitle": "削除",
+    "addObjectiveButton": "+ 目標",
+    "parametersLabel": "パラメーター",
+    "noParamsHint": "調整可能なパラメーターがありません。調整するフィーチャーの項目を選んでください。",
+    "featurePlaceholder": "フィーチャー…",
+    "fieldPlaceholder": "項目…",
+    "minPlaceholder": "最小",
+    "maxPlaceholder": "最大",
+    "addParameterButton": "+ パラメーター",
+    "autoLabel": "自動",
+    "autoTitle": "入力フィーチャーが変わるたびに再最適化します",
+    "runButton": "今すぐ最適化",
+    "resultLabel": "結果",
+    "resultConverged": "収束 ✓",
+    "resultEvals": "{count, plural, one {# 回の評価} other {# 回の評価}}",
+    "runningButton": "最適化中…",
+    "cancelButton": "キャンセル"
+  },
+  "viewBar": {
+    "grid": "グリッド",
+    "edges": "エッジ",
+    "orthographic": "Orthographic",
+    "shading": "Shading",
+    "field": "Field",
+    "falloff": "Falloff",
+    "legend": "Scale",
+    "background": "Background",
+    "sectionPlane": "Plane",
+    "sectionPosition": "Offset {value} mm",
+    "shadeModeTitle": "面のシェーディングモード",
+    "shadeModes": {
+      "material": {
+        "label": "マテリアル",
+        "hint": "物理ベースのマテリアルシェーディング"
+      },
+      "flat": {
+        "label": "フラット",
+        "hint": "つや消しの面単位のシェーディング（反射なし）"
+      },
+      "wireframe": {
+        "label": "ワイヤー",
+        "hint": "ワイヤーフレームのみ"
+      },
+      "field": {
+        "label": "場",
+        "hint": "解析的な熱・EMI 場で面に色を付けます"
+      },
+      "density": {
+        "label": "密度",
+        "hint": "各物体をマテリアルの密度で着色します"
+      }
+    },
+    "fieldTitle": "解析的な場（可視化であり、FEA の解析ではありません）",
+    "fieldKinds": {
+      "thermalRadial": "熱（放射状）",
+      "emiPoint": "EMI（点源）",
+      "gradientZ": "勾配 Z",
+      "gradientX": "勾配 X",
+      "gradientY": "勾配 Y"
+    },
+    "falloffTitle": "減衰 {value}mm",
+    "legendTitle": "低温 → 高温（紫 → 赤）",
+    "sourceFromFace": "面から発生源を設定",
+    "sourceFromFaceTitle": "選択した面の中心を場の発生源に設定します",
+    "centerReset": "中心 ✕",
+    "centerResetTitle": "場の発生源をモデルの中心にリセットします",
+    "orthoTitle": "平行投影 / 透視投影",
+    "backgroundTitle": "シーンの背景",
+    "bgPresets": {
+      "none": "なし",
+      "studio": "スタジオ",
+      "natural": "自然",
+      "home": "住宅",
+      "store": "店舗",
+      "warehouse": "倉庫",
+      "factory": "工場",
+      "space": "宇宙",
+      "grid": "グリッド"
+    },
+    "customImage": "カスタム画像",
+    "uploadImage": "画像をアップロード…",
+    "gizmos": {
+      "translate": "移動",
+      "rotate": "回転",
+      "scale": "拡大縮小"
+    },
+    "gizmoTitle": "ギズモ: {label}",
+    "snap": "スナップ",
+    "snapTitle": "ギズモを {size}mm / 15° のグリッドにスナップ（Alt+ドラッグ = コピー）",
+    "curveSnapTitle": "曲線のハンドルを {size} mm のグリッドにスナップ",
+    "sectionTitle": "断面ビュー",
+    "section": "断面",
+    "facePlaneClear": "面の平面 ✕",
+    "facePlaneClearTitle": "面を断面の平面として使用（クリア）",
+    "fromFace": "面から",
+    "fromFaceTitle": "選択した面で断面を作成",
+    "flip": "反転",
+    "flipTitle": "側を反転",
+    "sketches": "スケッチ",
+    "sketchesTitle": "モデルの上にスケッチを表示"
+  },
+  "threeDScene": {
+    "loading": "3D を読み込み中…",
+    "unresolvedLinkedModels": "{count, plural, one {# 個のリンクされたモデルが未解決} other {# 個のリンクされたモデルが未解決}}"
+  },
+  "checksPanel": {
+    "title": "チェック",
+    "declaredNone": "この設計はチェックを宣言していません。そのコード内の <check> 要素が、合格すべき条件を示します。チェックは、編集のたびに実行されます。",
+    "addInterference": "干渉チェックを追加",
+    "noService": "ここから 3D 設計サービスに接続できないため、チェックは実行されませんでした",
+    "running": "チェック中…",
+    "notRun": "チェックは実行されませんでした: {reason}",
+    "show": "ビューに表示",
+    "hide": "ビューで非表示",
+    "summary": "エラー: {errors}、警告: {warnings}、承認または許可済み: {accepted}",
+    "rollupCost": "{quantity} 個での単価: {total}",
+    "rollupUnpriced": "{count, plural, one {# 個のパーツ} other {# 個のパーツ}}に価格がありません",
+    "rollupLead": "最長のリードタイム: {days} 日（{line}）",
+    "rollupLeadUnknown": "リードタイムは不明です",
+    "rollupPending": "{count, plural, one {# 個の設計} other {# 個の設計}}が名指ししている項目は、commandagi check で価格が決まります",
+    "status": {
+      "passed": "合格",
+      "warned": "警告あり",
+      "failed": "不合格",
+      "skipped": "未実行"
+    },
+    "severity": {
+      "error": "エラー",
+      "warning": "警告",
+      "info": "注記"
+    },
+    "acceptRefused": "承認 {id} は拒否されました: {reason}",
+    "acceptedBy": "{id} により承認済み",
+    "permittedBy": "{id} により許可済み",
+    "at": "{world} の、その座標系 {local} において",
+    "accept": "承認…",
+    "reason": "これが意図した正しい状態である理由",
+    "acceptConfirm": "承認",
+    "cancel": "キャンセル",
+    "passed": "宣言されたすべてのチェックに合格しました。",
+    "addToleranceCheck": "公差チェックを追加",
+    "addCheck": "チェックを追加",
+    "kinds": {
+      "tolerances": "すべての公差と座標の読み取り",
+      "fit": "はめあい（穴と軸）",
+      "stackup": "寸法の積み上げ（寸法の連鎖）",
+      "interference": "干渉",
+      "clearance": "すきま",
+      "holes": "空の穴",
+      "fasteners": "締結具",
+      "edges": "鋭いエッジ",
+      "symmetry": "対称性",
+      "printability": "造形性",
+      "mill": "フライス加工",
+      "sourcing": "調達",
+      "process": "製造方法",
+      "assembly": "組立て",
+      "inspection": "検査",
+      "compliance": "コンプライアンス",
+      "shipping": "出荷",
+      "lifecycle": "ライフサイクル",
+      "chemicals": "工程用薬品",
+      "cost": "コスト"
+    },
+    "hole": "穴",
+    "shaft": "軸",
+    "intent": "意図したはめあい",
+    "intents": {
+      "clearance": "すきま",
+      "transition": "中間",
+      "interference": "締まり"
+    },
+    "chain": "連鎖",
+    "chainTitle": "+depth -width -0.5*bore などの項。各項は文書の寸法です: {sizes}",
+    "limitMin": "以上 (mm)",
+    "limitMax": "以下 (mm)",
+    "method": "判定方法",
+    "methods": {
+      "worstCase": "最悪ケース",
+      "rss": "RSS",
+      "monteCarlo": "モンテカルロ"
+    },
+    "fitResult": "{fit} {kind} のはめあい: すきま {min} ～ {max} mm（意図: {intent}）",
+    "stackNominal": "公称値での閉じ寸法: {nominal} mm",
+    "stackWorstCase": "最悪ケース: {min} ～ {max} mm",
+    "stackRss": "RSS: {min} ～ {max} mm",
+    "stackMonteCarlo": "モンテカルロ（{samples} 個のサンプル、±3σ）: {min} ～ {max} mm。限界値の外側は {outside} %",
+    "contributor": "寸法",
+    "sensitivity": "感度",
+    "size": "公称値と公差",
+    "worstShare": "最悪ケースに対する割合",
+    "rssShare": "RSS に対する割合",
+    "kind": "チェックの種類",
+    "removeCheck": "チェック {id} を削除",
+    "declared": {
+      "params": {
+        "minVolume": "最小の共有体積 (mm³)",
+        "min": "最小のすき間",
+        "maxRadius": "最大の穴の半径",
+        "angle": "鋭角とみなす角度（度）",
+        "breakWidth": "これより細い部分を切断",
+        "plane": "対称面",
+        "tolerance": "公差",
+        "severity": "重大度",
+        "bodies": "物体"
+      },
+      "options": {
+        "device": "デバイスの定義",
+        "tools": "工具の直径"
+      },
+      "values": {
+        "severity": {
+          "error": "エラー",
+          "warning": "警告"
+        },
+        "plane": {
+          "yz": "YZ",
+          "xz": "XZ",
+          "xy": "XY"
+        }
+      }
+    },
+    "addDeclaredCheck": "チェックを追加"
+  },
+  "changesPanel": {
+    "title": "変更点",
+    "noHost": "このファイルのドライブには、バージョンを比較するホストがありません。このコンピューターのフォルダからファイルを開いてください。",
+    "since": "ファイルの最後のコミットである {version} 以降に、編集が何をしたかを示します。",
+    "comparing": "2 つのバージョンを比較しています…",
+    "notCompared": "比較していません: {reason}",
+    "same": "最後のコミット以降、変更はありません。",
+    "massDelta": "質量 {delta} g",
+    "facesMoved": "{count, plural, one {# 個の面が移動} other {# 個の面が移動}}",
+    "costDelta": "コスト {delta} {currency}",
+    "parameter": "パラメーター {name}: {from} → {to} {unit}",
+    "featureAdded": "フィーチャー {name}（{type}）を追加",
+    "featureRemoved": "フィーチャー {name}（{type}）を削除しました",
+    "bodyAdded": "ボディ {name} を追加しました：{volume} mm³",
+    "bodyRemoved": "ボディ {name} を削除しました：{volume} mm³",
+    "mass": "質量 {from} → {to} g（{delta} g）",
+    "volume": "体積 {from} → {to} mm³（{delta}）",
+    "size": "サイズ {from} → {to} mm",
+    "faces": "面：移動 {moved}、再形成 {reshaped}、追加 {added}、削除 {removed}",
+    "faceMoved": "面 {index} を法線方向に {offset} mm 移動しました",
+    "faceTurned": "{feature} の面 {index} が {angle}° 回転しました",
+    "legend": "ビュー内：移動した面は青、再形成した面は青緑、回転した面は紫、追加した面は緑です。赤い点は面が削除された位置です。"
+  },
+  "measurePanel": {
+    "title": "測定",
+    "kernelNotReady": "カーネルの準備ができていません。",
+    "notExact": "この変更の構築が終わると測定値が表示されます。",
+    "modelSectionTitle": "モデル",
+    "rows": {
+      "bodies": "ボディ",
+      "totalVolume": "総体積",
+      "totalArea": "総面積",
+      "totalMass": "総質量",
+      "centerOfMass": "重心",
+      "volume": "体積",
+      "material": "材料",
+      "mass": "質量",
+      "surfaceArea": "表面積",
+      "boundingBox": "バウンディングボックス",
+      "bboxDiagonal": "BBox 対角線",
+      "bboxMin": "BBox 最小",
+      "bboxMax": "BBox 最大",
+      "distance": "距離",
+      "angle": "角度",
+      "minClearance": "最小クリアランス",
+      "faceAngle": "面の角度"
+    },
+    "hints": {
+      "measureHint": "選択したボディの質量特性です。距離と角度を測るには、面またはエッジを 2 つ選んでください。",
+      "selectBody": "ボディを選択すると、その質量特性が表示されます。",
+      "oneEntitySelected": "1 つ選択中です。もう 1 つ選んでください。",
+      "noEntitiesSelected": "面またはエッジが選択されていません。",
+      "noInterference": "干渉は検出されませんでした。"
+    },
+    "interference": {
+      "sectionTitle": "干渉",
+      "checkButton": "干渉を確認（{count, plural, one {# 個のボディ} other {# 個のボディ}}）",
+      "bodyFallback": "ボディ {number}"
+    }
+  },
+  "materialsPanel": {
+    "title": "材料",
+    "noBodiesHint": "ボディはまだありません。",
+    "defaultBodyName": "ボディ {number}",
+    "fields": {
+      "body": "ボディ",
+      "color": "色",
+      "metalness": "金属度",
+      "roughness": "粗さ",
+      "envIntensity": "環境光の強さ"
+    },
+    "presets": {
+      "aluminum": "アルミニウム",
+      "steel": "鋼",
+      "plastic": "プラスチック",
+      "brass": "真鍮",
+      "copper": "銅",
+      "chrome": "クロム",
+      "rubber": "ゴム",
+      "custom": "カスタム"
+    },
+    "electrical": {
+      "title": "電気",
+      "conductivity": "導電率",
+      "thickness": "仕上がり厚さ",
+      "dielectric": "比誘電率 εr",
+      "hint": "導体で宣言します。既定値は設定しません。"
+    }
+  },
+  "placementEditor": {
+    "title": "配置",
+    "placedTitle": "{file} 内の移動",
+    "posLabel": "位置",
+    "rotLabel": "回転°",
+    "scaleLabel": "スケール",
+    "resetTitle": "配置をリセット",
+    "resetButton": "リセット"
+  },
+  "importModal": {
+    "title": "インポート",
+    "unsupported": {
+      "cantImport": "<strong>.{ext}</strong> は直接インポートできません。",
+      "defaultMessage": "このファイルには、3D アプリが読み取れるジオメトリが含まれていませんでした。STEP、OBJ、または自己完結型の GLB として書き出してから、もう一度お試しください。"
+    },
+    "sections": {
+      "file": "ファイル",
+      "name": "名前",
+      "importAs": "インポート形式"
+    },
+    "brepHint": "正確な B-rep · {format}：ソリッドとしてインポートします。",
+    "meshHint": "メッシュ · {verts} 頂点 · {tris} 三角形 · {size} mm",
+    "meshBody": {
+      "label": "メッシュボディ",
+      "hint": "三角形の面です。ペイント、スカルプト、書き出しができます。"
+    },
+    "pointCloud": {
+      "label": "{recommended, select, true {点群（推奨）} other {点群}}",
+      "hint": "頂点だけです。元のデータには {pointsCandidate, select, true {面がありません} other {面がありますが、削除できます}}。"
+    },
+    "defaultBrepName": "{format} をインポート",
+    "defaultPointCloudName": "点群",
+    "defaultMeshName": "インポートしたメッシュ",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "importButton": "インポート",
+    "nativeHint": "編集可能なネイティブグラフ · {count} 個のソースおよびモディファイアノード。"
+  },
+  "threeDSummary": {
+    "readError": "パーツを読み取れませんでした",
+    "loadingLabel": "パーツを読み込み中…",
+    "featureCount": "{count, plural, one {# 個のフィーチャー} other {# 個のフィーチャー}}",
+    "timelineLabel": "タイムライン",
+    "noFeaturesLabel": "フィーチャーはありません。",
+    "suppressedBadge": "抑制",
+    "errorBadge": "エラー",
+    "parametersLabel": "パラメータ",
+    "featureTypes": {
+      "sketch": "スケッチ",
+      "extrude": "押し出し",
+      "revolve": "回転",
+      "sweep": "スイープ",
+      "loft": "ロフト",
+      "fillet": "フィレット",
+      "chamfer": "面取り",
+      "shell": "シェル",
+      "hole": "穴",
+      "pattern": "パターン",
+      "mirror": "ミラー",
+      "boolean": "ブーリアン",
+      "draft": "抜き勾配"
+    }
+  },
+  "rightPanel": {
+    "launchSection": {
+      "title": "シミュレーション",
+      "launchButton": "シミュレーションを起動…",
+      "secondsLabel": "Seconds to simulate",
+      "commandsLabel": "Commands (one JSON object per line)",
+      "commandsPlaceholder": "For example {example}",
+      "commandProblems": "Commands not read: {problems}"
+    },
+    "replaySection": {
+      "title": "Replay a run",
+      "runLabel": "Run of this design",
+      "pickRun": "Pick a run to replay",
+      "noRuns": "No run of this design yet",
+      "refresh": "List the runs again",
+      "clear": "Stop the replay",
+      "frameLabel": "Frame of the run",
+      "frameAt": "Frame {frame} of {frames} · {seconds} s",
+      "unmapped": "{count} bodies of the run are not in this design: {ids}",
+      "missing": "{count} bodies have no mesh here: {ids}",
+      "jointsRefused": "The jointed bodies stand where their own frames put them: {reason}",
+      "jointAtRad": "Joint {joint}: {value} rad",
+      "jointAtMm": "Joint {joint}: {value} mm",
+      "noFrames": "This run recorded no simulation frames.",
+      "flightsHere": "Flights in this place",
+      "scenesHere": "Runs of the scenes placed here",
+      "worldRuns": "Runs of the world this models"
+    },
+    "trackReplaySection": {
+      "title": "Replay recorded tracks",
+      "recordingLabel": "Recorded track stream",
+      "pickRecording": "Pick a recording to replay",
+      "noRecordings": "No recorded track stream beside this document",
+      "recordingRow": "{name} · {kind}, {tracks} tracks",
+      "kinds": {
+        "aircraft": "Aircraft",
+        "vessel": "Vessels",
+        "satellite": "Satellites",
+        "vehicle": "Ground vehicles"
+      },
+      "refresh": "List the recordings again",
+      "clear": "Return the tracks to real time",
+      "at": "Drawn at {time}",
+      "span": "Recorded {start} to {end}",
+      "timeBar": "The time bar scrubs, plays and pauses this replay.",
+      "noTimeBar": "This page has no time bar: the replay stays at the instant it was given."
+    },
+    "rideSection": {
+      "title": "Ride",
+      "subjectLabel": "What the camera rides",
+      "pickSubject": "Pick a track or a unit to ride",
+      "noSubjects": "Nothing to ride is drawn here yet",
+      "row": "{name} · {timing}",
+      "kinds": {
+        "aircraft": "Aircraft",
+        "vessel": "Vessels",
+        "satellite": "Satellites",
+        "vehicle": "Ground vehicles",
+        "body": "Units and bodies of this document"
+      },
+      "timings": {
+        "live": "Live",
+        "recorded": "Recorded",
+        "simulated": "Simulated",
+        "document": "in this document"
+      },
+      "viewLabel": "How the camera rides it",
+      "views": {
+        "chase": "Chase: behind and above it",
+        "cockpit": "Cockpit: at it, looking where it points",
+        "orbit": "Orbit: circling it (drag to move round it)"
+      },
+      "ride": "Ride it",
+      "stop": "Stop riding",
+      "refresh": "List what is drawn again",
+      "now": "Riding {target} · {view}"
+    }
+  },
+  "scenePanel": {
+    "sectionTitle": "シーン",
+    "createDrawingButton": "図面を作成",
+    "exportSceneButton": "シーンを書き出す",
+    "noBodiesHint": "ボディはまだありません。"
+  },
+  "backdropPanel": {
+    "title": "背景",
+    "hint": "モデルを囲む3Dシーンです。カメラと一緒に回ります。反射は変わりません。",
+    "presets": {
+      "none": "なし",
+      "studio": "スタジオ",
+      "natural": "自然",
+      "home": "住宅",
+      "store": "店舗",
+      "warehouse": "倉庫",
+      "factory": "工場",
+      "space": "宇宙",
+      "grid": "グリッド"
+    }
+  },
+  "modeBanner": {
+    "cancelTitle": "キャンセル（Esc）",
+    "done": "完了"
+  },
+  "sketchPlanePrompt": {
+    "title": "平面または面を選択"
+  },
+  "layers": {
+    "label": "ボディ",
+    "groups": "グループ",
+    "grid": "グリッド",
+    "edges": "エッジ",
+    "section": "断面",
+    "sectionHint": "ビューポートでドラッグする平面でシーンを切断します。"
+  },
+  "sketchPinPrompt": {
+    "title": "固定先のモデルをクリック",
+    "kindLabel": "固定先の種類",
+    "anchorLabel": "固定する位置",
+    "cancel": "固定をキャンセル",
+    "kinds": {
+      "vertex": {
+        "label": "頂点",
+        "hint": "モデルの角に固定します"
+      },
+      "edge": {
+        "label": "エッジ",
+        "hint": "エッジの平坦化された範囲上の点に固定します"
+      },
+      "face": {
+        "label": "面",
+        "hint": "面の平坦化された範囲上の点に固定します"
+      },
+      "body": {
+        "label": "ボディ",
+        "hint": "ソリッド全体の平坦化された範囲上の点に固定します"
+      }
+    },
+    "anchors": {
+      "vertex": "頂点",
+      "centroid": "重心",
+      "center": "中心",
+      "minU": "左端",
+      "maxU": "右端",
+      "minV": "下端",
+      "maxV": "上端",
+      "minU_minV": "左下",
+      "maxU_minV": "右下",
+      "minU_maxV": "左上",
+      "maxU_maxV": "右上"
+    }
+  },
+  "derivedOverlayPanel": {
+    "title": "派生オーバーレイ",
+    "empty": "この設計からは、まだ何も派生していません。",
+    "stale": "最新ではありません",
+    "marks": "{count} 件のマーク",
+    "neverSaved": "派生オーバーレイは設計から計算され、設計と一緒に保存されることはありません。このドキュメントを開き直しても、再計算されるまでオーバーレイは表示されません。",
+    "trust": {
+      "trusted": "信頼済み",
+      "degraded": "低下",
+      "unreliable": "信頼できない"
+    },
+    "moved": {
+      "added": "フィーチャーが追加されました",
+      "removed": "フィーチャーが削除されました",
+      "changed": "フィーチャーが変更されました",
+      "planes": "基準面が移動しました",
+      "parameters": "バインドされたパラメータが変更されました",
+      "document": "環境、ダイナミクス、またはボディの設定が変更されました"
+    },
+    "dismiss": "閉じる"
+  },
+  "sceneConstraints": {
+    "title": "シーンの拘束",
+    "scope": "編集されたメッシュの頂点、エッジ、三角形、スケッチエンティティ、基準、またはルート全体の平面アンカーを拘束します。ソースとターゲットを選び、ソルバーが変更してよい座標を選択します。生成された B-rep の識別子とリンクされたパーツのジオメトリは対象外です。ソルブは取り消し可能な編集を 1 回適用します。保存すると永続化されます。",
+    "invalid": "シーンの参照が無効です",
+    "unsatisfied": "すべての関係を満たせませんでした。ソースは保持されました。",
+    "refused": "ソルバーがこのソースを拒否しました。編集は適用されませんでした。",
+    "failed": "シーンのソルブに失敗しました",
+    "targetA": "ターゲット A",
+    "targetB": "ターゲット B",
+    "relation": "関係",
+    "value": "距離（mm）または角度（度）",
+    "tolerance": "絶対許容差",
+    "addRelation": "関係を追加",
+    "variables": "ソルバーが変更してよい座標",
+    "feature": "ソースフィーチャー",
+    "field": "座標",
+    "selectFeature": "ソースを選択",
+    "selectField": "座標を選択",
+    "minimum": "最小",
+    "maximum": "最大",
+    "addVariable": "座標を追加",
+    "remove": "削除",
+    "residual": "現在の絶対残差",
+    "solve": "シーンをソルブ",
+    "solving": "ソルブ中…",
+    "cancel": "キャンセル",
+    "unavailable": "シーンのソルブには、クラウドに保存されたネイティブドキュメントと利用可能な 3D コンピュートサービスが必要です。",
+    "selectTarget": "ターゲットを選択",
+    "relations": {
+      "distance": "距離",
+      "coincident": "一致",
+      "parallel": "平行（同じ向き）",
+      "perpendicular": "垂直",
+      "angle": "角度",
+      "pointOnPlane": "平面上の点"
+    },
+    "targets": {
+      "vertex": "ソース頂点",
+      "edge": "ソースエッジ",
+      "face": "ソース三角形",
+      "point": "スケッチの点",
+      "line": "スケッチの線",
+      "plane": "基準",
+      "midpoint": "ルート全体の中点",
+      "edgeLeft": "ルート全体の左エッジ",
+      "edgeRight": "ルート全体の右エッジ"
+    }
+  },
+  "sketchView2D": {
+    "title": "{name} · 2D",
+    "fit": "ビューに合わせる",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "export": "スケッチを書き出す",
+    "close": "2D ビューを閉じる",
+    "canvasLabel": "スケッチの図面、{segments, plural, one {# 本のセグメント} other {# 本のセグメント}}",
+    "empty": "このスケッチには、まだ何も描かれていません。",
+    "dropped": "{count, plural, one {# 件の項目は描画されていません} other {# 件の項目は描画されていません}}"
+  },
+  "operations": {
+    "extrude": {
+      "label": "押し出し",
+      "description": "スケッチの領域を押し出して、ソリッドにします。",
+      "params": {
+        "profile": "プロファイル",
+        "distance": "距離",
+        "symmetric": "対称",
+        "reverse": "反転",
+        "distance2": "距離 2",
+        "draftAngle": "抜き角度",
+        "through": "全貫通",
+        "upToFace": "面まで",
+        "operation": "操作",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "revolve": {
+      "label": "回転",
+      "description": "スケッチの領域を軸の周りに回転させて、ソリッドにします。",
+      "params": {
+        "profile": "プロファイル",
+        "axis": "軸",
+        "angle": "角度",
+        "reverse": "反転",
+        "operation": "操作",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "sweep": {
+      "label": "スイープ",
+      "description": "プロファイルのスケッチを、経路のスケッチまたは空間曲線に沿って掃引します。",
+      "params": {
+        "profile": "プロファイル",
+        "path": "経路",
+        "frame": "フレーム",
+        "up": "上方向",
+        "guide": "ガイド曲線",
+        "twist": "ねじれ",
+        "operation": "操作",
+        "surface": "Surface (no inside)"
+      },
+      "values": {
+        "frame": {
+          "minimal": "最小",
+          "frenet": "フレネ",
+          "up": "上方向固定",
+          "guide": "ガイド曲線"
+        }
+      }
+    },
+    "curve": {
+      "label": "曲線",
+      "description": "スイープがたどる空間曲線: 点を通るスプライン、曲げのあるポリライン、またはらせん。",
+      "params": {
+        "kind": "種類",
+        "points": "点",
+        "startTangent": "始点の接線",
+        "endTangent": "終点の接線",
+        "tangents": "内側の接線",
+        "tangentScale": "接線の倍率",
+        "closed": "閉じる",
+        "bendRadius": "曲げ半径",
+        "origin": "原点",
+        "axis": "軸",
+        "radius": "半径",
+        "pitch": "ピッチ",
+        "turns": "巻き数",
+        "rightHanded": "右巻き",
+        "start": "開始方向",
+        "xAxis": "始点平面の x 軸"
+      },
+      "values": {
+        "kind": {
+          "spline": "スプライン",
+          "polyline": "ポリライン",
+          "helix": "らせん"
+        }
+      },
+      "items": {
+        "tangents": {
+          "at": "点",
+          "direction": "方向"
+        }
+      }
+    },
+    "rod": {
+      "label": "ロッド",
+      "description": "電線、リード、糸、髪、フラットケーブル: 断面と材料をもつ弾性ロッド。両端はポートかボディに保持され、ロッドファミリーがシミュレーションする。",
+      "params": {
+        "points": "点",
+        "strands": "ストランド",
+        "material": "材料",
+        "section": "断面",
+        "from": "始点",
+        "to": "終点",
+        "length": "長さ",
+        "slack": "たるみ",
+        "up": "幅の方向",
+        "segment": "節点間隔",
+        "file": "ストランドファイル",
+        "pins": "固定点",
+        "guides": "ガイドストランド"
+      },
+      "items": {
+        "from": {
+          "port": "ポート",
+          "body": "ボディ",
+          "hold": "保持"
+        },
+        "to": {
+          "port": "ポート",
+          "body": "ボディ",
+          "hold": "保持"
+        },
+        "pins": {
+          "strand": "ストランド",
+          "along": "沿って",
+          "at": "位置"
+        }
+      }
+    },
+    "loft": {
+      "label": "ロフト",
+      "description": "2 つ以上のスケッチ断面を通るソリッドを作成します。",
+      "params": {
+        "profiles": "プロファイル",
+        "ruled": "直線",
+        "closed": "閉じる",
+        "operation": "操作",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "fillet": {
+      "label": "フィレット",
+      "description": "選択したエッジを丸めます。",
+      "params": {
+        "edges": "エッジ",
+        "radius": "半径",
+        "radius2": "終端の半径"
+      }
+    },
+    "chamfer": {
+      "label": "面取り",
+      "description": "選択したエッジを面取りします。",
+      "params": {
+        "edges": "エッジ",
+        "distance": "距離",
+        "distance2": "距離 2"
+      }
+    },
+    "shell": {
+      "label": "シェル",
+      "description": "ボディの内側を空洞にし、選択した面を開きます。",
+      "params": {
+        "faces": "面",
+        "thickness": "厚さ",
+        "outward": "外側"
+      }
+    },
+    "box": {
+      "label": "直方体",
+      "description": "直方体を追加します。",
+      "params": {
+        "center": "中心",
+        "size": "サイズ",
+        "operation": "操作"
+      }
+    },
+    "import": {
+      "label": "インポート",
+      "description": "STEP または IGES のソリッドをパーツに埋め込みます。"
+    },
+    "externalPart": {
+      "label": "リンクパーツ",
+      "description": "別のファイルのパーツをリンクして、このパーツに配置します。そのファイルを編集すると、ここにも反映されます。"
+    },
+    "cylinder": {
+      "label": "円柱",
+      "description": "円柱を追加します。",
+      "params": {
+        "center": "中心",
+        "axis": "軸",
+        "radius": "半径",
+        "height": "高さ",
+        "operation": "操作"
+      }
+    },
+    "sphere": {
+      "label": "球",
+      "description": "球を追加します。",
+      "params": {
+        "center": "中心",
+        "radius": "半径",
+        "operation": "操作"
+      }
+    },
+    "cone": {
+      "label": "円錐",
+      "description": "円錐または円錐台を追加します。",
+      "params": {
+        "center": "中心",
+        "axis": "軸",
+        "radius1": "底面の半径",
+        "radius2": "終端の半径",
+        "height": "高さ",
+        "operation": "操作"
+      }
+    },
+    "makeHuman": {
+      "label": "人体",
+      "description": "マクロスライダーで形を決めた MakeHuman の人体を追加します。",
+      "params": {
+        "gender": "性別",
+        "age": "年齢",
+        "muscle": "筋肉量",
+        "weight": "体重",
+        "height": "身長",
+        "proportions": "体型",
+        "cupsize": "カップサイズ",
+        "firmness": "硬さ",
+        "african": "アフリカ系",
+        "asian": "アジア系",
+        "caucasian": "コーカソイド系",
+        "subdivision": "細分化"
+      }
+    },
+    "linearPattern": {
+      "label": "直線パターン",
+      "description": "フィーチャーのボディを 1 つまたは 2 つの方向にコピーします。",
+      "params": {
+        "seedFeature": "フィーチャー",
+        "direction": "方向",
+        "spacing": "間隔",
+        "count": "個数",
+        "direction2": "方向 2",
+        "spacing2": "間隔 2",
+        "count2": "個数 2",
+        "operation": "Operation"
+      }
+    },
+    "circularPattern": {
+      "label": "円形パターン",
+      "description": "フィーチャーのボディを軸の周りにコピーします。",
+      "params": {
+        "seedFeature": "フィーチャー",
+        "axis": "軸",
+        "count": "個数",
+        "angle": "角度",
+        "operation": "Operation"
+      }
+    },
+    "pathPattern": {
+      "label": "経路パターン",
+      "description": "フィーチャーのボディを、スケッチの経路に沿ってコピーします。",
+      "params": {
+        "seedFeature": "フィーチャー",
+        "path": "経路",
+        "count": "個数",
+        "alignToPath": "経路に揃える",
+        "operation": "Operation"
+      }
+    },
+    "mirror": {
+      "label": "ミラー",
+      "description": "フィーチャーのボディ、またはすべてのボディを平面で反転します。",
+      "params": {
+        "seedFeature": "フィーチャー",
+        "plane": "平面",
+        "keepOriginal": "元を残す"
+      }
+    },
+    "datumPlane": {
+      "label": "基準面",
+      "description": "別の平面からオフセットした平面を追加します。",
+      "params": {
+        "base": "基準",
+        "offset": "オフセット",
+        "angle": "角度",
+        "method": "Placed by",
+        "base2": "Second plane",
+        "edge": "Edge",
+        "edge2": "Second edge",
+        "axis": "Axis",
+        "point": "Point",
+        "point2": "Second point",
+        "point3": "Third point",
+        "face": "Face",
+        "along": "Along the edge"
+      }
+    },
+    "draft": {
+      "label": "抜き勾配",
+      "description": "選択した面にテーパーを付けます。",
+      "params": {
+        "faces": "面",
+        "angle": "角度",
+        "pullDirection": "抜き方向"
+      }
+    },
+    "hole": {
+      "label": "穴",
+      "description": "選択した面に穴を開けます。",
+      "params": {
+        "face": "面",
+        "positions": "位置",
+        "sketch": "位置のスケッチ",
+        "diameter": "直径",
+        "through": "全貫通",
+        "depth": "深さ",
+        "style": "形状",
+        "headDiameter": "座ぐり直径",
+        "headDepth": "座ぐり深さ",
+        "size": "規格サイズ",
+        "tolerance": "公差",
+        "spare": "予備（空欄）",
+        "thread": "ねじ",
+        "threadDepth": "Thread depth",
+        "threadKind": "ねじの種類"
+      },
+      "items": {
+        "tolerance": {
+          "upper": "上の許容差",
+          "lower": "下の許容差",
+          "class": "公差クラス",
+          "basic": "理論的に正確な寸法"
+        }
+      },
+      "values": {
+        "threadKind": {
+          "cosmetic": "Cosmetic",
+          "modeled": "Modelled"
+        }
+      }
+    },
+    "transform": {
+      "label": "フィーチャーを移動",
+      "description": "フィーチャーのボディを移動および回転します。",
+      "params": {
+        "seedFeature": "フィーチャー",
+        "translate": "移動",
+        "rotateAxis": "回転軸",
+        "rotateAngle": "回転角度"
+      }
+    },
+    "sheetMetal": {
+      "label": "Sheet metal rules",
+      "description": "The sheet's thickness, bend radius, K-factor and bend relief, which every sheet-metal feature of the part uses.",
+      "params": {
+        "thickness": "Thickness",
+        "bendRadius": "Bend radius",
+        "kFactor": "K-factor",
+        "relief": "Relief",
+        "reliefWidth": "Relief width",
+        "reliefDepth": "Relief depth",
+        "cornerRelief": "Corner relief",
+        "cornerReliefSize": "Corner relief size",
+        "gaugeTable": "Gauge table",
+        "gauge": "Gauge",
+        "gauges": "Custom gauges"
+      },
+      "items": {
+        "gauges": {
+          "gauge": "Gauge",
+          "thickness": "Thickness",
+          "bendRadius": "Bend radius",
+          "kFactor": "K-factor"
+        }
+      }
+    },
+    "sheetCorner": {
+      "label": "Corner relief",
+      "description": "Sets the relief where two flanges' bends meet at one corner.",
+      "params": {
+        "flanges": "Flanges",
+        "relief": "Relief",
+        "size": "Size"
+      }
+    },
+    "sheetConvert": {
+      "label": "Convert to sheet metal",
+      "description": "Makes a thin-walled part sheet metal: its walls become flanges on the base wall picked.",
+      "params": {
+        "face": "Base face",
+        "bendRadius": "Bend radius"
+      }
+    },
+    "sheetBase": {
+      "label": "Base flange",
+      "description": "Makes a closed sketch profile into a sheet as thick as the rules say.",
+      "params": {
+        "profile": "Profile",
+        "thickness": "Thickness",
+        "reverse": "Reverse"
+      }
+    },
+    "sheetFlange": {
+      "label": "フランジ",
+      "description": "選択したエッジから、板金の壁を折り曲げて立ち上げます。",
+      "params": {
+        "edge": "エッジ",
+        "length": "長さ",
+        "angle": "角度",
+        "thickness": "厚さ",
+        "bendRadius": "曲げ半径",
+        "position": "Bend position",
+        "startOffset": "Start offset",
+        "endOffset": "End offset"
+      }
+    },
+    "sheetHem": {
+      "label": "Hem",
+      "description": "Folds the sheet's edge right back on itself.",
+      "params": {
+        "edge": "Edge",
+        "length": "Length",
+        "gap": "Gap",
+        "thickness": "Thickness"
+      }
+    },
+    "sheetFold": {
+      "label": "Fold",
+      "description": "Bends a flat sheet along a line sketched on it.",
+      "params": {
+        "sketch": "Sketch",
+        "line": "Line",
+        "angle": "Angle",
+        "bendRadius": "Bend radius",
+        "flip": "Flip side",
+        "reverse": "Reverse"
+      }
+    },
+    "sheetForm": {
+      "label": "Bead or louvre",
+      "description": "Presses a bead or a louvre into a flat sheet along a line sketched on it.",
+      "params": {
+        "kind": "Kind",
+        "sketch": "Sketch",
+        "line": "Line",
+        "width": "Width",
+        "depth": "Depth",
+        "thickness": "Thickness",
+        "reverse": "Reverse",
+        "flip": "Flip side"
+      }
+    },
+    "unfold": {
+      "label": "展開図",
+      "description": "板金のフランジを展開して、平らなパターンにします。",
+      "params": {
+        "kFactor": "K 係数",
+        "bends": "Bends"
+      }
+    },
+    "sheetRefold": {
+      "label": "Refold",
+      "description": "Bends again what an unfold flattened, with what was cut across it.",
+      "params": {
+        "unfold": "Unfold"
+      }
+    },
+    "frameMember": {
+      "label": "Frame member",
+      "description": "Sweeps a structural section along the lines of a sketch, one member per line, trimmed where two meet.",
+      "params": {
+        "sketch": "Sketch",
+        "segments": "Lines",
+        "section": "Section",
+        "size": "Size",
+        "corner": "Corners",
+        "rotate": "Rotate",
+        "joint": "Joints"
+      }
+    },
+    "endCap": {
+      "label": "End cap",
+      "description": "Closes the open end of a frame member with a plate.",
+      "params": {
+        "face": "End face",
+        "thickness": "Thickness",
+        "inside": "Inside the tube",
+        "member": "Member",
+        "segment": "Line",
+        "end": "End"
+      },
+      "values": {
+        "end": {
+          "start": "Start",
+          "end": "End",
+          "both": "Both"
+        }
+      }
+    },
+    "wrapText": {
+      "label": "ラップ",
+      "description": "2D テンプレートを円筒面に巻き付け、盛り上げるか切り込みます。",
+      "params": {
+        "depth": "深さ",
+        "mode": "モード"
+      },
+      "values": {
+        "mode": {
+          "emboss": "エンボス",
+          "engrave": "彫り込み"
+        }
+      }
+    },
+    "deleteFace": {
+      "label": "面を削除",
+      "description": "選択した面を取り除き、ボディを修復します。",
+      "params": {
+        "faces": "面"
+      }
+    },
+    "fullRound": {
+      "label": "全丸み",
+      "description": "選択したストリップ面を、転がりボールのブレンドに置き換えます。",
+      "params": {
+        "face": "面"
+      }
+    },
+    "dome": {
+      "label": "ドーム",
+      "description": "選択した面を膨らませます。",
+      "params": {
+        "face": "面",
+        "height": "高さ",
+        "rings": "滑らかさ"
+      }
+    },
+    "copyBody": {
+      "label": "ボディをコピー",
+      "description": "ボディを移動し、回転させてコピーします。",
+      "params": {
+        "bodyId": "ボディ",
+        "translate": "移動",
+        "rotateAxis": "回転軸",
+        "rotateAngle": "回転角度",
+        "count": "数"
+      }
+    },
+    "thread": {
+      "label": "ねじ",
+      "description": "選択した円筒面に、ねじを切るか盛り上げます。",
+      "params": {
+        "face": "面",
+        "pitch": "ピッチ",
+        "length": "長さ",
+        "depth": "深さ",
+        "internal": "内ねじ",
+        "rightHanded": "右ねじ"
+      }
+    },
+    "coil": {
+      "label": "コイル",
+      "description": "スケッチの断面を、軸の周りにらせん状に掃引します。",
+      "params": {
+        "profile": "断面",
+        "axis": "軸",
+        "pitch": "ピッチ",
+        "turns": "巻数",
+        "rightHanded": "右ねじ",
+        "operation": "操作"
+      }
+    },
+    "combine": {
+      "label": "結合",
+      "description": "すべてのボディを結合、減算、または交差させます。",
+      "params": {
+        "operation": "操作"
+      },
+      "values": {
+        "operation": {
+          "union": "和",
+          "subtract": "差",
+          "intersect": "交差"
+        }
+      }
+    },
+    "offsetFaces": {
+      "label": "面をオフセット",
+      "description": "選択した面を、法線に沿って押し出すか引き込みます。",
+      "params": {
+        "faces": "面",
+        "distance": "距離"
+      }
+    },
+    "thicken": {
+      "label": "厚み付け",
+      "description": "すべてのボディを均等に拡大 (+) または縮小 (−) します。",
+      "params": {
+        "distance": "距離",
+        "bodies": "Surfaces",
+        "symmetric": "Both sides"
+      }
+    },
+    "split": {
+      "label": "分割",
+      "description": "平面でボディを切り分けます。",
+      "params": {
+        "plane": "平面"
+      }
+    },
+    "scale": {
+      "label": "スケール",
+      "description": "一点を中心に、すべてのボディを均等に拡大縮小します。",
+      "params": {
+        "factor": "倍率",
+        "center": "中心"
+      }
+    },
+    "rib": {
+      "label": "リブ",
+      "description": "スケッチのチェーンに沿って、指定の厚さの壁を作ります。",
+      "params": {
+        "sketch": "スケッチ",
+        "thickness": "厚さ",
+        "depth": "深さ",
+        "bothSides": "両側",
+        "operation": "操作"
+      }
+    },
+    "sketch": {
+      "label": "スケッチ",
+      "description": "平面または面に 2D スケッチを追加します: 点、線分、拘束。"
+    },
+    "code": {
+      "label": "コードパーツ",
+      "description": "コードファイルが宣言するパーツを追加します (CommandAGI SDK を使う TS、JS、Python、Rust)。"
+    },
+    "subdivBody": {
+      "label": "細分割ボディ",
+      "description": "制御ケージから Catmull-Clark 細分割ボディを追加します。"
+    },
+    "meshBody": {
+      "label": "メッシュボディ",
+      "description": "三角形メッシュのボディを追加します。"
+    },
+    "meshModifier": {
+      "label": "メッシュ修飾子",
+      "description": "別のメッシュを変形します: 変位、平滑化、細分割、厚み付け、シュリンクラップ。",
+      "params": {
+        "distance": "距離 (mm)",
+        "normalWeighting": "法線の重み付け",
+        "thickness": "厚さ (mm)",
+        "levels": "細分割レベル",
+        "limitSurface": "限界面へ投影",
+        "iterations": "反復回数",
+        "factor": "係数",
+        "preserveBoundary": "境界を保持",
+        "offset": "オフセット (mm)"
+      },
+      "values": {
+        "normalWeighting": {
+          "area": "三角形の面積",
+          "angle": "多角形の角の角度"
+        }
+      }
+    },
+    "generate": {
+      "label": "生成",
+      "description": "パーツの一工程としての生成モデル。その結果は独立したフィーチャーになります。"
+    },
+    "pointCloud": {
+      "label": "点群",
+      "description": "点群を追加します。"
+    },
+    "gaussianSplat": {
+      "label": "ガウススプラット",
+      "description": "ガウススプラットのボリュームを追加します。"
+    },
+    "molecule": {
+      "label": "分子",
+      "description": "原子と結合を追加します。"
+    },
+    "skeleton": {
+      "label": "スケルトン",
+      "description": "半径を持つノードのツリーを追加します (ニューロン、血管など)。"
+    },
+    "volume": {
+      "label": "ボリューム",
+      "description": "ボクセルのボリューム (CT、MRI、顕微鏡) を追加します。"
+    },
+    "graph": {
+      "label": "グラフ",
+      "description": "3D 位置にあるノードを、エッジで結んで追加します。"
+    },
+    "pcbTrace": {
+      "label": "配線",
+      "description": "スケッチの点に沿って、銅箔の配線を追加します。",
+      "params": {
+        "rule": "配線ルール",
+        "bias": "角のバイアス",
+        "width": "幅 (mm)"
+      }
+    },
+    "generateVia": {
+      "label": "ビア",
+      "description": "銅層を貫くめっきビアを追加します。",
+      "params": {
+        "drillMm": "ドリル径 (mm)",
+        "padDiameterMm": "パッド径 Ø (mm)"
+      }
+    },
+    "platedHole": {
+      "label": "めっき穴",
+      "description": "パッド付きのめっきスルーホールを追加します。",
+      "params": {
+        "drillMm": "ドリル径 (mm)",
+        "padDiameterMm": "パッド径 Ø (mm)"
+      }
+    },
+    "copperPour": {
+      "label": "銅箔の充填",
+      "description": "銅層の閉じた領域を埋めます。"
+    },
+    "embossText": {
+      "label": "エンボス",
+      "description": "選択した面から文字を盛り上げるか、面に彫り込みます。",
+      "params": {
+        "face": "面",
+        "text": "文字",
+        "size": "サイズ",
+        "depth": "深さ",
+        "mode": "モード",
+        "wrap": "面に巻き付ける"
+      },
+      "values": {
+        "mode": {
+          "emboss": "エンボス",
+          "engrave": "彫り込み"
+        }
+      }
+    },
+    "filletAllEdges": {
+      "label": "全エッジをフィレット",
+      "description": "すべてのボディのすべてのエッジを丸めます。",
+      "params": {
+        "radius": "半径"
+      }
+    },
+    "chamferAllEdges": {
+      "label": "全エッジを面取り",
+      "description": "すべてのボディのすべてのエッジを面取りします。",
+      "params": {
+        "distance": "距離"
+      }
+    },
+    "sketchOffset": {
+      "label": "オフセット",
+      "description": "選択したスケッチ形状の複製を、指定の距離だけ離して追加します。",
+      "params": {
+        "entities": "Geometry",
+        "distance": "距離"
+      }
+    },
+    "sketchMove": {
+      "label": "移動",
+      "description": "選択したスケッチ形状、またはその複製を移動します。",
+      "params": {
+        "entities": "Geometry",
+        "across": "横方向",
+        "up": "縦方向",
+        "copy": "コピー"
+      }
+    },
+    "sketchPattern": {
+      "label": "パターン",
+      "description": "選択したスケッチ形状を行と列に複製します。",
+      "params": {
+        "entities": "Geometry",
+        "across": "横方向の間隔",
+        "up": "縦方向の間隔",
+        "columns": "列数",
+        "rows": "行数"
+      }
+    },
+    "sketchCircularPattern": {
+      "label": "円形パターン",
+      "description": "選択したスケッチ形状を、中心の周りに複製します。",
+      "params": {
+        "entities": "Geometry",
+        "centerX": "中心 X",
+        "centerY": "中心 Y",
+        "count": "複製数",
+        "sweep": "回転角"
+      }
+    },
+    "sketchText": {
+      "label": "文字",
+      "description": "文字の輪郭をスケッチに追加します。",
+      "params": {
+        "text": "文字",
+        "size": "サイズ",
+        "font": "Typeface",
+        "x": "Start X",
+        "y": "Start Y",
+        "angle": "Angle"
+      }
+    },
+    "sketchScale": {
+      "label": "Scale",
+      "description": "Scales the selected sketch geometry about a point, or a copy of it; the dimensions within it scale too.",
+      "params": {
+        "entities": "Geometry",
+        "factor": "Factor",
+        "centerX": "Centre X",
+        "centerY": "Centre Y",
+        "copy": "Copy"
+      }
+    },
+    "sketchEquation": {
+      "label": "Equation curve",
+      "description": "Adds a curve drawn by x(t) and y(t) over a range of t.",
+      "params": {
+        "id": "Curve",
+        "x": "x(t)",
+        "y": "y(t)",
+        "from": "t from",
+        "to": "t to",
+        "points": "Points"
+      }
+    },
+    "sketchInsertDrawing": {
+      "label": "Insert drawing",
+      "description": "Reads a DXF or SVG drawing into the sketch, at its size in its units."
+    },
+    "saveView": {
+      "label": "ビューを保存",
+      "description": "カメラを名前付きでドキュメントに保存します。ビューメニューから適用できます。",
+      "params": {
+        "name": "名前",
+        "camera": "カメラ",
+        "ride": "Ride"
+      },
+      "items": {
+        "ride": {
+          "target": "Rides",
+          "view": "View"
+        }
+      }
+    },
+    "datumAxis": {
+      "label": "Datum axis",
+      "description": "Adds a construction axis: a round face's axis, at right angles to a face, where two planes meet, through two points, or along an edge.",
+      "params": {
+        "method": "Placed by",
+        "face": "Face",
+        "edge": "Edge",
+        "plane": "First plane",
+        "plane2": "Second plane",
+        "point": "Point",
+        "point2": "Second point"
+      }
+    },
+    "datumPoint": {
+      "label": "Datum point",
+      "description": "Adds a construction point: at a corner, where an edge meets a plane, where three planes meet, or at a circle's or a sphere's centre.",
+      "params": {
+        "method": "Placed by",
+        "point": "Point",
+        "edge": "Edge",
+        "face": "Sphere",
+        "plane": "First plane",
+        "plane2": "Second plane",
+        "plane3": "Third plane"
+      }
+    },
+    "trimSurface": {
+      "label": "Trim",
+      "description": "Cuts a surface by a plane and keeps one side.",
+      "params": {
+        "body": "Surface",
+        "tool": "Cutting plane",
+        "keepFront": "Keep the side the plane faces",
+        "toolBody": "Cutting surface"
+      }
+    },
+    "untrimSurface": {
+      "label": "Untrim",
+      "description": "Fills the openings cut into a surface's faces.",
+      "params": {
+        "body": "Surface",
+        "edges": "Openings (an edge of each)"
+      }
+    },
+    "extendSurface": {
+      "label": "Extend",
+      "description": "Grows a surface past its open edges.",
+      "params": {
+        "edges": "Open edges",
+        "distance": "Distance"
+      }
+    },
+    "stitch": {
+      "label": "Stitch",
+      "description": "Joins surfaces that share their edges into one body; a solid when they close a volume.",
+      "params": {
+        "bodies": "Surfaces",
+        "tolerance": "Gap tolerance"
+      }
+    },
+    "offsetSurface": {
+      "label": "Offset surface",
+      "description": "Makes a surface at a distance from a surface, along its normal.",
+      "params": {
+        "body": "Surface",
+        "distance": "Distance"
+      }
+    },
+    "replaceFace": {
+      "label": "Replace face",
+      "description": "Replaces a face of a solid by a surface: the faces next to it are continued to the surface.",
+      "params": {
+        "face": "Face",
+        "surface": "Surface"
+      }
+    }
+  },
+  "values": {
+    "RideView": {
+      "chase": "Chase",
+      "cockpit": "Cockpit",
+      "orbit": "Orbit"
+    },
+    "BooleanMode": {
+      "new": "新規ボディ",
+      "add": "追加",
+      "cut": "切り抜き",
+      "intersect": "交差"
+    },
+    "HoleStyle": {
+      "simple": "シンプル",
+      "counterbore": "座ぐり",
+      "countersink": "皿もみ",
+      "tapped": "Tapped"
+    },
+    "RoutingRule": {
+      "45": "45°",
+      "90": "90° (マンハッタン)",
+      "any": "任意の角度"
+    },
+    "RouteBias": {
+      "x-first": "まず u 方向に沿って",
+      "y-first": "まず v 方向に沿って"
+    },
+    "ManufacturingProcess": {
+      "cnc-milling": "CNC フライス加工",
+      "cnc-turning": "CNC 旋盤加工",
+      "laser-cutting": "レーザー切断",
+      "waterjet-cutting": "ウォータージェット切断",
+      "sheet-metal-bending": "板金曲げ",
+      "extrusion": "押出成形",
+      "casting": "鋳造",
+      "injection-moulding": "射出成形",
+      "fdm-printing": "FDM 印刷",
+      "sla-printing": "SLA 印刷",
+      "sls-printing": "SLS 印刷",
+      "mjf-printing": "MJF 印刷",
+      "welding": "溶接",
+      "grinding": "研削",
+      "manual": "手作業",
+      "purchased": "購入品",
+      "other": "その他",
+      "glass-working": "ガラス加工",
+      "saw-cutting": "のこぎり切断",
+      "reference": "参考のみ"
+    },
+    "RodHold": {
+      "solder": "はんだ付け",
+      "crimp": "圧着",
+      "insert": "差し込み",
+      "pin": "ピン"
+    },
+    "QuantityUnit": {
+      "each": "個",
+      "g": "g",
+      "kg": "kg",
+      "m": "m",
+      "mm": "mm",
+      "ml": "ml"
+    },
+    "CellChemistry": {
+      "alkaline": "アルカリ",
+      "lithium": "リチウム (Li-FeS2)",
+      "nimh": "ニッケル水素",
+      "li-ion": "リチウムイオン",
+      "li-polymer": "リチウムポリマー",
+      "lifepo4": "リン酸鉄リチウム"
+    },
+    "SheetRelief": {
+      "none": "None",
+      "rectangular": "Rectangular",
+      "obround": "Obround"
+    },
+    "SheetFormKind": {
+      "bead": "Bead",
+      "louvre": "Louvre"
+    },
+    "FlangePosition": {
+      "outside": "Bend outside",
+      "materialInside": "Material inside",
+      "materialOutside": "Material outside"
+    },
+    "FrameProfile": {
+      "squareTube": "Square tube",
+      "rectTube": "Rectangular tube",
+      "angle": "Angle",
+      "channel": "Channel",
+      "roundTube": "Round tube"
+    },
+    "FrameCorner": {
+      "miter": "Miter",
+      "butt": "Butt",
+      "none": "None"
+    },
+    "DatumPlaneMethod": {
+      "offset": "Offset or angle",
+      "midplane": "Midplane",
+      "twoEdges": "Two edges",
+      "axisPoint": "Axis and point",
+      "threePoints": "Three points",
+      "tangent": "Tangent",
+      "alongPath": "Along an edge",
+      "perpendicular": "Perpendicular"
+    },
+    "DatumAxisMethod": {
+      "cylinder": "Round face's axis",
+      "perpendicular": "Perpendicular to a face",
+      "twoPlanes": "Two planes",
+      "twoPoints": "Two points",
+      "edge": "Along an edge"
+    },
+    "DatumPointMethod": {
+      "vertex": "At a point",
+      "edgePlane": "Edge and plane",
+      "threePlanes": "Three planes",
+      "center": "Centre"
+    },
+    "CornerRelief": {
+      "none": "None",
+      "square": "Square",
+      "round": "Round",
+      "tear": "Tear"
+    },
+    "GaugeTable": {
+      "steel": "Steel",
+      "stainless": "Stainless steel",
+      "aluminium": "Aluminium",
+      "custom": "Custom"
+    },
+    "FrameJoint": {
+      "trim": "Trim to member",
+      "cope": "Cope",
+      "butt": "Butt",
+      "none": "None"
+    }
+  },
+  "tools": {
+    "sculpt": {
+      "label": "スカルプトブラシ",
+      "options": {
+        "brush": "ブラシ",
+        "radius": "半径",
+        "strength": "強さ",
+        "invert": "反転"
+      },
+      "values": {
+        "brush": {
+          "grab": "つかむ",
+          "draw": "描く",
+          "smooth": "滑らかに",
+          "inflate": "膨らませる",
+          "pinch": "つまむ",
+          "flatten": "平らにする"
+        }
+      }
+    },
+    "paint": {
+      "label": "ペイント",
+      "options": {
+        "tool": "ツール",
+        "color": "色",
+        "width": "幅",
+        "fill": "塗りつぶし",
+        "text": "配置する文字"
+      },
+      "values": {
+        "tool": {
+          "move": "移動 / 回転",
+          "brush": "ブラシ",
+          "line": "線",
+          "rect": "長方形",
+          "ellipse": "楕円",
+          "text": "文字",
+          "sticker": "ステッカー",
+          "eraser": "消去"
+        }
+      }
+    },
+    "volume": {
+      "label": "ボリューム",
+      "options": {
+        "render": "表示",
+        "iso": "しきい値"
+      },
+      "values": {
+        "render": {
+          "slices": "スライス",
+          "iso": "等値面"
+        }
+      }
+    },
+    "sketch-polygon": {
+      "label": "多角形",
+      "options": {
+        "sides": "辺の数",
+        "mode": "種類"
+      },
+      "values": {
+        "mode": {
+          "inscribed": "内接",
+          "circumscribed": "外接",
+          "edge": "辺指定"
+        }
+      }
+    },
+    "sketch-fillet": {
+      "label": "フィレット",
+      "options": {
+        "radius": "半径"
+      }
+    },
+    "sketch-chamfer": {
+      "label": "面取り",
+      "options": {
+        "mode": "Kind",
+        "distance": "距離",
+        "distance2": "距離 2",
+        "angle": "Angle"
+      },
+      "values": {
+        "mode": {
+          "equal": "Equal distance",
+          "twoDistances": "Two distances",
+          "distanceAngle": "Distance and angle"
+        }
+      }
+    },
+    "sketch-select": {
+      "label": "選択"
+    },
+    "sketch-line": {
+      "label": "線"
+    },
+    "sketch-rectangle": {
+      "label": "長方形",
+      "options": {
+        "mode": "種類"
+      },
+      "values": {
+        "mode": {
+          "corner": "2点",
+          "center": "中心",
+          "threePoint": "3点"
+        }
+      }
+    },
+    "sketch-circle": {
+      "label": "円",
+      "options": {
+        "mode": "種類"
+      },
+      "values": {
+        "mode": {
+          "center": "中心",
+          "twoPoint": "2点",
+          "threePoint": "3点",
+          "twoTangent": "2-tangent",
+          "threeTangent": "3-tangent"
+        }
+      }
+    },
+    "sketch-arc": {
+      "label": "円弧 (中心)",
+      "options": {
+        "mode": "種類"
+      },
+      "values": {
+        "mode": {
+          "center": "中心",
+          "tangent": "接線"
+        }
+      }
+    },
+    "sketch-arc3": {
+      "label": "円弧 (3 点)"
+    },
+    "sketch-ellipse": {
+      "label": "楕円",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "full": "Ellipse",
+          "arc": "Elliptical arc"
+        }
+      }
+    },
+    "sketch-slot": {
+      "label": "スロット",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "centerToCenter": "Centre to centre",
+          "overall": "Overall",
+          "centerPoint": "Centre point",
+          "threePointArc": "3-point arc",
+          "centerPointArc": "Centre-point arc"
+        }
+      }
+    },
+    "sketch-conic": {
+      "label": "Conic",
+      "options": {
+        "rho": "Rho"
+      }
+    },
+    "sketch-break": {
+      "label": "Break"
+    },
+    "sketch-divide": {
+      "label": "Divide",
+      "options": {
+        "count": "Pieces"
+      }
+    },
+    "sketch-blend": {
+      "label": "Blend curve"
+    },
+    "sketch-spline": {
+      "label": "スプライン",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "fit": "Fit points",
+          "controlPoints": "Control points"
+        }
+      }
+    },
+    "sketch-trim": {
+      "label": "トリム"
+    },
+    "sketch-extend": {
+      "label": "延長"
+    },
+    "sketch-split": {
+      "label": "分割"
+    },
+    "sketch-dimension": {
+      "label": "寸法",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "smart": "Smart",
+          "ordinate": "Ordinate",
+          "angleToAxis": "Angle to axis",
+          "chamfer": "Chamfer"
+        }
+      }
+    },
+    "sketch-text": {
+      "label": "Text",
+      "options": {
+        "text": "Words",
+        "font": "Typeface",
+        "size": "Height",
+        "angle": "Angle"
+      },
+      "values": {
+        "font": {
+          "liberation-sans": "Liberation Sans",
+          "noto-serif": "Noto Serif",
+          "noto-sans-mono": "Noto Sans Mono"
+        }
+      }
+    }
+  },
+  "picks": {
+    "face": "面を選択…",
+    "edge": "エッジを選択…",
+    "corner": "エッジ、面または頂点を選択…",
+    "view": "現在のビュー",
+    "profile": "Pick a sketch or a profile…",
+    "axis": "Pick an axis: a straight edge…",
+    "plane": "Pick a plane: a flat face…",
+    "sketch": "Pick a sketch…",
+    "sketchEntities": "Pick points and segments of the sketch…",
+    "path": "Pick a path: a sketch…",
+    "body": "Pick a body…",
+    "feature": "Pick the body of a feature…",
+    "twoFaces": "Pick two faces of two bodies…",
+    "point": "Pick a point: a corner, an edge or a face…"
+  },
+  "inspector": {
+    "params": {
+      "name": "名前",
+      "suppressed": "抑制"
+    }
+  },
+  "engineeringPanel": {
+    "title": "設計データ",
+    "pickBody": "ボディを選択して、材料と加工方法を設定します。",
+    "name": "ボディ名",
+    "material": "材料グレード",
+    "noMaterial": "グレードなし",
+    "materialRow": "密度 {density} g/cm³。出典: {source}",
+    "materialNotShipped": "{id} は同梱の材料表にありません。このフォルダの表に必要です。",
+    "massDeclared": "質量 {grams} g (申告値: {source})",
+    "massFromDensity": "質量 {grams} g (体積 × グレードの密度)",
+    "massUnknown": "質量がありません。材料グレードか実測質量を入力してください。",
+    "params": {
+      "partNumber": "品番",
+      "description": "説明",
+      "designation": "呼称",
+      "process": "工程",
+      "finish": "表面仕上げ",
+      "mass": "実測質量",
+      "processName": "工程名",
+      "manufacturer": "メーカー",
+      "mpn": "メーカー型番",
+      "datasheet": "データシート",
+      "suppliers": "仕入先",
+      "alternates": "代替調達先",
+      "make": "製造方法",
+      "inspection": "検査",
+      "compliance": "規制適合",
+      "shipping": "出荷",
+      "lifecycle": "ライフサイクル",
+      "chemical": "工程用化学品",
+      "envelope": "購入部品の外形",
+      "mountingHoles": "取付穴",
+      "need": "注文あたりの必要数",
+      "lead": "ケーブルの出口",
+      "view": "外から見える部分",
+      "cells": "入る電池",
+      "clear": "光を通す"
+    },
+    "items": {
+      "mass": {
+        "grams": "グラム",
+        "source": "出典"
+      },
+      "suppliers": {
+        "name": "仕入先",
+        "sku": "仕入先品番",
+        "url": "ページ",
+        "currency": "通貨",
+        "priceBreaks": "数量別価格",
+        "moq": "最小発注数",
+        "orderMultiple": "発注単位",
+        "pack": "販売1単位の内容量",
+        "leadTimeDays": "リードタイム（日）",
+        "stock": "在庫",
+        "source": "出典",
+        "date": "確認日",
+        "supplier": "仕入先ファイル",
+        "confidence": "確度",
+        "dates": "確認日",
+        "incoming": "入荷予定在庫",
+        "kind": "オファーの種類",
+        "leadTimeDaysHigh": "リードタイム上限（日）",
+        "pool": "共有在庫",
+        "preorder": "予約可能数",
+        "samplesDays": "サンプルまでの日数",
+        "service": "サービス",
+        "tooling": "金型費",
+        "via": "購入経路"
+      },
+      "priceBreaks": {
+        "quantity": "最小数量",
+        "unitPrice": "単価",
+        "unitPriceHigh": "単価（上限）"
+      },
+      "alternates": {
+        "manufacturer": "メーカー",
+        "mpn": "メーカー型番",
+        "note": "メモ",
+        "approved": "承認済み",
+        "datasheet": "データシート",
+        "differences": "相違点",
+        "suppliers": "サプライヤー"
+      },
+      "mountingHoles": {
+        "at": "位置",
+        "axis": "軸",
+        "diameter": "直径",
+        "depth": "深さ"
+      },
+      "make": {
+        "device": "デバイス",
+        "shop": "加工業者",
+        "flow": "工程フロー",
+        "parameters": "工程パラメータ",
+        "setupMinutes": "段取り時間",
+        "cycleMinutes": "サイクルタイム",
+        "ratePerHour": "時間単価",
+        "ratePerHourHigh": "時間単価（上限）",
+        "currency": "通貨",
+        "leadTimeDays": "リードタイム（日）",
+        "setups": "段取り（主軸方向）",
+        "stock": "使用する素材"
+      },
+      "inspection": {
+        "dimensions": "検査寸法",
+        "procedure": "手順",
+        "acceptance": "合格基準",
+        "sampling": "抜き取り",
+        "electrical": "電気試験",
+        "minutes": "検査時間",
+        "ratePerHour": "時間単価",
+        "currency": "通貨"
+      },
+      "dimensions": {
+        "name": "名前",
+        "nominal": "呼び寸法",
+        "plus": "プラス公差",
+        "minus": "マイナス公差",
+        "unit": "単位",
+        "method": "測定方法"
+      },
+      "compliance": {
+        "rohs": "RoHS",
+        "rohsExemption": "RoHS 適用除外",
+        "reach": "REACH",
+        "conflictMinerals": "紛争鉱物",
+        "eccn": "輸出規制分類（ECCN）",
+        "certifications": "認証"
+      },
+      "shipping": {
+        "hsCode": "HS コード",
+        "origin": "原産国",
+        "hazmat": "危険物",
+        "packaged": "梱包寸法と質量",
+        "packaging": "梱包形態"
+      },
+      "packaged": {
+        "size": "寸法",
+        "grams": "グラム"
+      },
+      "lifecycle": {
+        "status": "状態",
+        "lastTimeBuy": "最終購入日",
+        "onHand": "手持在庫",
+        "reorderPoint": "発注点",
+        "source": "出典",
+        "date": "確認日"
+      },
+      "chemical": {
+        "substance": "物質",
+        "cas": "CAS 番号",
+        "hazard": "危険等級",
+        "litres": "保有量（L）",
+        "kilograms": "保有量（kg）",
+        "containmentLitres": "防液堤容量",
+        "exhaust": "排気",
+        "exhaustFlow": "Exhaust flow",
+        "interlocks": "インターロック",
+        "sds": "安全データシート",
+        "shutoff": "漏えい遮断"
+      },
+      "stock": {
+        "name": "購入するもの",
+        "partNumber": "部品番号",
+        "perPart": "1個あたりの使用量",
+        "unit": "単位",
+        "suppliers": "販売元"
+      },
+      "dates": {
+        "incoming": "入荷の確認日",
+        "leadTimeDays": "リードタイムの確認日",
+        "preorder": "予約の確認日",
+        "priceBreaks": "価格帯の確認日",
+        "stock": "在庫の確認日"
+      },
+      "incoming": {
+        "date": "入荷予定日",
+        "quantity": "数量"
+      },
+      "need": {
+        "attrition": "損耗率",
+        "attritionMin": "最小損耗数",
+        "multiple": "発注単位",
+        "spares": "注文あたりの予備"
+      },
+      "view": {
+        "at": "中心",
+        "facing": "向き",
+        "diameter": "領域の直径",
+        "size": "領域の大きさ",
+        "coneDeg": "視野円錐の半角"
+      },
+      "cells": {
+        "count": "直列のセル数",
+        "chemistry": "化学系",
+        "size": "セルのサイズ"
+      }
+    },
+    "values": {
+      "electrical": {
+        "none": "なし",
+        "flying-probe": "フライングプローブ",
+        "fixture": "テスト治具"
+      },
+      "unit": {
+        "mm": "mm",
+        "um": "µm",
+        "nm": "nm",
+        "deg": "°"
+      },
+      "rohs": {
+        "compliant": "適合",
+        "exempt": "適用除外",
+        "non-compliant": "不適合",
+        "unknown": "不明"
+      },
+      "reach": {
+        "compliant": "適合",
+        "non-compliant": "不適合",
+        "unknown": "不明",
+        "svhc": "SVHC を含有"
+      },
+      "conflictMinerals": {
+        "none": "なし",
+        "unknown": "不明",
+        "reported": "報告済み"
+      },
+      "status": {
+        "active": "量産中",
+        "nrnd": "新規設計非推奨",
+        "eol": "生産終了予定",
+        "obsolete": "廃番"
+      },
+      "confidence": {
+        "firm": "確定",
+        "indication": "目安"
+      },
+      "kind": {
+        "broker": "ブローカー在庫",
+        "listing": "出品",
+        "quote": "見積",
+        "stock": "在庫"
+      }
+    },
+    "materialRowFrom": "密度 {density} g/cm³。出典：{source}。表：{table}"
+  },
+  "fastenersPanel": {
+    "title": "締結部品",
+    "none": "この設計には締結部品がありません。",
+    "clamps": "{clamped} を {into} に締結",
+    "remove": "削除",
+    "insert": "締結部品を挿入…",
+    "screw": "ねじ",
+    "thread": "ねじ山",
+    "hole": "穴",
+    "picking": "ビューをクリック…",
+    "repick": "選び直す",
+    "pickHole": "穴を選択",
+    "at": "座面 {at}、軸方向 {axis}",
+    "clamped": "締結",
+    "pickClamped": "締結される部品を追加",
+    "receiver": "ねじ込み先",
+    "nutInstead": "ナット",
+    "pickReceiver": "ねじ込み先を選択",
+    "nut": "ナット",
+    "noNut": "ナットなし (タップ穴)",
+    "washer": "頭部の下に座金",
+    "fit": "すきまばめ",
+    "fits": {
+      "close": "きつめ",
+      "normal": "標準",
+      "loose": "ゆるめ"
+    },
+    "length": "長さ (mm)",
+    "useSuggested": "{length} mm を使う",
+    "clampDepth": "締結される部品は、ねじの方向に {depth} mm の厚さです。",
+    "needs": {
+      "hole": "ねじが入る穴の縁を、頭部側で選択してください。",
+      "receiver": "ねじが入る部品を選択するか、ナットを選んでください。",
+      "length": "ねじの長さを入力してください。"
+    },
+    "checking": "積み重ねを確認しています…",
+    "notRun": "締結部品の確認が実行されませんでした: {reason}",
+    "passes": "{id} は締結部品の確認に合格しました。",
+    "insertConfirm": "挿入",
+    "cancel": "キャンセル",
+    "noService": "3D design service に接続できないため、締結部品の確認は実行されませんでした。",
+    "pickRim": "穴の丸いエッジ、または穴の周りの面を選択してください。",
+    "pickOneRim": "この面には穴が複数あります。ねじが入る穴の丸いエッジを選択してください。",
+    "alreadyClamped": "{name} はすでに締結されています。",
+    "receiverIsClamped": "{name} は締結される部品です。ねじ込み先は別の部品である必要があります。",
+    "standards": {
+      "iso-4762": "ISO 4762 六角穴付きボルト",
+      "iso-4017": "ISO 4017 六角頭ねじ",
+      "iso-4014": "ISO 4014 六角頭ボルト",
+      "iso-7380-1": "ISO 7380-1 ボタン頭ねじ",
+      "iso-10642": "ISO 10642 皿ねじ",
+      "iso-4032": "ISO 4032 六角ナット",
+      "iso-4035": "ISO 4035 薄型六角ナット"
+    },
+    "pickPoint": "点を選択",
+    "pickFace": "部品の面の上で点を選択します。"
+  },
+  "drawingsPanel": {
+    "title": "図面シート",
+    "sheet": "シート",
+    "none": "この設計には図面シートがありません。",
+    "newSheet": "新規シート",
+    "waiting": "パーツを再構築すると、シートが描かれます。",
+    "page": "シート {n} / {count}",
+    "exporting": "書き出し中…",
+    "export": {
+      "svg": "SVG を書き出し",
+      "pdf": "PDF を書き出し",
+      "dxf": "DXF を書き出し"
+    },
+    "sheetSection": "シート",
+    "fit": "シートに合わせる",
+    "removeSheet": "シートを削除",
+    "viewsSection": "ビュー",
+    "views": {
+      "front": "正面",
+      "top": "上面",
+      "right": "右側面",
+      "left": "左側面",
+      "bottom": "下面",
+      "back": "背面",
+      "iso": "等角投影",
+      "section": "断面",
+      "detail": "詳細"
+    },
+    "detailOf": "{of} の、半径 {radius} mm",
+    "removeView": "ビュー {id} を削除",
+    "viewKind": "ビュー",
+    "sectionNormal": "切断方向",
+    "cutHole": "選択した穴の軸",
+    "pickHoleAt": "軸に沿って切断する穴を選択…",
+    "pickPoint": "パーツ上の点を選択…",
+    "addView": "ビューを追加",
+    "dimensionsSection": "寸法",
+    "dimensionsHint": "パーツ上で選択します。各シートには、そのビューに含まれる寸法を、再構築したパーツで測って表示します。",
+    "picks": {
+      "linear": {
+        "0": "最初の面、エッジまたは頂点を選択…",
+        "1": "2 番目の面、エッジまたは頂点を選択…"
+      },
+      "diameter": {
+        "0": "丸いエッジを選択…"
+      },
+      "radius": {
+        "0": "丸いエッジを選択…"
+      },
+      "angle": {
+        "0": "最初の面を選択…",
+        "1": "2 番目の面を選択…"
+      },
+      "aligned": {
+        "0": "Pick the first face, edge or corner…",
+        "1": "Pick the second face, edge or corner…"
+      }
+    },
+    "add": {
+      "linear": "直線",
+      "diameter": "直径",
+      "radius": "半径",
+      "angle": "角度",
+      "aligned": "Aligned"
+    },
+    "dimensions": {
+      "linear": "直線",
+      "diameter": "直径",
+      "radius": "半径",
+      "angle": "角度",
+      "aligned": "Aligned"
+    },
+    "removeDimension": "寸法を削除",
+    "inNoView": "(このシートのどのビューにもありません)",
+    "titleSection": "表題欄",
+    "fromDocument": "書類から: {title}、番号 {number}、材質 {material}、質量 {mass}",
+    "noRebuild": "パーツはまだ再構築されていません。",
+    "detailNeedsView": "詳細は正投影ビューを拡大します。先にビューを1つ追加してください。",
+    "pickCircle": "丸いエッジを選ぶか、穴が1つある面を選んでください。",
+    "pickOneCircle": "この面には穴が複数あります。対象の丸いエッジを選んでください。",
+    "params": {
+      "name": "名前",
+      "size": "用紙",
+      "scale": "尺度",
+      "projection": "投影法",
+      "hiddenLines": "隠れ線",
+      "holeCallouts": "穴の引き出し線",
+      "overallDimensions": "全体寸法",
+      "partsList": "Parts list and balloons"
+    },
+    "values": {
+      "size": {
+        "A4": "A4",
+        "A3": "A3",
+        "A2": "A2",
+        "A1": "A1",
+        "A0": "A0",
+        "ANSI A": "ANSI A",
+        "ANSI B": "ANSI B",
+        "ANSI C": "ANSI C",
+        "ANSI D": "ANSI D",
+        "ANSI E": "ANSI E"
+      },
+      "projection": {
+        "first-angle": "第一角法",
+        "third-angle": "第三角法"
+      }
+    },
+    "items": {
+      "title": {
+        "title": "タイトル",
+        "drawingNumber": "図面番号",
+        "revision": "改訂",
+        "drawnBy": "作図者",
+        "checkedBy": "確認者",
+        "date": "日付",
+        "company": "会社",
+        "tolerance": "一般公差"
+      }
+    },
+    "print": "Print"
+  },
+  "selectorEditor": {
+    "facesThat": "次の条件を満たす面：{query}",
+    "edgesThat": "次の条件を満たすエッジ：{query}",
+    "everything": "すべて",
+    "andPicked": "および選択済み {count} 件",
+    "chosen": "現在 {count} 件選択中",
+    "cannotRead": "読み取れません",
+    "pickedFace": "{at} で選択した面",
+    "pickedEdge": "{at} で選択したエッジ",
+    "chooseByQuery": "クエリで選択",
+    "remove": "削除",
+    "removeTest": "条件 {test} を削除",
+    "testToAdd": "条件を追加…",
+    "addTest": "追加",
+    "boxMin": "最小のコーナー",
+    "boxMax": "最大のコーナー",
+    "atLeast": "以上",
+    "atMost": "以下",
+    "or": "または",
+    "branch": "選択肢 {n}",
+    "addBranch": "選択肢を追加",
+    "removeBranch": "この選択肢を削除",
+    "tests": {
+      "geometry": "種類",
+      "normal": "向き",
+      "parallel": "平行",
+      "perpendicular": "直角",
+      "axis": "軸を中心に",
+      "radius": "半径（mm）",
+      "area": "面積（mm²）",
+      "length": "長さ（mm）",
+      "at": "点を通る",
+      "inBox": "ボックス内の中心",
+      "farthest": "最も遠い",
+      "createdBy": "作成元",
+      "ofFace": "境界面の条件",
+      "not": "否定",
+      "any": "いずれか"
+    },
+    "says": {
+      "geometry": "{value}",
+      "normal": "{value} を向く",
+      "parallel": "{value} に沿う",
+      "perpendicular": "{value} に直角",
+      "axis": "{value} に沿う軸を中心に",
+      "radius": "半径 {value} mm",
+      "area": "面積 {value} mm²",
+      "length": "長さ {value} mm",
+      "at": "{value} を通る",
+      "inBox": "{value} 内に中心",
+      "farthest": "{value} に沿って最も遠い",
+      "createdBy": "{value} が作成",
+      "ofFace": "次の条件を満たす境界面：{value}",
+      "not": "{value} ではない",
+      "any": "いずれか：{value}"
+    },
+    "geometry": {
+      "plane": "平面",
+      "cylinder": "円柱",
+      "cone": "円錐",
+      "sphere": "球",
+      "torus": "トーラス",
+      "spline": "自由曲面または自由曲線",
+      "other": "その他の種類",
+      "line": "直線",
+      "circle": "円",
+      "arc": "円弧",
+      "ellipse": "楕円"
+    }
+  },
+  "interferencePanel": {
+    "title": "干渉",
+    "clearance": "すきま（mm）",
+    "noClearance": "なし",
+    "run": "レポートを表示",
+    "stop": "レポートを隠す",
+    "noBuild": "モデルはまだビルドされていません。",
+    "badClearance": "すきまはミリメートル単位の距離で、0 以上です。",
+    "failed": "レポートを作成できませんでした：{reason}",
+    "summary": "{pairs} 組を比較しました：衝突 {clashes} 組、ねじでかみ合う {engagements} 組、すきまより近い {close} 組",
+    "clash": "{a} と {b} は {volume} mm³ を共有しています（{outside} mm³ はどのねじにも属しません）",
+    "engagement": "{a} と {b} はねじ（{threads}）でかみ合っています：{volume} mm³",
+    "close": "{a} と {b} は {distance} mm 離れています",
+    "unmeasured": "{a} と {b} は測定できませんでした：{reason}",
+    "clear": "体積を共有する組はありません。",
+    "show": "表示",
+    "hide": "隠す",
+    "noService": "ここから 3D サービスに接続できないため、レポートを作成できません。"
+  },
+  "jointsPanel": {
+    "title": "ジョイント",
+    "add": "+ ジョイント",
+    "addTitle": "2つのボディをつなぐ：一方が他方に対して動く",
+    "noBodies": "つなぐボディを追加してください：ジョイントは2つのボディをつなぎます。",
+    "emptyHint": "ジョイントがありません：各ボディは単独で動きます。追加するとヒンジ・スライド・駆動になります。",
+    "joint": "ジョイント {index}",
+    "removeTitle": "このジョイントを削除",
+    "kind": "種類",
+    "kindTitle": "2つのボディが互いにどう動けるか",
+    "moves": "動く側",
+    "movesTitle": "動くボディ",
+    "relativeTo": "基準",
+    "relativeToTitle": "動く相手のボディ。ワールドは固定です",
+    "world": "ワールド",
+    "axis": "軸",
+    "axisTitle": "回転またはスライドの軸",
+    "anchor": "アンカー",
+    "anchorTitle": "ジョイント軸上の点（mm）",
+    "anchorAria": "アンカー {axis}（mm）",
+    "limits": "可動範囲",
+    "limitsTitle": "動きの両端：回転はラジアン、スライドは mm",
+    "limitAria": "可動範囲 {end}",
+    "from": "下限",
+    "to": "上限",
+    "drive": "駆動",
+    "driveTitle": "動かすもの：指令した位置・速度、または力",
+    "target": "目標値",
+    "targetTitle": "駆動が導く先：ラジアン、mm、または rad/s、mm/s",
+    "gain": "剛性",
+    "gainTitle": "目標値を保持する強さ",
+    "missingBody": "このジョイントは {body} を指していますが、この設計にそのボディはありません。",
+    "movingHint": "{a} は {b} に対して動きます。",
+    "kinds": {
+      "revolute": "回転（レボリュート）",
+      "prismatic": "スライド（プリズマティック）",
+      "cylindrical": "回転とスライド（シリンドリカル）",
+      "screw": "Turn that advances (screw)",
+      "planar": "平面内スライド（プラナー）",
+      "spherical": "任意の回転（スフェリカル）",
+      "universal": "2軸の回転（ユニバーサル）",
+      "fixed": "固定（フィックスド）"
+    },
+    "drives": {
+      "none": "なし",
+      "position": "位置を保持",
+      "velocity": "速度を保持",
+      "torque": "力で押す"
+    },
+    "faces": "Faces",
+    "pickTitle": "Pick a face of each body in the view: the joint takes its anchor and axis from the first",
+    "pickMoving": "Pick a face of the moving body",
+    "pickOther": "Pick a face of the body it moves relative to",
+    "pickingMoving": "Click a face of the moving body.",
+    "pickingOther": "Click a face of the other body.",
+    "pickNoBody": "That face is not on a body of this design.",
+    "faceLabel": "Face of {body}",
+    "noFace": "No face",
+    "facesHint": "Faces: {a}; {b}.",
+    "pitch": "Pitch",
+    "pitchTitle": "How far the screw advances along its axis in one turn, in mm",
+    "home": "Home",
+    "homeTitle": "Where the joint sits when the design is assembled: radians where it turns, mm where it slides",
+    "homeTravel": "Home slide (mm)",
+    "homeTravelTitle": "Where the slide of a cylindrical joint sits when the design is assembled, in mm",
+    "refused": "Not placed: {reason}"
+  },
+  "bomPanel": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the document declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "running": "Pricing the roll-up…",
+    "notRun": "The roll-up did not run: {reason}"
+  },
+  "rodTool": {
+    "start": "電線の始点のポートをクリック",
+    "end": "{port} から: 電線の終点のポートをクリック",
+    "material": "電線"
+  },
+  "operationPreview": {
+    "failed": "The preview failed: {message}",
+    "afterApply": "Preview after Apply."
+  },
+  "matrixStatus": {
+    "bar": "マップの状態",
+    "reality": {
+      "live": "ライブ",
+      "recorded": "録画",
+      "simulated": "シミュレーション"
+    },
+    "realityTitle": {
+      "live": "ライブ: 画像は現在のもので、ライブのトラックを表示します",
+      "recorded": "録画: 画像は録画の再生です",
+      "simulated": "シミュレーション: 画像はシミュレーション実行のものです"
+    },
+    "realityLabel": "現実性",
+    "scale": "見ている地点の縮尺",
+    "camera": "カメラ {height}",
+    "cameraLabel": "カメラの高さ",
+    "elevation": "地面 {height}",
+    "elevationLabel": "地面の高さ",
+    "imagery": "画像 {date}",
+    "imageryPublished": "画像の公開日 {date}",
+    "imageryUndated": "画像の日付なし",
+    "imageryMixed": "表示に複数の日付が混ざっています",
+    "imageryLabel": "画像の日付",
+    "noGround": "ここに地面はありません",
+    "pointer": "ポインター位置",
+    "centre": "表示の中心",
+    "credits": "データの出典",
+    "licence": "ライセンス {licence}",
+    "layer": {
+      "imagery": "画像",
+      "elevation": "標高",
+      "water": "水域",
+      "buildings": "建物",
+      "trees": "樹木",
+      "aircraft": "航空機",
+      "vessel": "船舶",
+      "satellite": "衛星",
+      "vehicle": "車両"
+    }
+  },
+  "walk": {
+    "label": "Walk",
+    "hint": "Walk in first person: click where to stand, then W A S D or the thumbpad. Esc pauses, Esc again leaves.",
+    "spawn": "Click where to stand",
+    "runTitle": "Walk in {name}",
+    "notAPerson": "{unit} is no person of the live world",
+    "saveFirst": "Save the design first: the walk file names it by its address",
+    "noPane": "This view cannot open the walk file in its pane",
+    "notWritten": "The walk file was not written: {reason}",
+    "noWorld": "The live world did not start, so there is nobody to walk",
+    "show": "Show the walker (H)",
+    "hide": "Hide the walker (H)",
+    "leave": "Leave walk mode",
+    "loadingGround": "Loading the ground…",
+    "starting": "Starting the walk…",
+    "paused": "Click to walk · Esc to leave",
+    "pausedTouch": "Tap to walk · ✕ to leave",
+    "fallen": "The walker fell",
+    "standUp": "Stand up",
+    "keys": "Mouse looks · W A S D walk · Shift runs · C crouches · Esc pauses",
+    "keysMatrix": "Mouse looks · W A S D walk · Shift runs · C crouches · H shows or hides · Esc pauses",
+    "crouch": "Crouch",
+    "thumbpad": "Walk: push to move, to the edge to run",
+    "notStarted": "The walk did not start: {reason}",
+    "peopleHere": "Here: {names}",
+    "nobodyHere": "Nobody near you is shown",
+    "youHidden": "Nobody sees you: show your walker to be seen",
+    "youShown": "Everyone near you sees your walker, never your real location"
+  }
+}

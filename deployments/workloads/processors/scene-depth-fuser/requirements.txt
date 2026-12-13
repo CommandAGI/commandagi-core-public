@@ -1,0 +1,25 @@
+# Core runtime — always required.
+websockets>=12.0
+numpy>=1.26
+pillow>=10.0
+
+# Perception front-end. opencv gives monocular VO (pose recovery); transformers + torch give
+# Depth-Anything-V2 monocular depth. The runtime degrades cleanly if these are absent (no cloud),
+# but a real deployment ships them.
+opencv-python-headless>=4.9
+torch>=2.2
+transformers>=4.44
+
+# Optional live Gaussian-splat world model (COMMANDAGI_SPLAT=1). Needs a CUDA host.
+# Install separately on GPU images — kept commented so CPU/dev installs stay light:
+#   pip install gsplat>=1.3
+# gsplat>=1.3
+
+# Optional collider stage (cloud → collision mesh). open3d does surface reconstruction (Poisson /
+# Ball-Pivoting) + decimation; coacd does convex decomposition (a concave room → many convex hulls,
+# which MuJoCo needs since a mesh geom collides against its convex hull). The service degrades
+# honestly without them (no collider / single-hull). Kept commented so CPU/dev installs stay light —
+# install on the service image:
+#   pip install open3d>=0.18 coacd>=1.0
+# open3d>=0.18
+# coacd>=1.0

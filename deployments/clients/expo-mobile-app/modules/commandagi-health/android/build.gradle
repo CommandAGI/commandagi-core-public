@@ -1,0 +1,42 @@
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'maven-publish'
+
+group = 'com.commandagi.health'
+version = '0.1.0'
+
+def expoModulesCorePlugin = new File(project(":expo-modules-core").projectDir.absolutePath, "ExpoModulesCorePlugin.gradle")
+if (expoModulesCorePlugin.exists()) {
+  apply from: expoModulesCorePlugin
+  applyKotlinExpoModulesCorePlugin()
+  useCoreDependencies()
+  useExpoPublishing()
+}
+
+android {
+  namespace "com.commandagi.health"
+  defaultConfig {
+    minSdkVersion safeExtGet("minSdkVersion", 24)
+    compileSdkVersion safeExtGet("compileSdkVersion", 34)
+    targetSdkVersion safeExtGet("targetSdkVersion", 34)
+  }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  kotlinOptions {
+    jvmTarget = "17"
+  }
+}
+
+dependencies {
+  // 1.1.0 (stable) needs compileSdk 36 and Android Gradle plugin 8.9.1; React Native 0.76 / Expo SDK 52 build with compileSdk 35 and
+  // AGP 8.6, and `checkReleaseAarMetadata` refuses the app otherwise (found by the first local APK build, wave F). 1.1.0-alpha11 is
+  // the newest release that builds against compileSdk 35 and has every API this module reads (steps, active calories, heart rate,
+  // sleep, exercise). Move to 1.1.0+ with the SDK that ships compileSdk 36.
+  implementation "androidx.health.connect:connect-client:1.1.0-alpha11"
+}
+
+def safeExtGet(prop, fallback) {
+  rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}

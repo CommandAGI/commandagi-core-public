@@ -1,0 +1,15 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    // `control-url.mjs` is plain ESM + JSDoc, not `.ts` — see its file header for why (it must be
+    // directly importable by deployments/workloads/machines/chromium-browser-host and the simulation worker with zero transpile step). `allowJs`
+    // lets this package's own `tsc --noEmit` still typecheck it via its JSDoc annotations.
+    "allowJs": true,
+    "checkJs": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.mjs"]
+}

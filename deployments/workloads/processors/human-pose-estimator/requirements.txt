@@ -1,0 +1,17 @@
+# Core runtime — always required.
+websockets>=12.0
+numpy>=1.26
+pillow>=10.0
+
+# Perception. RT-DETR person detection + ViTPose 2D keypoints via transformers. The runtime
+# degrades cleanly if absent (pose channel reports off), but a real deployment ships them.
+torch>=2.2
+torchvision>=0.17
+transformers>=4.45
+
+# Install-time gated-backend bootstrap (gated.py) downloads the MAMMA wheel/weights over HTTPS.
+requests>=2.31
+
+# Optional MAMMA 3D body backend (MPI-IS research license) — installed automatically at container
+# start by gated.py when MAMMA_WHEEL_URL (+ optional MAMMA_WEIGHTS_URL / credentials) is set;
+# register at https://mamma.is.tue.mpg.de for the licensed URLs.

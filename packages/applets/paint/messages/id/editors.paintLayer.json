@@ -1,0 +1,116 @@
+{
+  "hints": {
+    "pointText": "untuk satu baris teks",
+    "boxText": "untuk kotak teks",
+    "commit": "untuk menerapkan",
+    "maskPaint": "untuk melukis masker: hitam menyembunyikan, putih menampilkan"
+  },
+  "keys": {
+    "escape": "Esc",
+    "modEnter": "Ctrl+Enter"
+  },
+  "placeholder": "Lorem Ipsum",
+  "typeLayer": "Teks",
+  "character": "Karakter",
+  "font": "Font",
+  "style": "Gaya",
+  "weight": {
+    "400": "Reguler",
+    "700": "Tebal"
+  },
+  "size": "Ukuran",
+  "color": "Warna",
+  "align": "Rata",
+  "alignLeft": "Kiri",
+  "alignCenter": "Tengah",
+  "alignRight": "Kanan",
+  "box": "Kotak",
+  "commitType": "Terapkan teks",
+  "layerStyle": "Gaya lapisan",
+  "addStyle": "Tambah gaya lapisan",
+  "styles": {
+    "dropShadow": "Bayangan Luar",
+    "innerShadow": "Bayangan Dalam",
+    "outerGlow": "Cahaya Luar",
+    "innerGlow": "Cahaya Dalam",
+    "bevelEmboss": "Bevel dan Emboss",
+    "satin": "Satin",
+    "stroke": "Garis Tepi",
+    "colorOverlay": "Overlay Warna",
+    "gradientOverlay": "Overlay Gradien",
+    "patternOverlay": "Overlay Pola"
+  },
+  "removeStyle": "Hapus {name}",
+  "opacity": "Opasitas",
+  "angle": "Sudut",
+  "distance": "Jarak",
+  "spread": "Sebaran",
+  "choke": "Penyempitan",
+  "styleSize": "Ukuran",
+  "position": "Posisi",
+  "positions": {
+    "outside": "Luar",
+    "inside": "Dalam",
+    "center": "Tengah"
+  },
+  "from": "Dari",
+  "to": "Ke",
+  "blend": "Mode",
+  "gradientAlign": "Perataan",
+  "alignCanvas": "Kanvas",
+  "alignWithLayer": "Lapis",
+  "mask": "Masker Lapisan",
+  "maskTitle": "{layer}, Masker Lapisan",
+  "addMask": "Tambah masker lapisan",
+  "invertMask": "Balikkan",
+  "disableMask": "Matikan",
+  "enableMask": "Nyalakan",
+  "applyMask": "Terapkan",
+  "deleteMask": "Hapus masker",
+  "applyFailed": "Masker tidak dapat diterapkan: {message}",
+  "channels": "Saluran",
+  "channel": {
+    "rgb": "RGB",
+    "r": "Merah",
+    "g": "Hijau",
+    "b": "Biru",
+    "a": "Alfa"
+  },
+  "showChannel": "Tampilkan {name}",
+  "hideChannel": "Sembunyikan {name}",
+  "tracking": "Pelacakan",
+  "leading": "Spasi baris",
+  "pattern": "Pola",
+  "patterns": {
+    "checks": "Papan catur",
+    "stripes": "Garis",
+    "dots": "Titik",
+    "grid": "Kisi"
+  },
+  "source": "Sumber",
+  "sources": {
+    "edge": "Tepi",
+    "center": "Tengah"
+  },
+  "bevelStyle": "Gaya",
+  "bevelStyles": {
+    "inner": "Bevel Dalam",
+    "outer": "Bevel Luar",
+    "emboss": "Emboss"
+  },
+  "depth": "Kedalaman",
+  "direction": "Arah",
+  "directions": {
+    "up": "Atas",
+    "down": "Bawah"
+  },
+  "soften": "Haluskan",
+  "altitude": "Ketinggian",
+  "highlight": "Sorotan",
+  "shadow": "Bayangan",
+  "invert": "Balik",
+  "on": "Hidup",
+  "off": "Mati",
+  "highlightBlend": "Mode Campuran Sorotan",
+  "shadowBlend": "Mode Campuran Bayangan"
+}

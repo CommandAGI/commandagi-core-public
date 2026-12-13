@@ -1,0 +1,579 @@
+{
+  "editorLabel": {
+    "draw": "描画",
+    "paint": "ペイント",
+    "sheets": "シート",
+    "3d-design": "3D",
+    "video": "スタジオ",
+    "music": "ミュージックスタジオ",
+    "eda": "回路 / PCB",
+    "data": "データ",
+    "docs": "ドキュメント",
+    "decks": "スライド",
+    "code": "コード"
+  },
+  "mode": {
+    "switcherLabel": "エディターのモード",
+    "byEditor": {
+      "draw": {
+        "paint": {
+          "label": "ペイント",
+          "hint": "表現力のあるラスター + ブラシ操作"
+        },
+        "vector": {
+          "label": "ベクター",
+          "hint": "ペン、図形、精密なノード"
+        },
+        "diagram": {
+          "label": "ダイアグラム",
+          "hint": "図形 + コネクター + 付箋"
+        },
+        "schematic": {
+          "label": "回路図",
+          "hint": "記号 + ピンに結合する配線"
+        },
+        "photo": {
+          "label": "写真",
+          "hint": "ビットマップの調整、フィルター、切り抜き"
+        },
+        "slides": {
+          "label": "スライド",
+          "hint": "複数ページのデッキ + プレゼンテーション"
+        }
+      },
+      "sheets": {
+        "grid": {
+          "label": "グリッド",
+          "hint": "セル + 数式"
+        },
+        "data": {
+          "label": "データ",
+          "hint": "大規模データへのクエリ + サーフェス"
+        },
+        "pivot": {
+          "label": "ピボット",
+          "hint": "グループ化 + 集計"
+        },
+        "chart": {
+          "label": "チャート",
+          "hint": "範囲を可視化"
+        }
+      },
+      "3d-design": {
+        "object": {
+          "label": "オブジェクト",
+          "hint": "ソリッド / フィーチャーによるパーツのモデリング"
+        },
+        "sketch": {
+          "label": "スケッチ",
+          "hint": "2D の拘束付きスケッチ"
+        },
+        "sculpt": {
+          "label": "スカルプト",
+          "hint": "メッシュ化したボディをブラシで彫刻"
+        },
+        "paint": {
+          "label": "ペイント",
+          "hint": "ベクター、テキスト、ステッカーのデカールをモデルに描画"
+        }
+      },
+      "video": {
+        "sequence": {
+          "label": "シーケンス",
+          "hint": "タイムライン / NLE"
+        },
+        "video": {
+          "label": "クリップ",
+          "hint": "1 つのクリップの変形、色、エフェクト"
+        },
+        "audio": {
+          "label": "オーディオ",
+          "hint": "波形: トリム、ゲイン、フェード、ミックス"
+        }
+      },
+      "eda": {
+        "overview": {
+          "label": "概要",
+          "hint": "プロジェクトの要約"
+        },
+        "pcb": {
+          "label": "PCB",
+          "hint": "基板レイアウトエディター"
+        },
+        "sch": {
+          "label": "回路図",
+          "hint": "回路図の作成"
+        },
+        "3d": {
+          "label": "3D",
+          "hint": "3D 基板ビュー"
+        },
+        "setup": {
+          "label": "セットアップ",
+          "hint": "基板の設定 / スタックアップ"
+        },
+        "fab": {
+          "label": "ファブ",
+          "hint": "製造データと出力ファイル"
+        },
+        "surfaces": {
+          "label": "サーフェス",
+          "hint": "CAD 面への配置と配線"
+        },
+        "assembly": {
+          "label": "アセンブリ",
+          "hint": "接続された回路基板"
+        }
+      }
+    }
+  },
+  "selectionPalette": {
+    "label": "選択中の操作",
+    "emptySubmenu": "まだ何もありません。"
+  },
+  "import": {
+    "banner": "<name>{from}</name> から読み込みました — 保存すると {native} ファイルが書き込まれます。"
+  },
+  "files": {
+    "empty": "関連するファイルはありません。",
+    "nameLabel": "ファイル名",
+    "renameFailed": "名前を変更できませんでした",
+    "rename": "名前を変更",
+    "renameNamed": "{name} の名前を変更",
+    "delete": "削除",
+    "deleteNamed": "{name} を削除"
+  },
+  "params": {
+    "title": "パラメーター",
+    "none": "この素材にはパラメーターがありません。そのまま挿入します。",
+    "cancel": "キャンセル",
+    "insert": "挿入"
+  },
+  "timeline": {
+    "noTracks": "トラックはまだありません。",
+    "addKeyHint": "ダブルクリックでキーフレームを追加",
+    "keyHint": "{at} — ドラッグで移動、右クリック / Shift クリックで削除",
+    "keyHintValued": "{at} · {value} — ドラッグで移動、右クリック / Shift クリックで削除"
+  },
+  "transport": {
+    "stop": "停止して巻き戻す",
+    "jumpStart": "先頭へ移動 (Home)",
+    "stepBack": "1 コマ戻る (←)",
+    "play": "再生 (Space)",
+    "pause": "一時停止 (Space)",
+    "stepForward": "1 コマ進む (→)",
+    "jumpEnd": "末尾へ移動 (End)",
+    "loop": "ループ (L)",
+    "playhead": "再生ヘッド",
+    "zoomOut": "縮小 (−)",
+    "zoomIn": "拡大 (+)",
+    "speed": "再生速度",
+    "chooseSpeed": "再生速度を選択",
+    "customSpeed": "任意の再生速度",
+    "customSpeedPlaceholder": "任意",
+    "paused": "一時停止中",
+    "pauseOption": "一時停止",
+    "rate": "{rate}×",
+    "runningHint": "{rate}× で再生中 — タップで一時停止",
+    "pausedHint": "一時停止中 — タップで再開"
+  },
+  "studio": {
+    "template": {
+      "hb-exercise-response": {
+        "label": "運動に対する反応",
+        "question": "運動量が増えると、心拍数、血圧、酸素化はどう変化するか？",
+        "varies": "運動強度"
+      },
+      "hb-heat-ladder": {
+        "label": "熱ストレスの段階",
+        "question": "周囲温度がどこまで上がると、体温調節が追いつかなくなるか？",
+        "varies": "気温"
+      },
+      "hb-altitude": {
+        "label": "高度シリーズ",
+        "question": "吸入酸素分圧が下がると、換気はどこまで補償するか？",
+        "varies": "吸入 O₂ 分率"
+      },
+      "hb-body-form": {
+        "label": "体型の比較",
+        "question": "同じプロトコルは、体型によって違う結果になるか？",
+        "varies": "被験者の身体パラメーター"
+      },
+      "hb-acute-conditions": {
+        "label": "急性状態のパネル",
+        "question": "同じ基準値から、4 つの異なる急性ストレスはどう分かれていくか？",
+        "varies": "状態プリセット"
+      },
+      "chem-notations": {
+        "label": "1 つの分子、3 つの表記",
+        "question": "同じ分子は SMILES、molfile、XYZ のどれから読んでも同じになるか？",
+        "varies": "表記"
+      },
+      "chem-aromatic-redox": {
+        "label": "5 員環芳香族の系列",
+        "question": "ヘテロ原子を 1 つ置換すると、酸化電位はどう変わるか？",
+        "varies": "構造"
+      },
+      "chem-model-comparison": {
+        "label": "モデルの比較",
+        "question": "4 つの溶媒和 / logP モデルは、同じ分子で一致するか？",
+        "varies": "予測モデル"
+      },
+      "chem-temperature-ladder": {
+        "label": "温度の段階",
+        "question": "同じ分子の運動は、凍結状態から高温までどう見えるか？",
+        "varies": "温度"
+      },
+      "chem-analgesic-panel": {
+        "label": "鎮痛薬のパネル",
+        "question": "4 つの一般的な鎮痛薬は、分配と大きさでどう比べられるか？",
+        "varies": "構造"
+      },
+      "chem-electron-cloud": {
+        "label": "電子雲の研究",
+        "question": "結合次数が変わると、全電子密度はどう違うか？",
+        "varies": "構造"
+      },
+      "geo-shock-panel": {
+        "label": "地政学的ショックのパネル",
+        "question": "海峡封鎖、輸出規制、関税、生産削減という 4 つのショックは、1 つの基準と比べてどう違うか？",
+        "varies": "ショックの種類"
+      },
+      "geo-chokepoint-severity": {
+        "label": "要衝の深刻度（ホルムズ海峡）",
+        "question": "ホルムズ海峡の封鎖が 30% から 90% に増えると、用量反応はどうなるか？",
+        "varies": "封鎖の規模"
+      },
+      "phys-medium-ladder": {
+        "label": "熱伝導の段階",
+        "question": "一定温度の 2 点から、熱は金属、ガラス、水をどこまで伝わるか？",
+        "varies": "材料"
+      },
+      "bio-division-ladder": {
+        "label": "成長から分裂まで",
+        "question": "細胞はどのくらいの速さで分裂に必要な面積に達するか、また成長せずに分裂することはあるか？",
+        "varies": "成長速度"
+      },
+      "bio-adhesion-ladder": {
+        "label": "接着と広がり",
+        "question": "界面張力が下がると、接着した 2 つの細胞はどこまで広がるか？",
+        "varies": "接着力"
+      },
+      "brain-drive-ladder": {
+        "label": "制御付きの駆動の段階",
+        "question": "結合は駆動だけの場合に何を加えるか、また駆動がないとどうなるか？",
+        "varies": "外部駆動"
+      }
+    },
+    "templateGallery": {
+      "startFromAnExperiment": "実験から始める",
+      "eachOneIsACohort": "どれも {noun} のコホートで、1 つの変数だけが異なります。実際のプロトコルと同じ形です。後からどこでも変更できます。",
+      "variesVariable": "{variable} を変える",
+      "countNoun": "{count} {noun}",
+      "writesProjectFiles": "プロジェクトファイルを書き込む"
+    },
+    "panes": {
+      "noTrialSelected": "グリッドまたはパラメーターのタブで {noun} を選ぶと、その値を読めます。",
+      "definitionLabel": "定義",
+      "nothingSelected": "ビュー内の項目（原子、臓器、国など）をクリックすると、詳細がここに表示されます。",
+      "inTrial": "<styled>{trialName}</styled> 内",
+      "compareShowsEvery": "比較では、非表示のものを含むすべての {noun} を並べて表示します。違いを見るには {noun} をもう 1 つ追加してください。",
+      "readoutHeader": "読み取り値",
+      "hiddenBadge": "非表示",
+      "valueHeader": "値",
+      "factHeader": "事実",
+      "noTrialSelectedTitle": "何も選択されていません",
+      "nothingSelectedTitle": "何も選択されていません",
+      "nothingToPickTitle": "ここには選べるものがありません",
+      "sourceLabel": "出典",
+      "reference": {
+        "label": "比較対象",
+        "hint": "右側の列が各値と比べる対象",
+        "optBand": "宣言された範囲",
+        "hintBand": "プローブ",
+        "optCohort": "このコホート",
+        "hintCohort": "z",
+        "optNone": "なし",
+        "noDataset": "データセットが読み込まれていません — データタブで追加してください",
+        "colTrials": "この実験の試行",
+        "colDistribution": "分布",
+        "moreTrials": "他の試行",
+        "headBand": "正常",
+        "headTrial": "Δ {name} との差",
+        "headCohort": "コホートに対する z",
+        "headDataset": "パーセンタイル · {label}",
+        "strapLabelBand": "範囲",
+        "strapBand": "各プローブが宣言する範囲です。推定の区間であり、母集団のデータでも診断の基準値でもありません。",
+        "strapLabelTrial": "比較対象",
+        "strapTrial": "試行「{name}」の、同じシミュレーション時刻の値です。",
+        "strapLabelCohort": "コホート",
+        "strapCohort": "この実験のすべての {count} 試行（非表示のものを含む）の平均 ± σ です。このグリッドのみを表し、それ以外には当てはまりません。",
+        "strapLabelDataset": "データセット",
+        "strapDataset": "{label} 内のパーセンタイル — 読み取り値で対応付けた {count} 件の測定値です。比較の精度はそのファイルに依存します。"
+      },
+      "time": {
+        "scrub": "より前の時刻でこの試行を読む",
+        "live": "ライブ",
+        "scrubbed": "読み取り中",
+        "toLive": "ライブに戻る",
+        "samples": "{count} 件のサンプル",
+        "samplesTruncated": "直近 {count} 件のサンプル"
+      },
+      "allPicked": "{count} 件すべて選択済み"
+    },
+    "trialGrid": {
+      "nothingToObserveYet": "観察するものはまだありません",
+      "experimentHoldsTrials": "実験には {plural} を含められます。1 つ追加すると、ここに専用のビューができます。以降に追加するものは、前の {singular} のパラメーターを引き継ぐので、一度に 1 つの変数だけを変えられます。",
+      "everyTrialHidden": "すべての {noun} が非表示です。それらは動作を続けており、比較にも含まれています。パラメーターのタブの目のアイコンで 1 つずつ表示に戻せます。",
+      "reframe": "表示位置を調整",
+      "viewSettingsFor": "{name} のビュー設定",
+      "detailsFor": "{name} の詳細",
+      "backToTheGrid": "グリッドに戻る",
+      "fillTheViewArea": "ビュー領域いっぱいに表示"
+    },
+    "parametersPanel": {
+      "noTrialsYet": "{plural} はまだありません。1 つ追加して実験を始めてください。以降の {singular} は設定を引き継ぐので、一度に 1 つの変更だけを行えます。",
+      "newTrial": "新しい {noun}",
+      "experimentDefaults": "実験の既定値",
+      "everyTrialThatHasNotSetItsOwn": "独自の設定を持たないすべての {noun}",
+      "collapseTrial": "{name} を折りたたむ",
+      "expandTrial": "{name} を展開",
+      "selectTrial": "{name} を選択",
+      "renameTrial": "{name} の名前を変更",
+      "hideTrialInGrid": "グリッドで {name} を非表示",
+      "showTrialInGrid": "グリッドで {name} を表示",
+      "deleteTrial": "{name} を削除",
+      "followingExperimentDefaults": "実験の既定値に従っています。ここで変更した内容は、この {noun} にのみ適用されます。",
+      "settingsOfItsOwn": "独自の設定 {count, plural, one {# 件} other {# 件}}",
+      "everythingElseFollowsExperiment": "— それ以外は実験に従います。"
+    },
+    "paramControls": {
+      "aboutGroup": "{label} について",
+      "resetToExperimentDefault": "{label} を実験の既定値に戻す",
+      "choosePlaceholder": "選択…",
+      "nothingHereYet": "まだ何もありません。",
+      "oneAtATime": "一度に 1 つ",
+      "one": "1"
+    },
+    "viewSettingsSheet": {
+      "lightingStudio": "スタジオ",
+      "lightingClinical": "臨床",
+      "lightingInspection": "検査",
+      "lightingSoft": "ソフト",
+      "lightingDramatic": "ドラマチック",
+      "skyboxMatchTheme": "テーマに合わせる",
+      "skyboxNone": "なし",
+      "skyboxStudio": "スタジオ",
+      "skyboxNatural": "自然",
+      "skyboxHome": "住宅",
+      "skyboxStore": "店舗",
+      "skyboxWarehouse": "倉庫",
+      "skyboxFactory": "工場",
+      "skyboxSpace": "宇宙",
+      "viewOfTrial": "ビュー · {name}",
+      "view": "ビュー",
+      "presentation": "表示",
+      "environment": "環境",
+      "lighting": "照明",
+      "skybox": "スカイボックス",
+      "ground": "地面",
+      "groundNote": "被写体の下にある、影を受ける床です。",
+      "orthographic": "平行投影",
+      "orthographicNote": "奥行きに関係なくサイズを比べられます。",
+      "grid": "グリッド",
+      "viewsPerRow": "1 行あたりのビュー数",
+      "everyViewInExperiment": "この実験のすべてのビュー",
+      "thisViewOnly": "このビューのみ",
+      "useExperimentsViewSettings": "実験のビュー設定を使う",
+      "followsExperimentHint": "このビューは実験に従います（そのレイヤーも含む）。実験を変更すると、このビューも変わります。",
+      "keepsOwnSettingsHint": "このビューは、下で変更する項目と、パラメーターで設定したレイヤーについて独自の設定を保持します。それ以外は実験に従います。",
+      "fewerViewsPerRow": "1 行のビューを減らす",
+      "moreViewsPerRow": "1 行のビューを増やす",
+      "oneWideViewPerRow": "1 行に 1 つの広いビュー",
+      "viewsPerRowCount": "1 行あたり {count} ビュー",
+      "close": "閉じる",
+      "howThisOpens": "開き方",
+      "openViewFromDocument": "実験の作成者が設定したとおりに開きます。ここから変更した内容はあなただけのものです。",
+      "openViewFromYou": "前回の続きから開きます。作成者の設定を見るには、リセットしてください。",
+      "openViewSaveAsMyDefault": "自分の既定にする",
+      "openViewSaveAsDocument": "実験のビューとして保存",
+      "openViewReset": "実験のビューにリセット"
+    },
+    "toolbar": {
+      "moreViewOptions": "表示のその他のオプション",
+      "more": "その他",
+      "view": "表示",
+      "speedCappedLabel": "速度に上限あり",
+      "speedCapped": "{achieved}× で実行中",
+      "speedCappedHint": "要求値 {requested}× — このソルバーは今は {achieved}× までしか維持できません。"
+    },
+    "dataPanel": {
+      "named": "Named in this experiment",
+      "unavailable": "The library is not available here."
+    }
+  },
+  "viewport": {
+    "layers": "レイヤー",
+    "showAll": "すべて表示",
+    "hideAll": "すべて非表示",
+    "noLayers": "ここに表示や非表示を切り替えられるものはまだありません。",
+    "layerCount": "{count, plural, one {# 件} other {# 件}}",
+    "splitLabel": "ビューポートを分割",
+    "splitTo": "{layout} に分割",
+    "paneLabel": "ペイン {n}",
+    "paneView": "ペイン {n} の表示"
+  },
+  "regions": {
+    "panelActionsBar": {
+      "panelTools": "パネルのツール",
+      "appTools": "アプリのツール",
+      "moreTools": "その他のツール",
+      "moreOptions": "{label} のその他のオプション",
+      "emptySubmenu": "まだ何もありません。"
+    }
+  },
+  "creative": {
+    "tools": "ツール",
+    "foreground": "前景色",
+    "background": "背景色",
+    "swapColors": "色を入れ替え (X)",
+    "defaultColors": "既定の色 (D)",
+    "reset": "{name} をリセット",
+    "turnOn": "{name} をオンにする",
+    "turnOff": "{name} をオフにする",
+    "collapse": "{name} を折りたたむ",
+    "expand": "{name} を展開",
+    "scrub": "ドラッグして変更するか、値を入力してください",
+    "scrubAtMin": "最小値です: {value}",
+    "scrubAtMax": "最大値です: {value}",
+    "pickColor": "色を選択",
+    "noFile": "ファイルなし",
+    "chooseFile": "{name}を選択",
+    "quickActions": "クイック操作",
+    "layers": "レイヤー",
+    "showLayer": "{name} を表示",
+    "hideLayer": "{name} を非表示",
+    "lockLayer": "{name} をロック",
+    "unlockLayer": "{name} のロックを解除",
+    "effects": "エフェクト",
+    "showEffects": "{name} のエフェクトを表示",
+    "hideEffects": "{name} のエフェクトを非表示",
+    "filterKind": "種類で絞り込む",
+    "allKinds": "すべて",
+    "blendMode": "合成モード",
+    "opacity": "不透明度:",
+    "fill": "塗り:",
+    "layerCount": "{count, plural, one {# 個のレイヤー} other {# 個のレイヤー}}",
+    "zoom": "ズーム",
+    "zoomPresets": "ズームのプリセット",
+    "fit": "全体表示",
+    "previous": "前へ",
+    "next": "次へ",
+    "findTools": "ツールとコマンドを検索",
+    "noMatch": "「{query}」に一致するツールもコマンドもありません",
+    "searchLabel": "ツールとコマンド",
+    "allTools": "すべてのツール",
+    "dismiss": "非表示にする",
+    "selected": "{count, plural, one {# 件選択中} other {# 件選択中}}",
+    "clearSelection": "選択を解除",
+    "rating": "{count, plural, =0 {星なし} one {星 #} other {星 #}}",
+    "flagged": "フラグ付き",
+    "rejected": "却下",
+    "moreActions": "その他の操作",
+    "fieldLabel": "{label}:",
+    "fillColor": "塗り (X)",
+    "strokeColor": "線 (X)",
+    "swapFillStroke": "塗りと線を入れ替え (Shift+X)",
+    "defaultFillStroke": "既定の塗りと線 (D)",
+    "noPaint": "なし (/)",
+    "layerMask": "{name} のレイヤーマスク",
+    "targetLayer": "{name} を対象にする",
+    "targetedLayer": "{name} が対象です"
+  },
+  "opPanel": {
+    "minimize": "最小化",
+    "restore": "元に戻す",
+    "close": "閉じる",
+    "minimizeOp": "{name} を最小化",
+    "restoreOp": "{name} を元に戻す",
+    "closeOp": "{name} を閉じる"
+  },
+  "operations": {
+    "apply": "適用",
+    "cancel": "キャンセル",
+    "failed": "適用できませんでした: {message}",
+    "useSelection": "選択を使用",
+    "addItem": "{field} に追加",
+    "removeItem": "{item} を削除",
+    "item": "{field} {index}",
+    "nothingPicked": "何も選択されていません",
+    "pickInView": "ビューで選択…",
+    "picked": "{count, plural, one {# 件選択} other {# 件選択}}",
+    "set": "{field} を設定",
+    "json": "JSON の値",
+    "invalidJson": "有効な JSON ではありません。",
+    "errors": {
+      "required": "必須です。",
+      "type": "{expected} である必要があります。",
+      "integer": "整数である必要があります。",
+      "enum": "{expected} のいずれかである必要があります。",
+      "const": "{expected} である必要があります。",
+      "minimum": "{expected} 以上である必要があります。",
+      "maximum": "{expected} 以下である必要があります。",
+      "exclusiveMinimum": "{expected} より大きい必要があります。",
+      "exclusiveMaximum": "{expected} より小さい必要があります。",
+      "minItems": "少なくとも {expected} 件必要です。",
+      "maxItems": "最大 {expected} 件までです。",
+      "additional": "定義されていない項目です。",
+      "pattern": "形式が正しくありません。",
+      "anyOf": "許可された形式に一致しません。"
+    },
+    "useSelectionFor": "{field} に選択を使用",
+    "filter": "{field} を絞り込む",
+    "addTo": "{field} に追加",
+    "choose": "選択…",
+    "chooseFor": "{field} を選択",
+    "recordName": "{field}の名前",
+    "recordValue": "{name}の値",
+    "recordNewName": "{field}の新しい名前"
+  },
+  "bomTable": {
+    "quantity": "Quantity",
+    "partNumber": "Part",
+    "partNumberTitle": "The part number, else the manufacturer part number (MPN)",
+    "name": "Name",
+    "qty": "Qty",
+    "supplier": "Supplier",
+    "unit": "Unit",
+    "unitTitle": "The unit price the roll-up chose at a quantity of {quantity}",
+    "extended": "Ext.",
+    "extendedTitle": "What the line adds to one product: its order at the chosen quantity, over that quantity",
+    "made": "made",
+    "noPrice": "No price",
+    "rodNoMaterial": "No material stated",
+    "rodLength": "{length} mm",
+    "rodStrands": "{strands, plural, one {# strand} other {# strands}}",
+    "rodFrom": "Start held on {on} ({kind})",
+    "rodTo": "End held on {on} ({kind})",
+    "lines": "{lines, plural, one {# line} other {# lines}}, {parts, plural, one {# part} other {# parts}}",
+    "extendedTotal": "Lines at {quantity}: {total} per product",
+    "rollupTotal": "Roll-up total with process, assembly and inspection: {total}",
+    "unpriced": "{count, plural, one {# line has no price} other {# lines have no price}}",
+    "pending": "{count, plural, one {# design an item names is} other {# designs items name are}} priced by commandagi check",
+    "short": "Short",
+    "shortTitle": "Units the offers do not cover at a quantity of {quantity}",
+    "shortOf": "{short} of {need} not covered",
+    "needOf": "The order for {quantity} makes {need}: {use} used, the rest spares, attrition or a panel's",
+    "qtyAndNeed": "{qty} ({need})",
+    "through": "{offer} through {via}",
+    "shortLines": "{count, plural, one {# line is short} other {# lines are short}} at {quantity}",
+    "shortLine": "{part}: {covered} of {need} covered, {short} short.",
+    "shortNext": "Next: {offers}.",
+    "shortNoOffer": "No other offer fills it.",
+    "indication": "an indication, not a price",
+    "notApproved": "Not approved",
+    "useOf": "{use} × {quantity} = {total}",
+    "buys": "{offer}: buy {ordered} × {pack}",
+    "buysCount": "{offer}: buy {ordered}"
+  }
+}

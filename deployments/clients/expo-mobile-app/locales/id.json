@@ -1,0 +1,16 @@
+{
+  "CFBundleDisplayName": "CommandAGI",
+  "NSCameraUsageDescription": "CommandAGI menyiarkan kamera Anda dalam mode pekerja yang terlihat dan dapat mengambil satu foto saat Anda mengetuk tombol rana di layar. Aplikasi ini juga memakai kedalaman LiDAR ARKit di perangkat yang didukung.",
+  "NSMicrophoneUsageDescription": "CommandAGI menyiarkan mikrofon Anda dalam mode pekerja agar agen dapat mendengar lingkungan Anda.",
+  "NSBluetoothAlwaysUsageDescription": "CommandAGI memakai Bluetooth untuk menemukan dan menyiapkan kamera di dekat Anda, menghubungkan periferal gaya atau sentuh dalam mode pekerja, dan memungkinkan Anda memilih data sementara hanya-baca dari perangkat BLE di dekat Anda.",
+  "NSLocationWhenInUseUsageDescription": "CommandAGI memakai lokasi untuk membaca jaringan Wi-Fi Anda saat ini ketika menyiapkan kamera di dekat Anda dan, jika Anda mengaktifkan lokasi perangkat secara terpisah, untuk memberikan lokasi Anda saat ini kepada agen Anda.",
+  "NSHealthShareUsageDescription": "Dengan izin Anda, CommandAGI membaca ringkasan kebugaran terbatas — langkah, energi aktif, detak jantung, tidur, dan olahraga — saat agen memintanya selagi perangkat ini daring.",
+  "NSHealthUpdateUsageDescription": "CommandAGI tidak menulis ke Kesehatan. Aplikasi ini hanya membaca ringkasan kebugaran yang Anda izinkan.",
+  "NSContactsUsageDescription": "Saat Anda menghubungkan Kontak, CommandAGI dapat mencari dan menyimpan kontak untuk agen Anda selagi perangkat ini daring.",
+  "NSCalendarsUsageDescription": "Saat Anda menghubungkan Kalender, CommandAGI dapat membaca dan menyimpan acara untuk agen Anda selagi perangkat ini daring.",
+  "NSRemindersUsageDescription": "Saat Anda menghubungkan Pengingat, CommandAGI dapat membaca dan menyimpan pengingat untuk agen Anda selagi perangkat ini daring.",
+  "NSCalendarsFullAccessUsageDescription": "Saat Anda menghubungkan Kalender, CommandAGI dapat membaca dan menyimpan acara untuk agen Anda selagi perangkat ini daring.",
+  "NSRemindersFullAccessUsageDescription": "Saat Anda menghubungkan Pengingat, CommandAGI dapat membaca dan menyimpan pengingat untuk agen Anda selagi perangkat ini daring.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Izinkan CommandAGI mengakses lokasi Anda.",
+  "NSLocationAlwaysUsageDescription": "Izinkan CommandAGI mengakses lokasi Anda."
+}

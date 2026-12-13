@@ -1,0 +1,33 @@
+{
+  "name": "@commandagi/app-contract",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The coordination contract editor: `.rfc.tsx` and `.case.tsx` files (docs/formats.md), opened in a workbench pane (packages/appkit/workbench/apps.json). A draft is the code; a submitted RFC or case is the id the code names, read live from the API.",
+  "exports": {
+    "./ui": "./src/ui/ContractEditor.tsx",
+    "./files": "./src/ui/files.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/primitives": "workspace:*",
+    "@commandagi/document": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "@commandagi/world": "workspace:*",
+    "@semaphore-protocol/group": "4.14.3",
+    "@semaphore-protocol/identity": "4.14.3",
+    "@semaphore-protocol/proof": "4.14.3",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  }
+}

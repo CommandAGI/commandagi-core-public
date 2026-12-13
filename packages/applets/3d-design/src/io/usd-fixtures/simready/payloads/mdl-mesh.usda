@@ -1,0 +1,28 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Geometries"
+{
+    def Mesh "mdl_panel" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [3]
+        int[] faceVertexIndices = [0, 1, 2]
+        point3f[] points = [(0, 0, 0), (0.1, 0, 0), (0, 0, 0.1)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (0, 1)]
+        prepend rel material:binding = </Geometries/mdl_panel/Materials/mdl_mat>
+
+        def Scope "Materials"
+        {
+            def Material "mdl_mat" (
+                prepend references = @./mdl-materials.usda@</Materials/mdl_mat>
+            )
+            {
+            }
+        }
+    }
+}

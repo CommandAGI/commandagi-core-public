@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "CommandAGI"
+  },
+  "extDescription": {
+    "message": "Bringt diesen Browser als eigene Maschine zu CommandAGI: Agenten steuern Ihre Tabs, ein Roboter am Kabel behält seinen Port."
+  },
+  "pageLang": {
+    "message": "de"
+  },
+  "pageDir": {
+    "message": "ltr"
+  },
+  "actionTitle": {
+    "message": "CommandAGI"
+  },
+  "popupLede": {
+    "message": "Dieser Browser als Maschine in Ihrer Flotte."
+  },
+  "popupLinkPlaceholder": {
+    "message": "Verbindungslink einfügen"
+  },
+  "popupPair": {
+    "message": "Diesen Browser koppeln"
+  },
+  "popupPin": {
+    "message": "Diesen Tab anheften"
+  },
+  "popupUnpin": {
+    "message": "Diesen Tab lösen"
+  },
+  "popupRobot": {
+    "message": "Roboter verbinden"
+  },
+  "popupUnpair": {
+    "message": "Kopplung aufheben"
+  },
+  "statusRole": {
+    "message": "Rolle"
+  },
+  "statusRoleDefer": {
+    "message": "Tabs für die Desktop-App"
+  },
+  "statusRoleRegister": {
+    "message": "Dieser Browser ist eine Maschine"
+  },
+  "statusRoleChecking": {
+    "message": "Wird geprüft…"
+  },
+  "statusWhy": {
+    "message": "Grund"
+  },
+  "statusPaired": {
+    "message": "Gekoppelt"
+  },
+  "statusPairedYes": {
+    "message": "ja"
+  },
+  "statusPairedNot": {
+    "message": "noch nicht — melden Sie sich an oder fügen Sie einen Verbindungslink ein"
+  },
+  "statusStatus": {
+    "message": "Status"
+  },
+  "statusScreen": {
+    "message": "Bildschirm"
+  },
+  "statusScreenNone": {
+    "message": "kein steuerbarer Tab (eine chrome://-Seite kann nicht debuggt werden)"
+  },
+  "statusUntitled": {
+    "message": "(ohne Titel)"
+  },
+  "statusScreenPinned": {
+    "message": "$1 · angeheftet"
+  },
+  "statusLastError": {
+    "message": "Letzter Fehler"
+  },
+  "panelNoAnswer": {
+    "message": "der Hintergrundprozess der Erweiterung hat nicht geantwortet"
+  },
+  "roleNoDesktop": {
+    "message": "Keine CommandAGI-Desktop-App auf diesem Computer — dieser Browser ist eine eigene Maschine."
+  },
+  "roleNotRunning": {
+    "message": "Die CommandAGI-Desktop-App ist installiert, läuft aber nicht ($1) — dieser Browser ist eine eigene Maschine."
+  },
+  "roleBridgeClosed": {
+    "message": "Die Verbindung zur Desktop-App wurde geschlossen — dieser Browser ist eine eigene Maschine."
+  },
+  "roleBridgeClosedBecause": {
+    "message": "Die Verbindung zur Desktop-App wurde geschlossen ($1) — dieser Browser ist eine eigene Maschine."
+  },
+  "roleDefer": {
+    "message": "Mit der CommandAGI-Desktop-App verbunden — sie verwaltet diesen Computer, und diese Erweiterung gibt ihr die Tabs."
+  },
+  "robotTitle": {
+    "message": "CommandAGI — Roboter"
+  },
+  "robotHeading": {
+    "message": "Roboter am Kabel"
+  },
+  "robotLede": {
+    "message": "Lassen Sie dieses Fenster offen, solange der Roboterarm aktiv ist — ein serieller Port braucht eine Seite, und das ist sie."
+  },
+  "robotNotConnected": {
+    "message": "nicht verbunden"
+  },
+  "robotLinkPlaceholder": {
+    "message": "Verbindungslink des Roboters einfügen"
+  },
+  "robotStart": {
+    "message": "Roboterarm verbinden"
+  },
+  "robotStop": {
+    "message": "Stoppen und stromlos schalten"
+  },
+  "robotNoWebSerial": {
+    "message": "dieser Browser hat kein WebSerial (nur Chromium)"
+  },
+  "robotReconnecting": {
+    "message": "Verbindung zum Roboterarm wird wiederhergestellt, auf den diese Erweiterung schon Zugriff hat…"
+  },
+  "robotPickPort": {
+    "message": "USB-Port des Roboterarms auswählen…"
+  },
+  "robotStopped": {
+    "message": "gestoppt — der Roboterarm ist stromlos"
+  },
+  "optionsTitle": {
+    "message": "CommandAGI — was diese Erweiterung kann und nicht kann"
+  },
+  "optionsHeading": {
+    "message": "Was diese Erweiterung kann und nicht kann"
+  },
+  "optionsLede": {
+    "message": "Anmeldung und Kopplung sind im Popup der Symbolleiste. Diese Seite gibt es, weil eine Maschine, die in Ihrem Namen klickt, Ihnen klar sagen muss, was sie erreicht, und weil jede Berechtigung an etwas prüfbar sein soll, das sie wirklich tut."
+  },
+  "optionsReach": {
+    "message": "Reichweite"
+  },
+  "optionsTabs": {
+    "message": "Ihre Tabs"
+  },
+  "optionsTabsBody": {
+    "message": "Ja, vollständig. Klicks und Tastenanschläge gehen über das DevTools-Protokoll, daher erhalten Seiten sie als echte Benutzereingaben und nicht als die synthetischen, die viele Websites ignorieren. Chrome zeigt auf jedem gesteuerten Tab ein Banner; wenn Sie es schließen, erreicht die Maschine diesen Tab sofort nicht mehr."
+  },
+  "optionsScreen": {
+    "message": "Ihr Bildschirm"
+  },
+  "optionsScreenBody": {
+    "message": "Jeder Tab dieses Browsers, für einen Agenten, dem Sie eine Berechtigung geben: Er kann sie auflisten, sehen, welchen Sie gerade ansehen, und jeden davon beobachten. Nie der Desktop, nie eine andere Anwendung, nie ein Fenster außerhalb des Browsers."
+  },
+  "optionsRobot": {
+    "message": "Ein Roboter am Kabel"
+  },
+  "optionsRobotBody": {
+    "message": "Ja, über USB-seriell, im Roboterfenster. Sie wählen den Port einmal; danach hält die Erweiterung die Berechtigung und fragt nicht erneut."
+  },
+  "optionsComputer": {
+    "message": "Ihr Computer"
+  },
+  "optionsComputerNo": {
+    "message": "Nein."
+  },
+  "optionsComputerBody": {
+    "message": "Keine Browsererweiterung kann Eingaben in das Betriebssystem einspeisen, und diese tut auch nicht so: Sie meldet kein Dateisystem, keine shell und keine Desktop-Eingabe an, damit ein Agent, der mit ihr plant, die Grenze sieht, statt sie zu entdecken. Wenn Sie Ihren ganzen Computer auf die Plattform bringen möchten, installieren Sie die Desktop-App — und wenn sie schon installiert ist, registriert diese Erweiterung nichts und gibt ihr nur die Tabs."
+  },
+  "optionsPermissions": {
+    "message": "Berechtigungen und was sie nutzt"
+  },
+  "optionsDebuggerBody": {
+    "message": "Vertrauenswürdige Maus- und Tastaturereignisse, Screenshots von Tabs und das Lesen der Seite als Text. Ein Kanal für alle drei; deshalb funktionieren Eingaben auch auf Websites, die skriptgesteuerte Klicks ablehnen."
+  },
+  "optionsTabsPermBody": {
+    "message": "Titel und Adressen der Tabs, damit die Maschine sie auflisten und Sie einen anheften können."
+  },
+  "optionsNativeBody": {
+    "message": "Die CommandAGI-Desktop-App erkennen, damit diese Erweiterung ihr den Vortritt lässt, statt Ihrer Flotte eine doppelte Maschine hinzuzufügen."
+  },
+  "optionsStorageBody": {
+    "message": "Ihre Kopplung und Ihr angehefteter Tab. Chrome beendet eine untätige Erweiterung binnen Sekunden; ohne dies müssten Sie jedes Mal neu koppeln."
+  },
+  "optionsSiteAccess": {
+    "message": "Websitezugriff"
+  },
+  "optionsSiteNone": {
+    "message": "Nur CommandAGI."
+  },
+  "optionsSiteBody": {
+    "message": "Diese Erweiterung liest und ändert keine Daten auf Websites und fügt keine Skripte in Seiten ein. Sie erreicht die API von CommandAGI, um diesen Browser in Ihr Konto zu bringen, und 127.0.0.1 und localhost, um sich mit der CommandAGI-App auf diesem Computer zu koppeln."
+  },
+  "pairNothing": {
+    "message": "nichts eingefügt"
+  },
+  "pairNoFragment": {
+    "message": "dieser Link hat nach dem '#' keine Zugangsdaten"
+  },
+  "pairNoHost": {
+    "message": "dieser Link nennt keinen Host (#h=<host>&n=<name>&k=<code>)"
+  },
+  "pairBadCode": {
+    "message": "der Code dieses Links fehlt oder ist fehlerhaft"
+  },
+  "pairUnreachable": {
+    "message": "kein CommandAGI-Host antwortete unter $1: kopple mit dem Host auf diesem Computer"
+  },
+  "pairRefused": {
+    "message": "$1 hat die Kopplung abgelehnt: $2"
+  },
+  "pairNoCredential": {
+    "message": "$1 antwortete ohne Gerätezugang"
+  },
+  "pairDeferring": {
+    "message": "dieser Browser gibt seine Tabs an die CommandAGI-Desktop-App, daher koppelt er nicht als eigene Maschine"
+  },
+  "hostGreeting": {
+    "message": "Dieser Browser ist auf CommandAGI verfügbar."
+  },
+  "hostSocketError": {
+    "message": "die Verbindung zu CommandAGI ist fehlgeschlagen; neuer Versuch"
+  },
+  "hostUnhandled": {
+    "message": "dieser Browser kann '$1' nicht ausführen"
+  },
+  "robotNotPaired": {
+    "message": "füge zuerst den Kopplungslink des Arms ein"
+  },
+  "robotPairedWith": {
+    "message": "gekoppelt mit $1"
+  },
+  "popupSignIn": {
+    "message": "Bei CommandAGI anmelden"
+  },
+  "popupOrLink": {
+    "message": "Oder mit der CommandAGI-App auf diesem Computer koppeln:"
+  },
+  "statusSignedIn": {
+    "message": "angemeldet bei $1"
+  },
+  "signInClosed": {
+    "message": "das Anmeldefenster wurde geschlossen, bevor Sie zugestimmt haben"
+  },
+  "signInRefused": {
+    "message": "Sie haben CommandAGI für Chrome nicht zugestimmt"
+  },
+  "signInFailed": {
+    "message": "Anmeldung fehlgeschlagen ($1)"
+  },
+  "signInStateMismatch": {
+    "message": "die Antwort der Anmeldung gehörte nicht zu dieser Anfrage: melden Sie sich erneut an"
+  },
+  "signInUnreachable": {
+    "message": "CommandAGI hat unter $1 nicht geantwortet"
+  },
+  "signInEnded": {
+    "message": "die Anmeldung dieses Browsers wurde beendet (Verbundene Apps): melden Sie sich erneut an"
+  },
+  "signOutFailed": {
+    "message": "hier abgemeldet, aber die Anmeldung konnte nicht beendet werden ($1): entfernen Sie CommandAGI für Chrome unter Verbundene Apps"
+  },
+  "optionsAccount": {
+    "message": "Konto"
+  },
+  "optionsAccountBody": {
+    "message": "Wohin die Anmeldung geht. Lassen Sie commandagi.com, außer Sie arbeiten an CommandAGI selbst."
+  },
+  "optionsPlatformProduction": {
+    "message": "commandagi.com"
+  },
+  "optionsPlatformDev": {
+    "message": "dev.commandagi.com"
+  },
+  "optionsPlatformLocal": {
+    "message": "dieser Computer (localhost)"
+  },
+  "optionsIdentityBody": {
+    "message": "Anmeldung: ein Chrome-Fenster, in dem Sie sich bei CommandAGI anmelden und diesen Browser freigeben. Die Erweiterung behält nur, was die Verbindung dieses Browsers erneuert, und nichts sonst von Ihrem Konto."
+  }
+}

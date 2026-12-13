@@ -1,0 +1,348 @@
+{
+  "editor": {
+    "toolbar": {
+      "present": "Tayangkan"
+    },
+    "selectionPalette": {
+      "format": "Format",
+      "title": "Judul",
+      "heading": "Heading",
+      "body": "Isi",
+      "bold": "Tebal",
+      "italic": "Miring",
+      "underline": "Garis bawah",
+      "replaceWith": "Ganti dengan",
+      "replaceUrl": "Dari URL…",
+      "shape": "Bentuk"
+    },
+    "align": {
+      "left": "Rata kiri",
+      "hcenter": "Rata tengah",
+      "right": "Rata kanan",
+      "top": "Rata atas",
+      "vmiddle": "Rata tengah vertikal",
+      "bottom": "Rata bawah"
+    },
+    "commands": {
+      "align": "Rata",
+      "group": "Grupkan",
+      "ungroup": "Lepas grup",
+      "duplicate": "Duplikat",
+      "delete": "Hapus",
+      "undo": "Batalkan",
+      "redo": "Ulangi",
+      "lock": "Kunci",
+      "unlock": "Buka kunci",
+      "bringToFront": "Bawa ke depan",
+      "sendToBack": "Kirim ke belakang",
+      "newSlide": "Slide baru",
+      "duplicateSlide": "Duplikat slide",
+      "deleteSlide": "Hapus slide",
+      "editMaster": "Edit master",
+      "closeMaster": "Tutup master",
+      "distributeHorizontal": "Distribusikan secara horizontal",
+      "distributeVertical": "Distribusikan secara vertikal"
+    },
+    "groupName": "Grup {number}",
+    "groups": {
+      "tools": "Alat",
+      "arrange": "Susun",
+      "edit": "Edit",
+      "slides": "Slide",
+      "view": "Tampilan",
+      "file": "Berkas"
+    },
+    "panels": {
+      "slides": "Slide",
+      "library": "Pustaka",
+      "properties": "Properti",
+      "layers": "Lapisan",
+      "notes": "Catatan",
+      "master": "Master"
+    },
+    "notesPlaceholder": "Catatan pembicara untuk slide ini",
+    "keys": {
+      "click": "Klik",
+      "shiftClick": "Shift+Klik",
+      "drag": "Seret",
+      "doubleClick": "Klik dua kali"
+    },
+    "hints": {
+      "select": "untuk memilih",
+      "addToSelection": "untuk menambahkan ke pilihan",
+      "move": "untuk memindahkan",
+      "editText": "untuk mengedit teks",
+      "placeText": "untuk menempatkan kotak teks",
+      "drawBox": "untuk menggambar kotaknya",
+      "draw": "untuk menggambar",
+      "defaultSize": "untuk ukuran default",
+      "placeImage": "untuk menempatkan gambar"
+    },
+    "status": {
+      "slide": "Slide",
+      "oneSlide": "1 slide",
+      "noErrors": "Tidak ada kesalahan",
+      "problems": "{count, plural, one {# masalah} other {# masalah}}",
+      "problemsHint": "Gambar tanpa berkas, atau elemen di luar slide-nya. Klik untuk menampilkan yang pertama.",
+      "layout": "Tata letak"
+    },
+    "menu": {
+      "export": "Ekspor…"
+    },
+    "loading": "Membuka…",
+    "download": "Unduh",
+    "close": "Tutup",
+    "prompts": {
+      "title": "Klik untuk menambahkan judul",
+      "subtitle": "Klik untuk menambahkan subjudul",
+      "body": "Klik untuk menambahkan teks"
+    },
+    "master": {
+      "titleSample": "Gaya judul",
+      "subtitleSample": "Gaya subjudul",
+      "bodySample": "Gaya teks isi"
+    },
+    "slideNumber": "Slide {number}",
+    "pickImage": {
+      "title": "Sebuah gambar",
+      "body": "Berkas gambar di drive ini, atau jalur, alamat, atau URL yang diketik."
+    },
+    "error": {
+      "pptxLosses": "Sebagian presentasi tidak punya elemen di slide: {parts}.",
+      "cannotWriteDeck": "Host ini tidak dapat menulis berkas presentasi (.deck.tsx) di samping presentasi, jadi tidak disimpan.",
+      "loadFailed": "Presentasi tidak dapat dimuat ({status})."
+    },
+    "losses": {
+      "picture": "{count} gambar: elemen slide mengambil berkas atau URL, dan gambarnya tidak ditulis sebagai berkas",
+      "chart": "{count} diagram atau tabel: elemen slide tidak punya diagram atau tabel",
+      "mixedSizes": "{count} kotak teks yang potongannya tidak semuanya satu ukuran: elemen teks punya satu ukuran, dan ukuran potongan pertama yang dipakai",
+      "group": "{count} grup bentuk: kotaknya ditetapkan dalam kerangka grup itu sendiri, jadi bentuknya diletakkan menurut pergeseran grupnya, bukan di tempat presentasi menggambarnya"
+    },
+    "library": {
+      "notAnImage": "{name} bukan gambar yang dapat ditampilkan slide",
+      "unavailable": "Pustaka tidak tersedia di sini"
+    }
+  },
+  "slideList": {
+    "title": "Slide",
+    "addSlide": "Tambah slide",
+    "duplicateSlide": "Duplikat slide",
+    "deleteSlide": "Hapus slide",
+    "slideAriaLabel": "Slide {number}",
+    "actionsForSlide": "Tindakan untuk slide {number}",
+    "emptySubmenu": "Belum ada apa-apa di sini.",
+    "master": "Master",
+    "masterTitle": "Master dan tata letak"
+  },
+  "inspector": {
+    "title": "Properti",
+    "sections": {
+      "slide": "Slide",
+      "style": "Gaya",
+      "alignSelection": "Rata ke pilihan",
+      "alignSlide": "Rata ke slide",
+      "transform": "Transformasi",
+      "appearance": "Tampilan",
+      "text": "Teks",
+      "image": "Gambar",
+      "textFrame": "Bingkai teks",
+      "master": "Master",
+      "layout": "Tata letak",
+      "placeholder": "Placeholder"
+    },
+    "rows": {
+      "layout": "Tata letak",
+      "background": "Latar belakang",
+      "present": "Tayangkan",
+      "placeholder": "Placeholder",
+      "x": "X",
+      "y": "Y",
+      "w": "L",
+      "h": "T",
+      "rotation": "Putar",
+      "fill": "Isi",
+      "stroke": "Garis tepi",
+      "strokeWidth": "Tebal garis tepi",
+      "corners": "Sudut",
+      "opacity": "Opasitas",
+      "fontSize": "Ukuran",
+      "color": "Warna",
+      "style": "Gaya",
+      "align": "Rata",
+      "vertical": "Vertikal",
+      "columns": "Kolom",
+      "gutter": "Celah",
+      "inset": "Jarak dalam",
+      "distribute": "Distribusi",
+      "spacing": "Jarak",
+      "placeholders": "Placeholder",
+      "position": "Posisi",
+      "size": "Ukuran"
+    },
+    "present": {
+      "show": "Tampilkan",
+      "skip": "Lewati"
+    },
+    "styles": {
+      "plain": "Polos",
+      "ink": "Tinta",
+      "editorial": "Editorial",
+      "signal": "Sinyal"
+    },
+    "alignEdges": {
+      "left": "Rata kiri",
+      "hcenter": "Rata tengah",
+      "right": "Rata kanan",
+      "top": "Rata atas",
+      "vmiddle": "Rata tengah vertikal",
+      "bottom": "Rata bawah"
+    },
+    "placeholderOf": "{name} dari {layout}",
+    "bold": "Tebal",
+    "italic": "Miring",
+    "underline": "Garis bawah",
+    "align": {
+      "left": "Kiri",
+      "center": "Tengah",
+      "right": "Kanan",
+      "justify": "Rata kiri-kanan"
+    },
+    "valign": {
+      "top": "Atas",
+      "middle": "Tengah",
+      "bottom": "Bawah"
+    },
+    "distribute": {
+      "horizontal": "Distribusikan secara horizontal",
+      "vertical": "Distribusikan secara vertikal"
+    },
+    "spacingAuto": "Otomatis",
+    "roles": {
+      "title": "Judul",
+      "subtitle": "Subjudul",
+      "body": "Isi",
+      "image": "Gambar",
+      "caption": "Keterangan",
+      "footer": "Footer",
+      "slideNumber": "Nomor slide"
+    },
+    "roleStyle": {
+      "title": "Gaya judul",
+      "subtitle": "Gaya subjudul",
+      "body": "Gaya isi"
+    }
+  },
+  "layers": {
+    "title": "Lapisan",
+    "kinds": {
+      "text": "Teks",
+      "image": "Gambar",
+      "rect": "Persegi panjang",
+      "ellipse": "Elips",
+      "triangle": "Segitiga",
+      "line": "Garis",
+      "shape": "Bentuk",
+      "group": "Grup"
+    }
+  },
+  "present": {
+    "previousSlide": "Slide sebelumnya",
+    "nextSlide": "Slide berikutnya",
+    "exitPresent": "Keluar dari tayangan"
+  },
+  "tools": {
+    "select": {
+      "label": "Pilih"
+    },
+    "text": {
+      "label": "Teks"
+    },
+    "rect": {
+      "label": "Persegi panjang"
+    },
+    "ellipse": {
+      "label": "Elips"
+    },
+    "triangle": {
+      "label": "Segitiga"
+    },
+    "line": {
+      "label": "Garis"
+    },
+    "image": {
+      "label": "Gambar"
+    }
+  },
+  "operations": {
+    "export": {
+      "label": "Ekspor",
+      "description": "Buat berkas dari deck: PowerPoint yang bisa diedit, PDF vektor dengan teks yang bisa dipilih, atau satu halaman HTML. Setiap hal yang tidak bisa dibawa format itu akan disebutkan.",
+      "params": {
+        "format": "Format"
+      }
+    },
+    "insertImage": {
+      "label": "Sisipkan gambar",
+      "description": "Letakkan gambar di slide, dalam kotak tersendiri.",
+      "params": {
+        "src": "Sumber",
+        "slide": "Slide",
+        "x": "X",
+        "y": "Y",
+        "width": "Lebar",
+        "height": "Tinggi",
+        "fit": "Sesuaikan",
+        "alt": "Teks alt"
+      }
+    }
+  },
+  "values": {
+    "DeckExportFormat": {
+      "pptx": "PowerPoint",
+      "pdf": "PDF",
+      "html": "HTML",
+      "svg": "SVG"
+    },
+    "ObjectFit": {
+      "fill": "Regangkan",
+      "contain": "Sesuaikan",
+      "cover": "Isi dan potong",
+      "none": "Ukuran asli"
+    }
+  },
+  "export": {
+    "checking": "Membuat berkas untuk melihat apa yang hilang…",
+    "nothingLost": "Format ini membawa semua yang ada di deck.",
+    "lost": "Format ini tidak membawa:",
+    "otherLoss": "Tidak dibawa ({code})",
+    "failed": "Berkas tidak dapat dibuat: {message}",
+    "losses": {
+      "advances-estimated": "Lebar sebagian huruf diperkirakan, tidak diukur",
+      "asset-unresolved": "Sebuah gambar tidak punya berkas yang bisa dibaca; gambar itu dibiarkan",
+      "codepoints-missing": "Sebagian karakter tidak ada di font yang dipakai",
+      "color-unparsed": "Sebuah warna tidak bisa dibaca; warna default dipakai",
+      "corner-radius-dropped": "Sudut yang membulat digambar persegi",
+      "embed-locator-missing": "Sebuah dokumen tertanam tidak menyebut berkas; dokumen itu dibiarkan",
+      "font-substituted": "Sebuah font diganti dengan font standar",
+      "glyph-outlines-unavailable": "Teks tidak bisa diubah menjadi garis luar; teks tetap berupa teks",
+      "gradient-flattened": "Gradasi diisi dengan satu warna",
+      "gradient-shape-approximated": "Bentuk gradasi hanya perkiraan",
+      "group-opacity-approximated": "Opasitas grup diterapkan ke setiap bagiannya",
+      "image-decode-failed": "Berkas gambar tidak bisa dibaca sebagai gambar; gambar itu dibiarkan",
+      "image-linked-not-embedded": "Gambar ditautkan, tidak ditanam; gambar hanya tampil jika alamatnya bisa dijangkau",
+      "image-referenced-not-embedded": "Gambar ditautkan, tidak ditanam; gambar hanya tampil jika alamatnya bisa dijangkau",
+      "image-source-missing": "Gambar tidak punya sumber; gambar itu dibiarkan",
+      "link-annotation-dropped": "Tautan dalam teks tidak bisa diklik",
+      "pattern-unsupported": "Isi pola dibiarkan",
+      "picture-rasterized": "Gambar (SVG, WebP, atau GIF) menjadi gambar PNG dalam format ini",
+      "renderable-unresolved": "Tampilan langsung dari dokumen lain dibiarkan",
+      "shape-unsupported": "Jalur gambar tidak punya bentuk di format ini; jalur itu dibiarkan",
+      "slide-hidden-skipped": "Slide yang disembunyikan dibiarkan",
+      "text-lines-frozen": "Pemisahan baris dikunci seperti yang tampak; teks tidak mengalir ulang saat diedit",
+      "text-overflows-box": "Teks lebih panjang dari kotaknya",
+      "text-unencodable": "Sebagian karakter tidak bisa ditulis dengan font standar; karakter itu dibiarkan",
+      "theme-role-unknown": "Warna tema tidak dikenal; warna default dipakai",
+      "transition-dropped": "Transisi slide dibiarkan"
+    }
+  }
+}

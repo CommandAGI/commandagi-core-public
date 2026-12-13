@@ -1,0 +1,3920 @@
+{
+  "viewport": {
+    "dimension": {
+      "length": "Valor de la cota",
+      "angle": "Ángulo en grados"
+    },
+    "curve": {
+      "point": "Punto {index} de {curve}",
+      "startTangent": "Tangente inicial de {curve}",
+      "endTangent": "Tangente final de {curve}"
+    }
+  },
+  "domainBar": {
+    "ariaLabel": "Dominio",
+    "domains": {
+      "solid": {
+        "label": "Sólido",
+        "hint": "3D paramétrico B-rep"
+      },
+      "mesh": {
+        "label": "Malla",
+        "hint": "Mallas de triángulos (WRL/GLB/OBJ/STL)"
+      },
+      "volume": {
+        "label": "Volumen",
+        "hint": "Splats gaussianos, volúmenes de vóxeles, nubes de puntos, esqueletos"
+      },
+      "simulate": {
+        "label": "Simular",
+        "hint": "Dinámica: ejecuta el diseño como una simulación física"
+      },
+      "touch": {
+        "label": "Touch",
+        "hint": "Touch the live world with a finger: press a pin, a part or a socket, drag it, and push pins into sockets. Two fingers turn and zoom the view."
+      }
+    },
+    "makeHuman": {
+      "label": "Cuerpo humano",
+      "hint": "La malla base hm08 de MakeHuman deformada por sus objetivos macro: una superficie anatómica real con articulaciones y los pesos de piel propios de MakeHuman, regenerada a partir de los parámetros en cada reconstrucción."
+    },
+    "added": "Se agregó {name}",
+    "place": {
+      "serverless": "On a server",
+      "container": "In a server container",
+      "moving": "Moving to a server",
+      "back": "Moving back to this page",
+      "refused": "Stays here: {reason}",
+      "why": "The simulation runs here: {why}"
+    }
+  },
+  "library": {
+    "unavailable": "La biblioteca no está disponible aquí.",
+    "notAModel": "{name} no es un modelo 3D que este documento pueda colocar.",
+    "noModel": "{name} has no 3D model to place: its definition names none.",
+    "notDrawn": "{name} is placed, but nothing of it is drawn: {reason}"
+  },
+  "sculptMode": {
+    "defaultFeatureName": "Escultura"
+  },
+  "app": {
+    "importFile": {
+      "multiSelectError": "Selecciona un archivo de modelo junto con sus archivos complementarios de material, buffer y textura.",
+      "multiPreviewNotice": "El importador de la cabecera solo previsualiza un modelo a la vez; se usará el primer modelo seleccionado.",
+      "readError": "No se pudo leer ese archivo: {error}"
+    },
+    "save": {
+      "error": "No se pudo guardar: {error}"
+    },
+    "simulation": {
+      "launching": "Iniciando la simulación…",
+      "launchFailed": "No se pudo iniciar: {error}",
+      "launchGenericFailed": "No se pudo iniciar la simulación.",
+      "defaultTitle": "Diseño",
+      "commandIgnored": "Command not read ({problem})",
+      "commandRefused": "The simulation refused {verb} at {at} s: {reason}",
+      "routeInside": "{person} cannot do goal {goal} ({do}): the place [{x}, {y}] m is in furniture",
+      "routeNoWay": "{person} cannot do goal {goal} ({do}): no way to [{x}, {y}] m round the furniture"
+    },
+    "rightTabs": {
+      "object": "Objeto",
+      "studio": "Estudio",
+      "checks": "Comprobaciones",
+      "bom": "BOM",
+      "changes": "Cambios",
+      "drawing": "Plano"
+    },
+    "leftPanels": {
+      "tree": "Árbol",
+      "library": "Biblioteca"
+    },
+    "simToolband": {
+      "group": "Simular",
+      "pauseTitle": "Pausar la simulación",
+      "pause": "Pausar",
+      "playTitle": "Ejecutar el diseño como simulación física",
+      "resume": "Reanudar",
+      "play": "Reproducir",
+      "stepTitle": "Avanzar un paso",
+      "step": "Paso",
+      "resetTitle": "Restablecer a la pose original",
+      "reset": "Restablecer"
+    },
+    "header": {
+      "save": "Guardar",
+      "import": "Importar",
+      "export": "Exportar",
+      "animate": "Animar",
+      "importTitle": "Importar un archivo ({formats})",
+      "exportSelectedTitle": "Exportar la pieza seleccionada",
+      "exportSceneTitle": "Exportar todo el estudio",
+      "sketch2d": "2D",
+      "sketch2dTitle": "Mostrar este boceto en plano, en 2D",
+      "exportSketchTitle": "Exportar este boceto (DXF, SVG, PDF)"
+    },
+    "rebuilding": "Reconstruyendo…",
+    "buildingParts": "Construyendo {names}… {done} de {total}",
+    "lastBuildShown": "Showing the last build; the new one is building…",
+    "draftShown": "Drawn on this page; the exact build is on its way…",
+    "modeBanner": {
+      "sketch": "Boceto",
+      "sketchConfirm": "Finalizar boceto",
+      "sculpt": "Esculpir",
+      "sculptConfirm": "Confirmar como cuerpo de malla",
+      "paint": "Pintar",
+      "paintConfirm": "Aplicar pintura"
+    },
+    "kernelError": "No se pudo cargar el núcleo: {error}",
+    "hostCodeFailed": {
+      "title": "{source} did not run",
+      "exited": "{source} exited with {code}",
+      "lastGood": "The body shown is the last good result, not one made with the values shown.",
+      "noResult": "No result was made with these values, and there is no earlier one to show.",
+      "stderr": "The program's error output"
+    },
+    "rebuildFailure": {
+      "title": "Sólidos sin reconstruir",
+      "retry": "Reintentar",
+      "retrying": "Reintentando…",
+      "dismiss": "Descartar"
+    },
+    "kernelRecovery": {
+      "undo": "Deshacer el último cambio",
+      "reload": "Recargar el editor"
+    }
+  },
+  "paintMode": {
+    "stickerImage": "Imagen de adhesivo",
+    "clearAllPaint": "Borrar toda la pintura",
+    "clear": "Borrar"
+  },
+  "fabrication": {
+    "title": "Fabricación",
+    "error": {
+      "dismissLabel": "Descartar"
+    },
+    "making": {
+      "label": "Fabricando:",
+      "wholeModel": "Modelo completo",
+      "selectPrompt": "Selecciona una cara o aristas"
+    },
+    "target": {
+      "selectedFace": "Cara seleccionada",
+      "edgesCount": "{count, plural, one {# arista} other {# aristas}}"
+    },
+    "operationSelect": {
+      "ariaLabel": "Operación"
+    },
+    "profileSelect": {
+      "ariaLabel": "Perfil"
+    },
+    "groups": {
+      "print": "Impresión",
+      "drill": "Taladrado",
+      "mill": "Fresado",
+      "cut": "Corte"
+    },
+    "produceButton": {
+      "running": "{verb}…",
+      "cutSelection": "{verb} {target}",
+      "selectFaceToCut": "Selecciona una cara para cortar",
+      "produceBody": "{verb} el cuerpo seleccionado",
+      "produceWhole": "{verb} el modelo completo"
+    },
+    "hints": {
+      "selectFace": "Selecciona una cara plana (o aristas conectadas) en la vista 3D para cortar.",
+      "needsGeometry": "Modela primero un cuerpo sólido: la fabricación necesita geometría.",
+      "camServer": "Las operaciones sustractivas se ejecutan en un servidor CAM (FreeCAD Path): configura CAM_URL para habilitarlas.",
+      "planarNote": "Traza el contorno de la cara seleccionada (o de las aristas): se genera en el navegador, sin servidor."
+    },
+    "errors": {
+      "saveLinkFailed": "No se pudo guardar el enlace.",
+      "listFilesFailed": "No se pudieron listar tus archivos de Drive.",
+      "modelNotReady": "El modelo aún no está listo.",
+      "noProfileParams": "Este perfil de corte no tiene parámetros.",
+      "no2dProfile": "No se pudo extraer un perfil 2D: elige una sola cara plana, o aristas que formen una trayectoria.",
+      "cutSaveFailed": "Se generó el corte, pero no se pudo guardar el archivo.",
+      "cutFailedFallback": "Error al cortar.",
+      "nothingToMake": "No hay nada que fabricar: el modelo aún no tiene cuerpos sólidos.",
+      "noMesh": "El cuerpo seleccionado no tiene malla: elige un cuerpo sólido, o deselecciona para usar el modelo completo.",
+      "stepExportFailed": "No se pudo exportar la geometría a STEP.",
+      "notConfigured": "{label} se ejecuta en una instancia de servidor que aún no está configurada (define {envVar}).",
+      "verbFailedFallback": "Fallo en {verb}.",
+      "gcodeSaveFailed": "{verb} se completó, pero no se pudo guardar el archivo G-code."
+    },
+    "outputs": {
+      "header": "Salidas",
+      "attachButton": "Adjuntar",
+      "empty": "Aún no hay salidas de fabricación. Lamina la pieza o adjunta un archivo .gcode / malla / .cam.tsx existente.",
+      "openTitle": "Abrir salida",
+      "profileSuffix": "· {value}",
+      "scopeModel": "modelo",
+      "scopeBoundTitle": "Vinculado a un cuerpo",
+      "scopeWholeTitle": "Modelo completo",
+      "detachLabel": "Quitar enlace",
+      "defaultBodyName": "cuerpo"
+    },
+    "attachPicker": {
+      "linkTo": "Enlazar a {target}",
+      "theModel": "el modelo",
+      "closeLabel": "Cerrar",
+      "empty": "Aún no tienes archivos .gcode / malla / .cam.tsx en tu Drive."
+    }
+  },
+  "toolbar": {
+    "groups": {
+      "new": "Nuevo",
+      "create": "Crear",
+      "modify": "Modificar",
+      "features": "Funciones",
+      "primitives": "Primitivas",
+      "convert": "Convertir",
+      "pattern": "Patrón",
+      "sheetMetal": "Sheet metal",
+      "weldment": "Weldments",
+      "surface": "Surface"
+    },
+    "sketch": {
+      "button": "Boceto",
+      "title": "Boceto: luego elige un plano de referencia o una cara sobre la que dibujar"
+    },
+    "generate": {
+      "trigger": "Generar",
+      "title": "Genera contenido 3D con modelos de IA",
+      "tasks": {
+        "imageToSplat": "Imagen → Splat gaussiano",
+        "meshToSplat": "Modelo → Splat gaussiano",
+        "imageTo3d": "Imagen → Modelo 3D",
+        "textTo3d": "Texto → Modelo 3D"
+      }
+    },
+    "modify": {
+      "mateFlush": "Acoplar a ras",
+      "mateFlushTitle": "Acoplar: mueve el cuerpo de la 2.ª cara seleccionada hasta quedar a ras de la 1.ª cara (caras paralelas)"
+    },
+    "convert": {
+      "trigger": "Convertir",
+      "titleReady": "Convierte la selección a otra representación",
+      "toMesh": "A malla",
+      "toPoints": "A nube de puntos",
+      "toSplat": "A splat gaussiano",
+      "titlePick": "Convert a body, a mesh, a point cloud or a splat to another representation: choose one, then pick the body"
+    },
+    "fields": {
+      "planeFront": "Frontal (XZ)",
+      "planeTop": "Superior (XY)",
+      "planeRight": "Derecha (YZ)"
+    },
+    "wire": {
+      "label": "Cable",
+      "title": "Tender un cable entre dos puertos: clic donde empieza y luego donde termina"
+    }
+  },
+  "propertiesPanel": {
+    "sectionTitle": "Seleccionado",
+    "emptyHint": "Selecciona una función para editar sus parámetros.",
+    "export": {
+      "drawingTitle": "Dibujo de {name}",
+      "drawingTitleGeneric": "Dibujo de la selección",
+      "drawingButton": "Crear dibujo",
+      "exportTitle": "Exportar {name}",
+      "exportTitleGeneric": "Exportar la selección",
+      "exportButton": "Exportar objeto",
+      "defaultSelectionName": "cuerpo seleccionado"
+    },
+    "sketchInfo": {
+      "points": "Puntos: {count}",
+      "segments": "Segmentos: {count}",
+      "constraints": "Restricciones: {count}",
+      "regions": "Regiones: {count}",
+      "solveStatus": {
+        "ok": "Correcto",
+        "under": "Subrestringido",
+        "over": "Sobrerrestringido",
+        "inconsistent": "Inconsistente"
+      },
+      "fullyDefined": "Totalmente definido",
+      "free": "{count, plural, one {Queda # grado de libertad} other {Quedan # grados de libertad}}",
+      "conflicting": "En conflicto: {list}",
+      "redundant": "Redundantes: {list}",
+      "problems": "{count, plural, one {# problema estructural} other {# problemas estructurales}}"
+    },
+    "conductor": {
+      "layer": "Capa",
+      "thickness": "Espesor final",
+      "realised": "Conectividad realizada",
+      "net": "Red",
+      "noNet": "En ninguna red",
+      "unbound": "{point} termina en el aire — ajústalo a un pad o no está conectado",
+      "dangling": "El enlace nombra el pad {pad}, que ya no existe",
+      "stranded": "El enlace nombra el punto {point}, por el que esta pista ya no pasa",
+      "conductivity": "Conductividad",
+      "iacs": "100% IACS (cobre recocido)",
+      "alsoOnNet": "También en esta red",
+      "notJoined": "Los dos extremos están en redes DISTINTAS — esta pista tiene una rotura"
+    },
+    "planar": {
+      "free": "Colocación libre — no sujeta a un plano",
+      "plane": "Sujeto a",
+      "u": "u (mm)",
+      "v": "v (mm)",
+      "rotation": "Rotación (°)",
+      "side": "Cara",
+      "top": "Cara de la normal",
+      "bottom": "Cara opuesta",
+      "hold": "Fijar en un plano",
+      "holdNone": "Este documento no tiene ningún plano de referencia — añade uno primero",
+      "holdPick": "Elige un plano…",
+      "release": "Liberar"
+    },
+    "mesh": {
+      "title": "Modificadores de malla",
+      "input": "Malla de entrada",
+      "choose": "Elige una malla",
+      "operator": "Operador",
+      "target": "Malla de destino",
+      "next": "Siguiente modificador",
+      "add": "Añadir modificador",
+      "limits": "Mallas triangulares importadas y resultados de modificadores. Los cambios de topología o apariencia no compatibles muestran un error; el origen sigue siendo editable.",
+      "kinds": {
+        "displace": "Desplazar por normales",
+        "smooth": "Suavizar",
+        "subdivide": "Subdividir",
+        "solidify": "Solidificar",
+        "shrinkwrap": "Ajustar a superficie"
+      }
+    },
+    "code": {
+      "declared": "Declarado por {file}: aquí es de solo lectura. Sus operaciones se editan en el código.",
+      "declaredWritable": "Declarado por {file}. Cada edición aquí se escribe en él.",
+      "editTheCode": "Editar el código",
+      "parameters": "Parámetros",
+      "changes": "Cambia {names}, declarado por {file}"
+    }
+  },
+  "sketchToolbar": {
+    "groups": {
+      "draw": "Draw",
+      "edit": "Edit",
+      "create": "Crear",
+      "tools": "Herramientas",
+      "modify": "Modificar",
+      "snap": "Ajuste",
+      "constraints": "Restricciones",
+      "sketch": "Boceto"
+    },
+    "modify": {
+      "mirrorX": "Simetría X",
+      "mirrorXTitle": "Refleja la selección respecto al eje X",
+      "mirrorY": "Simetría Y",
+      "mirrorYTitle": "Refleja la selección respecto al eje Y",
+      "mirrorLine": "Simetría por línea",
+      "mirrorLineTitle": "Refleja la selección respecto a una línea seleccionada",
+      "construction": "Construcción",
+      "constructionTitle": "Alterna la geometría de construcción (referencia)",
+      "project": "Proyectar",
+      "projectTitleNone": "No hay cuerpos creados antes de este boceto para proyectar",
+      "projectTitleSelected": "Proyectar las aristas del cuerpo seleccionado — quedan vinculadas y siguen al modelo",
+      "projectTitleAll": "Proyectar las aristas de todos los cuerpos anteriores — quedan vinculadas y siguen al modelo",
+      "pin": "Fijar…",
+      "pinTitle": "Fijar este punto a un lugar del modelo",
+      "pinTitleNone": "No hay cuerpos creados antes de este boceto a los que fijar",
+      "pinTitleNoPoint": "Selecciona un solo punto del boceto para fijarlo",
+      "unpin": "Soltar",
+      "unpinTitle": "Soltar este punto de {label} y devolverlo al solucionador",
+      "unproject": "Desvincular",
+      "unprojectTitle": "Eliminar las {count} proyección(es) y la geometría que generan"
+    },
+    "snap": {
+      "enable": "Ajuste",
+      "enableTitle": "Activar ajuste",
+      "endpoint": "Extremo",
+      "endpointTitle": "Ajustar a extremos",
+      "midpoint": "Medio",
+      "midpointTitle": "Ajustar a puntos medios",
+      "grid": "Cuadrícula",
+      "gridTitle": "Ajustar a la cuadrícula",
+      "gridSizeTitle": "Tamaño de cuadrícula",
+      "auto": "Auto",
+      "autoTitle": "Añade automáticamente restricciones horizontales/verticales mientras dibujas",
+      "model": "Modelo",
+      "modelTitle": "Ajustar al modelo proyectado sobre este plano: esquinas, centros de agujeros, puntos medios de aristas",
+      "modelEdge": "Sobre arista",
+      "modelEdgeTitle": "Ajustar también en cualquier punto a lo largo de una arista proyectada del modelo",
+      "autoOnce": "Restringir auto",
+      "autoOnceTitle": "Mantener las líneas dibujadas horizontales o verticales y unir los puntos en un mismo lugar, una vez (la selección o todo el boceto)"
+    },
+    "constraints": {
+      "coincident": {
+        "label": "Coincidente",
+        "hint": "2 puntos"
+      },
+      "horizontal": {
+        "label": "Horizontal",
+        "hint": "1 línea"
+      },
+      "vertical": {
+        "label": "Vertical",
+        "hint": "1 línea"
+      },
+      "parallel": {
+        "label": "Paralelo",
+        "hint": "2 líneas"
+      },
+      "perpendicular": {
+        "label": "Perpendicular",
+        "hint": "2 líneas"
+      },
+      "tangent": {
+        "label": "Tangente",
+        "hint": "línea+curva o 2 curvas"
+      },
+      "equal": {
+        "label": "Igual",
+        "hint": "2 líneas o 2 círculos"
+      },
+      "midpoint": {
+        "label": "Punto medio",
+        "hint": "punto + línea"
+      },
+      "pointOnLine": {
+        "label": "Punto en línea",
+        "hint": "punto + línea"
+      },
+      "pointOnCircle": {
+        "label": "Punto en círculo",
+        "hint": "punto + círculo/arco"
+      },
+      "symmetric": {
+        "label": "Simétrico",
+        "hint": "2 puntos + línea"
+      },
+      "distance": {
+        "label": "Distancia",
+        "hint": "2 puntos"
+      },
+      "horizontalDistance": {
+        "label": "Dist. horiz.",
+        "hint": "2 puntos"
+      },
+      "verticalDistance": {
+        "label": "Dist. vert.",
+        "hint": "2 puntos"
+      },
+      "angle": {
+        "label": "Ángulo",
+        "hint": "2 líneas"
+      },
+      "radius": {
+        "label": "Radio",
+        "hint": "1 círculo/arco"
+      },
+      "deleteTitle": "Eliminar selección",
+      "diameter": {
+        "label": "Diámetro",
+        "hint": "1 círculo/arco"
+      },
+      "concentric": {
+        "label": "Concéntrico",
+        "hint": "2 círculos/arcos"
+      },
+      "collinear": {
+        "label": "Colineal",
+        "hint": "2 líneas"
+      },
+      "pointLineDistance": {
+        "label": "Point to line",
+        "hint": "point + line"
+      },
+      "arcLength": {
+        "label": "Arc length",
+        "hint": "1 arc"
+      },
+      "conicRho": {
+        "label": "Conic rho",
+        "hint": "1 conic"
+      },
+      "fix": {
+        "label": "Fijar/Liberar",
+        "hint": "puntos o segmentos"
+      },
+      "ordinateX": {
+        "label": "Ordinate X",
+        "hint": "datum point, then a point"
+      },
+      "ordinateY": {
+        "label": "Ordinate Y",
+        "hint": "datum point, then a point"
+      },
+      "axisAngle": {
+        "label": "Angle to axis",
+        "hint": "1 line"
+      },
+      "chamferDistance": {
+        "label": "Chamfer distance",
+        "hint": "chamfer + a line it joins"
+      }
+    },
+    "status": {
+      "ok": "Totalmente definido",
+      "under": "Subrestringido",
+      "over": "Sobrerrestringido",
+      "inconsistent": "Inconsistente",
+      "empty": "Boceto vacío",
+      "free": "{count, plural, one {# grado libre} other {# grados libres}}",
+      "conflicting": "En conflicto: {list}",
+      "redundant": "Redundantes: {list}",
+      "selectConstraints": "Seleccionar estas restricciones",
+      "constraintRef": "{label} n.º {n}",
+      "selectionDefined": "Selección totalmente definida",
+      "selectionFree": "{count, plural, one {Selección: # grado libre} other {Selección: # grados libres}}",
+      "refusedConflict": "{label} refused: it conflicts with {list}",
+      "refusedRepeat": "{label} refused: {list} already hold it"
+    },
+    "text": {
+      "addFont": "Add a font…",
+      "addFontTitle": "Add a TrueType, OpenType or WOFF file to the design's folder as a typeface"
+    }
+  },
+  "synthesisPanel": {
+    "title": "Síntesis de objetivo",
+    "hint": "Describe la pieza que necesitas; la app 3D construye el grafo de funciones para lograrla.",
+    "baseShapeLabel": "Forma base",
+    "baseShapes": {
+      "plate": "Placa",
+      "block": "Bloque",
+      "cylinder": "Cilindro"
+    },
+    "fields": {
+      "width": "Ancho",
+      "height": "Altura",
+      "thickness": "Espesor",
+      "diameter": "Diámetro",
+      "cols": "Columnas",
+      "rows": "Filas",
+      "spacingX": "espaciado X",
+      "spacingY": "espaciado Y",
+      "holeDiameter": "diámetro del agujero",
+      "depth": "Profundidad",
+      "radius": "Radio",
+      "targetVolumeValue": "Valor (mm³)"
+    },
+    "toggles": {
+      "boltPattern": "Patrón de pernos",
+      "centralBore": "Perforación central",
+      "pocket": "Cajera",
+      "filletVerticalEdges": "Redondear aristas verticales",
+      "shell": "Vaciado",
+      "targetVolume": "Volumen objetivo"
+    },
+    "synthesizeButton": "Sintetizar",
+    "presetsLabel": "Preajustes",
+    "presets": {
+      "mountingPlate": "Placa de montaje",
+      "enclosureBase": "Base de carcasa",
+      "flangedBushing": "Buje con brida"
+    },
+    "report": {
+      "title": "Informe de síntesis",
+      "stepsLabel": "Pasos",
+      "measurementsLabel": "Mediciones",
+      "optimizedParametersLabel": "Parámetros optimizados",
+      "warningsLabel": "Advertencias",
+      "satisfied": "Correcto",
+      "unsatisfied": "No cumple"
+    }
+  },
+  "annotationsPanel": {
+    "sectionTitle": "Anotaciones",
+    "hint": "Selecciona caras, aristas o vértices y añade una cota, una nota, una referencia, un marco de control GD&T o un acabado superficial. Se anclan a la geometría y sobreviven a las reconstrucciones.",
+    "addButtons": {
+      "dimension": {
+        "label": "Cota",
+        "title": "Distancia lineal entre dos caras, aristas o vértices seleccionados"
+      },
+      "diameter": {
+        "label": "Ø Diámetro",
+        "title": "Diámetro de una arista circular seleccionada"
+      },
+      "radius": {
+        "label": "R Radio",
+        "title": "Radio de una arista circular seleccionada"
+      },
+      "angle": {
+        "label": "Ángulo",
+        "title": "Ángulo entre dos caras seleccionadas"
+      },
+      "note": {
+        "label": "Nota",
+        "title": "Una nota con línea directriz en la selección"
+      },
+      "datum": {
+        "label": "Referencia",
+        "title": "Una etiqueta de elemento de referencia (A/B/C…) en la selección"
+      },
+      "controlFrame": {
+        "label": "Marco de control",
+        "title": "Un marco de control GD&T en la selección"
+      },
+      "surfaceFinish": {
+        "label": "Acabado superficial",
+        "title": "Un símbolo de acabado superficial (Ra) en la selección"
+      },
+      "size": {
+        "label": "Size",
+        "title": "A size of the picked feature: a thickness, a length, a cone's angle"
+      },
+      "datumTarget": {
+        "label": "Datum target",
+        "title": "A datum target (A1) on the picked face, for the last datum letter"
+      }
+    },
+    "empty": "Aún no hay anotaciones.",
+    "row": {
+      "visibilityToggleTitle": "Alternar visibilidad sin eliminar",
+      "deleteTitle": "Eliminar anotación",
+      "labelOverridePlaceholder": "Anular etiqueta"
+    },
+    "kinds": {
+      "linearDimension": "Cota lineal",
+      "radialDimension": "Cota radial",
+      "angularDimension": "Cota angular",
+      "note": "Nota",
+      "datumFeature": "Elemento de referencia",
+      "featureControlFrame": "Marco de control",
+      "surfaceFinish": "Acabado superficial",
+      "sizeDimension": "Size dimension",
+      "datumTarget": "Datum target"
+    },
+    "gdt": {
+      "straightness": "Rectitud",
+      "flatness": "Planeidad",
+      "circularity": "Circularidad",
+      "cylindricity": "Cilindricidad",
+      "profileLine": "Perfil de una línea",
+      "profileSurface": "Perfil de una superficie",
+      "angularity": "Angularidad",
+      "perpendicularity": "Perpendicularidad",
+      "parallelism": "Paralelismo",
+      "position": "Posición",
+      "concentricity": "Concentricidad",
+      "symmetry": "Simetría",
+      "circularRunout": "Oscilación circular",
+      "totalRunout": "Oscilación total"
+    },
+    "editor": {
+      "datumLetterLabel": "Letra",
+      "datumLetterTitle": "Letra de referencia",
+      "characteristicTitle": "Característica geométrica",
+      "toleranceLabel": "Tol",
+      "toleranceTitle": "Zona de tolerancia (mm)",
+      "diameterZoneTitle": "Zona de tolerancia de diámetro Ø",
+      "datumsLabel": "Referencias",
+      "datumsTitle": "Letras de referencia (p. ej., A B C)",
+      "roughnessTitle": "Rugosidad Ra (µm)",
+      "requirementTitle": "Requisito de mecanizado",
+      "requirementOptions": {
+        "any": "Cualquier proceso",
+        "required": "Se requiere eliminación de material",
+        "prohibited": "Eliminación de material prohibida"
+      },
+      "axisLabel": "según",
+      "axisTitle": "Medir la distancia según un eje del modelo, o la distancia real",
+      "axisOptions": {
+        "true": "Distancia real"
+      },
+      "toleranceWayLabel": "Tolerancia",
+      "toleranceWayTitle": "Cómo puede variar la medida: desviaciones, una clase de las tablas ISO 286 e ISO 492, o básica",
+      "toleranceWays": {
+        "none": "Ninguna",
+        "deviations": "desviaciones +/-",
+        "class": "Clase (H7, g6 …)",
+        "basic": "Básica (exacta)"
+      },
+      "upperLabel": "Superior",
+      "lowerLabel": "Inferior",
+      "classLabel": "Clase",
+      "classTitle": "Una clase de tolerancia: una clase ISO 286 (H7 para un agujero, g6 para un eje) o ISO 492 bore, outside o width",
+      "moreLabel": "More",
+      "moreTitle": "The rarer fields: modifiers, notes, limits, zones, the segment of a composite frame",
+      "measureLabel": "Measure",
+      "measureTitle": "What the size is, by its AP242 name: thickness, curve length, angular size …",
+      "valueLabel": "Value",
+      "valueTitle": "The size it states (mm, or radians for an angular size)",
+      "limitsLabel": "Limits",
+      "limitsTitle": "Write the tolerance as its limits (35.2 / 34.8), not as deviations from the nominal",
+      "notesLabel": "Notes",
+      "notesTitle": "Its dimensional notes by their AP242 names (auxiliary, statistical …), separated by commas",
+      "modifiersLabel": "Modifiers",
+      "dimensionModifiersTitle": "Its dimension modifiers by their AP242 names (controlled radius, square, continuous feature …), separated by commas",
+      "noValueLabel": "No value",
+      "noValueTitle": "The dimension states no value",
+      "datumOfLabel": "Datum",
+      "datumOfTitle": "This size is also a datum feature: its letter",
+      "propertyLabel": "Property",
+      "propertyTitle": "The property a STEP file holds the note as (semantic text); empty for a note of the drawing only",
+      "targetLabel": "Target",
+      "targetTitle": "The target's number: the 1 of A1",
+      "frameModifiersTitle": "Its tolerance modifiers by their AP242 names (free_state, tangent_plane, common_zone …), separated by commas",
+      "zoneLabel": "Zone",
+      "zoneTitle": "The zone's form when it is not a Ø zone (spherical, within a circle …)",
+      "unequalTitle": "An unequally disposed zone (UZ): its displacement (mm)",
+      "projectedTitle": "A projected zone (Ⓟ): its length (mm)",
+      "perUnitLabel": "per",
+      "perUnitTitle": "A tolerance per unit length: the length it applies to (mm)",
+      "maximumLabel": "Max",
+      "maximumTitle": "The largest the tolerance may grow to when a modifier lets it (mm)",
+      "segmentOfLabel": "Segment of",
+      "segmentOfTitle": "This frame is the lower segment of a composite frame: that frame's id"
+    },
+    "defaults": {
+      "noteText": "Nota"
+    },
+    "picked": "Seleccionado: {list}",
+    "pickedNone": "Nada seleccionado: haz clic en una cara o una arista (Mayús añade otra).",
+    "corner": {
+      "label": "Elegir un vértice",
+      "waiting": "Haz clic en un vértice…",
+      "title": "Muestra los vértices de los sólidos como puntos; un clic cerca de uno lo añade a la selección",
+      "clear": "{count, plural, one {Quitar el vértice} other {Quitar los # vértices}}"
+    }
+  },
+  "exportModal": {
+    "title": "Exportar",
+    "sections": {
+      "parts": "Piezas",
+      "format": "Formato",
+      "quality": "Calidad",
+      "quad": "Quad mesh"
+    },
+    "parts": {
+      "selectAll": "Todas",
+      "selectNone": "Ninguna",
+      "empty": "Aún no hay piezas.",
+      "meshBadge": "Malla",
+      "defaultBodyName": "Cuerpo {number}",
+      "defaultMeshName": "Malla {number}"
+    },
+    "formats": {
+      "step": {
+        "label": "STEP (.step)",
+        "hint": "B-rep exacto — ideal para el intercambio 3D"
+      },
+      "stl": {
+        "label": "STL (.stl)",
+        "hint": "Malla — impresión 3D / laminadores"
+      },
+      "3mf": {
+        "label": "3MF (.3mf)",
+        "hint": "Paquete de malla — cada cuerpo, un objeto con nombre, en milímetros"
+      },
+      "obj": {
+        "label": "OBJ (.obj)",
+        "hint": "Malla — herramientas DCC (Blender, …)"
+      },
+      "gltf": {
+        "label": "glTF (.gltf)",
+        "hint": "Malla — web / tiempo real"
+      },
+      "glb": {
+        "label": "GLB (.glb)",
+        "hint": "Malla — web / tiempo real (binario)"
+      },
+      "iges": {
+        "label": "IGES (.igs)",
+        "hint": "Superficies exactas — 3D heredado"
+      },
+      "urdf": {
+        "label": "URDF (.zip)",
+        "hint": "Robot description — a link per body, a joint per joint, STL meshes"
+      },
+      "dxf": {
+        "label": "DXF (.dxf)",
+        "hint": "Geometría CAD exacta: líneas, arcos, círculos, elipses, splines"
+      },
+      "dxfLines": {
+        "label": "DXF · polilíneas (.dxf)",
+        "hint": "Solo líneas y arcos, para cortadoras láser y CAM que no leen splines"
+      },
+      "sketchSvg": {
+        "label": "SVG (.svg)",
+        "hint": "Dibujo vectorial con restricciones y cotas, a escala 1:1"
+      },
+      "sketchPdf": {
+        "label": "PDF (.pdf)",
+        "hint": "Dibujo vectorial imprimible, a escala 1:1"
+      },
+      "quad": {
+        "label": "Quad mesh (.obj, .glb)",
+        "hint": "Quads made from the exact B-rep: an OBJ with a group for each CAD face, and a GLB"
+      }
+    },
+    "quality": {
+      "draft": "Borrador",
+      "standard": "Estándar",
+      "fine": "Fino",
+      "hint": "Más fino = facetas más pequeñas, archivo más grande. Las mallas importadas conservan su propia resolución."
+    },
+    "quad": {
+      "allQuads": "All quads",
+      "quadDominant": "Mostly quads",
+      "coarse": "Coarse",
+      "medium": "Medium",
+      "fine": "Fine",
+      "edge": "Edge length",
+      "edgeLength": "Edge length",
+      "mm": "mm",
+      "hint": "Coarse, medium and fine set the size from the part: 20, 40 or 80 edges along its diagonal."
+    },
+    "errors": {
+      "selectPart": "Selecciona al menos una pieza.",
+      "needsBrepBodies": "Este formato necesita cuerpos B-rep sólidos — las piezas seleccionadas son mallas. Elige STL / OBJ / glTF / GLB en su lugar.",
+      "nothingToExport": "Nada que exportar.",
+      "noSketch": "Este boceto ya no existe.",
+      "notExact": "Esta pieza aún se está construyendo. Expórtela cuando termine la construcción.",
+      "quadSize": "The edge length is a length in mm, more than 0.",
+      "quadFailed": "The quad mesh was not made: {reason}"
+    },
+    "actions": {
+      "cancel": "Cancelar",
+      "export": "Exportar",
+      "exporting": "Exportando…"
+    },
+    "close": "Cerrar"
+  },
+  "threeDEditor": {
+    "featureGraphTitle": "Funciones 3D",
+    "importSaveNeedsHost": "Este modelo importado necesita un host de Drive para poder guardarse como .3d.tsx.",
+    "importedModelDefaultName": "Modelo importado",
+    "saveAsCreateFailed": "No se pudo crear {nativeName}.",
+    "kernelLoadFailed": "No se pudo cargar el núcleo 3D.",
+    "fetchFailed": "No se pudo obtener el archivo ({status})",
+    "errorCard": {
+      "message": "No se pudo abrir {fileName}: {error}",
+      "close": "Cerrar"
+    },
+    "code": {
+      "notWritable": "{file} no se puede escribir aquí.",
+      "tracingNumbers": "Averiguando qué números del archivo fijan este valor ({runs} ejecuciones hasta ahora). Tu cambio se aplicará al terminar."
+    }
+  },
+  "modelGenerateDialog": {
+    "captureFailed": "No se pudo capturar la vista.",
+    "fillRequired": "Completa los campos obligatorios.",
+    "notConfigured": "Este modelo aún no está configurado en este despliegue.",
+    "loadResultFailed": "Se generó, pero no se pudieron cargar los datos del resultado.",
+    "cantPlace": "El resultado no se pudo colocar en este editor.",
+    "generationFailed": "Error al generar.",
+    "optionalSuffix": " (opcional)",
+    "recaptureViewButton": "Volver a capturar la vista",
+    "captureViewButton": "Capturar vista actual",
+    "changeImageButton": "Cambiar imagen",
+    "addImageButton": "Añadir imagen",
+    "removeButton": "Quitar",
+    "seedPlaceholder": "Aleatorio",
+    "unavailableNotice": "La generación aún no está disponible en este despliegue: las claves del proveedor no están configuradas.",
+    "modelLabel": "Modelo",
+    "nonCommercialNotice": "Licencia no comercial: solo para uso personal o de evaluación.",
+    "placedResult": "Se colocó el resultado. Consérvalo, o descártalo e inténtalo de nuevo.",
+    "discard": "Descartar",
+    "regenerate": "Regenerar",
+    "keep": "Conservar",
+    "cancel": "Cancelar",
+    "generate": "Generar",
+    "generating": "Generando…",
+    "close": "Cerrar"
+  },
+  "constraintsPanel": {
+    "title": "Restricciones (ensamblaje)",
+    "addPartTitle": "Agregar un archivo de pieza como componente enlazado",
+    "addPartButton": "+ Pieza",
+    "enableHint": "Activa el solver de <strong>Restricciones</strong> arriba para resolver estos acoples en tiempo real: el ensamblaje es el nodo de dinámica de restricciones (entran las posiciones de los componentes → salen las orientaciones que satisfacen los acoples).",
+    "emptyParts": "No hay piezas. Enlaza un componente .3d.tsx, STEP, WRL, glTF, OBJ o STL.",
+    "openPartTitle": "Abrir esta pieza en su propia pestaña",
+    "openPartButton": "Abrir",
+    "removeComponentTitle": "Quitar componente",
+    "placementLabel": "Posicionamiento — {name}",
+    "matesLabel": "Acoples",
+    "solveTitle": "Resolver los acoples ahora",
+    "solveButton": "Resolver",
+    "noMates": "No hay acoples.",
+    "mateKinds": {
+      "coincident": "Coincidente",
+      "offset": "Desplazamiento"
+    },
+    "removeMateTitle": "Quitar acople",
+    "addPartsHint": "Agrega 2 o más piezas para crear un acople.",
+    "componentAPlaceholder": "Componente A…",
+    "componentBPlaceholder": "Componente B…",
+    "addMateButton": "Agregar acople",
+    "pickerTitle": "Agregar una pieza",
+    "pickerEmpty": "No se encontraron piezas 3D en tu Drive.",
+    "pickerCancel": "Cancelar",
+    "sharedSuffix": " (compartido)",
+    "posLabel": "Pos",
+    "scaleLabel": "Escala",
+    "resetButton": "Restablecer",
+    "refused": "Not placed: {reason}"
+  },
+  "environmentPanel": {
+    "sectionTitle": "Entorno",
+    "addSpeciesButtonTitle": "Añadir especie química",
+    "hint": "Condiciones de contorno en SI disponibles para los solucionadores. Estas entradas no constituyen una simulación validada de órganos, sistema vascular o fisiología.",
+    "fields": {
+      "dryBulbTemperature": "Bulbo seco (°C)",
+      "absolutePressure": "Presión absoluta (kPa)",
+      "relativeHumidity": "Humedad relativa (%)",
+      "meanRadiant": "Radiante medio (°C)",
+      "gravity": "Gravedad (m/s²)",
+      "bulkFlow": "Flujo global (m/s)",
+      "turbulenceIntensity": "Intensidad de turbulencia",
+      "turbulenceScale": "Escala de turbulencia (m)",
+      "heatTransfer": "Transferencia de calor (W/m²·K)",
+      "massTransfer": "Transferencia de masa (m/s)"
+    },
+    "speciesSectionTitle": "Especies químicas",
+    "speciesNameAriaLabel": "nombre de {id}",
+    "speciesDetailsTitle": "{name}: show or hide its values",
+    "removeSpeciesTitle": "Eliminar {name}",
+    "defaultSpeciesName": "Especie {number}",
+    "speciesFields": {
+      "moleFraction": "Fracción molar",
+      "concentration": "Concentración (mol/m³)",
+      "molarMass": "Masa molar (kg/mol)"
+    },
+    "provenanceSectionTitle": "Procedencia",
+    "provenanceFields": {
+      "validation": "Validación",
+      "source": "Fuente",
+      "method": "Método"
+    },
+    "validationOptions": {
+      "unvalidated": "Sin validar",
+      "estimated": "Estimado",
+      "measured": "Medido",
+      "validated": "Validado"
+    }
+  },
+  "dynamicsPanel": {
+    "sectionDynamics": "Dinámica",
+    "sectionSources": "Fuentes",
+    "sectionBodies": "Cuerpos",
+    "primaryOnLabel": "■ Física activada — desactivar",
+    "primaryOffLabel": "▶ Activar física",
+    "primaryOnTitle": "Volver a que la colisión solo se ejecute al reproducir",
+    "primaryOffTitle": "Gravedad + colisión + un plano de suelo, funcionando en vivo mientras editas",
+    "primaryOnHint": "Los cuerpos caen, colisionan y se asientan en vivo. Arrastra un cuerpo para empujarlo — no puede atravesar a los demás.",
+    "primaryOffHint": "Un clic: gravedad, colisión y un plano de suelo — funcionando en vivo mientras editas.",
+    "noGeometryHint": "Añade un cuerpo para ver la física en acción.",
+    "whenEachRuns": "Cuándo se ejecuta cada uno",
+    "families": {
+      "constraint": {
+        "label": "Ensamblaje",
+        "hint": "Las piezas se mueven para satisfacer sus relaciones de posición"
+      },
+      "rigid": {
+        "label": "Colisión",
+        "hint": "Contacto rígido + un chasquido al impactar"
+      },
+      "soft": {
+        "label": "Elasticidad",
+        "hint": "Los cuerpos blandos deformables se flexionan"
+      },
+      "cloth": {
+        "label": "Tela",
+        "hint": "La tela fina cae y se pliega"
+      },
+      "rod": {
+        "label": "Varillas",
+        "hint": "Cables, patillas, hilos y cabellos se doblan, recuperan su forma y conservan un doblez más allá de la fluencia"
+      },
+      "fluid": {
+        "label": "Fluidos",
+        "hint": "El agua fluye sobre tu geometría"
+      },
+      "em": {
+        "label": "Electromagnetismo",
+        "hint": "Las cargas y corrientes generan campos E/B"
+      },
+      "thermal": {
+        "label": "Calor",
+        "hint": "El calor se conduce y difunde por la escena"
+      },
+      "scalar-transport": {
+        "label": "Transporte",
+        "hint": "Un escalar es arrastrado por el viento y se difunde"
+      },
+      "electroquasistatic": {
+        "label": "Corriente",
+        "hint": "Corriente estacionaria por los conductores: potencial y caída IR"
+      },
+      "reaction": {
+        "label": "Química",
+        "hint": "Dos especies reaccionan y se difunden en patrones de Turing"
+      },
+      "molecular": {
+        "label": "Molecular",
+        "hint": "Los átomos son atraídos por un campo de fuerza molecular"
+      },
+      "particles": {
+        "label": "Partículas",
+        "hint": "La arena, los escombros y el polvo se acumulan"
+      },
+      "optics": {
+        "label": "Óptica",
+        "hint": "Transporte de luz: lámparas, láseres y haces. Los detectores leen irradiancia y potencia."
+      },
+      "pyro": {
+        "label": "Pirotecnia",
+        "hint": "Estrellas ardientes: el color proviene de la sal metálica y la temperatura de combustión, no de una muestra."
+      },
+      "choreography": {
+        "label": "Coreografía de flota",
+        "hint": "Trayectorias de mínimo snap para una flota de drones, con envolvente de separación demostrada."
+      },
+      "activationAria": "Activación de {label}"
+    },
+    "activation": {
+      "off": {
+        "short": "Apag.",
+        "label": "Desactivado",
+        "hint": "Nunca se ejecuta"
+      },
+      "animation": {
+        "short": "Anim.",
+        "label": "Durante la animación",
+        "hint": "Se ejecuta mientras se reproduce la línea de tiempo de animación"
+      },
+      "simulation": {
+        "short": "Sim.",
+        "label": "Durante la simulación",
+        "hint": "Se ejecuta mientras la animación o Reproducir está activo"
+      },
+      "always": {
+        "short": "Act.",
+        "label": "Siempre activo",
+        "hint": "Se ejecuta continuamente, incluso mientras editas"
+      }
+    },
+    "gravityTitle": "Todo cae bajo su propio peso",
+    "gravityLabel": "Gravedad",
+    "groundTitle": "Un plano de suelo infinito sobre el que reposan los cuerpos",
+    "groundLabel": "Plano de suelo",
+    "advanced": "Avanzado",
+    "runtimeLabel": "Entorno de ejecución",
+    "runtimeTitle": "Dónde se ejecuta la simulación — el backend es la fuente autorizada; el cliente es una vista previa opcional",
+    "runtimeAuto": "Automático",
+    "runtimeClient": "Vista previa en el cliente",
+    "runtimeBackend": "Backend (autoritativo)",
+    "sourceKinds": {
+      "fluid": {
+        "button": "Fuente de agua",
+        "buttonLower": "fuente de agua",
+        "display": "Agua"
+      },
+      "heat": {
+        "button": "Fuente de calor",
+        "buttonLower": "fuente de calor",
+        "display": "Calor"
+      },
+      "em": {
+        "button": "Fuente EM",
+        "buttonLower": "fuente EM",
+        "display": "EM"
+      },
+      "reactant": {
+        "button": "Fuente de reactivo",
+        "buttonLower": "fuente de reactivo",
+        "display": "Reactivo"
+      },
+      "wind": {
+        "button": "Viento",
+        "buttonLower": "viento",
+        "display": "Viento"
+      },
+      "light": {
+        "button": "Fuente de luz",
+        "buttonLower": "fuente de luz",
+        "display": "Luz"
+      }
+    },
+    "sources": {
+      "addTitle": "Añadir {kind} en el origen",
+      "emptyHint": "No hay fuentes. Añade un emisor de agua, calor, EM, reactivo, viento o luz arriba.",
+      "toggleTitle": "Activa o desactiva este emisor sin eliminarlo",
+      "rateTitle": "Tasa de emisión",
+      "rateLabel": "Tasa",
+      "radiusTitle": "Radio efectivo (mm)",
+      "removeTitle": "Eliminar fuente"
+    },
+    "bodies": {
+      "emptyHint": "Aún no hay cuerpos que simular.",
+      "defaultName": "Cuerpo {index}",
+      "pinTitle": "Fija este cuerpo (inmóvil)",
+      "fixedLabel": "Fijo",
+      "solverTitle": "Solucionador de física para este cuerpo",
+      "playHint": "Pulsa Reproducir en la barra de herramientas para ejecutar. El backend ejecuta la simulación autoritativa; el cliente la refleja para dar retroalimentación instantánea.",
+      "solverOf": "Physics solver of {name}",
+      "fixedOf": "{name} is fixed"
+    },
+    "bodySolvers": {
+      "rigid": "Rígido",
+      "soft": "Cuerpo blando",
+      "cloth": "Tela",
+      "particles": "Partículas"
+    },
+    "place": {
+      "section": "Place",
+      "emptyHint": "A latitude and longitude put this world on the real Earth: its gravity follows the place, and the view draws the real ground around the camera.",
+      "placedHint": "This world stands at {lat}°, {lon}°. Its frame is valid {km} km from there; the ground beyond is drawn, not simulated.",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "stand": "Stand the world here",
+      "standTitle": "Georeference this document at the latitude and longitude above",
+      "remove": "Remove the place",
+      "removeTitle": "Make this document a design in an abstract box again",
+      "capturesHint": "A captured place is Gaussian splats of a real place: a capture folder's capture.json, or one .ply or .spz file. It is drawn where its pose puts it, with its capture date and source; it is never live.",
+      "captureSrc": "Capture file",
+      "captureAdd": "Add the captured place",
+      "captureAddTitle": "Draw this capture in the world: a capture folder's capture.json, or a .ply or .spz file placed at the world's origin",
+      "captureNotOne": "Not a capture: give a capture folder's capture.json, a .ply or a .spz",
+      "captureRemove": "Remove {id}"
+    },
+    "cloth": {
+      "section": "Cloth",
+      "fabric": "Fabric",
+      "fabricTitle": "The materials row the fabric is read from: its areal density, its tension along the course and the wale, its shear and bending",
+      "fabricOwnGrade": "The body's own grade",
+      "collidesWith": "Collides with",
+      "collideWith": "Collide with {name}",
+      "collidesNamed": "Collides with the {count} bodies ticked",
+      "collidesNear": "Collides with the bodies near it (tick bodies to name its group)",
+      "pressure": "Contact pressure: up to {max} Pa",
+      "onBody": "On {name}: presses with {press} N over {area} cm²; net {net} N (z {fz} N)",
+      "limited": "Preview: the fabric is stiffer than the preview's steps resolve, so it acts stiffer than it is. Record a run for its forces."
+    },
+    "ops": {
+      "section": "Plant",
+      "simulated": "Simulated",
+      "basisTitle": "Every number here comes from a simulated run: never a measurement of a real plant",
+      "readout": "Takt {takt} s · {rate} finished an hour · {wip} in process · {completed} finished · OEE {oee}",
+      "bottleneck": "Bottleneck: {station}",
+      "waiting": "No station limits it: the plant waits for work",
+      "early": "Too early to name a bottleneck",
+      "rule": {
+        "active": "The bottleneck is the station with the largest share of its time working or down, the least held up by its neighbours",
+        "demand": "Every station is active under 85% of its time, so no station limits the plant",
+        "none": "The first window has not closed yet"
+      },
+      "state": {
+        "idle": "Idle",
+        "starved": "Starved",
+        "ready": "Ready",
+        "active": "Active",
+        "blocked": "Blocked",
+        "faulted": "Faulted",
+        "maintenance": "Maintenance",
+        "e-stopped": "E-stopped"
+      },
+      "stationTitle": "{state}. Over the window: active {active}, blocked {blocked}, starved or waiting {starved}, down {down}; {done} done, {scrap} scrapped. Simulated.",
+      "stationNote": "{queue} waiting · OEE {oee}",
+      "location": "{location}: {count} of {capacity}",
+      "order": "Order {order}: {done} of {qty}",
+      "live": "As it runs",
+      "playedAt": "Played back at {time}",
+      "playback": "A moment of the run to show",
+      "editThere": "To change the plant, open this file with Simulation"
+    },
+    "savePhysics": "Guardar este ajuste en el archivo",
+    "savePhysicsHint": "La física está activada solo para ti. Guárdala en el archivo para que el archivo se abra con ella."
+  },
+  "featureTree": {
+    "datumPlanesLabel": "Planos de referencia",
+    "newSketchOnTitle": "Nuevo boceto en {name}",
+    "datumBadge": "Referencia",
+    "featuresLabel": "Funciones",
+    "sketchEditTitle": "{name}: doble clic para editar",
+    "suppressTitle": "Suprimir",
+    "unsuppressTitle": "Reactivar",
+    "codeBadge": "Código",
+    "hostCodeLastResult": "Last result",
+    "hostCodeLastResultTitle": "{source} runs on a local host (the desktop app, or commandagi daemon). This page has none, so it shows the last result the folder holds: it was not run with the values shown here.",
+    "moveUpTitle": "Subir",
+    "moveDownTitle": "Bajar",
+    "deleteFeatureTitle": "Eliminar",
+    "dynamicsLabel": "Dinámica",
+    "toggleFamilyTitle": "{enabled, select, true {Desactivar} other {Activar}} la familia {family}",
+    "armaturesLabel": "Armaduras",
+    "armatureTitle": "{name}: {count, plural, one {# hueso} other {# huesos}}",
+    "boneTitle": "Hueso {name}",
+    "deleteArmatureTitle": "Eliminar armadura",
+    "annotationsLabel": "Anotaciones",
+    "showAnnotationTitle": "Mostrar",
+    "hideAnnotationTitle": "Ocultar",
+    "deleteAnnotationTitle": "Eliminar",
+    "moveUpPinnedTitle": "No se puede mover por encima de la operación a la que está fijado este boceto",
+    "deleteFeaturePinnedTitle": "Eliminar — {count} boceto(s) fijado(s) a esto quedarán sin referencia",
+    "curveStartPlane": "Plano inicial de {name}"
+  },
+  "threeDTimeline": {
+    "defaultBodyName": "Cuerpo {number}",
+    "channels": {
+      "px": "Pos X",
+      "py": "Pos Y",
+      "pz": "Pos Z",
+      "rx": "Rot X",
+      "ry": "Rot Y",
+      "rz": "Rot Z",
+      "scale": "Escala",
+      "value": "Valor"
+    },
+    "keyBody": "Clave del cuerpo",
+    "keyBodyTooltip": "Añade un fotograma clave para el cuerpo seleccionado en la posición del cursor de reproducción",
+    "selectBodyFirst": "Selecciona primero un cuerpo en el modo Objeto",
+    "track": "Pista",
+    "bodyTransform": "Transformación del cuerpo",
+    "allBodiesAdded": "Todos los cuerpos añadidos",
+    "parameter": "Parámetro",
+    "allParametersAdded": "Todos los parámetros añadidos",
+    "noParameters": "Sin parámetros",
+    "bone": "Hueso",
+    "allBonesAdded": "Todos los huesos añadidos",
+    "emptySubmenu": "Todavía no hay nada aquí.",
+    "previewRefused": "Vista previa rechazada en {time} s",
+    "previewRefusedDetail": "{reason} El modelo muestra el diseño original hasta que el cabezal llegue a un instante que se pueda muestrear correctamente."
+  },
+  "viewCube": {
+    "stageTitle": "Arrastra para orbitar · haz clic en una cara para ajustar la vista",
+    "viewsButton": "Vistas",
+    "viewNames": {
+      "top": "Superior",
+      "bottom": "Inferior",
+      "front": "Frontal",
+      "back": "Posterior",
+      "left": "Izquierda",
+      "right": "Derecha",
+      "iso": "Isométrica"
+    },
+    "fit": "Ajustar",
+    "fitSelection": "Ajustar a la selección",
+    "saveView": "Guardar vista actual…",
+    "viewName": "Vista {number}",
+    "applyViewTitle": "Aplicar vista",
+    "deleteViewTitle": "Eliminar vista",
+    "exploded": "Despiece",
+    "animate": "Animar",
+    "animateTitle": "Animar la vista despiezada",
+    "stopTitle": "Detener la animación de despiece"
+  },
+  "rigPanel": {
+    "title": "Rig · Animación esquelética",
+    "noArmatureHint": "Una armadura es una jerarquía de huesos que deforma una malla vinculada (skinning lineal por combinación). Aplica el auto-rig a una malla seleccionada con un clic, o constrúyela hueso a hueso a continuación.",
+    "autoRigButton": {
+      "label": "✳ Auto-rig de la malla seleccionada",
+      "title": "Construye una cadena de huesos a lo largo del eje más largo de esta malla y la vincula (pesos automáticos)"
+    },
+    "selectMeshHint": "Selecciona un cuerpo de malla para aplicarle el auto-rig con un clic.",
+    "boneCount": "{count, plural, one {# hueso} other {# huesos}}",
+    "deleteArmatureTitle": "Eliminar armadura",
+    "newArmatureButton": "Nueva armadura",
+    "bonesHeading": "Huesos — {name}",
+    "noBones": "Aún no hay huesos.",
+    "rootOption": "(raíz)",
+    "parentBoneTitle": "Hueso padre",
+    "deleteBoneTitle": "Eliminar hueso",
+    "addBoneButton": "Agregar hueso",
+    "skinHeading": "Piel",
+    "unbindButton": "Desvincular la malla seleccionada",
+    "bindButton": {
+      "label": "Vincular la malla seleccionada (pesos automáticos)",
+      "enabledTitle": "Auto-vincular según la distancia a la envolvente del hueso",
+      "disabledTitle": "Selecciona primero un cuerpo de malla o de subdivisión"
+    },
+    "skinnedCount": "{count, plural, one {# malla vinculada a esta armadura} other {# mallas vinculadas a esta armadura}}",
+    "poseHeading": "Pose",
+    "poseToggle": {
+      "enter": "Entrar en modo pose",
+      "exit": "Salir del modo pose"
+    },
+    "keyPoseButton": {
+      "label": "Fotograma de pose",
+      "title": "Crear un fotograma clave con la pose actual en t={time}s"
+    },
+    "resetPoseButton": "Restablecer pose",
+    "personRigHint": "A person's rig is its joints: pose a bone and each turns only as far as its joint allows. Key pose writes the pose into the file.",
+    "poseHint": "En el modo pose, haz clic en un hueso en el visor y rótalo con el gizmo. Desplázate por la línea de tiempo de Animar y luego pulsa «Fotograma de pose» para crear el fotograma clave.",
+    "dynamicsHeading": "Dinámica",
+    "ragdollToggle": {
+      "simulate": "Simular (ragdoll)",
+      "stop": "Detener ragdoll"
+    },
+    "ragdollHint": "El modo ragdoll trata cada hueso como un cuerpo rígido enlazado mediante articulaciones esféricas y lo deja caer bajo el motor de dinámica en vivo; luego aplica el skinning a la malla a partir de los huesos simulados. Vista previa ligera (sin límites de articulación, actuadores ni autocolisión)."
+  },
+  "optimizePanel": {
+    "title": "Optimizar",
+    "hint": "Ajusta parámetros para alcanzar los objetivos (volumen, masa, tamaño…).",
+    "setupButton": "Configurar optimización",
+    "objectivesLabel": "Objetivos",
+    "noObjectivesHint": "Sin objetivos — añade lo que la pieza debe lograr.",
+    "objKinds": {
+      "volume": "Volumen (mm³)",
+      "mass": "Masa (g)",
+      "bboxX": "Caja delimitadora X (mm)",
+      "bboxY": "Caja delimitadora Y (mm)",
+      "bboxZ": "Caja delimitadora Z (mm)",
+      "surfaceArea": "Área de superficie (mm²)",
+      "expr": "Expresión"
+    },
+    "exprPlaceholder": "p. ej. volume / bboxZ",
+    "targetValueTitle": "Valor objetivo",
+    "weightTitle": "Peso",
+    "removeTitle": "Eliminar",
+    "addObjectiveButton": "+ objetivo",
+    "parametersLabel": "Parámetros",
+    "noParamsHint": "Sin parámetros ajustables — elige campos de funciones para modificar.",
+    "featurePlaceholder": "Función…",
+    "fieldPlaceholder": "Campo…",
+    "minPlaceholder": "Mín",
+    "maxPlaceholder": "Máx",
+    "addParameterButton": "+ parámetro",
+    "autoLabel": "Auto",
+    "autoTitle": "Reoptimizar cada vez que cambie una función de entrada",
+    "runButton": "Optimizar ahora",
+    "resultLabel": "Resultado",
+    "resultConverged": "Convergió ✓",
+    "resultEvals": "{count, plural, one {# evaluación} other {# evaluaciones}}",
+    "runningButton": "Optimizando…",
+    "cancelButton": "Cancelar"
+  },
+  "viewBar": {
+    "grid": "Cuadrícula",
+    "edges": "Aristas",
+    "orthographic": "Orthographic",
+    "shading": "Shading",
+    "field": "Field",
+    "falloff": "Falloff",
+    "legend": "Scale",
+    "background": "Background",
+    "sectionPlane": "Plane",
+    "sectionPosition": "Offset {value} mm",
+    "shadeModeTitle": "Modo de sombreado de superficies",
+    "shadeModes": {
+      "material": {
+        "label": "Material",
+        "hint": "Sombreado de material basado en física"
+      },
+      "flat": {
+        "label": "Plano",
+        "hint": "Sombreado mate facetado (sin reflejos)"
+      },
+      "wireframe": {
+        "label": "Alambre",
+        "hint": "Solo malla de alambre"
+      },
+      "field": {
+        "label": "Campo",
+        "hint": "Colorea la superficie según un campo analítico térmico/EMI"
+      },
+      "density": {
+        "label": "Densidad",
+        "hint": "Colorea cada cuerpo según la densidad de su material"
+      }
+    },
+    "fieldTitle": "Campo analítico (visualización, no un cálculo FEA)",
+    "fieldKinds": {
+      "thermalRadial": "Térmico (radial)",
+      "emiPoint": "EMI (fuente puntual)",
+      "gradientZ": "Gradiente Z",
+      "gradientX": "Gradiente X",
+      "gradientY": "Gradiente Y"
+    },
+    "falloffTitle": "Caída {value}mm",
+    "legendTitle": "Frío → caliente (violeta → rojo)",
+    "sourceFromFace": "Origen desde cara",
+    "sourceFromFaceTitle": "Establece el origen del campo en el centro de la cara seleccionada",
+    "centerReset": "Centro ✕",
+    "centerResetTitle": "Restablece el origen del campo al centro del modelo",
+    "orthoTitle": "Ortográfica / perspectiva",
+    "backgroundTitle": "Fondo de la escena",
+    "bgPresets": {
+      "none": "Ninguno",
+      "studio": "Estudio",
+      "natural": "Natural",
+      "home": "Hogar",
+      "store": "Tienda",
+      "warehouse": "Almacén",
+      "factory": "Fábrica",
+      "space": "Espacio",
+      "grid": "Cuadrícula"
+    },
+    "customImage": "Imagen personalizada",
+    "uploadImage": "Subir imagen…",
+    "gizmos": {
+      "translate": "Mover",
+      "rotate": "Rotar",
+      "scale": "Escalar"
+    },
+    "gizmoTitle": "Manipulador: {label}",
+    "snap": "Ajuste",
+    "snapTitle": "Ajusta el manipulador a la cuadrícula de {size}mm / 15° (Alt+arrastrar = copiar)",
+    "curveSnapTitle": "Ajusta los tiradores de la curva a una cuadrícula de {size} mm",
+    "sectionTitle": "Vista de sección",
+    "section": "Sección",
+    "facePlaneClear": "Plano de cara ✕",
+    "facePlaneClearTitle": "Usa una cara como plano de sección (borrar)",
+    "fromFace": "Desde cara",
+    "fromFaceTitle": "Secciona respecto a la cara seleccionada",
+    "flip": "Invertir",
+    "flipTitle": "Invertir lado",
+    "sketches": "Bocetos",
+    "sketchesTitle": "Mostrar los bocetos sobre el modelo"
+  },
+  "threeDScene": {
+    "loading": "Cargando 3D…",
+    "unresolvedLinkedModels": "{count, plural, one {# modelo enlazado sin resolver} other {# modelos enlazados sin resolver}}"
+  },
+  "checksPanel": {
+    "title": "Comprobaciones",
+    "declaredNone": "Este diseño no declara comprobaciones. Un elemento <check> en su código dice lo que debe cumplir; entonces se ejecutan tras cada edición.",
+    "addInterference": "Añadir una comprobación de interferencias",
+    "noService": "El servicio de diseño 3D no está disponible aquí, así que las comprobaciones no se ejecutaron",
+    "running": "Comprobando…",
+    "notRun": "Las comprobaciones no se ejecutaron: {reason}",
+    "show": "Mostrar en la vista",
+    "hide": "Ocultar en la vista",
+    "summary": "Errores: {errors}, avisos: {warnings}, aceptados o permitidos: {accepted}",
+    "rollupCost": "Coste unitario a {quantity}: {total}",
+    "rollupUnpriced": "{count, plural, one {# pieza no tiene} other {# piezas no tienen}} precio",
+    "rollupLead": "Plazo de entrega más largo: {days} días ({line})",
+    "rollupLeadUnknown": "No se conoce ningún plazo de entrega",
+    "rollupPending": "{count, plural, one {# diseño que nombra un artículo lo valora} other {# diseños que nombran los artículos los valora}} commandagi check",
+    "status": {
+      "passed": "Superada",
+      "warned": "Avisos",
+      "failed": "Fallida",
+      "skipped": "No ejecutada"
+    },
+    "severity": {
+      "error": "Error",
+      "warning": "Aviso",
+      "info": "Nota"
+    },
+    "acceptRefused": "La aceptación {id} se rechaza: {reason}",
+    "acceptedBy": "Aceptado por {id}",
+    "permittedBy": "Permitido por {id}",
+    "at": "en {world}, en su propio sistema {local}",
+    "accept": "Aceptar…",
+    "reason": "Por qué es así a propósito",
+    "acceptConfirm": "Aceptar",
+    "cancel": "Cancelar",
+    "passed": "Todas las comprobaciones declaradas se superaron.",
+    "addToleranceCheck": "Añadir una comprobación de tolerancias",
+    "addCheck": "Añadir la comprobación",
+    "kinds": {
+      "tolerances": "Cada tolerancia y marco se lee",
+      "fit": "un ajuste (agujero y eje)",
+      "stackup": "una cadena de cotas",
+      "interference": "Interferencia",
+      "clearance": "Holgura",
+      "holes": "Agujeros vacíos",
+      "fasteners": "Fijaciones",
+      "edges": "Aristas vivas",
+      "symmetry": "Simetría",
+      "printability": "Imprimibilidad",
+      "mill": "Fresado",
+      "sourcing": "Abastecimiento",
+      "process": "Cómo se fabrica",
+      "assembly": "Montaje",
+      "inspection": "Inspección",
+      "compliance": "Cumplimiento",
+      "shipping": "Envío",
+      "lifecycle": "Ciclo de vida",
+      "chemicals": "Productos químicos del proceso",
+      "cost": "Coste"
+    },
+    "hole": "Agujero",
+    "shaft": "Eje",
+    "intent": "Ajuste previsto",
+    "intents": {
+      "clearance": "Con juego",
+      "transition": "Indeterminado",
+      "interference": "Con apriete"
+    },
+    "chain": "Cadena",
+    "chainTitle": "Términos como +profundidad -ancho -0.5*diámetro, cada uno una medida del documento: {sizes}",
+    "limitMin": "al menos (mm)",
+    "limitMax": "como máximo (mm)",
+    "method": "Juzgada por",
+    "methods": {
+      "worstCase": "Peor caso",
+      "rss": "RSS",
+      "monteCarlo": "Monte Carlo"
+    },
+    "fitResult": "ajuste {fit} {kind}: juego de {min} a {max} mm (previsto: {intent})",
+    "stackNominal": "Cota de cierre nominal: {nominal} mm",
+    "stackWorstCase": "Peor caso: de {min} a {max} mm",
+    "stackRss": "RSS: de {min} a {max} mm",
+    "stackMonteCarlo": "Monte Carlo ({samples} muestras, ±3σ): de {min} a {max} mm; {outside} % fuera del límite",
+    "contributor": "Medida",
+    "sensitivity": "Sensibilidad",
+    "size": "Nominal y tolerancia",
+    "worstShare": "del peor caso",
+    "rssShare": "del RSS",
+    "kind": "Tipo de comprobación",
+    "removeCheck": "Quitar la comprobación {id}",
+    "declared": {
+      "params": {
+        "minVolume": "Volumen compartido mínimo (mm³)",
+        "min": "Separación mínima",
+        "maxRadius": "Radio de agujero máximo",
+        "angle": "Viva a partir de (grados)",
+        "breakWidth": "Romper si es más estrecha que",
+        "plane": "Plano de simetría",
+        "tolerance": "Tolerancia",
+        "severity": "Gravedad",
+        "bodies": "Cuerpos"
+      },
+      "options": {
+        "device": "Definición del dispositivo",
+        "tools": "Diámetros de herramienta"
+      },
+      "values": {
+        "severity": {
+          "error": "Error",
+          "warning": "Aviso"
+        },
+        "plane": {
+          "yz": "YZ",
+          "xz": "XZ",
+          "xy": "XY"
+        }
+      }
+    },
+    "addDeclaredCheck": "Añadir comprobación"
+  },
+  "changesPanel": {
+    "title": "Cambios",
+    "noHost": "La unidad de este archivo no tiene un host donde comparar sus versiones. Abre el archivo desde una carpeta de este ordenador.",
+    "since": "Lo que hacen las ediciones desde {version}, el último commit del archivo.",
+    "comparing": "Comparando las dos versiones…",
+    "notCompared": "No se comparó: {reason}",
+    "same": "Ningún cambio desde el último commit.",
+    "massDelta": "Masa {delta} g",
+    "facesMoved": "{count, plural, one {# cara movida} other {# caras movidas}}",
+    "costDelta": "Coste {delta} {currency}",
+    "parameter": "Parámetro {name}: {from} → {to} {unit}",
+    "featureAdded": "Operación {name} ({type}) añadida",
+    "featureRemoved": "Operación {name} ({type}) eliminada",
+    "bodyAdded": "Cuerpo {name} añadido: {volume} mm³",
+    "bodyRemoved": "Cuerpo {name} eliminado: {volume} mm³",
+    "mass": "Masa {from} → {to} g ({delta} g)",
+    "volume": "Volumen {from} → {to} mm³ ({delta})",
+    "size": "Tamaño {from} → {to} mm",
+    "faces": "Caras: {moved} movidas, {reshaped} remodeladas, {added} añadidas, {removed} eliminadas",
+    "faceMoved": "Cara {index} movida {offset} mm a lo largo de su normal",
+    "faceTurned": "Cara {index} de {feature} girada {angle}°",
+    "legend": "En la vista: las caras movidas son azules, las remodeladas turquesa, las giradas violeta, las añadidas verdes; los puntos rojos marcan dónde se eliminaron caras."
+  },
+  "measurePanel": {
+    "title": "Medir",
+    "kernelNotReady": "El núcleo no está listo.",
+    "notExact": "Las medidas aparecen cuando termina la construcción de este cambio.",
+    "modelSectionTitle": "Modelo",
+    "rows": {
+      "bodies": "Cuerpos",
+      "totalVolume": "Volumen total",
+      "totalArea": "Área total",
+      "totalMass": "Masa total",
+      "centerOfMass": "Centro de masa",
+      "volume": "Volumen",
+      "material": "Material",
+      "mass": "Masa",
+      "surfaceArea": "Área superficial",
+      "boundingBox": "Caja delimitadora",
+      "bboxDiagonal": "Diagonal de la caja delimitadora",
+      "bboxMin": "Mínimo de la caja delimitadora",
+      "bboxMax": "Máximo de la caja delimitadora",
+      "distance": "Distancia",
+      "angle": "Ángulo",
+      "minClearance": "Holgura mínima",
+      "faceAngle": "Ángulo entre caras"
+    },
+    "hints": {
+      "measureHint": "Propiedades de masa del cuerpo seleccionado; selecciona 2 caras/aristas para distancia y ángulo.",
+      "selectBody": "Selecciona un cuerpo para ver sus propiedades de masa.",
+      "oneEntitySelected": "1 entidad seleccionada — elige una más.",
+      "noEntitiesSelected": "No hay caras ni aristas seleccionadas.",
+      "noInterference": "No se detectó interferencia."
+    },
+    "interference": {
+      "sectionTitle": "Interferencia",
+      "checkButton": "Comprobar interferencia ({count, plural, one {# cuerpo} other {# cuerpos}})",
+      "bodyFallback": "Cuerpo {number}"
+    }
+  },
+  "materialsPanel": {
+    "title": "Materiales",
+    "noBodiesHint": "Aún no hay cuerpos.",
+    "defaultBodyName": "Cuerpo {number}",
+    "fields": {
+      "body": "Cuerpo",
+      "color": "Color",
+      "metalness": "Metalicidad",
+      "roughness": "Rugosidad",
+      "envIntensity": "Intensidad del entorno"
+    },
+    "presets": {
+      "aluminum": "Aluminio",
+      "steel": "Acero",
+      "plastic": "Plástico",
+      "brass": "Latón",
+      "copper": "Cobre",
+      "chrome": "Cromo",
+      "rubber": "Caucho",
+      "custom": "Personalizado"
+    },
+    "electrical": {
+      "title": "Eléctrico",
+      "conductivity": "Conductividad",
+      "thickness": "Espesor final",
+      "dielectric": "Dieléctrico εr",
+      "hint": "Declarado en el conductor, nunca por defecto."
+    }
+  },
+  "placementEditor": {
+    "title": "Posicionamiento",
+    "placedTitle": "Movimiento en {file}",
+    "posLabel": "Pos",
+    "rotLabel": "Gir.°",
+    "scaleLabel": "Escala",
+    "resetTitle": "Restablecer la colocación",
+    "resetButton": "Restablecer"
+  },
+  "importModal": {
+    "title": "Importar",
+    "unsupported": {
+      "cantImport": "<strong>.{ext}</strong> no se puede importar directamente.",
+      "defaultMessage": "Este archivo no contenía geometría que la app 3D pueda decodificar. Expórtalo como STEP, OBJ o un GLB autocontenido e inténtalo de nuevo."
+    },
+    "sections": {
+      "file": "Archivo",
+      "name": "Nombre",
+      "importAs": "Importar como"
+    },
+    "brepHint": "B-rep exacto · {format} — importado como sólido.",
+    "meshHint": "Malla · {verts} vértices · {tris} triángulos · {size} mm",
+    "meshBody": {
+      "label": "Cuerpo de malla",
+      "hint": "Superficie triangulada — pinta, esculpe, exporta."
+    },
+    "pointCloud": {
+      "label": "{recommended, select, true {Nube de puntos (recomendado)} other {Nube de puntos}}",
+      "hint": "Solo los vértices — la fuente {pointsCandidate, select, true {no tiene caras} other {tiene caras, pero puedes descartarlas}}."
+    },
+    "defaultBrepName": "Importar {format}",
+    "defaultPointCloudName": "Nube de puntos",
+    "defaultMeshName": "Malla importada",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "importButton": "Importar",
+    "nativeHint": "Grafo nativo editable · {count} nodos de origen y modificadores."
+  },
+  "threeDSummary": {
+    "readError": "No se pudo leer la pieza",
+    "loadingLabel": "Cargando pieza…",
+    "featureCount": "{count, plural, one {# función} other {# funciones}}",
+    "timelineLabel": "Cronología",
+    "noFeaturesLabel": "Sin funciones.",
+    "suppressedBadge": "Suprimido",
+    "errorBadge": "Error",
+    "parametersLabel": "Parámetros",
+    "featureTypes": {
+      "sketch": "Boceto",
+      "extrude": "Extrusión",
+      "revolve": "Revolución",
+      "sweep": "Barrido",
+      "loft": "Recubrimiento",
+      "fillet": "Redondeo",
+      "chamfer": "Chaflán",
+      "shell": "Vaciado",
+      "hole": "Agujero",
+      "pattern": "Patrón",
+      "mirror": "Simetría",
+      "boolean": "Booleana",
+      "draft": "Ángulo de salida"
+    }
+  },
+  "rightPanel": {
+    "launchSection": {
+      "title": "Simulación",
+      "launchButton": "Iniciar simulación…",
+      "secondsLabel": "Seconds to simulate",
+      "commandsLabel": "Commands (one JSON object per line)",
+      "commandsPlaceholder": "For example {example}",
+      "commandProblems": "Commands not read: {problems}"
+    },
+    "replaySection": {
+      "title": "Replay a run",
+      "runLabel": "Run of this design",
+      "pickRun": "Pick a run to replay",
+      "noRuns": "No run of this design yet",
+      "refresh": "List the runs again",
+      "clear": "Stop the replay",
+      "frameLabel": "Frame of the run",
+      "frameAt": "Frame {frame} of {frames} · {seconds} s",
+      "unmapped": "{count} bodies of the run are not in this design: {ids}",
+      "missing": "{count} bodies have no mesh here: {ids}",
+      "jointsRefused": "The jointed bodies stand where their own frames put them: {reason}",
+      "jointAtRad": "Joint {joint}: {value} rad",
+      "jointAtMm": "Joint {joint}: {value} mm",
+      "noFrames": "This run recorded no simulation frames.",
+      "flightsHere": "Flights in this place",
+      "scenesHere": "Runs of the scenes placed here",
+      "worldRuns": "Runs of the world this models"
+    },
+    "trackReplaySection": {
+      "title": "Replay recorded tracks",
+      "recordingLabel": "Recorded track stream",
+      "pickRecording": "Pick a recording to replay",
+      "noRecordings": "No recorded track stream beside this document",
+      "recordingRow": "{name} · {kind}, {tracks} tracks",
+      "kinds": {
+        "aircraft": "Aircraft",
+        "vessel": "Vessels",
+        "satellite": "Satellites",
+        "vehicle": "Ground vehicles"
+      },
+      "refresh": "List the recordings again",
+      "clear": "Return the tracks to real time",
+      "at": "Drawn at {time}",
+      "span": "Recorded {start} to {end}",
+      "timeBar": "The time bar scrubs, plays and pauses this replay.",
+      "noTimeBar": "This page has no time bar: the replay stays at the instant it was given."
+    },
+    "rideSection": {
+      "title": "Ride",
+      "subjectLabel": "What the camera rides",
+      "pickSubject": "Pick a track or a unit to ride",
+      "noSubjects": "Nothing to ride is drawn here yet",
+      "row": "{name} · {timing}",
+      "kinds": {
+        "aircraft": "Aircraft",
+        "vessel": "Vessels",
+        "satellite": "Satellites",
+        "vehicle": "Ground vehicles",
+        "body": "Units and bodies of this document"
+      },
+      "timings": {
+        "live": "Live",
+        "recorded": "Recorded",
+        "simulated": "Simulated",
+        "document": "in this document"
+      },
+      "viewLabel": "How the camera rides it",
+      "views": {
+        "chase": "Chase: behind and above it",
+        "cockpit": "Cockpit: at it, looking where it points",
+        "orbit": "Orbit: circling it (drag to move round it)"
+      },
+      "ride": "Ride it",
+      "stop": "Stop riding",
+      "refresh": "List what is drawn again",
+      "now": "Riding {target} · {view}"
+    }
+  },
+  "scenePanel": {
+    "sectionTitle": "Escena",
+    "createDrawingButton": "Crear dibujo",
+    "exportSceneButton": "Exportar escena",
+    "noBodiesHint": "Aún no hay cuerpos."
+  },
+  "backdropPanel": {
+    "title": "Fondo",
+    "hint": "Una escena 3D alrededor del modelo. Gira con la cámara. Los reflejos no cambian.",
+    "presets": {
+      "none": "Ninguno",
+      "studio": "Estudio",
+      "natural": "Natural",
+      "home": "Hogar",
+      "store": "Tienda",
+      "warehouse": "Almacén",
+      "factory": "Fábrica",
+      "space": "Espacio",
+      "grid": "Cuadrícula"
+    }
+  },
+  "modeBanner": {
+    "cancelTitle": "Cancelar (Esc)",
+    "done": "Listo"
+  },
+  "sketchPlanePrompt": {
+    "title": "Elige un plano o una cara"
+  },
+  "layers": {
+    "label": "Cuerpos",
+    "groups": "Grupos",
+    "grid": "Cuadrícula",
+    "edges": "Aristas",
+    "section": "Sección transversal",
+    "sectionHint": "Corta la escena con un plano que arrastras en la vista."
+  },
+  "sketchPinPrompt": {
+    "title": "Haz clic en el modelo al que fijar",
+    "kindLabel": "A qué fijar",
+    "anchorLabel": "Qué punto de ello",
+    "cancel": "Cancelar la fijación",
+    "kinds": {
+      "vertex": {
+        "label": "Vértice",
+        "hint": "Fijar a una esquina del modelo"
+      },
+      "edge": {
+        "label": "Arista",
+        "hint": "Fijar a un punto de la extensión proyectada de una arista"
+      },
+      "face": {
+        "label": "Cara",
+        "hint": "Fijar a un punto de la extensión proyectada de una cara"
+      },
+      "body": {
+        "label": "Cuerpo",
+        "hint": "Fijar a un punto de la extensión proyectada de todo el sólido"
+      }
+    },
+    "anchors": {
+      "vertex": "Vértice",
+      "centroid": "Centroide",
+      "center": "Centro",
+      "minU": "Borde izquierdo",
+      "maxU": "Borde derecho",
+      "minV": "Borde inferior",
+      "maxV": "Borde superior",
+      "minU_minV": "Inferior izquierda",
+      "maxU_minV": "Inferior derecha",
+      "minU_maxV": "Superior izquierda",
+      "maxU_maxV": "Superior derecha"
+    }
+  },
+  "derivedOverlayPanel": {
+    "title": "Superposiciones derivadas",
+    "empty": "Todavía no se deriva nada de este diseño.",
+    "stale": "Desactualizada",
+    "marks": "{count} marcas",
+    "neverSaved": "Las superposiciones derivadas se calculan a partir del diseño y nunca se guardan con él. Al reabrir este documento no se muestra ninguna superposición hasta que se recalcula.",
+    "trust": {
+      "trusted": "Fiable",
+      "degraded": "Degradada",
+      "unreliable": "No fiable"
+    },
+    "moved": {
+      "added": "se añadió una operación",
+      "removed": "se eliminó una operación",
+      "changed": "una operación cambió",
+      "planes": "un plano de referencia se movió",
+      "parameters": "un parámetro vinculado cambió",
+      "document": "cambiaron el entorno, la dinámica o los ajustes del cuerpo"
+    },
+    "dismiss": "Descartar"
+  },
+  "sceneConstraints": {
+    "title": "Restricciones de escena",
+    "scope": "Relaciona vértices, aristas y triángulos de mallas, entidades de boceto, planos de referencia o anclajes de rutas planas completas. Elige los destinos y las coordenadas que puede cambiar el solucionador. No se admiten identidades B-rep generadas ni geometría de piezas enlazadas. Resolver crea una edición que puede deshacerse; Guardar la conserva.",
+    "invalid": "Una referencia de escena no es válida",
+    "unsatisfied": "No se pudieron satisfacer todas las relaciones; se conservó el origen.",
+    "refused": "El solucionador rechazó el origen; no se aplicó ningún cambio.",
+    "failed": "Falló la resolución de escena",
+    "targetA": "Destino A",
+    "targetB": "Destino B",
+    "relation": "Relación",
+    "value": "Distancia (mm) o ángulo (grados)",
+    "tolerance": "Tolerancia absoluta",
+    "addRelation": "Añadir relación",
+    "variables": "Coordenadas que puede cambiar el solucionador",
+    "feature": "Elemento de origen",
+    "field": "Coordenada",
+    "selectFeature": "Seleccionar origen",
+    "selectField": "Seleccionar coordenada",
+    "minimum": "Mínimo",
+    "maximum": "Máximo",
+    "addVariable": "Añadir coordenada",
+    "remove": "Eliminar",
+    "residual": "Residuo absoluto actual",
+    "solve": "Resolver escena",
+    "solving": "Resolviendo…",
+    "cancel": "Cancelar",
+    "unavailable": "La resolución requiere un documento nativo en la nube y un servicio de cálculo 3D disponible.",
+    "selectTarget": "Seleccionar destino",
+    "relations": {
+      "distance": "Distancia",
+      "coincident": "Coincidente",
+      "parallel": "Paralelo (misma dirección)",
+      "perpendicular": "Perpendicular",
+      "angle": "Ángulo",
+      "pointOnPlane": "Punto en plano"
+    },
+    "targets": {
+      "vertex": "Vértice de origen",
+      "edge": "Arista de origen",
+      "face": "Triángulo de origen",
+      "point": "Punto de boceto",
+      "line": "Línea de boceto",
+      "plane": "Plano de referencia",
+      "midpoint": "Punto medio de toda la ruta",
+      "edgeLeft": "Borde izquierdo de toda la ruta",
+      "edgeRight": "Borde derecho de toda la ruta"
+    }
+  },
+  "sketchView2D": {
+    "title": "{name} · 2D",
+    "fit": "Ajustar a la vista",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "export": "Exportar boceto",
+    "close": "Cerrar vista 2D",
+    "canvasLabel": "Dibujo del boceto, {segments, plural, one {# segmento} other {# segmentos}}",
+    "empty": "Todavía no hay nada dibujado en este boceto.",
+    "dropped": "{count, plural, one {# elemento sin dibujar} other {# elementos sin dibujar}}"
+  },
+  "operations": {
+    "extrude": {
+      "label": "Extrusión",
+      "description": "Extruye las regiones de un boceto en un sólido.",
+      "params": {
+        "profile": "Perfil",
+        "distance": "Distancia",
+        "symmetric": "Simétrico",
+        "reverse": "Invertir",
+        "distance2": "Distancia 2",
+        "draftAngle": "Ángulo de salida",
+        "through": "Pasante total",
+        "upToFace": "Hasta la cara",
+        "operation": "Operación",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "revolve": {
+      "label": "Revolución",
+      "description": "Gira las regiones de un boceto alrededor de un eje para formar un sólido.",
+      "params": {
+        "profile": "Perfil",
+        "axis": "Eje",
+        "angle": "Ángulo",
+        "reverse": "Invertir",
+        "operation": "Operación",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "sweep": {
+      "label": "Barrido",
+      "description": "Barre un boceto de perfil a lo largo de un boceto de trayectoria o de una curva en el espacio.",
+      "params": {
+        "profile": "Perfil",
+        "path": "Trayectoria",
+        "frame": "Marco",
+        "up": "Dirección hacia arriba",
+        "guide": "Curva guía",
+        "twist": "Torsión",
+        "operation": "Operación",
+        "surface": "Surface (no inside)"
+      },
+      "values": {
+        "frame": {
+          "minimal": "Mínimo",
+          "frenet": "Frenet",
+          "up": "Arriba fijo",
+          "guide": "Curva guía"
+        }
+      }
+    },
+    "curve": {
+      "label": "Curva",
+      "description": "Una curva en el espacio para que la siga un barrido: un spline por puntos, una polilínea con curvas o una hélice.",
+      "params": {
+        "kind": "Tipo",
+        "points": "Puntos",
+        "startTangent": "Tangente inicial",
+        "endTangent": "Tangente final",
+        "tangents": "Tangentes interiores",
+        "tangentScale": "Escala de tangentes",
+        "closed": "Cerrada",
+        "bendRadius": "Radio de curvatura",
+        "origin": "Origen",
+        "axis": "Eje",
+        "radius": "Radio",
+        "pitch": "Paso",
+        "turns": "Vueltas",
+        "rightHanded": "A derechas",
+        "start": "Dirección de inicio",
+        "xAxis": "Eje x del plano inicial"
+      },
+      "values": {
+        "kind": {
+          "spline": "Spline",
+          "polyline": "Polilínea",
+          "helix": "Hélice"
+        }
+      },
+      "items": {
+        "tangents": {
+          "at": "Punto",
+          "direction": "Dirección"
+        }
+      }
+    },
+    "rod": {
+      "label": "Varilla",
+      "description": "Un cable, una patilla, un hilo, un cabello o un cable plano: una varilla elástica con su sección y su material, con sus extremos sujetos en puertos o en cuerpos; la familia de varillas la simula.",
+      "params": {
+        "points": "Puntos",
+        "strands": "Hebras",
+        "material": "Material",
+        "section": "Sección",
+        "from": "Desde",
+        "to": "Hasta",
+        "length": "Longitud",
+        "slack": "Holgura",
+        "up": "Dirección del ancho",
+        "segment": "Separación de nodos",
+        "file": "Archivo de hebras",
+        "pins": "Fijaciones",
+        "guides": "Hebras guía"
+      },
+      "items": {
+        "from": {
+          "port": "Puerto",
+          "body": "Cuerpo",
+          "hold": "Sujeción"
+        },
+        "to": {
+          "port": "Puerto",
+          "body": "Cuerpo",
+          "hold": "Sujeción"
+        },
+        "pins": {
+          "strand": "Hebra",
+          "along": "A lo largo",
+          "at": "En"
+        }
+      }
+    },
+    "loft": {
+      "label": "Recubrimiento",
+      "description": "Crea un sólido que pasa por dos o más secciones de boceto.",
+      "params": {
+        "profiles": "Perfiles",
+        "ruled": "Reglado",
+        "closed": "Cerrado",
+        "operation": "Operación",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "fillet": {
+      "label": "Redondeo",
+      "description": "Redondea las aristas elegidas.",
+      "params": {
+        "edges": "Aristas",
+        "radius": "Radio",
+        "radius2": "Radio final"
+      }
+    },
+    "chamfer": {
+      "label": "Chaflán",
+      "description": "Achaflana las aristas elegidas.",
+      "params": {
+        "edges": "Aristas",
+        "distance": "Distancia",
+        "distance2": "Distancia 2"
+      }
+    },
+    "shell": {
+      "label": "Vaciado",
+      "description": "Vacía el cuerpo y abre las caras elegidas.",
+      "params": {
+        "faces": "Caras",
+        "thickness": "Espesor",
+        "outward": "Hacia fuera"
+      }
+    },
+    "box": {
+      "label": "Caja",
+      "description": "Añade una caja.",
+      "params": {
+        "center": "Centro",
+        "size": "Tamaño",
+        "operation": "Operación"
+      }
+    },
+    "import": {
+      "label": "Importar",
+      "description": "Incrusta un sólido STEP o IGES en la pieza."
+    },
+    "externalPart": {
+      "label": "Pieza vinculada",
+      "description": "Coloca la pieza de otro archivo en esta, vinculada: un cambio de ese archivo se ve aquí."
+    },
+    "cylinder": {
+      "label": "Cilindro",
+      "description": "Añade un cilindro.",
+      "params": {
+        "center": "Centro",
+        "axis": "Eje",
+        "radius": "Radio",
+        "height": "Altura",
+        "operation": "Operación"
+      }
+    },
+    "sphere": {
+      "label": "Esfera",
+      "description": "Añade una esfera.",
+      "params": {
+        "center": "Centro",
+        "radius": "Radio",
+        "operation": "Operación"
+      }
+    },
+    "cone": {
+      "label": "Cono",
+      "description": "Añade un cono o un tronco de cono.",
+      "params": {
+        "center": "Centro",
+        "axis": "Eje",
+        "radius1": "Radio de la base",
+        "radius2": "Radio final",
+        "height": "Altura",
+        "operation": "Operación"
+      }
+    },
+    "makeHuman": {
+      "label": "Cuerpo humano",
+      "description": "Añade un cuerpo de MakeHuman con la forma de sus controles macro.",
+      "params": {
+        "gender": "Género",
+        "age": "Edad",
+        "muscle": "Musculatura",
+        "weight": "Peso",
+        "height": "Altura",
+        "proportions": "Proporciones",
+        "cupsize": "Talla de copa",
+        "firmness": "Firmeza",
+        "african": "Africano",
+        "asian": "Asiático",
+        "caucasian": "Caucásico",
+        "subdivision": "Subdivisión"
+      }
+    },
+    "linearPattern": {
+      "label": "Patrón lineal",
+      "description": "Copia los cuerpos de una operación en una o dos direcciones.",
+      "params": {
+        "seedFeature": "Operación origen",
+        "direction": "Dirección",
+        "spacing": "Espaciado",
+        "count": "Cantidad",
+        "direction2": "Dirección 2",
+        "spacing2": "Espaciado 2",
+        "count2": "Cantidad 2",
+        "operation": "Operation"
+      }
+    },
+    "circularPattern": {
+      "label": "Patrón circular",
+      "description": "Copia los cuerpos de una operación alrededor de un eje.",
+      "params": {
+        "seedFeature": "Operación origen",
+        "axis": "Eje",
+        "count": "Cantidad",
+        "angle": "Ángulo",
+        "operation": "Operation"
+      }
+    },
+    "pathPattern": {
+      "label": "Patrón de trayectoria",
+      "description": "Copia los cuerpos de una operación a lo largo de una trayectoria de boceto.",
+      "params": {
+        "seedFeature": "Operación origen",
+        "path": "Trayectoria",
+        "count": "Cantidad",
+        "alignToPath": "Alinear con la trayectoria",
+        "operation": "Operation"
+      }
+    },
+    "mirror": {
+      "label": "Simetría",
+      "description": "Refleja los cuerpos de una operación, o todos, respecto a un plano.",
+      "params": {
+        "seedFeature": "Operación origen",
+        "plane": "Plano",
+        "keepOriginal": "Conservar original"
+      }
+    },
+    "datumPlane": {
+      "label": "Plano de referencia",
+      "description": "Añade un plano desfasado respecto a otro plano.",
+      "params": {
+        "base": "Base",
+        "offset": "Desfase",
+        "angle": "Ángulo",
+        "method": "Placed by",
+        "base2": "Second plane",
+        "edge": "Edge",
+        "edge2": "Second edge",
+        "axis": "Axis",
+        "point": "Point",
+        "point2": "Second point",
+        "point3": "Third point",
+        "face": "Face",
+        "along": "Along the edge"
+      }
+    },
+    "draft": {
+      "label": "Ángulo de salida",
+      "description": "Ahúsa las caras elegidas.",
+      "params": {
+        "faces": "Caras",
+        "angle": "Ángulo",
+        "pullDirection": "Dirección de desmoldeo"
+      }
+    },
+    "hole": {
+      "label": "Agujero",
+      "description": "Taladra un agujero en la cara elegida.",
+      "params": {
+        "face": "Cara",
+        "positions": "Posiciones",
+        "sketch": "Boceto de posiciones",
+        "diameter": "Diámetro",
+        "through": "Pasante total",
+        "depth": "Profundidad",
+        "style": "Estilo",
+        "headDiameter": "Diámetro de cabeza",
+        "headDepth": "Profundidad de cabeza",
+        "size": "Tamaño normalizado",
+        "tolerance": "Tolerancia",
+        "spare": "De reserva (vacío)",
+        "thread": "Rosca",
+        "threadDepth": "Thread depth",
+        "threadKind": "Tipo de rosca"
+      },
+      "items": {
+        "tolerance": {
+          "upper": "Desviación superior",
+          "lower": "Desviación inferior",
+          "class": "Clase de tolerancia",
+          "basic": "Cota básica"
+        }
+      },
+      "values": {
+        "threadKind": {
+          "cosmetic": "Cosmetic",
+          "modeled": "Modelled"
+        }
+      }
+    },
+    "transform": {
+      "label": "Mover operación",
+      "description": "Desplaza y gira los cuerpos de una operación.",
+      "params": {
+        "seedFeature": "Operación origen",
+        "translate": "Desplazar",
+        "rotateAxis": "Eje de giro",
+        "rotateAngle": "Ángulo de giro"
+      }
+    },
+    "sheetMetal": {
+      "label": "Sheet metal rules",
+      "description": "The sheet's thickness, bend radius, K-factor and bend relief, which every sheet-metal feature of the part uses.",
+      "params": {
+        "thickness": "Thickness",
+        "bendRadius": "Bend radius",
+        "kFactor": "K-factor",
+        "relief": "Relief",
+        "reliefWidth": "Relief width",
+        "reliefDepth": "Relief depth",
+        "cornerRelief": "Corner relief",
+        "cornerReliefSize": "Corner relief size",
+        "gaugeTable": "Gauge table",
+        "gauge": "Gauge",
+        "gauges": "Custom gauges"
+      },
+      "items": {
+        "gauges": {
+          "gauge": "Gauge",
+          "thickness": "Thickness",
+          "bendRadius": "Bend radius",
+          "kFactor": "K-factor"
+        }
+      }
+    },
+    "sheetCorner": {
+      "label": "Corner relief",
+      "description": "Sets the relief where two flanges' bends meet at one corner.",
+      "params": {
+        "flanges": "Flanges",
+        "relief": "Relief",
+        "size": "Size"
+      }
+    },
+    "sheetConvert": {
+      "label": "Convert to sheet metal",
+      "description": "Makes a thin-walled part sheet metal: its walls become flanges on the base wall picked.",
+      "params": {
+        "face": "Base face",
+        "bendRadius": "Bend radius"
+      }
+    },
+    "sheetBase": {
+      "label": "Base flange",
+      "description": "Makes a closed sketch profile into a sheet as thick as the rules say.",
+      "params": {
+        "profile": "Profile",
+        "thickness": "Thickness",
+        "reverse": "Reverse"
+      }
+    },
+    "sheetFlange": {
+      "label": "Pestaña",
+      "description": "Dobla una pared de chapa a partir de la arista elegida.",
+      "params": {
+        "edge": "Arista",
+        "length": "Longitud",
+        "angle": "Ángulo",
+        "thickness": "Espesor",
+        "bendRadius": "Radio de plegado",
+        "position": "Bend position",
+        "startOffset": "Start offset",
+        "endOffset": "End offset"
+      }
+    },
+    "sheetHem": {
+      "label": "Hem",
+      "description": "Folds the sheet's edge right back on itself.",
+      "params": {
+        "edge": "Edge",
+        "length": "Length",
+        "gap": "Gap",
+        "thickness": "Thickness"
+      }
+    },
+    "sheetFold": {
+      "label": "Fold",
+      "description": "Bends a flat sheet along a line sketched on it.",
+      "params": {
+        "sketch": "Sketch",
+        "line": "Line",
+        "angle": "Angle",
+        "bendRadius": "Bend radius",
+        "flip": "Flip side",
+        "reverse": "Reverse"
+      }
+    },
+    "sheetForm": {
+      "label": "Bead or louvre",
+      "description": "Presses a bead or a louvre into a flat sheet along a line sketched on it.",
+      "params": {
+        "kind": "Kind",
+        "sketch": "Sketch",
+        "line": "Line",
+        "width": "Width",
+        "depth": "Depth",
+        "thickness": "Thickness",
+        "reverse": "Reverse",
+        "flip": "Flip side"
+      }
+    },
+    "unfold": {
+      "label": "Patrón plano",
+      "description": "Despliega las pestañas de chapa en un patrón plano.",
+      "params": {
+        "kFactor": "Factor K",
+        "bends": "Bends"
+      }
+    },
+    "sheetRefold": {
+      "label": "Refold",
+      "description": "Bends again what an unfold flattened, with what was cut across it.",
+      "params": {
+        "unfold": "Unfold"
+      }
+    },
+    "frameMember": {
+      "label": "Frame member",
+      "description": "Sweeps a structural section along the lines of a sketch, one member per line, trimmed where two meet.",
+      "params": {
+        "sketch": "Sketch",
+        "segments": "Lines",
+        "section": "Section",
+        "size": "Size",
+        "corner": "Corners",
+        "rotate": "Rotate",
+        "joint": "Joints"
+      }
+    },
+    "endCap": {
+      "label": "End cap",
+      "description": "Closes the open end of a frame member with a plate.",
+      "params": {
+        "face": "End face",
+        "thickness": "Thickness",
+        "inside": "Inside the tube",
+        "member": "Member",
+        "segment": "Line",
+        "end": "End"
+      },
+      "values": {
+        "end": {
+          "start": "Start",
+          "end": "End",
+          "both": "Both"
+        }
+      }
+    },
+    "wrapText": {
+      "label": "Envolver",
+      "description": "Envuelve una plantilla 2D en una cara cilíndrica, en relieve o grabada.",
+      "params": {
+        "depth": "Profundidad",
+        "mode": "Modo"
+      },
+      "values": {
+        "mode": {
+          "emboss": "Relieve",
+          "engrave": "Grabado"
+        }
+      }
+    },
+    "deleteFace": {
+      "label": "Eliminar cara",
+      "description": "Elimina las caras elegidas y repara el cuerpo.",
+      "params": {
+        "faces": "Caras"
+      }
+    },
+    "fullRound": {
+      "label": "Redondeo total",
+      "description": "Sustituye la franja de cara elegida por una transición tangente.",
+      "params": {
+        "face": "Cara"
+      }
+    },
+    "dome": {
+      "label": "Cúpula",
+      "description": "Abomba la cara elegida.",
+      "params": {
+        "face": "Cara",
+        "height": "Altura",
+        "rings": "Suavidad"
+      }
+    },
+    "copyBody": {
+      "label": "Copiar cuerpo",
+      "description": "Copia un cuerpo, desplazado y girado.",
+      "params": {
+        "bodyId": "Cuerpo",
+        "translate": "Desplazar",
+        "rotateAxis": "Eje de giro",
+        "rotateAngle": "Ángulo de giro",
+        "count": "Cantidad"
+      }
+    },
+    "thread": {
+      "label": "Rosca",
+      "description": "Corta o eleva una rosca en la cara cilíndrica elegida.",
+      "params": {
+        "face": "Cara",
+        "pitch": "Paso",
+        "length": "Longitud",
+        "depth": "Profundidad",
+        "internal": "Interior",
+        "rightHanded": "Dextrógira"
+      }
+    },
+    "coil": {
+      "label": "Hélice",
+      "description": "Barre un perfil de boceto en hélice alrededor de un eje.",
+      "params": {
+        "profile": "Perfil",
+        "axis": "Eje",
+        "pitch": "Paso",
+        "turns": "Vueltas",
+        "rightHanded": "Dextrógira",
+        "operation": "Operación"
+      }
+    },
+    "combine": {
+      "label": "Combinar",
+      "description": "Une, resta o interseca todos los cuerpos.",
+      "params": {
+        "operation": "Operación"
+      },
+      "values": {
+        "operation": {
+          "union": "Unión",
+          "subtract": "Resta",
+          "intersect": "Intersección"
+        }
+      }
+    },
+    "offsetFaces": {
+      "label": "Desfasar caras",
+      "description": "Empuja o tira de las caras elegidas a lo largo de sus normales.",
+      "params": {
+        "faces": "Caras",
+        "distance": "Distancia"
+      }
+    },
+    "thicken": {
+      "label": "Engrosar",
+      "description": "Aumenta (+) o reduce (−) todos los cuerpos de manera uniforme.",
+      "params": {
+        "distance": "Distancia",
+        "bodies": "Surfaces",
+        "symmetric": "Both sides"
+      }
+    },
+    "split": {
+      "label": "Dividir",
+      "description": "Corta los cuerpos en piezas con un plano.",
+      "params": {
+        "plane": "Plano"
+      }
+    },
+    "scale": {
+      "label": "Escalar",
+      "description": "Escala todos los cuerpos de manera uniforme respecto a un punto.",
+      "params": {
+        "factor": "Factor",
+        "center": "Centro"
+      }
+    },
+    "rib": {
+      "label": "Nervio",
+      "description": "Crea una pared con espesor a lo largo de la cadena de un boceto.",
+      "params": {
+        "sketch": "Boceto",
+        "thickness": "Espesor",
+        "depth": "Profundidad",
+        "bothSides": "Ambos lados",
+        "operation": "Operación"
+      }
+    },
+    "sketch": {
+      "label": "Boceto",
+      "description": "Añade un boceto 2D en un plano o una cara: puntos, segmentos y restricciones."
+    },
+    "code": {
+      "label": "Pieza en código",
+      "description": "Añade la pieza que declara un archivo de código (TS, JS, Python o Rust, con el SDK de CommandAGI)."
+    },
+    "subdivBody": {
+      "label": "Cuerpo de subdivisión",
+      "description": "Añade un cuerpo de subdivisión Catmull-Clark a partir de una jaula de control."
+    },
+    "meshBody": {
+      "label": "Cuerpo de malla",
+      "description": "Añade un cuerpo de malla de triángulos."
+    },
+    "meshModifier": {
+      "label": "Modificador de malla",
+      "description": "Modifica otra malla: desplazar, suavizar, subdividir, solidificar o envolver.",
+      "params": {
+        "distance": "Distancia (mm)",
+        "normalWeighting": "Ponderación de normales",
+        "thickness": "Espesor (mm)",
+        "levels": "Niveles de subdivisión",
+        "limitSurface": "Proyectar sobre la superficie límite",
+        "iterations": "Iteraciones",
+        "factor": "Factor",
+        "preserveBoundary": "Conservar el borde",
+        "offset": "Desplazamiento (mm)"
+      },
+      "values": {
+        "normalWeighting": {
+          "area": "Área del triángulo",
+          "angle": "Ángulo de esquina del polígono"
+        }
+      }
+    },
+    "generate": {
+      "label": "Generar",
+      "description": "Un modelo generativo como paso de la pieza; su resultado llega como una operación propia."
+    },
+    "pointCloud": {
+      "label": "Nube de puntos",
+      "description": "Añade una nube de puntos."
+    },
+    "gaussianSplat": {
+      "label": "Splat gaussiano",
+      "description": "Añade un volumen de splats gaussianos."
+    },
+    "molecule": {
+      "label": "Molécula",
+      "description": "Añade átomos y enlaces."
+    },
+    "skeleton": {
+      "label": "Esqueleto",
+      "description": "Añade un árbol de nodos con radios (una neurona, un vaso)."
+    },
+    "volume": {
+      "label": "Volumen",
+      "description": "Añade un volumen de vóxeles (TC, RM, microscopía)."
+    },
+    "graph": {
+      "label": "Grafo",
+      "description": "Añade nodos en posiciones 3D unidos por aristas."
+    },
+    "pcbTrace": {
+      "label": "Pista",
+      "description": "Añade una pista de cobre a lo largo de puntos de un boceto.",
+      "params": {
+        "rule": "Regla de trazado",
+        "bias": "Sesgo de esquina",
+        "width": "Ancho (mm)"
+      }
+    },
+    "generateVia": {
+      "label": "Vía",
+      "description": "Añade vías metalizadas entre capas de cobre.",
+      "params": {
+        "drillMm": "Broca (mm)",
+        "padDiameterMm": "Pad Ø (mm)"
+      }
+    },
+    "platedHole": {
+      "label": "Agujero metalizado",
+      "description": "Añade agujeros pasantes metalizados con pads.",
+      "params": {
+        "drillMm": "Broca (mm)",
+        "padDiameterMm": "Pad Ø (mm)"
+      }
+    },
+    "copperPour": {
+      "label": "Relleno de cobre",
+      "description": "Rellena una región cerrada de una capa de cobre."
+    },
+    "embossText": {
+      "label": "Relieve",
+      "description": "Levanta un texto de la cara elegida, o lo graba en ella.",
+      "params": {
+        "face": "Cara",
+        "text": "Texto",
+        "size": "Tamaño",
+        "depth": "Profundidad",
+        "mode": "Modo",
+        "wrap": "Envolver la cara"
+      },
+      "values": {
+        "mode": {
+          "emboss": "Relieve",
+          "engrave": "Grabado"
+        }
+      }
+    },
+    "filletAllEdges": {
+      "label": "Redondear todas las aristas",
+      "description": "Redondea todas las aristas de todos los cuerpos.",
+      "params": {
+        "radius": "Radio"
+      }
+    },
+    "chamferAllEdges": {
+      "label": "Chaflán en todas las aristas",
+      "description": "Bisela todas las aristas de todos los cuerpos.",
+      "params": {
+        "distance": "Distancia"
+      }
+    },
+    "sketchOffset": {
+      "label": "Desfase",
+      "description": "Añade una copia de la geometría seleccionada del boceto a una distancia de ella.",
+      "params": {
+        "entities": "Geometry",
+        "distance": "Distancia"
+      }
+    },
+    "sketchMove": {
+      "label": "Mover",
+      "description": "Mueve la geometría seleccionada del boceto, o una copia de ella.",
+      "params": {
+        "entities": "Geometry",
+        "across": "Horizontal",
+        "up": "Vertical",
+        "copy": "Copiar"
+      }
+    },
+    "sketchPattern": {
+      "label": "Patrón",
+      "description": "Copia la geometría seleccionada del boceto en filas y columnas.",
+      "params": {
+        "entities": "Geometry",
+        "across": "Espaciado horizontal",
+        "up": "Espaciado vertical",
+        "columns": "Columnas",
+        "rows": "Filas"
+      }
+    },
+    "sketchCircularPattern": {
+      "label": "Patrón circular",
+      "description": "Copia la geometría seleccionada del boceto alrededor de un centro.",
+      "params": {
+        "entities": "Geometry",
+        "centerX": "Centro X",
+        "centerY": "Centro Y",
+        "count": "Copias",
+        "sweep": "Barrido"
+      }
+    },
+    "sketchText": {
+      "label": "Texto",
+      "description": "Añade al boceto los contornos de un texto.",
+      "params": {
+        "text": "Texto",
+        "size": "Tamaño",
+        "font": "Typeface",
+        "x": "Start X",
+        "y": "Start Y",
+        "angle": "Angle"
+      }
+    },
+    "sketchScale": {
+      "label": "Scale",
+      "description": "Scales the selected sketch geometry about a point, or a copy of it; the dimensions within it scale too.",
+      "params": {
+        "entities": "Geometry",
+        "factor": "Factor",
+        "centerX": "Centre X",
+        "centerY": "Centre Y",
+        "copy": "Copy"
+      }
+    },
+    "sketchEquation": {
+      "label": "Equation curve",
+      "description": "Adds a curve drawn by x(t) and y(t) over a range of t.",
+      "params": {
+        "id": "Curve",
+        "x": "x(t)",
+        "y": "y(t)",
+        "from": "t from",
+        "to": "t to",
+        "points": "Points"
+      }
+    },
+    "sketchInsertDrawing": {
+      "label": "Insert drawing",
+      "description": "Reads a DXF or SVG drawing into the sketch, at its size in its units."
+    },
+    "saveView": {
+      "label": "Guardar vista",
+      "description": "Guarda una cámara con un nombre en el documento: el menú Vistas la aplica.",
+      "params": {
+        "name": "Nombre",
+        "camera": "Cámara",
+        "ride": "Ride"
+      },
+      "items": {
+        "ride": {
+          "target": "Rides",
+          "view": "View"
+        }
+      }
+    },
+    "datumAxis": {
+      "label": "Datum axis",
+      "description": "Adds a construction axis: a round face's axis, at right angles to a face, where two planes meet, through two points, or along an edge.",
+      "params": {
+        "method": "Placed by",
+        "face": "Face",
+        "edge": "Edge",
+        "plane": "First plane",
+        "plane2": "Second plane",
+        "point": "Point",
+        "point2": "Second point"
+      }
+    },
+    "datumPoint": {
+      "label": "Datum point",
+      "description": "Adds a construction point: at a corner, where an edge meets a plane, where three planes meet, or at a circle's or a sphere's centre.",
+      "params": {
+        "method": "Placed by",
+        "point": "Point",
+        "edge": "Edge",
+        "face": "Sphere",
+        "plane": "First plane",
+        "plane2": "Second plane",
+        "plane3": "Third plane"
+      }
+    },
+    "trimSurface": {
+      "label": "Trim",
+      "description": "Cuts a surface by a plane and keeps one side.",
+      "params": {
+        "body": "Surface",
+        "tool": "Cutting plane",
+        "keepFront": "Keep the side the plane faces",
+        "toolBody": "Cutting surface"
+      }
+    },
+    "untrimSurface": {
+      "label": "Untrim",
+      "description": "Fills the openings cut into a surface's faces.",
+      "params": {
+        "body": "Surface",
+        "edges": "Openings (an edge of each)"
+      }
+    },
+    "extendSurface": {
+      "label": "Extend",
+      "description": "Grows a surface past its open edges.",
+      "params": {
+        "edges": "Open edges",
+        "distance": "Distance"
+      }
+    },
+    "stitch": {
+      "label": "Stitch",
+      "description": "Joins surfaces that share their edges into one body; a solid when they close a volume.",
+      "params": {
+        "bodies": "Surfaces",
+        "tolerance": "Gap tolerance"
+      }
+    },
+    "offsetSurface": {
+      "label": "Offset surface",
+      "description": "Makes a surface at a distance from a surface, along its normal.",
+      "params": {
+        "body": "Surface",
+        "distance": "Distance"
+      }
+    },
+    "replaceFace": {
+      "label": "Replace face",
+      "description": "Replaces a face of a solid by a surface: the faces next to it are continued to the surface.",
+      "params": {
+        "face": "Face",
+        "surface": "Surface"
+      }
+    }
+  },
+  "values": {
+    "RideView": {
+      "chase": "Chase",
+      "cockpit": "Cockpit",
+      "orbit": "Orbit"
+    },
+    "BooleanMode": {
+      "new": "Cuerpo nuevo",
+      "add": "Sumar",
+      "cut": "Restar",
+      "intersect": "Intersección"
+    },
+    "HoleStyle": {
+      "simple": "Simple",
+      "counterbore": "Rebaje cilíndrico",
+      "countersink": "Avellanado",
+      "tapped": "Tapped"
+    },
+    "RoutingRule": {
+      "45": "45°",
+      "90": "90° (Manhattan)",
+      "any": "Ángulo libre"
+    },
+    "RouteBias": {
+      "x-first": "Primero en u",
+      "y-first": "Primero en v"
+    },
+    "ManufacturingProcess": {
+      "cnc-milling": "Fresado CNC",
+      "cnc-turning": "Torneado CNC",
+      "laser-cutting": "Corte láser",
+      "waterjet-cutting": "Corte por chorro de agua",
+      "sheet-metal-bending": "Plegado de chapa",
+      "extrusion": "Extrusión",
+      "casting": "Fundición",
+      "injection-moulding": "Moldeo por inyección",
+      "fdm-printing": "Impresión FDM",
+      "sla-printing": "Impresión SLA",
+      "sls-printing": "Impresión SLS",
+      "mjf-printing": "Impresión MJF",
+      "welding": "Soldadura",
+      "grinding": "Rectificado",
+      "manual": "Hecho a mano",
+      "purchased": "Comprado",
+      "other": "Otro",
+      "glass-working": "Trabajo del vidrio",
+      "saw-cutting": "Corte con sierra",
+      "reference": "Solo de referencia"
+    },
+    "RodHold": {
+      "solder": "Soldado",
+      "crimp": "Engastado",
+      "insert": "Insertado",
+      "pin": "Articulado"
+    },
+    "QuantityUnit": {
+      "each": "unidad",
+      "g": "g",
+      "kg": "kg",
+      "m": "m",
+      "mm": "mm",
+      "ml": "ml"
+    },
+    "CellChemistry": {
+      "alkaline": "Alcalina",
+      "lithium": "Litio (Li-FeS2)",
+      "nimh": "Níquel-hidruro metálico",
+      "li-ion": "Iones de litio",
+      "li-polymer": "Polímero de litio",
+      "lifepo4": "Litio-ferrofosfato"
+    },
+    "SheetRelief": {
+      "none": "None",
+      "rectangular": "Rectangular",
+      "obround": "Obround"
+    },
+    "SheetFormKind": {
+      "bead": "Bead",
+      "louvre": "Louvre"
+    },
+    "FlangePosition": {
+      "outside": "Bend outside",
+      "materialInside": "Material inside",
+      "materialOutside": "Material outside"
+    },
+    "FrameProfile": {
+      "squareTube": "Square tube",
+      "rectTube": "Rectangular tube",
+      "angle": "Angle",
+      "channel": "Channel",
+      "roundTube": "Round tube"
+    },
+    "FrameCorner": {
+      "miter": "Miter",
+      "butt": "Butt",
+      "none": "None"
+    },
+    "DatumPlaneMethod": {
+      "offset": "Offset or angle",
+      "midplane": "Midplane",
+      "twoEdges": "Two edges",
+      "axisPoint": "Axis and point",
+      "threePoints": "Three points",
+      "tangent": "Tangent",
+      "alongPath": "Along an edge",
+      "perpendicular": "Perpendicular"
+    },
+    "DatumAxisMethod": {
+      "cylinder": "Round face's axis",
+      "perpendicular": "Perpendicular to a face",
+      "twoPlanes": "Two planes",
+      "twoPoints": "Two points",
+      "edge": "Along an edge"
+    },
+    "DatumPointMethod": {
+      "vertex": "At a point",
+      "edgePlane": "Edge and plane",
+      "threePlanes": "Three planes",
+      "center": "Centre"
+    },
+    "CornerRelief": {
+      "none": "None",
+      "square": "Square",
+      "round": "Round",
+      "tear": "Tear"
+    },
+    "GaugeTable": {
+      "steel": "Steel",
+      "stainless": "Stainless steel",
+      "aluminium": "Aluminium",
+      "custom": "Custom"
+    },
+    "FrameJoint": {
+      "trim": "Trim to member",
+      "cope": "Cope",
+      "butt": "Butt",
+      "none": "None"
+    }
+  },
+  "tools": {
+    "sculpt": {
+      "label": "Pincel de esculpir",
+      "options": {
+        "brush": "Pincel",
+        "radius": "Radio",
+        "strength": "Fuerza",
+        "invert": "Invertir"
+      },
+      "values": {
+        "brush": {
+          "grab": "Agarrar",
+          "draw": "Dibujar",
+          "smooth": "Suavizar",
+          "inflate": "Inflar",
+          "pinch": "Pellizcar",
+          "flatten": "Aplanar"
+        }
+      }
+    },
+    "paint": {
+      "label": "Pintura",
+      "options": {
+        "tool": "Herramienta",
+        "color": "Color",
+        "width": "Ancho",
+        "fill": "Relleno",
+        "text": "Texto a colocar"
+      },
+      "values": {
+        "tool": {
+          "move": "Mover / orbitar",
+          "brush": "Pincel",
+          "line": "Línea",
+          "rect": "Rectángulo",
+          "ellipse": "Elipse",
+          "text": "Texto",
+          "sticker": "Adhesivo",
+          "eraser": "Borrar"
+        }
+      }
+    },
+    "volume": {
+      "label": "Volumen",
+      "options": {
+        "render": "Visualización",
+        "iso": "Umbral"
+      },
+      "values": {
+        "render": {
+          "slices": "Cortes",
+          "iso": "Isosuperficie"
+        }
+      }
+    },
+    "sketch-polygon": {
+      "label": "Polígono",
+      "options": {
+        "sides": "Lados",
+        "mode": "Tipo"
+      },
+      "values": {
+        "mode": {
+          "inscribed": "Inscrito",
+          "circumscribed": "Circunscrito",
+          "edge": "Por arista"
+        }
+      }
+    },
+    "sketch-fillet": {
+      "label": "Redondeo",
+      "options": {
+        "radius": "Radio"
+      }
+    },
+    "sketch-chamfer": {
+      "label": "Chaflán",
+      "options": {
+        "mode": "Kind",
+        "distance": "Distancia",
+        "distance2": "Distancia 2",
+        "angle": "Angle"
+      },
+      "values": {
+        "mode": {
+          "equal": "Equal distance",
+          "twoDistances": "Two distances",
+          "distanceAngle": "Distance and angle"
+        }
+      }
+    },
+    "sketch-select": {
+      "label": "Seleccionar"
+    },
+    "sketch-line": {
+      "label": "Línea"
+    },
+    "sketch-rectangle": {
+      "label": "Rectángulo",
+      "options": {
+        "mode": "Tipo"
+      },
+      "values": {
+        "mode": {
+          "corner": "2 puntos",
+          "center": "Centro",
+          "threePoint": "3 puntos"
+        }
+      }
+    },
+    "sketch-circle": {
+      "label": "Círculo",
+      "options": {
+        "mode": "Tipo"
+      },
+      "values": {
+        "mode": {
+          "center": "Centro",
+          "twoPoint": "2 puntos",
+          "threePoint": "3 puntos",
+          "twoTangent": "2-tangent",
+          "threeTangent": "3-tangent"
+        }
+      }
+    },
+    "sketch-arc": {
+      "label": "Arco (centro)",
+      "options": {
+        "mode": "Tipo"
+      },
+      "values": {
+        "mode": {
+          "center": "Centro",
+          "tangent": "Tangente"
+        }
+      }
+    },
+    "sketch-arc3": {
+      "label": "Arco 3 puntos"
+    },
+    "sketch-ellipse": {
+      "label": "Elipse",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "full": "Ellipse",
+          "arc": "Elliptical arc"
+        }
+      }
+    },
+    "sketch-slot": {
+      "label": "Ranura",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "centerToCenter": "Centre to centre",
+          "overall": "Overall",
+          "centerPoint": "Centre point",
+          "threePointArc": "3-point arc",
+          "centerPointArc": "Centre-point arc"
+        }
+      }
+    },
+    "sketch-conic": {
+      "label": "Conic",
+      "options": {
+        "rho": "Rho"
+      }
+    },
+    "sketch-break": {
+      "label": "Break"
+    },
+    "sketch-divide": {
+      "label": "Divide",
+      "options": {
+        "count": "Pieces"
+      }
+    },
+    "sketch-blend": {
+      "label": "Blend curve"
+    },
+    "sketch-spline": {
+      "label": "Spline",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "fit": "Fit points",
+          "controlPoints": "Control points"
+        }
+      }
+    },
+    "sketch-trim": {
+      "label": "Recortar"
+    },
+    "sketch-extend": {
+      "label": "Extender"
+    },
+    "sketch-split": {
+      "label": "Dividir"
+    },
+    "sketch-dimension": {
+      "label": "Cota",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "smart": "Smart",
+          "ordinate": "Ordinate",
+          "angleToAxis": "Angle to axis",
+          "chamfer": "Chamfer"
+        }
+      }
+    },
+    "sketch-text": {
+      "label": "Text",
+      "options": {
+        "text": "Words",
+        "font": "Typeface",
+        "size": "Height",
+        "angle": "Angle"
+      },
+      "values": {
+        "font": {
+          "liberation-sans": "Liberation Sans",
+          "noto-serif": "Noto Serif",
+          "noto-sans-mono": "Noto Sans Mono"
+        }
+      }
+    }
+  },
+  "picks": {
+    "face": "Elige una cara…",
+    "edge": "Elige una arista…",
+    "corner": "Elige una arista, una cara o un vértice…",
+    "view": "La vista actual",
+    "profile": "Pick a sketch or a profile…",
+    "axis": "Pick an axis: a straight edge…",
+    "plane": "Pick a plane: a flat face…",
+    "sketch": "Pick a sketch…",
+    "sketchEntities": "Pick points and segments of the sketch…",
+    "path": "Pick a path: a sketch…",
+    "body": "Pick a body…",
+    "feature": "Pick the body of a feature…",
+    "twoFaces": "Pick two faces of two bodies…",
+    "point": "Pick a point: a corner, an edge or a face…"
+  },
+  "inspector": {
+    "params": {
+      "name": "Nombre",
+      "suppressed": "Suprimida"
+    }
+  },
+  "engineeringPanel": {
+    "title": "Datos de ingeniería",
+    "pickBody": "Selecciona un cuerpo para decir de qué material es y cómo se fabrica.",
+    "name": "Nombre del cuerpo",
+    "material": "Grado de material",
+    "noMaterial": "Sin grado",
+    "materialRow": "Densidad {density} g/cm³. Fuente: {source}",
+    "materialNotShipped": "{id} no está en ninguna tabla de materiales: ni en materials/ de esta carpeta, ni en una carpeta superior, ni en el nivel de usuario, ni en la tabla incluida.",
+    "massDeclared": "Masa {grams} g (declarada: {source})",
+    "massFromDensity": "Masa {grams} g (volumen × densidad del grado)",
+    "massUnknown": "Sin masa: indica un grado de material o una masa pesada.",
+    "params": {
+      "partNumber": "Número de pieza",
+      "description": "Descripción",
+      "designation": "Designación",
+      "process": "Proceso",
+      "finish": "Acabado",
+      "mass": "Masa pesada",
+      "processName": "Nombre del proceso",
+      "manufacturer": "Fabricante",
+      "mpn": "Número de pieza del fabricante",
+      "datasheet": "Hoja de datos",
+      "suppliers": "Proveedores",
+      "alternates": "Segundas fuentes",
+      "make": "Cómo se fabrica",
+      "inspection": "Inspección",
+      "compliance": "Cumplimiento",
+      "shipping": "Envío",
+      "lifecycle": "Ciclo de vida",
+      "chemical": "Producto químico de proceso",
+      "envelope": "Envolvente de una pieza comprada",
+      "mountingHoles": "Agujeros de montaje",
+      "need": "Necesidad por pedido",
+      "lead": "Por dónde sale su cable",
+      "view": "Lo que se ve desde fuera",
+      "cells": "Celdas que admite",
+      "clear": "Deja pasar la luz"
+    },
+    "items": {
+      "mass": {
+        "grams": "Gramos",
+        "source": "Fuente"
+      },
+      "suppliers": {
+        "name": "Proveedor",
+        "sku": "Número de pieza del proveedor",
+        "url": "Página",
+        "currency": "Moneda",
+        "priceBreaks": "Escalas de precio",
+        "moq": "Pedido mínimo",
+        "orderMultiple": "Múltiplo de pedido",
+        "pack": "Lo que contiene una unidad vendida",
+        "leadTimeDays": "Plazo de entrega (días)",
+        "stock": "Existencias",
+        "source": "Fuente",
+        "date": "Fecha de lectura",
+        "supplier": "Archivo del proveedor",
+        "confidence": "Firmeza",
+        "dates": "Fechas de lectura",
+        "incoming": "Existencias entrantes",
+        "kind": "Tipo de oferta",
+        "leadTimeDaysHigh": "Plazo, máximo (días)",
+        "pool": "Existencias compartidas",
+        "preorder": "Se puede reservar",
+        "samplesDays": "Días hasta muestras",
+        "service": "Servicio",
+        "tooling": "Coste de utillaje",
+        "via": "Comprado a través de"
+      },
+      "priceBreaks": {
+        "quantity": "Desde la cantidad",
+        "unitPrice": "Precio unitario",
+        "unitPriceHigh": "Precio unitario, extremo alto"
+      },
+      "alternates": {
+        "manufacturer": "Fabricante",
+        "mpn": "Número de pieza del fabricante",
+        "note": "Nota",
+        "approved": "Aprobado",
+        "datasheet": "Hoja de datos",
+        "differences": "Diferencias",
+        "suppliers": "Proveedores"
+      },
+      "mountingHoles": {
+        "at": "Posición",
+        "axis": "Eje",
+        "diameter": "Diámetro",
+        "depth": "Profundidad"
+      },
+      "make": {
+        "device": "Dispositivo",
+        "shop": "Taller",
+        "flow": "Flujo del proceso",
+        "parameters": "Parámetros del proceso",
+        "setupMinutes": "Tiempo de preparación",
+        "cycleMinutes": "Tiempo de ciclo",
+        "ratePerHour": "Tarifa por hora",
+        "ratePerHourHigh": "Tarifa por hora, extremo alto",
+        "currency": "Moneda",
+        "leadTimeDays": "Plazo de entrega (días)",
+        "setups": "Preparaciones (ejes del husillo)",
+        "stock": "Material de partida"
+      },
+      "inspection": {
+        "dimensions": "Cotas a inspeccionar",
+        "procedure": "Procedimiento",
+        "acceptance": "Criterio de aceptación",
+        "sampling": "Muestreo",
+        "electrical": "Prueba eléctrica",
+        "minutes": "Tiempo de inspección",
+        "ratePerHour": "Tarifa por hora",
+        "currency": "Moneda"
+      },
+      "dimensions": {
+        "name": "Nombre",
+        "nominal": "Nominal",
+        "plus": "Tolerancia superior",
+        "minus": "Tolerancia inferior",
+        "unit": "Unidad",
+        "method": "Medido con"
+      },
+      "compliance": {
+        "rohs": "RoHS",
+        "rohsExemption": "Exención RoHS",
+        "reach": "REACH",
+        "conflictMinerals": "Minerales de conflicto",
+        "eccn": "Clasificación de exportación (ECCN)",
+        "certifications": "Certificaciones"
+      },
+      "shipping": {
+        "hsCode": "Código HS",
+        "origin": "País de origen",
+        "hazmat": "Mercancías peligrosas",
+        "packaged": "Tamaño y masa embalados",
+        "packaging": "Embalaje"
+      },
+      "packaged": {
+        "size": "Tamaño",
+        "grams": "Gramos"
+      },
+      "lifecycle": {
+        "status": "Estado",
+        "lastTimeBuy": "Última compra",
+        "onHand": "En existencia",
+        "reorderPoint": "Punto de pedido",
+        "source": "Fuente",
+        "date": "Fecha de lectura"
+      },
+      "chemical": {
+        "substance": "Sustancia",
+        "cas": "Número CAS",
+        "hazard": "Clase de peligro",
+        "litres": "Litros disponibles",
+        "kilograms": "Kilogramos disponibles",
+        "containmentLitres": "Contención de derrames",
+        "exhaust": "Extracción",
+        "exhaustFlow": "Exhaust flow",
+        "interlocks": "Enclavamientos",
+        "sds": "Hoja de datos de seguridad",
+        "shutoff": "Cierre por fuga"
+      },
+      "stock": {
+        "name": "Qué se compra",
+        "partNumber": "Número de pieza",
+        "perPart": "Cantidad por pieza",
+        "unit": "Unidad",
+        "suppliers": "Quién lo vende"
+      },
+      "dates": {
+        "incoming": "Entrante leído el",
+        "leadTimeDays": "Plazo leído el",
+        "preorder": "Reserva leída el",
+        "priceBreaks": "Escalas de precio leídas el",
+        "stock": "Existencias leídas el"
+      },
+      "incoming": {
+        "date": "Fecha prevista",
+        "quantity": "Cantidad"
+      },
+      "need": {
+        "attrition": "Tasa de merma",
+        "attritionMin": "Merma mínima",
+        "multiple": "Múltiplo de pedido",
+        "spares": "Repuestos por pedido"
+      },
+      "view": {
+        "at": "Centro",
+        "facing": "Mira hacia",
+        "diameter": "Diámetro del área",
+        "size": "Tamaño del área",
+        "coneDeg": "Semiángulo de su cono"
+      },
+      "cells": {
+        "count": "Celdas en serie",
+        "chemistry": "Química",
+        "size": "Tamaño de celda"
+      }
+    },
+    "values": {
+      "electrical": {
+        "none": "Ninguna",
+        "flying-probe": "Sonda volante",
+        "fixture": "Utillaje de prueba"
+      },
+      "unit": {
+        "mm": "mm",
+        "um": "µm",
+        "nm": "nm",
+        "deg": "°"
+      },
+      "rohs": {
+        "compliant": "Conforme",
+        "exempt": "Exento",
+        "non-compliant": "No conforme",
+        "unknown": "Desconocido"
+      },
+      "reach": {
+        "compliant": "Conforme",
+        "non-compliant": "No conforme",
+        "unknown": "Desconocido",
+        "svhc": "Contiene una SVHC"
+      },
+      "conflictMinerals": {
+        "none": "Ninguno",
+        "unknown": "Desconocido",
+        "reported": "Declarados"
+      },
+      "status": {
+        "active": "Activa",
+        "nrnd": "No recomendada para nuevos diseños",
+        "eol": "Fin de vida",
+        "obsolete": "Obsoleta"
+      },
+      "confidence": {
+        "firm": "Firme",
+        "indication": "Indicativa"
+      },
+      "kind": {
+        "broker": "Lote de bróker",
+        "listing": "Anuncio",
+        "quote": "Cotización",
+        "stock": "Existencias"
+      }
+    },
+    "materialRowFrom": "Densidad {density} g/cm³. Fuente: {source}. Tabla: {table}"
+  },
+  "fastenersPanel": {
+    "title": "Fijaciones",
+    "none": "Este diseño no coloca ninguna fijación.",
+    "clamps": "Sujeta {clamped} a {into}",
+    "remove": "Quitar",
+    "insert": "Insertar fijación…",
+    "screw": "Tornillo",
+    "thread": "Rosca",
+    "hole": "Agujero",
+    "picking": "Haz clic en la vista…",
+    "repick": "Elegir de nuevo",
+    "pickHole": "Elige el agujero",
+    "at": "Apoya en {at}, vástago según {axis}",
+    "clamped": "Sujeta",
+    "pickClamped": "Añadir una pieza sujeta",
+    "receiver": "En",
+    "nutInstead": "la tuerca",
+    "pickReceiver": "Elige la pieza receptora",
+    "nut": "Tuerca",
+    "noNut": "Sin tuerca (receptor roscado)",
+    "washer": "Arandela bajo la cabeza",
+    "fit": "Ajuste del agujero pasante",
+    "fits": {
+      "close": "Fino",
+      "normal": "Medio",
+      "loose": "Basto"
+    },
+    "length": "Longitud (mm)",
+    "useSuggested": "Usar {length} mm",
+    "clampDepth": "Las piezas sujetas miden {depth} mm a lo largo del tornillo.",
+    "needs": {
+      "hole": "Elija el borde del agujero donde entra el tornillo, del lado de la cabeza, o un punto de una cara donde irá el agujero.",
+      "receiver": "Elige la pieza en la que se enrosca el tornillo, o una tuerca.",
+      "length": "Indica la longitud del tornillo."
+    },
+    "checking": "Comprobando la fijación…",
+    "notRun": "La comprobación de fijaciones no se ejecutó: {reason}",
+    "passes": "{id} pasa la comprobación de fijaciones.",
+    "insertConfirm": "Insertar",
+    "cancel": "Cancelar",
+    "noService": "El servicio de diseño 3D no está disponible aquí, así que la comprobación de fijaciones no se ejecutó",
+    "pickRim": "Elige el borde redondo de un agujero, o la cara que lo rodea.",
+    "pickOneRim": "Esta cara tiene más de un agujero: elige el borde redondo del agujero por el que entra el tornillo.",
+    "alreadyClamped": "{name} ya está sujeta.",
+    "receiverIsClamped": "{name} está sujeta: el receptor es otra pieza.",
+    "standards": {
+      "iso-4762": "ISO 4762 tornillo de cabeza cilíndrica con hexágono interior",
+      "iso-4017": "ISO 4017 tornillo de cabeza hexagonal",
+      "iso-4014": "ISO 4014 perno de cabeza hexagonal",
+      "iso-7380-1": "ISO 7380-1 tornillo de cabeza abombada",
+      "iso-10642": "ISO 10642 tornillo avellanado",
+      "iso-4032": "ISO 4032 tuerca hexagonal",
+      "iso-4035": "ISO 4035 tuerca hexagonal baja"
+    },
+    "pickPoint": "Elegir un punto",
+    "pickFace": "Elija un punto en una cara de una pieza."
+  },
+  "drawingsPanel": {
+    "title": "Hojas de plano",
+    "sheet": "Hoja",
+    "none": "Este diseño no tiene ninguna hoja de plano.",
+    "newSheet": "Nueva hoja",
+    "waiting": "La hoja se dibuja cuando se reconstruye la pieza.",
+    "page": "Hoja {n} de {count}",
+    "exporting": "Exportando…",
+    "export": {
+      "svg": "Exportar SVG",
+      "pdf": "Exportar PDF",
+      "dxf": "Exportar DXF"
+    },
+    "sheetSection": "Hoja",
+    "fit": "Ajustar a la hoja",
+    "removeSheet": "Quitar hoja",
+    "viewsSection": "Vistas",
+    "views": {
+      "front": "Alzado",
+      "top": "Planta",
+      "right": "Lateral derecha",
+      "left": "Lateral izquierda",
+      "bottom": "Inferior",
+      "back": "Posterior",
+      "iso": "Isométrica",
+      "section": "Sección",
+      "detail": "Detalle"
+    },
+    "detailOf": "de {of}, radio {radius} mm",
+    "removeView": "Quitar la vista {id}",
+    "viewKind": "Vista",
+    "sectionNormal": "Corte perpendicular a",
+    "cutHole": "El eje del agujero elegido",
+    "pickHoleAt": "Elige el agujero por cuyo eje cortar…",
+    "pickPoint": "Elige un punto de la pieza…",
+    "addView": "Añadir vista",
+    "dimensionsSection": "Cotas",
+    "dimensionsHint": "Elige sobre la pieza. Cada hoja muestra una cota en las vistas donde está, medida en la pieza reconstruida.",
+    "picks": {
+      "linear": {
+        "0": "Elige la primera cara, arista o vértice…",
+        "1": "Elige la segunda cara, arista o vértice…"
+      },
+      "diameter": {
+        "0": "Elige una arista redonda…"
+      },
+      "radius": {
+        "0": "Elige una arista redonda…"
+      },
+      "angle": {
+        "0": "Elige la primera cara…",
+        "1": "Elige la segunda cara…"
+      },
+      "aligned": {
+        "0": "Pick the first face, edge or corner…",
+        "1": "Pick the second face, edge or corner…"
+      }
+    },
+    "add": {
+      "linear": "Lineal",
+      "diameter": "Diámetro",
+      "radius": "Radio",
+      "angle": "Ángulo",
+      "aligned": "Aligned"
+    },
+    "dimensions": {
+      "linear": "Lineal",
+      "diameter": "Diámetro",
+      "radius": "Radio",
+      "angle": "Ángulo",
+      "aligned": "Aligned"
+    },
+    "removeDimension": "Quitar la cota",
+    "inNoView": "(en ninguna vista de esta hoja)",
+    "titleSection": "Cajetín",
+    "fromDocument": "Del documento: {title}, número {number}, material {material}, masa {mass}",
+    "noRebuild": "La pieza aún no está reconstruida.",
+    "detailNeedsView": "Un detalle amplía una vista ortogonal: añade una primero.",
+    "pickCircle": "Elige una arista redonda, o una cara con un solo agujero.",
+    "pickOneCircle": "Esta cara tiene más de un agujero: elige la arista redonda que quieres.",
+    "params": {
+      "name": "Nombre",
+      "size": "Papel",
+      "scale": "Escala",
+      "projection": "Proyección",
+      "hiddenLines": "Líneas ocultas",
+      "holeCallouts": "Indicaciones de agujeros",
+      "overallDimensions": "Cotas generales",
+      "partsList": "Parts list and balloons"
+    },
+    "values": {
+      "size": {
+        "A4": "A4",
+        "A3": "A3",
+        "A2": "A2",
+        "A1": "A1",
+        "A0": "A0",
+        "ANSI A": "ANSI A",
+        "ANSI B": "ANSI B",
+        "ANSI C": "ANSI C",
+        "ANSI D": "ANSI D",
+        "ANSI E": "ANSI E"
+      },
+      "projection": {
+        "first-angle": "Primer diedro",
+        "third-angle": "Tercer diedro"
+      }
+    },
+    "items": {
+      "title": {
+        "title": "Título",
+        "drawingNumber": "Número de plano",
+        "revision": "Revisión",
+        "drawnBy": "Dibujado por",
+        "checkedBy": "Revisado por",
+        "date": "Fecha",
+        "company": "Empresa",
+        "tolerance": "Tolerancia general"
+      }
+    },
+    "print": "Print"
+  },
+  "selectorEditor": {
+    "facesThat": "Caras que son: {query}",
+    "edgesThat": "Aristas que son: {query}",
+    "everything": "Todas",
+    "andPicked": "y {count} elegidas con el puntero",
+    "chosen": "{count} elegidas ahora",
+    "cannotRead": "No se puede leer",
+    "pickedFace": "La cara elegida en {at}",
+    "pickedEdge": "La arista elegida en {at}",
+    "chooseByQuery": "Elegir por consulta",
+    "remove": "Quitar",
+    "removeTest": "Quitar la prueba {test}",
+    "testToAdd": "Añadir una prueba…",
+    "addTest": "Añadir",
+    "boxMin": "Esquina menor",
+    "boxMax": "Esquina mayor",
+    "atLeast": "Al menos",
+    "atMost": "Como máximo",
+    "or": "o",
+    "branch": "Opción {n}",
+    "addBranch": "Añadir una opción",
+    "removeBranch": "Quitar esta opción",
+    "tests": {
+      "geometry": "Tipo",
+      "normal": "Orientada hacia",
+      "parallel": "A lo largo de",
+      "perpendicular": "En ángulo recto con",
+      "axis": "Alrededor del eje",
+      "radius": "Radio (mm)",
+      "area": "Área (mm²)",
+      "length": "Longitud (mm)",
+      "at": "Por el punto",
+      "inBox": "Centro en la caja",
+      "farthest": "La más lejana hacia",
+      "createdBy": "Hecha por",
+      "ofFace": "Que limitan caras que son",
+      "not": "No",
+      "any": "Una de"
+    },
+    "says": {
+      "geometry": "{value}",
+      "normal": "orientada hacia {value}",
+      "parallel": "a lo largo de {value}",
+      "perpendicular": "en ángulo recto con {value}",
+      "axis": "alrededor de un eje según {value}",
+      "radius": "radio {value} mm",
+      "area": "área {value} mm²",
+      "length": "longitud {value} mm",
+      "at": "por {value}",
+      "inBox": "con centro en {value}",
+      "farthest": "la más lejana hacia {value}",
+      "createdBy": "hecha por {value}",
+      "ofFace": "que limitan caras que son {value}",
+      "not": "no {value}",
+      "any": "una de: {value}"
+    },
+    "geometry": {
+      "plane": "plana",
+      "cylinder": "un cilindro",
+      "cone": "un cono",
+      "sphere": "una esfera",
+      "torus": "un toro",
+      "spline": "una superficie o curva libre",
+      "other": "otro tipo",
+      "line": "recta",
+      "circle": "un círculo",
+      "arc": "un arco",
+      "ellipse": "una elipse"
+    }
+  },
+  "interferencePanel": {
+    "title": "Interferencia",
+    "clearance": "Holgura (mm)",
+    "noClearance": "Ninguna",
+    "run": "Mostrar el informe",
+    "stop": "Ocultar el informe",
+    "noBuild": "El modelo aún no se ha construido.",
+    "badClearance": "La holgura es una distancia en milímetros, 0 o más.",
+    "failed": "No se pudo hacer el informe: {reason}",
+    "summary": "{pairs} pares comparados: {clashes} chocan, {engagements} encajan en una rosca, {close} más cerca que la holgura",
+    "clash": "{a} y {b} comparten {volume} mm³ ({outside} mm³ fuera de toda rosca)",
+    "engagement": "{a} y {b} encajan en una rosca ({threads}): {volume} mm³",
+    "close": "{a} y {b} están a {distance} mm",
+    "unmeasured": "{a} y {b} no se midieron: {reason}",
+    "clear": "Ningún par comparte volumen.",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "noService": "No hay ningún servicio 3D accesible desde aquí, así que no se puede hacer el informe."
+  },
+  "jointsPanel": {
+    "title": "Articulaciones",
+    "add": "+ Articulación",
+    "addTitle": "Une dos cuerpos: uno se mueve respecto al otro",
+    "noBodies": "Añade un cuerpo que unir: una articulación une dos cuerpos.",
+    "emptyHint": "Sin articulaciones: cada cuerpo se mueve por su cuenta. Añade una para hacer una bisagra, un deslizamiento o un accionamiento.",
+    "joint": "Articulación {index}",
+    "removeTitle": "Quitar esta articulación",
+    "kind": "Tipo",
+    "kindTitle": "Cómo pueden moverse los dos cuerpos entre sí",
+    "moves": "Mueve",
+    "movesTitle": "El cuerpo que se mueve",
+    "relativeTo": "Respecto a",
+    "relativeToTitle": "El cuerpo respecto al que se mueve; el mundo lo mantiene fijo",
+    "world": "el mundo",
+    "axis": "Eje",
+    "axisTitle": "El eje sobre el que gira o por el que desliza",
+    "anchor": "Ancla",
+    "anchorTitle": "Un punto del eje de la articulación, en mm",
+    "anchorAria": "Ancla {axis} (mm)",
+    "limits": "Límites",
+    "limitsTitle": "Los extremos de su movimiento: radianes donde gira, mm donde desliza",
+    "limitAria": "Límite {end}",
+    "from": "desde",
+    "to": "hasta",
+    "drive": "Accionamiento",
+    "driveTitle": "Qué lo mueve: una posición o velocidad ordenada, o una fuerza",
+    "target": "Objetivo",
+    "targetTitle": "Adónde lo lleva el accionamiento: radianes, mm, o rad/s, mm/s",
+    "gain": "Rigidez",
+    "gainTitle": "Con qué firmeza mantiene el objetivo",
+    "missingBody": "Esta articulación nombra {body}, que no es un cuerpo de este diseño.",
+    "movingHint": "{a} se mueve respecto a {b}.",
+    "kinds": {
+      "revolute": "Giro (revoluta)",
+      "prismatic": "Deslizamiento (prismática)",
+      "cylindrical": "Giro y deslizamiento (cilíndrica)",
+      "screw": "Turn that advances (screw)",
+      "planar": "Deslizamiento en un plano (planar)",
+      "spherical": "Cualquier giro (esférica)",
+      "universal": "Dos giros (universal)",
+      "fixed": "Sujeto (fija)"
+    },
+    "drives": {
+      "none": "Ninguno",
+      "position": "Mantener una posición",
+      "velocity": "Mantener una velocidad",
+      "torque": "Empujar con una fuerza"
+    },
+    "faces": "Faces",
+    "pickTitle": "Pick a face of each body in the view: the joint takes its anchor and axis from the first",
+    "pickMoving": "Pick a face of the moving body",
+    "pickOther": "Pick a face of the body it moves relative to",
+    "pickingMoving": "Click a face of the moving body.",
+    "pickingOther": "Click a face of the other body.",
+    "pickNoBody": "That face is not on a body of this design.",
+    "faceLabel": "Face of {body}",
+    "noFace": "No face",
+    "facesHint": "Faces: {a}; {b}.",
+    "pitch": "Pitch",
+    "pitchTitle": "How far the screw advances along its axis in one turn, in mm",
+    "home": "Home",
+    "homeTitle": "Where the joint sits when the design is assembled: radians where it turns, mm where it slides",
+    "homeTravel": "Home slide (mm)",
+    "homeTravelTitle": "Where the slide of a cylindrical joint sits when the design is assembled, in mm",
+    "refused": "Not placed: {reason}"
+  },
+  "bomPanel": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the document declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "running": "Pricing the roll-up…",
+    "notRun": "The roll-up did not run: {reason}"
+  },
+  "rodTool": {
+    "start": "Haz clic en el puerto donde empieza el cable",
+    "end": "Desde {port}: haz clic en el puerto donde termina el cable",
+    "material": "Cable"
+  },
+  "operationPreview": {
+    "failed": "The preview failed: {message}",
+    "afterApply": "Preview after Apply."
+  },
+  "matrixStatus": {
+    "bar": "Estado del mapa",
+    "reality": {
+      "live": "En vivo",
+      "recorded": "Grabado",
+      "simulated": "Simulado"
+    },
+    "realityTitle": {
+      "live": "En vivo: la imagen es de ahora, con las pistas en vivo",
+      "recorded": "Grabado: la imagen es una grabación reproducida",
+      "simulated": "Simulado: la imagen es una simulación"
+    },
+    "realityLabel": "Realidad",
+    "scale": "Escala en el punto visto",
+    "camera": "Cámara {height}",
+    "cameraLabel": "Altura de la cámara",
+    "elevation": "Suelo {height}",
+    "elevationLabel": "Altura del suelo",
+    "imagery": "Imágenes {date}",
+    "imageryPublished": "Imágenes publicadas {date}",
+    "imageryUndated": "Imágenes sin fecha",
+    "imageryMixed": "la vista mezcla fechas",
+    "imageryLabel": "Fecha de las imágenes",
+    "noGround": "No hay suelo aquí",
+    "pointer": "Bajo el puntero",
+    "centre": "En el centro de la vista",
+    "credits": "Atribución de los datos",
+    "licence": "Licencia {licence}",
+    "layer": {
+      "imagery": "Imágenes",
+      "elevation": "Elevación",
+      "water": "Agua",
+      "buildings": "Edificios",
+      "trees": "Árboles",
+      "aircraft": "Aeronaves",
+      "vessel": "Embarcaciones",
+      "satellite": "Satélites",
+      "vehicle": "Vehículos"
+    }
+  },
+  "walk": {
+    "label": "Walk",
+    "hint": "Walk in first person: click where to stand, then W A S D or the thumbpad. Esc pauses, Esc again leaves.",
+    "spawn": "Click where to stand",
+    "runTitle": "Walk in {name}",
+    "notAPerson": "{unit} is no person of the live world",
+    "saveFirst": "Save the design first: the walk file names it by its address",
+    "noPane": "This view cannot open the walk file in its pane",
+    "notWritten": "The walk file was not written: {reason}",
+    "noWorld": "The live world did not start, so there is nobody to walk",
+    "show": "Show the walker (H)",
+    "hide": "Hide the walker (H)",
+    "leave": "Leave walk mode",
+    "loadingGround": "Loading the ground…",
+    "starting": "Starting the walk…",
+    "paused": "Click to walk · Esc to leave",
+    "pausedTouch": "Tap to walk · ✕ to leave",
+    "fallen": "The walker fell",
+    "standUp": "Stand up",
+    "keys": "Mouse looks · W A S D walk · Shift runs · C crouches · Esc pauses",
+    "keysMatrix": "Mouse looks · W A S D walk · Shift runs · C crouches · H shows or hides · Esc pauses",
+    "crouch": "Crouch",
+    "thumbpad": "Walk: push to move, to the edge to run",
+    "notStarted": "The walk did not start: {reason}",
+    "peopleHere": "Here: {names}",
+    "nobodyHere": "Nobody near you is shown",
+    "youHidden": "Nobody sees you: show your walker to be seen",
+    "youShown": "Everyone near you sees your walker, never your real location"
+  }
+}

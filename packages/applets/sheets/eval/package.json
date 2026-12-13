@@ -1,0 +1,32 @@
+{
+  "name": "commandagi-sheets-eval",
+  "version": "0.1.0",
+  "license": "MIT",
+  "optionalEnv": [
+    "SHEET_EVAL_TOKEN"
+  ],
+  "private": true,
+  "type": "module",
+  "description": "Headless spreadsheet service for workbooks (what a `.sheet.tsx` declares): native XLSX round-trip (import + export via exceljs) and formula recalc at scale over the shared isomorphic engine (@commandagi/app-sheets). The Node/backend equivalent of the browser Sheet editor (deployments/platform/cloudflare/web-app-worker/src/editors/sheet). POST /recalc { workbook } → resolved values + errors; POST /export { workbook } → XLSX bytes; POST /import { xlsxBase64 } → { workbook }.",
+  "scripts": {
+    "prepare-engine": "node scripts/prepare.mjs",
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "selfcheck": "tsx scripts/selfcheck.ts",
+    "typecheck": "node scripts/prepare.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "nanoid": "^5.1.11",
+    "tsx": "^4.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2"
+  },
+  "overrides": {
+    "brace-expansion@1": "1.1.16",
+    "brace-expansion@2": "2.1.2",
+    "uuid": "11.1.1"
+  }
+}

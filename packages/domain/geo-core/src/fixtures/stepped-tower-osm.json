@@ -1,0 +1,32 @@
+{
+  "about": "A made-up stepped tower in Overpass JSON, no real building (SYNTHETIC test data for buildings.test.ts and facade-style.test.ts): a relation type=building with its outline (60 x 60 m about 22.28 N, 114.18 E) and three building:parts tagged by the Simple 3D Buildings rules: a podium of 4 levels over the whole outline, a tower 30 x 30 m from building:min_level 4 to building:levels 30, and a setback top 20 x 20 m from min_height 90 m to height 120 m under a pyramidal roof 6 m high.",
+  "elements": [
+    { "type": "node", "id": 1, "lat": 22.2797302, "lon": 114.1797084 },
+    { "type": "node", "id": 2, "lat": 22.2797302, "lon": 114.1802916 },
+    { "type": "node", "id": 3, "lat": 22.2802698, "lon": 114.1802916 },
+    { "type": "node", "id": 4, "lat": 22.2802698, "lon": 114.1797084 },
+    { "type": "node", "id": 5, "lat": 22.2798651, "lon": 114.1798542 },
+    { "type": "node", "id": 6, "lat": 22.2798651, "lon": 114.1801458 },
+    { "type": "node", "id": 7, "lat": 22.2801349, "lon": 114.1801458 },
+    { "type": "node", "id": 8, "lat": 22.2801349, "lon": 114.1798542 },
+    { "type": "node", "id": 9, "lat": 22.2799101, "lon": 114.1799028 },
+    { "type": "node", "id": 10, "lat": 22.2799101, "lon": 114.1800972 },
+    { "type": "node", "id": 11, "lat": 22.2800899, "lon": 114.1800972 },
+    { "type": "node", "id": 12, "lat": 22.2800899, "lon": 114.1799028 },
+    { "type": "way", "id": 101, "nodes": [1, 2, 3, 4, 1], "tags": { "building": "commercial", "building:levels": "40", "height": "120" } },
+    { "type": "way", "id": 102, "nodes": [1, 2, 3, 4, 1], "tags": { "building:part": "retail", "building:levels": "4" } },
+    { "type": "way", "id": 103, "nodes": [5, 6, 7, 8, 5], "tags": { "building:part": "apartments", "building:min_level": "4", "building:levels": "30" } },
+    { "type": "way", "id": 104, "nodes": [9, 10, 11, 12, 9], "tags": { "building:part": "apartments", "min_height": "90", "height": "120", "roof:shape": "pyramidal", "roof:height": "6" } },
+    {
+      "type": "relation",
+      "id": 201,
+      "members": [
+        { "type": "way", "ref": 101, "role": "outline" },
+        { "type": "way", "ref": 102, "role": "part" },
+        { "type": "way", "ref": 103, "role": "part" },
+        { "type": "way", "ref": 104, "role": "part" }
+      ],
+      "tags": { "type": "building" }
+    }
+  ]
+}

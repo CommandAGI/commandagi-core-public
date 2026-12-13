@@ -1,0 +1,17 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "noEmit": true,
+    // DOM only — NOT DOM + WebWorker, which declare the same globals and collide. The service
+    // worker never touches a worker-only global (it reaches the browser exclusively through the
+    // `ChromeLike` seam), so the DOM lib is both sufficient and what the extension PAGES need.
+    //
+    // There is deliberately no `@types/chrome`: the slice of the extension API this code touches is
+    // declared structurally in `src/chrome-api.ts`, which is what lets every module be exercised
+    // against a plain object in `node --test` instead of a browser.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"]
+}

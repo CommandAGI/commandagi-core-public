@@ -1,0 +1,56 @@
+// Written by scripts/music/samples.mts build: do not edit. A marimba under mallets, at three strengths
+import type { SampleSet } from "./types";
+
+export const marimba: SampleSet = {
+ "name": "marimba",
+ "title": "A marimba under mallets, at three strengths",
+ "family": "mallets",
+ "sound": "acoustic",
+ "role": "melodic",
+ "held": false,
+ "damped": false,
+ "release": 0.3,
+ "layers": [0.45, 0.75, 1],
+ "velocityCurve": 1.5,
+ "low": 41,
+ "high": 96,
+ "zones": [
+  { "file": "41-1.wav", "layer": 0, "root": 40.99, "gainDb": -14.88, "seconds": 2.38, "attack": 0.245, "fall": -19.5 },
+  { "file": "41-2.wav", "layer": 1, "root": 40.99, "gainDb": -12.7, "seconds": 3.71, "attack": 0.225, "fall": -14 },
+  { "file": "41-3.wav", "layer": 2, "root": 40.99, "gainDb": -7.41, "seconds": 3.63, "attack": 0.005, "fall": -8 },
+  { "file": "48-1.wav", "layer": 0, "root": 48.12, "gainDb": -13.2, "seconds": 4, "attack": 0.145, "fall": -7.3 },
+  { "file": "48-2.wav", "layer": 1, "root": 48.12, "gainDb": -12.26, "seconds": 4, "attack": 0.015, "fall": -8.3 },
+  { "file": "48-3.wav", "layer": 2, "root": 48.12, "gainDb": -6.93, "seconds": 4, "attack": 0.015, "fall": -9.4 },
+  { "file": "55-1.wav", "layer": 0, "root": 54.98, "gainDb": -13.13, "seconds": 4, "attack": 0.105, "fall": -10.8 },
+  { "file": "55-2.wav", "layer": 1, "root": 54.98, "gainDb": -12.72, "seconds": 4, "attack": 0.095, "fall": -11.2 },
+  { "file": "55-3.wav", "layer": 2, "root": 54.98, "gainDb": -7.67, "seconds": 4, "attack": 0.015, "fall": -12.1 },
+  { "file": "59-1.wav", "layer": 0, "root": 59.04, "gainDb": -12.08, "seconds": 3.61, "attack": 0.065, "fall": -13.1 },
+  { "file": "59-2.wav", "layer": 1, "root": 59.04, "gainDb": -10.85, "seconds": 3.98, "attack": 0.065, "fall": -13.4 },
+  { "file": "59-3.wav", "layer": 2, "root": 59.04, "gainDb": -11.43, "seconds": 4, "attack": 0.055, "fall": -13.8 },
+  { "file": "65-1.wav", "layer": 0, "root": 65.01, "gainDb": -12.68, "seconds": 3.3, "attack": 0.055, "fall": -17.3 },
+  { "file": "65-2.wav", "layer": 1, "root": 65.01, "gainDb": -11.91, "seconds": 3.38, "attack": 0.065, "fall": -17.1 },
+  { "file": "65-3.wav", "layer": 2, "root": 65.01, "gainDb": -9.86, "seconds": 3.42, "attack": 0.055, "fall": -17.4 },
+  { "file": "72-1.wav", "layer": 0, "root": 72.05, "gainDb": -10.39, "seconds": 2.12, "attack": 0.035, "fall": -27.6 },
+  { "file": "72-2.wav", "layer": 1, "root": 72.05, "gainDb": -9.99, "seconds": 2.28, "attack": 0.035, "fall": -27.5 },
+  { "file": "72-3.wav", "layer": 2, "root": 72.05, "gainDb": -7.87, "seconds": 2.07, "attack": 0.015, "fall": -27.8 },
+  { "file": "79-1.wav", "layer": 0, "root": 78.98, "gainDb": -10, "seconds": 1.23, "attack": 0.015, "fall": -48.6 },
+  { "file": "79-2.wav", "layer": 1, "root": 78.98, "gainDb": -9.86, "seconds": 1.26, "attack": 0.015, "fall": -48.2 },
+  { "file": "79-3.wav", "layer": 2, "root": 78.98, "gainDb": -8.52, "seconds": 1.26, "attack": 0.015, "fall": -48.3 },
+  { "file": "83-1.wav", "layer": 0, "root": 83, "gainDb": -10.51, "seconds": 1.02, "attack": 0.025, "fall": -57.2 },
+  { "file": "83-2.wav", "layer": 1, "root": 83, "gainDb": -10.34, "seconds": 1.31, "attack": 0.025, "fall": -43 },
+  { "file": "83-3.wav", "layer": 2, "root": 83, "gainDb": -9.65, "seconds": 1.11, "attack": 0.025, "fall": -57 },
+  { "file": "89-1.wav", "layer": 0, "root": 88.99, "gainDb": -10.42, "seconds": 1.01, "attack": 0.315, "fall": -56.8 },
+  { "file": "89-2.wav", "layer": 1, "root": 88.99, "gainDb": -7.02, "seconds": 1.35, "attack": 0.025, "fall": -31.1 },
+  { "file": "89-3.wav", "layer": 2, "root": 88.99, "gainDb": -7.46, "seconds": 1.29, "attack": 0.025, "fall": -38.8 },
+  { "file": "96-1.wav", "layer": 0, "root": 96.04, "gainDb": -10.45, "seconds": 1.03, "attack": 0.295, "fall": -49.6 },
+  { "file": "96-2.wav", "layer": 1, "root": 96.04, "gainDb": -4, "seconds": 1.34, "attack": 0.015, "fall": -25.7 },
+  { "file": "96-3.wav", "layer": 2, "root": 96.04, "gainDb": -3.74, "seconds": 1.21, "attack": 0.005, "fall": -40.7 }
+ ],
+ "source": {
+  "name": "Versilian Community Sample Library (Versilian Studios)",
+  "url": "https://github.com/sgossner/VCSL",
+  "licence": "CC0 1.0 Universal",
+  "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+ },
+ "bytes": 6730980
+};

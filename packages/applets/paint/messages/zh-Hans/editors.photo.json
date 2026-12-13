@@ -1,0 +1,379 @@
+{
+  "editor": {
+    "loading": "正在加载 {name}",
+    "graphTitle": "照片",
+    "exported": "已导出 {format}",
+    "groups": {
+      "tools": "工具",
+      "edit": "编辑",
+      "develop": "修改照片",
+      "layer": "图层",
+      "view": "视图",
+      "file": "文件",
+      "navigate": "导航"
+    },
+    "hint": {
+      "crop": "裁剪并拉直照片",
+      "hand": "移动视图",
+      "zoom": "放大和缩小"
+    },
+    "cmd": {
+      "undo": "撤销",
+      "redo": "重做",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "fit": "适合屏幕",
+      "actual": "100%"
+    },
+    "error": {
+      "fetch": "无法加载文件（HTTP {status}）",
+      "open": "无法打开 {fileName}：{message}",
+      "save": "无法保存：{message}",
+      "export": "导出失败：{message}",
+      "importNeedsHost": "此主机无法在图片旁写入代码形式的照片。",
+      "saveAsFailed": "无法创建 {name}。",
+      "missingPixels": "无法读取代码中指定的图像文件 {file}。",
+      "notCode": "{name} 不是代码形式的照片（.img.tsx），也不是图像。"
+    }
+  },
+  "layers": {
+    "blend": {
+      "normal": "正常",
+      "multiply": "正片叠底",
+      "screen": "滤色",
+      "overlay": "叠加",
+      "darken": "变暗",
+      "lighten": "变亮",
+      "color-dodge": "颜色减淡",
+      "color-burn": "颜色加深",
+      "hard-light": "强光",
+      "soft-light": "柔光",
+      "difference": "差值",
+      "exclusion": "排除",
+      "hue": "色相",
+      "saturation": "饱和度",
+      "color": "颜色",
+      "luminosity": "明度"
+    }
+  },
+  "studio": {
+    "adjust": {
+      "exposure": "曝光",
+      "levels": "色阶",
+      "curves": "曲线",
+      "hsl": "色相/饱和度",
+      "vibrance": "自然饱和度",
+      "colorBalance": "色彩平衡",
+      "blackWhite": "黑白",
+      "invert": "反相",
+      "threshold": "阈值",
+      "posterize": "色调分离",
+      "develop": "修改照片"
+    },
+    "filter": {
+      "gaussianBlur": "高斯模糊",
+      "unsharpMask": "USM 锐化",
+      "sharpen": "锐化",
+      "noise": "杂色"
+    },
+    "properties": "属性",
+    "layers": "图层",
+    "addFilter": "添加滤镜",
+    "document": "文档",
+    "canvasSize": "画布",
+    "pixelLayer": "像素",
+    "solidColor": "纯色",
+    "gradient": "渐变",
+    "group": "组",
+    "strokes": "{count, plural, other {# 个笔触}}",
+    "layerCount": "{count, plural, other {# 个图层}}",
+    "layerN": "图层 {n}",
+    "colorFillN": "颜色填充 {n}",
+    "newLayer": "新建图层",
+    "newFillLayer": "新建填充图层",
+    "newAdjustmentLayer": "新建调整图层",
+    "deleteLayer": "删除图层",
+    "addMask": "添加渐变蒙版",
+    "removeMask": "移除蒙版",
+    "mask": "蒙版",
+    "maskStart": "起点",
+    "maskEnd": "终点",
+    "invertMask": "反相",
+    "shape": "形状",
+    "linear": "线性",
+    "radial": "径向",
+    "color": "颜色",
+    "position": "位置",
+    "clipToBelow": "剪贴到下方图层",
+    "kindPixels": "像素图层",
+    "kindAdjustments": "调整图层",
+    "kindFills": "填充图层",
+    "removeFilter": "移除 {name}",
+    "radius": "半径",
+    "amount": "数量",
+    "threshold": "阈值",
+    "channel": "通道",
+    "rgb": "RGB",
+    "red": "红",
+    "green": "绿",
+    "blue": "蓝",
+    "yellow": "黄",
+    "cyan": "青",
+    "magenta": "洋红",
+    "offset": "位移",
+    "gamma": "灰度系数",
+    "hue": "色相",
+    "saturation": "饱和度",
+    "lightness": "明度",
+    "vibrance": "自然饱和度",
+    "tone": "色调",
+    "shadows": "阴影",
+    "midtones": "中间调",
+    "highlights": "高光",
+    "cyanRed": "青色–红色",
+    "magentaGreen": "洋红–绿色",
+    "yellowBlue": "黄色–蓝色",
+    "preserveLuminosity": "保持明度",
+    "thresholdLevel": "色阶",
+    "levels": "色阶",
+    "curve": "色调曲线",
+    "curvePoint": "点 {n}：输入 {input}，输出 {output}",
+    "inputLevels": "输入色阶",
+    "outputLevels": "输出色阶",
+    "inputBlack": "输入黑场",
+    "inputWhite": "输入白场",
+    "outputBlack": "输出黑场",
+    "outputWhite": "输出白场",
+    "exposure": "曝光",
+    "contrast": "对比度",
+    "whites": "白色色阶",
+    "blacks": "黑色色阶",
+    "temperature": "色温",
+    "tint": "色调",
+    "dehaze": "去朦胧",
+    "vignette": "晕影",
+    "grain": "颗粒",
+    "edit": "编辑",
+    "histogram": "直方图",
+    "auto": "自动",
+    "bw": "黑白",
+    "blackAndWhite": "黑白",
+    "reset": "复位",
+    "resetEdit": "复位编辑",
+    "profile": "配置文件",
+    "profileColor": "颜色",
+    "profileMono": "单色",
+    "light": "亮",
+    "effects": "效果",
+    "cropFrame": "裁剪框，{width} × {height} 像素",
+    "cropDone": "完成",
+    "cropCancel": "取消",
+    "straighten": "拉直",
+    "beforeAfter": "修改前 / 修改后",
+    "before": "修改前",
+    "after": "修改后",
+    "filmstrip": "胶片显示窗格",
+    "rating": "星级",
+    "rateN": "{count, plural, =0 {无星级} other {# 星}}",
+    "reject": "已排除",
+    "cannotRate": "{name} 无法存储星级：只有 PNG、JPEG 或 WebP 能把星级写入自身的 XMP。",
+    "pick": "已留用",
+    "placeTitle": "置入此文件夹中的照片",
+    "placeNone": "此文件夹没有可放置的照片。请把图片放在此文件旁边。",
+    "placeName": "置入 {name}",
+    "keys": {
+      "click": "单击",
+      "altClick": "Alt+单击",
+      "drag": "拖动"
+    },
+    "hints": {
+      "pan": "以平移",
+      "zoomIn": "以放大",
+      "zoomOut": "以缩小",
+      "beforeAfter": "修改前后对比",
+      "rate": "星级",
+      "cropDrag": "拖动手柄裁剪，在框内拖动以移动",
+      "cropDone": "以裁剪",
+      "cropCancel": "以取消"
+    },
+    "shapeLayer": "形状",
+    "texture": "纹理",
+    "clarity": "清晰度",
+    "rotateLeft": "向左旋转",
+    "rotateRight": "向右旋转",
+    "canvasSizeEdit": "更改…",
+    "newGradientFillLayer": "新建渐变填充图层",
+    "gradientFillN": "渐变填充 {n}"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "调整",
+      "image": "图像",
+      "file": "文件",
+      "filters": "滤镜"
+    },
+    "canvasSize": {
+      "label": "画布大小…",
+      "description": "更改画布大小；图像保留其像素并位于锚点处。",
+      "params": {
+        "width": "宽度",
+        "height": "高度",
+        "anchor": "锚点"
+      }
+    },
+    "addExposure": {
+      "label": "曝光",
+      "description": "添加曝光调整图层：以档为单位的曝光、偏移和伽马，在线性光中计算。",
+      "params": {
+        "ev": "曝光",
+        "offset": "偏移",
+        "gamma": "伽马"
+      }
+    },
+    "addLevels": {
+      "label": "色阶",
+      "description": "添加色阶调整图层：输入黑白点、中间调伽马和输出范围。",
+      "params": {
+        "channel": "通道",
+        "inBlack": "输入黑色",
+        "inWhite": "输入白色",
+        "gamma": "伽马",
+        "outBlack": "输出黑色",
+        "outWhite": "输出白色"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "红",
+          "g": "绿",
+          "b": "蓝"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "曲线",
+      "description": "添加曲线调整图层：复合通道与各通道的色调曲线。添加后在图层上绘制曲线。"
+    },
+    "addHsl": {
+      "label": "色相/饱和度",
+      "description": "添加色相/饱和度调整图层：旋转色相，更改饱和度和明度。",
+      "params": {
+        "hue": "色相",
+        "saturation": "饱和度",
+        "lightness": "明度"
+      }
+    },
+    "addVibrance": {
+      "label": "自然饱和度",
+      "description": "添加自然饱和度调整图层：自然饱和度对柔和颜色的提升多于饱和颜色。",
+      "params": {
+        "vibrance": "自然饱和度",
+        "saturation": "饱和度"
+      }
+    },
+    "addColorBalance": {
+      "label": "色彩平衡",
+      "description": "添加色彩平衡调整图层：阴影、中间调和高光的青–红、洋红–绿、黄–蓝偏移。",
+      "params": {
+        "shadows": "阴影",
+        "midtones": "中间调",
+        "highlights": "高光",
+        "preserveLuminosity": "保持明度"
+      }
+    },
+    "addBlackWhite": {
+      "label": "黑白",
+      "description": "添加黑白调整图层：每种色相对灰度的贡献。",
+      "params": {
+        "red": "红色",
+        "yellow": "黄色",
+        "green": "绿色",
+        "cyan": "青色",
+        "blue": "蓝色",
+        "magenta": "洋红"
+      }
+    },
+    "addInvert": {
+      "label": "反相",
+      "description": "添加反相调整图层：反转每个通道。"
+    },
+    "addThreshold": {
+      "label": "阈值",
+      "description": "添加阈值调整图层：低于色阶为黑，高于为白。",
+      "params": {
+        "level": "色阶"
+      }
+    },
+    "addPosterize": {
+      "label": "色调分离",
+      "description": "添加色调分离调整图层：每个通道分为几个色阶。",
+      "params": {
+        "levels": "色阶"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "高斯模糊",
+      "description": "为像素图层添加高斯模糊滤镜；图层像素不变。",
+      "params": {
+        "layer": "图层",
+        "radius": "半径"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "USM 锐化",
+      "description": "为像素图层添加 USM 锐化滤镜：与模糊的差值被加回。",
+      "params": {
+        "layer": "图层",
+        "radius": "半径",
+        "amount": "数量",
+        "threshold": "阈值"
+      }
+    },
+    "addSharpen": {
+      "label": "锐化",
+      "description": "为像素图层添加锐化滤镜。",
+      "params": {
+        "layer": "图层",
+        "amount": "数量"
+      }
+    },
+    "addNoise": {
+      "label": "添加杂色",
+      "description": "为像素图层添加杂色滤镜：相同种子和位置得到相同颗粒。",
+      "params": {
+        "layer": "图层",
+        "amount": "数量",
+        "monochrome": "单色",
+        "seed": "种子"
+      }
+    },
+    "export": {
+      "label": "导出…",
+      "description": "将照片合并并保存为 PNG、JPEG 或 WebP 文件；文档不变。",
+      "params": {
+        "format": "格式",
+        "quality": "质量"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "左上",
+      "top": "上",
+      "topRight": "右上",
+      "left": "左",
+      "center": "居中",
+      "right": "右",
+      "bottomLeft": "左下",
+      "bottom": "下",
+      "bottomRight": "右下"
+    }
+  }
+}

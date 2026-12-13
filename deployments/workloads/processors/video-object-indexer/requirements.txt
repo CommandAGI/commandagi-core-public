@@ -1,0 +1,28 @@
+# HTTP surface — always required (the service imports and serves /health without any ML deps).
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.5
+numpy>=1.26
+pillow>=10.0
+
+# Streaming-processor mode (semantic_video.runtime) — subscribe to source streams over WS and
+# publish perception output on the data plane. Light, pure-python; no torch. The runtime degrades
+# honestly if the perception backends below are absent.
+websockets>=12.0
+
+# Video decode. opencv (headless) reads http(s) URLs + local files via its FFmpeg backend.
+# Model-dependent endpoints return HTTP 503 if this is absent — they never fabricate results.
+opencv-python-headless>=4.9
+
+# Perception backends. ultralytics ships YOLOE-26 (open-vocabulary detection/segmentation) and the
+# receive-only YOLO-World migration backend; open_clip_torch
+# gives the CLIP image/text encoders for embeddings + query ranking. torch underpins both. All are
+# lazy-loaded, so `python -c "import semantic_video"` works without them installed.
+torch>=2.2
+ultralytics>=8.4.0
+# Text-prompted YOLOE/YOLO-World `set_classes()` imports Ultralytics' CLIP fork at inference time.
+# Pin it explicitly:
+# relying on ultralytics' runtime AutoUpdate made `/health` look ready and the first frame fail in
+# network-isolated containers. Commit observed and smoke-tested 2026-09-03.
+git+https://github.com/ultralytics/CLIP.git@a13192f8cb767260d7dfd98c843b0716593169e7
+open_clip_torch>=2.24

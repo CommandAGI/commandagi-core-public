@@ -1,0 +1,579 @@
+{
+  "editorLabel": {
+    "draw": "Gambar",
+    "paint": "Lukis",
+    "sheets": "Lembar",
+    "3d-design": "3D",
+    "video": "Studio",
+    "music": "Studio Musik",
+    "eda": "Sirkuit / PCB",
+    "data": "Data",
+    "docs": "Dokumen",
+    "decks": "Slide",
+    "code": "Kode"
+  },
+  "mode": {
+    "switcherLabel": "Mode editor",
+    "byEditor": {
+      "draw": {
+        "paint": {
+          "label": "Lukis",
+          "hint": "Raster ekspresif + operasi kuas"
+        },
+        "vector": {
+          "label": "Vektor",
+          "hint": "Pena, bentuk, simpul presisi"
+        },
+        "diagram": {
+          "label": "Diagram",
+          "hint": "Bentuk + konektor + catatan tempel"
+        },
+        "schematic": {
+          "label": "Skematik",
+          "hint": "Simbol + kabel yang terikat ke pin"
+        },
+        "photo": {
+          "label": "Foto",
+          "hint": "Atur, saring, potong bitmap"
+        },
+        "slides": {
+          "label": "Slide",
+          "hint": "Dek multihalaman + presentasi"
+        }
+      },
+      "sheets": {
+        "grid": {
+          "label": "Kisi",
+          "hint": "Sel + rumus"
+        },
+        "data": {
+          "label": "Data",
+          "hint": "Kueri data besar + permukaan"
+        },
+        "pivot": {
+          "label": "Pivot",
+          "hint": "Kelompokkan + agregasi"
+        },
+        "chart": {
+          "label": "Bagan",
+          "hint": "Visualisasikan rentang"
+        }
+      },
+      "3d-design": {
+        "object": {
+          "label": "Objek",
+          "hint": "Pemodelan bagian padat/fitur"
+        },
+        "sketch": {
+          "label": "Sketsa",
+          "hint": "Sketsa 2D dengan batasan"
+        },
+        "sculpt": {
+          "label": "Pahat",
+          "hint": "Pahat dengan kuas pada badan mesh"
+        },
+        "paint": {
+          "label": "Lukis",
+          "hint": "Lukis vektor, teks & stiker dekal ke model"
+        }
+      },
+      "video": {
+        "sequence": {
+          "label": "Urutan",
+          "hint": "Linimasa / NLE"
+        },
+        "video": {
+          "label": "Klip",
+          "hint": "Transformasi, warna, efek pada satu klip"
+        },
+        "audio": {
+          "label": "Audio",
+          "hint": "Gelombang: potong, gain, fade, mix"
+        }
+      },
+      "eda": {
+        "overview": {
+          "label": "Ikhtisar",
+          "hint": "Ringkasan proyek"
+        },
+        "pcb": {
+          "label": "PCB",
+          "hint": "Editor tata letak papan"
+        },
+        "sch": {
+          "label": "Skematik",
+          "hint": "Penangkapan skematik"
+        },
+        "3d": {
+          "label": "3D",
+          "hint": "Tampilan papan 3D"
+        },
+        "setup": {
+          "label": "Pengaturan",
+          "hint": "Pengaturan papan / susunan lapisan"
+        },
+        "fab": {
+          "label": "Fabrikasi",
+          "hint": "Keluaran fabrikasi + plot"
+        },
+        "surfaces": {
+          "label": "Permukaan",
+          "hint": "Penempatan dan routing di permukaan CAD"
+        },
+        "assembly": {
+          "label": "Rakitan",
+          "hint": "Papan sirkuit yang tersambung"
+        }
+      }
+    }
+  },
+  "selectionPalette": {
+    "label": "Tindakan pilihan",
+    "emptySubmenu": "Belum ada apa-apa di sini."
+  },
+  "import": {
+    "banner": "Diimpor dari <name>{from}</name> — menyimpan akan menulis berkas {native}."
+  },
+  "files": {
+    "empty": "Tidak ada berkas terkait.",
+    "nameLabel": "Nama berkas",
+    "renameFailed": "Tidak dapat mengganti nama",
+    "rename": "Ganti nama",
+    "renameNamed": "Ganti nama {name}",
+    "delete": "Hapus",
+    "deleteNamed": "Hapus {name}"
+  },
+  "params": {
+    "title": "Parameter",
+    "none": "Aset ini tidak punya parameter — sisipkan apa adanya.",
+    "cancel": "Batal",
+    "insert": "Sisipkan"
+  },
+  "timeline": {
+    "noTracks": "Belum ada trek.",
+    "addKeyHint": "Klik dua kali untuk menambah keyframe",
+    "keyHint": "{at} — seret untuk memindahkan, klik kanan / shift-klik untuk menghapus",
+    "keyHintValued": "{at} · {value} — seret untuk memindahkan, klik kanan / shift-klik untuk menghapus"
+  },
+  "transport": {
+    "stop": "Berhenti dan putar ulang",
+    "jumpStart": "Ke awal (Home)",
+    "stepBack": "Mundur satu langkah (←)",
+    "play": "Putar (Spasi)",
+    "pause": "Jeda (Spasi)",
+    "stepForward": "Maju satu langkah (→)",
+    "jumpEnd": "Ke akhir (End)",
+    "loop": "Ulang (L)",
+    "playhead": "Kepala putar",
+    "zoomOut": "Perkecil (−)",
+    "zoomIn": "Perbesar (+)",
+    "speed": "Kecepatan putar",
+    "chooseSpeed": "Pilih kecepatan putar",
+    "customSpeed": "Kecepatan putar kustom",
+    "customSpeedPlaceholder": "Kustom",
+    "paused": "Dijeda",
+    "pauseOption": "Jeda",
+    "rate": "{rate}×",
+    "runningHint": "Berjalan {rate}× — ketuk untuk menjeda",
+    "pausedHint": "Dijeda — ketuk untuk melanjutkan"
+  },
+  "studio": {
+    "template": {
+      "hb-exercise-response": {
+        "label": "Respons latihan",
+        "question": "Bagaimana detak jantung, tekanan, dan oksigenasi berubah saat kebutuhan meningkat?",
+        "varies": "Latihan fisik"
+      },
+      "hb-heat-ladder": {
+        "label": "Tangga stres panas",
+        "question": "Pada suhu sekitar berapa termoregulasi tidak lagi mampu mengimbangi?",
+        "varies": "Suhu udara"
+      },
+      "hb-altitude": {
+        "label": "Seri ketinggian",
+        "question": "Seberapa jauh ventilasi mengompensasi saat oksigen yang dihirup menurun?",
+        "varies": "Fraksi O₂ yang dihirup"
+      },
+      "hb-body-form": {
+        "label": "Perbandingan bentuk tubuh",
+        "question": "Apakah protokol yang sama memberi hasil berbeda pada bentuk tubuh yang berbeda?",
+        "varies": "Parameter tubuh subjek"
+      },
+      "hb-acute-conditions": {
+        "label": "Panel kondisi akut",
+        "question": "Bagaimana empat stres akut yang berbeda menyimpang dari garis dasar yang sama?",
+        "varies": "Preset kondisi"
+      },
+      "chem-notations": {
+        "label": "Satu molekul, tiga notasi",
+        "question": "Apakah molekul yang sama terbaca sama dari SMILES, molfile, dan XYZ?",
+        "varies": "Notasi"
+      },
+      "chem-aromatic-redox": {
+        "label": "Seri aromatik beranggota lima",
+        "question": "Bagaimana satu substitusi heteroatom menggeser potensial oksidasi?",
+        "varies": "Struktur"
+      },
+      "chem-model-comparison": {
+        "label": "Perbandingan model",
+        "question": "Apakah empat model solvasi/logP menghasilkan kesimpulan yang sama untuk molekul yang sama?",
+        "varies": "Model prediksi"
+      },
+      "chem-temperature-ladder": {
+        "label": "Tangga suhu",
+        "question": "Seperti apa gerak molekul yang sama dari beku sampai panas?",
+        "varies": "Suhu"
+      },
+      "chem-analgesic-panel": {
+        "label": "Panel analgesik",
+        "question": "Bagaimana empat analgesik umum dibandingkan dalam partisi dan ukuran?",
+        "varies": "Struktur"
+      },
+      "chem-electron-cloud": {
+        "label": "Studi awan elektron",
+        "question": "Bagaimana total kerapatan elektron berbeda antar orde ikatan?",
+        "varies": "Struktur"
+      },
+      "geo-shock-panel": {
+        "label": "Panel guncangan geoekonomi",
+        "question": "Bagaimana empat guncangan berbeda — penutupan selat, kontrol ekspor, tarif, pemangkasan produksi — dibandingkan dengan satu garis dasar?",
+        "varies": "Jenis guncangan"
+      },
+      "geo-chokepoint-severity": {
+        "label": "Tingkat keparahan titik sempit (Hormuz)",
+        "question": "Bagaimana respons dosis saat penutupan Selat Hormuz naik dari 30% ke 90%?",
+        "varies": "Besaran penutupan"
+      },
+      "phys-medium-ladder": {
+        "label": "Tangga konduksi",
+        "question": "Seberapa jauh panas dari pasangan bersuhu tetap merambat melalui logam, kaca, dan air?",
+        "varies": "Material"
+      },
+      "bio-division-ladder": {
+        "label": "Dari pertumbuhan ke pembelahan",
+        "question": "Seberapa cepat sel mencapai area pembelahannya, dan apakah ia pernah membelah tanpa tumbuh?",
+        "varies": "Laju pertumbuhan"
+      },
+      "bio-adhesion-ladder": {
+        "label": "Adhesi dan penyebaran",
+        "question": "Seberapa jauh sepasang sel yang menempel menyebar saat tegangan antarmuka turun?",
+        "varies": "Adhesi"
+      },
+      "brain-drive-ladder": {
+        "label": "Tangga penggerak dengan kontrolnya",
+        "question": "Apa yang ditambahkan konektivitas di atas penggerak saja, dan apa yang terjadi tanpa penggerak?",
+        "varies": "Penggerak eksternal"
+      }
+    },
+    "templateGallery": {
+      "startFromAnExperiment": "Mulai dari sebuah eksperimen",
+      "eachOneIsACohort": "Setiap satu adalah kohort {noun} yang berbeda dalam satu variabel — bentuk yang dimiliki protokol nyata. Anda dapat mengubah apa pun setelahnya.",
+      "variesVariable": "Bervariasi {variable}",
+      "countNoun": "{count} {noun}",
+      "writesProjectFiles": "Menulis berkas proyek"
+    },
+    "panes": {
+      "noTrialSelected": "Pilih {noun} di kisi, atau di tab Parameter, untuk membaca nilainya.",
+      "definitionLabel": "Definisi",
+      "nothingSelected": "Klik sesuatu di dalam tampilan — atom, organ, negara — dan rinciannya muncul di sini.",
+      "inTrial": "di <styled>{trialName}</styled>",
+      "compareShowsEvery": "Bandingkan menampilkan setiap {noun} berdampingan, termasuk yang disembunyikan. Tambahkan {noun} kedua untuk melihat perbedaannya.",
+      "readoutHeader": "Pembacaan",
+      "hiddenBadge": "Tersembunyi",
+      "valueHeader": "Nilai",
+      "factHeader": "Fakta",
+      "noTrialSelectedTitle": "Tidak ada yang dipilih",
+      "nothingSelectedTitle": "Tidak ada yang dipilih",
+      "nothingToPickTitle": "Tidak ada yang bisa dipilih di sini",
+      "sourceLabel": "Sumber",
+      "reference": {
+        "label": "Vs",
+        "hint": "Yang dibandingkan kolom kanan untuk setiap nilai",
+        "optBand": "Rentang yang dinyatakan",
+        "hintBand": "probe",
+        "optCohort": "Kohort ini",
+        "hintCohort": "z",
+        "optNone": "Tidak ada",
+        "noDataset": "Belum ada dataset terpasang — tambahkan di tab Data",
+        "colTrials": "Uji dalam eksperimen ini",
+        "colDistribution": "Distribusi",
+        "moreTrials": "Uji lainnya",
+        "headBand": "Normal",
+        "headTrial": "Δ terhadap {name}",
+        "headCohort": "z terhadap kohort",
+        "headDataset": "persentil · {label}",
+        "strapLabelBand": "Rentang",
+        "strapBand": "Rentang yang dinyatakan setiap probe — interval ilustratif, bukan data populasi dan bukan ambang diagnostik.",
+        "strapLabelTrial": "Dibandingkan dengan",
+        "strapTrial": "Uji “{name}”, pada saat simulasi yang sama.",
+        "strapLabelCohort": "Kohort",
+        "strapCohort": "Rata-rata ± σ dari semua {count} uji dalam eksperimen ini, termasuk yang disembunyikan. Ini menggambarkan kisi ini, bukan sesuatu di luarnya.",
+        "strapLabelDataset": "Dataset",
+        "strapDataset": "Persentil dalam {label} — {count} pengukuran, dicocokkan berdasarkan pembacaan. Perbandingan hanya sebaik berkas itu."
+      },
+      "time": {
+        "scrub": "Baca uji ini pada saat yang lebih awal",
+        "live": "Langsung",
+        "scrubbed": "Pembacaan",
+        "toLive": "Kembali ke langsung",
+        "samples": "{count} sampel",
+        "samplesTruncated": "{count} sampel terakhir"
+      },
+      "allPicked": "Semua {count} dipilih"
+    },
+    "trialGrid": {
+      "nothingToObserveYet": "Belum ada yang bisa diamati",
+      "experimentHoldsTrials": "Sebuah eksperimen memuat {plural}. Tambahkan satu dan ia mendapat tampilannya sendiri di sini; setiap uji berikutnya menyalin parameter {singular} sebelumnya, sehingga Anda mengubah satu hal dalam satu waktu.",
+      "everyTrialHidden": "Semua {noun} disembunyikan. Mereka tetap berjalan dan tetap ada di Bandingkan — nyalakan lagi dengan ikon mata di tab Parameter.",
+      "reframe": "Atur ulang bingkai",
+      "viewSettingsFor": "Pengaturan tampilan untuk {name}",
+      "detailsFor": "Rincian untuk {name}",
+      "backToTheGrid": "Kembali ke kisi",
+      "fillTheViewArea": "Isi area tampilan"
+    },
+    "parametersPanel": {
+      "noTrialsYet": "Belum ada {plural}. Tambahkan satu untuk memulai eksperimen — setiap {singular} berikutnya menyalin pengaturannya, sehingga Anda mengubah satu hal dalam satu waktu.",
+      "newTrial": "{noun} baru",
+      "experimentDefaults": "Default eksperimen",
+      "everyTrialThatHasNotSetItsOwn": "Setiap {noun} yang belum mengatur sendiri",
+      "collapseTrial": "Ciutkan {name}",
+      "expandTrial": "Perluas {name}",
+      "selectTrial": "Pilih {name}",
+      "renameTrial": "Ganti nama {name}",
+      "hideTrialInGrid": "Sembunyikan {name} di kisi",
+      "showTrialInGrid": "Tampilkan {name} di kisi",
+      "deleteTrial": "Hapus {name}",
+      "followingExperimentDefaults": "Mengikuti default eksperimen. Apa pun yang diubah di sini hanya berlaku untuk {noun} ini.",
+      "settingsOfItsOwn": "{count, plural, one {# pengaturan} other {# pengaturan}} sendiri",
+      "everythingElseFollowsExperiment": "— selebihnya tetap mengikuti eksperimen."
+    },
+    "paramControls": {
+      "aboutGroup": "Tentang {label}",
+      "resetToExperimentDefault": "Atur ulang {label} ke default eksperimen",
+      "choosePlaceholder": "Pilih…",
+      "nothingHereYet": "Belum ada apa-apa di sini.",
+      "oneAtATime": "Satu per satu",
+      "one": "Satu"
+    },
+    "viewSettingsSheet": {
+      "lightingStudio": "Studio",
+      "lightingClinical": "Klinis",
+      "lightingInspection": "Inspeksi",
+      "lightingSoft": "Lembut",
+      "lightingDramatic": "Dramatis",
+      "skyboxMatchTheme": "Sesuaikan tema",
+      "skyboxNone": "Tidak ada",
+      "skyboxStudio": "Studio",
+      "skyboxNatural": "Alami",
+      "skyboxHome": "Rumah",
+      "skyboxStore": "Toko",
+      "skyboxWarehouse": "Gudang",
+      "skyboxFactory": "Pabrik",
+      "skyboxSpace": "Luar angkasa",
+      "viewOfTrial": "Tampilan · {name}",
+      "view": "Tampilan",
+      "presentation": "Presentasi",
+      "environment": "Lingkungan",
+      "lighting": "Pencahayaan",
+      "skybox": "Latar langit",
+      "ground": "Lantai",
+      "groundNote": "Lantai penangkap bayangan di bawah subjek.",
+      "orthographic": "Ortografis",
+      "orthographicNote": "Proyeksi paralel — ukuran tetap dapat dibandingkan di seluruh kedalaman.",
+      "grid": "Kisi",
+      "viewsPerRow": "Tampilan per baris",
+      "everyViewInExperiment": "Setiap tampilan dalam eksperimen ini",
+      "thisViewOnly": "Hanya tampilan ini",
+      "useExperimentsViewSettings": "Gunakan pengaturan tampilan eksperimen",
+      "followsExperimentHint": "Tampilan ini mengikuti eksperimen — termasuk lapisannya — dan perubahan pada eksperimen tetap memengaruhinya.",
+      "keepsOwnSettingsHint": "Tampilan ini menyimpan pengaturannya sendiri untuk apa pun yang Anda ubah di bawah, dan untuk lapisan yang diatur untuknya di Parameter; selebihnya tetap mengikuti eksperimen.",
+      "fewerViewsPerRow": "Lebih sedikit tampilan per baris",
+      "moreViewsPerRow": "Lebih banyak tampilan per baris",
+      "oneWideViewPerRow": "Satu tampilan lebar per baris",
+      "viewsPerRowCount": "{count} tampilan per baris",
+      "close": "Tutup",
+      "howThisOpens": "Cara ini dibuka",
+      "openViewFromDocument": "Dibuka seperti yang disiapkan penulis eksperimen. Apa pun yang Anda ubah dari sini hanya milik Anda.",
+      "openViewFromYou": "Dibuka dari tempat Anda terakhir berhenti. Atur ulang untuk melihatnya seperti yang disiapkan penulis.",
+      "openViewSaveAsMyDefault": "Jadikan default saya",
+      "openViewSaveAsDocument": "Simpan sebagai tampilan eksperimen",
+      "openViewReset": "Atur ulang ke tampilan eksperimen"
+    },
+    "toolbar": {
+      "moreViewOptions": "Opsi tampilan lainnya",
+      "more": "Lainnya",
+      "view": "Tampilan",
+      "speedCappedLabel": "Kecepatan dibatasi",
+      "speedCapped": "Berjalan {achieved}×",
+      "speedCappedHint": "Diminta {requested}× — solver ini saat ini hanya dapat mempertahankan {achieved}×."
+    },
+    "dataPanel": {
+      "named": "Named in this experiment",
+      "unavailable": "The library is not available here."
+    }
+  },
+  "viewport": {
+    "layers": "Lapisan",
+    "showAll": "Tampilkan semua",
+    "hideAll": "Sembunyikan semua",
+    "noLayers": "Belum ada yang dapat ditampilkan atau disembunyikan di sini.",
+    "layerCount": "{count, plural, one {# item} other {# item}}",
+    "splitLabel": "Bagi viewport",
+    "splitTo": "Bagi menjadi {layout}",
+    "paneLabel": "Panel {n}",
+    "paneView": "Tampilan panel {n}"
+  },
+  "regions": {
+    "panelActionsBar": {
+      "panelTools": "Alat panel",
+      "appTools": "Alat aplikasi",
+      "moreTools": "Alat lainnya",
+      "moreOptions": "Opsi {label} lainnya",
+      "emptySubmenu": "Belum ada apa-apa di sini."
+    }
+  },
+  "creative": {
+    "tools": "Alat",
+    "foreground": "Warna latar depan",
+    "background": "Warna latar belakang",
+    "swapColors": "Tukar warna (X)",
+    "defaultColors": "Warna default (D)",
+    "reset": "Setel ulang {name}",
+    "turnOn": "Nyalakan {name}",
+    "turnOff": "Matikan {name}",
+    "collapse": "Ciutkan {name}",
+    "expand": "Perluas {name}",
+    "scrub": "Seret untuk mengubah, atau ketik nilai",
+    "scrubAtMin": "Pada batas minimum, {value}",
+    "scrubAtMax": "Pada batas maksimum, {value}",
+    "pickColor": "Pilih warna",
+    "noFile": "Tidak ada file",
+    "chooseFile": "Pilih {name}",
+    "quickActions": "Tindakan cepat",
+    "layers": "Lapisan",
+    "showLayer": "Tampilkan {name}",
+    "hideLayer": "Sembunyikan {name}",
+    "lockLayer": "Kunci {name}",
+    "unlockLayer": "Buka kunci {name}",
+    "effects": "Efek",
+    "showEffects": "Tampilkan efek {name}",
+    "hideEffects": "Sembunyikan efek {name}",
+    "filterKind": "Saring menurut jenis",
+    "allKinds": "Semua",
+    "blendMode": "Mode campuran",
+    "opacity": "Opasitas:",
+    "fill": "Isi:",
+    "layerCount": "{count, plural, one {# lapisan} other {# lapisan}}",
+    "zoom": "Zoom",
+    "zoomPresets": "Preset zoom",
+    "fit": "Sesuaikan",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "findTools": "Cari alat dan perintah",
+    "noMatch": "Tidak ada alat atau perintah yang cocok dengan “{query}”",
+    "searchLabel": "Alat dan perintah",
+    "allTools": "Semua alat",
+    "dismiss": "Tutup",
+    "selected": "{count, plural, one {# dipilih} other {# dipilih}}",
+    "clearSelection": "Hapus pilihan",
+    "rating": "{count, plural, =0 {Tanpa bintang} one {# bintang} other {# bintang}}",
+    "flagged": "Ditandai",
+    "rejected": "Ditolak",
+    "moreActions": "Tindakan lainnya",
+    "fieldLabel": "{label}:",
+    "fillColor": "Isi (X)",
+    "strokeColor": "Garis tepi (X)",
+    "swapFillStroke": "Tukar isi dan garis tepi (Shift+X)",
+    "defaultFillStroke": "Isi dan garis tepi default (D)",
+    "noPaint": "Tidak ada (/)",
+    "layerMask": "Masker lapisan {name}",
+    "targetLayer": "Target {name}",
+    "targetedLayer": "{name} menjadi target"
+  },
+  "opPanel": {
+    "minimize": "Perkecil",
+    "restore": "Pulihkan",
+    "close": "Tutup",
+    "minimizeOp": "Perkecil {name}",
+    "restoreOp": "Pulihkan {name}",
+    "closeOp": "Tutup {name}"
+  },
+  "operations": {
+    "apply": "Terapkan",
+    "cancel": "Batal",
+    "failed": "Tidak dapat diterapkan: {message}",
+    "useSelection": "Gunakan pilihan",
+    "addItem": "Tambah ke {field}",
+    "removeItem": "Hapus {item}",
+    "item": "{field} {index}",
+    "nothingPicked": "Belum ada yang dipilih",
+    "pickInView": "Pilih di tampilan…",
+    "picked": "{count, plural, one {# dipilih} other {# dipilih}}",
+    "set": "Atur {field}",
+    "json": "Nilai JSON",
+    "invalidJson": "Ini bukan JSON yang valid.",
+    "errors": {
+      "required": "Wajib diisi.",
+      "type": "Harus {expected}.",
+      "integer": "Harus berupa bilangan bulat.",
+      "enum": "Harus salah satu dari {expected}.",
+      "const": "Harus {expected}.",
+      "minimum": "Harus minimal {expected}.",
+      "maximum": "Harus paling banyak {expected}.",
+      "exclusiveMinimum": "Harus lebih besar dari {expected}.",
+      "exclusiveMaximum": "Harus lebih kecil dari {expected}.",
+      "minItems": "Memerlukan minimal {expected} item.",
+      "maxItems": "Menerima paling banyak {expected} item.",
+      "additional": "Bukan salah satu kolomnya.",
+      "pattern": "Formatnya salah.",
+      "anyOf": "Tidak sesuai dengan bentuk yang diizinkan."
+    },
+    "useSelectionFor": "Gunakan pilihan untuk {field}",
+    "filter": "Saring {field}",
+    "addTo": "Tambah ke {field}",
+    "choose": "Pilih…",
+    "chooseFor": "Pilih {field}",
+    "recordName": "Nama di {field}",
+    "recordValue": "Nilai {name}",
+    "recordNewName": "Nama baru di {field}"
+  },
+  "bomTable": {
+    "quantity": "Quantity",
+    "partNumber": "Part",
+    "partNumberTitle": "The part number, else the manufacturer part number (MPN)",
+    "name": "Name",
+    "qty": "Qty",
+    "supplier": "Supplier",
+    "unit": "Unit",
+    "unitTitle": "The unit price the roll-up chose at a quantity of {quantity}",
+    "extended": "Ext.",
+    "extendedTitle": "What the line adds to one product: its order at the chosen quantity, over that quantity",
+    "made": "made",
+    "noPrice": "No price",
+    "rodNoMaterial": "No material stated",
+    "rodLength": "{length} mm",
+    "rodStrands": "{strands, plural, one {# strand} other {# strands}}",
+    "rodFrom": "Start held on {on} ({kind})",
+    "rodTo": "End held on {on} ({kind})",
+    "lines": "{lines, plural, one {# line} other {# lines}}, {parts, plural, one {# part} other {# parts}}",
+    "extendedTotal": "Lines at {quantity}: {total} per product",
+    "rollupTotal": "Roll-up total with process, assembly and inspection: {total}",
+    "unpriced": "{count, plural, one {# line has no price} other {# lines have no price}}",
+    "pending": "{count, plural, one {# design an item names is} other {# designs items name are}} priced by commandagi check",
+    "short": "Short",
+    "shortTitle": "Units the offers do not cover at a quantity of {quantity}",
+    "shortOf": "{short} of {need} not covered",
+    "needOf": "The order for {quantity} makes {need}: {use} used, the rest spares, attrition or a panel's",
+    "qtyAndNeed": "{qty} ({need})",
+    "through": "{offer} through {via}",
+    "shortLines": "{count, plural, one {# line is short} other {# lines are short}} at {quantity}",
+    "shortLine": "{part}: {covered} of {need} covered, {short} short.",
+    "shortNext": "Next: {offers}.",
+    "shortNoOffer": "No other offer fills it.",
+    "indication": "an indication, not a price",
+    "notApproved": "Not approved",
+    "useOf": "{use} × {quantity} = {total}",
+    "buys": "{offer}: buy {ordered} × {pack}",
+    "buysCount": "{offer}: buy {ordered}"
+  }
+}

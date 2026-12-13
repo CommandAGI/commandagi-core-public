@@ -1,0 +1,56 @@
+--- a/source/SMLib/src/SmMemBlockMgr.cpp
++++ b/source/SMLib/src/SmMemBlockMgr.cpp
+@@ -1,5 +1,17 @@
+ // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ // SPDX-License-Identifier: Apache-2.0
++//
++// CommandAGI fork of SMLib — provenance
++//   upstream:  NVIDIA-Omniverse/usd-brep 3fd5b95, source/SMLib/src/SmMemBlockMgr.cpp
++//   licence:   Apache-2.0 (NVIDIA's notice above kept; this file was modified, section 4(b))
++//   change:    SmArenaMemBlockMgr::Allocate and ::Reserve round the next offset in a block up to
++//              alignof(std::max_align_t) before handing it out (blocks come from calloc, which is aligned
++//              at least that far for every type the arena holds). Every change is marked "CommandAGI fork".
++//   why:       the arena packed objects of different sizes back to back, so an SmPolyEdge, SmPolyLoop or
++//              SmPolyFace could start at an address aligned to 4 where its type needs 8: undefined
++//              behaviour, 196 UBSan reports over the conformance suite (docs/geometry-conformance.md)
++//   agent run: 2026-10-15, geometry-kernel worktree agent-a04b22142b6bb24a3
++//   fixtures:  geometry conformance: every fixture under the sanitizer build (smlib-fork-asan), determinism family
+ 
+ /**********************************************************************//**
+ * FILE NAME --- SmMemBlockMgr.cpp
+@@ -9,6 +21,7 @@
+ #include "StdAfx.h"
+ 
+ #include <SmMemBlockMgr.h>
++#include <cstddef> // CommandAGI fork: std::max_align_t
+ 
+ SmArenaMemBlockMgr::SmArenaMemBlockMgr()
+ {
+@@ -55,10 +68,18 @@
+   }
+ }
+ 
++// CommandAGI fork: the offset of the next object, rounded up so that every type the arena holds is aligned
++static std::size_t SmForkAlignedIndex(std::size_t index)
++{
++  const std::size_t a = alignof(std::max_align_t);
++  return (index + a - 1) / a * a;
++}
++
+ void* SmArenaMemBlockMgr::Allocate(std::size_t bytes)
+ {
+   Reserve(bytes);
+ 
++  m_nextIndexInBlock = SmForkAlignedIndex(m_nextIndexInBlock); // CommandAGI fork
+   void* ret = (void*)&(m_blocks.GetLast()[m_nextIndexInBlock]);
+   m_nextIndexInBlock += bytes;
+   return ret;
+@@ -68,7 +89,7 @@
+ {
+   SM_ASSERT(m_initialBlockSize > 0); // Error: Initialize() has not been called
+ 
+-  if (m_nextIndexInBlock + bytes > m_lastBlockSize)
++  if (SmForkAlignedIndex(m_nextIndexInBlock) + bytes > m_lastBlockSize) // CommandAGI fork: was m_nextIndexInBlock + bytes
+   {
+     m_lastBlockSize = NewBlockSize(bytes);
+     m_blocks.Add((char*) smos_Calloc(m_lastBlockSize, 1));

@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "CommandAGI"
+  },
+  "extDescription": {
+    "message": "Jadikan peramban ini mesin tersendiri di CommandAGI: agen mengendalikan tab Anda, dan robot berkabel mendapat port yang tetap aktif."
+  },
+  "pageLang": {
+    "message": "id"
+  },
+  "pageDir": {
+    "message": "ltr"
+  },
+  "actionTitle": {
+    "message": "CommandAGI"
+  },
+  "popupLede": {
+    "message": "Peramban ini, sebagai mesin di armada Anda."
+  },
+  "popupLinkPlaceholder": {
+    "message": "Tempel tautan koneksi"
+  },
+  "popupPair": {
+    "message": "Pasangkan peramban ini"
+  },
+  "popupPin": {
+    "message": "Sematkan tab ini"
+  },
+  "popupUnpin": {
+    "message": "Lepas sematan tab ini"
+  },
+  "popupRobot": {
+    "message": "Hubungkan robot"
+  },
+  "popupUnpair": {
+    "message": "Putuskan pasangan"
+  },
+  "statusRole": {
+    "message": "Peran"
+  },
+  "statusRoleDefer": {
+    "message": "Tab untuk aplikasi desktop"
+  },
+  "statusRoleRegister": {
+    "message": "Peramban ini adalah mesin"
+  },
+  "statusRoleChecking": {
+    "message": "Memeriksa…"
+  },
+  "statusWhy": {
+    "message": "Alasan"
+  },
+  "statusPaired": {
+    "message": "Dipasangkan"
+  },
+  "statusPairedYes": {
+    "message": "ya"
+  },
+  "statusPairedNot": {
+    "message": "belum — masuk, atau tempel tautan sambungan"
+  },
+  "statusStatus": {
+    "message": "Status"
+  },
+  "statusScreen": {
+    "message": "Layar"
+  },
+  "statusScreenNone": {
+    "message": "tidak ada tab yang dapat dikendalikan (halaman chrome:// tidak dapat di-debug)"
+  },
+  "statusUntitled": {
+    "message": "(tanpa judul)"
+  },
+  "statusScreenPinned": {
+    "message": "$1 · disematkan"
+  },
+  "statusLastError": {
+    "message": "Galat terakhir"
+  },
+  "panelNoAnswer": {
+    "message": "proses latar belakang ekstensi tidak menjawab"
+  },
+  "roleNoDesktop": {
+    "message": "Tidak ada aplikasi desktop CommandAGI di komputer ini — peramban ini adalah mesin tersendiri."
+  },
+  "roleNotRunning": {
+    "message": "Aplikasi desktop CommandAGI terpasang tetapi tidak berjalan ($1) — peramban ini adalah mesin tersendiri."
+  },
+  "roleBridgeClosed": {
+    "message": "Jembatan ke aplikasi desktop tertutup — peramban ini adalah mesin tersendiri."
+  },
+  "roleBridgeClosedBecause": {
+    "message": "Jembatan ke aplikasi desktop tertutup ($1) — peramban ini adalah mesin tersendiri."
+  },
+  "roleDefer": {
+    "message": "Terhubung ke aplikasi desktop CommandAGI — aplikasi itu mengelola komputer ini, dan ekstensi ini memberinya tab."
+  },
+  "robotTitle": {
+    "message": "CommandAGI — robot"
+  },
+  "robotHeading": {
+    "message": "Robot berkabel"
+  },
+  "robotLede": {
+    "message": "Biarkan jendela ini terbuka selama lengan robot aktif — port serial memerlukan halaman, dan inilah halamannya."
+  },
+  "robotNotConnected": {
+    "message": "tidak terhubung"
+  },
+  "robotLinkPlaceholder": {
+    "message": "Tempel tautan koneksi robot"
+  },
+  "robotStart": {
+    "message": "Hubungkan lengan robot"
+  },
+  "robotStop": {
+    "message": "Hentikan dan putuskan daya"
+  },
+  "robotNoWebSerial": {
+    "message": "peramban ini tidak memiliki WebSerial (hanya Chromium)"
+  },
+  "robotReconnecting": {
+    "message": "menghubungkan ulang ke lengan robot yang sudah dapat diakses ekstensi ini…"
+  },
+  "robotPickPort": {
+    "message": "pilih port USB lengan robot…"
+  },
+  "robotStopped": {
+    "message": "berhenti — daya lengan robot diputus"
+  },
+  "optionsTitle": {
+    "message": "CommandAGI — apa yang dapat dan tidak dapat dilakukan ekstensi ini"
+  },
+  "optionsHeading": {
+    "message": "Apa yang dapat dan tidak dapat dilakukan ekstensi ini"
+  },
+  "optionsLede": {
+    "message": "Masuk dan pemasangan ada di popup bilah alat. Halaman ini ada karena mesin yang akan mengklik atas nama Anda wajib menjelaskan jangkauannya dengan jelas, dan setiap izin yang dimintanya harus dapat diperiksa terhadap sesuatu yang benar-benar dilakukannya."
+  },
+  "optionsReach": {
+    "message": "Jangkauan"
+  },
+  "optionsTabs": {
+    "message": "Tab Anda"
+  },
+  "optionsTabsBody": {
+    "message": "Ya, sepenuhnya. Klik dan ketikan dikirim melalui protokol DevTools, sehingga halaman menerimanya sebagai masukan pengguna sungguhan, bukan masukan sintetis yang diabaikan banyak situs. Chrome menampilkan spanduk di setiap tab yang dikendalikan; menutupnya langsung menghentikan mesin menjangkau tab itu."
+  },
+  "optionsScreen": {
+    "message": "Layar Anda"
+  },
+  "optionsScreenBody": {
+    "message": "Setiap tab browser ini, untuk agen yang Anda beri izin: agen dapat menampilkannya, melihat tab yang sedang Anda lihat, dan mengamati tab mana pun. Tidak pernah desktop, aplikasi lain, atau jendela di luar browser."
+  },
+  "optionsRobot": {
+    "message": "Robot berkabel"
+  },
+  "optionsRobotBody": {
+    "message": "Ya, melalui serial USB, dari jendela robot. Anda memilih port sekali; setelah itu izinnya dipegang ekstensi, jadi tidak ditanyakan lagi."
+  },
+  "optionsComputer": {
+    "message": "Komputer Anda"
+  },
+  "optionsComputerNo": {
+    "message": "Tidak."
+  },
+  "optionsComputerBody": {
+    "message": "Tidak ada ekstensi peramban yang dapat menyuntikkan masukan ke sistem operasi, dan ekstensi ini tidak berpura-pura bisa: ia tidak menyatakan sistem berkas, shell, atau masukan desktop, sehingga agen yang merencanakan dengannya melihat batas itu sejak awal, bukan menemukannya belakangan. Jika Anda ingin seluruh komputer ada di platform, pasang aplikasi desktop — dan jika sudah terpasang, ekstensi ini tidak mendaftarkan apa pun dan hanya memberikan tab kepadanya."
+  },
+  "optionsPermissions": {
+    "message": "Izin, dan apa yang memakainya"
+  },
+  "optionsDebuggerBody": {
+    "message": "Peristiwa mouse dan papan ketik tepercaya, tangkapan layar tab, dan membaca halaman sebagai teks. Satu jalur untuk ketiganya; karena itulah masukan berfungsi di situs yang menolak klik lewat skrip."
+  },
+  "optionsTabsPermBody": {
+    "message": "Judul dan alamat tab, agar mesin dapat mencantumkannya dan Anda dapat menyematkan salah satunya."
+  },
+  "optionsNativeBody": {
+    "message": "Mendeteksi aplikasi desktop CommandAGI, agar ekstensi ini mengalah kepadanya alih-alih menambahkan mesin ganda ke armada Anda."
+  },
+  "optionsStorageBody": {
+    "message": "Pemasangan dan tab yang Anda sematkan. Chrome mematikan ekstensi yang menganggur dalam hitungan detik, jadi tanpa ini Anda harus memasangkan ulang setiap kali."
+  },
+  "optionsSiteAccess": {
+    "message": "Akses situs"
+  },
+  "optionsSiteNone": {
+    "message": "Hanya CommandAGI."
+  },
+  "optionsSiteBody": {
+    "message": "Ekstensi ini tidak membaca atau mengubah data di situs mana pun dan tidak menyisipkan skrip ke halaman. Ekstensi menjangkau API CommandAGI untuk menaruh browser ini di akun Anda, serta 127.0.0.1 dan localhost untuk berpasangan dengan aplikasi CommandAGI di komputer ini."
+  },
+  "pairNothing": {
+    "message": "tidak ada yang ditempel"
+  },
+  "pairNoFragment": {
+    "message": "tautan itu tidak punya kredensial setelah '#'"
+  },
+  "pairNoHost": {
+    "message": "tautan itu tidak menyebut host (#h=<host>&n=<name>&k=<code>)"
+  },
+  "pairBadCode": {
+    "message": "kode tautan itu hilang atau salah bentuk"
+  },
+  "pairUnreachable": {
+    "message": "tidak ada host CommandAGI yang menjawab di $1: pasangkan dengan host di komputer ini"
+  },
+  "pairRefused": {
+    "message": "$1 menolak pemasangan: $2"
+  },
+  "pairNoCredential": {
+    "message": "$1 menjawab tanpa kredensial perangkat"
+  },
+  "pairDeferring": {
+    "message": "browser ini memberikan tabnya ke aplikasi desktop CommandAGI, jadi tidak dipasangkan sebagai mesin sendiri"
+  },
+  "hostGreeting": {
+    "message": "Browser ini tersedia di CommandAGI."
+  },
+  "hostSocketError": {
+    "message": "koneksi ke CommandAGI gagal; menyambung ulang"
+  },
+  "hostUnhandled": {
+    "message": "browser ini tidak dapat melakukan '$1'"
+  },
+  "robotNotPaired": {
+    "message": "tempel dulu tautan pemasangan lengan"
+  },
+  "robotPairedWith": {
+    "message": "dipasangkan dengan $1"
+  },
+  "popupSignIn": {
+    "message": "Masuk ke CommandAGI"
+  },
+  "popupOrLink": {
+    "message": "Atau pasangkan dengan aplikasi CommandAGI di komputer ini:"
+  },
+  "statusSignedIn": {
+    "message": "masuk ke $1"
+  },
+  "signInClosed": {
+    "message": "jendela masuk ditutup sebelum Anda menyetujui"
+  },
+  "signInRefused": {
+    "message": "Anda tidak menyetujui CommandAGI untuk Chrome"
+  },
+  "signInFailed": {
+    "message": "gagal masuk ($1)"
+  },
+  "signInStateMismatch": {
+    "message": "jawaban masuk bukan untuk permintaan ini: masuk lagi"
+  },
+  "signInUnreachable": {
+    "message": "CommandAGI tidak menjawab di $1"
+  },
+  "signInEnded": {
+    "message": "sesi masuk browser ini diakhiri (Aplikasi terhubung): masuk lagi"
+  },
+  "signOutFailed": {
+    "message": "keluar di sini, tetapi sesi masuk tidak dapat diakhiri ($1): hapus CommandAGI untuk Chrome di Aplikasi terhubung"
+  },
+  "optionsAccount": {
+    "message": "Akun"
+  },
+  "optionsAccountBody": {
+    "message": "Tujuan masuk. Biarkan commandagi.com kecuali Anda mengerjakan CommandAGI sendiri."
+  },
+  "optionsPlatformProduction": {
+    "message": "commandagi.com"
+  },
+  "optionsPlatformDev": {
+    "message": "dev.commandagi.com"
+  },
+  "optionsPlatformLocal": {
+    "message": "komputer ini (localhost)"
+  },
+  "optionsIdentityBody": {
+    "message": "Masuk: jendela Chrome tempat Anda masuk ke CommandAGI dan menyetujui browser ini. Ekstensi hanya menyimpan apa yang memperbarui sambungan browser ini, tidak ada lagi dari akun Anda."
+  }
+}

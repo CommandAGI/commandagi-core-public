@@ -1,0 +1,39 @@
+{
+  "name": "@commandagi/app-docs",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "CommandAGI Doc editor — the isomorphic rich-text document core (a page, `.page.tsx` in code): document model + render-model export core (HTML→PDF/DOCX). Pure TS, shared by the web editor and the headless docs-eval service.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./document": "./src/document.ts",
+    "./render-model": "./src/render-model.ts",
+    "./ui": "./src/ui/DocEditor.tsx",
+    "./app": "./src/app.ts",
+    "./tools": "./src/tools.ts",
+    "./operations": "./src/operations.ts",
+    "./code-source": "./src/code-source.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test $(find . -path ./node_modules -prune -o -path ./eval -prune -o -name \"*.test.ts\" -print)"
+  },
+  "dependencies": {
+    "nanoid": "^5.1.11",
+    "@commandagi/document": "workspace:*",
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/app-pdf": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "fflate": "^0.8.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "typescript": "^5.7.0"
+  }
+}

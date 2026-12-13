@@ -1,0 +1,48 @@
+{
+  "name": "@commandagi/fab",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "The fabrication engines, with no UI: machining (`./cam/*`: the machining setup a `.cam.tsx` declares, feeds and speeds, holding tabs, adaptive clearing, 2D milling jobs), slicing (`./slice/*`: the slicing setup a `.slice.tsx` declares, slicer parameters, the G-code reader, print estimates, the job recorder) and nesting (`./nest/*`: the nest document, the raster nester, SVG import, sheet G-code/SVG, laser materials and beam settings). The 3D app's CAM and slicing modes and the vector 2D app's nesting mode are their UI (docs/wave-g.md, owner decision 2); the api worker runs the same validators.",
+  "exports": {
+    "./cam/adaptive": "./src/cam/adaptive.ts",
+    "./cam/cam-params": "./src/cam/cam-params.ts",
+    "./cam/doc": "./src/cam/doc.ts",
+    "./cam/feeds": "./src/cam/feeds.ts",
+    "./cam/job": "./src/cam/job.ts",
+    "./cam/local": "./src/cam/local.ts",
+    "./cam/part-time": "./src/cam/part-time.ts",
+    "./cam/tabs": "./src/cam/tabs.ts",
+    "./cam/tools": "./src/cam/tools.ts",
+    "./cam/work-offset": "./src/cam/work-offset.ts",
+    "./slice/doc": "./src/slice/doc.ts",
+    "./slice/estimate": "./src/slice/estimate.ts",
+    "./slice/gcode": "./src/slice/gcode.ts",
+    "./slice/job-run": "./src/slice/job-run.ts",
+    "./slice/slice-params": "./src/slice/slice-params.ts",
+    "./slice/tools": "./src/slice/tools.ts",
+    "./nest/doc": "./src/nest/doc.ts",
+    "./nest/emit": "./src/nest/emit.ts",
+    "./nest/image": "./src/nest/image.ts",
+    "./nest/materials": "./src/nest/materials.ts",
+    "./nest/nest": "./src/nest/nest.ts",
+    "./nest/params": "./src/nest/params.ts",
+    "./nest/raster": "./src/nest/raster.ts",
+    "./nest/svg": "./src/nest/svg.ts",
+    "./nest/tools": "./src/nest/tools.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test $(find src -name \"*.test.ts\" -print)",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@commandagi/2d-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

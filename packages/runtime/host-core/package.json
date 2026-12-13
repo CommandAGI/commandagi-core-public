@@ -1,0 +1,36 @@
+{
+  "name": "@commandagi/host-core",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Shared host runtime for CommandAGI: register a world session, stream its frames, and execute remote control over the AgentSession WebSocket. Pure TS, zero native deps — reused by the Node host, the Electron desktop app, and the Expo mobile app.",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "react-native": "./dist/index.js",
+      "default": "./src/index.ts"
+    },
+    "./protocol": "./src/protocol.ts",
+    "./control-url": "./src/control-url.mjs",
+    "./sim-controls": "./src/sim-controls.mjs",
+    "./clock": "./src/clock.ts",
+    "./adapters": "./src/adapters.ts",
+    "./testkit": "./src/testkit.ts",
+    "./webserial": "./src/webserial/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@commandagi/primitives": "workspace:*",
+    "@commandagi/time": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

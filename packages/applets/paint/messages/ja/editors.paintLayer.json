@@ -1,0 +1,116 @@
+{
+  "hints": {
+    "pointText": "1行の文字",
+    "boxText": "テキストボックス",
+    "commit": "確定するには",
+    "maskPaint": "マスクを塗るには：黒で隠し、白で表示"
+  },
+  "keys": {
+    "escape": "Esc",
+    "modEnter": "Ctrl+Enter"
+  },
+  "placeholder": "Lorem Ipsum",
+  "typeLayer": "文字",
+  "character": "文字",
+  "font": "フォント",
+  "style": "スタイル",
+  "weight": {
+    "400": "標準",
+    "700": "太字"
+  },
+  "size": "サイズ",
+  "color": "色",
+  "align": "配置",
+  "alignLeft": "左",
+  "alignCenter": "中央",
+  "alignRight": "右",
+  "box": "ボックス",
+  "commitType": "確定の種類",
+  "layerStyle": "レイヤースタイル",
+  "addStyle": "レイヤースタイルを追加",
+  "styles": {
+    "dropShadow": "ドロップシャドウ",
+    "innerShadow": "内側のシャドウ",
+    "outerGlow": "外側のグロー",
+    "innerGlow": "内側のグロー",
+    "bevelEmboss": "ベベルとエンボス",
+    "satin": "サテン",
+    "stroke": "境界線",
+    "colorOverlay": "カラーオーバーレイ",
+    "gradientOverlay": "グラデーションオーバーレイ",
+    "patternOverlay": "パターンオーバーレイ"
+  },
+  "removeStyle": "{name} を削除",
+  "opacity": "不透明度",
+  "angle": "角度",
+  "distance": "距離",
+  "spread": "広がり",
+  "choke": "チョーク",
+  "styleSize": "サイズ",
+  "position": "位置",
+  "positions": {
+    "outside": "外側",
+    "inside": "内側",
+    "center": "中央"
+  },
+  "from": "開始",
+  "to": "終了",
+  "blend": "描画モード",
+  "gradientAlign": "整列",
+  "alignCanvas": "キャンバス",
+  "alignWithLayer": "レイヤー",
+  "mask": "レイヤーマスク",
+  "maskTitle": "{layer}、レイヤーマスク",
+  "addMask": "レイヤーマスクを追加",
+  "invertMask": "反転",
+  "disableMask": "オフにする",
+  "enableMask": "オンにする",
+  "applyMask": "適用",
+  "deleteMask": "マスクを削除",
+  "applyFailed": "マスクを適用できませんでした：{message}",
+  "channels": "チャンネル",
+  "channel": {
+    "rgb": "RGB",
+    "r": "赤",
+    "g": "緑",
+    "b": "青",
+    "a": "アルファ"
+  },
+  "showChannel": "{name} を表示",
+  "hideChannel": "{name} を非表示",
+  "tracking": "トラッキング",
+  "leading": "行送り",
+  "pattern": "パターン",
+  "patterns": {
+    "checks": "チェッカー",
+    "stripes": "ストライプ",
+    "dots": "ドット",
+    "grid": "グリッド"
+  },
+  "source": "ソース",
+  "sources": {
+    "edge": "エッジ",
+    "center": "中央"
+  },
+  "bevelStyle": "スタイル",
+  "bevelStyles": {
+    "inner": "ベベル（内側）",
+    "outer": "ベベル（外側）",
+    "emboss": "エンボス"
+  },
+  "depth": "深さ",
+  "direction": "方向",
+  "directions": {
+    "up": "上",
+    "down": "下"
+  },
+  "soften": "ぼかし",
+  "altitude": "高度",
+  "highlight": "ハイライト",
+  "shadow": "シャドウ",
+  "invert": "反転",
+  "on": "オン",
+  "off": "オフ",
+  "highlightBlend": "ハイライトの描画モード",
+  "shadowBlend": "シャドウの描画モード"
+}

@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "CommandAGI"
+  },
+  "extDescription": {
+    "message": "このブラウザを独立したマシンとして CommandAGI に接続します。エージェントがタブを操作し、有線ロボットはタブより長く続くポートを使えます。"
+  },
+  "pageLang": {
+    "message": "ja"
+  },
+  "pageDir": {
+    "message": "ltr"
+  },
+  "actionTitle": {
+    "message": "CommandAGI"
+  },
+  "popupLede": {
+    "message": "このブラウザを、あなたのフリートの 1 台のマシンとして。"
+  },
+  "popupLinkPlaceholder": {
+    "message": "接続リンクを貼り付け"
+  },
+  "popupPair": {
+    "message": "このブラウザをペアリング"
+  },
+  "popupPin": {
+    "message": "このタブを固定"
+  },
+  "popupUnpin": {
+    "message": "このタブの固定を解除"
+  },
+  "popupRobot": {
+    "message": "ロボットを接続"
+  },
+  "popupUnpair": {
+    "message": "ペアリングを解除"
+  },
+  "statusRole": {
+    "message": "役割"
+  },
+  "statusRoleDefer": {
+    "message": "デスクトップアプリ用のタブ"
+  },
+  "statusRoleRegister": {
+    "message": "このブラウザはマシンです"
+  },
+  "statusRoleChecking": {
+    "message": "確認中…"
+  },
+  "statusWhy": {
+    "message": "理由"
+  },
+  "statusPaired": {
+    "message": "ペアリング"
+  },
+  "statusPairedYes": {
+    "message": "はい"
+  },
+  "statusPairedNot": {
+    "message": "まだです — サインインするか、接続リンクを貼り付けてください"
+  },
+  "statusStatus": {
+    "message": "状態"
+  },
+  "statusScreen": {
+    "message": "画面"
+  },
+  "statusScreenNone": {
+    "message": "操作できるタブがありません（chrome:// のページはデバッグできません）"
+  },
+  "statusUntitled": {
+    "message": "（無題）"
+  },
+  "statusScreenPinned": {
+    "message": "$1 · 固定済み"
+  },
+  "statusLastError": {
+    "message": "直近のエラー"
+  },
+  "panelNoAnswer": {
+    "message": "拡張機能のバックグラウンド処理が応答しませんでした"
+  },
+  "roleNoDesktop": {
+    "message": "このコンピュータに CommandAGI デスクトップアプリはありません — このブラウザが独立したマシンです。"
+  },
+  "roleNotRunning": {
+    "message": "CommandAGI デスクトップアプリはインストールされていますが、実行されていません（$1）— このブラウザが独立したマシンです。"
+  },
+  "roleBridgeClosed": {
+    "message": "デスクトップアプリとの接続が閉じました — このブラウザが独立したマシンです。"
+  },
+  "roleBridgeClosedBecause": {
+    "message": "デスクトップアプリとの接続が閉じました（$1）— このブラウザが独立したマシンです。"
+  },
+  "roleDefer": {
+    "message": "CommandAGI デスクトップアプリに接続しました — このコンピュータはアプリが管理し、この拡張機能はタブをアプリに渡します。"
+  },
+  "robotTitle": {
+    "message": "CommandAGI — ロボット"
+  },
+  "robotHeading": {
+    "message": "有線ロボット"
+  },
+  "robotLede": {
+    "message": "アームが動作している間はこのウィンドウを開いたままにしてください — シリアルポートにはページが必要で、それがこのページです。"
+  },
+  "robotNotConnected": {
+    "message": "未接続"
+  },
+  "robotLinkPlaceholder": {
+    "message": "ロボットの接続リンクを貼り付け"
+  },
+  "robotStart": {
+    "message": "アームを接続"
+  },
+  "robotStop": {
+    "message": "停止して電源を切る"
+  },
+  "robotNoWebSerial": {
+    "message": "このブラウザには WebSerial がありません（Chromium のみ）"
+  },
+  "robotReconnecting": {
+    "message": "この拡張機能がすでにアクセスできるアームに再接続しています…"
+  },
+  "robotPickPort": {
+    "message": "アームの USB ポートを選んでください…"
+  },
+  "robotStopped": {
+    "message": "停止しました — アームの電源は切れています"
+  },
+  "optionsTitle": {
+    "message": "CommandAGI — この拡張機能にできること・できないこと"
+  },
+  "optionsHeading": {
+    "message": "この拡張機能にできること・できないこと"
+  },
+  "optionsLede": {
+    "message": "サインインとペアリングはツールバーのポップアップにあります。あなたの代わりにクリックするマシンは、その届く範囲をはっきり示すべきであり、求める権限はすべて実際の動作と照らし合わせて確認できるべきだからです。"
+  },
+  "optionsReach": {
+    "message": "届く範囲"
+  },
+  "optionsTabs": {
+    "message": "あなたのタブ"
+  },
+  "optionsTabsBody": {
+    "message": "はい、すべて操作できます。クリックとキー入力は DevTools プロトコルで届けられるため、ページは多くのサイトが無視する合成入力ではなく、実際のユーザー入力として受け取ります。操作中のタブには Chrome がバナーを表示し、それを閉じるとマシンはすぐにそのタブに届かなくなります。"
+  },
+  "optionsScreen": {
+    "message": "あなたの画面"
+  },
+  "optionsScreenBody": {
+    "message": "権限を与えたエージェントには、このブラウザーのすべてのタブ。一覧し、あなたがいま見ているタブを知り、どのタブでも表示できます。デスクトップ、他のアプリケーション、ブラウザー外のウィンドウには決して届きません。"
+  },
+  "optionsRobot": {
+    "message": "有線ロボット"
+  },
+  "optionsRobotBody": {
+    "message": "はい、ロボットのウィンドウから USB シリアルで接続します。ポートを選ぶのは一度だけで、その後は拡張機能が権限を保持するため、再び尋ねることはありません。"
+  },
+  "optionsComputer": {
+    "message": "あなたのコンピュータ"
+  },
+  "optionsComputerNo": {
+    "message": "いいえ。"
+  },
+  "optionsComputerBody": {
+    "message": "どのブラウザ拡張機能もオペレーティングシステムに入力を送ることはできず、この拡張機能もそう装いません。ファイルシステム、shell、デスクトップ入力を一切宣言しないので、これを前提に計画するエージェントは限界を後から知るのではなく、最初から見ることができます。コンピュータ全体をプラットフォームに載せたい場合はデスクトップアプリをインストールしてください。すでにインストール済みなら、この拡張機能は何も登録せず、タブをアプリに渡すだけです。"
+  },
+  "optionsPermissions": {
+    "message": "権限と、それを使う機能"
+  },
+  "optionsDebuggerBody": {
+    "message": "信頼されたマウスとキーのイベント、タブのスクリーンショット、ページのテキスト読み取り。3 つとも同じ経路を使います。スクリプトによるクリックを拒否するサイトでも入力が通るのはそのためです。"
+  },
+  "optionsTabsPermBody": {
+    "message": "タブのタイトルとアドレス。マシンが一覧にでき、あなたが 1 つを固定できるようにするためです。"
+  },
+  "optionsNativeBody": {
+    "message": "CommandAGI デスクトップアプリを検出し、フリートに重複したマシンを加えずに、この拡張機能がアプリに任せるためです。"
+  },
+  "optionsStorageBody": {
+    "message": "ペアリングと固定したタブ。Chrome は待機中の拡張機能を数秒で停止するため、これがないと毎回ペアリングし直すことになります。"
+  },
+  "optionsSiteAccess": {
+    "message": "サイトへのアクセス"
+  },
+  "optionsSiteNone": {
+    "message": "CommandAGI のみ。"
+  },
+  "optionsSiteBody": {
+    "message": "この拡張機能はどのサイトのデータも読み取り・変更せず、ページにスクリプトを挿入しません。このブラウザーをアカウントに追加するために CommandAGI の API に、このコンピューターの CommandAGI アプリとペアリングするために 127.0.0.1 と localhost に接続します。"
+  },
+  "pairNothing": {
+    "message": "何も貼り付けられていません"
+  },
+  "pairNoFragment": {
+    "message": "このリンクには '#' の後に認証情報がありません"
+  },
+  "pairNoHost": {
+    "message": "このリンクはホストを示していません (#h=<host>&n=<name>&k=<code>)"
+  },
+  "pairBadCode": {
+    "message": "このリンクのコードがないか、形式が正しくありません"
+  },
+  "pairUnreachable": {
+    "message": "$1 で応答した CommandAGI ホストはありません。このコンピューターのホストとペアリングしてください"
+  },
+  "pairRefused": {
+    "message": "$1 がペアリングを拒否しました: $2"
+  },
+  "pairNoCredential": {
+    "message": "$1 はデバイス認証情報なしで応答しました"
+  },
+  "pairDeferring": {
+    "message": "このブラウザーはタブを CommandAGI デスクトップアプリに渡しているため、独立したマシンとしてはペアリングしません"
+  },
+  "hostGreeting": {
+    "message": "このブラウザーは CommandAGI で利用できます。"
+  },
+  "hostSocketError": {
+    "message": "CommandAGI への接続に失敗しました。再接続しています"
+  },
+  "hostUnhandled": {
+    "message": "このブラウザーは '$1' を実行できません"
+  },
+  "robotNotPaired": {
+    "message": "先にアームのペアリングリンクを貼り付けてください"
+  },
+  "robotPairedWith": {
+    "message": "$1 とペアリング済み"
+  },
+  "popupSignIn": {
+    "message": "CommandAGI にサインイン"
+  },
+  "popupOrLink": {
+    "message": "または、このコンピューターの CommandAGI アプリとペアリング:"
+  },
+  "statusSignedIn": {
+    "message": "$1 にサインイン済み"
+  },
+  "signInClosed": {
+    "message": "承認する前にサインインのウィンドウが閉じられました"
+  },
+  "signInRefused": {
+    "message": "CommandAGI for Chrome を承認しませんでした"
+  },
+  "signInFailed": {
+    "message": "サインインに失敗しました ($1)"
+  },
+  "signInStateMismatch": {
+    "message": "サインインの応答がこのリクエストのものではありません。もう一度サインインしてください"
+  },
+  "signInUnreachable": {
+    "message": "$1 で CommandAGI が応答しませんでした"
+  },
+  "signInEnded": {
+    "message": "このブラウザーのサインインは終了されました (接続済みアプリ)。もう一度サインインしてください"
+  },
+  "signOutFailed": {
+    "message": "ここではサインアウトしましたが、サインインを終了できませんでした ($1)。接続済みアプリで CommandAGI for Chrome を削除してください"
+  },
+  "optionsAccount": {
+    "message": "アカウント"
+  },
+  "optionsAccountBody": {
+    "message": "サインイン先。CommandAGI 自体の開発でなければ commandagi.com のままにしてください。"
+  },
+  "optionsPlatformProduction": {
+    "message": "commandagi.com"
+  },
+  "optionsPlatformDev": {
+    "message": "dev.commandagi.com"
+  },
+  "optionsPlatformLocal": {
+    "message": "このコンピューター (localhost)"
+  },
+  "optionsIdentityBody": {
+    "message": "サインイン: CommandAGI にサインインしてこのブラウザーを承認する Chrome のウィンドウです。拡張機能が保持するのは、このブラウザーの接続を更新するためのものだけで、アカウントのそれ以外のものは保持しません。"
+  }
+}

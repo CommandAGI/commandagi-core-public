@@ -1,0 +1,24 @@
+/** Types for dynamixel.js (Dynamixel Protocol 2.0 framing; the one implementation, shared with old commandagi's TS). */
+export declare const INST: Readonly<{ PING: number; READ: number; WRITE: number; SYNC_READ: number; SYNC_WRITE: number; STATUS: number }>;
+export declare const ADDR: Readonly<{ TORQUE_ENABLE: number; PROFILE_VELOCITY: number; GOAL_POSITION: number; PRESENT_POSITION: number }>;
+export declare const BROADCAST: number;
+export declare const HEADER: readonly number[];
+export declare const ERRORS: Readonly<Record<number, string>>;
+export declare function crc16(bytes: ArrayLike<number> & Iterable<number>): number;
+export declare function stuff(payload: number[]): number[];
+export declare function unstuff(payload: number[]): number[];
+export declare function packet(id: number, instAndParams: number[]): Uint8Array;
+export declare const le16: (v: number) => number[];
+export declare function le32(v: number): number[];
+export declare const int32: (p: ArrayLike<number>, at?: number) => number;
+export declare const ping: (id: number) => Uint8Array;
+export declare const read: (id: number, addr: number, length: number) => Uint8Array;
+export declare const write: (id: number, addr: number, data: number[]) => Uint8Array;
+export declare const torque: (id: number, on: boolean) => Uint8Array;
+export declare const profileVelocity: (id: number, v: number) => Uint8Array;
+export declare const readPosition: (id: number) => Uint8Array;
+export declare function syncWrite(addr: number, length: number, entries: { id: number; data: number[] }[]): Uint8Array;
+export declare const syncGoals: (goals: { id: number; position: number }[]) => Uint8Array;
+export declare const syncRead: (addr: number, length: number, ids: number[]) => Uint8Array;
+export declare function errorText(err: number): string | null;
+export declare function parseStatus(bytes: Uint8Array): unknown;

@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "CommandAGI";
+"NSCameraUsageDescription" = "当你让这台电脑可用时，CommandAGI 会在工作者模式下传输你的摄像头画面。";
+"NSMicrophoneUsageDescription" = "当你让这台电脑可用时，CommandAGI 会在工作者模式下传输你的麦克风声音。";

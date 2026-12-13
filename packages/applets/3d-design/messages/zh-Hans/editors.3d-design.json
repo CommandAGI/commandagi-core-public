@@ -1,0 +1,3920 @@
+{
+  "viewport": {
+    "dimension": {
+      "length": "尺寸值",
+      "angle": "角度（度）"
+    },
+    "curve": {
+      "point": "{curve} 的第 {index} 个点",
+      "startTangent": "{curve} 的起点切线",
+      "endTangent": "{curve} 的终点切线"
+    }
+  },
+  "domainBar": {
+    "ariaLabel": "领域",
+    "domains": {
+      "solid": {
+        "label": "实体",
+        "hint": "参数化 B-rep 三维"
+      },
+      "mesh": {
+        "label": "网格",
+        "hint": "三角网格（WRL/GLB/OBJ/STL）"
+      },
+      "volume": {
+        "label": "体数据",
+        "hint": "高斯溅射、体素体数据、点云、骨架"
+      },
+      "simulate": {
+        "label": "仿真",
+        "hint": "动力学 — 将设计作为物理仿真运行"
+      },
+      "touch": {
+        "label": "Touch",
+        "hint": "Touch the live world with a finger: press a pin, a part or a socket, drag it, and push pins into sockets. Two fingers turn and zoom the view."
+      }
+    },
+    "makeHuman": {
+      "label": "人体",
+      "hint": "由宏目标变形的 MakeHuman hm08 基础网格——具有关节和 MakeHuman 自带蒙皮权重的真实解剖表面，每次重建都根据参数重新生成。"
+    },
+    "added": "已添加{name}",
+    "place": {
+      "serverless": "On a server",
+      "container": "In a server container",
+      "moving": "Moving to a server",
+      "back": "Moving back to this page",
+      "refused": "Stays here: {reason}",
+      "why": "The simulation runs here: {why}"
+    }
+  },
+  "library": {
+    "unavailable": "此处无法使用资源库。",
+    "notAModel": "{name} 不是此文档可以放置的 3D 模型。",
+    "noModel": "{name} has no 3D model to place: its definition names none.",
+    "notDrawn": "{name} is placed, but nothing of it is drawn: {reason}"
+  },
+  "sculptMode": {
+    "defaultFeatureName": "雕刻"
+  },
+  "app": {
+    "importFile": {
+      "multiSelectError": "请选择一个模型文件及其配套的材质、缓冲区和贴图文件。",
+      "multiPreviewNotice": "顶部导入功能一次只能预览一个模型；将使用你选择的第一个模型。",
+      "readError": "无法读取该文件：{error}"
+    },
+    "save": {
+      "error": "无法保存：{error}"
+    },
+    "simulation": {
+      "launching": "正在启动模拟……",
+      "launchFailed": "启动失败：{error}",
+      "launchGenericFailed": "无法启动模拟。",
+      "defaultTitle": "设计",
+      "commandIgnored": "Command not read ({problem})",
+      "commandRefused": "The simulation refused {verb} at {at} s: {reason}",
+      "routeInside": "{person} cannot do goal {goal} ({do}): the place [{x}, {y}] m is in furniture",
+      "routeNoWay": "{person} cannot do goal {goal} ({do}): no way to [{x}, {y}] m round the furniture"
+    },
+    "rightTabs": {
+      "object": "对象",
+      "studio": "工作室",
+      "checks": "检查",
+      "bom": "BOM",
+      "changes": "变更",
+      "drawing": "图纸"
+    },
+    "leftPanels": {
+      "tree": "树形结构",
+      "library": "库"
+    },
+    "simToolband": {
+      "group": "仿真",
+      "pauseTitle": "暂停模拟",
+      "pause": "暂停",
+      "playTitle": "以物理模拟方式运行该设计",
+      "resume": "继续",
+      "play": "播放",
+      "stepTitle": "前进一步",
+      "step": "单步",
+      "resetTitle": "重置为设计姿态",
+      "reset": "重置"
+    },
+    "header": {
+      "save": "保存",
+      "import": "导入",
+      "export": "导出",
+      "animate": "动画",
+      "importTitle": "导入文件（{formats}）",
+      "exportSelectedTitle": "导出所选零件",
+      "exportSceneTitle": "导出整个工作室",
+      "sketch2d": "2D",
+      "sketch2dTitle": "以 2D 平面显示此草图",
+      "exportSketchTitle": "导出此草图（DXF、SVG、PDF）"
+    },
+    "rebuilding": "正在重建……",
+    "buildingParts": "正在构建 {names}…… {done}/{total}",
+    "lastBuildShown": "Showing the last build; the new one is building…",
+    "draftShown": "Drawn on this page; the exact build is on its way…",
+    "modeBanner": {
+      "sketch": "草图",
+      "sketchConfirm": "完成草图",
+      "sculpt": "雕刻",
+      "sculptConfirm": "确认为网格实体",
+      "paint": "绘制",
+      "paintConfirm": "应用绘制"
+    },
+    "kernelError": "内核加载失败：{error}",
+    "hostCodeFailed": {
+      "title": "{source} did not run",
+      "exited": "{source} exited with {code}",
+      "lastGood": "The body shown is the last good result, not one made with the values shown.",
+      "noResult": "No result was made with these values, and there is no earlier one to show.",
+      "stderr": "The program's error output"
+    },
+    "rebuildFailure": {
+      "title": "实体未重建",
+      "retry": "重试",
+      "retrying": "正在重试……",
+      "dismiss": "关闭"
+    },
+    "kernelRecovery": {
+      "undo": "撤销上一步更改",
+      "reload": "重新加载编辑器"
+    }
+  },
+  "paintMode": {
+    "stickerImage": "贴纸图片",
+    "clearAllPaint": "清除所有绘画",
+    "clear": "清除"
+  },
+  "fabrication": {
+    "title": "制造",
+    "error": {
+      "dismissLabel": "关闭"
+    },
+    "making": {
+      "label": "制作:",
+      "wholeModel": "整个模型",
+      "selectPrompt": "选择一个面或边"
+    },
+    "target": {
+      "selectedFace": "所选面",
+      "edgesCount": "{count, plural, other {# 条边}}"
+    },
+    "operationSelect": {
+      "ariaLabel": "操作"
+    },
+    "profileSelect": {
+      "ariaLabel": "配置文件"
+    },
+    "groups": {
+      "print": "打印",
+      "drill": "钻孔",
+      "mill": "铣削",
+      "cut": "切割"
+    },
+    "produceButton": {
+      "running": "{verb}…",
+      "cutSelection": "{verb} {target}",
+      "selectFaceToCut": "选择要切割的面",
+      "produceBody": "{verb}所选实体",
+      "produceWhole": "{verb}整个模型"
+    },
+    "hints": {
+      "selectFace": "在视口中选择一个平面（或相连的边）进行切割。",
+      "needsGeometry": "请先建模出一个实体——制造需要几何体。",
+      "camServer": "减材操作在 CAM 服务器（FreeCAD Path）上运行——设置 CAM_URL 以启用。",
+      "planarNote": "描出所选面（或边）的轮廓——在浏览器中生成，无需服务器。"
+    },
+    "errors": {
+      "saveLinkFailed": "无法保存链接。",
+      "listFilesFailed": "无法列出你的 Drive 文件。",
+      "modelNotReady": "模型尚未就绪。",
+      "noProfileParams": "该切割配置文件没有参数。",
+      "no2dProfile": "无法提取 2D 轮廓——请选择单个平面，或能构成路径的边。",
+      "cutSaveFailed": "已生成切割文件，但无法保存。",
+      "cutFailedFallback": "切割失败。",
+      "nothingToMake": "没有可制造的内容——模型还没有实体。",
+      "noMesh": "所选实体没有网格——请选择一个实体，或取消选择以使用整个模型。",
+      "stepExportFailed": "无法将几何体导出为 STEP。",
+      "notConfigured": "{label} 需要在尚未配置的服务器实例上运行（请设置 {envVar}）。",
+      "verbFailedFallback": "{verb} 失败。",
+      "gcodeSaveFailed": "{verb} 已完成，但无法保存 G-code 文件。"
+    },
+    "outputs": {
+      "header": "输出",
+      "attachButton": "附加",
+      "empty": "还没有制造输出。对该零件进行切片，或附加一个已有的 .gcode / 网格 / .cam.tsx 文件。",
+      "openTitle": "打开输出",
+      "profileSuffix": "· {value}",
+      "scopeModel": "模型",
+      "scopeBoundTitle": "已绑定到实体",
+      "scopeWholeTitle": "整个模型",
+      "detachLabel": "取消链接",
+      "defaultBodyName": "实体"
+    },
+    "attachPicker": {
+      "linkTo": "链接到 {target}",
+      "theModel": "模型",
+      "closeLabel": "关闭",
+      "empty": "你的 Drive 中还没有 .gcode / 网格 / .cam.tsx 文件。"
+    }
+  },
+  "toolbar": {
+    "groups": {
+      "new": "新建",
+      "create": "创建",
+      "modify": "修改",
+      "features": "特征",
+      "primitives": "基本体",
+      "convert": "转换",
+      "pattern": "阵列",
+      "sheetMetal": "Sheet metal",
+      "weldment": "Weldments",
+      "surface": "Surface"
+    },
+    "sketch": {
+      "button": "草图",
+      "title": "草图——然后选择一个基准面或要绘制的表面"
+    },
+    "generate": {
+      "trigger": "生成",
+      "title": "使用 AI 模型生成 3D 内容",
+      "tasks": {
+        "imageToSplat": "图像 → 高斯溅射",
+        "meshToSplat": "模型 → 高斯溅射",
+        "imageTo3d": "图像 → 3D 模型",
+        "textTo3d": "文本 → 3D 模型"
+      }
+    },
+    "modify": {
+      "mateFlush": "贴合共面",
+      "mateFlushTitle": "贴合：将第二个所选面所在的实体移动至与第一个面共面对齐（平行面）"
+    },
+    "convert": {
+      "trigger": "转换",
+      "titleReady": "将所选内容转换为其他表示形式",
+      "toMesh": "转为网格",
+      "toPoints": "转为点云",
+      "toSplat": "转为高斯溅射",
+      "titlePick": "Convert a body, a mesh, a point cloud or a splat to another representation: choose one, then pick the body"
+    },
+    "fields": {
+      "planeFront": "前视（XZ）",
+      "planeTop": "俯视（XY）",
+      "planeRight": "右视（YZ）"
+    },
+    "wire": {
+      "label": "导线",
+      "title": "在两个端口之间布一根导线：先点起点，再点终点"
+    }
+  },
+  "propertiesPanel": {
+    "sectionTitle": "已选中",
+    "emptyHint": "选择一个特征以编辑其参数。",
+    "export": {
+      "drawingTitle": "{name} 的工程图",
+      "drawingTitleGeneric": "所选内容的工程图",
+      "drawingButton": "创建工程图",
+      "exportTitle": "导出 {name}",
+      "exportTitleGeneric": "导出所选内容",
+      "exportButton": "导出对象",
+      "defaultSelectionName": "所选实体"
+    },
+    "sketchInfo": {
+      "points": "点：{count}",
+      "segments": "线段：{count}",
+      "constraints": "约束：{count}",
+      "regions": "区域：{count}",
+      "solveStatus": {
+        "ok": "正常",
+        "under": "欠约束",
+        "over": "过约束",
+        "inconsistent": "不一致"
+      },
+      "fullyDefined": "完全定义",
+      "free": "{count, plural, other {剩余 # 个自由度}}",
+      "conflicting": "冲突：{list}",
+      "redundant": "冗余：{list}",
+      "problems": "{count, plural, other {# 个结构问题}}"
+    },
+    "conductor": {
+      "layer": "层",
+      "thickness": "成品厚度",
+      "realised": "实际连通性",
+      "net": "网络",
+      "noNet": "不属于任何网络",
+      "unbound": "{point} 悬空——请吸附到焊盘，否则未连接",
+      "dangling": "绑定指向焊盘 {pad}，该焊盘已不存在",
+      "stranded": "绑定指向点 {point}，该走线已不经过它",
+      "conductivity": "电导率",
+      "iacs": "100% IACS（退火铜）",
+      "alsoOnNet": "同一网络还包含",
+      "notJoined": "两端位于不同网络——这条走线中间是断的"
+    },
+    "planar": {
+      "free": "自由放置——未约束在平面上",
+      "plane": "约束于",
+      "u": "u（mm）",
+      "v": "v（mm）",
+      "rotation": "旋转（°）",
+      "side": "面",
+      "top": "法向面",
+      "bottom": "背面",
+      "hold": "固定到基准平面",
+      "holdNone": "此文档没有可用的基准平面 — 请先添加一个",
+      "holdPick": "选择一个平面…",
+      "release": "解除固定"
+    },
+    "mesh": {
+      "title": "网格修改器",
+      "input": "输入网格",
+      "choose": "选择网格",
+      "operator": "操作",
+      "target": "目标网格",
+      "next": "下一个修改器",
+      "add": "添加修改器",
+      "limits": "支持导入的三角网格和修改器输出。不支持的拓扑或外观更改会显示错误；源数据仍可编辑。",
+      "kinds": {
+        "displace": "沿法线位移",
+        "smooth": "平滑",
+        "subdivide": "细分",
+        "solidify": "实体化",
+        "shrinkwrap": "缩裹"
+      }
+    },
+    "code": {
+      "declared": "由 {file} 声明：此处为只读。其特征在代码中编辑。",
+      "declaredWritable": "由 {file} 声明。此处的每次编辑都会写入其中。",
+      "editTheCode": "编辑代码",
+      "parameters": "参数",
+      "changes": "它会更改 {names}（由 {file} 声明）"
+    }
+  },
+  "sketchToolbar": {
+    "groups": {
+      "draw": "Draw",
+      "edit": "Edit",
+      "create": "创建",
+      "tools": "工具",
+      "modify": "修改",
+      "snap": "捕捉",
+      "constraints": "约束",
+      "sketch": "草图"
+    },
+    "modify": {
+      "mirrorX": "镜像 X",
+      "mirrorXTitle": "以 X 轴为基准镜像所选内容",
+      "mirrorY": "镜像 Y",
+      "mirrorYTitle": "以 Y 轴为基准镜像所选内容",
+      "mirrorLine": "沿线镜像",
+      "mirrorLineTitle": "以所选直线为基准镜像所选内容",
+      "construction": "构造",
+      "constructionTitle": "切换构造（参考）几何图元",
+      "project": "投影",
+      "projectTitleNone": "此草图之前没有可投影的实体",
+      "projectTitleSelected": "投影所选实体的边 — 保持关联并跟随模型",
+      "projectTitleAll": "投影此前所有实体的边 — 保持关联并跟随模型",
+      "pin": "钉位…",
+      "pinTitle": "将此点钉定到模型上的位置",
+      "pinTitleNone": "此草图之前没有可钉定的实体",
+      "pinTitleNoPoint": "请选择单个草图点进行钉定",
+      "unpin": "解除钉位",
+      "unpinTitle": "将此点从 {label} 释放，交回给求解器",
+      "unproject": "解除关联",
+      "unprojectTitle": "移除全部 {count} 个投影及其生成的几何"
+    },
+    "snap": {
+      "enable": "捕捉",
+      "enableTitle": "启用捕捉",
+      "endpoint": "端点",
+      "endpointTitle": "捕捉到端点",
+      "midpoint": "中点",
+      "midpointTitle": "捕捉到中点",
+      "grid": "网格",
+      "gridTitle": "捕捉到网格",
+      "gridSizeTitle": "网格大小",
+      "auto": "自动",
+      "autoTitle": "绘制时自动添加水平/垂直约束",
+      "model": "模型",
+      "modelTitle": "捕捉投影到此平面上的模型：角点、孔中心、边中点",
+      "modelEdge": "沿边",
+      "modelEdgeTitle": "也可捕捉到投影模型边上的任意位置",
+      "autoOnce": "自动约束",
+      "autoOnceTitle": "保持画成水平或竖直的线，并连接同一位置的点，一次（所选或整个草图）"
+    },
+    "constraints": {
+      "coincident": {
+        "label": "重合",
+        "hint": "2 个点"
+      },
+      "horizontal": {
+        "label": "水平",
+        "hint": "1 条直线"
+      },
+      "vertical": {
+        "label": "竖直",
+        "hint": "1 条直线"
+      },
+      "parallel": {
+        "label": "平行",
+        "hint": "2 条直线"
+      },
+      "perpendicular": {
+        "label": "垂直",
+        "hint": "2 条直线"
+      },
+      "tangent": {
+        "label": "相切",
+        "hint": "直线+曲线或 2 条曲线"
+      },
+      "equal": {
+        "label": "相等",
+        "hint": "2 条直线或 2 个圆"
+      },
+      "midpoint": {
+        "label": "中点",
+        "hint": "点 + 直线"
+      },
+      "pointOnLine": {
+        "label": "点在线上",
+        "hint": "点 + 直线"
+      },
+      "pointOnCircle": {
+        "label": "点在圆上",
+        "hint": "点 + 圆/圆弧"
+      },
+      "symmetric": {
+        "label": "对称",
+        "hint": "2 个点 + 直线"
+      },
+      "distance": {
+        "label": "距离",
+        "hint": "2 个点"
+      },
+      "horizontalDistance": {
+        "label": "水平距离",
+        "hint": "2 个点"
+      },
+      "verticalDistance": {
+        "label": "竖直距离",
+        "hint": "2 个点"
+      },
+      "angle": {
+        "label": "角度",
+        "hint": "2 条直线"
+      },
+      "radius": {
+        "label": "半径",
+        "hint": "1 个圆/圆弧"
+      },
+      "deleteTitle": "删除所选内容",
+      "diameter": {
+        "label": "直径",
+        "hint": "1 个圆/圆弧"
+      },
+      "concentric": {
+        "label": "同心",
+        "hint": "2 个圆/圆弧"
+      },
+      "collinear": {
+        "label": "共线",
+        "hint": "2 条线"
+      },
+      "pointLineDistance": {
+        "label": "Point to line",
+        "hint": "point + line"
+      },
+      "arcLength": {
+        "label": "Arc length",
+        "hint": "1 arc"
+      },
+      "conicRho": {
+        "label": "Conic rho",
+        "hint": "1 conic"
+      },
+      "fix": {
+        "label": "固定/解除",
+        "hint": "点或线段"
+      },
+      "ordinateX": {
+        "label": "Ordinate X",
+        "hint": "datum point, then a point"
+      },
+      "ordinateY": {
+        "label": "Ordinate Y",
+        "hint": "datum point, then a point"
+      },
+      "axisAngle": {
+        "label": "Angle to axis",
+        "hint": "1 line"
+      },
+      "chamferDistance": {
+        "label": "Chamfer distance",
+        "hint": "chamfer + a line it joins"
+      }
+    },
+    "status": {
+      "ok": "完全定义",
+      "under": "欠约束",
+      "over": "过约束",
+      "inconsistent": "不一致",
+      "empty": "空草图",
+      "free": "{count, plural, other {# 个自由度}}",
+      "conflicting": "冲突：{list}",
+      "redundant": "冗余：{list}",
+      "selectConstraints": "选择这些约束",
+      "constraintRef": "{label} #{n}",
+      "selectionDefined": "所选对象已完全定义",
+      "selectionFree": "{count, plural, other {所选对象：# 个自由度}}",
+      "refusedConflict": "{label} refused: it conflicts with {list}",
+      "refusedRepeat": "{label} refused: {list} already hold it"
+    },
+    "text": {
+      "addFont": "Add a font…",
+      "addFontTitle": "Add a TrueType, OpenType or WOFF file to the design's folder as a typeface"
+    }
+  },
+  "synthesisPanel": {
+    "title": "目标合成",
+    "hint": "描述你需要的零件；3D 应用会构建特征图以实现它。",
+    "baseShapeLabel": "基础形状",
+    "baseShapes": {
+      "plate": "平板",
+      "block": "块体",
+      "cylinder": "圆柱体"
+    },
+    "fields": {
+      "width": "宽度",
+      "height": "高度",
+      "thickness": "厚度",
+      "diameter": "直径",
+      "cols": "列数",
+      "rows": "行数",
+      "spacingX": "间距 X",
+      "spacingY": "间距 Y",
+      "holeDiameter": "孔径",
+      "depth": "深度",
+      "radius": "半径",
+      "targetVolumeValue": "数值（mm³）"
+    },
+    "toggles": {
+      "boltPattern": "螺栓阵列",
+      "centralBore": "中心孔",
+      "pocket": "凹槽",
+      "filletVerticalEdges": "圆角处理竖直边",
+      "shell": "抽壳",
+      "targetVolume": "目标体积"
+    },
+    "synthesizeButton": "合成",
+    "presetsLabel": "预设",
+    "presets": {
+      "mountingPlate": "安装板",
+      "enclosureBase": "外壳底座",
+      "flangedBushing": "带凸缘衬套"
+    },
+    "report": {
+      "title": "合成报告",
+      "stepsLabel": "步骤",
+      "measurementsLabel": "测量值",
+      "optimizedParametersLabel": "优化后的参数",
+      "warningsLabel": "警告",
+      "satisfied": "达标",
+      "unsatisfied": "未达标"
+    }
+  },
+  "annotationsPanel": {
+    "sectionTitle": "标注",
+    "hint": "选择面、边或顶点，然后添加尺寸、注释、基准、GD&T 控制框或表面粗糙度符号。它们会锚定到几何体上，并在重建后保留。",
+    "addButtons": {
+      "dimension": {
+        "label": "尺寸",
+        "title": "两个所选面、边或顶点之间的线性距离"
+      },
+      "diameter": {
+        "label": "Ø 直径",
+        "title": "所选圆形边的直径"
+      },
+      "radius": {
+        "label": "R 半径",
+        "title": "所选圆形边的半径"
+      },
+      "angle": {
+        "label": "角度",
+        "title": "所选两个面之间的角度"
+      },
+      "note": {
+        "label": "注释",
+        "title": "在所选位置添加带引线的注释"
+      },
+      "datum": {
+        "label": "基准",
+        "title": "在所选位置添加基准要素标签（A/B/C…）"
+      },
+      "controlFrame": {
+        "label": "控制框",
+        "title": "在所选位置添加 GD&T 控制框"
+      },
+      "surfaceFinish": {
+        "label": "表面粗糙度",
+        "title": "在所选位置添加表面粗糙度（Ra）符号"
+      },
+      "size": {
+        "label": "Size",
+        "title": "A size of the picked feature: a thickness, a length, a cone's angle"
+      },
+      "datumTarget": {
+        "label": "Datum target",
+        "title": "A datum target (A1) on the picked face, for the last datum letter"
+      }
+    },
+    "empty": "还没有标注。",
+    "row": {
+      "visibilityToggleTitle": "切换可见性但不删除",
+      "deleteTitle": "删除标注",
+      "labelOverridePlaceholder": "覆盖标签"
+    },
+    "kinds": {
+      "linearDimension": "线性尺寸",
+      "radialDimension": "径向尺寸",
+      "angularDimension": "角度尺寸",
+      "note": "注释",
+      "datumFeature": "基准要素",
+      "featureControlFrame": "控制框",
+      "surfaceFinish": "表面粗糙度",
+      "sizeDimension": "Size dimension",
+      "datumTarget": "Datum target"
+    },
+    "gdt": {
+      "straightness": "直线度",
+      "flatness": "平面度",
+      "circularity": "圆度",
+      "cylindricity": "圆柱度",
+      "profileLine": "线轮廓度",
+      "profileSurface": "面轮廓度",
+      "angularity": "倾斜度",
+      "perpendicularity": "垂直度",
+      "parallelism": "平行度",
+      "position": "位置度",
+      "concentricity": "同心度",
+      "symmetry": "对称度",
+      "circularRunout": "圆跳动",
+      "totalRunout": "全跳动"
+    },
+    "editor": {
+      "datumLetterLabel": "字母",
+      "datumLetterTitle": "基准字母",
+      "characteristicTitle": "几何特征",
+      "toleranceLabel": "公差",
+      "toleranceTitle": "公差带（mm）",
+      "diameterZoneTitle": "Ø 直径公差带",
+      "datumsLabel": "基准",
+      "datumsTitle": "基准字母（例如 A B C）",
+      "roughnessTitle": "粗糙度 Ra（µm）",
+      "requirementTitle": "加工要求",
+      "requirementOptions": {
+        "any": "任意工艺",
+        "required": "需要去除材料",
+        "prohibited": "禁止去除材料"
+      },
+      "axisLabel": "沿",
+      "axisTitle": "沿模型的一个轴测量距离，或测量真实距离",
+      "axisOptions": {
+        "true": "真实距离"
+      },
+      "toleranceWayLabel": "公差",
+      "toleranceWayTitle": "尺寸可以如何变化：偏差、ISO 286 和 ISO 492 表中的公差带，或理论正确尺寸",
+      "toleranceWays": {
+        "none": "无",
+        "deviations": "+/- 偏差",
+        "class": "公差带（H7、g6 …）",
+        "basic": "理论正确尺寸"
+      },
+      "upperLabel": "上偏差",
+      "lowerLabel": "下偏差",
+      "classLabel": "公差带",
+      "classTitle": "公差带：ISO 286 公差带（孔用 H7，轴用 g6），或 ISO 492 bore、outside、width",
+      "moreLabel": "More",
+      "moreTitle": "The rarer fields: modifiers, notes, limits, zones, the segment of a composite frame",
+      "measureLabel": "Measure",
+      "measureTitle": "What the size is, by its AP242 name: thickness, curve length, angular size …",
+      "valueLabel": "Value",
+      "valueTitle": "The size it states (mm, or radians for an angular size)",
+      "limitsLabel": "Limits",
+      "limitsTitle": "Write the tolerance as its limits (35.2 / 34.8), not as deviations from the nominal",
+      "notesLabel": "Notes",
+      "notesTitle": "Its dimensional notes by their AP242 names (auxiliary, statistical …), separated by commas",
+      "modifiersLabel": "Modifiers",
+      "dimensionModifiersTitle": "Its dimension modifiers by their AP242 names (controlled radius, square, continuous feature …), separated by commas",
+      "noValueLabel": "No value",
+      "noValueTitle": "The dimension states no value",
+      "datumOfLabel": "Datum",
+      "datumOfTitle": "This size is also a datum feature: its letter",
+      "propertyLabel": "Property",
+      "propertyTitle": "The property a STEP file holds the note as (semantic text); empty for a note of the drawing only",
+      "targetLabel": "Target",
+      "targetTitle": "The target's number: the 1 of A1",
+      "frameModifiersTitle": "Its tolerance modifiers by their AP242 names (free_state, tangent_plane, common_zone …), separated by commas",
+      "zoneLabel": "Zone",
+      "zoneTitle": "The zone's form when it is not a Ø zone (spherical, within a circle …)",
+      "unequalTitle": "An unequally disposed zone (UZ): its displacement (mm)",
+      "projectedTitle": "A projected zone (Ⓟ): its length (mm)",
+      "perUnitLabel": "per",
+      "perUnitTitle": "A tolerance per unit length: the length it applies to (mm)",
+      "maximumLabel": "Max",
+      "maximumTitle": "The largest the tolerance may grow to when a modifier lets it (mm)",
+      "segmentOfLabel": "Segment of",
+      "segmentOfTitle": "This frame is the lower segment of a composite frame: that frame's id"
+    },
+    "defaults": {
+      "noteText": "注释"
+    },
+    "picked": "已选：{list}",
+    "pickedNone": "未选择：点击一个面或一条边（按住 Shift 可追加）。",
+    "corner": {
+      "label": "选择顶点",
+      "waiting": "点击一个顶点…",
+      "title": "将实体的顶点显示为圆点；点击其附近即可将该顶点加入所选",
+      "clear": "{count, plural, other {移除 # 个顶点}}"
+    }
+  },
+  "exportModal": {
+    "title": "导出",
+    "sections": {
+      "parts": "零件",
+      "format": "格式",
+      "quality": "质量",
+      "quad": "Quad mesh"
+    },
+    "parts": {
+      "selectAll": "全选",
+      "selectNone": "全不选",
+      "empty": "还没有零件。",
+      "meshBadge": "网格",
+      "defaultBodyName": "实体 {number}",
+      "defaultMeshName": "网格 {number}"
+    },
+    "formats": {
+      "step": {
+        "label": "STEP (.step)",
+        "hint": "精确 B-rep——最适合 3D 数据交换"
+      },
+      "stl": {
+        "label": "STL (.stl)",
+        "hint": "网格——3D 打印 / 切片软件"
+      },
+      "3mf": {
+        "label": "3MF (.3mf)",
+        "hint": "网格包——每个实体为一个具名对象，单位为毫米"
+      },
+      "obj": {
+        "label": "OBJ (.obj)",
+        "hint": "网格——DCC 工具（Blender 等）"
+      },
+      "gltf": {
+        "label": "glTF (.gltf)",
+        "hint": "网格——网页 / 实时渲染"
+      },
+      "glb": {
+        "label": "GLB (.glb)",
+        "hint": "网格——网页 / 实时渲染（二进制）"
+      },
+      "iges": {
+        "label": "IGES (.igs)",
+        "hint": "精确曲面——传统 3D 格式"
+      },
+      "urdf": {
+        "label": "URDF (.zip)",
+        "hint": "Robot description — a link per body, a joint per joint, STL meshes"
+      },
+      "dxf": {
+        "label": "DXF (.dxf)",
+        "hint": "精确的 CAD 几何：直线、圆弧、圆、椭圆、样条"
+      },
+      "dxfLines": {
+        "label": "DXF · 多段线 (.dxf)",
+        "hint": "仅直线和圆弧，适用于无法读取样条的激光切割机和 CAM"
+      },
+      "sketchSvg": {
+        "label": "SVG (.svg)",
+        "hint": "包含约束和尺寸的矢量图，1:1 比例"
+      },
+      "sketchPdf": {
+        "label": "PDF (.pdf)",
+        "hint": "可打印的矢量图，1:1 比例"
+      },
+      "quad": {
+        "label": "Quad mesh (.obj, .glb)",
+        "hint": "Quads made from the exact B-rep: an OBJ with a group for each CAD face, and a GLB"
+      }
+    },
+    "quality": {
+      "draft": "草稿",
+      "standard": "标准",
+      "fine": "精细",
+      "hint": "越精细 = 面片越小、文件越大。导入的网格保留其原有分辨率。"
+    },
+    "quad": {
+      "allQuads": "All quads",
+      "quadDominant": "Mostly quads",
+      "coarse": "Coarse",
+      "medium": "Medium",
+      "fine": "Fine",
+      "edge": "Edge length",
+      "edgeLength": "Edge length",
+      "mm": "mm",
+      "hint": "Coarse, medium and fine set the size from the part: 20, 40 or 80 edges along its diagonal."
+    },
+    "errors": {
+      "selectPart": "请至少选择一个零件。",
+      "needsBrepBodies": "此格式需要实体 B-rep——所选零件是网格。请改选 STL / OBJ / glTF / GLB。",
+      "nothingToExport": "没有可导出的内容。",
+      "noSketch": "此草图已不存在。",
+      "notExact": "此零件仍在构建中。构建完成后再导出。",
+      "quadSize": "The edge length is a length in mm, more than 0.",
+      "quadFailed": "The quad mesh was not made: {reason}"
+    },
+    "actions": {
+      "cancel": "取消",
+      "export": "导出",
+      "exporting": "正在导出…"
+    },
+    "close": "关闭"
+  },
+  "threeDEditor": {
+    "featureGraphTitle": "3D 特征",
+    "importSaveNeedsHost": "此导入的模型需要 Drive 宿主才能保存为 .3d.tsx。",
+    "importedModelDefaultName": "导入的模型",
+    "saveAsCreateFailed": "无法创建 {nativeName}。",
+    "kernelLoadFailed": "3D 内核加载失败。",
+    "fetchFailed": "获取文件失败（{status}）",
+    "errorCard": {
+      "message": "无法打开 {fileName}：{error}",
+      "close": "关闭"
+    },
+    "code": {
+      "notWritable": "此处无法写入 {file}。",
+      "tracingNumbers": "正在查找文件中决定此值的数字(已运行 {runs} 次)。完成后将应用您的编辑。"
+    }
+  },
+  "modelGenerateDialog": {
+    "captureFailed": "无法捕获视口画面。",
+    "fillRequired": "请填写必填项。",
+    "notConfigured": "此部署尚未配置该模型。",
+    "loadResultFailed": "已生成，但无法加载结果数据。",
+    "cantPlace": "无法将结果放置到此编辑器中。",
+    "generationFailed": "生成失败。",
+    "optionalSuffix": "（可选）",
+    "recaptureViewButton": "重新捕获视图",
+    "captureViewButton": "捕获当前视图",
+    "changeImageButton": "更换图片",
+    "addImageButton": "添加图片",
+    "removeButton": "移除",
+    "seedPlaceholder": "随机",
+    "unavailableNotice": "此部署尚不支持生成——尚未配置服务提供方密钥。",
+    "modelLabel": "模型",
+    "nonCommercialNotice": "非商业许可——仅供个人/评估使用。",
+    "placedResult": "已放置结果。保留它，或放弃后重试。",
+    "discard": "放弃",
+    "regenerate": "重新生成",
+    "keep": "保留",
+    "cancel": "取消",
+    "generate": "生成",
+    "generating": "正在生成…",
+    "close": "关闭"
+  },
+  "constraintsPanel": {
+    "title": "约束（装配）",
+    "addPartTitle": "添加零件文件作为链接的组件",
+    "addPartButton": "+ 零件",
+    "enableHint": "在上方启用<strong>约束</strong>求解器以实时求解这些配合——装配即为约束动力学节点（输入组件位置 → 输出满足配合关系的姿态）。",
+    "emptyParts": "暂无零件。请链接一个 .3d.tsx、STEP、WRL、glTF、OBJ 或 STL 组件。",
+    "openPartTitle": "在独立标签页中打开此零件",
+    "openPartButton": "打开",
+    "removeComponentTitle": "移除组件",
+    "placementLabel": "放置——{name}",
+    "matesLabel": "配合",
+    "solveTitle": "立即求解配合",
+    "solveButton": "求解",
+    "noMates": "暂无配合。",
+    "mateKinds": {
+      "coincident": "重合",
+      "offset": "偏移"
+    },
+    "removeMateTitle": "移除配合",
+    "addPartsHint": "添加 2 个或更多零件以创建配合。",
+    "componentAPlaceholder": "组件 A…",
+    "componentBPlaceholder": "组件 B…",
+    "addMateButton": "添加配合",
+    "pickerTitle": "添加零件",
+    "pickerEmpty": "在您的云盘中未找到任何 3D 零件。",
+    "pickerCancel": "取消",
+    "sharedSuffix": "（已共享）",
+    "posLabel": "位置",
+    "scaleLabel": "缩放",
+    "resetButton": "重置",
+    "refused": "Not placed: {reason}"
+  },
+  "environmentPanel": {
+    "sectionTitle": "环境",
+    "addSpeciesButtonTitle": "添加化学组分",
+    "hint": "供求解器使用的国际单位制边界条件。这些输入并非经过验证的器官、血管或生理仿真。",
+    "fields": {
+      "dryBulbTemperature": "干球温度（°C）",
+      "absolutePressure": "绝对压力（kPa）",
+      "relativeHumidity": "相对湿度（%）",
+      "meanRadiant": "平均辐射温度（°C）",
+      "gravity": "重力（m/s²）",
+      "bulkFlow": "整体流速（m/s）",
+      "turbulenceIntensity": "湍流强度",
+      "turbulenceScale": "湍流尺度（m）",
+      "heatTransfer": "传热系数（W/m²·K）",
+      "massTransfer": "传质系数（m/s）"
+    },
+    "speciesSectionTitle": "化学组分",
+    "speciesNameAriaLabel": "{id} 的名称",
+    "speciesDetailsTitle": "{name}: show or hide its values",
+    "removeSpeciesTitle": "删除 {name}",
+    "defaultSpeciesName": "组分 {number}",
+    "speciesFields": {
+      "moleFraction": "摩尔分数",
+      "concentration": "浓度（mol/m³）",
+      "molarMass": "摩尔质量（kg/mol）"
+    },
+    "provenanceSectionTitle": "来源信息",
+    "provenanceFields": {
+      "validation": "验证状态",
+      "source": "来源",
+      "method": "方法"
+    },
+    "validationOptions": {
+      "unvalidated": "未验证",
+      "estimated": "估计",
+      "measured": "已测量",
+      "validated": "已验证"
+    }
+  },
+  "dynamicsPanel": {
+    "sectionDynamics": "动力学",
+    "sectionSources": "源",
+    "sectionBodies": "物体",
+    "primaryOnLabel": "■ 物理已开启——关闭",
+    "primaryOffLabel": "▶ 开启物理",
+    "primaryOnTitle": "让碰撞恢复为仅在播放时运行",
+    "primaryOffTitle": "重力 + 碰撞 + 地面——在你编辑时实时运行",
+    "primaryOnHint": "物体会实时下落、碰撞并静止。拖拽一个物体即可推动它——它无法穿过其他物体。",
+    "primaryOffHint": "一键搞定：重力、碰撞和地面——在你编辑时实时运行。",
+    "noGeometryHint": "添加一个物体以查看物理效果。",
+    "whenEachRuns": "各项何时运行",
+    "families": {
+      "constraint": {
+        "label": "装配",
+        "hint": "零件会移动以满足其配合关系"
+      },
+      "rigid": {
+        "label": "碰撞",
+        "hint": "刚性接触，碰撞时发出撞击声"
+      },
+      "soft": {
+        "label": "弹性",
+        "hint": "可变形软体会发生弯曲"
+      },
+      "cloth": {
+        "label": "布料",
+        "hint": "薄织物垂坠并折叠"
+      },
+      "rod": {
+        "label": "杆",
+        "hint": "导线、引脚、绳和头发会弯曲、回弹，超过屈服后保留弯曲"
+      },
+      "fluid": {
+        "label": "流体",
+        "hint": "水会在你的几何体上流动"
+      },
+      "em": {
+        "label": "电磁学",
+        "hint": "电荷与电流会产生电场／磁场"
+      },
+      "thermal": {
+        "label": "热",
+        "hint": "热量在场景中传导和扩散"
+      },
+      "scalar-transport": {
+        "label": "输运",
+        "hint": "标量被风携带并通过扩散铺开"
+      },
+      "electroquasistatic": {
+        "label": "电流",
+        "hint": "导体中的稳恒电流——电位与 IR 压降"
+      },
+      "reaction": {
+        "label": "化学",
+        "hint": "两种组分反应扩散，形成图灵斑图"
+      },
+      "molecular": {
+        "label": "分子",
+        "hint": "原子受分子力场牵引"
+      },
+      "particles": {
+        "label": "粒子",
+        "hint": "沙粒、碎屑与粉末会堆积"
+      },
+      "optics": {
+        "label": "光学",
+        "hint": "光传输——灯光、激光与光束。探测器读取辐照度与功率。"
+      },
+      "pyro": {
+        "label": "烟火",
+        "hint": "燃烧的星体——颜色源自金属盐与燃烧温度，而非色板。"
+      },
+      "choreography": {
+        "label": "编队编排",
+        "hint": "无人机编队的最小急动度轨迹，附经过证明的间距包络。"
+      },
+      "activationAria": "{label} 激活"
+    },
+    "activation": {
+      "off": {
+        "short": "关闭",
+        "label": "已禁用",
+        "hint": "从不运行"
+      },
+      "animation": {
+        "short": "动画",
+        "label": "动画播放时",
+        "hint": "在动画时间线播放期间运行"
+      },
+      "simulation": {
+        "short": "仿真",
+        "label": "仿真运行时",
+        "hint": "在动画或“播放”运行期间运行"
+      },
+      "always": {
+        "short": "开启",
+        "label": "始终开启",
+        "hint": "持续运行，包括编辑期间"
+      }
+    },
+    "gravityTitle": "所有物体都会受重力下落",
+    "gravityLabel": "重力",
+    "groundTitle": "一个无限大的地面，物体可以在其上静止",
+    "groundLabel": "地面",
+    "advanced": "高级",
+    "runtimeLabel": "运行环境",
+    "runtimeTitle": "仿真运行的位置——后端为权威结果，客户端仅作为可选预览",
+    "runtimeAuto": "自动",
+    "runtimeClient": "客户端预览",
+    "runtimeBackend": "后端（权威）",
+    "sourceKinds": {
+      "fluid": {
+        "button": "水源",
+        "buttonLower": "水源",
+        "display": "水"
+      },
+      "heat": {
+        "button": "热源",
+        "buttonLower": "热源",
+        "display": "热"
+      },
+      "em": {
+        "button": "电磁源",
+        "buttonLower": "电磁源",
+        "display": "EM"
+      },
+      "reactant": {
+        "button": "反应物源",
+        "buttonLower": "反应物源",
+        "display": "反应物"
+      },
+      "wind": {
+        "button": "风",
+        "buttonLower": "风",
+        "display": "风"
+      },
+      "light": {
+        "button": "光源",
+        "buttonLower": "光源",
+        "display": "光"
+      }
+    },
+    "sources": {
+      "addTitle": "在原点添加{kind}",
+      "emptyHint": "暂无源。请在上方添加水、热、电磁、反应物、风或光源。",
+      "toggleTitle": "在不删除的情况下启用或禁用此发射源",
+      "rateTitle": "发射速率",
+      "rateLabel": "速率",
+      "radiusTitle": "有效半径（mm）",
+      "removeTitle": "删除源"
+    },
+    "bodies": {
+      "emptyHint": "尚无可仿真的物体。",
+      "defaultName": "物体 {index}",
+      "pinTitle": "固定此物体（不可移动）",
+      "fixedLabel": "固定",
+      "solverTitle": "此物体的物理求解器",
+      "playHint": "点击工具栏中的“播放”即可运行。后端执行权威仿真，客户端进行镜像以提供即时反馈。",
+      "solverOf": "Physics solver of {name}",
+      "fixedOf": "{name} is fixed"
+    },
+    "bodySolvers": {
+      "rigid": "刚体",
+      "soft": "软体",
+      "cloth": "布料",
+      "particles": "粒子"
+    },
+    "place": {
+      "section": "Place",
+      "emptyHint": "A latitude and longitude put this world on the real Earth: its gravity follows the place, and the view draws the real ground around the camera.",
+      "placedHint": "This world stands at {lat}°, {lon}°. Its frame is valid {km} km from there; the ground beyond is drawn, not simulated.",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "stand": "Stand the world here",
+      "standTitle": "Georeference this document at the latitude and longitude above",
+      "remove": "Remove the place",
+      "removeTitle": "Make this document a design in an abstract box again",
+      "capturesHint": "A captured place is Gaussian splats of a real place: a capture folder's capture.json, or one .ply or .spz file. It is drawn where its pose puts it, with its capture date and source; it is never live.",
+      "captureSrc": "Capture file",
+      "captureAdd": "Add the captured place",
+      "captureAddTitle": "Draw this capture in the world: a capture folder's capture.json, or a .ply or .spz file placed at the world's origin",
+      "captureNotOne": "Not a capture: give a capture folder's capture.json, a .ply or a .spz",
+      "captureRemove": "Remove {id}"
+    },
+    "cloth": {
+      "section": "Cloth",
+      "fabric": "Fabric",
+      "fabricTitle": "The materials row the fabric is read from: its areal density, its tension along the course and the wale, its shear and bending",
+      "fabricOwnGrade": "The body's own grade",
+      "collidesWith": "Collides with",
+      "collideWith": "Collide with {name}",
+      "collidesNamed": "Collides with the {count} bodies ticked",
+      "collidesNear": "Collides with the bodies near it (tick bodies to name its group)",
+      "pressure": "Contact pressure: up to {max} Pa",
+      "onBody": "On {name}: presses with {press} N over {area} cm²; net {net} N (z {fz} N)",
+      "limited": "Preview: the fabric is stiffer than the preview's steps resolve, so it acts stiffer than it is. Record a run for its forces."
+    },
+    "ops": {
+      "section": "Plant",
+      "simulated": "Simulated",
+      "basisTitle": "Every number here comes from a simulated run: never a measurement of a real plant",
+      "readout": "Takt {takt} s · {rate} finished an hour · {wip} in process · {completed} finished · OEE {oee}",
+      "bottleneck": "Bottleneck: {station}",
+      "waiting": "No station limits it: the plant waits for work",
+      "early": "Too early to name a bottleneck",
+      "rule": {
+        "active": "The bottleneck is the station with the largest share of its time working or down, the least held up by its neighbours",
+        "demand": "Every station is active under 85% of its time, so no station limits the plant",
+        "none": "The first window has not closed yet"
+      },
+      "state": {
+        "idle": "Idle",
+        "starved": "Starved",
+        "ready": "Ready",
+        "active": "Active",
+        "blocked": "Blocked",
+        "faulted": "Faulted",
+        "maintenance": "Maintenance",
+        "e-stopped": "E-stopped"
+      },
+      "stationTitle": "{state}. Over the window: active {active}, blocked {blocked}, starved or waiting {starved}, down {down}; {done} done, {scrap} scrapped. Simulated.",
+      "stationNote": "{queue} waiting · OEE {oee}",
+      "location": "{location}: {count} of {capacity}",
+      "order": "Order {order}: {done} of {qty}",
+      "live": "As it runs",
+      "playedAt": "Played back at {time}",
+      "playback": "A moment of the run to show",
+      "editThere": "To change the plant, open this file with Simulation"
+    },
+    "savePhysics": "将此设置保存到文件",
+    "savePhysicsHint": "物理仅对你开启。将其保存到文件，文件打开时即会开启。"
+  },
+  "featureTree": {
+    "datumPlanesLabel": "基准面",
+    "newSketchOnTitle": "在 {name} 上新建草图",
+    "datumBadge": "基准",
+    "featuresLabel": "特征",
+    "sketchEditTitle": "{name} — 双击以编辑",
+    "suppressTitle": "压缩",
+    "unsuppressTitle": "解除压缩",
+    "codeBadge": "代码",
+    "hostCodeLastResult": "Last result",
+    "hostCodeLastResultTitle": "{source} runs on a local host (the desktop app, or commandagi daemon). This page has none, so it shows the last result the folder holds: it was not run with the values shown here.",
+    "moveUpTitle": "上移",
+    "moveDownTitle": "下移",
+    "deleteFeatureTitle": "删除",
+    "dynamicsLabel": "动力学",
+    "toggleFamilyTitle": "{enabled, select, true {停用} other {启用}}「{family}」族",
+    "armaturesLabel": "骨架",
+    "armatureTitle": "{name} — {count, plural, other {# 块骨骼}}",
+    "boneTitle": "骨骼 {name}",
+    "deleteArmatureTitle": "删除骨架",
+    "annotationsLabel": "标注",
+    "showAnnotationTitle": "显示",
+    "hideAnnotationTitle": "隐藏",
+    "deleteAnnotationTitle": "删除",
+    "moveUpPinnedTitle": "无法移动到此草图所钉定的特征之上",
+    "deleteFeaturePinnedTitle": "删除 — 钉定到此特征的 {count} 个草图将失去引用",
+    "curveStartPlane": "{name} 起点平面"
+  },
+  "threeDTimeline": {
+    "defaultBodyName": "物体 {number}",
+    "channels": {
+      "px": "位置 X",
+      "py": "位置 Y",
+      "pz": "位置 Z",
+      "rx": "旋转 X",
+      "ry": "旋转 Y",
+      "rz": "旋转 Z",
+      "scale": "缩放",
+      "value": "值"
+    },
+    "keyBody": "物体关键帧",
+    "keyBodyTooltip": "在播放头处为所选物体添加关键帧",
+    "selectBodyFirst": "请先在对象模式中选择一个物体",
+    "track": "轨道",
+    "bodyTransform": "物体变换",
+    "allBodiesAdded": "已添加所有物体",
+    "parameter": "参数",
+    "allParametersAdded": "已添加所有参数",
+    "noParameters": "没有参数",
+    "bone": "骨骼",
+    "allBonesAdded": "已添加所有骨骼",
+    "emptySubmenu": "这里还没有内容。",
+    "previewRefused": "{time} 秒处的预览被拒绝",
+    "previewRefusedDetail": "{reason} 在播放头到达可以正确采样的时间点之前，模型将显示原始设计。"
+  },
+  "viewCube": {
+    "stageTitle": "拖动以环绕视角·点击一个面以对齐该视图",
+    "viewsButton": "视图",
+    "viewNames": {
+      "top": "顶视图",
+      "bottom": "底视图",
+      "front": "前视图",
+      "back": "后视图",
+      "left": "左视图",
+      "right": "右视图",
+      "iso": "等轴测"
+    },
+    "fit": "适应窗口",
+    "fitSelection": "适应所选",
+    "saveView": "保存当前视图…",
+    "viewName": "视图 {number}",
+    "applyViewTitle": "应用视图",
+    "deleteViewTitle": "删除视图",
+    "exploded": "分解",
+    "animate": "播放",
+    "animateTitle": "播放分解视图动画",
+    "stopTitle": "停止分解动画"
+  },
+  "rigPanel": {
+    "title": "绑定 · 骨骼动画",
+    "noArmatureHint": "骨架是一套使已绑定网格发生形变的骨骼层级结构（线性混合蒙皮）。一键为所选网格自动绑定骨骼，或在下方逐根骨骼手动搭建。",
+    "autoRigButton": {
+      "label": "✳ 自动绑定所选网格",
+      "title": "沿此网格最长的轴构建一条骨骼链并绑定（自动权重）"
+    },
+    "selectMeshHint": "选择一个网格实体，即可一键为其自动绑定骨骼。",
+    "boneCount": "{count, plural, other {# 块骨骼}}",
+    "deleteArmatureTitle": "删除骨架",
+    "newArmatureButton": "新建骨架",
+    "bonesHeading": "骨骼 — {name}",
+    "noBones": "还没有骨骼。",
+    "rootOption": "（根）",
+    "parentBoneTitle": "父骨骼",
+    "deleteBoneTitle": "删除骨骼",
+    "addBoneButton": "添加骨骼",
+    "skinHeading": "蒙皮",
+    "unbindButton": "解除所选网格的绑定",
+    "bindButton": {
+      "label": "绑定所选网格（自动权重）",
+      "enabledTitle": "按骨骼包络距离自动绑定",
+      "disabledTitle": "请先选择一个网格或细分实体"
+    },
+    "skinnedCount": "{count, plural, other {已有 # 个网格绑定到此骨架}}",
+    "poseHeading": "姿态",
+    "poseToggle": {
+      "enter": "进入姿态模式",
+      "exit": "退出姿态模式"
+    },
+    "keyPoseButton": {
+      "label": "设置姿态关键帧",
+      "title": "在 t={time}s 处为当前姿态创建关键帧"
+    },
+    "resetPoseButton": "重置姿态",
+    "personRigHint": "A person's rig is its joints: pose a bone and each turns only as far as its joint allows. Key pose writes the pose into the file.",
+    "poseHint": "在姿态模式下，点击视口中的骨骼，用操纵器旋转它；拖动「动画」时间线，然后点击「设置姿态关键帧」以创建关键帧。",
+    "dynamicsHeading": "动力学",
+    "ragdollToggle": {
+      "simulate": "模拟（布娃娃）",
+      "stop": "停止布娃娃模拟"
+    },
+    "ragdollHint": "布娃娃模式会把每根骨骼当作通过球窝关节连接的刚体，交由实时动力学引擎驱动其下落，然后根据模拟出的骨骼结果对网格进行蒙皮。这是轻量预览（不含关节限制／驱动器／自碰撞）。"
+  },
+  "optimizePanel": {
+    "title": "优化",
+    "hint": "调整参数以达到目标（体积、质量、尺寸……）。",
+    "setupButton": "设置优化",
+    "objectivesLabel": "目标",
+    "noObjectivesHint": "暂无目标——添加零件需要达成的要求。",
+    "objKinds": {
+      "volume": "体积（mm³）",
+      "mass": "质量（g）",
+      "bboxX": "包围盒 X（mm）",
+      "bboxY": "包围盒 Y（mm）",
+      "bboxZ": "包围盒 Z（mm）",
+      "surfaceArea": "表面积（mm²）",
+      "expr": "表达式"
+    },
+    "exprPlaceholder": "例如：volume / bboxZ",
+    "targetValueTitle": "目标值",
+    "weightTitle": "权重",
+    "removeTitle": "移除",
+    "addObjectiveButton": "+ 目标",
+    "parametersLabel": "参数",
+    "noParamsHint": "暂无可调参数——选择要调整的特征字段。",
+    "featurePlaceholder": "特征……",
+    "fieldPlaceholder": "字段……",
+    "minPlaceholder": "最小",
+    "maxPlaceholder": "最大",
+    "addParameterButton": "+ 参数",
+    "autoLabel": "自动",
+    "autoTitle": "每当输入特征发生变化时重新优化",
+    "runButton": "立即优化",
+    "resultLabel": "结果",
+    "resultConverged": "已收敛 ✓",
+    "resultEvals": "{count, plural, other {# 次评估}}",
+    "runningButton": "正在优化…",
+    "cancelButton": "取消"
+  },
+  "viewBar": {
+    "grid": "网格",
+    "edges": "边线",
+    "orthographic": "Orthographic",
+    "shading": "Shading",
+    "field": "Field",
+    "falloff": "Falloff",
+    "legend": "Scale",
+    "background": "Background",
+    "sectionPlane": "Plane",
+    "sectionPosition": "Offset {value} mm",
+    "shadeModeTitle": "表面着色模式",
+    "shadeModes": {
+      "material": {
+        "label": "材质",
+        "hint": "基于物理的材质着色"
+      },
+      "flat": {
+        "label": "平面",
+        "hint": "无反射的哑光分面着色"
+      },
+      "wireframe": {
+        "label": "线框",
+        "hint": "仅线框"
+      },
+      "field": {
+        "label": "场",
+        "hint": "根据解析热/电磁场为表面着色"
+      },
+      "density": {
+        "label": "密度",
+        "hint": "根据材料密度为每个实体着色"
+      }
+    },
+    "fieldTitle": "解析场（可视化，非有限元求解）",
+    "fieldKinds": {
+      "thermalRadial": "热场（径向）",
+      "emiPoint": "电磁干扰（点源）",
+      "gradientZ": "Z 方向梯度",
+      "gradientX": "X 方向梯度",
+      "gradientY": "Y 方向梯度"
+    },
+    "falloffTitle": "衰减 {value}mm",
+    "legendTitle": "冷 → 热（紫 → 红）",
+    "sourceFromFace": "以面为源",
+    "sourceFromFaceTitle": "将场的源点设为所选面的中心",
+    "centerReset": "居中 ✕",
+    "centerResetTitle": "将场的源点重置为模型中心",
+    "orthoTitle": "正交 / 透视",
+    "backgroundTitle": "场景背景",
+    "bgPresets": {
+      "none": "无",
+      "studio": "工作室",
+      "natural": "自然",
+      "home": "家居",
+      "store": "商店",
+      "warehouse": "仓库",
+      "factory": "工厂",
+      "space": "太空",
+      "grid": "网格"
+    },
+    "customImage": "自定义图像",
+    "uploadImage": "上传图像…",
+    "gizmos": {
+      "translate": "移动",
+      "rotate": "旋转",
+      "scale": "缩放"
+    },
+    "gizmoTitle": "操纵器：{label}",
+    "snap": "捕捉",
+    "snapTitle": "将操纵器捕捉到 {size}mm / 15° 网格（Alt+拖动 = 复制）",
+    "curveSnapTitle": "将曲线的控制柄捕捉到 {size} mm 网格",
+    "sectionTitle": "剖视图",
+    "section": "剖切",
+    "facePlaneClear": "面剖切平面 ✕",
+    "facePlaneClearTitle": "使用一个面作为剖切平面（清除）",
+    "fromFace": "以面剖切",
+    "fromFaceTitle": "以所选面进行剖切",
+    "flip": "翻转",
+    "flipTitle": "翻转方向",
+    "sketches": "草图",
+    "sketchesTitle": "在模型上显示草图"
+  },
+  "threeDScene": {
+    "loading": "正在加载 3D…",
+    "unresolvedLinkedModels": "{count, plural, other {# 个链接模型未解析}}"
+  },
+  "checksPanel": {
+    "title": "检查",
+    "declaredNone": "此设计没有声明检查。代码中的 <check> 元素说明它必须通过什么；之后每次编辑都会运行。",
+    "addInterference": "添加干涉检查",
+    "noService": "此处无法访问 3D 设计服务，因此检查没有运行",
+    "running": "正在检查…",
+    "notRun": "检查没有运行：{reason}",
+    "show": "在视图中显示",
+    "hide": "在视图中隐藏",
+    "summary": "{errors} 个错误，{warnings} 个警告，{accepted} 个已接受或允许",
+    "rollupCost": "数量 {quantity} 时的单位成本：{total}",
+    "rollupUnpriced": "{count} 个零件没有价格",
+    "rollupLead": "最长交货期：{days} 天（{line}）",
+    "rollupLeadUnknown": "没有已知的交货期",
+    "rollupPending": "{count} 个由物项引用的设计由 commandagi check 计价",
+    "status": {
+      "passed": "通过",
+      "warned": "有警告",
+      "failed": "失败",
+      "skipped": "未运行"
+    },
+    "severity": {
+      "error": "错误",
+      "warning": "警告",
+      "info": "说明"
+    },
+    "acceptRefused": "接受 {id} 被拒绝：{reason}",
+    "acceptedBy": "已由 {id} 接受",
+    "permittedBy": "已由 {id} 允许",
+    "at": "位于 {world}，在其自身坐标系中为 {local}",
+    "accept": "接受…",
+    "reason": "为什么这是有意的",
+    "acceptConfirm": "接受",
+    "cancel": "取消",
+    "passed": "所有声明的检查均已通过。",
+    "addToleranceCheck": "添加公差检查",
+    "addCheck": "添加该检查",
+    "kinds": {
+      "tolerances": "每个公差和公差框格都可读",
+      "fit": "配合（孔和轴）",
+      "stackup": "尺寸链",
+      "interference": "干涉",
+      "clearance": "间隙",
+      "holes": "空孔",
+      "fasteners": "紧固件",
+      "edges": "锐边",
+      "symmetry": "对称",
+      "printability": "可打印性",
+      "mill": "铣削",
+      "sourcing": "采购来源",
+      "process": "制造工艺",
+      "assembly": "装配",
+      "inspection": "检验",
+      "compliance": "合规",
+      "shipping": "运输",
+      "lifecycle": "生命周期",
+      "chemicals": "工艺化学品",
+      "cost": "成本"
+    },
+    "hole": "孔",
+    "shaft": "轴",
+    "intent": "预期配合",
+    "intents": {
+      "clearance": "间隙",
+      "transition": "过渡",
+      "interference": "过盈"
+    },
+    "chain": "尺寸链",
+    "chainTitle": "每项是文档中的一个尺寸乘以符号或系数（+深度、-宽度、-0.5*孔径）：{sizes}",
+    "limitMin": "至少（mm）",
+    "limitMax": "至多（mm）",
+    "method": "判定方法",
+    "methods": {
+      "worstCase": "极值法",
+      "rss": "均方根法",
+      "monteCarlo": "蒙特卡罗法"
+    },
+    "fitResult": "{fit} {kind} 配合：间隙 {min} 到 {max} mm（预期：{intent}）",
+    "stackNominal": "封闭环名义值：{nominal} mm",
+    "stackWorstCase": "极值法：{min} 到 {max} mm",
+    "stackRss": "均方根法：{min} 到 {max} mm",
+    "stackMonteCarlo": "蒙特卡罗法（{samples} 个样本，±3σ）：{min} 到 {max} mm；{outside} % 超出极限",
+    "contributor": "尺寸",
+    "sensitivity": "灵敏度",
+    "size": "名义值和公差",
+    "worstShare": "占极值法",
+    "rssShare": "占均方根法",
+    "kind": "检查类型",
+    "removeCheck": "移除检查 {id}",
+    "declared": {
+      "params": {
+        "minVolume": "最小共享体积 (mm³)",
+        "min": "最小间隙",
+        "maxRadius": "最大孔半径",
+        "angle": "锐边角度起点（度）",
+        "breakWidth": "倒边宽度小于",
+        "plane": "镜像平面",
+        "tolerance": "公差",
+        "severity": "严重程度",
+        "bodies": "实体"
+      },
+      "options": {
+        "device": "设备定义",
+        "tools": "刀具直径"
+      },
+      "values": {
+        "severity": {
+          "error": "错误",
+          "warning": "警告"
+        },
+        "plane": {
+          "yz": "YZ",
+          "xz": "XZ",
+          "xy": "XY"
+        }
+      }
+    },
+    "addDeclaredCheck": "添加检查"
+  },
+  "changesPanel": {
+    "title": "变更",
+    "noHost": "此文件所在的驱动器没有可比较其版本的主机。请从这台电脑的文件夹中打开该文件。",
+    "since": "自 {version}（该文件的最后一次提交）以来编辑带来的变化。",
+    "comparing": "正在比较两个版本…",
+    "notCompared": "未比较：{reason}",
+    "same": "自最后一次提交以来没有变化。",
+    "massDelta": "质量 {delta} g",
+    "facesMoved": "{count, plural, other {# 个面已移动}}",
+    "costDelta": "成本 {delta} {currency}",
+    "parameter": "参数 {name}：{from} → {to} {unit}",
+    "featureAdded": "特征 {name}（{type}）已添加",
+    "featureRemoved": "特征 {name}（{type}）已删除",
+    "bodyAdded": "实体 {name} 已添加：{volume} mm³",
+    "bodyRemoved": "实体 {name} 已删除：{volume} mm³",
+    "mass": "质量 {from} → {to} g（{delta} g）",
+    "volume": "体积 {from} → {to} mm³（{delta}）",
+    "size": "尺寸 {from} → {to} mm",
+    "faces": "面：{moved} 个移动，{reshaped} 个改形，{added} 个添加，{removed} 个删除",
+    "faceMoved": "面 {index} 沿其法线移动了 {offset} mm",
+    "faceTurned": "{feature} 的面 {index} 转动了 {angle}°",
+    "legend": "视图中：移动的面为蓝色，改形的面为青色，转动的面为紫色，添加的面为绿色；红点表示删除面的位置。"
+  },
+  "measurePanel": {
+    "title": "测量",
+    "kernelNotReady": "内核尚未就绪。",
+    "notExact": "此更改构建完成后显示测量结果。",
+    "modelSectionTitle": "模型",
+    "rows": {
+      "bodies": "实体数",
+      "totalVolume": "总体积",
+      "totalArea": "总面积",
+      "totalMass": "总质量",
+      "centerOfMass": "质心",
+      "volume": "体积",
+      "material": "材料",
+      "mass": "质量",
+      "surfaceArea": "表面积",
+      "boundingBox": "边界框",
+      "bboxDiagonal": "边界框对角线",
+      "bboxMin": "边界框最小值",
+      "bboxMax": "边界框最大值",
+      "distance": "距离",
+      "angle": "角度",
+      "minClearance": "最小间隙",
+      "faceAngle": "面间夹角"
+    },
+    "hints": {
+      "measureHint": "所选实体的质量属性；选择 2 个面/边以测量距离与角度。",
+      "selectBody": "选择一个实体以查看其质量属性。",
+      "oneEntitySelected": "已选择 1 个元素——再选一个。",
+      "noEntitiesSelected": "未选择任何面或边。",
+      "noInterference": "未检测到干涉。"
+    },
+    "interference": {
+      "sectionTitle": "干涉检查",
+      "checkButton": "检查干涉（{count, plural, other {# 个实体}}）",
+      "bodyFallback": "实体 {number}"
+    }
+  },
+  "materialsPanel": {
+    "title": "材质",
+    "noBodiesHint": "还没有实体。",
+    "defaultBodyName": "实体 {number}",
+    "fields": {
+      "body": "实体",
+      "color": "颜色",
+      "metalness": "金属度",
+      "roughness": "粗糙度",
+      "envIntensity": "环境强度"
+    },
+    "presets": {
+      "aluminum": "铝",
+      "steel": "钢",
+      "plastic": "塑料",
+      "brass": "黄铜",
+      "copper": "铜",
+      "chrome": "铬",
+      "rubber": "橡胶",
+      "custom": "自定义"
+    },
+    "electrical": {
+      "title": "电气",
+      "conductivity": "电导率",
+      "thickness": "成品厚度",
+      "dielectric": "介电常数 εr",
+      "hint": "由导体声明，绝不使用默认值。"
+    }
+  },
+  "placementEditor": {
+    "title": "放置",
+    "placedTitle": "在 {file} 中的移动",
+    "posLabel": "位置",
+    "rotLabel": "旋转°",
+    "scaleLabel": "缩放",
+    "resetTitle": "重置放置",
+    "resetButton": "重置"
+  },
+  "importModal": {
+    "title": "导入",
+    "unsupported": {
+      "cantImport": "<strong>.{ext}</strong> 无法直接导入。",
+      "defaultMessage": "该文件不包含 3D 应用可解码的几何数据。请将其导出为 STEP、OBJ 或独立完整的 GLB 后重试。"
+    },
+    "sections": {
+      "file": "文件",
+      "name": "名称",
+      "importAs": "导入为"
+    },
+    "brepHint": "精确 B-rep · {format}——作为实体导入。",
+    "meshHint": "网格 · {verts} 个顶点 · {tris} 个三角面 · {size} 毫米",
+    "meshBody": {
+      "label": "网格实体",
+      "hint": "三角面片曲面——可绘制、雕刻、导出。"
+    },
+    "pointCloud": {
+      "label": "{recommended, select, true {点云（推荐）} other {点云}}",
+      "hint": "仅保留顶点——源文件{pointsCandidate, select, true {没有面} other {有面，但你可以将其丢弃}}。"
+    },
+    "defaultBrepName": "导入 {format}",
+    "defaultPointCloudName": "点云",
+    "defaultMeshName": "已导入网格",
+    "close": "关闭",
+    "cancel": "取消",
+    "importButton": "导入",
+    "nativeHint": "可编辑的原生图 · {count} 个源节点和修改器节点。"
+  },
+  "threeDSummary": {
+    "readError": "无法读取零件",
+    "loadingLabel": "正在加载零件…",
+    "featureCount": "{count, plural, other {# 个特征}}",
+    "timelineLabel": "时间线",
+    "noFeaturesLabel": "暂无特征。",
+    "suppressedBadge": "已抑制",
+    "errorBadge": "错误",
+    "parametersLabel": "参数",
+    "featureTypes": {
+      "sketch": "草图",
+      "extrude": "拉伸",
+      "revolve": "旋转",
+      "sweep": "扫描",
+      "loft": "放样",
+      "fillet": "圆角",
+      "chamfer": "倒角",
+      "shell": "抽壳",
+      "hole": "孔",
+      "pattern": "阵列",
+      "mirror": "镜像",
+      "boolean": "布尔运算",
+      "draft": "拔模"
+    }
+  },
+  "rightPanel": {
+    "launchSection": {
+      "title": "模拟",
+      "launchButton": "启动模拟…",
+      "secondsLabel": "Seconds to simulate",
+      "commandsLabel": "Commands (one JSON object per line)",
+      "commandsPlaceholder": "For example {example}",
+      "commandProblems": "Commands not read: {problems}"
+    },
+    "replaySection": {
+      "title": "Replay a run",
+      "runLabel": "Run of this design",
+      "pickRun": "Pick a run to replay",
+      "noRuns": "No run of this design yet",
+      "refresh": "List the runs again",
+      "clear": "Stop the replay",
+      "frameLabel": "Frame of the run",
+      "frameAt": "Frame {frame} of {frames} · {seconds} s",
+      "unmapped": "{count} bodies of the run are not in this design: {ids}",
+      "missing": "{count} bodies have no mesh here: {ids}",
+      "jointsRefused": "The jointed bodies stand where their own frames put them: {reason}",
+      "jointAtRad": "Joint {joint}: {value} rad",
+      "jointAtMm": "Joint {joint}: {value} mm",
+      "noFrames": "This run recorded no simulation frames.",
+      "flightsHere": "Flights in this place",
+      "scenesHere": "Runs of the scenes placed here",
+      "worldRuns": "Runs of the world this models"
+    },
+    "trackReplaySection": {
+      "title": "Replay recorded tracks",
+      "recordingLabel": "Recorded track stream",
+      "pickRecording": "Pick a recording to replay",
+      "noRecordings": "No recorded track stream beside this document",
+      "recordingRow": "{name} · {kind}, {tracks} tracks",
+      "kinds": {
+        "aircraft": "Aircraft",
+        "vessel": "Vessels",
+        "satellite": "Satellites",
+        "vehicle": "Ground vehicles"
+      },
+      "refresh": "List the recordings again",
+      "clear": "Return the tracks to real time",
+      "at": "Drawn at {time}",
+      "span": "Recorded {start} to {end}",
+      "timeBar": "The time bar scrubs, plays and pauses this replay.",
+      "noTimeBar": "This page has no time bar: the replay stays at the instant it was given."
+    },
+    "rideSection": {
+      "title": "Ride",
+      "subjectLabel": "What the camera rides",
+      "pickSubject": "Pick a track or a unit to ride",
+      "noSubjects": "Nothing to ride is drawn here yet",
+      "row": "{name} · {timing}",
+      "kinds": {
+        "aircraft": "Aircraft",
+        "vessel": "Vessels",
+        "satellite": "Satellites",
+        "vehicle": "Ground vehicles",
+        "body": "Units and bodies of this document"
+      },
+      "timings": {
+        "live": "Live",
+        "recorded": "Recorded",
+        "simulated": "Simulated",
+        "document": "in this document"
+      },
+      "viewLabel": "How the camera rides it",
+      "views": {
+        "chase": "Chase: behind and above it",
+        "cockpit": "Cockpit: at it, looking where it points",
+        "orbit": "Orbit: circling it (drag to move round it)"
+      },
+      "ride": "Ride it",
+      "stop": "Stop riding",
+      "refresh": "List what is drawn again",
+      "now": "Riding {target} · {view}"
+    }
+  },
+  "scenePanel": {
+    "sectionTitle": "场景",
+    "createDrawingButton": "创建工程图",
+    "exportSceneButton": "导出场景",
+    "noBodiesHint": "还没有实体。"
+  },
+  "backdropPanel": {
+    "title": "背景",
+    "hint": "模型周围的三维场景,随相机转动。反射效果不受影响。",
+    "presets": {
+      "none": "无",
+      "studio": "工作室",
+      "natural": "自然",
+      "home": "家居",
+      "store": "商店",
+      "warehouse": "仓库",
+      "factory": "工厂",
+      "space": "太空",
+      "grid": "网格"
+    }
+  },
+  "modeBanner": {
+    "cancelTitle": "取消 (Esc)",
+    "done": "完成"
+  },
+  "sketchPlanePrompt": {
+    "title": "选择一个平面或面"
+  },
+  "layers": {
+    "label": "实体",
+    "groups": "分组",
+    "grid": "网格",
+    "edges": "边线",
+    "section": "剖面",
+    "sectionHint": "用可在视图中拖动的平面剖开场景。"
+  },
+  "sketchPinPrompt": {
+    "title": "点击要钉定的模型",
+    "kindLabel": "钉定到什么",
+    "anchorLabel": "钉定到其中哪一点",
+    "cancel": "取消钉位",
+    "kinds": {
+      "vertex": {
+        "label": "顶点",
+        "hint": "钉定到模型的一个角点"
+      },
+      "edge": {
+        "label": "边",
+        "hint": "钉定到边在草图平面上投影范围的一点"
+      },
+      "face": {
+        "label": "面",
+        "hint": "钉定到面在草图平面上投影范围的一点"
+      },
+      "body": {
+        "label": "实体",
+        "hint": "钉定到整个实体在草图平面上投影范围的一点"
+      }
+    },
+    "anchors": {
+      "vertex": "顶点",
+      "centroid": "形心",
+      "center": "中心",
+      "minU": "左边",
+      "maxU": "右边",
+      "minV": "下边",
+      "maxV": "上边",
+      "minU_minV": "左下",
+      "maxU_minV": "右下",
+      "minU_maxV": "左上",
+      "maxU_maxV": "右上"
+    }
+  },
+  "derivedOverlayPanel": {
+    "title": "派生叠加层",
+    "empty": "尚未从此设计派生出任何内容。",
+    "stale": "已过期",
+    "marks": "{count} 个标记",
+    "neverSaved": "派生叠加层由设计计算得出，绝不随设计保存。重新打开此文档时不会显示任何叠加层，直到重新计算为止。",
+    "trust": {
+      "trusted": "可信",
+      "degraded": "已降级",
+      "unreliable": "不可信"
+    },
+    "moved": {
+      "added": "新增了一个特征",
+      "removed": "删除了一个特征",
+      "changed": "某个特征已更改",
+      "planes": "某个基准平面已移动",
+      "parameters": "某个绑定参数已更改",
+      "document": "环境、动力学或实体设置已更改"
+    },
+    "dismiss": "忽略"
+  },
+  "sceneConstraints": {
+    "title": "场景约束",
+    "scope": "约束源网格顶点、边和三角形、草图实体、基准面或完整平面路径锚点。选择源和目标，再选择求解器可更改的坐标。不支持生成的 B-rep 拓扑标识和链接零件几何。求解产生一次可撤销编辑；保存后持久化。",
+    "invalid": "场景引用无效",
+    "unsatisfied": "未能满足所有关系；原始内容已保留。",
+    "refused": "求解器拒绝了此源；未应用编辑。",
+    "failed": "场景求解失败",
+    "targetA": "目标 A",
+    "targetB": "目标 B",
+    "relation": "关系",
+    "value": "距离（毫米）或角度（度）",
+    "tolerance": "绝对容差",
+    "addRelation": "添加关系",
+    "variables": "求解器可更改的坐标",
+    "feature": "源特征",
+    "field": "坐标",
+    "selectFeature": "选择源",
+    "selectField": "选择坐标",
+    "minimum": "最小值",
+    "maximum": "最大值",
+    "addVariable": "添加坐标",
+    "remove": "删除",
+    "residual": "当前绝对残差",
+    "solve": "求解场景",
+    "solving": "正在求解…",
+    "cancel": "取消",
+    "unavailable": "场景求解需要云端原生文档和可用的三维计算服务。",
+    "selectTarget": "选择目标",
+    "relations": {
+      "distance": "距离",
+      "coincident": "重合",
+      "parallel": "平行（同向）",
+      "perpendicular": "垂直",
+      "angle": "角度",
+      "pointOnPlane": "点在平面上"
+    },
+    "targets": {
+      "vertex": "源顶点",
+      "edge": "源边",
+      "face": "源三角形",
+      "point": "草图点",
+      "line": "草图直线",
+      "plane": "基准面",
+      "midpoint": "整条路径中点",
+      "edgeLeft": "整条路径左边缘",
+      "edgeRight": "整条路径右边缘"
+    }
+  },
+  "sketchView2D": {
+    "title": "{name} · 2D",
+    "fit": "适合视图",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "export": "导出草图",
+    "close": "关闭 2D 视图",
+    "canvasLabel": "草图绘图，{segments, plural, other {# 条线段}}",
+    "empty": "此草图中还没有绘制任何内容。",
+    "dropped": "{count, plural, other {# 项未绘制}}"
+  },
+  "operations": {
+    "extrude": {
+      "label": "拉伸",
+      "description": "将草图的区域拉伸为实体。",
+      "params": {
+        "profile": "轮廓",
+        "distance": "距离",
+        "symmetric": "对称",
+        "reverse": "反向",
+        "distance2": "距离 2",
+        "draftAngle": "拔模角",
+        "through": "完全贯通",
+        "upToFace": "至面",
+        "operation": "操作",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "revolve": {
+      "label": "旋转",
+      "description": "将草图的区域绕轴旋转成实体。",
+      "params": {
+        "profile": "轮廓",
+        "axis": "轴",
+        "angle": "角度",
+        "reverse": "反向",
+        "operation": "操作",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "sweep": {
+      "label": "扫描",
+      "description": "沿路径草图或空间曲线扫描轮廓草图。",
+      "params": {
+        "profile": "轮廓",
+        "path": "路径",
+        "frame": "框架",
+        "up": "向上方向",
+        "guide": "引导曲线",
+        "twist": "扭转",
+        "operation": "操作",
+        "surface": "Surface (no inside)"
+      },
+      "values": {
+        "frame": {
+          "minimal": "最小",
+          "frenet": "弗雷内",
+          "up": "固定向上",
+          "guide": "引导曲线"
+        }
+      }
+    },
+    "curve": {
+      "label": "曲线",
+      "description": "供扫描沿其行进的空间曲线：过点的样条、带弯曲的折线或螺旋线。",
+      "params": {
+        "kind": "类型",
+        "points": "点",
+        "startTangent": "起点切线",
+        "endTangent": "终点切线",
+        "tangents": "内部切线",
+        "tangentScale": "切线比例",
+        "closed": "闭合",
+        "bendRadius": "弯曲半径",
+        "origin": "原点",
+        "axis": "轴",
+        "radius": "半径",
+        "pitch": "螺距",
+        "turns": "圈数",
+        "rightHanded": "右旋",
+        "start": "起始方向",
+        "xAxis": "起点平面 x 轴"
+      },
+      "values": {
+        "kind": {
+          "spline": "样条",
+          "polyline": "折线",
+          "helix": "螺旋线"
+        }
+      },
+      "items": {
+        "tangents": {
+          "at": "点",
+          "direction": "方向"
+        }
+      }
+    },
+    "rod": {
+      "label": "杆",
+      "description": "导线、引脚、绳、头发或扁平软线：一根有截面和材料的弹性杆，两端固定在端口或物体上，由杆类求解器模拟。",
+      "params": {
+        "points": "点",
+        "strands": "股",
+        "material": "材料",
+        "section": "截面",
+        "from": "起点",
+        "to": "终点",
+        "length": "长度",
+        "slack": "松弛",
+        "up": "宽度方向",
+        "segment": "节点间距",
+        "file": "线束文件",
+        "pins": "固定点",
+        "guides": "引导线束"
+      },
+      "items": {
+        "from": {
+          "port": "端口",
+          "body": "物体",
+          "hold": "固定方式"
+        },
+        "to": {
+          "port": "端口",
+          "body": "物体",
+          "hold": "固定方式"
+        },
+        "pins": {
+          "strand": "线束",
+          "along": "沿线距离",
+          "at": "位置"
+        }
+      }
+    },
+    "loft": {
+      "label": "放样",
+      "description": "生成穿过两个或多个草图截面的实体。",
+      "params": {
+        "profiles": "轮廓",
+        "ruled": "直纹",
+        "closed": "闭合",
+        "operation": "操作",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "fillet": {
+      "label": "圆角",
+      "description": "对所选边线倒圆角。",
+      "params": {
+        "edges": "边线",
+        "radius": "半径",
+        "radius2": "终止半径"
+      }
+    },
+    "chamfer": {
+      "label": "倒角",
+      "description": "对所选边线倒角。",
+      "params": {
+        "edges": "边线",
+        "distance": "距离",
+        "distance2": "距离 2"
+      }
+    },
+    "shell": {
+      "label": "抽壳",
+      "description": "将实体掏空并打开所选面。",
+      "params": {
+        "faces": "面",
+        "thickness": "厚度",
+        "outward": "向外"
+      }
+    },
+    "box": {
+      "label": "长方体",
+      "description": "添加长方体。",
+      "params": {
+        "center": "中心",
+        "size": "大小",
+        "operation": "操作"
+      }
+    },
+    "import": {
+      "label": "导入",
+      "description": "将 STEP 或 IGES 实体嵌入零件。"
+    },
+    "externalPart": {
+      "label": "链接零件",
+      "description": "将另一文件的零件以链接方式放入此零件：该文件的修改会在此显示。"
+    },
+    "cylinder": {
+      "label": "圆柱体",
+      "description": "添加圆柱体。",
+      "params": {
+        "center": "中心",
+        "axis": "轴",
+        "radius": "半径",
+        "height": "高度",
+        "operation": "操作"
+      }
+    },
+    "sphere": {
+      "label": "球体",
+      "description": "添加球体。",
+      "params": {
+        "center": "中心",
+        "radius": "半径",
+        "operation": "操作"
+      }
+    },
+    "cone": {
+      "label": "圆锥体",
+      "description": "添加圆锥体或圆台。",
+      "params": {
+        "center": "中心",
+        "axis": "轴",
+        "radius1": "底面半径",
+        "radius2": "终止半径",
+        "height": "高度",
+        "operation": "操作"
+      }
+    },
+    "makeHuman": {
+      "label": "人体",
+      "description": "添加由宏参数滑块塑形的 MakeHuman 人体。",
+      "params": {
+        "gender": "性别",
+        "age": "年龄",
+        "muscle": "肌肉",
+        "weight": "体重",
+        "height": "高度",
+        "proportions": "比例",
+        "cupsize": "罩杯",
+        "firmness": "紧致度",
+        "african": "非洲",
+        "asian": "亚洲",
+        "caucasian": "高加索",
+        "subdivision": "细分级别"
+      }
+    },
+    "linearPattern": {
+      "label": "线性阵列",
+      "description": "沿一个或两个方向复制特征的实体。",
+      "params": {
+        "seedFeature": "源特征",
+        "direction": "方向",
+        "spacing": "间距",
+        "count": "数量",
+        "direction2": "方向 2",
+        "spacing2": "间距 2",
+        "count2": "数量 2",
+        "operation": "Operation"
+      }
+    },
+    "circularPattern": {
+      "label": "圆周阵列",
+      "description": "绕轴复制特征的实体。",
+      "params": {
+        "seedFeature": "源特征",
+        "axis": "轴",
+        "count": "数量",
+        "angle": "角度",
+        "operation": "Operation"
+      }
+    },
+    "pathPattern": {
+      "label": "路径阵列",
+      "description": "沿草图路径复制特征的实体。",
+      "params": {
+        "seedFeature": "源特征",
+        "path": "路径",
+        "count": "数量",
+        "alignToPath": "沿路径对齐",
+        "operation": "Operation"
+      }
+    },
+    "mirror": {
+      "label": "镜像",
+      "description": "以平面为基准镜像特征的实体或全部实体。",
+      "params": {
+        "seedFeature": "源特征",
+        "plane": "平面",
+        "keepOriginal": "保留原件"
+      }
+    },
+    "datumPlane": {
+      "label": "基准面",
+      "description": "添加与另一平面偏移的平面。",
+      "params": {
+        "base": "基准",
+        "offset": "偏移",
+        "angle": "角度",
+        "method": "Placed by",
+        "base2": "Second plane",
+        "edge": "Edge",
+        "edge2": "Second edge",
+        "axis": "Axis",
+        "point": "Point",
+        "point2": "Second point",
+        "point3": "Third point",
+        "face": "Face",
+        "along": "Along the edge"
+      }
+    },
+    "draft": {
+      "label": "拔模",
+      "description": "使所选面形成锥度。",
+      "params": {
+        "faces": "面",
+        "angle": "角度",
+        "pullDirection": "拔模方向"
+      }
+    },
+    "hole": {
+      "label": "孔",
+      "description": "在所选面上钻孔。",
+      "params": {
+        "face": "面",
+        "positions": "位置",
+        "sketch": "位置草图",
+        "diameter": "直径",
+        "through": "完全贯通",
+        "depth": "深度",
+        "style": "样式",
+        "headDiameter": "头部直径",
+        "headDepth": "头部深度",
+        "size": "标准尺寸",
+        "tolerance": "公差",
+        "spare": "备用（留空）",
+        "thread": "螺纹",
+        "threadDepth": "Thread depth",
+        "threadKind": "螺纹类型"
+      },
+      "items": {
+        "tolerance": {
+          "upper": "上偏差",
+          "lower": "下偏差",
+          "class": "公差等级",
+          "basic": "理论正确尺寸"
+        }
+      },
+      "values": {
+        "threadKind": {
+          "cosmetic": "Cosmetic",
+          "modeled": "Modelled"
+        }
+      }
+    },
+    "transform": {
+      "label": "移动特征",
+      "description": "平移并旋转特征的实体。",
+      "params": {
+        "seedFeature": "源特征",
+        "translate": "平移",
+        "rotateAxis": "旋转轴",
+        "rotateAngle": "旋转角度"
+      }
+    },
+    "sheetMetal": {
+      "label": "Sheet metal rules",
+      "description": "The sheet's thickness, bend radius, K-factor and bend relief, which every sheet-metal feature of the part uses.",
+      "params": {
+        "thickness": "Thickness",
+        "bendRadius": "Bend radius",
+        "kFactor": "K-factor",
+        "relief": "Relief",
+        "reliefWidth": "Relief width",
+        "reliefDepth": "Relief depth",
+        "cornerRelief": "Corner relief",
+        "cornerReliefSize": "Corner relief size",
+        "gaugeTable": "Gauge table",
+        "gauge": "Gauge",
+        "gauges": "Custom gauges"
+      },
+      "items": {
+        "gauges": {
+          "gauge": "Gauge",
+          "thickness": "Thickness",
+          "bendRadius": "Bend radius",
+          "kFactor": "K-factor"
+        }
+      }
+    },
+    "sheetCorner": {
+      "label": "Corner relief",
+      "description": "Sets the relief where two flanges' bends meet at one corner.",
+      "params": {
+        "flanges": "Flanges",
+        "relief": "Relief",
+        "size": "Size"
+      }
+    },
+    "sheetConvert": {
+      "label": "Convert to sheet metal",
+      "description": "Makes a thin-walled part sheet metal: its walls become flanges on the base wall picked.",
+      "params": {
+        "face": "Base face",
+        "bendRadius": "Bend radius"
+      }
+    },
+    "sheetBase": {
+      "label": "Base flange",
+      "description": "Makes a closed sketch profile into a sheet as thick as the rules say.",
+      "params": {
+        "profile": "Profile",
+        "thickness": "Thickness",
+        "reverse": "Reverse"
+      }
+    },
+    "sheetFlange": {
+      "label": "折边",
+      "description": "从所选边线折出钣金壁。",
+      "params": {
+        "edge": "边线",
+        "length": "长度",
+        "angle": "角度",
+        "thickness": "厚度",
+        "bendRadius": "折弯半径",
+        "position": "Bend position",
+        "startOffset": "Start offset",
+        "endOffset": "End offset"
+      }
+    },
+    "sheetHem": {
+      "label": "Hem",
+      "description": "Folds the sheet's edge right back on itself.",
+      "params": {
+        "edge": "Edge",
+        "length": "Length",
+        "gap": "Gap",
+        "thickness": "Thickness"
+      }
+    },
+    "sheetFold": {
+      "label": "Fold",
+      "description": "Bends a flat sheet along a line sketched on it.",
+      "params": {
+        "sketch": "Sketch",
+        "line": "Line",
+        "angle": "Angle",
+        "bendRadius": "Bend radius",
+        "flip": "Flip side",
+        "reverse": "Reverse"
+      }
+    },
+    "sheetForm": {
+      "label": "Bead or louvre",
+      "description": "Presses a bead or a louvre into a flat sheet along a line sketched on it.",
+      "params": {
+        "kind": "Kind",
+        "sketch": "Sketch",
+        "line": "Line",
+        "width": "Width",
+        "depth": "Depth",
+        "thickness": "Thickness",
+        "reverse": "Reverse",
+        "flip": "Flip side"
+      }
+    },
+    "unfold": {
+      "label": "展开图",
+      "description": "将钣金折边展开为平面展开图。",
+      "params": {
+        "kFactor": "K 因子",
+        "bends": "Bends"
+      }
+    },
+    "sheetRefold": {
+      "label": "Refold",
+      "description": "Bends again what an unfold flattened, with what was cut across it.",
+      "params": {
+        "unfold": "Unfold"
+      }
+    },
+    "frameMember": {
+      "label": "Frame member",
+      "description": "Sweeps a structural section along the lines of a sketch, one member per line, trimmed where two meet.",
+      "params": {
+        "sketch": "Sketch",
+        "segments": "Lines",
+        "section": "Section",
+        "size": "Size",
+        "corner": "Corners",
+        "rotate": "Rotate",
+        "joint": "Joints"
+      }
+    },
+    "endCap": {
+      "label": "End cap",
+      "description": "Closes the open end of a frame member with a plate.",
+      "params": {
+        "face": "End face",
+        "thickness": "Thickness",
+        "inside": "Inside the tube",
+        "member": "Member",
+        "segment": "Line",
+        "end": "End"
+      },
+      "values": {
+        "end": {
+          "start": "Start",
+          "end": "End",
+          "both": "Both"
+        }
+      }
+    },
+    "wrapText": {
+      "label": "环绕",
+      "description": "将二维模板环绕在圆柱面上，凸起或凹陷。",
+      "params": {
+        "depth": "深度",
+        "mode": "模式"
+      },
+      "values": {
+        "mode": {
+          "emboss": "凸雕",
+          "engrave": "雕刻"
+        }
+      }
+    },
+    "deleteFace": {
+      "label": "删除面",
+      "description": "删除所选面并修复实体。",
+      "params": {
+        "faces": "面"
+      }
+    },
+    "fullRound": {
+      "label": "全周圆角",
+      "description": "用相切过渡替换所选条状面。",
+      "params": {
+        "face": "面"
+      }
+    },
+    "dome": {
+      "label": "圆顶",
+      "description": "使所选面凸起。",
+      "params": {
+        "face": "面",
+        "height": "高度",
+        "rings": "平滑度"
+      }
+    },
+    "copyBody": {
+      "label": "复制实体",
+      "description": "复制实体并平移、旋转。",
+      "params": {
+        "bodyId": "实体",
+        "translate": "平移",
+        "rotateAxis": "旋转轴",
+        "rotateAngle": "旋转角度",
+        "count": "数量"
+      }
+    },
+    "thread": {
+      "label": "螺纹",
+      "description": "在所选圆柱面上切出或凸起螺纹。",
+      "params": {
+        "face": "面",
+        "pitch": "螺距",
+        "length": "长度",
+        "depth": "深度",
+        "internal": "内螺纹",
+        "rightHanded": "右旋"
+      }
+    },
+    "coil": {
+      "label": "螺旋",
+      "description": "沿轴线对草图轮廓进行螺旋扫描。",
+      "params": {
+        "profile": "轮廓",
+        "axis": "轴",
+        "pitch": "螺距",
+        "turns": "圈数",
+        "rightHanded": "右旋",
+        "operation": "操作"
+      }
+    },
+    "combine": {
+      "label": "组合",
+      "description": "对全部实体求并、求差或求交。",
+      "params": {
+        "operation": "操作"
+      },
+      "values": {
+        "operation": {
+          "union": "并集",
+          "subtract": "差集",
+          "intersect": "交集"
+        }
+      }
+    },
+    "offsetFaces": {
+      "label": "偏移面",
+      "description": "沿法向推拉所选面。",
+      "params": {
+        "faces": "面",
+        "distance": "距离"
+      }
+    },
+    "thicken": {
+      "label": "加厚",
+      "description": "统一增厚（+）或减薄（−）所有实体。",
+      "params": {
+        "distance": "距离",
+        "bodies": "Surfaces",
+        "symmetric": "Both sides"
+      }
+    },
+    "split": {
+      "label": "分割",
+      "description": "用平面将实体分割成多块。",
+      "params": {
+        "plane": "平面"
+      }
+    },
+    "scale": {
+      "label": "缩放",
+      "description": "以一点为基准统一缩放所有实体。",
+      "params": {
+        "factor": "系数",
+        "center": "中心"
+      }
+    },
+    "rib": {
+      "label": "加强筋",
+      "description": "沿草图链生成指定厚度的壁。",
+      "params": {
+        "sketch": "草图",
+        "thickness": "厚度",
+        "depth": "深度",
+        "bothSides": "双侧",
+        "operation": "操作"
+      }
+    },
+    "sketch": {
+      "label": "草图",
+      "description": "在平面或面上添加二维草图：点、线段和约束。"
+    },
+    "code": {
+      "label": "代码零件",
+      "description": "添加代码文件（TS、JS、Python 或 Rust，使用 CommandAGI SDK）声明的零件。"
+    },
+    "subdivBody": {
+      "label": "细分实体",
+      "description": "由控制网格添加 Catmull-Clark 细分实体。"
+    },
+    "meshBody": {
+      "label": "网格实体",
+      "description": "添加三角网格实体。"
+    },
+    "meshModifier": {
+      "label": "网格修改器",
+      "description": "修改另一网格：置换、平滑、细分、实体化或收缩包裹。",
+      "params": {
+        "distance": "距离（毫米）",
+        "normalWeighting": "法线权重",
+        "thickness": "厚度（毫米）",
+        "levels": "细分级别",
+        "limitSurface": "投影到极限曲面",
+        "iterations": "迭代次数",
+        "factor": "系数",
+        "preserveBoundary": "保留边界",
+        "offset": "偏移（毫米）"
+      },
+      "values": {
+        "normalWeighting": {
+          "area": "三角形面积",
+          "angle": "多边形顶角"
+        }
+      }
+    },
+    "generate": {
+      "label": "生成",
+      "description": "将生成模型作为零件的一步；其结果作为独立特征加入。"
+    },
+    "pointCloud": {
+      "label": "点云",
+      "description": "添加点云。"
+    },
+    "gaussianSplat": {
+      "label": "高斯泼溅",
+      "description": "添加高斯泼溅体。"
+    },
+    "molecule": {
+      "label": "分子",
+      "description": "添加原子和化学键。"
+    },
+    "skeleton": {
+      "label": "骨架",
+      "description": "添加带半径的节点树（神经元、血管）。"
+    },
+    "volume": {
+      "label": "体数据",
+      "description": "添加体素数据（CT、MRI、显微镜）。"
+    },
+    "graph": {
+      "label": "图",
+      "description": "添加位于三维位置并由边连接的节点。"
+    },
+    "pcbTrace": {
+      "label": "走线",
+      "description": "沿草图的点添加铜走线。",
+      "params": {
+        "rule": "布线规则",
+        "bias": "拐角偏好",
+        "width": "宽度 (mm)"
+      }
+    },
+    "generateVia": {
+      "label": "过孔",
+      "description": "添加穿过铜层的金属化过孔。",
+      "params": {
+        "drillMm": "钻孔 (mm)",
+        "padDiameterMm": "焊盘 Ø (mm)"
+      }
+    },
+    "platedHole": {
+      "label": "金属化孔",
+      "description": "添加带焊盘的金属化通孔。",
+      "params": {
+        "drillMm": "钻孔 (mm)",
+        "padDiameterMm": "焊盘 Ø (mm)"
+      }
+    },
+    "copperPour": {
+      "label": "铺铜",
+      "description": "填充铜层的封闭区域。"
+    },
+    "embossText": {
+      "label": "浮雕",
+      "description": "在所选面上凸起文字，或将文字刻入该面。",
+      "params": {
+        "face": "面",
+        "text": "文字",
+        "size": "大小",
+        "depth": "深度",
+        "mode": "模式",
+        "wrap": "环绕该面"
+      },
+      "values": {
+        "mode": {
+          "emboss": "凸起",
+          "engrave": "雕刻"
+        }
+      }
+    },
+    "filletAllEdges": {
+      "label": "所有边圆角",
+      "description": "对所有实体的每条边倒圆角。",
+      "params": {
+        "radius": "半径"
+      }
+    },
+    "chamferAllEdges": {
+      "label": "所有边倒角",
+      "description": "对所有实体的每条边倒角。",
+      "params": {
+        "distance": "距离"
+      }
+    },
+    "sketchOffset": {
+      "label": "偏移",
+      "description": "在所选草图几何的一定距离处添加其副本。",
+      "params": {
+        "entities": "Geometry",
+        "distance": "距离"
+      }
+    },
+    "sketchMove": {
+      "label": "移动",
+      "description": "移动所选草图几何，或其副本。",
+      "params": {
+        "entities": "Geometry",
+        "across": "横向",
+        "up": "纵向",
+        "copy": "复制"
+      }
+    },
+    "sketchPattern": {
+      "label": "阵列",
+      "description": "按行和列复制所选草图几何。",
+      "params": {
+        "entities": "Geometry",
+        "across": "横向间距",
+        "up": "纵向间距",
+        "columns": "列数",
+        "rows": "行数"
+      }
+    },
+    "sketchCircularPattern": {
+      "label": "环形阵列",
+      "description": "绕一个中心复制所选草图几何。",
+      "params": {
+        "entities": "Geometry",
+        "centerX": "中心 X",
+        "centerY": "中心 Y",
+        "count": "副本数",
+        "sweep": "扫掠角"
+      }
+    },
+    "sketchText": {
+      "label": "文字",
+      "description": "将文字的轮廓添加到草图。",
+      "params": {
+        "text": "文字",
+        "size": "大小",
+        "font": "Typeface",
+        "x": "Start X",
+        "y": "Start Y",
+        "angle": "Angle"
+      }
+    },
+    "sketchScale": {
+      "label": "Scale",
+      "description": "Scales the selected sketch geometry about a point, or a copy of it; the dimensions within it scale too.",
+      "params": {
+        "entities": "Geometry",
+        "factor": "Factor",
+        "centerX": "Centre X",
+        "centerY": "Centre Y",
+        "copy": "Copy"
+      }
+    },
+    "sketchEquation": {
+      "label": "Equation curve",
+      "description": "Adds a curve drawn by x(t) and y(t) over a range of t.",
+      "params": {
+        "id": "Curve",
+        "x": "x(t)",
+        "y": "y(t)",
+        "from": "t from",
+        "to": "t to",
+        "points": "Points"
+      }
+    },
+    "sketchInsertDrawing": {
+      "label": "Insert drawing",
+      "description": "Reads a DXF or SVG drawing into the sketch, at its size in its units."
+    },
+    "saveView": {
+      "label": "保存视图",
+      "description": "在文档中以名称保存相机：“视图”菜单可应用它。",
+      "params": {
+        "name": "名称",
+        "camera": "相机",
+        "ride": "Ride"
+      },
+      "items": {
+        "ride": {
+          "target": "Rides",
+          "view": "View"
+        }
+      }
+    },
+    "datumAxis": {
+      "label": "Datum axis",
+      "description": "Adds a construction axis: a round face's axis, at right angles to a face, where two planes meet, through two points, or along an edge.",
+      "params": {
+        "method": "Placed by",
+        "face": "Face",
+        "edge": "Edge",
+        "plane": "First plane",
+        "plane2": "Second plane",
+        "point": "Point",
+        "point2": "Second point"
+      }
+    },
+    "datumPoint": {
+      "label": "Datum point",
+      "description": "Adds a construction point: at a corner, where an edge meets a plane, where three planes meet, or at a circle's or a sphere's centre.",
+      "params": {
+        "method": "Placed by",
+        "point": "Point",
+        "edge": "Edge",
+        "face": "Sphere",
+        "plane": "First plane",
+        "plane2": "Second plane",
+        "plane3": "Third plane"
+      }
+    },
+    "trimSurface": {
+      "label": "Trim",
+      "description": "Cuts a surface by a plane and keeps one side.",
+      "params": {
+        "body": "Surface",
+        "tool": "Cutting plane",
+        "keepFront": "Keep the side the plane faces",
+        "toolBody": "Cutting surface"
+      }
+    },
+    "untrimSurface": {
+      "label": "Untrim",
+      "description": "Fills the openings cut into a surface's faces.",
+      "params": {
+        "body": "Surface",
+        "edges": "Openings (an edge of each)"
+      }
+    },
+    "extendSurface": {
+      "label": "Extend",
+      "description": "Grows a surface past its open edges.",
+      "params": {
+        "edges": "Open edges",
+        "distance": "Distance"
+      }
+    },
+    "stitch": {
+      "label": "Stitch",
+      "description": "Joins surfaces that share their edges into one body; a solid when they close a volume.",
+      "params": {
+        "bodies": "Surfaces",
+        "tolerance": "Gap tolerance"
+      }
+    },
+    "offsetSurface": {
+      "label": "Offset surface",
+      "description": "Makes a surface at a distance from a surface, along its normal.",
+      "params": {
+        "body": "Surface",
+        "distance": "Distance"
+      }
+    },
+    "replaceFace": {
+      "label": "Replace face",
+      "description": "Replaces a face of a solid by a surface: the faces next to it are continued to the surface.",
+      "params": {
+        "face": "Face",
+        "surface": "Surface"
+      }
+    }
+  },
+  "values": {
+    "RideView": {
+      "chase": "Chase",
+      "cockpit": "Cockpit",
+      "orbit": "Orbit"
+    },
+    "BooleanMode": {
+      "new": "新实体",
+      "add": "相加",
+      "cut": "相减",
+      "intersect": "相交"
+    },
+    "HoleStyle": {
+      "simple": "简单",
+      "counterbore": "柱形沉孔",
+      "countersink": "锥形沉孔",
+      "tapped": "Tapped"
+    },
+    "RoutingRule": {
+      "45": "45°",
+      "90": "90°（曼哈顿）",
+      "any": "任意角度"
+    },
+    "RouteBias": {
+      "x-first": "先沿 u",
+      "y-first": "先沿 v"
+    },
+    "ManufacturingProcess": {
+      "cnc-milling": "数控铣削",
+      "cnc-turning": "数控车削",
+      "laser-cutting": "激光切割",
+      "waterjet-cutting": "水刀切割",
+      "sheet-metal-bending": "钣金折弯",
+      "extrusion": "挤压",
+      "casting": "铸造",
+      "injection-moulding": "注塑",
+      "fdm-printing": "FDM 打印",
+      "sla-printing": "SLA 打印",
+      "sls-printing": "SLS 打印",
+      "mjf-printing": "MJF 打印",
+      "welding": "焊接",
+      "grinding": "磨削",
+      "manual": "手工制作",
+      "purchased": "外购",
+      "other": "其他",
+      "glass-working": "玻璃加工",
+      "saw-cutting": "锯切",
+      "reference": "仅供参考"
+    },
+    "RodHold": {
+      "solder": "焊接",
+      "crimp": "压接",
+      "insert": "插入",
+      "pin": "铰接"
+    },
+    "QuantityUnit": {
+      "each": "个",
+      "g": "g",
+      "kg": "kg",
+      "m": "m",
+      "mm": "mm",
+      "ml": "ml"
+    },
+    "CellChemistry": {
+      "alkaline": "碱性",
+      "lithium": "锂铁 (Li-FeS2)",
+      "nimh": "镍氢",
+      "li-ion": "锂离子",
+      "li-polymer": "锂聚合物",
+      "lifepo4": "磷酸铁锂"
+    },
+    "SheetRelief": {
+      "none": "None",
+      "rectangular": "Rectangular",
+      "obround": "Obround"
+    },
+    "SheetFormKind": {
+      "bead": "Bead",
+      "louvre": "Louvre"
+    },
+    "FlangePosition": {
+      "outside": "Bend outside",
+      "materialInside": "Material inside",
+      "materialOutside": "Material outside"
+    },
+    "FrameProfile": {
+      "squareTube": "Square tube",
+      "rectTube": "Rectangular tube",
+      "angle": "Angle",
+      "channel": "Channel",
+      "roundTube": "Round tube"
+    },
+    "FrameCorner": {
+      "miter": "Miter",
+      "butt": "Butt",
+      "none": "None"
+    },
+    "DatumPlaneMethod": {
+      "offset": "Offset or angle",
+      "midplane": "Midplane",
+      "twoEdges": "Two edges",
+      "axisPoint": "Axis and point",
+      "threePoints": "Three points",
+      "tangent": "Tangent",
+      "alongPath": "Along an edge",
+      "perpendicular": "Perpendicular"
+    },
+    "DatumAxisMethod": {
+      "cylinder": "Round face's axis",
+      "perpendicular": "Perpendicular to a face",
+      "twoPlanes": "Two planes",
+      "twoPoints": "Two points",
+      "edge": "Along an edge"
+    },
+    "DatumPointMethod": {
+      "vertex": "At a point",
+      "edgePlane": "Edge and plane",
+      "threePlanes": "Three planes",
+      "center": "Centre"
+    },
+    "CornerRelief": {
+      "none": "None",
+      "square": "Square",
+      "round": "Round",
+      "tear": "Tear"
+    },
+    "GaugeTable": {
+      "steel": "Steel",
+      "stainless": "Stainless steel",
+      "aluminium": "Aluminium",
+      "custom": "Custom"
+    },
+    "FrameJoint": {
+      "trim": "Trim to member",
+      "cope": "Cope",
+      "butt": "Butt",
+      "none": "None"
+    }
+  },
+  "tools": {
+    "sculpt": {
+      "label": "雕刻笔刷",
+      "options": {
+        "brush": "笔刷",
+        "radius": "半径",
+        "strength": "强度",
+        "invert": "反转"
+      },
+      "values": {
+        "brush": {
+          "grab": "抓取",
+          "draw": "绘制",
+          "smooth": "平滑",
+          "inflate": "膨胀",
+          "pinch": "收缩",
+          "flatten": "压平"
+        }
+      }
+    },
+    "paint": {
+      "label": "绘画",
+      "options": {
+        "tool": "工具",
+        "color": "颜色",
+        "width": "宽度",
+        "fill": "填充",
+        "text": "要放置的文字"
+      },
+      "values": {
+        "tool": {
+          "move": "移动 / 环绕",
+          "brush": "画笔",
+          "line": "直线",
+          "rect": "矩形",
+          "ellipse": "椭圆",
+          "text": "文字",
+          "sticker": "贴纸",
+          "eraser": "擦除"
+        }
+      }
+    },
+    "volume": {
+      "label": "体数据",
+      "options": {
+        "render": "显示",
+        "iso": "阈值"
+      },
+      "values": {
+        "render": {
+          "slices": "切片",
+          "iso": "等值面"
+        }
+      }
+    },
+    "sketch-polygon": {
+      "label": "多边形",
+      "options": {
+        "sides": "边数",
+        "mode": "类型"
+      },
+      "values": {
+        "mode": {
+          "inscribed": "内接",
+          "circumscribed": "外切",
+          "edge": "按边"
+        }
+      }
+    },
+    "sketch-fillet": {
+      "label": "圆角",
+      "options": {
+        "radius": "半径"
+      }
+    },
+    "sketch-chamfer": {
+      "label": "倒角",
+      "options": {
+        "mode": "Kind",
+        "distance": "距离",
+        "distance2": "距离 2",
+        "angle": "Angle"
+      },
+      "values": {
+        "mode": {
+          "equal": "Equal distance",
+          "twoDistances": "Two distances",
+          "distanceAngle": "Distance and angle"
+        }
+      }
+    },
+    "sketch-select": {
+      "label": "选择"
+    },
+    "sketch-line": {
+      "label": "直线"
+    },
+    "sketch-rectangle": {
+      "label": "矩形",
+      "options": {
+        "mode": "类型"
+      },
+      "values": {
+        "mode": {
+          "corner": "两点",
+          "center": "中心",
+          "threePoint": "三点"
+        }
+      }
+    },
+    "sketch-circle": {
+      "label": "圆",
+      "options": {
+        "mode": "类型"
+      },
+      "values": {
+        "mode": {
+          "center": "中心",
+          "twoPoint": "两点",
+          "threePoint": "三点",
+          "twoTangent": "2-tangent",
+          "threeTangent": "3-tangent"
+        }
+      }
+    },
+    "sketch-arc": {
+      "label": "圆弧（圆心）",
+      "options": {
+        "mode": "类型"
+      },
+      "values": {
+        "mode": {
+          "center": "中心",
+          "tangent": "相切"
+        }
+      }
+    },
+    "sketch-arc3": {
+      "label": "三点圆弧"
+    },
+    "sketch-ellipse": {
+      "label": "椭圆",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "full": "Ellipse",
+          "arc": "Elliptical arc"
+        }
+      }
+    },
+    "sketch-slot": {
+      "label": "槽",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "centerToCenter": "Centre to centre",
+          "overall": "Overall",
+          "centerPoint": "Centre point",
+          "threePointArc": "3-point arc",
+          "centerPointArc": "Centre-point arc"
+        }
+      }
+    },
+    "sketch-conic": {
+      "label": "Conic",
+      "options": {
+        "rho": "Rho"
+      }
+    },
+    "sketch-break": {
+      "label": "Break"
+    },
+    "sketch-divide": {
+      "label": "Divide",
+      "options": {
+        "count": "Pieces"
+      }
+    },
+    "sketch-blend": {
+      "label": "Blend curve"
+    },
+    "sketch-spline": {
+      "label": "样条曲线",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "fit": "Fit points",
+          "controlPoints": "Control points"
+        }
+      }
+    },
+    "sketch-trim": {
+      "label": "修剪"
+    },
+    "sketch-extend": {
+      "label": "延伸"
+    },
+    "sketch-split": {
+      "label": "分割"
+    },
+    "sketch-dimension": {
+      "label": "尺寸",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "smart": "Smart",
+          "ordinate": "Ordinate",
+          "angleToAxis": "Angle to axis",
+          "chamfer": "Chamfer"
+        }
+      }
+    },
+    "sketch-text": {
+      "label": "Text",
+      "options": {
+        "text": "Words",
+        "font": "Typeface",
+        "size": "Height",
+        "angle": "Angle"
+      },
+      "values": {
+        "font": {
+          "liberation-sans": "Liberation Sans",
+          "noto-serif": "Noto Serif",
+          "noto-sans-mono": "Noto Sans Mono"
+        }
+      }
+    }
+  },
+  "picks": {
+    "face": "选取一个面…",
+    "edge": "选取一条边…",
+    "corner": "选取一条边、一个面或一个角点…",
+    "view": "当前视图",
+    "profile": "Pick a sketch or a profile…",
+    "axis": "Pick an axis: a straight edge…",
+    "plane": "Pick a plane: a flat face…",
+    "sketch": "Pick a sketch…",
+    "sketchEntities": "Pick points and segments of the sketch…",
+    "path": "Pick a path: a sketch…",
+    "body": "Pick a body…",
+    "feature": "Pick the body of a feature…",
+    "twoFaces": "Pick two faces of two bodies…",
+    "point": "Pick a point: a corner, an edge or a face…"
+  },
+  "inspector": {
+    "params": {
+      "name": "名称",
+      "suppressed": "抑制"
+    }
+  },
+  "engineeringPanel": {
+    "title": "工程数据",
+    "pickBody": "选择一个实体，说明它的材料和制造方式。",
+    "name": "实体名称",
+    "material": "材料牌号",
+    "noMaterial": "无牌号",
+    "materialRow": "密度 {density} g/cm³。来源：{source}",
+    "materialNotShipped": "{id} 不在任何材料表中：本文件夹的 materials/、其上级文件夹、用户级别和自带的表都没有它。",
+    "massDeclared": "质量 {grams} g（声明：{source}）",
+    "massFromDensity": "质量 {grams} g（体积 × 牌号密度）",
+    "massUnknown": "无质量：请给出材料牌号或称重质量。",
+    "params": {
+      "partNumber": "零件号",
+      "description": "描述",
+      "designation": "标记",
+      "process": "工艺",
+      "finish": "表面处理",
+      "mass": "称重质量",
+      "processName": "工艺名称",
+      "manufacturer": "制造商",
+      "mpn": "制造商零件号",
+      "datasheet": "数据手册",
+      "suppliers": "供应商",
+      "alternates": "替代来源",
+      "make": "制造方式",
+      "inspection": "检验",
+      "compliance": "合规",
+      "shipping": "运输",
+      "lifecycle": "生命周期",
+      "chemical": "工艺化学品",
+      "envelope": "外购件的包络",
+      "mountingHoles": "安装孔",
+      "need": "每单需求",
+      "lead": "线缆引出处",
+      "view": "从外部可见的部分",
+      "cells": "可装电池",
+      "clear": "透光"
+    },
+    "items": {
+      "mass": {
+        "grams": "克",
+        "source": "来源"
+      },
+      "suppliers": {
+        "name": "供应商",
+        "sku": "供应商零件号",
+        "url": "页面",
+        "currency": "货币",
+        "priceBreaks": "阶梯价格",
+        "moq": "最小订购量",
+        "orderMultiple": "订购倍数",
+        "pack": "每个销售单位的数量",
+        "leadTimeDays": "交货期（天）",
+        "stock": "库存",
+        "source": "来源",
+        "date": "读取日期",
+        "supplier": "供应商文件",
+        "confidence": "确定性",
+        "dates": "读取日期",
+        "incoming": "在途库存",
+        "kind": "报价类型",
+        "leadTimeDaysHigh": "交期上限（天）",
+        "pool": "共享库存",
+        "preorder": "可预订数量",
+        "samplesDays": "打样天数",
+        "service": "服务",
+        "tooling": "模具费",
+        "via": "采购渠道"
+      },
+      "priceBreaks": {
+        "quantity": "起始数量",
+        "unitPrice": "单价",
+        "unitPriceHigh": "单价上限"
+      },
+      "alternates": {
+        "manufacturer": "制造商",
+        "mpn": "制造商零件号",
+        "note": "备注",
+        "approved": "已批准",
+        "datasheet": "数据手册",
+        "differences": "差异",
+        "suppliers": "供应商"
+      },
+      "mountingHoles": {
+        "at": "位置",
+        "axis": "轴线",
+        "diameter": "直径",
+        "depth": "深度"
+      },
+      "make": {
+        "device": "设备",
+        "shop": "加工厂",
+        "flow": "工艺流程",
+        "parameters": "工艺参数",
+        "setupMinutes": "准备时间",
+        "cycleMinutes": "节拍时间",
+        "ratePerHour": "每小时费率",
+        "ratePerHourHigh": "每小时费率上限",
+        "currency": "货币",
+        "leadTimeDays": "交货期（天）",
+        "setups": "装夹（主轴方向）",
+        "stock": "所用坯料"
+      },
+      "inspection": {
+        "dimensions": "待检尺寸",
+        "procedure": "检验规程",
+        "acceptance": "验收标准",
+        "sampling": "抽样",
+        "electrical": "电气测试",
+        "minutes": "检验时间",
+        "ratePerHour": "每小时费率",
+        "currency": "货币"
+      },
+      "dimensions": {
+        "name": "名称",
+        "nominal": "公称值",
+        "plus": "上公差",
+        "minus": "下公差",
+        "unit": "单位",
+        "method": "测量方法"
+      },
+      "compliance": {
+        "rohs": "RoHS",
+        "rohsExemption": "RoHS 豁免条款",
+        "reach": "REACH",
+        "conflictMinerals": "冲突矿产",
+        "eccn": "出口管制分类（ECCN）",
+        "certifications": "认证"
+      },
+      "shipping": {
+        "hsCode": "HS 编码",
+        "origin": "原产国",
+        "hazmat": "危险品",
+        "packaged": "包装尺寸和质量",
+        "packaging": "包装方式"
+      },
+      "packaged": {
+        "size": "尺寸",
+        "grams": "克"
+      },
+      "lifecycle": {
+        "status": "状态",
+        "lastTimeBuy": "最后采购日",
+        "onHand": "现有库存",
+        "reorderPoint": "再订购点",
+        "source": "来源",
+        "date": "读取日期"
+      },
+      "chemical": {
+        "substance": "物质",
+        "cas": "CAS 号",
+        "hazard": "危险类别",
+        "litres": "现存升数",
+        "kilograms": "现存千克数",
+        "containmentLitres": "泄漏围堵容量",
+        "exhaust": "排风",
+        "exhaustFlow": "Exhaust flow",
+        "interlocks": "联锁",
+        "sds": "安全数据表",
+        "shutoff": "泄漏切断"
+      },
+      "stock": {
+        "name": "采购的物料",
+        "partNumber": "零件号",
+        "perPart": "每件用量",
+        "unit": "单位",
+        "suppliers": "供应商"
+      },
+      "dates": {
+        "incoming": "在途读取日期",
+        "leadTimeDays": "交期读取日期",
+        "preorder": "预订读取日期",
+        "priceBreaks": "价格阶梯读取日期",
+        "stock": "库存读取日期"
+      },
+      "incoming": {
+        "date": "预计到货日",
+        "quantity": "数量"
+      },
+      "need": {
+        "attrition": "损耗率",
+        "attritionMin": "最小损耗",
+        "multiple": "订购倍数",
+        "spares": "每单备件"
+      },
+      "view": {
+        "at": "中心",
+        "facing": "朝向",
+        "diameter": "区域直径",
+        "size": "区域尺寸",
+        "coneDeg": "视锥半角"
+      },
+      "cells": {
+        "count": "串联节数",
+        "chemistry": "化学体系",
+        "size": "电池尺寸"
+      }
+    },
+    "values": {
+      "electrical": {
+        "none": "无",
+        "flying-probe": "飞针测试",
+        "fixture": "测试治具"
+      },
+      "unit": {
+        "mm": "mm",
+        "um": "µm",
+        "nm": "nm",
+        "deg": "°"
+      },
+      "rohs": {
+        "compliant": "符合",
+        "exempt": "豁免",
+        "non-compliant": "不符合",
+        "unknown": "未知"
+      },
+      "reach": {
+        "compliant": "符合",
+        "non-compliant": "不符合",
+        "unknown": "未知",
+        "svhc": "含高度关注物质（SVHC）"
+      },
+      "conflictMinerals": {
+        "none": "无",
+        "unknown": "未知",
+        "reported": "已报告"
+      },
+      "status": {
+        "active": "在产",
+        "nrnd": "不推荐用于新设计",
+        "eol": "停产",
+        "obsolete": "已淘汰"
+      },
+      "confidence": {
+        "firm": "确定",
+        "indication": "参考"
+      },
+      "kind": {
+        "broker": "中间商批次",
+        "listing": "挂牌",
+        "quote": "报价",
+        "stock": "库存"
+      }
+    },
+    "materialRowFrom": "密度 {density} g/cm³。来源：{source}。材料表：{table}"
+  },
+  "fastenersPanel": {
+    "title": "紧固件",
+    "none": "此设计没有放置紧固件。",
+    "clamps": "将 {clamped} 固定到 {into}",
+    "remove": "移除",
+    "insert": "插入紧固件…",
+    "screw": "螺钉",
+    "thread": "螺纹",
+    "hole": "孔",
+    "picking": "请在视图中点击…",
+    "repick": "重新选取",
+    "pickHole": "选取孔",
+    "at": "支承于 {at}，杆部沿 {axis}",
+    "clamped": "被夹紧件",
+    "pickClamped": "添加被夹紧件",
+    "receiver": "旋入",
+    "nutInstead": "螺母",
+    "pickReceiver": "选取旋入件",
+    "nut": "螺母",
+    "noNut": "无螺母（螺纹孔）",
+    "washer": "头下垫圈",
+    "fit": "通孔配合",
+    "fits": {
+      "close": "精",
+      "normal": "中",
+      "loose": "粗"
+    },
+    "length": "长度 (mm)",
+    "useSuggested": "使用 {length} mm",
+    "clampDepth": "被夹紧件沿螺钉方向厚 {depth} mm。",
+    "needs": {
+      "hole": "选取螺钉所穿孔在头部一侧的边缘，或在将来开孔的面上选取一个点。",
+      "receiver": "选取螺钉旋入的零件，或选择螺母。",
+      "length": "请给出螺钉长度。"
+    },
+    "checking": "正在检查紧固件…",
+    "notRun": "紧固件检查未运行：{reason}",
+    "passes": "{id} 通过紧固件检查。",
+    "insertConfirm": "插入",
+    "cancel": "取消",
+    "noService": "此处无法访问 3D 设计服务，因此紧固件检查未运行",
+    "pickRim": "请选取孔的圆形边，或孔周围的面。",
+    "pickOneRim": "此面有多个孔：请选取螺钉穿过的那个孔的圆形边。",
+    "alreadyClamped": "{name} 已被夹紧。",
+    "receiverIsClamped": "{name} 是被夹紧件：旋入件必须是另一个零件。",
+    "standards": {
+      "iso-4762": "ISO 4762 内六角圆柱头螺钉",
+      "iso-4017": "ISO 4017 六角头螺钉",
+      "iso-4014": "ISO 4014 六角头螺栓",
+      "iso-7380-1": "ISO 7380-1 圆头螺钉",
+      "iso-10642": "ISO 10642 沉头螺钉",
+      "iso-4032": "ISO 4032 六角螺母",
+      "iso-4035": "ISO 4035 薄六角螺母"
+    },
+    "pickPoint": "选取一个点",
+    "pickFace": "在零件的一个面上选取一个点。"
+  },
+  "drawingsPanel": {
+    "title": "图纸",
+    "sheet": "图纸页",
+    "none": "此设计没有图纸。",
+    "newSheet": "新建图纸",
+    "waiting": "零件重建后绘制图纸。",
+    "page": "第 {n} 张，共 {count} 张",
+    "exporting": "正在导出…",
+    "export": {
+      "svg": "导出 SVG",
+      "pdf": "导出 PDF",
+      "dxf": "导出 DXF"
+    },
+    "sheetSection": "图纸页",
+    "fit": "适合图纸",
+    "removeSheet": "移除图纸",
+    "viewsSection": "视图",
+    "views": {
+      "front": "主视图",
+      "top": "俯视图",
+      "right": "右视图",
+      "left": "左视图",
+      "bottom": "仰视图",
+      "back": "后视图",
+      "iso": "等轴测图",
+      "section": "剖视图",
+      "detail": "局部放大图"
+    },
+    "detailOf": "取自 {of}，半径 {radius} mm",
+    "removeView": "移除视图 {id}",
+    "viewKind": "视图",
+    "sectionNormal": "剖切方向",
+    "cutHole": "所选孔的轴线",
+    "pickHoleAt": "选取要沿其轴线剖切的孔…",
+    "pickPoint": "在零件上选取一点…",
+    "addView": "添加视图",
+    "dimensionsSection": "尺寸",
+    "dimensionsHint": "在零件上选取。每张图纸在尺寸所在的视图中显示它，并在重建后的零件上测量。",
+    "picks": {
+      "linear": {
+        "0": "选取第一个面、边或角点…",
+        "1": "选取第二个面、边或角点…"
+      },
+      "diameter": {
+        "0": "选取一条圆边…"
+      },
+      "radius": {
+        "0": "选取一条圆边…"
+      },
+      "angle": {
+        "0": "选取第一个面…",
+        "1": "选取第二个面…"
+      },
+      "aligned": {
+        "0": "Pick the first face, edge or corner…",
+        "1": "Pick the second face, edge or corner…"
+      }
+    },
+    "add": {
+      "linear": "线性",
+      "diameter": "直径",
+      "radius": "半径",
+      "angle": "角度",
+      "aligned": "Aligned"
+    },
+    "dimensions": {
+      "linear": "线性",
+      "diameter": "直径",
+      "radius": "半径",
+      "angle": "角度",
+      "aligned": "Aligned"
+    },
+    "removeDimension": "移除尺寸",
+    "inNoView": "（不在此图纸的任何视图中）",
+    "titleSection": "标题栏",
+    "fromDocument": "来自文档：{title}，编号 {number}，材料 {material}，质量 {mass}",
+    "noRebuild": "零件尚未重建。",
+    "detailNeedsView": "局部放大图放大一个正投影视图：请先添加一个。",
+    "pickCircle": "请选取一条圆边，或只有一个孔的面。",
+    "pickOneCircle": "此面有多个孔：请选取你要的那条圆边。",
+    "params": {
+      "name": "名称",
+      "size": "图幅",
+      "scale": "比例",
+      "projection": "投影法",
+      "hiddenLines": "隐藏线",
+      "holeCallouts": "孔标注",
+      "overallDimensions": "总体尺寸",
+      "partsList": "Parts list and balloons"
+    },
+    "values": {
+      "size": {
+        "A4": "A4",
+        "A3": "A3",
+        "A2": "A2",
+        "A1": "A1",
+        "A0": "A0",
+        "ANSI A": "ANSI A",
+        "ANSI B": "ANSI B",
+        "ANSI C": "ANSI C",
+        "ANSI D": "ANSI D",
+        "ANSI E": "ANSI E"
+      },
+      "projection": {
+        "first-angle": "第一角",
+        "third-angle": "第三角"
+      }
+    },
+    "items": {
+      "title": {
+        "title": "标题",
+        "drawingNumber": "图号",
+        "revision": "版本",
+        "drawnBy": "制图",
+        "checkedBy": "审核",
+        "date": "日期",
+        "company": "公司",
+        "tolerance": "一般公差"
+      }
+    },
+    "print": "Print"
+  },
+  "selectorEditor": {
+    "facesThat": "符合条件的面：{query}",
+    "edgesThat": "符合条件的边：{query}",
+    "everything": "全部",
+    "andPicked": "以及 {count} 个点选项",
+    "chosen": "当前选中 {count} 个",
+    "cannotRead": "无法读取",
+    "pickedFace": "在 {at} 点选的面",
+    "pickedEdge": "在 {at} 点选的边",
+    "chooseByQuery": "改为按条件选择",
+    "remove": "移除",
+    "removeTest": "移除条件 {test}",
+    "testToAdd": "添加条件…",
+    "addTest": "添加",
+    "boxMin": "最小角点",
+    "boxMax": "最大角点",
+    "atLeast": "至少",
+    "atMost": "至多",
+    "or": "或",
+    "branch": "选项 {n}",
+    "addBranch": "添加一个选项",
+    "removeBranch": "移除此选项",
+    "tests": {
+      "geometry": "类型",
+      "normal": "朝向",
+      "parallel": "沿着",
+      "perpendicular": "垂直于",
+      "axis": "绕轴",
+      "radius": "半径 (mm)",
+      "area": "面积 (mm²)",
+      "length": "长度 (mm)",
+      "at": "经过点",
+      "inBox": "中心在框内",
+      "farthest": "沿方向最远",
+      "createdBy": "由特征生成",
+      "ofFace": "为以下面的边界",
+      "not": "非",
+      "any": "其中之一"
+    },
+    "says": {
+      "geometry": "{value}",
+      "normal": "朝向 {value}",
+      "parallel": "沿 {value}",
+      "perpendicular": "垂直于 {value}",
+      "axis": "绕沿 {value} 的轴",
+      "radius": "半径 {value} mm",
+      "area": "面积 {value} mm²",
+      "length": "长度 {value} mm",
+      "at": "经过 {value}",
+      "inBox": "中心在 {value} 内",
+      "farthest": "沿 {value} 最远",
+      "createdBy": "由 {value} 生成",
+      "ofFace": "为以下面的边界：{value}",
+      "not": "非 {value}",
+      "any": "其中之一：{value}"
+    },
+    "geometry": {
+      "plane": "平面",
+      "cylinder": "圆柱面",
+      "cone": "圆锥面",
+      "sphere": "球面",
+      "torus": "圆环面",
+      "spline": "自由曲面或曲线",
+      "other": "其他类型",
+      "line": "直线",
+      "circle": "圆",
+      "arc": "圆弧",
+      "ellipse": "椭圆"
+    }
+  },
+  "interferencePanel": {
+    "title": "干涉",
+    "clearance": "间隙 (mm)",
+    "noClearance": "无",
+    "run": "显示报告",
+    "stop": "隐藏报告",
+    "noBuild": "模型尚未构建。",
+    "badClearance": "间隙是以毫米为单位的距离，不小于 0。",
+    "failed": "无法生成报告：{reason}",
+    "summary": "比较了 {pairs} 对：{clashes} 对干涉，{engagements} 对在螺纹中啮合，{close} 对小于间隙",
+    "clash": "{a} 与 {b} 共有 {volume} mm³（螺纹之外 {outside} mm³）",
+    "engagement": "{a} 与 {b} 在螺纹中啮合（{threads}）：{volume} mm³",
+    "close": "{a} 与 {b} 相距 {distance} mm",
+    "unmeasured": "{a} 与 {b} 未能测量：{reason}",
+    "clear": "没有任何一对共享体积。",
+    "show": "显示",
+    "hide": "隐藏",
+    "noService": "此处无法连接 3D 服务，因此无法生成报告。"
+  },
+  "jointsPanel": {
+    "title": "关节",
+    "add": "+ 关节",
+    "addTitle": "连接两个实体：一个相对另一个运动",
+    "noBodies": "先添加实体：关节连接两个实体。",
+    "emptyHint": "没有关节：每个实体各自运动。添加一个可实现铰链、滑动或驱动。",
+    "joint": "关节 {index}",
+    "removeTitle": "删除此关节",
+    "kind": "类型",
+    "kindTitle": "两个实体之间可以有怎样的相对运动",
+    "moves": "运动体",
+    "movesTitle": "会运动的实体",
+    "relativeTo": "参照",
+    "relativeToTitle": "它相对运动的实体；世界固定不动",
+    "world": "世界",
+    "axis": "轴",
+    "axisTitle": "它绕之旋转或沿之滑动的轴",
+    "anchor": "锚点",
+    "anchorTitle": "关节轴上的一个点，单位 mm",
+    "anchorAria": "锚点 {axis}（mm）",
+    "limits": "限位",
+    "limitsTitle": "运动的端点：旋转为弧度，滑动为 mm",
+    "limitAria": "限位 {end}",
+    "from": "从",
+    "to": "到",
+    "drive": "驱动",
+    "driveTitle": "驱动它的方式：给定的位置或速度，或一个力",
+    "target": "目标",
+    "targetTitle": "驱动将它带到的位置：弧度、mm，或 rad/s、mm/s",
+    "gain": "刚度",
+    "gainTitle": "驱动保持目标的力度",
+    "missingBody": "此关节指向 {body}，但它不是本设计中的实体。",
+    "movingHint": "{a} 相对 {b} 运动。",
+    "kinds": {
+      "revolute": "转动（旋转关节）",
+      "prismatic": "滑动（移动关节）",
+      "cylindrical": "转动加滑动（圆柱关节）",
+      "screw": "Turn that advances (screw)",
+      "planar": "在平面内滑动（平面关节）",
+      "spherical": "任意转动（球关节）",
+      "universal": "两个方向的转动（万向关节）",
+      "fixed": "固定（固定关节）"
+    },
+    "drives": {
+      "none": "无",
+      "position": "保持位置",
+      "velocity": "保持速度",
+      "torque": "施加力"
+    },
+    "faces": "Faces",
+    "pickTitle": "Pick a face of each body in the view: the joint takes its anchor and axis from the first",
+    "pickMoving": "Pick a face of the moving body",
+    "pickOther": "Pick a face of the body it moves relative to",
+    "pickingMoving": "Click a face of the moving body.",
+    "pickingOther": "Click a face of the other body.",
+    "pickNoBody": "That face is not on a body of this design.",
+    "faceLabel": "Face of {body}",
+    "noFace": "No face",
+    "facesHint": "Faces: {a}; {b}.",
+    "pitch": "Pitch",
+    "pitchTitle": "How far the screw advances along its axis in one turn, in mm",
+    "home": "Home",
+    "homeTitle": "Where the joint sits when the design is assembled: radians where it turns, mm where it slides",
+    "homeTravel": "Home slide (mm)",
+    "homeTravelTitle": "Where the slide of a cylindrical joint sits when the design is assembled, in mm",
+    "refused": "Not placed: {reason}"
+  },
+  "bomPanel": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the document declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "running": "Pricing the roll-up…",
+    "notRun": "The roll-up did not run: {reason}"
+  },
+  "rodTool": {
+    "start": "点击导线起点的端口",
+    "end": "从 {port}：点击导线终点的端口",
+    "material": "导线"
+  },
+  "operationPreview": {
+    "failed": "The preview failed: {message}",
+    "afterApply": "Preview after Apply."
+  },
+  "matrixStatus": {
+    "bar": "地图状态",
+    "reality": {
+      "live": "实时",
+      "recorded": "录制",
+      "simulated": "模拟"
+    },
+    "realityTitle": {
+      "live": "实时：画面是此刻的，带实时轨迹",
+      "recorded": "录制：画面是回放的录像",
+      "simulated": "模拟：画面是一次模拟运行"
+    },
+    "realityLabel": "现实状态",
+    "scale": "所见位置的比例尺",
+    "camera": "相机 {height}",
+    "cameraLabel": "相机高度",
+    "elevation": "地面 {height}",
+    "elevationLabel": "地面高度",
+    "imagery": "影像 {date}",
+    "imageryPublished": "影像发布于 {date}",
+    "imageryUndated": "影像无日期",
+    "imageryMixed": "视图混合了多个日期",
+    "imageryLabel": "影像日期",
+    "noGround": "此处没有地面",
+    "pointer": "指针下方",
+    "centre": "视图中心",
+    "credits": "数据署名",
+    "licence": "许可 {licence}",
+    "layer": {
+      "imagery": "影像",
+      "elevation": "高程",
+      "water": "水域",
+      "buildings": "建筑",
+      "trees": "树木",
+      "aircraft": "飞机",
+      "vessel": "船只",
+      "satellite": "卫星",
+      "vehicle": "车辆"
+    }
+  },
+  "walk": {
+    "label": "Walk",
+    "hint": "Walk in first person: click where to stand, then W A S D or the thumbpad. Esc pauses, Esc again leaves.",
+    "spawn": "Click where to stand",
+    "runTitle": "Walk in {name}",
+    "notAPerson": "{unit} is no person of the live world",
+    "saveFirst": "Save the design first: the walk file names it by its address",
+    "noPane": "This view cannot open the walk file in its pane",
+    "notWritten": "The walk file was not written: {reason}",
+    "noWorld": "The live world did not start, so there is nobody to walk",
+    "show": "Show the walker (H)",
+    "hide": "Hide the walker (H)",
+    "leave": "Leave walk mode",
+    "loadingGround": "Loading the ground…",
+    "starting": "Starting the walk…",
+    "paused": "Click to walk · Esc to leave",
+    "pausedTouch": "Tap to walk · ✕ to leave",
+    "fallen": "The walker fell",
+    "standUp": "Stand up",
+    "keys": "Mouse looks · W A S D walk · Shift runs · C crouches · Esc pauses",
+    "keysMatrix": "Mouse looks · W A S D walk · Shift runs · C crouches · H shows or hides · Esc pauses",
+    "crouch": "Crouch",
+    "thumbpad": "Walk: push to move, to the edge to run",
+    "notStarted": "The walk did not start: {reason}",
+    "peopleHere": "Here: {names}",
+    "nobodyHere": "Nobody near you is shown",
+    "youHidden": "Nobody sees you: show your walker to be seen",
+    "youShown": "Everyone near you sees your walker, never your real location"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "bar": {
+    "label": "Operasi proyek",
+    "short": {
+      "createScenario": "Baru",
+      "runScenario": "Jalankan",
+      "importWorldbank": "Bank Dunia",
+      "importEnergy": "Energi",
+      "importTrade": "Perdagangan",
+      "importUsTrade": "Perdagangan AS",
+      "importMinerals": "Mineral",
+      "calibrateModel": "Kalibrasi",
+      "planWhatIf": "What if",
+      "importPlanningData": "Planning data",
+      "compareRun": "Compare"
+    }
+  },
+  "groups": {
+    "scenarios": "Skenario",
+    "data": "Data",
+    "models": "Model"
+  },
+  "operations": {
+    "createScenario": {
+      "label": "Skenario baru",
+      "description": "Menulis skenario sebagai berkas di folder proyek: scenarios/<name>/<name>.scenario.tsx dan satu berkas .shock.tsx untuk setiap guncangan. Skenario ini mengikat model yang cocok dengan guncangannya (tarif atau perjanjian dagang: trade-gravity; kontrol ekspor atau relokasi rantai pasok: input-output-propagation; selain itu: commodity-shock) dan menulis berkas model tersebut jika proyek belum memilikinya. Mengembalikan { path, model, events }. Jalankan dengan operasi Jalankan skenario.",
+      "params": {
+        "name": "Nama",
+        "baselineDate": "Bulan dasar",
+        "horizonEnd": "Bulan terakhir",
+        "events": "Guncangan"
+      },
+      "items": {
+        "events": {
+          "eventType": "Jenis",
+          "targets": "Sasaran",
+          "start": "Bulan mulai",
+          "durationMonths": "Durasi",
+          "magnitude": "Besaran"
+        }
+      },
+      "values": {
+        "eventType": {
+          "tariff": "Tarif",
+          "sanction": "Sanksi",
+          "export-control": "Kontrol ekspor",
+          "port-closure": "Penutupan pelabuhan",
+          "route-disruption": "Gangguan rute",
+          "pipeline-disruption": "Gangguan pipa",
+          "production-shock": "Guncangan produksi",
+          "demand-shock": "Guncangan permintaan",
+          "commodity-shock": "Guncangan komoditas",
+          "infrastructure": "Infrastruktur",
+          "capacity-expansion": "Perluasan kapasitas",
+          "interest-rate": "Suku bunga",
+          "currency": "Mata uang",
+          "tax": "Pajak",
+          "subsidy": "Subsidi",
+          "trade-agreement": "Perjanjian dagang",
+          "political-crisis": "Krisis politik",
+          "conflict": "Konflik",
+          "ceasefire": "Gencatan senjata",
+          "migration-policy": "Kebijakan migrasi",
+          "natural-disaster": "Bencana alam",
+          "technology-adoption": "Adopsi teknologi",
+          "productivity": "Produktivitas",
+          "reserve-accumulation": "Akumulasi cadangan",
+          "reserve-release": "Pelepasan cadangan",
+          "supply-chain-relocation": "Relokasi rantai pasok"
+        }
+      }
+    },
+    "runScenario": {
+      "label": "Jalankan skenario",
+      "description": "Menjalankan model skenario atas peristiwanya, kumpulan parameternya dan dataset proyek (masing-masing sesuai peran yang dinyatakannya), lalu menulis hasilnya sebagai berkas .simulation di simulations/<the scenario's folder>/. Mengembalikan { simulation, status, deltas, warnings }. Model yang tidak memiliki dataset yang dibacanya selesai tanpa deltas dan menyebutkan dataset mana di warnings.",
+      "params": {
+        "scenario": "Skenario"
+      }
+    },
+    "importWorldbank": {
+      "label": "Impor dari Bank Dunia",
+      "description": "Mengimpor indikator Bank Dunia (nilai terbaru setiap negara) sebagai datasets/imported/<indicator>.dataset dan lapisan peta di atasnya, layers/imported/<indicator>.geolayer.tsx. PDB (NY.GDP.MKTP.CD) adalah dataset yang dibaca model trade-gravity. Mengembalikan { dataset, layer, countries }.",
+      "params": {
+        "indicator": "Indikator"
+      }
+    },
+    "importEnergy": {
+      "label": "Impor statistik energi",
+      "description": "Mengimpor satu seri dari International Energy Statistics U.S. EIA (nilai tahunan terbaru setiap negara) sebagai .dataset di datasets/imported/ dan lapisan peta di atasnya. Mengembalikan { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "Seri"
+      }
+    },
+    "importTrade": {
+      "label": "Impor perdagangan dunia",
+      "description": "Mengimpor total ekspor atau impor barang setiap negara dengan dunia dari UN Comtrade (USD, tahunan) sebagai .dataset di datasets/imported/ dan lapisan peta di atasnya. Mengembalikan { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "Seri"
+      }
+    },
+    "importUsTrade": {
+      "label": "Impor perdagangan AS per mitra",
+      "description": "Mengimpor apa yang diekspor atau diimpor Amerika Serikat dari setiap negara mitra dari U.S. Census Bureau (USD, tahunan) sebagai .dataset di datasets/imported/ dan lapisan peta di atasnya. Mengembalikan { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "Seri"
+      }
+    },
+    "importMinerals": {
+      "label": "Impor produksi mineral",
+      "description": "Mengimpor produksi tambang mineral kritis per negara dari USGS Mineral Commodity Summaries sebagai .dataset di datasets/imported/ dan lapisan peta di atasnya. Mengembalikan { dataset, layer, countries, unmapped }.",
+      "params": {
+        "commodity": "Mineral"
+      }
+    },
+    "calibrateModel": {
+      "label": "Kalibrasi model",
+      "description": "Menyesuaikan parameter model dengan episode historis yang terdokumentasi melalui pencarian kisi (arah guncangan lebih dulu, lalu besar galatnya). Menulis hasil penyesuaian ke bidang validation pada berkas .geomodel.tsx dan nilai hasilnya sebagai model-presets/<runtime>-calibrated.geoparams.tsx. Mengembalikan { mae, directionAccuracy, baselineMae, preset }.",
+      "params": {
+        "model": "Model"
+      }
+    },
+    "planWhatIf": {
+      "label": "Ask a what-if",
+      "description": "Asks a planning question at a place: a chokepoint closed (logistics), a site's catchment (retail and real estate), a plant lost (energy), a hazard's exposure (insurance), or a road or rail line added (government). Writes the question's scenario under scenarios/<name>/ (its .shock.tsx at the places named and the model's .geomodel.tsx), imports the data the model needs when the project lacks it, runs it, and returns { scenario, simulation, status, imported, comparison }: the baseline beside the scenario for each quantity, with its unit, its 10th to 90th percentile, the sources read, the assumptions and what the model does not know.",
+      "params": {
+        "template": "Question",
+        "name": "Name",
+        "targets": "Where",
+        "magnitude": "Size",
+        "durationMonths": "Duration",
+        "start": "Start month"
+      }
+    },
+    "importPlanningData": {
+      "label": "Import planning data",
+      "description": "Imports the data a planning question reads as a .dataset under datasets/imported/: IMF PortWatch's mean daily transits and capacity of each chokepoint over the last year, the U.S. Census Bureau's 2020 centres of population of every census tract, or WRI's Global Power Plant Database. Returns { datasets, rows }.",
+      "params": {
+        "data": "Data"
+      }
+    },
+    "compareRun": {
+      "label": "Compare with the baseline",
+      "description": "Reads a run (a .simulation file) as a comparison: for each place and quantity the baseline, the scenario (the median of its draws), its 10th and 90th percentiles and its unit, with the sources it read, its assumptions, what its model does not know and its warnings.",
+      "params": {
+        "simulation": "Run"
+      }
+    }
+  },
+  "values": {
+    "EnergySeries": {
+      "petroleum-production": "Produksi minyak bumi",
+      "petroleum-consumption": "Konsumsi minyak bumi",
+      "natural-gas-production": "Produksi gas alam",
+      "primary-energy-production": "Produksi energi primer",
+      "primary-energy-consumption": "Konsumsi energi primer"
+    },
+    "TradeSeriesId": {
+      "merchandise-exports": "Ekspor",
+      "merchandise-imports": "Impor"
+    },
+    "UsTradeSeries": {
+      "us-exports-by-partner": "Ekspor AS",
+      "us-imports-by-partner": "Impor AS"
+    },
+    "MineralCommodityId": {
+      "rare-earths": "Logam tanah jarang",
+      "lithium": "Litium",
+      "cobalt": "Kobalt",
+      "copper": "Tembaga",
+      "nickel": "Nikel",
+      "graphite": "Grafit",
+      "manganese": "Mangan",
+      "platinum-group": "Kelompok platina",
+      "bauxite": "Bauksit",
+      "niobium": "Niobium",
+      "gallium": "Galium",
+      "antimony": "Antimon"
+    },
+    "PlanningQuestion": {
+      "chokepoint-closure": "A chokepoint closes",
+      "site-catchment": "A site's catchment",
+      "plant-outage": "A power plant is lost",
+      "hazard-exposure": "A hazard's exposure",
+      "infrastructure-link": "A new road or rail line"
+    },
+    "PlanningDataKind": {
+      "chokepoint-transits": "Chokepoint transits (IMF PortWatch)",
+      "population-centers": "Population by census tract (U.S. Census)",
+      "power-plants": "Power plants (WRI)"
+    }
+  }
+}

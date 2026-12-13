@@ -1,0 +1,16 @@
+{
+  "CFBundleDisplayName": "CommandAGI",
+  "NSCameraUsageDescription": "CommandAGI は表示中のワーカーモードでカメラの映像を配信し、画面上のシャッターをタップしたときに写真を 1 枚撮影できます。対応デバイスでは ARKit の LiDAR 深度も使います。",
+  "NSMicrophoneUsageDescription": "CommandAGI はワーカーモードでマイクの音声を配信し、エージェントが周囲の音を聞けるようにします。",
+  "NSBluetoothAlwaysUsageDescription": "CommandAGI は Bluetooth を使って近くのカメラを見つけて設定し、ワーカーモードで力覚・触覚の周辺機器を接続し、近くの BLE デバイスから一時的な読み取り専用データを選べるようにします。",
+  "NSLocationWhenInUseUsageDescription": "CommandAGI は位置情報を使って、近くのカメラの設定時に現在の Wi-Fi ネットワークを読み取ります。また、デバイスの位置情報を別途オンにした場合は、現在地をエージェントに伝えます。",
+  "NSHealthShareUsageDescription": "あなたの許可があれば、このデバイスがオンラインの間にエージェントが求めたとき、CommandAGI は歩数、アクティブエネルギー、心拍数、睡眠、ワークアウトの限られた健康サマリーを読み取ります。",
+  "NSHealthUpdateUsageDescription": "CommandAGI はヘルスケアに書き込みません。あなたが許可した健康サマリーを読み取るだけです。",
+  "NSContactsUsageDescription": "連絡先を接続すると、このデバイスがオンラインの間、CommandAGI はエージェントのために連絡先を検索・保存できます。",
+  "NSCalendarsUsageDescription": "カレンダーを接続すると、このデバイスがオンラインの間、CommandAGI はエージェントのために予定を読み取り・保存できます。",
+  "NSRemindersUsageDescription": "リマインダーを接続すると、このデバイスがオンラインの間、CommandAGI はエージェントのためにリマインダーを読み取り・保存できます。",
+  "NSCalendarsFullAccessUsageDescription": "カレンダーを接続すると、このデバイスがオンラインの間、CommandAGI はエージェントのために予定を読み取り・保存できます。",
+  "NSRemindersFullAccessUsageDescription": "リマインダーを接続すると、このデバイスがオンラインの間、CommandAGI はエージェントのためにリマインダーを読み取り・保存できます。",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "CommandAGI に位置情報へのアクセスを許可します。",
+  "NSLocationAlwaysUsageDescription": "CommandAGI に位置情報へのアクセスを許可します。"
+}

@@ -1,0 +1,55 @@
+{
+  "timelineObjects": [
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 488583701,
+          "longitudeE7": 22944813,
+          "placeId": "ChIJLU7jZClu5kcR4PcOOO6p3I0",
+          "address": "Av. Gustave Eiffel, 75007 Paris, France",
+          "name": "Tour Eiffel",
+          "sourceInfo": { "deviceTag": 1234567890 },
+          "locationConfidence": 93.4,
+          "calibratedProbability": 81.2
+        },
+        "duration": { "startTimestamp": "2026-11-14T17:05:12.345Z", "endTimestamp": "2026-11-14T18:40:00Z" },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "centerLatE7": 488583123,
+        "centerLngE7": 22945000,
+        "visitConfidence": 95,
+        "otherCandidateLocations": [],
+        "editConfirmationStatus": "NOT_CONFIRMED",
+        "locationConfidence": 93,
+        "placeVisitType": "SINGLE_PLACE",
+        "placeVisitImportance": "MAIN"
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": { "latitudeE7": 488443010, "longitudeE7": 23743800, "sourceInfo": { "deviceTag": 1234567890 } },
+        "endLocation": { "latitudeE7": 475476450, "longitudeE7": 75897210, "sourceInfo": { "deviceTag": 1234567890 } },
+        "duration": { "startTimestamp": "2026-11-15T06:22:00Z", "endTimestamp": "2026-11-15T09:26:00Z" },
+        "distance": 437120,
+        "activityType": "IN_TRAIN",
+        "confidence": "HIGH",
+        "activities": [ { "activityType": "IN_TRAIN", "probability": 91.5 }, { "activityType": "IN_PASSENGER_VEHICLE", "probability": 6.1 } ],
+        "waypointPath": { "waypoints": [ { "latE7": 488443010, "lngE7": 23743800 }, { "latE7": 475476450, "lngE7": 75897210 } ], "source": "INFERRED", "distanceMeters": 437120.4 }
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 475476450,
+          "longitudeE7": 75897210,
+          "placeId": "ChIJc8ylLSe4kUcRl6W7qN2uS1Q",
+          "address": "Centralbahnpl., 4051 Basel, Switzerland",
+          "name": "Basel SBB",
+          "locationConfidence": 88.0
+        },
+        "duration": { "startTimestampMs": "1794734760000", "endTimestampMs": "1794735600000" },
+        "placeConfidence": "MEDIUM_CONFIDENCE",
+        "visitConfidence": 80
+      }
+    }
+  ]
+}

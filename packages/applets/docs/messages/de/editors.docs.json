@@ -1,0 +1,165 @@
+{
+  "editor": {
+    "error": {
+      "loadFailed": "Das Dokument konnte nicht geladen werden ({status}).",
+      "imagesMissing": "Diese Bilder konnten nicht gelesen werden und werden als fehlend angezeigt: {paths}",
+      "cannotWriteImages": "Dieser Host kann die {count} Bilddatei(en) dieses Dokuments nicht schreiben. Das Dokument wurde daher nicht gespeichert.",
+      "cannotWriteImage": "Dieser Host kann das Bild neben der Seite nicht schreiben.",
+      "docxLosses": "Ein Teil des Dokuments hat keinen Block in einer Seite: {parts}.",
+      "cannotWritePage": "Dieser Host kann die Seitendatei (.page.tsx) neben dem Dokument nicht schreiben. Sie wurde daher nicht gespeichert."
+    },
+    "loading": "Wird geöffnet…",
+    "download": "Herunterladen",
+    "close": "Schließen",
+    "formatBar": "Format",
+    "format": {
+      "style": "Stil",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "underline": "Unterstrichen",
+      "strikethrough": "Durchgestrichen",
+      "inlineCode": "Code im Text"
+    },
+    "styles": {
+      "text": "Text",
+      "heading1": "Überschrift 1",
+      "heading2": "Überschrift 2",
+      "heading3": "Überschrift 3",
+      "quote": "Zitat",
+      "code": "Code",
+      "bulleted": "Aufzählungsliste",
+      "numbered": "Nummerierte Liste",
+      "checklist": "Checkliste"
+    },
+    "align": {
+      "left": "Linksbündig",
+      "center": "Zentriert",
+      "right": "Rechtsbündig",
+      "justify": "Blocksatz"
+    },
+    "block": {
+      "moveUp": "Nach oben verschieben",
+      "moveDown": "Nach unten verschieben",
+      "delete": "Block löschen"
+    },
+    "insert": {
+      "rule": "Linie einfügen",
+      "picture": "Bild"
+    },
+    "groups": {
+      "format": "Format",
+      "paragraph": "Absatz",
+      "insert": "Einfügen",
+      "view": "Ansicht",
+      "file": "Datei",
+      "edit": "Bearbeiten"
+    },
+    "panels": {
+      "properties": "Eigenschaften",
+      "outline": "Gliederung",
+      "pages": "Seiten"
+    },
+    "properties": {
+      "paragraph": "Absatz",
+      "align": "Ausrichtung",
+      "page": "Seite",
+      "paper": "Papier",
+      "typeface": "Schriftart",
+      "title": "Titel",
+      "readOnly": "Dieses Dokument ist schreibgeschützt: hier ist nichts einzustellen."
+    },
+    "paper": {
+      "letter": "Letter",
+      "a4": "A4"
+    },
+    "typeface": {
+      "sans": "Serifenlos",
+      "serif": "Serif",
+      "mono": "Monospace"
+    },
+    "status": {
+      "page": "Seite",
+      "pageOf": "Seite {page} von {count}",
+      "words": "{count, plural, one {# Wort} other {# Wörter}}",
+      "onePage": "1 Seite"
+    },
+    "hints": {
+      "enterKeys": "Enter",
+      "enter": "neuer Absatz",
+      "shiftEnterKeys": "Shift+Enter",
+      "shiftEnter": "Zeilenumbruch",
+      "commands": "Befehl suchen",
+      "newLine": "neue Zeile",
+      "leaveCodeKeys": "Enter in einer leeren Zeile",
+      "leaveCode": "den Codeblock verlassen"
+    },
+    "outline": {
+      "untitledHeading": "Überschrift ohne Titel",
+      "empty": "Überschriften erscheinen hier."
+    },
+    "menu": {
+      "exportHtml": "Als HTML exportieren",
+      "exportMarkdown": "Als Markdown exportieren",
+      "exportPdf": "Als PDF exportieren"
+    },
+    "selectionPalette": {
+      "copy": "Kopieren",
+      "replaceWith": "Ersetzen durch",
+      "replaceUpload": "Bild hochladen…"
+    },
+    "findReplace": {
+      "counting": "Wird gezählt…",
+      "matches": "{count, plural, =0 {Keine Treffer} one {# Treffer} other {# Treffer}}",
+      "replaced": "{count, plural, one {# ersetzt} other {# ersetzt}}"
+    },
+    "losses": {
+      "picture": "{count} Bild(er): eine Seite in Code nennt eine Bilddatei, und die Bilder wurden nicht als Dateien geschrieben",
+      "table": "{count} Tabelle(n): jede Zelle wird als eigener Absatz gelesen",
+      "footnote": "{count} Fußnote(n): eine Seite hat keine Fußnoten"
+    }
+  },
+  "blocks": {
+    "placeholder": {
+      "heading1": "Überschrift 1",
+      "heading2": "Überschrift 2",
+      "heading3": "Überschrift 3",
+      "quote": "Zitat",
+      "code": "Code",
+      "listItem": "Listenpunkt",
+      "todo": "Aufgabe",
+      "paragraph": "Text eingeben…"
+    },
+    "markDone": "Als erledigt markieren",
+    "markNotDone": "Als nicht erledigt markieren",
+    "image": "Bild"
+  },
+  "operations": {
+    "link": {
+      "label": "Link",
+      "description": "Text zu einem Link machen: Der markierte Text oder – bei einem Agenten – dessen erstes Vorkommen auf der Seite führt zur Adresse.",
+      "params": {
+        "text": "Text",
+        "href": "Adresse"
+      }
+    },
+    "insertImage": {
+      "label": "Bild einfügen",
+      "description": "Ein Bild als eigenen Block in die Seite einfügen: eine Bilddatei neben der Seite oder eine http(s)-Adresse.",
+      "params": {
+        "src": "Bild",
+        "alt": "Alternativtext",
+        "after": "Nach Block"
+      }
+    },
+    "findReplace": {
+      "label": "Suchen und ersetzen",
+      "description": "Jeden Treffer eines Textes auf der Seite ersetzen. Ein Treffer liegt innerhalb eines Textabschnitts, nie über die Kante einer Auszeichnung hinweg.",
+      "params": {
+        "find": "Suchen",
+        "replace": "Ersetzen durch",
+        "matchCase": "Groß-/Kleinschreibung beachten",
+        "wholeWord": "Ganzes Wort"
+      }
+    }
+  }
+}

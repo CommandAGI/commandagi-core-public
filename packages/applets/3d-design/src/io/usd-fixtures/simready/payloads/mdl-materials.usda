@@ -1,0 +1,22 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Materials"
+{
+    def Material "mdl_mat"
+    {
+        prepend token outputs:mdl:surface.connect = </Materials/mdl_mat/OmniPBR_Shader.outputs:out>
+
+        def Shader "OmniPBR_Shader"
+        {
+            uniform token info:id = "mdl:OmniPBR"
+            asset info:mdl:sourceAsset = @../source_assets/OmniPBR.mdl@
+            token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+            float inputs:metallic_constant = 0.2
+            token outputs:out
+        }
+    }
+}

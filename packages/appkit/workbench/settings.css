@@ -1,0 +1,159 @@
+/* Settings (settings.js): clean 2-column hairline rows, right-aligned controls, progressive disclosure tiers.
+   Tokens come from style.css. */
+.st { display: flex; flex-direction: column; height: 100%; min-height: 0; background: hsl(var(--bg-0)); }
+/* The page's sections are the settings pane's left-dock tab (settings.js renderSettingsSections, docs/regions.md):
+   one list, grouped by where what they change lives, in the dock's rows. The content has the whole pane. */
+.st-sections { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px 12px; }
+.st-sections button { flex: none; min-height: 32px; height: auto; padding: 0 10px; border: 0; border-radius: var(--radius-control); background: transparent; color: hsl(var(--text-2)); font: var(--fs-ui, 13px) var(--font-sans); text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background-color 120ms ease, color 120ms ease; }
+.st-sections button:hover, .st-sections button:focus-visible { background: hsl(var(--bg-2) / .65); color: hsl(var(--text-1)); outline: 0; }
+/* the chosen section uses the ComputaCo rounded-rect fill, matching every left-sidebar row */
+.st-sections button.on { background: hsl(var(--bg-2)); color: hsl(var(--text-1)); font-weight: 500; }
+/* the one settings (docs/wave-j.md §15): the sections are grouped by where what they change lives */
+.st-group { flex: none; padding: 10px 8px 4px; color: hsl(var(--text-2)); font: 600 var(--fs-micro, 11px) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.st-group:first-child { padding-top: 4px; }
+/* The account part's rail (its scope list and search) is drawn in the same tab, above the sections. Its category list
+   is not shown: the sections navigate, and two lists for one page would be two navigations. The search stays, the one
+   way to reach a row on another category. An organisation's settings (their own app) show the whole rail as their tab. */
+.st-account-rail { border-bottom: 1px solid hsl(var(--border-1)); }
+.st-account-rail [data-settings-rail] nav { display: none; }
+.st-account { height: 100%; min-height: 0; }
+.st-body { flex: 1; min-height: 0; overflow: auto; }
+/* Nothing in settings scrolls sideways (owner, 2026-10-31): controls wrap to the next line, a long button's words
+   wrap inside it, a value wraps at any character. */
+.st-body button { max-width: 100%; height: auto; min-height: 24px; white-space: normal; text-align: start; }
+.st-section { padding: 24px 32px 28px; max-width: 980px; margin-inline: auto; }
+.st-section > .pane-title { margin-bottom: 12px; }
+/* Group names and section headings must reach 4.5:1 contrast in both themes
+   (tests/workbench/settings-contrast.test.mjs). */
+.settings-page .st-section > .pane-title, .settings-page h3, .st-sections .st-group { color: hsl(var(--text-2)); }
+
+/* Clean 2-column hairline rows: label flush left, all inputs/selects/controls flush right */
+.st-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 46px; padding: 10px 0; border-top: 1px solid hsl(var(--border-1)); }
+.st-section > .pane-title + .st-row,
+.st-section > .pane-title + .st-tier,
+.st-row:first-child,
+.st-tier:first-child { border-top: 0; }
+.st-row.stacked { display: block; padding: 12px 0; }
+.st-row.stacked .st-control { max-width: none; margin-top: 8px; justify-content: flex-start; text-align: start; }
+.st-row.stacked .st-control > * { flex: 1; }
+.st-row.stacked .st-mono { white-space: pre-wrap; word-break: break-all; }
+.st-row.stacked .st-inline { width: 100%; align-items: flex-start; justify-content: flex-start; }
+.st-row.stacked .st-inline .st-mono { flex: 1; }
+.st-label { flex: 1 1 auto; min-width: 0; }
+.st-name { font-size: var(--fs-body, 14px); line-height: 1.4; color: hsl(var(--text-1)); }
+.st-label[title] { cursor: help; }
+.st-hint { margin-top: 2px; font-size: var(--fs-caption, 12px); line-height: 1.45; color: hsl(var(--text-3)); max-width: 62ch; user-select: text; -webkit-user-select: text; }
+
+.st-control { flex: 0 1 auto; min-width: 0; max-width: 66%; margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; text-align: end; }
+.st-inline { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; max-width: 100%; }
+
+/* Right-aligned inputs and selects in setting rows */
+.st-control select.st-select,
+.st-control input.st-select { height: 28px; font: var(--fs-ui, 13px) var(--font-sans); color: hsl(var(--text-1)); }
+.st-control input.st-select.st-mono { font: var(--fs-caption, 12px) var(--font-mono); }
+.st-control select.st-select { width: auto; min-width: 0; max-width: 100%; text-align: end; text-align-last: end; padding-inline-end: 20px; border-bottom: 1px solid transparent; }
+.st-control select.st-select:hover { border-bottom-color: hsl(var(--border-1)); }
+.st-control input.st-select { width: 164px; min-width: 104px; max-width: 100%; text-align: end; border-bottom: 1px solid hsl(var(--border-1)); }
+.st-control input[type=number].st-select { width: 132px; min-width: 96px; text-align: end; }
+.st-control input.st-select:disabled { opacity: .45; border-bottom-color: transparent; }
+
+/* Concise right-aligned status pairs (e.g. "Signed in · 2.1.327") and confinement line */
+.st-status-pair { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; max-width: 100%; }
+.st-status-text { font: var(--fs-ui, 13px) var(--font-sans); color: hsl(var(--text-2)); white-space: nowrap; }
+.st-status-sep { font: var(--fs-caption, 12px) var(--font-sans); color: hsl(var(--text-4)); }
+.st-status-pair .st-mono { border: 0; background: transparent; padding: 0; color: hsl(var(--text-3)); font-size: var(--fs-caption, 12px); }
+.agent-confinement { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; font: var(--fs-caption, 12px) var(--font-sans); color: hsl(var(--text-2)); text-align: end; }
+.agent-confinement .icon { flex: none; }
+
+/* Progressive disclosure tiers (<details class="st-tier">): nested by complexity instead of flat sprawl */
+.st-tier { border-top: 1px solid hsl(var(--border-1)); }
+.st-tier-head { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 0; cursor: pointer; list-style: none; color: hsl(var(--text-2)); font: 500 var(--fs-ui, 13px) var(--font-sans); user-select: none; }
+.st-tier-head::-webkit-details-marker { display: none; }
+.st-tier-head:hover { color: hsl(var(--text-1)); }
+.st-tier-chevron { flex: none; width: 6px; height: 6px; margin-inline-start: 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s ease; }
+.st-tier[open] > .st-tier-head .st-tier-chevron { transform: rotate(45deg); }
+.st-tier-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-tier-meta { margin-inline-start: auto; padding-inline-start: 12px; font: var(--fs-caption, 12px) var(--font-mono); color: hsl(var(--text-3)); white-space: nowrap; }
+.st-tier-body { padding-inline-start: 16px; border-inline-start: 1px solid hsl(var(--border-1)); margin-bottom: 10px; }
+.st-tier-body > .st-row:first-child,
+.st-tier-body > .st-tier:first-child { border-top: 0; }
+.st-tier + .st-row { border-top: 1px solid hsl(var(--border-1)); }
+.st-tier-3 > .st-tier-head { font-size: var(--fs-ui, 13px); color: hsl(var(--text-3)); }
+.st-tier-3 > .st-tier-head:hover { color: hsl(var(--text-1)); }
+
+/* naked segments (docs/wave-j.md §2): no outline around them; the chosen one is bright text on a soft plate */
+.st-seg { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; }
+.st-seg button { height: 28px; padding: 0 12px; border: 0; border-radius: var(--radius-pill); background: transparent; color: hsl(var(--text-2)); font: var(--fs-ui, 13px) var(--font-sans); }
+.st-seg button:hover { background: hsl(var(--bg-2)); color: hsl(var(--text-1)); }
+.st-seg button.on, .st-seg button.on:hover { background: hsl(var(--bg-3)); color: hsl(var(--text-1)); box-shadow: none; }
+.st-mono { display: block; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: 3px 6px; border: 1px solid hsl(var(--border-1)); border-radius: var(--radius-control); background: hsl(var(--bg-1)); color: hsl(var(--text-2)); font: var(--fs-caption, 12px) var(--font-mono); scrollbar-width: thin; }
+.st-table { width: 100%; margin: 4px 0 8px; border-collapse: collapse; font-size: var(--fs-caption, 12px); }
+.st-table th { text-align: start; padding: 4px 8px 4px 0; border-bottom: 1px solid hsl(var(--border-1)); }
+.st-table td { padding: 5px 8px 5px 0; border-bottom: 1px solid hsl(var(--border-1)); color: hsl(var(--text-2)); vertical-align: baseline; }
+.st-table td .st-mono { display: inline-block; max-width: 34ch; border: 0; padding: 0; background: transparent; }
+.st-table kbd { font: 500 var(--fs-micro, 11px) var(--font-mono); color: hsl(var(--text-1)); padding: 1px 5px; border: 1px solid hsl(var(--border-2)); }
+.st-notes { margin: 0; padding: 8px 10px; max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: var(--radius-control); border: 1px solid hsl(var(--border-1)); background: hsl(var(--bg-1)); color: hsl(var(--text-2)); font-size: var(--fs-ui, 13px); line-height: 1.5; }
+.st-wait { padding: 8px 0; color: hsl(var(--text-3)); font-size: var(--fs-caption, 12px); }
+
+/* the settings page (the `settings` app's one pane): the view fills the pane below its header */
+.detail-body.settings-page { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.settings-page > .live-surface, .settings-page .st { flex: 1; min-height: 0; }
+@media (max-width: 640px) {
+  .st-row { flex-direction: column; align-items: stretch; gap: 6px; }
+  .st-control { max-width: none; margin-inline-start: 0; justify-content: flex-start; text-align: start; }
+  .st-inline, .st-seg { justify-content: flex-start; }
+  .st-control select.st-select, .st-control input.st-select, .st-control input[type=number].st-select { text-align: start; text-align-last: start; }
+}
+
+/* the update badge beside settings (jterm's UpdateBadge): accent outline, filled once it is "restart to update" */
+button.update-button { color: hsl(var(--brand)); }
+button.update-button[data-action=restart] { background: hsl(var(--brand)); color: hsl(var(--brand-fg)); border-color: hsl(var(--brand)); }
+button.update-button[data-action=progress] { opacity: 1; color: hsl(var(--text-3)); }
+.st-stack { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.st-rows { display: flex; flex-direction: column; min-width: 0; }
+.st-rows > .st-row:first-child,
+.st-rows > .st-tier:first-child { border-top: 0; }
+.st-stack pre { margin: 0; max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: var(--radius-control); padding: 8px; border: 1px solid hsl(var(--border-1)); background: hsl(var(--bg-0)); }
+.st-bad { color: hsl(var(--danger)); }
+.st-select { min-width: 0; max-width: 100%; }
+.st-flag-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; }
+.st-section .st-inline[role="toolbar"] { flex-wrap: wrap; }
+/* settings → grants (grants.js): naked hairline fields with right-aligned inputs */
+.gr-form { padding: 4px 0 8px; border: 0; }
+.gr-field { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 6px 0; border-top: 1px solid hsl(var(--border-1)); }
+.gr-field:first-of-type { border-top: 0; }
+.gr-field .st-hint { margin: 0; min-width: 9ch; font-size: var(--fs-ui, 13px); color: hsl(var(--text-1)); }
+.gr-field input.st-select { width: min(260px, 60%); min-width: 140px; text-align: end; font: var(--fs-ui, 13px) var(--font-sans); }
+.gr-field input.st-select.st-mono { font: var(--fs-caption, 12px) var(--font-mono); }
+.gr-field select.st-select { width: auto; text-align: end; text-align-last: end; padding-inline-end: 20px; font: var(--fs-ui, 13px) var(--font-sans); }
+.gr-form .st-inline { flex-wrap: wrap; }
+.gr-form > .st-inline:last-child { justify-content: flex-end; padding-top: 6px; }
+.st-level { flex-wrap: wrap; }
+.st-level .st-name { flex: 0 0 104px; }
+.st-level .st-hint { flex: 1; min-width: 80px; font-family: var(--font-mono); }
+.st-find { flex: none; padding: 8px 8px 0; }
+.st-find input { width: 100%; height: 28px; }
+.st-find-results { display: flex; flex-direction: column; gap: 1px; padding-top: 4px; }
+.st-find-results button { height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: hsl(var(--text-2)); font: var(--fs-ui, 13px) var(--font-sans); text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-find-results button:hover { background: hsl(var(--bg-2)); color: hsl(var(--text-1)); }
+.st-find-none { padding: 4px 10px; color: hsl(var(--text-4)); font: var(--fs-caption, 12px) var(--font-mono); }
+/* The apps pinned on the rail (settings.js railPinsEditor, docs/regions.md § rail pins): each app is a round chip with
+   its name, as the rail draws it. The pinned list wraps in its order; a drop shows as a bar on the side it lands. */
+.st-pins-editor { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.st-pins-head { color: hsl(var(--text-2)); font: 500 var(--fs-ui, 13px) var(--font-sans); padding-top: 4px; }
+.st-pins { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 6px; list-style: none; min-height: 56px; border: 1px dashed hsl(var(--border-1)); border-radius: var(--radius-control); }
+.st-pins.drop-in { border-color: hsl(var(--text-2)); background: hsl(var(--bg-1)); }
+.st-pin { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 76px; padding: 6px 2px; border-radius: 8px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.st-pin:hover { background: hsl(var(--bg-2)); }
+.st-pin:focus-visible { outline: 2px solid hsl(var(--text-2)); outline-offset: -2px; }
+.st-pin.held { background: hsl(var(--bg-2)); outline: 2px solid hsl(var(--text-1)); outline-offset: -2px; }
+.st-pin.lifted { opacity: .45; }
+.st-pins-editor.dragging, .st-pins-editor.dragging .st-pin { cursor: grabbing; }
+.st-pin-circle { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; }
+.st-pin-circle .app-icon { border-radius: 50%; }
+.st-pin-name { max-width: 100%; font-size: var(--fs-caption, 12px); color: hsl(var(--text-1)); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-pin.drop-before::before, .st-pin.drop-after::after { content: ''; position: absolute; top: 6px; bottom: 6px; width: 2px; border-radius: 1px; background: hsl(var(--text-1)); }
+.st-pin.drop-before::before { left: -3px; }
+.st-pin.drop-after::after { right: -3px; }
+.st-pins-empty { align-self: center; padding: 0 6px; font-size: var(--fs-ui, 13px); color: hsl(var(--text-3)); }
+.st-pins-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

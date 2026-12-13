@@ -1,0 +1,40 @@
+From 1@xxx Mon Oct 19 10:00:00 2026
+Message-ID: <m1@example.com>
+From: Sam Rivera <sam@example.org>
+To: Alex Example <alex@example.com>
+Subject: Re: hub demo
+Date: Mon, 19 Oct 2026 10:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Sounds good, show me the hub next Tuesday.
+
+From 2@xxx Mon Oct 19 11:00:00 2026
+Message-ID: <m2@example.com>
+In-Reply-To: <m1@example.com>
+From: Alex Example <alex@example.com>
+To: Sam Rivera <sam@example.org>
+Subject: Re: hub demo
+Date: Mon, 19 Oct 2026 11:00:00 +0000
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Great =E2=80=94 Tuesday at 3. I'll bring the hub and two tiles.
+--b1
+Content-Type: text/html
+
+<p>Great</p>
+--b1--
+
+From 3@xxx Tue Oct 20 08:00:00 2026
+Message-ID: <m3@example.com>
+From: =?UTF-8?B?UHJpeWEgSw==?= <priya@example.net>
+To: alex@example.com
+Subject: =?UTF-8?Q?Shell_v2_=E2=9C=93?=
+Date: Tue, 20 Oct 2026 08:00:00 +0000
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+
+VGhlIHNoZWxsIHYyIHByaW50IGlzIGRvbmUu

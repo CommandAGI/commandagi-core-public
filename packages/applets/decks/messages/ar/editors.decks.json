@@ -1,0 +1,348 @@
+{
+  "editor": {
+    "toolbar": {
+      "present": "عرض"
+    },
+    "selectionPalette": {
+      "format": "تنسيق",
+      "title": "العنوان",
+      "heading": "عنوان فرعي",
+      "body": "النص",
+      "bold": "غامق",
+      "italic": "مائل",
+      "underline": "تسطير",
+      "replaceWith": "استبدال بـ",
+      "replaceUrl": "من عنوان URL…",
+      "shape": "شكل"
+    },
+    "align": {
+      "left": "محاذاة إلى اليسار",
+      "hcenter": "محاذاة إلى المنتصف",
+      "right": "محاذاة إلى اليمين",
+      "top": "محاذاة إلى الأعلى",
+      "vmiddle": "محاذاة إلى منتصف الارتفاع",
+      "bottom": "محاذاة إلى الأسفل"
+    },
+    "commands": {
+      "align": "محاذاة",
+      "group": "تجميع",
+      "ungroup": "فك التجميع",
+      "duplicate": "تكرار",
+      "delete": "حذف",
+      "undo": "تراجع",
+      "redo": "إعادة",
+      "lock": "قفل",
+      "unlock": "فك القفل",
+      "bringToFront": "إحضار إلى الأمام",
+      "sendToBack": "إرسال إلى الخلف",
+      "newSlide": "شريحة جديدة",
+      "duplicateSlide": "تكرار الشريحة",
+      "deleteSlide": "حذف الشريحة",
+      "editMaster": "تحرير الشريحة الرئيسية",
+      "closeMaster": "إغلاق الشريحة الرئيسية",
+      "distributeHorizontal": "توزيع أفقي",
+      "distributeVertical": "توزيع عمودي"
+    },
+    "groupName": "المجموعة {number}",
+    "groups": {
+      "tools": "الأدوات",
+      "arrange": "ترتيب",
+      "edit": "تحرير",
+      "slides": "الشرائح",
+      "view": "عرض",
+      "file": "ملف"
+    },
+    "panels": {
+      "slides": "الشرائح",
+      "library": "المكتبة",
+      "properties": "الخصائص",
+      "layers": "الطبقات",
+      "notes": "الملاحظات",
+      "master": "الشريحة الرئيسية"
+    },
+    "notesPlaceholder": "ملاحظات المتحدث لهذه الشريحة",
+    "keys": {
+      "click": "نقر",
+      "shiftClick": "Shift+نقر",
+      "drag": "سحب",
+      "doubleClick": "نقر مزدوج"
+    },
+    "hints": {
+      "select": "للتحديد",
+      "addToSelection": "للإضافة إلى التحديد",
+      "move": "للنقل",
+      "editText": "لتحرير النص",
+      "placeText": "لوضع مربع نص",
+      "drawBox": "لرسم مربعه",
+      "draw": "للرسم",
+      "defaultSize": "للحجم الافتراضي",
+      "placeImage": "لوضع صورة"
+    },
+    "status": {
+      "slide": "الشريحة",
+      "oneSlide": "شريحة واحدة",
+      "noErrors": "لا توجد أخطاء",
+      "problems": "{count, plural, zero {لا توجد مشكلات} one {مشكلة واحدة} two {مشكلتان} few {# مشكلات} many {# مشكلة} other {# مشكلة}}",
+      "problemsHint": "صورة بلا ملف، أو عنصر خارج شريحته. انقر لعرض الأولى.",
+      "layout": "التخطيط"
+    },
+    "menu": {
+      "export": "تصدير…"
+    },
+    "loading": "جارٍ الفتح…",
+    "download": "تنزيل",
+    "close": "إغلاق",
+    "prompts": {
+      "title": "انقر لإضافة عنوان",
+      "subtitle": "انقر لإضافة عنوان فرعي",
+      "body": "انقر لإضافة نص"
+    },
+    "master": {
+      "titleSample": "نمط العنوان",
+      "subtitleSample": "نمط العنوان الفرعي",
+      "bodySample": "نمط نص المتن"
+    },
+    "slideNumber": "الشريحة {number}",
+    "pickImage": {
+      "title": "صورة",
+      "body": "ملف صورة من هذا المجلد، أو مسار أو عنوان أو رابط URL يُكتب هنا."
+    },
+    "error": {
+      "pptxLosses": "جزء من العرض لا يوجد له عنصر في الشريحة: {parts}.",
+      "cannotWriteDeck": "هذا المضيف لا يستطيع كتابة ملف العرض (.deck.tsx) بجانب العرض، لذلك لم يُحفظ.",
+      "loadFailed": "تعذّر تحميل العرض ({status})."
+    },
+    "losses": {
+      "picture": "{count} صورة: عنصر الشريحة يأخذ ملفًا أو رابطًا، ولم تُكتب الصور كملفات",
+      "chart": "{count} مخطط أو جدول: عنصر الشريحة ليس فيه مخطط ولا جدول",
+      "mixedSizes": "{count} مربع نص لا تكون مقاطعه كلها بالحجم نفسه: عنصر النص له حجم واحد، ويُستخدم حجم المقطع الأول",
+      "group": "{count} مجموعة من الأشكال: إطاراتها في إطار المجموعة نفسه، لذلك تُوضع الأشكال حسب إزاحات مجموعتها لا حيث يرسمها العرض"
+    },
+    "library": {
+      "notAnImage": "{name} ليست صورة يمكن للشريحة عرضها",
+      "unavailable": "المكتبة غير متاحة هنا"
+    }
+  },
+  "slideList": {
+    "title": "الشرائح",
+    "addSlide": "إضافة شريحة",
+    "duplicateSlide": "تكرار الشريحة",
+    "deleteSlide": "حذف الشريحة",
+    "slideAriaLabel": "الشريحة {number}",
+    "actionsForSlide": "إجراءات الشريحة {number}",
+    "emptySubmenu": "لا يوجد شيء هنا بعد.",
+    "master": "الشريحة الرئيسية",
+    "masterTitle": "الشريحة الرئيسية والتخطيطات"
+  },
+  "inspector": {
+    "title": "الخصائص",
+    "sections": {
+      "slide": "الشريحة",
+      "style": "النمط",
+      "alignSelection": "محاذاة إلى التحديد",
+      "alignSlide": "محاذاة إلى الشريحة",
+      "transform": "التحويل",
+      "appearance": "المظهر",
+      "text": "النص",
+      "image": "الصورة",
+      "textFrame": "إطار النص",
+      "master": "الشريحة الرئيسية",
+      "layout": "التخطيط",
+      "placeholder": "عنصر نائب"
+    },
+    "rows": {
+      "layout": "التخطيط",
+      "background": "الخلفية",
+      "present": "عرض",
+      "placeholder": "عنصر نائب",
+      "x": "X",
+      "y": "Y",
+      "w": "العرض",
+      "h": "الارتفاع",
+      "rotation": "تدوير",
+      "fill": "التعبئة",
+      "stroke": "الحد",
+      "strokeWidth": "سمك الحد",
+      "corners": "الزوايا",
+      "opacity": "الشفافية",
+      "fontSize": "الحجم",
+      "color": "اللون",
+      "style": "النمط",
+      "align": "المحاذاة",
+      "vertical": "عمودي",
+      "columns": "الأعمدة",
+      "gutter": "الفاصل",
+      "inset": "الهامش الداخلي",
+      "distribute": "توزيع",
+      "spacing": "المسافة",
+      "placeholders": "العناصر النائبة",
+      "position": "الموضع",
+      "size": "الحجم"
+    },
+    "present": {
+      "show": "إظهار",
+      "skip": "تخطي"
+    },
+    "styles": {
+      "plain": "بسيط",
+      "ink": "حبر",
+      "editorial": "تحريري",
+      "signal": "إشارة"
+    },
+    "alignEdges": {
+      "left": "محاذاة إلى اليسار",
+      "hcenter": "محاذاة إلى المنتصف",
+      "right": "محاذاة إلى اليمين",
+      "top": "محاذاة إلى الأعلى",
+      "vmiddle": "محاذاة إلى منتصف الارتفاع",
+      "bottom": "محاذاة إلى الأسفل"
+    },
+    "placeholderOf": "{name} من {layout}",
+    "bold": "غامق",
+    "italic": "مائل",
+    "underline": "تسطير",
+    "align": {
+      "left": "يسار",
+      "center": "وسط",
+      "right": "يمين",
+      "justify": "ضبط"
+    },
+    "valign": {
+      "top": "أعلى",
+      "middle": "وسط",
+      "bottom": "أسفل"
+    },
+    "distribute": {
+      "horizontal": "توزيع أفقي",
+      "vertical": "توزيع عمودي"
+    },
+    "spacingAuto": "تلقائي",
+    "roles": {
+      "title": "العنوان",
+      "subtitle": "العنوان الفرعي",
+      "body": "النص",
+      "image": "صورة",
+      "caption": "التسمية التوضيحية",
+      "footer": "التذييل",
+      "slideNumber": "رقم الشريحة"
+    },
+    "roleStyle": {
+      "title": "نمط العنوان",
+      "subtitle": "نمط العنوان الفرعي",
+      "body": "نمط النص"
+    }
+  },
+  "layers": {
+    "title": "الطبقات",
+    "kinds": {
+      "text": "نص",
+      "image": "صورة",
+      "rect": "مستطيل",
+      "ellipse": "بيضاوي",
+      "triangle": "مثلث",
+      "line": "خط",
+      "shape": "شكل",
+      "group": "مجموعة"
+    }
+  },
+  "present": {
+    "previousSlide": "الشريحة السابقة",
+    "nextSlide": "الشريحة التالية",
+    "exitPresent": "إنهاء العرض"
+  },
+  "tools": {
+    "select": {
+      "label": "تحديد"
+    },
+    "text": {
+      "label": "نص"
+    },
+    "rect": {
+      "label": "مستطيل"
+    },
+    "ellipse": {
+      "label": "بيضاوي"
+    },
+    "triangle": {
+      "label": "مثلث"
+    },
+    "line": {
+      "label": "خط"
+    },
+    "image": {
+      "label": "صورة"
+    }
+  },
+  "operations": {
+    "export": {
+      "label": "تصدير",
+      "description": "إنشاء ملف من العرض التقديمي: ملف PowerPoint قابل للتحرير، أو ملف PDF متجه بنص قابل للتحديد، أو صفحة HTML واحدة. يُذكر كل ما لا يستطيع التنسيق حفظه.",
+      "params": {
+        "format": "التنسيق"
+      }
+    },
+    "insertImage": {
+      "label": "إدراج صورة",
+      "description": "وضع صورة على شريحة، في مربع خاص بها.",
+      "params": {
+        "src": "المصدر",
+        "slide": "الشريحة",
+        "x": "X",
+        "y": "Y",
+        "width": "العرض",
+        "height": "الارتفاع",
+        "fit": "الملاءمة",
+        "alt": "النص البديل"
+      }
+    }
+  },
+  "values": {
+    "DeckExportFormat": {
+      "pptx": "PowerPoint",
+      "pdf": "PDF",
+      "html": "HTML",
+      "svg": "SVG"
+    },
+    "ObjectFit": {
+      "fill": "تمديد",
+      "contain": "ملاءمة",
+      "cover": "ملء مع القص",
+      "none": "الحجم الأصلي"
+    }
+  },
+  "export": {
+    "checking": "جارٍ إنشاء الملف لمعرفة ما سيفقده…",
+    "nothingLost": "يحفظ هذا التنسيق كل ما في العرض التقديمي.",
+    "lost": "لا يحفظ هذا التنسيق:",
+    "otherLoss": "غير محفوظ ({code})",
+    "failed": "تعذّر إنشاء الملف: {message}",
+    "losses": {
+      "advances-estimated": "قُدّر عرض بعض الأحرف، ولم يُقَس",
+      "asset-unresolved": "لا يوجد ملف صورة يمكن قراءته؛ تم حذفها",
+      "codepoints-missing": "بعض الأحرف غير موجودة في الخط المستخدم",
+      "color-unparsed": "تعذّرت قراءة أحد الألوان؛ يُستخدم لون افتراضي",
+      "corner-radius-dropped": "تُرسم الزوايا المستديرة مربعة",
+      "embed-locator-missing": "مستند مضمّن لا يذكر ملفًا؛ تم حذفه",
+      "font-substituted": "يُستبدل الخط بخط قياسي",
+      "glyph-outlines-unavailable": "لا يمكن تحويل النص إلى مخططات؛ يبقى نصًا",
+      "gradient-flattened": "يُملأ التدرج بلون واحد",
+      "gradient-shape-approximated": "شكل التدرج تقريبي",
+      "group-opacity-approximated": "تُطبّق شفافية المجموعة على كل جزء من أجزائها",
+      "image-decode-failed": "تعذّرت قراءة ملف الصورة؛ تم حذفها",
+      "image-linked-not-embedded": "الصورة مرتبطة وليست مضمّنة؛ تظهر فقط إذا أمكن الوصول إلى عنوانها",
+      "image-referenced-not-embedded": "الصورة مرتبطة وليست مضمّنة؛ تظهر فقط إذا أمكن الوصول إلى عنوانها",
+      "image-source-missing": "لا يوجد مصدر للصورة؛ تم حذفها",
+      "link-annotation-dropped": "الرابط في النص غير قابل للنقر",
+      "pattern-unsupported": "تم حذف تعبئة النمط",
+      "picture-rasterized": "تتحول الصورة (SVG أو WebP أو GIF) إلى صورة PNG في هذا التنسيق",
+      "renderable-unresolved": "تم حذف العرض المباشر لمستند آخر",
+      "shape-unsupported": "لا يوجد شكل لمسار مرسوم في هذا التنسيق؛ تم حذفه",
+      "slide-hidden-skipped": "تم حذف الشريحة المخفية",
+      "text-lines-frozen": "تُثبَّت فواصل الأسطر كما هي معروضة؛ لا يعاد ترتيب النص عند التحرير",
+      "text-overflows-box": "النص أطول من مربعه",
+      "text-unencodable": "لا يمكن كتابة بعض الأحرف بالخط القياسي؛ تم حذفها",
+      "theme-role-unknown": "لون السمة غير معروف؛ يُستخدم لون افتراضي",
+      "transition-dropped": "تم حذف انتقال الشريحة"
+    }
+  }
+}

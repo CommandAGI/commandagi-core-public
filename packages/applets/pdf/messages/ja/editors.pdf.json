@@ -1,0 +1,1027 @@
+{
+  "pdfApp": {
+    "kind": "PDF",
+    "opening": "開いています…",
+    "building": "PDF を作成しています…",
+    "password": {
+      "title": "この PDF は保護されています",
+      "prompt": "開くにはパスワードを入力してください。",
+      "label": "パスワード",
+      "open": "開く",
+      "wrong": "パスワードが正しくありません。"
+    },
+    "failed": "PDF を開けませんでした: {reason}",
+    "empty": "このコード内の PDF には、まだページがありません。",
+    "emptyTeach": "このフォルダーに PDF のページを追加するか、白紙のページを追加してください。追加したページは、コード内の <page> になります。",
+    "notWritten": "最後の変更は書き込まれませんでした: {reason}",
+    "pages": "{count, plural, one {# ページ} other {# ページ}}",
+    "cancel": "キャンセル",
+    "done": "完了",
+    "apply": "適用",
+    "findTools": "ツールとコマンドを検索",
+    "tasks": {
+      "label": "タスク",
+      "all": "すべてのツール",
+      "read": "閲覧",
+      "edit": "編集",
+      "convert": "変換",
+      "sign": "署名"
+    },
+    "hub": {
+      "title": "すべてのツール",
+      "fillsign": "入力と署名",
+      "edit": "PDF を編集",
+      "combine": "ファイルを結合",
+      "organize": "ページを整理",
+      "comment": "コメントを追加",
+      "redact": "PDF を墨消し",
+      "prepare": "フォームを準備",
+      "stamp": "スタンプを追加",
+      "certificate": "証明書を使用",
+      "compare": "ファイルを比較",
+      "hidden": "非表示の情報を削除",
+      "watermark": "透かしを追加",
+      "transitions": "ページ切り替え"
+    },
+    "hubKeys": {
+      "export": "保存画像 png jpeg テキスト印刷",
+      "fillsign": "入力フォーム署名サインイニシャル",
+      "edit": "テキスト画像追加置換移動フォントヘッダーフッター",
+      "create": "新規白紙画像",
+      "combine": "結合連結ファイル",
+      "organize": "ページ並べ替え回転削除挿入抽出",
+      "comment": "注釈メモハイライトマークアップレビュー",
+      "ocr": "認識テキストスキャン",
+      "protect": "パスワード暗号化権限",
+      "redact": "削除黒塗り隠す",
+      "compress": "最適化縮小サイズ小さく",
+      "prepare": "フォームフィールド作成",
+      "stamp": "承認下書き機密",
+      "certificate": "デジタル署名 ID 証明",
+      "compare": "差分変更違い",
+      "split": "分割ページファイル",
+      "headerFooter": "ページ番号日付柱ヘッダー",
+      "bates": "連番接頭辞証拠",
+      "hidden": "消去メタデータ添付スクリプト JavaScript しおりレイヤー非公開データクリーン",
+      "deleteLayer": "レイヤーオプションのコンテンツ削除",
+      "mergeLayer": "レイヤーオプションのコンテンツ結合",
+      "watermark": "透かし背景スタンプ下書き社外秘背面",
+      "transitions": "プレゼンテーションスライドショー効果アニメーション切り替え"
+    },
+    "groups": {
+      "tools": "ツール",
+      "view": "表示",
+      "navigate": "移動",
+      "pages": "ページ",
+      "comments": "コメント",
+      "panels": "パネル",
+      "edit": "編集",
+      "pointer": "ポインター"
+    },
+    "tools": {
+      "select": "選択",
+      "hand": "手のひら",
+      "sign": "署名",
+      "certbox": "署名を配置"
+    },
+    "hint": {
+      "select": "テキスト上で選択",
+      "hand": "ページを移動",
+      "note": "メモを配置",
+      "textbox": "テキストボックスを配置",
+      "highlight": "テキスト上でハイライト",
+      "underline": "テキスト上で下線を引く",
+      "strikeout": "テキスト上で取り消し線を引く",
+      "squiggly": "テキスト上で波線を引く",
+      "draw": "線を描く",
+      "rectangle": "長方形を描く",
+      "ellipse": "楕円を描く",
+      "line": "直線を描く",
+      "arrow": "矢印を描く",
+      "sign": "署名を配置",
+      "stamp": "スタンプを配置",
+      "redact": "範囲上で墨消しの対象に指定",
+      "field": "フォームフィールドを追加",
+      "certbox": "署名を配置",
+      "selectText": "テキスト上で選択",
+      "find": "検索",
+      "commands": "ツールとコマンドを検索",
+      "moveComment": "コメントを移動",
+      "deleteComment": "削除",
+      "organizeClick": "ページを選択",
+      "organizeDrag": "ページを移動",
+      "organizeShift": "範囲を選択",
+      "redactDrag": "範囲を指定して対象に指定",
+      "redactText": "テキストを対象に指定",
+      "prepareDrag": "フィールドを描く",
+      "prepareClick": "標準のサイズで配置",
+      "stampClick": "スタンプを配置",
+      "stampDrag": "サイズを変更",
+      "certDrag": "署名を表示する範囲を描く",
+      "editClick": "テキストを編集するか、画像を選択",
+      "editDrag": "移動",
+      "prepareMove": "フィールドをドラッグして移動、角をドラッグしてサイズ変更"
+    },
+    "keys": {
+      "click": "クリック",
+      "drag": "ドラッグ",
+      "shiftClick": "Shift+Click",
+      "selectText": "テキストを選択"
+    },
+    "cmd": {
+      "find": "ドキュメント内を検索",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "actualSize": "実際のサイズ",
+      "fitPage": "ページに合わせる",
+      "fitWidth": "幅に合わせる",
+      "single": "単一ページ",
+      "two": "見開き 2 ページ",
+      "scroll": "連続スクロール",
+      "rotateViewCw": "表示を時計回りに回転",
+      "rotateViewCcw": "表示を反時計回りに回転",
+      "darkPages": "ダークページ",
+      "lightPages": "ライトページ",
+      "print": "印刷",
+      "nextPage": "次のページ",
+      "previousPage": "前のページ",
+      "firstPage": "最初のページ",
+      "lastPage": "最後のページ",
+      "goToPage": "ページへ移動",
+      "rotatePageCw": "ページを時計回りに回転",
+      "rotatePageCcw": "ページを反時計回りに回転",
+      "deletePage": "ページを削除",
+      "insertBlank": "この後に白紙のページを挿入",
+      "highlightSelection": "選択したテキストをハイライト",
+      "underlineSelection": "選択したテキストに下線を引く",
+      "strikeSelection": "選択したテキストに取り消し線を引く",
+      "deleteComment": "コメントを削除",
+      "undo": "元に戻す",
+      "redo": "やり直す",
+      "show_comments": "コメントを表示",
+      "show_bookmarks": "しおりを表示",
+      "show_pages": "ページのサムネイルを表示",
+      "show_fields": "フォームフィールドを表示",
+      "show_layers": "レイヤーを表示",
+      "show_attachments": "添付ファイルを表示",
+      "show_properties": "ドキュメントのプロパティを表示",
+      "nextMarkTool": "次のテキストマークツール",
+      "removeHeaderFooter": "ヘッダーとフッターを削除",
+      "removeBates": "Bates 番号を削除",
+      "removeWatermark": "透かしを削除"
+    },
+    "panels": {
+      "comments": "コメント",
+      "bookmarks": "しおり",
+      "pages": "ページ",
+      "fields": "フォームフィールド",
+      "layers": "レイヤー",
+      "attachments": "添付ファイル",
+      "properties": "プロパティ"
+    },
+    "status": {
+      "page": "ページ",
+      "view": "ページ表示"
+    },
+    "find": {
+      "label": "ドキュメント内を検索",
+      "placeholder": "検索",
+      "count": "{count} 件中 {at} 件目",
+      "none": "一致する項目はありません",
+      "matchCase": "大文字と小文字を区別",
+      "wholeWord": "単語単位",
+      "previous": "前の一致",
+      "next": "次の一致",
+      "close": "検索を閉じる"
+    },
+    "banner": {
+      "fields": "{count, plural, one {このドキュメントには # 個のインタラクティブなフォームフィールドがあります。} other {このドキュメントには # 個のインタラクティブなフォームフィールドがあります。}}",
+      "highlightFields": "フィールドをハイライト",
+      "hideFields": "フィールドのハイライトを非表示",
+      "signed": "署名者: {names}。",
+      "signatureValid": "すべての署名は有効です。署名後にドキュメントは変更されていません。",
+      "signatureUntrusted": "署名は改ざんされていません。署名後にドキュメントは変更されていません。ただし、署名者の ID は信頼されたものではありません。",
+      "signatureChanged": "署名は改ざんされていません。ただし、署名後にドキュメントが変更されています。",
+      "signatureBroken": "署名が壊れています。署名された内容が変更されています。",
+      "signatureUnknown": "署名を確認できませんでした。",
+      "protected": "このドキュメントは保護されています。一部のツールは使用できません。",
+      "protectedOwner": "このドキュメントはパスワードで保護されています。権限用パスワードで開いています。",
+      "permissions": "権限"
+    },
+    "sig": {
+      "verify": "検証",
+      "details": "詳細",
+      "empty": "空の署名フィールド {field}",
+      "intact": "有効です。署名後にドキュメントは変更されていません。",
+      "intactChanged": "署名された内容については有効です。ただし、その後にドキュメントが変更されています。",
+      "broken": "壊れています: 署名された内容が変更されています。",
+      "unsupported": "未確認: {why}",
+      "selfSigned": "自己署名です。",
+      "issuedBy": "発行元: {issuer}。",
+      "notTrusted": "信頼された ID ではありません。",
+      "timestamped": "{authority} により {time} にタイムスタンプが付与されています。",
+      "timestampBroken": "タイムスタンプが一致しません: {why}",
+      "addValidation": "検証データを追加",
+      "validationHint": "証明書、失効リスト、OCSP の応答をファイルに保存します。これにより、ネットワークがなくても後から署名を確認できます。",
+      "validationAdded": "証明書 {certs} 件、失効リスト {crls} 件、OCSP の応答 {ocsps} 件を追加しました。",
+      "validationFailed": "{count, plural, one {# 件のアドレス} other {# 件のアドレス}} を読み込めませんでした ({url}: {why})。",
+      "revoked": "{at} に失効：この証明書は信頼できません。",
+      "certificateExpired": "確認時、署名証明書は有効期限切れでした。",
+      "certificateNotYetValid": "確認時、署名証明書はまだ有効ではありませんでした。"
+    },
+    "palette": {
+      "copy": "コピー",
+      "redact": "墨消し"
+    },
+    "pending": {
+      "note": "メモを書く",
+      "textbox": "テキストを入力",
+      "post": "投稿"
+    },
+    "comment": {
+      "tool": "コメントツール",
+      "author": "作成者",
+      "color": "色"
+    },
+    "kinds": {
+      "note": "メモ",
+      "textbox": "テキストボックス",
+      "highlight": "ハイライト",
+      "underline": "下線",
+      "strikeout": "取り消し線",
+      "squiggly": "波線",
+      "draw": "描画",
+      "rectangle": "長方形",
+      "ellipse": "楕円",
+      "line": "直線",
+      "polygon": "多角形",
+      "polyline": "折れ線",
+      "stamp": "スタンプ",
+      "caret": "テキストを挿入",
+      "attachment": "添付ファイル"
+    },
+    "comments": {
+      "add": "コメントを追加",
+      "addOn": "ページ {page} にコメントを追加",
+      "search": "コメントを検索",
+      "showResolved": "解決済み",
+      "emptyTitle": "コメントはまだありません",
+      "emptyText": "テキストを選択して [ハイライト] を選ぶか、付箋 (N) を選んでページをクリックしてください。コメントは実際の PDF の注釈です。すべての閲覧ソフトで表示されます。",
+      "page": "ページ {page}",
+      "reply": "返信",
+      "replyTo": "{name} への返信",
+      "replyPlaceholder": "返信",
+      "resolve": "解決",
+      "reopen": "再開",
+      "resolved": "解決済み",
+      "resolvedBy": "{name} が解決",
+      "reopenedBy": "{name} が再開",
+      "stateBy": "{name} による{state}",
+      "delete": "削除",
+      "editText": "テキストを編集",
+      "anonymous": "匿名",
+      "move": "コメントを移動"
+    },
+    "bookmarks": {
+      "add": "しおりを追加",
+      "delete": "しおりを削除",
+      "rename": "しおりの名前を変更",
+      "title": "しおりのタイトル",
+      "move": "しおりを移動",
+      "untitled": "ページ {page}",
+      "emptyTitle": "しおりはありません",
+      "emptyText": "読んでいるページのしおりを追加します。しおりを別のしおりにドラッグすると、階層になります。"
+    },
+    "thumbs": {
+      "go": "ページ {page} へ移動"
+    },
+    "fields": {
+      "emptyTitle": "フォームフィールドはありません",
+      "emptyText": "フォームを準備して、テキストフィールド、チェックボックス、リスト、署名フィールドを追加してください。",
+      "on": "オン",
+      "off": "オフ",
+      "signed": "署名済み",
+      "unsigned": "未署名",
+      "nowhere": "ページ上にありません",
+      "remove": "{name} を削除",
+      "emptyPreparing": "ページをクリックするか、ドラッグしてフィールドを追加します。",
+      "tabOrder": "タブ順",
+      "orderListed": "一覧の順",
+      "orderRow": "行ごと",
+      "orderColumn": "列ごと",
+      "orderStructure": "構造順",
+      "required": "必須",
+      "buttons": "{count, plural, one {# 個のボタン} other {# 個のボタン}}",
+      "properties": "フィールドのプロパティ",
+      "rename": "フィールド名を変更",
+      "tooltip": "ツールヒント",
+      "default": "初期値",
+      "multiline": "複数行",
+      "readOnly": "読み取り専用"
+    },
+    "layers": {
+      "emptyTitle": "レイヤーはありません",
+      "emptyText": "このドキュメントにはオプションのコンテンツがありません。",
+      "note": "レイヤーの表示と非表示を切り替えても、変更されるのは表示だけで、ファイルは変更されません。",
+      "offWhenOpened": "開いたときは非表示",
+      "lock": "レイヤーをロック",
+      "unlock": "レイヤーのロックを解除",
+      "rename": "レイヤー名を変更",
+      "move": "レイヤーを移動",
+      "showWhenOpened": "ファイルを開いたときに表示",
+      "hideWhenOpened": "ファイルを開いたときに非表示",
+      "whenOpened": "開いたときのレイヤーの状態"
+    },
+    "attachments": {
+      "add": "ファイルを添付",
+      "save": "このフォルダーに保存",
+      "remove": "添付ファイルを削除",
+      "emptyTitle": "添付ファイルはありません",
+      "emptyText": "この PDF に含まれるファイルがここに表示されます。"
+    },
+    "props": {
+      "description": "説明",
+      "title": "タイトル",
+      "author": "作成者",
+      "subject": "件名",
+      "keywords": "キーワード",
+      "creator": "アプリケーション",
+      "producer": "PDF 作成ツール",
+      "created": "作成日時",
+      "modified": "更新日時",
+      "edit": "プロパティを編集",
+      "file": "ファイル",
+      "name": "名前",
+      "size": "サイズ",
+      "version": "バージョン",
+      "pages": "ページ",
+      "pageSize": "ページサイズ",
+      "labels": "ページラベル",
+      "labelsNone": "ページ番号",
+      "labelsEdit": "編集",
+      "labelFrom": "開始ページ",
+      "labelStyle": "スタイル",
+      "labelPrefix": "接頭辞",
+      "labelStart": "開始番号",
+      "labelAdd": "範囲を追加",
+      "labelRemove": "範囲を削除",
+      "styleNone": "なし",
+      "styleD": "1, 2, 3",
+      "styler": "i, ii, iii",
+      "styleR": "I, II, III",
+      "stylea": "a, b, c",
+      "styleA": "A, B, C",
+      "security": "セキュリティ",
+      "protection": "保護",
+      "encrypted": "パスワード ({cipher})",
+      "notEncrypted": "なし",
+      "openedWith": "開いたときのパスワード",
+      "ownerPassword": "権限用パスワード",
+      "userPassword": "開くためのパスワード",
+      "signatures": "署名",
+      "fonts": "フォント",
+      "fontsReading": "フォントを読み込んでいます…",
+      "fontsNone": "フォントはありません。",
+      "embedded": "埋め込み済み",
+      "notEmbedded": "埋め込みなし"
+    },
+    "perms": {
+      "printing": "印刷",
+      "copying": "テキストと画像のコピー",
+      "modifying": "ドキュメントの変更",
+      "annotating": "コメント",
+      "fillingForms": "フォームフィールドへの入力",
+      "documentAssembly": "ページの挿入、削除、回転",
+      "contentAccessibility": "スクリーンリーダー用のテキスト"
+    },
+    "organize": {
+      "pages": "ページ",
+      "selected": "{count, plural, one {# ページを選択中} other {# ページを選択中}}",
+      "rotateCcw": "反時計回りに回転",
+      "rotateCw": "時計回りに回転",
+      "delete": "ページを削除",
+      "insertBlank": "白紙のページを挿入",
+      "insertFrom": "ファイルから挿入",
+      "extract": "新しいファイルに抽出",
+      "pagesName": "ページ {range}",
+      "move": "ページを移動",
+      "size": "サイズ"
+    },
+    "combine": {
+      "add": "ファイルを追加",
+      "combine": "結合",
+      "combinedName": "結合済み",
+      "files": "結合するファイル",
+      "name": "ファイル名",
+      "remove": "削除",
+      "selected": "{count, plural, one {# 件のファイルを選択中} other {# 件のファイルを選択中}}",
+      "status": "{files, plural, one {# 件のファイル} other {# 件のファイル}} · {pages, plural, one {# ページ} other {# ページ}}",
+      "teach": "このファイルと結合するファイルを追加してください。ドラッグして順番を並べ替えられます。"
+    },
+    "split": {
+      "part": "パート {n}"
+    },
+    "redact": {
+      "find": "テキストを検索",
+      "markAll": "すべてを対象に指定",
+      "noMatch": "「{query}」に一致する項目はありません。",
+      "clear": "対象の指定を解除",
+      "count": "{count, plural, =0 {対象なし} one {# 件の対象} other {# 件の対象}}",
+      "marks": "墨消し",
+      "area": "範囲",
+      "removeMark": "対象の指定を解除",
+      "teach": "範囲をドラッグするか、テキストを選択して対象に指定します。テキストを検索すると、一致するすべての箇所が対象になります。適用するまで、何も削除されません。",
+      "apply": "墨消しを適用",
+      "applyTitle": "墨消しを適用",
+      "applyConfirm": "{count, plural, one {対象の範囲 # 件を削除} other {対象の範囲 # 件を削除}}",
+      "warning": "{pages, plural, one {# ページ} other {# ページ}} の {count, plural, one {# 件の対象} other {# 件の対象}} の下にある内容を、ファイルから削除します。テキスト、画像、描画が対象で、隠すだけではありません。",
+      "warningUndo": "ファイルはすぐに書き込まれます。元に戻せるのは、このドキュメントをここで開いたままの間だけです。その後は内容が失われます。",
+      "warningCode": "対象は <redact> としてコードに書き込まれます。作成される PDF からは内容が削除されますが、元のファイルには内容が残ります。",
+      "done": "{pages, plural, one {# ページ} other {# ページ}} で、テキスト {glyphs} 件と画像 {images} 件を削除しました。",
+      "doneCode": "墨消しはコードに書き込まれました。",
+      "whole": "{count, plural, one {# 件の項目} other {# 件の項目}} を丸ごと削除しました ({what}: {why})。",
+      "repeatsDone": "同じ語句が繰り返されていた {count, plural, one {# 箇所} other {# 箇所}} も削除しました。",
+      "repeats": "このファイルで同じ語句が繰り返されている {count, plural, one {箇所} other {# 箇所}} も削除します:",
+      "repeat": {
+        "metadata": "メタデータ",
+        "bookmarks": "しおり",
+        "attachments": "添付ファイル",
+        "javascript": "スクリプト",
+        "formValues": "フォームの値",
+        "comments": "コメント"
+      }
+    },
+    "prepare": {
+      "textName": "テキスト",
+      "checkboxName": "チェックボックス",
+      "dropdownName": "ドロップダウン",
+      "listName": "リスト",
+      "signatureName": "署名",
+      "name": "名前",
+      "options": "選択肢",
+      "optionsHint": "1, 2, 3",
+      "option": "選択肢 {n}",
+      "add": "フォームフィールドを追加",
+      "taken": "このフォームには、すでに {name} という名前のフィールドがあります。",
+      "count": "{count, plural, =0 {フィールドなし} one {# 件のフィールド} other {# 件のフィールド}}",
+      "radioName": "選択肢",
+      "choice": "選択 {n}",
+      "optionTaken": "このグループには、すでに {option} のボタンがあります。",
+      "addButton": "ラジオボタンを追加",
+      "group": "グループ",
+      "buttonOption": "選択肢",
+      "required": "必須",
+      "moveField": "フォームフィールドを移動"
+    },
+    "stamp": {
+      "hint": "ページをクリックして配置します。"
+    },
+    "cert": {
+      "id": "デジタル ID",
+      "none": "まだありません",
+      "createShort": "ID を作成",
+      "create": "作成",
+      "createTitle": "自己署名のデジタルIDを作成",
+      "createText": "お使いの名前の新しい鍵と証明書を作成します。このアプリを開いている間だけメモリに保持されます。他の人には自己署名の署名として表示されます。これは文書が変更されていないことを証明しますが、あなたが誰かは証明しません。",
+      "name": "名前",
+      "email": "メール",
+      "organization": "組織",
+      "selfSigned": "{name}（自己署名）",
+      "open": "IDファイルを開く",
+      "passwordTitle": "{name}のロックを解除",
+      "password": "パスワード",
+      "unlock": "ロック解除",
+      "memoryOnly": "パスワードは一度だけ使われ、保存されません。鍵はメモリにのみ保持されます。",
+      "save": "IDを保存",
+      "saveTitle": "デジタルIDを保存",
+      "saveText": "この文書の横に PKCS #12 ファイル（.p12）を書き込みます。ファイルは選んだパスワードでロックされます。署名鍵が含まれるため、ファイルは非公開で保管してください。",
+      "newPassword": "ファイルのパスワード",
+      "passwordShort": "8文字以上のパスワードを使用してください。",
+      "where": "署名",
+      "inField": "フィールド {name} に",
+      "drawBox": "枠を描く",
+      "invisible": "非表示",
+      "reason": "理由",
+      "location": "場所",
+      "sign": "署名",
+      "timestamp": "タイムスタンプ"
+    },
+    "compress": {
+      "measuring": "測定中…",
+      "preview": "{before} → {after}（−{saved}%）",
+      "done": "{size} に圧縮しました。"
+    },
+    "protect": {
+      "remove": "保護を解除",
+      "needPassword": "パスワードを入力してください。",
+      "done": "保護しました。ファイルを開くにはパスワードが必要です。"
+    },
+    "ocr": {
+      "done": "{pages, plural, one {# ページ} other {# ページ}}で {words} 語を認識しました。",
+      "nothing": "すべてのページにすでにテキストがあります。"
+    },
+    "export": {
+      "pageName": "ページ {n}",
+      "printName": "印刷",
+      "wrote": "{count, plural, one {# 個のファイルを書き込みました} other {# 個のファイルを書き込みました}}"
+    },
+    "compare": {
+      "intro": "比較する古いバージョンの文書を選んでください。テキストの変更を一覧にし、両方の文書に印を付けます。",
+      "choose": "ファイルを選択",
+      "another": "別のファイル",
+      "compare": "比較",
+      "older": "古いほう: {name}",
+      "newer": "この文書: {name}",
+      "changes": "変更点",
+      "count": "{count, plural, =0 {変更なし} one {# 件の変更} other {# 件の変更}}",
+      "teach": "比較するファイルを選んでください。",
+      "identical": "文書は同じです。",
+      "sameText": "テキストは同じですが、ページの見た目が異なります。",
+      "inserted": "挿入",
+      "deleted": "削除",
+      "replaced": "置換",
+      "pageDiffers": "ページ {page}: {share}% が異なって見えます"
+    },
+    "create": {
+      "pickImages": "画像を選択",
+      "untitled": "無題",
+      "needImages": "画像を1枚以上選んでください。"
+    },
+    "fill": {
+      "hint": "フィールドをクリックして入力します。",
+      "noFields": "フィールドがありません。任意の場所にテキストを追加できます。",
+      "count": "{count, plural, one {# 個のフィールド} other {# 個のフィールド}}",
+      "fill": "フォームに入力",
+      "addText": "テキストを追加",
+      "addSignature": "署名を追加",
+      "placeSignature": "署名を配置",
+      "addInitials": "イニシャルを追加",
+      "placeInitials": "イニシャルを配置",
+      "newSignature": "新しい署名",
+      "signHere": "ここに署名"
+    },
+    "sign": {
+      "createSignature": "署名を作成",
+      "createInitials": "イニシャルを作成",
+      "how": "方法",
+      "type": "入力",
+      "draw": "描画",
+      "image": "画像",
+      "yourName": "お名前",
+      "yourInitials": "イニシャル",
+      "style": "スタイル",
+      "script": "筆記体",
+      "serif": "セリフ",
+      "sans": "サンセリフ",
+      "drawHere": "枠の中に署名を描いてください。",
+      "clear": "消去",
+      "pickImage": "画像を選択",
+      "use": "使用"
+    },
+    "edit": {
+      "addText": "テキストを追加",
+      "addImage": "画像を追加",
+      "placeImage": "配置するページをクリック",
+      "format": "書式",
+      "image": "画像",
+      "font": "フォント",
+      "families": {
+        "sans": "サンセリフ",
+        "serif": "セリフ",
+        "mono": "等幅"
+      },
+      "size": "サイズ",
+      "style": "スタイル",
+      "bold": "太字",
+      "italic": "斜体",
+      "color": "カラー",
+      "align": "配置",
+      "aligns": {
+        "left": "左",
+        "center": "中央",
+        "right": "右"
+      },
+      "delete": "削除",
+      "replace": "置換",
+      "move": "移動",
+      "editText": "テキストを編集",
+      "position": "位置",
+      "dimensions": "ページ上のサイズ",
+      "pixels": "ピクセル",
+      "substituted": "{font} で表示しています。文書のフォントにはこの文字の一部がありません。",
+      "underline": "下線",
+      "charSpacing": "文字間隔",
+      "hScale": "水平方向の拡大縮小",
+      "orientation": "向き",
+      "rotateLeft": "画像を反時計回りに回転",
+      "rotateRight": "画像を時計回りに回転",
+      "flipX": "画像を左右反転",
+      "flipY": "画像を上下反転"
+    },
+    "picker": {
+      "computer": "このコンピューターから…",
+      "filter": "絞り込み",
+      "reading": "フォルダーを読み込み中…",
+      "noneTitle": "選択できるファイルがありません",
+      "noneText": "このフォルダーには {kinds} ファイルがありません。",
+      "use": "選択",
+      "useMany": "{count} 個を選択"
+    },
+    "hf": {
+      "insert": "挿入",
+      "page": "ページ番号",
+      "pages": "ページ数",
+      "date": "日付",
+      "file": "ファイル名",
+      "remove": "削除",
+      "needText": "少なくとも1つの欄にテキストを入力してください。"
+    },
+    "bates": {
+      "more": "続きの番号を付ける",
+      "written": "{count} 個のファイルに番号を付けました（{first} から {last}）。",
+      "noFiles": "フォルダー内の PDF ファイルからのみ、続きの番号を付けられます。"
+    },
+    "hidden": {
+      "remove": "削除",
+      "done": "非表示の情報を {count, plural, one {# 件} other {# 件}}削除しました。",
+      "scanning": "ファイルを確認中…",
+      "noneTitle": "非表示の情報はありません",
+      "noneText": "このファイルには、メタデータ、添付ファイル、コメント、フォーム、非表示のテキストやレイヤー、しおり、スクリプト、非公開データが含まれていません。",
+      "metadata": "メタデータ",
+      "attachments": "ファイルの添付",
+      "comments": "コメントと注釈",
+      "formFields": "フォームフィールド",
+      "hiddenText": "非表示のテキスト",
+      "hiddenLayers": "非表示のレイヤー",
+      "bookmarks": "しおり",
+      "actions": "リンク、アクション、スクリプト",
+      "privateData": "他のアプリケーションの非公開データ",
+      "more": "ほか {count} 件",
+      "note": "ファイルはすべて書き直されるため、削除した内容は以前のバージョンに残りません。フォームのフィールドは、そのページに描画されます。",
+      "count": "{count, plural, =0 {何も選択されていません} one {# 件} other {# 件}}"
+    },
+    "missing": "{name} を読み込めませんでした。",
+    "watermark": {
+      "pick": "透かしの画像を選択",
+      "done": "ページに透かしを入れました。"
+    }
+  },
+  "operations": {
+    "split": {
+      "label": "PDF を分割",
+      "params": {
+        "by": "分割方法",
+        "every": "1ファイルあたりのページ数",
+        "ranges": "範囲"
+      },
+      "values": {
+        "by": {
+          "every": "ページ数",
+          "ranges": "ページ範囲",
+          "bookmarks": "最上位のしおり"
+        }
+      },
+      "description": "このファイルの横に、ページを新しいファイルとして書き込みます。N ページごと、ページ範囲ごと、または最上位のしおりごとに分割できます。"
+    },
+    "compress": {
+      "label": "PDF を圧縮",
+      "params": {
+        "jpegQuality": "JPEG 品質",
+        "maxDpi": "次の解像度を超える場合に再サンプル",
+        "keepImages": "画像はそのまま残す"
+      },
+      "description": "ファイルを小さくします。指定した解像度を超える画像を再サンプルし、重複を統合し、ストリームを圧縮し、各フォントが描画する字形だけを残します。"
+    },
+    "protect": {
+      "label": "PDF を保護",
+      "params": {
+        "openPassword": "開くパスワード",
+        "permissionsPassword": "権限パスワード",
+        "allow": "許可",
+        "printing": "印刷"
+      },
+      "values": {
+        "allow": {
+          "all": "すべて",
+          "comment": "コメントとフォーム入力",
+          "fill": "フォーム入力のみ",
+          "none": "なし"
+        },
+        "printing": {
+          "highResolution": "高品質",
+          "lowResolution": "低品質",
+          "none": "なし"
+        }
+      },
+      "description": "AES-256 でファイルをロックします。開くためのパスワード、変更するためのパスワード、そして開くパスワードを持つ人ができることを設定します。"
+    },
+    "ocr": {
+      "label": "スキャンと OCR",
+      "params": {
+        "pages": "ページ",
+        "skipPagesWithText": "テキストのあるページをスキップ"
+      },
+      "description": "スキャンしたページの文字を認識し、非表示のテキストとして追加します。これにより、検索、選択、コピーができるようになります。"
+    },
+    "export": {
+      "label": "PDF を書き出し",
+      "params": {
+        "format": "形式",
+        "pages": "ページ",
+        "dpi": "解像度（dpi）"
+      },
+      "values": {
+        "format": {
+          "png": "画像（PNG）",
+          "jpeg": "画像（JPEG）",
+          "text": "テキスト",
+          "print": "印刷用 PDF",
+          "pdf": "PDF"
+        }
+      },
+      "description": "このファイルの横に、ページを新しいファイルとして書き込みます。画像、テキスト、印刷用 PDF、または PDF 自体を書き出せます。"
+    },
+    "headerFooter": {
+      "label": "ヘッダーとフッター",
+      "params": {
+        "headerLeft": "ヘッダー、左",
+        "headerCenter": "ヘッダー、中央",
+        "headerRight": "ヘッダー、右",
+        "footerLeft": "フッター、左",
+        "footerCenter": "フッター、中央",
+        "footerRight": "フッター、右",
+        "size": "フォントサイズ",
+        "margin": "余白",
+        "inset": "左右",
+        "pages": "ページ"
+      },
+      "description": "ページにヘッダーとフッターを追加します。各領域は3か所あり、{page}、{pages}、{date}、{file} を使うと、それぞれページ番号、ページ数、日付、ファイル名が入ります。ファイルに既存のヘッダーとフッターは置き換えられます。"
+    },
+    "bates": {
+      "label": "Bates番号",
+      "params": {
+        "prefix": "接頭辞",
+        "suffix": "接尾辞",
+        "start": "開始番号",
+        "digits": "桁数",
+        "position": "位置",
+        "files": "続きの番号を付ける"
+      },
+      "description": "接頭辞、ゼロ埋めの番号、接尾辞を付けて全ページに番号を振ります。フォルダー内の続くファイルにも番号を付けられます。ファイルにある Bates 番号は置き換えられます。"
+    },
+    "create": {
+      "label": "PDF を作成",
+      "params": {
+        "from": "作成元",
+        "size": "サイズ",
+        "count": "ページ数",
+        "images": "画像",
+        "name": "ファイル名"
+      },
+      "values": {
+        "from": {
+          "blank": "白紙のページ",
+          "images": "画像"
+        },
+        "size": {
+          "letter": "Letter",
+          "a4": "A4"
+        }
+      },
+      "description": "このフォルダーに新しい PDF を作成して開きます。指定したサイズの白紙ページ、または 150 dpi の画像（PNG または JPEG）を1枚ずつ1ページにしたものを作成できます。"
+    },
+    "deleteLayer": {
+      "label": "レイヤーを削除",
+      "params": {
+        "layer": "レイヤー",
+        "content": "内容"
+      },
+      "values": {
+        "content": {
+          "keep": "残す",
+          "remove": "削除"
+        }
+      },
+      "description": "ファイルのレイヤーを削除します。レイヤーの内容はページに残り、常に表示されます。または、内容もファイルから削除します。"
+    },
+    "mergeLayer": {
+      "label": "レイヤーを統合",
+      "params": {
+        "layer": "レイヤー",
+        "into": "統合先"
+      },
+      "description": "レイヤーの内容をすべて別のレイヤーに移動し、元のレイヤーを削除します。"
+    },
+    "watermark": {
+      "label": "透かしを追加",
+      "params": {
+        "text": "文字",
+        "image": "画像",
+        "size": "サイズ",
+        "color": "色",
+        "opacity": "不透明度",
+        "rotation": "回転",
+        "position": "位置",
+        "behind": "ページ内容の背面",
+        "pages": "ページ"
+      },
+      "description": "ページに文字または画像を描きます。回転と不透明度を指定でき、ページ内容の上、または背景として下に置けます。ファイルの透かしを置き換えます。"
+    },
+    "transitions": {
+      "label": "ページ切り替え",
+      "params": {
+        "effect": "効果",
+        "duration": "継続時間",
+        "direction": "方向",
+        "motion": "動き",
+        "pages": "ページ"
+      },
+      "values": {
+        "effect": {
+          "none": "なし",
+          "split": "分割",
+          "blinds": "ブラインド",
+          "box": "ボックス",
+          "wipe": "ワイプ",
+          "dissolve": "ディゾルブ",
+          "glitter": "グリッター",
+          "fly": "フライ",
+          "push": "プッシュ",
+          "cover": "カバー",
+          "uncover": "アンカバー",
+          "fade": "フェード"
+        },
+        "direction": {
+          "horizontal": "水平",
+          "vertical": "垂直"
+        },
+        "motion": {
+          "inward": "内側へ",
+          "outward": "外側へ"
+        }
+      },
+      "description": "プレゼンテーション表示で、このページから次のページへの切り替え方を設定します。効果、時間、動く方向を指定します。"
+    }
+  },
+  "tools": {
+    "stamp": {
+      "options": {
+        "stamp": "スタンプ",
+        "label": "任意のテキスト"
+      },
+      "label": "スタンプ"
+    },
+    "redact": {
+      "options": {
+        "fill": "塗りつぶし",
+        "overlay": "テキストを重ねる"
+      },
+      "label": "墨消しの対象に指定"
+    },
+    "field": {
+      "options": {
+        "kind": "フィールド",
+        "required": "必須"
+      },
+      "values": {
+        "kind": {
+          "text": "テキストフィールド",
+          "checkbox": "チェックボックス",
+          "radio": "ラジオボタン",
+          "dropdown": "ドロップダウン",
+          "list": "リストボックス",
+          "signature": "署名フィールド"
+        }
+      },
+      "label": "フォームフィールドを追加"
+    },
+    "note": {
+      "label": "付箋",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度"
+      }
+    },
+    "textbox": {
+      "label": "テキストボックス",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度",
+        "size": "サイズ"
+      }
+    },
+    "highlight": {
+      "label": "蛍光ペン",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度"
+      }
+    },
+    "underline": {
+      "label": "下線",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度"
+      }
+    },
+    "strikeout": {
+      "label": "取り消し線",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度"
+      }
+    },
+    "squiggly": {
+      "label": "波線",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度"
+      }
+    },
+    "draw": {
+      "label": "描画",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度",
+        "width": "線の太さ"
+      }
+    },
+    "rectangle": {
+      "label": "長方形",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度",
+        "width": "線の太さ"
+      }
+    },
+    "ellipse": {
+      "label": "楕円",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度",
+        "width": "線の太さ"
+      }
+    },
+    "line": {
+      "label": "線",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度",
+        "width": "線の太さ"
+      }
+    },
+    "arrow": {
+      "label": "矢印",
+      "options": {
+        "color": "カラー",
+        "opacity": "不透明度",
+        "width": "線の太さ"
+      }
+    }
+  },
+  "values": {
+    "Swatch": {
+      "yellow": "黄",
+      "green": "緑",
+      "blue": "青",
+      "pink": "ピンク",
+      "red": "赤",
+      "black": "黒"
+    },
+    "StampName": {
+      "Approved": "承認済み",
+      "Draft": "下書き",
+      "Final": "最終版",
+      "Confidential": "機密",
+      "NotApproved": "未承認",
+      "ForComment": "コメント用",
+      "AsIs": "現状のまま",
+      "Expired": "期限切れ",
+      "Experimental": "試験的",
+      "Departmental": "部門用",
+      "ForPublicRelease": "公開用",
+      "NotForPublicRelease": "非公開",
+      "Sold": "売約済み",
+      "TopSecret": "極秘"
+    },
+    "BatesPosition": {
+      "top-left": "左上",
+      "top-center": "上中央",
+      "top-right": "右上",
+      "bottom-left": "左下",
+      "bottom-center": "下中央",
+      "bottom-right": "右下"
+    },
+    "WatermarkPosition": {
+      "center": "中央",
+      "top-left": "左上",
+      "top": "上",
+      "top-right": "右上",
+      "left": "左",
+      "right": "右",
+      "bottom-left": "左下",
+      "bottom": "下",
+      "bottom-right": "右下"
+    }
+  }
+}

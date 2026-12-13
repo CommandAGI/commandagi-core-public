@@ -1,0 +1,165 @@
+{
+  "editor": {
+    "error": {
+      "loadFailed": "Impossible de charger le document ({status}).",
+      "imagesMissing": "Ces images n’ont pas pu être lues. Elles sont affichées comme manquantes : {paths}",
+      "cannotWriteImages": "Cet hôte ne peut pas écrire les {count} fichier(s) image de ce document. Le document n’a donc pas été enregistré.",
+      "cannotWriteImage": "Cet hôte ne peut pas écrire l’image à côté de la page.",
+      "docxLosses": "Une partie du document n'a pas de bloc dans une page : {parts}.",
+      "cannotWritePage": "Cet hôte ne peut pas écrire le fichier de page (.page.tsx) à côté du document, donc il n'a pas été enregistré."
+    },
+    "loading": "Ouverture…",
+    "download": "Télécharger",
+    "close": "Fermer",
+    "formatBar": "Format",
+    "format": {
+      "style": "Style",
+      "bold": "Gras",
+      "italic": "Italique",
+      "underline": "Souligné",
+      "strikethrough": "Barré",
+      "inlineCode": "Code en ligne"
+    },
+    "styles": {
+      "text": "Texte",
+      "heading1": "Titre 1",
+      "heading2": "Titre 2",
+      "heading3": "Titre 3",
+      "quote": "Citation",
+      "code": "Code",
+      "bulleted": "Liste à puces",
+      "numbered": "Liste numérotée",
+      "checklist": "Liste de tâches"
+    },
+    "align": {
+      "left": "Aligner à gauche",
+      "center": "Centrer",
+      "right": "Aligner à droite",
+      "justify": "Justifier"
+    },
+    "block": {
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "delete": "Supprimer le bloc"
+    },
+    "insert": {
+      "rule": "Insérer un filet",
+      "picture": "Image"
+    },
+    "groups": {
+      "format": "Format",
+      "paragraph": "Paragraphe",
+      "insert": "Insérer",
+      "view": "Affichage",
+      "file": "Fichier",
+      "edit": "Modifier"
+    },
+    "panels": {
+      "properties": "Propriétés",
+      "outline": "Plan",
+      "pages": "Pages"
+    },
+    "properties": {
+      "paragraph": "Paragraphe",
+      "align": "Alignement",
+      "page": "Page",
+      "paper": "Papier",
+      "typeface": "Police",
+      "title": "Titre",
+      "readOnly": "Ce document est en lecture seule : rien à régler."
+    },
+    "paper": {
+      "letter": "Letter",
+      "a4": "A4"
+    },
+    "typeface": {
+      "sans": "Sans",
+      "serif": "Serif",
+      "mono": "Mono"
+    },
+    "status": {
+      "page": "Page",
+      "pageOf": "Page {page} sur {count}",
+      "words": "{count, plural, one {# mot} other {# mots}}",
+      "onePage": "1 page"
+    },
+    "hints": {
+      "enterKeys": "Entrée",
+      "enter": "nouveau paragraphe",
+      "shiftEnterKeys": "Maj+Entrée",
+      "shiftEnter": "saut de ligne",
+      "commands": "chercher une commande",
+      "newLine": "nouvelle ligne",
+      "leaveCodeKeys": "Entrée sur une ligne vide",
+      "leaveCode": "quitter le bloc de code"
+    },
+    "outline": {
+      "untitledHeading": "Titre sans nom",
+      "empty": "Les titres apparaissent ici."
+    },
+    "menu": {
+      "exportHtml": "Exporter en HTML",
+      "exportMarkdown": "Exporter en Markdown",
+      "exportPdf": "Exporter en PDF"
+    },
+    "selectionPalette": {
+      "copy": "Copier",
+      "replaceWith": "Remplacer par",
+      "replaceUpload": "Importer une image…"
+    },
+    "findReplace": {
+      "counting": "Comptage…",
+      "matches": "{count, plural, =0 {Aucune correspondance} one {# correspondance} other {# correspondances}}",
+      "replaced": "{count, plural, one {# remplacement} other {# remplacements}}"
+    },
+    "losses": {
+      "picture": "{count} image(s) : une page en code nomme un fichier image, et les images n'ont pas été écrites comme fichiers",
+      "table": "{count} tableau(x) : chaque cellule est lue comme son propre paragraphe",
+      "footnote": "{count} note(s) de bas de page : une page n'a pas de notes de bas de page"
+    }
+  },
+  "blocks": {
+    "placeholder": {
+      "heading1": "Titre 1",
+      "heading2": "Titre 2",
+      "heading3": "Titre 3",
+      "quote": "Citation",
+      "code": "Code",
+      "listItem": "Élément de liste",
+      "todo": "À faire",
+      "paragraph": "Écrivez quelque chose…"
+    },
+    "markDone": "Marquer comme fait",
+    "markNotDone": "Marquer comme non fait",
+    "image": "Image"
+  },
+  "operations": {
+    "link": {
+      "label": "Lien",
+      "description": "Transformer un texte en lien : le texte sélectionné, ou pour un agent sa première occurrence dans la page, mène à l’adresse.",
+      "params": {
+        "text": "Texte",
+        "href": "Adresse"
+      }
+    },
+    "insertImage": {
+      "label": "Insérer une image",
+      "description": "Placer une image dans la page, en bloc séparé : un fichier image à côté de la page, ou une adresse http(s).",
+      "params": {
+        "src": "Image",
+        "alt": "Texte alternatif",
+        "after": "Après le bloc"
+      }
+    },
+    "findReplace": {
+      "label": "Rechercher et remplacer",
+      "description": "Remplacer toutes les occurrences d’un texte dans la page. Une correspondance se trouve dans un seul segment de texte, pas à cheval sur la limite d’une mise en forme.",
+      "params": {
+        "find": "Rechercher",
+        "replace": "Remplacer par",
+        "matchCase": "Respecter la casse",
+        "wholeWord": "Mot entier"
+      }
+    }
+  }
+}

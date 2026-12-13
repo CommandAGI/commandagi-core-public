@@ -1,0 +1,19 @@
+{
+  "format_version": "1.0",
+  "package_id": "simready.hf.nvidia.simready-assets.chair_office_amf_black_a01.2026.10.09_203814173080",
+  "license": "CC-BY-4.0",
+  "metadata": [
+    {
+      "name": "com.nvidia.simready.packaging.bom.json",
+      "hash": {
+        "sha256": "35273065ff6e915cd10a9d28c490dba5447b5e81cc07139f74b0915ad1009581"
+      }
+    }
+  ],
+  "content_hash": {
+    "sha256": "42c00a559948146a05a3eaf8a653de22420af3cc2b2a4efa994b652abd1bf619"
+  },
+  "package_hash": {
+    "sha256": "a33f1462f4902fa00ff882cdeee933af064dd89be21b375e5feb2b208d3851e9"
+  }
+}

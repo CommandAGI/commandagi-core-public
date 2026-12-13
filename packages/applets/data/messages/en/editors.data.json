@@ -1,0 +1,61 @@
+{
+  "editor": {
+    "tablesRail": "Tables",
+    "noTables": "No tables found.",
+    "unavailable": "Unavailable",
+    "loadingSchema": "Loading schema…",
+    "browse": "Browse",
+    "sql": "SQL",
+    "rowCount": "{count, plural, one {{formatted} row} other {{formatted} rows}}",
+    "rowCountPending": "…",
+    "loading": "Loading…",
+    "pickTable": "Select a table to browse.",
+    "emptyTable": "Empty table.",
+    "viewBadge": "View",
+    "toggleColumns": "Toggle columns",
+    "kindDatabase": "Database",
+    "recoverable": "You can still download the raw file.",
+    "download": "Download",
+    "close": "Close",
+    "readOnlyCopy": "A read-only copy of the SQLite file: changes made here stay in this session and are not written to the file.",
+    "skippedTable": "{name}: not readable here ({reason})"
+  },
+  "export": {
+    "button": "Export",
+    "tableAsCsv": "Table as CSV",
+    "tableAsParquet": "Table as Parquet",
+    "menuCsv": "Export table as CSV",
+    "menuParquet": "Export table as Parquet",
+    "failed": "Export failed"
+  },
+  "console": {
+    "sqlLabel": "SQL query",
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Run",
+    "engineShort": "DuckDB",
+    "engineLong": "DuckDB SQL · results capped at {cap} rows",
+    "queryFailed": "Query failed",
+    "elapsed": "{ms} ms",
+    "staleSql": "Showing the last run; run edited SQL to refresh",
+    "truncated": "More rows available; refine or export the full query",
+    "runToSee": "Run a query to see results.",
+    "noResults": "No query results yet."
+  },
+  "profile": {
+    "heading": "Profile",
+    "pick": "Select a table or run a query to profile its columns.",
+    "profiling": "Profiling {relation}…",
+    "noColumns": "No columns to profile.",
+    "distinct": "Distinct",
+    "nulls": "Nulls",
+    "min": "Min",
+    "max": "Max",
+    "mean": "Mean",
+    "nullsWithPct": "{count} ({pct})",
+    "topValues": "Top values",
+    "emptyValue": "(empty)"
+  },
+  "grid": {
+    "null": "NULL"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "operations": {
+    "create": {
+      "label": "Nouvelle tâche",
+      "description": "Une tâche est un document `.task.tsx` en code (dossier par défaut `Tasks/`), qui fait foi ; l'index que lisent les requêtes en est dérivé. `assignees` sont `user:<id>` ou `agent:<id>` : une tâche confiée à un agent est un travail qui peut être exécuté. `parentId` la place comme sous-tâche (une sous-tâche est une tâche : mêmes champs, son propre fichier). `projects` sont des identifiants de documents de projet ; une tâche peut figurer dans plusieurs projets.",
+      "params": {
+        "title": "Titre",
+        "glyph": "Symbole",
+        "status": "Statut",
+        "priority": "Priorité",
+        "assignees": "Responsables",
+        "projects": "Projets",
+        "blockedBy": "Bloquée par",
+        "labels": "Étiquettes",
+        "startAt": "Début",
+        "dueAt": "Échéance",
+        "body": "Détail",
+        "threadId": "Conversation",
+        "parentId": "Sous-tâche de",
+        "dir": "Dossier",
+        "taskKey": "Clé"
+      },
+      "values": {
+        "status": {
+          "todo": "À faire",
+          "doing": "En cours",
+          "blocked": "Bloquée",
+          "done": "Terminée",
+          "cancelled": "Annulée"
+        },
+        "priority": {
+          "none": "Aucune priorité",
+          "low": "Basse",
+          "medium": "Moyenne",
+          "high": "Haute",
+          "urgent": "Urgente"
+        }
+      }
+    },
+    "update": {
+      "label": "Mettre à jour la tâche",
+      "description": "Modifie une tâche (ou une sous-tâche : ce sont la même chose) par identifiant. Seuls les champs que vous passez changent ; une liste remplace la liste. Un statut terminée ou annulée ferme la tâche et inscrit `closedAt` ; la réouverture l'efface. Une écriture qui perd une course contre une autre modification est refusée (409 ou 412) et jamais fusionnée : relisez la tâche avec task_get, puis réessayez."
+    },
+    "assign": {
+      "label": "Responsables",
+      "description": "Définit qui est responsable de la tâche ouverte. La liste remplace la liste de la tâche.",
+      "params": {
+        "assignees": "Responsables"
+      }
+    },
+    "setProjects": {
+      "label": "Projets",
+      "description": "Définit les projets dont fait partie la tâche ouverte. La liste remplace la liste de la tâche.",
+      "params": {
+        "projects": "Projets"
+      }
+    },
+    "setBlockedBy": {
+      "label": "Bloquée par",
+      "description": "Définit les tâches qui doivent être terminées avant la tâche ouverte. La liste remplace la liste de la tâche.",
+      "params": {
+        "blockedBy": "Bloquée par"
+      }
+    }
+  },
+  "errors": {
+    "changed": "La tâche a changé depuis la dernière lecture de cette page, donc rien n'a été écrit. Rechargez la page et réessayez.",
+    "unversioned": "Cette tâche a été chargée sans version ; elle ne peut donc pas être modifiée en toute sécurité. Rechargez d'abord la page.",
+    "notCreated": "La tâche n'a pas été créée.",
+    "notSaved": "La modification n'a pas été enregistrée.",
+    "offline": "Rien n'a été écrit : vous êtes peut-être hors ligne."
+  },
+  "picks": {
+    "agent": "Agent",
+    "notResolved": "Non résolu"
+  }
+}

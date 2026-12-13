@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "version": "0.1.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs1yC9xUIvJUDnJs1E4/RxkQigcEd/Ch80/0Vs94c3AmVl9Eye3fwFA9eYpGItCShltbSd9K5ekULEggjWfxc6lyGbovgqS/MWWbCOdm/JMGPQsnsKGx4eqikbQL3HknJz4pOnk5atCHPaXyUUYSX0w31QW2YGWF6cf2pgSMMV4wsVMF+MQneCHQ1+hIv9Ga4nk6kP5eBZsAApibk7vYpGE03oOTHGVukUUT1udRVESTBfWtQFDsMY0NMRPHmTMC6wdvgcl8QO1F4aIeKRH6ofTKlfDkM2vTN8/8n16ZECXA6gpBvKP13YWUb0M93m0solUUmmdVSwn2ZeBYauTO1fwIDAQAB",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "__MSG_actionTitle__"
+  },
+  "options_page": "options.html",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "identity",
+    "nativeMessaging",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.commandagi.com/*",
+    "https://api-dev.commandagi.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "icons": {
+    "16": "icon-16.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}

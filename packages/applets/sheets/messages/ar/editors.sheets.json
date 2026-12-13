@@ -1,0 +1,269 @@
+{
+  "editor": {
+    "loading": "جارٍ الفتح…",
+    "loadFailed": "تعذّر تحميل الملف ({status}).",
+    "download": "تنزيل",
+    "close": "إغلاق",
+    "readOnlyDataset": "مجموعة بيانات للقراءة فقط — استعلم عنها؛ احفظ مصنفًا لإضافة أوراق قابلة للتحرير.",
+    "undo": "تراجع (⌘Z)",
+    "redo": "إعادة (⌘⇧Z)",
+    "tablesRail": "الجداول",
+    "menuSave": "حفظ (.sheet.tsx)",
+    "csvNeedsResult": "افتح {sheet} وشغّل استعلامه أولًا: ملف CSV لورقة بيانات يحتوي على النتيجة المعروضة فقط.",
+    "clearFilter": "مسح التصفية"
+  },
+  "tabs": {
+    "rename": "إعادة تسمية الورقة",
+    "moveLeft": "نقل إلى اليسار",
+    "moveRight": "نقل إلى اليمين",
+    "delete": "حذف الورقة",
+    "actionsFor": "إجراءات {name}",
+    "add": "إضافة ورقة",
+    "addDataSource": "إضافة مصدر بيانات",
+    "addDataSourceTitle": "إضافة مصدر بيانات (سطح / عنوان URL لـ HTTP)",
+    "emptySubmenu": "لا يوجد شيء هنا بعد."
+  },
+  "panels": {
+    "column": "العمود {column}",
+    "noTables": "لا توجد جداول.",
+    "toggleColumns": "تبديل الأعمدة",
+    "viewBadge": "عرض",
+    "cell": "الخلية",
+    "content": "المحتوى",
+    "emptyCell": "فارغة",
+    "numberFormatLabel": "تنسيق الأرقام",
+    "style": "النمط",
+    "wrap": "التفاف",
+    "alignLabel": "المحاذاة",
+    "clearCell": "مسح الخلية",
+    "pivot": "جدول محوري",
+    "chart": "مخطط",
+    "align": {
+      "left": "يسار",
+      "center": "وسط",
+      "right": "يمين"
+    },
+    "numberFormat": {
+      "general": "عام",
+      "number": "رقم",
+      "int": "عدد صحيح",
+      "currency": "عملة",
+      "percent": "نسبة مئوية",
+      "date": "تاريخ"
+    },
+    "deleteChart": "حذف المخطط",
+    "deletePivot": "حذف الجدول المحوري",
+    "filter": "تصفية · {range}",
+    "removeCriterion": "إزالة شرط العمود {column}",
+    "clearFilter": "مسح التصفية",
+    "filterTest": {
+      "equals": "يساوي",
+      "notEquals": "لا يساوي",
+      "contains": "يحتوي على",
+      "greater": "أكبر من",
+      "less": "أصغر من",
+      "blank": "فارغ",
+      "notBlank": "غير فارغ"
+    },
+    "bold": "غامق",
+    "italic": "مائل"
+  },
+  "chartAria": {
+    "bar": "مخطط أعمدة",
+    "line": "مخطط خطي",
+    "area": "مخطط مساحي",
+    "scatter": "مخطط نقطي",
+    "pie": "مخطط دائري"
+  },
+  "grid": {
+    "formulaError": "خطأ في الصيغة",
+    "formulaPlaceholder": "أدخل قيمة أو =صيغة",
+    "filtered": "هذا العمود مُصفّى",
+    "openChart": "{name} — انقر نقرًا مزدوجًا لفتحه في عرض المخطط"
+  },
+  "selectionPalette": {
+    "copy": "نسخ",
+    "bold": "عريض",
+    "italic": "مائل",
+    "formatHint": "تنسيق الأرقام",
+    "alignHint": "المحاذاة",
+    "mixed": "مختلط",
+    "autofitColumn": "ضبط عرض العمود تلقائيًا",
+    "deleteRange": "مسح المحتوى"
+  },
+  "data": {
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "تشغيل",
+    "liveSurface": "سطح مباشر · <name>{engine}</name> — عرض للقراءة فقط.",
+    "refresh": "تحديث",
+    "rowCount": "{count, plural, one {صف واحد ({formatted})} other {{formatted} صف}}",
+    "elapsed": "{ms} ms",
+    "capped": "محدود",
+    "runToSee": "شغّل استعلامًا لعرض النتائج.",
+    "noResults": "لا توجد نتائج بعد."
+  },
+  "pivotView": {
+    "dataSheet": "يقرأ الجدول المحوري خلايا ورقة شبكية. لتجميع ورقة بيانات، استخدم GROUP BY في استعلامها.",
+    "none": "لا يحتوي {sheet} على جدول محوري.",
+    "insert": "جدول محوري",
+    "pivots": "الجداول المحورية لهذه الورقة",
+    "problem": "لا يمكن عرض هذا الجدول المحوري: {message}"
+  },
+  "chartView": {
+    "needNumeric": "لا توجد صفوف أسفل رأس نطاق المخطط.",
+    "dataSheet": "يقرأ المخطط خلايا ورقة شبكية. ورقة البيانات لا تحتوي على خلايا.",
+    "none": "لا يحتوي {sheet} على مخطط.",
+    "insert": "إدراج مخطط",
+    "charts": "مخططات هذه الورقة",
+    "problem": "لا يمكن رسم هذا المخطط: {message}"
+  },
+  "source": {
+    "title": "إضافة مصدر بيانات",
+    "tabSurface": "سطح",
+    "tabRemote": "عنوان URL لـ HTTP",
+    "endpointUrl": "عنوان URL لنقطة النهاية",
+    "urlPlaceholder": "https://example.com/data.parquet",
+    "urlHint": "يُرجع CSV أو JSON أو NDJSON أو Parquet. يُجلب من الخادم (دون قيود CORS) ويُحمّل في المحرك داخل المتصفح — ويمكن الاستعلام عنه بالكامل بلغة SQL.",
+    "addSource": "إضافة مصدر",
+    "surface": {
+      "threads": {
+        "label": "المحادثات",
+        "hint": "تشغيلات وعوالم وكيلك"
+      },
+      "drive": {
+        "label": "ملفات Drive",
+        "hint": "كل شيء في Drive الخاص بك"
+      },
+      "snapshots": {
+        "label": "اللقطات",
+        "hint": "حالات الأجهزة الملتقطة"
+      },
+      "devices": {
+        "label": "الأجهزة",
+        "hint": "كاميرات وأذرع ومضيفات"
+      },
+      "notifications": {
+        "label": "الإشعارات",
+        "hint": "موجز صندوق الوارد لديك"
+      },
+      "credits": {
+        "label": "سجل الأرصدة",
+        "hint": "قيود دفتر الأستاذ"
+      },
+      "marketplace": {
+        "label": "قوائمي",
+        "hint": "عروضك في السوق"
+      }
+    },
+    "close": "إغلاق"
+  },
+  "summary": {
+    "readFailed": "تعذّر قراءة المصنف",
+    "loading": "جارٍ تحميل المصنف…",
+    "extent": "{rows}×{cols}",
+    "cells": "{count, plural, one {خلية واحدة ({formatted})} other {{formatted} خلية}}",
+    "formulas": "{count, plural, one {صيغة واحدة ({formatted})} other {{formatted} صيغة}}",
+    "dataSheet": "بيانات · {kind}"
+  },
+  "operations": {
+    "sortRange": {
+      "label": "فرز",
+      "description": "رتّب صفوف نطاق حسب أحد أعمدته. تتحرك الصفوف معًا؛ وتبقى الصيغة في الصف المنقول تشير إلى صفها. الخلايا الفارغة تأتي في الأخير.",
+      "params": {
+        "sheet": "الورقة",
+        "range": "النطاق",
+        "by": "الفرز حسب العمود",
+        "descending": "الأكبر أولًا",
+        "header": "الصف الأول رأس"
+      }
+    },
+    "pivotTable": {
+      "label": "جدول محوري",
+      "description": "أنشئ جدولًا محوريًا لنطاق: عنصر <pivot> في شيفرة الورقة يجمّع الصفوف حسب حقل واحد (واختياريًا حقل ثانٍ كأعمدة) ويجمّع حقلًا ثالثًا. تحسبه عرض الجدول المحوري من الخلايا كلما تغيّرت؛ ولا يُحسب شيء داخل الملف.",
+      "params": {
+        "sheet": "الورقة",
+        "range": "نطاق المصدر",
+        "rows": "الصفوف",
+        "columns": "الأعمدة",
+        "value": "القيمة",
+        "aggregate": "التجميع",
+        "name": "الاسم"
+      }
+    },
+    "export": {
+      "label": "تصدير",
+      "description": "صدّر المصنف: مصنف Excel (.xlsx: كل ورقة شبكية، والصيغ كصيغ Excel مع نتائجها، وتنسيقات الأرقام والأنماط الأساسية؛ والمرشح كنطاقه وصفوفه المخفية؛ والجدول المحوري كورقة قيم؛ دون مخططات) أو قيم ورقة واحدة بصيغة CSV. يُعيد الخادم الملف بترميز base64 مع ما لم يحفظه التنسيق؛ وإذا أعاد خطأ، فلا يوجد ملف.",
+      "params": {
+        "format": "التنسيق",
+        "sheet": "الورقة"
+      },
+      "values": {
+        "format": {
+          "xlsx": "Excel (.xlsx)",
+          "csv": "CSV"
+        }
+      }
+    },
+    "insertChart": {
+      "label": "إدراج مخطط",
+      "description": "أدرج مخططًا لنطاق من ورقة: عنصر <chart> في شيفرة الورقة. يسمّي الصف الأول من النطاق الحقول؛ ويصف أحد الحقول النقاط ويُرسم كل حقل قيم. يعرض عرض المخطط المخطط ويحرره؛ ولا يُحسب شيء داخل الملف.",
+      "params": {
+        "sheet": "الورقة",
+        "range": "النطاق",
+        "kind": "النوع",
+        "category": "الفئة (التسميات)",
+        "series": "السلسلة (القيم)",
+        "title": "العنوان",
+        "at": "عند الخلية",
+        "name": "الاسم"
+      }
+    },
+    "filter": {
+      "label": "تصفية",
+      "description": "صفِّ ورقة حسب شرط عمود واحد: عنصر <filter> في شيفرة الورقة، مع عنصر <criterion> لكل عمود. تُخفى صفوف النطاق أسفل رأسه التي لا تجتاز الشرط؛ ولا يُحذف شيء. يحل محل الشرط السابق للعمود.",
+      "params": {
+        "sheet": "الورقة",
+        "range": "النطاق",
+        "column": "العمود",
+        "test": "أبقِ الصفوف التي",
+        "value": "القيمة"
+      }
+    }
+  },
+  "values": {
+    "AggFn": {
+      "sum": "المجموع",
+      "count": "العدد",
+      "avg": "المتوسط",
+      "min": "الأدنى",
+      "max": "الأعلى",
+      "first": "الأول"
+    },
+    "ChartKind": {
+      "bar": "أعمدة",
+      "line": "خطي",
+      "area": "مساحي",
+      "scatter": "نقطي",
+      "pie": "دائري"
+    },
+    "FilterTest": {
+      "equals": "يساوي",
+      "notEquals": "لا يساوي",
+      "contains": "يحتوي على",
+      "greater": "أكبر من",
+      "less": "أصغر من",
+      "blank": "فارغ",
+      "notBlank": "غير فارغ"
+    }
+  },
+  "exportLosses": {
+    "title": "لا يحفظها هذا التنسيق",
+    "charts": "{count, plural, one {# مخطط غير موجود في الملف.} other {# مخططات غير موجودة في الملف.}}",
+    "pivots": "{count, plural, one {# جدول محوري يُكتب كورقة قيم.} other {# جداول محورية تُكتب كأوراق قيم.}}",
+    "filterCriteria": "{count, plural, one {يحتفظ مرشح ورقة واحدة بنطاقه وصفوفه المخفية، لا بشروطه.} other {تحتفظ مرشحات # ورقة بنطاقاتها وصفوفها المخفية، لا بشروطها.}}",
+    "dataSheets": "{count, plural, one {# ورقة بيانات غير موجودة في الملف.} other {# أوراق بيانات غير موجودة في الملف.}}",
+    "csvOneSheet": "{count, plural, one {# ورقة أخرى غير موجودة في الملف.} other {# أوراق أخرى غير موجودة في الملف.}}",
+    "csvValues": "{count, plural, one {تفقد خلية واحدة صيغتها أو تنسيقها: الملف يحتوي على القيم فقط.} other {تفقد # خلايا صيغها أو تنسيقها: الملف يحتوي على القيم فقط.}}",
+    "csvFilter": "الملف يحتوي على كل الصفوف: لا يُطبَّق المرشح."
+  }
+}

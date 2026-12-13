@@ -1,0 +1,815 @@
+{
+  "videoEditor": {
+    "menu": {
+      "export": "書き出し…",
+      "exitEditor": "エディターを終了"
+    },
+    "loadError": {
+      "close": "閉じる"
+    },
+    "errors": {
+      "couldNotLoad": "{fileName} を読み込めませんでした",
+      "unsupportedMedia": "このメディア形式は、エディターではサポートされていません。",
+      "importNeedsHost": "この読み込みを保存するには、横にファイルを作成できるホストが必要です。",
+      "saveAsFailed": "{name} を作成できませんでした。"
+    },
+    "toast": {
+      "openFailed": "開けませんでした: {message}",
+      "saveFailed": "保存できませんでした: {message}",
+      "projectSaved": "プロジェクトを保存しました"
+    },
+    "loading": "{name} を読み込み中",
+    "untitledProject": "無題のプロジェクト",
+    "header": {
+      "export": "書き出し",
+      "exportTitle": "シーケンスを動画ファイル（MP4、WebM、GIF）として書き出します"
+    },
+    "code": {
+      "missingMedia": "次のメディアファイルがコードの横にありません: {files}",
+      "compositionCycle": "{chain}: 自分自身を含むコンポジションは拒否されます",
+      "artboardFollowed": "{files} now show the artboard {name}",
+      "artboardNotFollowed": "{files} may still name the artboard {from}: change it to {to} in the code"
+    },
+    "panels": {
+      "controls": "エフェクトコントロール",
+      "color": "カラー",
+      "effects": "エフェクト",
+      "project": "プロジェクト",
+      "audio": "オーディオミキサー"
+    },
+    "groups": {
+      "tools": "ツール",
+      "playback": "再生",
+      "edit": "編集",
+      "marks": "マーク",
+      "sequence": "シーケンス",
+      "view": "表示"
+    },
+    "commands": {
+      "play": "再生または一時停止",
+      "shuttleBack": "逆方向に再生",
+      "shuttleStop": "停止",
+      "shuttleForward": "順方向に再生",
+      "markIn": "イン点をマーク",
+      "markOut": "アウト点をマーク",
+      "clearInOut": "イン点とアウト点をクリア",
+      "addMarker": "マーカーを追加",
+      "previousMarker": "前のマーカーへ移動",
+      "nextMarker": "次のマーカーへ移動",
+      "split": "再生ヘッドの位置で分割",
+      "rippleTrimStart": "再生ヘッドまで開始点をリップルトリム",
+      "rippleTrimEnd": "再生ヘッドまで終了点をリップルトリム",
+      "delete": "削除",
+      "rippleDelete": "リップル削除",
+      "duplicate": "複製",
+      "copy": "コピー",
+      "cut": "切り取り",
+      "paste": "再生ヘッドの位置に貼り付け",
+      "addTitle": "タイトルを追加",
+      "addAdjustment": "調整レイヤーを追加",
+      "addMidiClip": "MIDIクリップを追加",
+      "addVideoTrack": "ビデオトラックを追加",
+      "addAudioTrack": "オーディオトラックを追加",
+      "addMidiTrack": "MIDIトラックを追加",
+      "snapping": "スナップのオン／オフ",
+      "zoomIn": "タイムラインを拡大",
+      "zoomOut": "タイムラインを縮小",
+      "zoomFit": "タイムラインにシーケンスを合わせる",
+      "insert": "ソースを挿入",
+      "overwrite": "ソースで上書き",
+      "fitToFill": "ソースをフィットして番組範囲を埋める",
+      "matchFrame": "フレームを合わせる",
+      "closeSource": "ソースモニターを閉じる",
+      "detachAudio": "音声を分離"
+    },
+    "hints": {
+      "click": "クリック",
+      "drag": "ドラッグ",
+      "altDrag": "Alt+ドラッグ",
+      "select": "クリップを選択します",
+      "move": "移動します。端をドラッグするとトリムします",
+      "slip": "クリップの表示位置を変更します",
+      "ctrlDrag": "Ctrl+ドラッグ",
+      "rearrange": "カット位置に挿入して隙間を詰めます",
+      "rippleTrim": "端をトリムして、すき間を詰めます",
+      "rippleToPlayhead": "再生ヘッドまでトリムします",
+      "razor": "クリップをその位置で切ります",
+      "splitAtPlayhead": "再生ヘッドの位置で分割します",
+      "hand": "タイムラインを移動します",
+      "type": "プログラムモニターで、そこにタイトルを追加します",
+      "backToSelect": "選択に戻る",
+      "markSource": "ソースのイン点とアウト点をマークします",
+      "insert": "再生ヘッドの位置に挿入します",
+      "overwrite": "再生ヘッドの位置から上書きします",
+      "backToProgram": "プログラムに戻る"
+    },
+    "facts": {
+      "fps": "{fps} fps"
+    }
+  },
+  "export": {
+    "progress": "{phase} — {percent}%",
+    "empty": "タイムラインが空です",
+    "cancelled": "書き出しをキャンセルしました",
+    "complete": "書き出し完了 — {format} をドライブに保存しました",
+    "cancel": "キャンセル",
+    "emptyPart": "「開始」と「終了」の間に何もありません。値を変更するか、オフにして動画全体を書き出してください。",
+    "noArtboard": "The video has no artboard named {name}",
+    "artboardOf": "{name} ({width} × {height})",
+    "artboardShown": "The frame the monitor shows"
+  },
+  "centerViewer": {
+    "backToProgram": "プログラムに戻る（Esc）",
+    "title": {
+      "audio": "波形エディター",
+      "midiPiano": "ピアノロール",
+      "midiNotation": "楽譜",
+      "curves": "カーブエディター",
+      "default": "エディター"
+    }
+  },
+  "rightPanel": {
+    "tabs": {
+      "controls": "エフェクトコントロール"
+    },
+    "group": {
+      "text": "テキスト",
+      "shape": "図形",
+      "transition": "トランジション",
+      "animation": "イントロ＆アウトロ",
+      "motion": "モーション",
+      "audio": "オーディオ",
+      "midi": "MIDIインストゥルメント",
+      "keyframes": "キーフレーム",
+      "settings": "シーケンス",
+      "markers": "マーカー",
+      "parameters": "パラメーター",
+      "opacity": "不透明度",
+      "speed": "速度",
+      "crop": "クロップ",
+      "source": "ソース",
+      "trim": "スリップとリップル",
+      "artboardCrop": "Artboard crop",
+      "artboardInputs": "Artboard inputs"
+    },
+    "transform": {
+      "blendModes": {
+        "normal": "通常",
+        "add": "加算（リニアドッジ）",
+        "screen": "スクリーン",
+        "multiply": "乗算",
+        "lighten": "比較（明）",
+        "darken": "比較（暗）",
+        "overlay": "オーバーレイ",
+        "softLight": "ソフトライト",
+        "hardLight": "ハードライト",
+        "difference": "差の絶対値",
+        "exclusion": "除外",
+        "colorDodge": "覆い焼きカラー",
+        "colorBurn": "焼き込みカラー",
+        "hue": "色相",
+        "saturation": "彩度",
+        "color": "カラー",
+        "luminosity": "輝度"
+      }
+    },
+    "animation": {
+      "intro": "イントロ",
+      "outro": "アウトロ",
+      "introTime": "イントロの時間",
+      "outroTime": "アウトロの時間",
+      "presetNames": {
+        "none": "なし",
+        "fade": "フェード",
+        "slideL": "スライド ← （左から）",
+        "slideR": "スライド → （右から）",
+        "slideU": "スライド ↑ （上から）",
+        "slideD": "スライド ↓ （下から）",
+        "pop": "ポップ（拡大縮小）",
+        "rise": "ライズ（持ち上げ＋フェード）",
+        "spin": "回転"
+      }
+    },
+    "transition": {
+      "type": "種類",
+      "duration": "長さ",
+      "alignment": "配置",
+      "alignCenter": "カットの位置に中央揃え",
+      "alignStart": "カットの位置で開始",
+      "alignEnd": "カットの位置で終了",
+      "color": "カラー",
+      "shape": "形状",
+      "shapeNames": {
+        "0": "円",
+        "1": "正方形",
+        "2": "ひし形",
+        "3": "星",
+        "4": "プラス",
+        "5": "六角形",
+        "6": "花",
+        "7": "ブラインド",
+        "8": "ストライプ",
+        "9": "リング"
+      }
+    },
+    "effects": {
+      "remove": "{name} を削除",
+      "reorder": "チェーン内で {name} を移動（ドラッグ、または Alt+↑ / Alt+↓）"
+    },
+    "text": {
+      "content": "内容",
+      "fontSize": "フォントサイズ",
+      "color": "カラー",
+      "align": "配置",
+      "alignLeft": "左",
+      "alignCenter": "中央",
+      "alignRight": "右",
+      "style": "スタイル",
+      "background": "背景",
+      "backgroundTransparent": "透明",
+      "backgroundSolid": "べた塗り",
+      "outline": "アウトライン",
+      "typewriter": "タイプライター",
+      "bold": "太字",
+      "italic": "斜体"
+    },
+    "shape": {
+      "emoji": "絵文字",
+      "fill": "塗り",
+      "stroke": "線",
+      "strokeWidth": "線の太さ"
+    },
+    "motion": {
+      "position": "位置",
+      "positionX": "X 位置",
+      "positionY": "Y 位置",
+      "scale": "拡大縮小",
+      "scaleHeight": "高さの拡大縮小",
+      "scaleWidth": "幅の拡大縮小",
+      "rotation": "回転",
+      "anchor": "アンカーポイント",
+      "fit": "フレームに合わせる",
+      "fitLetterbox": "合わせる（レターボックス）",
+      "fitFill": "塗りつぶし（クロップ）",
+      "fitStretch": "引き伸ばし"
+    },
+    "audio": {
+      "volume": "音量",
+      "fadeIn": "フェードイン",
+      "fadeOut": "フェードアウト"
+    },
+    "midi": {
+      "instrument": "楽器",
+      "gain": "ゲイン",
+      "notes": "ノート",
+      "instrumentNames": {
+        "grandPiano": "グランドピアノ",
+        "electricPiano": "エレクトリックピアノ",
+        "synthLead": "シンセリード",
+        "synthPad": "シンセパッド",
+        "strings": "ストリングス",
+        "organ": "オルガン",
+        "bass": "ベース",
+        "pluck": "プラック",
+        "bell": "ベル"
+      }
+    },
+    "project": {
+      "presetNames": {
+        "hd1080": "1080p 16:9",
+        "hd720": "720p 16:9",
+        "uhd4k": "4K UHD",
+        "vertical": "縦 9:16",
+        "square": "正方形 1:1"
+      },
+      "width": "幅",
+      "height": "高さ",
+      "frameRate": "フレームレート",
+      "fpsOption": "{count} fps",
+      "background": "背景",
+      "custom": "カスタム",
+      "frameSize": "フレームサイズ",
+      "size": "幅 × 高さ"
+    },
+    "markers": {
+      "color": "{name} のカラー",
+      "empty": "M を押すと、再生ヘッドの位置にマーカーを追加します。",
+      "jump": "マーカーへ移動",
+      "name": "マーカー名",
+      "remove": "{name} を削除"
+    },
+    "keyframes": {
+      "easingNames": {
+        "linear": "リニア",
+        "easeIn": "イーズイン",
+        "easeOut": "イーズアウト",
+        "easeInOut": "イーズイン・アウト",
+        "hold": "ホールド",
+        "bezier": "ベジェ"
+      },
+      "graph": "グラフエディター",
+      "newKeys": "新しいキーフレーム",
+      "mixed": "混在",
+      "easing": "イージング",
+      "bezier": "ベジェ",
+      "handleOut": "Bezier handle: leaving the key",
+      "handleIn": "Bezier handle: arriving at the next key"
+    },
+    "clip": {
+      "name": "クリップ名",
+      "duration": "クリップの長さ"
+    },
+    "keys": {
+      "add": "再生ヘッドの位置にキーフレームを追加",
+      "remove": "再生ヘッドの位置のキーフレームを削除",
+      "animate": "{name} をアニメーションにする",
+      "stopAnimating": "{name} のアニメーションを停止（キーフレームを削除）",
+      "previous": "前のキーフレームへ移動",
+      "next": "次のキーフレームへ移動",
+      "lane": "{name} のキーフレーム",
+      "at": "{time} 秒のキーフレーム",
+      "copy": "コピー",
+      "delete": "削除"
+    },
+    "opacity": {
+      "opacity": "不透明度",
+      "blend": "合成モード"
+    },
+    "speed": {
+      "speed": "速度"
+    },
+    "crop": {
+      "left": "左",
+      "top": "上",
+      "right": "右",
+      "bottom": "下"
+    },
+    "source": {
+      "file": "ファイル",
+      "frame": "フレーム",
+      "frameRate": "フレームレート",
+      "fps": "{fps} fps",
+      "fpsUnknown": "未指定",
+      "duration": "長さ",
+      "replace": "Replace media",
+      "replaceFailed": "Could not replace the media: {message}",
+      "wrongKind": "{name} is not the same kind of media as this clip"
+    },
+    "trim": {
+      "slipBy": "スリップ量",
+      "rippleBy": "リップルトリム",
+      "edge": "端",
+      "start": "開始",
+      "end": "終了"
+    },
+    "artboardCrop": {
+      "reset": "Show the whole page",
+      "hint": "Artboard crop · drag the edges or corners to crop the page",
+      "unresolved": "The drawing is not loaded yet, so its page cannot be cropped.",
+      "rect": "{width} × {height} at {x}, {y}",
+      "whole": "The whole page"
+    },
+    "override": {
+      "title": "On {artboard}",
+      "some": "Edits change this clip on {artboard} only. {count} properties differ there.",
+      "none": "Edits change this clip on {artboard} only.",
+      "reset": "Use the clip's own {name} on {artboard}",
+      "keysOf": "{name} keys",
+      "noKeys": "{name}: no keys here"
+    },
+    "composition": {
+      "title": "Composition",
+      "artboard": "Artboard",
+      "ownFrame": "The video's own frame",
+      "artboardOf": "{name} ({width} × {height})",
+      "missing": "{name} (not in that video)"
+    }
+  },
+  "timeline": {
+    "toolbar": {
+      "addMarker": "マーカーを追加（M）",
+      "addVideoTrack": "ビデオトラック",
+      "addAudioTrack": "オーディオトラック",
+      "addMidiTrack": "MIDIトラック",
+      "snapping": "スナップ",
+      "addTrack": "トラックを追加",
+      "zoom": "タイムラインのズーム（ダブルクリック: 合わせる）"
+    },
+    "trackHeader": {
+      "mute": "{name} をミュート",
+      "lock": "{name} をロック",
+      "solo": "{name} をソロ",
+      "output": "{name} をプログラムに表示",
+      "patch": "{name} をソースの送り先にする",
+      "untarget": "Stop sending the source to {name}"
+    },
+    "workArea": {
+      "rangeIn": "範囲のイン点 — ドラッグして調整",
+      "rangeOut": "範囲のアウト点 — ドラッグして調整"
+    },
+    "transition": {
+      "title": "トランジション: {name}（{duration} 秒）"
+    },
+    "actions": {
+      "label": "選択したクリップ",
+      "split": "再生ヘッドの位置で分割（S）",
+      "delete": "削除（Delete）",
+      "rippleDelete": "リップル削除（Shift+Delete）",
+      "duplicate": "複製",
+      "trimStartToPlayhead": "再生ヘッドまで開始点をトリム",
+      "trimEndToPlayhead": "再生ヘッドまで終了点をトリム",
+      "addEffect": "エフェクトを追加",
+      "detachAudio": "音声をサウンドクリップに分離",
+      "more": "More actions",
+      "link": "Link picture and sound (Ctrl+L)",
+      "unlink": "Unlink picture and sound (Ctrl+L)"
+    }
+  },
+  "midiEditor": {
+    "ariaLabel": "MIDI表示",
+    "views": {
+      "piano": "ピアノロール",
+      "sheet": "楽譜",
+      "tab": "ギタータブ譜"
+    }
+  },
+  "library": {
+    "toast": {
+      "selectClip": "クリップを選択するか、クリップの上にドラッグしてください",
+      "selectSoundClip": "先に音のあるクリップを選択してください"
+    },
+    "transitions": {
+      "names": {
+        "none": "なし",
+        "cut": "カット",
+        "crossDissolve": "クロスディゾルブ",
+        "fadeToBlack": "ブラックへのフェード",
+        "fadeToWhite": "ホワイトへのフェード",
+        "dipToColor": "カラーへのディップ",
+        "wipeLeft": "左へワイプ",
+        "wipeRight": "右へワイプ",
+        "wipeUp": "上へワイプ",
+        "wipeDown": "下へワイプ",
+        "diagonalWipe": "斜めワイプ",
+        "barnDoors": "観音開き",
+        "iris": "アイリス（円）",
+        "diamond": "ダイヤモンド",
+        "clockWipe": "時計ワイプ",
+        "pixelDissolve": "ピクセルディゾルブ",
+        "pushLeft": "左へプッシュ",
+        "pushRight": "右へプッシュ",
+        "slideUp": "上へスライド",
+        "slideDown": "下へスライド",
+        "zoomIn": "ズームイン",
+        "zoomBlur": "ズームブラー",
+        "glitch": "グリッチ",
+        "kineticMatte": "キネティックマット",
+        "shapeWipe": "形状ワイプ"
+      }
+    },
+    "effects": {
+      "categories": {
+        "color": "カラー",
+        "blur": "ぼかし",
+        "stylize": "スタイライズ",
+        "distort": "歪み",
+        "keying": "キーイング",
+        "mask": "マスク"
+      },
+      "names": {
+        "brightnessContrast": "明るさ／コントラスト",
+        "saturation": "彩度",
+        "hueRotate": "色相回転",
+        "gaussianBlur": "ガウスぼかし",
+        "sharpen": "シャープ",
+        "pixelate": "モザイク",
+        "chromaKey": "グリーンスクリーン（クロマキー）",
+        "twist": "ねじり／渦巻き",
+        "wave": "波ゆがみ",
+        "mirror": "ミラー／万華鏡",
+        "vignette": "ビネット",
+        "glow": "グロー／ブルーム",
+        "grayscale": "グレースケール",
+        "sepia": "セピア",
+        "invert": "反転",
+        "posterize": "ポスタリゼーション",
+        "edges": "エッジ検出",
+        "chromaticAberration": "色収差",
+        "bulge": "膨張／収縮",
+        "colorWheels": "3ウェイカラー（リフト／ガンマ／ゲイン）",
+        "duotone": "デュオトーン",
+        "mask": "図形マスク",
+        "lut": "LUT（.cube）"
+      }
+    },
+    "titles": {
+      "presets": {
+        "headline": {
+          "name": "見出し",
+          "text": "見出し"
+        },
+        "subtitle": {
+          "name": "サブタイトル",
+          "text": "サブタイトルのテキスト"
+        },
+        "lowerThird": {
+          "name": "ロワーサード",
+          "text": "名前\n役職"
+        },
+        "caption": {
+          "name": "キャプション",
+          "text": "キャプション"
+        },
+        "bigBold": {
+          "name": "大きな太字",
+          "text": "BIG"
+        }
+      }
+    },
+    "clipart": {
+      "shapeNames": {
+        "rect": "長方形",
+        "ellipse": "楕円",
+        "triangle": "三角形",
+        "star": "星",
+        "heart": "ハート",
+        "arrow": "矢印",
+        "speech": "吹き出し"
+      }
+    },
+    "groups": {
+      "videoEffects": "ビデオエフェクト",
+      "transitions": "ビデオトランジション",
+      "titles": "タイトル",
+      "shapes": "図形",
+      "audioEffects": "オーディオエフェクト"
+    },
+    "search": "エフェクトを検索",
+    "noMatch": "一致する項目がありません。",
+    "audioEffects": {
+      "add": "オーディオエフェクトを追加…",
+      "names": {
+        "lowpass": "ローパス",
+        "highpass": "ハイパス",
+        "bandpass": "バンドパス",
+        "compressor": "コンプレッサー",
+        "reverb": "リバーブ",
+        "delay": "ディレイ",
+        "distortion": "ディストーション",
+        "eq": "EQ",
+        "gain": "ゲイン",
+        "denoise": "Denoise",
+        "loudness": "Loudness"
+      },
+      "params": {
+        "frequency": "周波数",
+        "q": "Q",
+        "threshold": "しきい値",
+        "ratio": "レシオ",
+        "attack": "アタック",
+        "release": "リリース",
+        "decay": "減衰",
+        "mix": "ミックス",
+        "time": "時間",
+        "feedback": "フィードバック",
+        "amount": "ドライブ",
+        "gain": "ゲイン",
+        "lowGain": "低域",
+        "midGain": "中域",
+        "highGain": "高域",
+        "reduction": "Reduction",
+        "floor": "Noise floor",
+        "target": "Target",
+        "peak": "Peak"
+      }
+    }
+  },
+  "project": {
+    "toolbar": {
+      "importTitle": "メディアを読み込み…",
+      "importLabel": "メディアを読み込む",
+      "importingStart": "読み込み中…",
+      "importingCount": "読み込み中 {done}/{total}",
+      "importingNamed": "読み込み中 {done}/{total} — {name}"
+    },
+    "toast": {
+      "noMediaFound": "対応しているメディアが見つかりません",
+      "importFailed": "読み込みに失敗しました: {message}",
+      "notVideoProject": "{name} はビデオプロジェクトではありません",
+      "couldntLoad": "{name} を読み込めませんでした",
+      "unsupportedMedia": "サポートされていないメディア",
+      "noTrack": "{kind, select, audio {オーディオトラックがありません} video {ビデオトラックがありません} other {{kind} トラックがありません}}",
+      "addedComposition": "{name} を追加しました",
+      "addedArtboard": "アートボード {name} を追加しました",
+      "notDrawing": "{name} は、表示できるページを持つ図面ではありません",
+      "compositionCycle": "{chain}: 自分自身を含むコンポジションは拒否されます",
+      "replaced": "Replaced with {name}",
+      "pickClip": "Select a clip on the timeline to replace its media",
+      "wrongKind": "{name} is not the same kind of media as the selected clip"
+    },
+    "library": {
+      "dropToImport": "ドロップして取り込む",
+      "nestedImportTitle": "{name} を取り込む",
+      "search": "検索",
+      "remove": "プロジェクトから削除",
+      "noMatch": "一致するものがありません",
+      "empty": "メディアを取り込むか、ここにファイルをドロップしてください",
+      "inFolder": "このフォルダー内",
+      "addFile": "{path}: クリックして再生ヘッドの位置に配置",
+      "items": "{count, plural, one {# 件} other {# 件}}",
+      "replace": "Replace the selected clip's media with this"
+    },
+    "title": "プロジェクト",
+    "columns": {
+      "name": "名前",
+      "size": "サイズ",
+      "duration": "長さ"
+    }
+  },
+  "mixer": {
+    "mute": "{name} をミュート",
+    "solo": "{name} をソロ再生",
+    "level": "レベル",
+    "empty": "まだ音を含むトラックがありません。",
+    "master": "マスター",
+    "meters": "オーディオメーター",
+    "effects": "{name} のオーディオエフェクト",
+    "fx": "Fx",
+    "fxCount": "Fx {count}"
+  },
+  "color": {
+    "title": "カラー",
+    "empty": "色調補正するクリップを選択してください。",
+    "scopes": "スコープ",
+    "basic": "基本補正",
+    "color": "色",
+    "light": "明るさ",
+    "temperature": "色温度",
+    "hue": "色相",
+    "saturation": "彩度",
+    "exposure": "露出",
+    "contrast": "コントラスト",
+    "brightness": "輝度",
+    "histogram": "ヒストグラム",
+    "waveform": "波形（輝度）",
+    "vectorscope": "ベクトルスコープ",
+    "creative": "クリエイティブ",
+    "look": "ルック",
+    "lookNone": "なし",
+    "intensity": "強度",
+    "lutFile": "LUT",
+    "lutChoose": ".cube ファイルを選択",
+    "lutUnreadable": "{name} は 3D の .cube LUT ではありません"
+  },
+  "monitor": {
+    "scrub": "プログラムの位置",
+    "playhead": "再生ヘッド",
+    "duration": "シーケンスの長さ",
+    "zoom": "モニターのズーム",
+    "fit": "全体表示",
+    "markIn": "イン点を設定",
+    "markOut": "アウト点を設定",
+    "goIn": "イン点へ移動",
+    "goOut": "アウト点へ移動",
+    "stepBack": "1 フレーム戻る",
+    "stepForward": "1 フレーム進む",
+    "play": "再生",
+    "pause": "一時停止",
+    "loop": "ループ",
+    "monitors": "モニター",
+    "sourceOf": "ソース: {name}",
+    "programOf": "プログラム: {name}",
+    "closeSource": "ソースを閉じる",
+    "sourceScrub": "ソースの位置",
+    "sourcePlayhead": "ソースの再生ヘッド",
+    "insert": "挿入",
+    "overwrite": "上書き",
+    "fitToFill": "フィットして埋める",
+    "fitRefused": "マークしたソースは、プレーヤーが表示できる速度でこの範囲を埋められません。",
+    "inOutDuration": "イン点からアウト点まで",
+    "editRefused": "ソースを挿入できません。ロックされていないトラックを選択し（トラックヘッダー左側のセル）、アウト点より前にイン点を設定してください。",
+    "artboard": "Artboard",
+    "artboardOwn": "Video {width} × {height}",
+    "artboardOf": "{name} {width} × {height}",
+    "addArtboard": "Add a {ratio} artboard",
+    "addArtboardNone": "Every artboard size is added",
+    "removeArtboard": "Remove the artboard {name} and its overrides",
+    "renameArtboard": "Rename the artboard {name}",
+    "renameArtboardTaken": "An artboard is already named {name}"
+  },
+  "operations": {
+    "render": {
+      "label": "書き出し",
+      "description": "動画をファイルに書き出します。MP4、WebM、またはアニメーション GIF で、動画全体、または開始と終了の間の部分を書き出せます。エディターは動画と同じ場所にファイルを書き込みます。エージェントの呼び出しでは、サーバーで書き出し、ファイルのバイト列を返します。呼び出しが失敗した場合、ファイルは作成されません。",
+      "params": {
+        "format": "形式",
+        "quality": "画質",
+        "start": "開始",
+        "end": "終了",
+        "artboard": "Artboard"
+      },
+      "values": {
+        "format": {
+          "mp4": "MP4",
+          "webm": "WebM",
+          "gif": "GIF"
+        },
+        "quality": {
+          "high": "高",
+          "medium": "中",
+          "low": "低"
+        }
+      }
+    },
+    "addTrack": {
+      "label": "トラックを追加",
+      "description": "同じ種類の他のトラックの上に、空の映像、音声または MIDI トラックを追加します。"
+    },
+    "addTextClip": {
+      "label": "タイトルを追加",
+      "description": "映像トラック上の指定した時刻に、指定した長さのタイトルクリップを、文字とスタイルを付けて配置します。重なるクリップがある場合は、その後ろへ移動します。"
+    },
+    "addClipFromAsset": {
+      "label": "メディアを配置",
+      "description": "映像のコードで指定済みのメディアを、指定した時刻のトラックに配置します。重なるクリップがある場合は、その後ろへ移動します。新しいメディアは、ブラウザーのエディターからのみ取り込めます。"
+    },
+    "addEffect": {
+      "label": "エフェクトを追加",
+      "description": "数値パラメーターを付けて、クリップに GPU エフェクトを重ねます。"
+    },
+    "updateClip": {
+      "label": "クリップを更新",
+      "description": "1 つのクリップの項目を設定します。名前、開始、長さ、イン点、速度、不透明度、音量、ブレンドモード、フィット、変形、色、切り抜き、タイトルの文字とスタイル、イン・アウトのアニメーションを設定できます。省略した項目は現在の値を保持します。"
+    },
+    "removeClip": {
+      "label": "クリップを削除",
+      "description": "タイムラインから 1 つのクリップを取り除きます。後ろにあるクリップは、そのままの位置に残ります。"
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "選択"
+    },
+    "ripple": {
+      "label": "リップル編集"
+    },
+    "roll": {
+      "label": "Rolling edit"
+    },
+    "razor": {
+      "label": "レーザーカット"
+    },
+    "slip": {
+      "label": "スリップ"
+    },
+    "hand": {
+      "label": "ハンド"
+    },
+    "type": {
+      "label": "テキスト"
+    }
+  },
+  "stripGraph": {
+    "label": "How {name} is made",
+    "close": "Close (Esc)",
+    "ops": {
+      "source": "Source",
+      "turns": "Speaker turns",
+      "clip": "Clip",
+      "fader": "Fader",
+      "out": "Program out"
+    },
+    "madeBy": "Made by",
+    "runs": "Runs",
+    "offline": "Export only",
+    "offlineHint": "The headless render runs this; the preview plays the sound without it.",
+    "turnOn": "Turn {name} on",
+    "turnOff": "Turn {name} off",
+    "volume": "Volume",
+    "facts": {
+      "length": "Length",
+      "take": "Take",
+      "pass": "Pass",
+      "turns": "Turns",
+      "says": "Says",
+      "note": "Note",
+      "in": "In",
+      "out": "Out",
+      "at": "At",
+      "scale": "Scale",
+      "x": "X",
+      "y": "Y",
+      "dB": "dB",
+      "frame": "Frame"
+    }
+  },
+  "frameComment": {
+    "open": "Comment on this frame",
+    "hint": "Drag a region of the picture, draw on it if you like, and say what to change. The agent edits the video's code.",
+    "placeholder": "What should change here?",
+    "send": "Send to the agent",
+    "cancel": "Cancel",
+    "sent": "Sent to the agent: frame {frame}",
+    "stillFailed": "The still of the frame could not be written, so the request goes without it"
+  }
+}

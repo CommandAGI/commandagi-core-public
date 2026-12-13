@@ -1,0 +1,46 @@
+{
+  "name": "@commandagi/app-music",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "CommandAGI Music Studio core (a song is code, .mus.tsx): the op-graph-backed DAW model \u2014 tracks, clips, instruments, effects registry, audio-render project. Pure TS, shared by the web Music editor.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./code-source": "./src/code-source.ts",
+    "./registry": "./src/registry.ts",
+    "./project": "./src/project.ts",
+    "./audio": "./src/audio.ts",
+    "./stage-graph": "./src/stage-graph.ts",
+    "./ui": "./src/ui/MusicEditor.tsx",
+    "./app": "./src/app.ts",
+    "./tools": "./src/tools.ts",
+    "./operations": "./src/operations.ts",
+    "./song-model": "./src/song-model.ts",
+    "./compose": "./src/compose/index.ts",
+    "./midi": "./src/midi.ts",
+    "./picture": "./src/picture.ts",
+    "./performance": "./src/performance.ts",
+    "./sound": "./src/sound.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test $(find . -path ./node_modules -prune -o -path ./eval -prune -o -name \"*.test.ts\" -print)"
+  },
+  "dependencies": {
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/audio-core": "workspace:*",
+    "@commandagi/primitives": "workspace:*",
+    "@commandagi/document": "workspace:*",
+    "@commandagi/time": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "nanoid": "^5.1.11",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.2",
+    "typescript": "^5.7.0"
+  }
+}

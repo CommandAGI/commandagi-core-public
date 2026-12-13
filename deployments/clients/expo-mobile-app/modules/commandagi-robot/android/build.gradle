@@ -1,0 +1,46 @@
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'maven-publish'
+
+group = 'com.commandagi.robot'
+version = '0.1.0'
+
+def expoModulesCorePlugin = new File(project(":expo-modules-core").projectDir.absolutePath, "ExpoModulesCorePlugin.gradle")
+if (expoModulesCorePlugin.exists()) {
+  apply from: expoModulesCorePlugin
+  applyKotlinExpoModulesCorePlugin()
+  useCoreDependencies()
+  useExpoPublishing()
+}
+
+android {
+  namespace "com.commandagi.robot"
+  defaultConfig {
+    minSdkVersion safeExtGet("minSdkVersion", 24)
+    compileSdkVersion safeExtGet("compileSdkVersion", 34)
+    targetSdkVersion safeExtGet("targetSdkVersion", 34)
+  }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  kotlinOptions {
+    jvmTarget = "17"
+  }
+}
+
+repositories {
+  // usb-serial-for-android is published via JitPack.
+  maven { url "https://jitpack.io" }
+}
+
+dependencies {
+  // The de-facto Android USB-host serial library: correct baud/line init for CH340, CP210x, FTDI,
+  // PL2303, and CDC-ACM bridges (the chips on Feetech/Waveshare servo-bus boards). Hand-rolling
+  // per-chip init is the easy way to get subtly-wrong timing, so we lean on the well-tested driver.
+  implementation "com.github.mik3y:usb-serial-for-android:3.7.0"
+}
+
+def safeExtGet(prop, fallback) {
+  rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}

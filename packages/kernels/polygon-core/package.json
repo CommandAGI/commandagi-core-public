@@ -1,0 +1,34 @@
+{
+  "name": "@commandagi/polygon-core",
+  "version": "0.1.0",
+  "//private": "Not published. It exists so that more than one domain can inject the SAME polygon kernel into @commandagi/2d-core' class-C geometry operators without an applet importing another applet. A published package (Draw) must not depend on it: a published consumer takes the kernel INJECTED by its host, exactly as PlaneGCS is injected into the sketch solve.",
+  "private": true,
+  "description": "The polygon kernel for @commandagi/2d-core' class-C geometry operators: clipper-lib behind the boolean, inset/outset and self-crossing offset ports, registered with one call. Headless — no renderer, no React.",
+  "license": "MIT",
+  "author": "CommandAGI",
+  "homepage": "https://commandagi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommandAGI/commandagi-core-public.git",
+    "directory": "packages/kernels/polygon-core"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@commandagi/2d-core": "workspace:*",
+    "clipper-lib": "^6.4.2"
+  },
+  "devDependencies": {
+    "@types/clipper-lib": "^6.4.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

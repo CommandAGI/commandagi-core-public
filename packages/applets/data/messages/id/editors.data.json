@@ -1,0 +1,61 @@
+{
+  "editor": {
+    "tablesRail": "Tabel",
+    "noTables": "Tidak ada tabel.",
+    "unavailable": "Tidak tersedia",
+    "loadingSchema": "Memuat skema…",
+    "browse": "Telusuri",
+    "sql": "SQL",
+    "rowCount": "{count, plural, one {{formatted} baris} other {{formatted} baris}}",
+    "rowCountPending": "…",
+    "loading": "Memuat…",
+    "pickTable": "Pilih tabel untuk ditelusuri.",
+    "emptyTable": "Tabel kosong.",
+    "viewBadge": "Tampilan",
+    "toggleColumns": "Tampilkan atau sembunyikan kolom",
+    "kindDatabase": "Basis data",
+    "recoverable": "Anda tetap dapat mengunduh berkas mentah.",
+    "download": "Unduh",
+    "close": "Tutup",
+    "readOnlyCopy": "Salinan hanya baca dari berkas SQLite: perubahan di sini tetap ada di sesi ini dan tidak ditulis ke berkas.",
+    "skippedTable": "{name}: tidak dapat dibaca di sini ({reason})"
+  },
+  "export": {
+    "button": "Ekspor",
+    "tableAsCsv": "Tabel sebagai CSV",
+    "tableAsParquet": "Tabel sebagai Parquet",
+    "menuCsv": "Ekspor tabel sebagai CSV",
+    "menuParquet": "Ekspor tabel sebagai Parquet",
+    "failed": "Ekspor gagal"
+  },
+  "console": {
+    "sqlLabel": "Kueri SQL",
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Jalankan",
+    "engineShort": "DuckDB",
+    "engineLong": "SQL DuckDB · hasil dibatasi {cap} baris",
+    "queryFailed": "Kueri gagal",
+    "elapsed": "{ms} md",
+    "staleSql": "Menampilkan hasil terakhir; jalankan SQL yang diubah untuk memperbarui",
+    "truncated": "Ada lebih banyak baris; persempit atau ekspor kueri lengkap",
+    "runToSee": "Jalankan kueri untuk melihat hasil.",
+    "noResults": "Belum ada hasil kueri."
+  },
+  "profile": {
+    "heading": "Profil",
+    "pick": "Pilih tabel atau jalankan kueri untuk memprofilkan kolomnya.",
+    "profiling": "Memprofilkan {relation}…",
+    "noColumns": "Tidak ada kolom untuk diprofilkan.",
+    "distinct": "Unik",
+    "nulls": "Null",
+    "min": "Min",
+    "max": "Maks",
+    "mean": "Rata-rata",
+    "nullsWithPct": "{count} ({pct})",
+    "topValues": "Nilai teratas",
+    "emptyValue": "(kosong)"
+  },
+  "grid": {
+    "null": "NULL"
+  }
+}

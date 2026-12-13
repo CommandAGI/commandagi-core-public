@@ -1,0 +1,88 @@
+/**
+ * Classes of marketplaces and social networks (docs/records.md § 2): a listing a store or a seller shows, and a post an
+ * account published. Each is what the site reports: `reported`. Read by the page adapters (`aliexpress-store`,
+ * `alibaba-supplier`, `facebook-marketplace`, `x-profile`) and `x-api`.
+ */
+const reported = { assertion: 'reported' };
+
+export default {
+    'marketplace.listing': {
+        describe: 'One item a marketplace lists, at one price, as a browser saw it',
+        subject: '`<platform>:store:<id>`, `<platform>:supplier:<id>` or `facebook:marketplace:<city>`',
+        at: 'when the page was read (a listing page carries no time of its own)',
+        key: '`<platform>:<item id>:<price>`: a price change is a new record',
+        fields: {
+            platform: { type: ['aliexpress', 'alibaba', 'facebook'], u: 'exact', semantic: 'code' },
+            seller: { type: 'string?', u: 'exact', semantic: 'id', describe: 'the store id or supplier subdomain; null where the page shows none' },
+            item: { type: 'string', u: 'exact', semantic: 'id', describe: "the marketplace's item id" },
+            title: { type: 'string', u: 'exact', semantic: 'text' },
+            url: { type: 'string', u: 'exact', semantic: 'url' },
+            price: { type: 'number?', u: 'exact', semantic: 'price', describe: 'the listed (sale) price; the low end of a range; 0 for free' },
+            currency: { type: 'string?', u: 'exact', semantic: 'code', describe: 'ISO 4217 when the page shows it' },
+            location: { type: 'string?', u: 'exact', semantic: 'text', describe: 'where the item is, as the page writes it' },
+            query: { type: 'string?', u: 'exact', semantic: 'text', describe: 'the search that found it' },
+        },
+        quality: reported,
+    },
+    'agentverse.agent': {
+        describe: 'An agent Agentverse (fetch.ai) lists, as its search reports it: status, interactions and rating',
+        subject: '`agentverse:<agent address>`',
+        at: "the agent's last update on Agentverse",
+        key: 'the address, the interactions, the rating and the status: a change is a new record',
+        fields: {
+            address: { type: 'string', u: 'exact', semantic: 'id', describe: 'the agent\'s address (agent1…)' },
+            name: { type: 'string?', u: 'exact', semantic: 'text' },
+            handle: { type: 'string?', u: 'exact', semantic: 'id' },
+            description: { type: 'string?', u: 'exact', semantic: 'text', describe: "the owner's words, clipped to 500 characters" },
+            status: { type: 'string?', u: 'exact', semantic: 'code', describe: 'active or inactive, as Agentverse says' },
+            type: { type: 'string?', u: 'exact', semantic: 'code', describe: 'hosted, mailbox, proxy …' },
+            category: { type: 'string?', u: 'exact', semantic: 'code' },
+            interactions: { type: 'integer?', u: 'exact', semantic: 'count', describe: 'all its interactions, as Agentverse counts them' },
+            recentInteractions: { type: 'integer?', u: 'exact', semantic: 'count', describe: 'its recent interactions (the window is Agentverse\'s)' },
+            rating: { type: 'number?', u: 'exact', describe: "Agentverse's rating, 0 to 1" },
+            created: { type: 'time?', u: 'exact', semantic: 'time' },
+            updated: { type: 'time?', u: 'exact', semantic: 'time' },
+            url: { type: 'string', u: 'exact', semantic: 'url' },
+        },
+        quality: reported,
+    },
+    'x.post': {
+        describe: 'A post an X account published (reposts and replies are not read)',
+        subject: '`x:@<handle>`',
+        at: 'the post\'s creation time',
+        key: '`x:<post id>`, the same on every path',
+        fields: {
+            handle: { type: 'string', u: 'exact', semantic: 'id', describe: 'lower case' },
+            id: { type: 'string', u: 'exact', semantic: 'id' },
+            text: { type: 'string', u: 'exact', semantic: 'text' },
+            url: { type: 'string', u: 'exact', semantic: 'url' },
+            created: { type: 'time', u: 'exact', semantic: 'time' },
+            lang: { type: 'string?', u: 'exact', semantic: 'code', describe: 'BCP 47, as X detects it (API only)' },
+            replies: { type: 'integer?', u: 'exact', semantic: 'count', describe: 'at the read (API only)' },
+            reposts: { type: 'integer?', u: 'exact', semantic: 'count', describe: 'at the read (API only)' },
+            likes: { type: 'integer?', u: 'exact', semantic: 'count', describe: 'at the read (API only)' },
+        },
+        quality: reported,
+    },
+    'x.bookmark': {
+        describe: "A post the person bookmarked on X, as their bookmarks list shows it (the person's own data)",
+        subject: '`x:@<author handle>`',
+        at: "the post's creation time: the list shows no bookmark time, so the post's date stands in for it",
+        key: '`x-bookmark:<post id>`, the same on the browser and the API path',
+        fields: {
+            order: { type: 'integer', u: 'exact', semantic: 'position', describe: 'the place in the list at the read, 0 the newest bookmark' },
+            id: { type: 'string', u: 'exact', semantic: 'id' },
+            url: { type: 'string', u: 'exact', semantic: 'url' },
+            handle: { type: 'string', u: 'exact', semantic: 'id', describe: "the author's handle as X shows it" },
+            name: { type: 'string', u: 'exact', semantic: 'text', describe: "the author's display name" },
+            date: { type: 'time', u: 'exact', semantic: 'time' },
+            text: { type: 'string', u: 'exact', semantic: 'text', describe: 'as the list shows it; X cuts a long post (text_truncated)' },
+            text_truncated: { type: 'boolean', u: 'exact', describe: 'X showed "Show more": the text is cut' },
+            quoted: { type: 'string[]', u: 'exact', semantic: 'text', describe: 'the text of each post it quotes' },
+            urls: { type: 'string[]', u: 'exact', semantic: 'url', describe: 'its links: in the text, the link text and the t.co address; a card, "card <address> <label>"; on the API path the expanded address' },
+            media: { type: 'object[]', u: 'exact', describe: 'in order: { alt, kind: photo | video, src } (src a video\'s poster; null where the page had not loaded it)' },
+            related: { type: 'string[]', u: 'exact', semantic: 'url', describe: "other posts' status paths it holds (a quoted post's photos); none on the API path" },
+        },
+        quality: reported,
+    },
+};

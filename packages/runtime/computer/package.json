@@ -1,0 +1,55 @@
+{
+  "name": "@commandagi/computer",
+  "version": "0.1.0",
+  "description": "Drive a computer's screen, keyboard and pointer for an agent: a pure wire protocol (action verbs, validation, key combos, per-platform input, capture and accessibility commands, screen frames as PNG and JPEG, the accessibility tree as text) and a Node driver for X11, Wayland, macOS and Windows (arming and pacing, a settle loop, a stale check, stop).",
+  "license": "MIT",
+  "author": "CommandAGI",
+  "homepage": "https://commandagi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommandAGI/commandagi-core-public.git",
+    "directory": "packages/runtime/computer"
+  },
+  "keywords": [
+    "computer-use",
+    "agent",
+    "xdotool",
+    "screenshot",
+    "accessibility",
+    "at-spi"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "types": "./dist/protocol.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/protocol.d.ts",
+      "default": "./dist/protocol.js"
+    },
+    "./driver": {
+      "types": "./dist/driver.d.ts",
+      "default": "./dist/driver.js"
+    },
+    "./atspi.py": "./dist/atspi.py",
+    "./focused-window.py": "./dist/focused-window.py"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}

@@ -1,0 +1,815 @@
+{
+  "videoEditor": {
+    "menu": {
+      "export": "Ekspor…",
+      "exitEditor": "Keluar dari editor"
+    },
+    "loadError": {
+      "close": "Tutup"
+    },
+    "errors": {
+      "couldNotLoad": "Tidak dapat memuat {fileName}",
+      "unsupportedMedia": "Format media ini tidak didukung oleh editor.",
+      "importNeedsHost": "Menyimpan impor ini memerlukan host yang dapat membuat berkas di sebelahnya.",
+      "saveAsFailed": "Tidak dapat membuat {name}."
+    },
+    "toast": {
+      "openFailed": "Gagal membuka: {message}",
+      "saveFailed": "Gagal menyimpan: {message}",
+      "projectSaved": "Proyek disimpan"
+    },
+    "loading": "Memuat {name}",
+    "untitledProject": "Proyek tanpa judul",
+    "header": {
+      "export": "Ekspor",
+      "exportTitle": "Ekspor urutan sebagai berkas video (MP4, WebM atau GIF)"
+    },
+    "code": {
+      "missingMedia": "Berkas media ini tidak ada di sebelah kode: {files}",
+      "compositionCycle": "{chain}: komposisi yang memuat dirinya sendiri ditolak",
+      "artboardFollowed": "{files} now show the artboard {name}",
+      "artboardNotFollowed": "{files} may still name the artboard {from}: change it to {to} in the code"
+    },
+    "panels": {
+      "controls": "Kontrol efek",
+      "color": "Warna",
+      "effects": "Efek",
+      "project": "Proyek",
+      "audio": "Mixer audio"
+    },
+    "groups": {
+      "tools": "Alat",
+      "playback": "Pemutaran",
+      "edit": "Edit",
+      "marks": "Penanda",
+      "sequence": "Urutan",
+      "view": "Tampilan"
+    },
+    "commands": {
+      "play": "Putar atau jeda",
+      "shuttleBack": "Putar mundur",
+      "shuttleStop": "Berhenti",
+      "shuttleForward": "Putar maju",
+      "markIn": "Tandai masuk",
+      "markOut": "Tandai keluar",
+      "clearInOut": "Hapus masuk dan keluar",
+      "addMarker": "Tambah penanda",
+      "previousMarker": "Pergi ke penanda sebelumnya",
+      "nextMarker": "Pergi ke penanda berikutnya",
+      "split": "Potong di kepala putar",
+      "rippleTrimStart": "Potong awal secara ripple ke kepala putar",
+      "rippleTrimEnd": "Potong akhir secara ripple ke kepala putar",
+      "delete": "Hapus",
+      "rippleDelete": "Hapus secara ripple",
+      "duplicate": "Duplikat",
+      "copy": "Salin",
+      "cut": "Potong",
+      "paste": "Tempel di kepala putar",
+      "addTitle": "Tambah judul",
+      "addAdjustment": "Tambah lapisan penyesuaian",
+      "addMidiClip": "Tambah klip MIDI",
+      "addVideoTrack": "Tambah trek video",
+      "addAudioTrack": "Tambah trek audio",
+      "addMidiTrack": "Tambah trek MIDI",
+      "snapping": "Aktifkan atau nonaktifkan snapping",
+      "zoomIn": "Perbesar linimasa",
+      "zoomOut": "Perkecil linimasa",
+      "zoomFit": "Muat urutan ke linimasa",
+      "insert": "Sisipkan sumber",
+      "overwrite": "Timpa dengan sumber",
+      "fitToFill": "Sesuaikan sumber untuk mengisi rentang program",
+      "matchFrame": "Cocokkan bingkai",
+      "closeSource": "Tutup monitor sumber",
+      "detachAudio": "Pisahkan audio"
+    },
+    "hints": {
+      "click": "Klik",
+      "drag": "Seret",
+      "altDrag": "Alt+seret",
+      "select": "klip untuk memilihnya",
+      "move": "untuk memindahkannya, tepi untuk memotong",
+      "slip": "untuk mengubah apa yang ditampilkan klip",
+      "ctrlDrag": "Ctrl+seret",
+      "rearrange": "untuk menyisipkannya di potongan dan menutup celah",
+      "rippleTrim": "tepi untuk memotong dan menutup celah",
+      "rippleToPlayhead": "potong ke kepala putar",
+      "razor": "klip untuk memotongnya di sana",
+      "splitAtPlayhead": "potong di kepala putar",
+      "hand": "untuk memindahkan linimasa",
+      "type": "monitor program untuk menambah judul di sana",
+      "backToSelect": "kembali ke pilihan",
+      "markSource": "tandai masuk dan keluar sumber",
+      "insert": "menyisipkannya di kepala putar",
+      "overwrite": "menimpa dari kepala putar",
+      "backToProgram": "kembali ke program"
+    },
+    "facts": {
+      "fps": "{fps} fps"
+    }
+  },
+  "export": {
+    "progress": "{phase} — {percent}%",
+    "empty": "Linimasa kosong",
+    "cancelled": "Ekspor dibatalkan",
+    "complete": "Ekspor selesai — {format} disimpan ke Drive Anda",
+    "cancel": "Batal",
+    "emptyPart": "Tidak ada apa pun di antara Dari dan Sampai. Ubah keduanya, atau nonaktifkan untuk mengekspor seluruh video.",
+    "noArtboard": "The video has no artboard named {name}",
+    "artboardOf": "{name} ({width} × {height})",
+    "artboardShown": "The frame the monitor shows"
+  },
+  "centerViewer": {
+    "backToProgram": "Kembali ke program (Esc)",
+    "title": {
+      "audio": "Editor Gelombang",
+      "midiPiano": "Piano Roll",
+      "midiNotation": "Notasi",
+      "curves": "Editor Kurva",
+      "default": "Editor"
+    }
+  },
+  "rightPanel": {
+    "tabs": {
+      "controls": "Kontrol efek"
+    },
+    "group": {
+      "text": "Teks",
+      "shape": "Bentuk",
+      "transition": "Transisi",
+      "animation": "Pembuka & Penutup",
+      "motion": "Gerakan",
+      "audio": "Audio",
+      "midi": "Instrumen MIDI",
+      "keyframes": "Keyframe",
+      "settings": "Urutan",
+      "markers": "Penanda",
+      "parameters": "Parameter",
+      "opacity": "Opasitas",
+      "speed": "Kecepatan",
+      "crop": "Potong",
+      "source": "Sumber",
+      "trim": "Slip & ripple",
+      "artboardCrop": "Artboard crop",
+      "artboardInputs": "Artboard inputs"
+    },
+    "transform": {
+      "blendModes": {
+        "normal": "Normal",
+        "add": "Tambah (Linear Dodge)",
+        "screen": "Screen",
+        "multiply": "Multiply",
+        "lighten": "Lighten",
+        "darken": "Darken",
+        "overlay": "Overlay",
+        "softLight": "Soft Light",
+        "hardLight": "Hard Light",
+        "difference": "Difference",
+        "exclusion": "Exclusion",
+        "colorDodge": "Color Dodge",
+        "colorBurn": "Color Burn",
+        "hue": "Hue",
+        "saturation": "Saturation",
+        "color": "Color",
+        "luminosity": "Luminosity"
+      }
+    },
+    "animation": {
+      "intro": "Pembuka",
+      "outro": "Penutup",
+      "introTime": "Durasi pembuka",
+      "outroTime": "Durasi penutup",
+      "presetNames": {
+        "none": "Tidak ada",
+        "fade": "Pudar",
+        "slideL": "Geser ← (dari kiri)",
+        "slideR": "Geser → (dari kanan)",
+        "slideU": "Geser ↑ (dari atas)",
+        "slideD": "Geser ↓ (dari bawah)",
+        "pop": "Muncul (skala)",
+        "rise": "Naik (terangkat + pudar)",
+        "spin": "Putar"
+      }
+    },
+    "transition": {
+      "type": "Jenis",
+      "duration": "Durasi",
+      "alignment": "Perataan",
+      "alignCenter": "Tengah di potongan",
+      "alignStart": "Mulai di potongan",
+      "alignEnd": "Akhiri di potongan",
+      "color": "Warna",
+      "shape": "Bentuk",
+      "shapeNames": {
+        "0": "Lingkaran",
+        "1": "Persegi",
+        "2": "Belah ketupat",
+        "3": "Bintang",
+        "4": "Plus",
+        "5": "Segi enam",
+        "6": "Bunga",
+        "7": "Tirai",
+        "8": "Garis",
+        "9": "Cincin"
+      }
+    },
+    "effects": {
+      "remove": "Hapus {name}",
+      "reorder": "Pindahkan {name} di rantai (seret, atau Alt+↑ / Alt+↓)"
+    },
+    "text": {
+      "content": "Isi",
+      "fontSize": "Ukuran huruf",
+      "color": "Warna",
+      "align": "Rata",
+      "alignLeft": "Kiri",
+      "alignCenter": "Tengah",
+      "alignRight": "Kanan",
+      "style": "Gaya",
+      "background": "Latar belakang",
+      "backgroundTransparent": "Transparan",
+      "backgroundSolid": "Padat",
+      "outline": "Garis tepi",
+      "typewriter": "Mesin tik",
+      "bold": "Tebal",
+      "italic": "Miring"
+    },
+    "shape": {
+      "emoji": "Emoji",
+      "fill": "Isi",
+      "stroke": "Garis",
+      "strokeWidth": "Lebar garis"
+    },
+    "motion": {
+      "position": "Posisi",
+      "positionX": "Posisi X",
+      "positionY": "Posisi Y",
+      "scale": "Skala",
+      "scaleHeight": "Skala tinggi",
+      "scaleWidth": "Skala lebar",
+      "rotation": "Rotasi",
+      "anchor": "Titik jangkar",
+      "fit": "Sesuaikan dengan bingkai",
+      "fitLetterbox": "Sesuaikan (letterbox)",
+      "fitFill": "Isi (potong)",
+      "fitStretch": "Regangkan"
+    },
+    "audio": {
+      "volume": "Volume",
+      "fadeIn": "Pudar masuk",
+      "fadeOut": "Pudar keluar"
+    },
+    "midi": {
+      "instrument": "Instrumen",
+      "gain": "Gain",
+      "notes": "Nada",
+      "instrumentNames": {
+        "grandPiano": "Piano Grand",
+        "electricPiano": "Piano Elektrik",
+        "synthLead": "Synth Lead",
+        "synthPad": "Synth Pad",
+        "strings": "Gesek",
+        "organ": "Organ",
+        "bass": "Bas",
+        "pluck": "Petik",
+        "bell": "Lonceng"
+      }
+    },
+    "project": {
+      "presetNames": {
+        "hd1080": "1080p 16:9",
+        "hd720": "720p 16:9",
+        "uhd4k": "4K UHD",
+        "vertical": "Vertikal 9:16",
+        "square": "Persegi 1:1"
+      },
+      "width": "Lebar",
+      "height": "Tinggi",
+      "frameRate": "Laju bingkai",
+      "fpsOption": "{count} fps",
+      "background": "Latar belakang",
+      "custom": "Kustom",
+      "frameSize": "Ukuran bingkai",
+      "size": "Lebar × tinggi"
+    },
+    "markers": {
+      "color": "Warna {name}",
+      "empty": "Tekan M untuk menambah penanda di kepala putar.",
+      "jump": "Pergi ke penanda",
+      "name": "Nama penanda",
+      "remove": "Hapus {name}"
+    },
+    "keyframes": {
+      "easingNames": {
+        "linear": "Linear",
+        "easeIn": "Ease In",
+        "easeOut": "Ease Out",
+        "easeInOut": "Ease In-Out",
+        "hold": "Tahan",
+        "bezier": "Bezier"
+      },
+      "graph": "Editor grafik",
+      "newKeys": "Keyframe baru",
+      "mixed": "Campuran",
+      "easing": "Easing",
+      "bezier": "Bezier",
+      "handleOut": "Bezier handle: leaving the key",
+      "handleIn": "Bezier handle: arriving at the next key"
+    },
+    "clip": {
+      "name": "Nama klip",
+      "duration": "Durasi klip"
+    },
+    "keys": {
+      "add": "Tambah keyframe di kepala putar",
+      "remove": "Hapus keyframe di kepala putar",
+      "animate": "Animasikan {name}",
+      "stopAnimating": "Hentikan animasi {name} (menghapus keyframe-nya)",
+      "previous": "Pergi ke keyframe sebelumnya",
+      "next": "Pergi ke keyframe berikutnya",
+      "lane": "Keyframe dari {name}",
+      "at": "Keyframe di {time} s",
+      "copy": "Salin",
+      "delete": "Hapus"
+    },
+    "opacity": {
+      "opacity": "Opasitas",
+      "blend": "Mode campuran"
+    },
+    "speed": {
+      "speed": "Kecepatan"
+    },
+    "crop": {
+      "left": "Kiri",
+      "top": "Atas",
+      "right": "Kanan",
+      "bottom": "Bawah"
+    },
+    "source": {
+      "file": "Berkas",
+      "frame": "Bingkai",
+      "frameRate": "Laju bingkai",
+      "fps": "{fps} fps",
+      "fpsUnknown": "Tidak dinyatakan",
+      "duration": "Durasi",
+      "replace": "Replace media",
+      "replaceFailed": "Could not replace the media: {message}",
+      "wrongKind": "{name} is not the same kind of media as this clip"
+    },
+    "trim": {
+      "slipBy": "Geser sebesar",
+      "rippleBy": "Potong ripple",
+      "edge": "Tepi",
+      "start": "Awal",
+      "end": "Akhir"
+    },
+    "artboardCrop": {
+      "reset": "Show the whole page",
+      "hint": "Artboard crop · drag the edges or corners to crop the page",
+      "unresolved": "The drawing is not loaded yet, so its page cannot be cropped.",
+      "rect": "{width} × {height} at {x}, {y}",
+      "whole": "The whole page"
+    },
+    "override": {
+      "title": "On {artboard}",
+      "some": "Edits change this clip on {artboard} only. {count} properties differ there.",
+      "none": "Edits change this clip on {artboard} only.",
+      "reset": "Use the clip's own {name} on {artboard}",
+      "keysOf": "{name} keys",
+      "noKeys": "{name}: no keys here"
+    },
+    "composition": {
+      "title": "Composition",
+      "artboard": "Artboard",
+      "ownFrame": "The video's own frame",
+      "artboardOf": "{name} ({width} × {height})",
+      "missing": "{name} (not in that video)"
+    }
+  },
+  "timeline": {
+    "toolbar": {
+      "addMarker": "Tambah penanda (M)",
+      "addVideoTrack": "Trek video",
+      "addAudioTrack": "Trek audio",
+      "addMidiTrack": "Trek MIDI",
+      "snapping": "Snapping",
+      "addTrack": "Tambah trek",
+      "zoom": "Zoom linimasa (klik dua kali: muat)"
+    },
+    "trackHeader": {
+      "mute": "Bisukan {name}",
+      "lock": "Kunci {name}",
+      "solo": "Solo {name}",
+      "output": "Tampilkan {name} di program",
+      "patch": "Target {name} untuk sumber",
+      "untarget": "Stop sending the source to {name}"
+    },
+    "workArea": {
+      "rangeIn": "Rentang masuk — seret untuk menyesuaikan",
+      "rangeOut": "Rentang keluar — seret untuk menyesuaikan"
+    },
+    "transition": {
+      "title": "Transisi: {name} ({duration} dtk)"
+    },
+    "actions": {
+      "label": "Klip terpilih",
+      "split": "Potong di kepala putar (S)",
+      "delete": "Hapus (Delete)",
+      "rippleDelete": "Hapus secara ripple (Shift+Delete)",
+      "duplicate": "Duplikat",
+      "trimStartToPlayhead": "Potong awal ke kepala putar",
+      "trimEndToPlayhead": "Potong akhir ke kepala putar",
+      "addEffect": "Tambah efek",
+      "detachAudio": "Pisahkan audio menjadi klip suara",
+      "more": "More actions",
+      "link": "Link picture and sound (Ctrl+L)",
+      "unlink": "Unlink picture and sound (Ctrl+L)"
+    }
+  },
+  "midiEditor": {
+    "ariaLabel": "Tampilan MIDI",
+    "views": {
+      "piano": "Piano roll",
+      "sheet": "Partitur",
+      "tab": "Tab gitar"
+    }
+  },
+  "library": {
+    "toast": {
+      "selectClip": "Pilih klip, atau seret ke salah satu klip",
+      "selectSoundClip": "Pilih klip dengan suara terlebih dahulu"
+    },
+    "transitions": {
+      "names": {
+        "none": "Tidak ada",
+        "cut": "Potong",
+        "crossDissolve": "Cross Dissolve",
+        "fadeToBlack": "Pudar ke Hitam",
+        "fadeToWhite": "Pudar ke Putih",
+        "dipToColor": "Celup ke Warna",
+        "wipeLeft": "Sapu Kiri",
+        "wipeRight": "Sapu Kanan",
+        "wipeUp": "Sapu Atas",
+        "wipeDown": "Sapu Bawah",
+        "diagonalWipe": "Sapu Diagonal",
+        "barnDoors": "Pintu Lumbung",
+        "iris": "Iris (Lingkaran)",
+        "diamond": "Belah Ketupat",
+        "clockWipe": "Sapu Jam",
+        "pixelDissolve": "Pixel Dissolve",
+        "pushLeft": "Dorong Kiri",
+        "pushRight": "Dorong Kanan",
+        "slideUp": "Geser Atas",
+        "slideDown": "Geser Bawah",
+        "zoomIn": "Perbesar",
+        "zoomBlur": "Zoom Blur",
+        "glitch": "Glitch",
+        "kineticMatte": "Kinetic Matte",
+        "shapeWipe": "Sapu Bentuk"
+      }
+    },
+    "effects": {
+      "categories": {
+        "color": "Warna",
+        "blur": "Blur",
+        "stylize": "Gaya",
+        "distort": "Distorsi",
+        "keying": "Keying",
+        "mask": "Masker"
+      },
+      "names": {
+        "brightnessContrast": "Kecerahan / Kontras",
+        "saturation": "Saturasi",
+        "hueRotate": "Putar Hue",
+        "gaussianBlur": "Gaussian Blur",
+        "sharpen": "Pertajam",
+        "pixelate": "Pikselkan",
+        "chromaKey": "Layar Hijau (Chroma Key)",
+        "twist": "Puntir / Pusaran",
+        "wave": "Distorsi Gelombang",
+        "mirror": "Cermin / Kaleidoskop",
+        "vignette": "Vignette",
+        "glow": "Pendar / Bloom",
+        "grayscale": "Abu-abu",
+        "sepia": "Sepia",
+        "invert": "Balik",
+        "posterize": "Posterisasi",
+        "edges": "Deteksi Tepi",
+        "chromaticAberration": "Aberasi Kromatik",
+        "bulge": "Cembung / Cubit",
+        "colorWheels": "Warna 3 Arah (Lift / Gamma / Gain)",
+        "duotone": "Duotone",
+        "mask": "Masker Bentuk",
+        "lut": "LUT (.cube)"
+      }
+    },
+    "titles": {
+      "presets": {
+        "headline": {
+          "name": "Judul Utama",
+          "text": "Judul utama"
+        },
+        "subtitle": {
+          "name": "Subjudul",
+          "text": "Teks subjudul"
+        },
+        "lowerThird": {
+          "name": "Lower Third",
+          "text": "Nama\nPeran"
+        },
+        "caption": {
+          "name": "Keterangan",
+          "text": "Keterangan"
+        },
+        "bigBold": {
+          "name": "Besar Tebal",
+          "text": "BESAR"
+        }
+      }
+    },
+    "clipart": {
+      "shapeNames": {
+        "rect": "Persegi panjang",
+        "ellipse": "Elips",
+        "triangle": "Segitiga",
+        "star": "Bintang",
+        "heart": "Hati",
+        "arrow": "Panah",
+        "speech": "Balon bicara"
+      }
+    },
+    "groups": {
+      "videoEffects": "Efek video",
+      "transitions": "Transisi video",
+      "titles": "Judul",
+      "shapes": "Bentuk",
+      "audioEffects": "Efek audio"
+    },
+    "search": "Cari efek",
+    "noMatch": "Tidak ada yang cocok.",
+    "audioEffects": {
+      "add": "Tambah efek audio…",
+      "names": {
+        "lowpass": "Low-pass",
+        "highpass": "High-pass",
+        "bandpass": "Band-pass",
+        "compressor": "Kompresor",
+        "reverb": "Reverb",
+        "delay": "Delay",
+        "distortion": "Distorsi",
+        "eq": "EQ",
+        "gain": "Gain",
+        "denoise": "Denoise",
+        "loudness": "Loudness"
+      },
+      "params": {
+        "frequency": "Frekuensi",
+        "q": "Q",
+        "threshold": "Ambang",
+        "ratio": "Rasio",
+        "attack": "Attack",
+        "release": "Release",
+        "decay": "Decay",
+        "mix": "Campuran",
+        "time": "Waktu",
+        "feedback": "Umpan balik",
+        "amount": "Drive",
+        "gain": "Gain",
+        "lowGain": "Rendah",
+        "midGain": "Tengah",
+        "highGain": "Tinggi",
+        "reduction": "Reduction",
+        "floor": "Noise floor",
+        "target": "Target",
+        "peak": "Peak"
+      }
+    }
+  },
+  "project": {
+    "toolbar": {
+      "importTitle": "Impor media…",
+      "importLabel": "Impor media",
+      "importingStart": "Mengimpor…",
+      "importingCount": "Mengimpor {done}/{total}",
+      "importingNamed": "Mengimpor {done}/{total} — {name}"
+    },
+    "toast": {
+      "noMediaFound": "Tidak ada media yang didukung",
+      "importFailed": "Impor gagal: {message}",
+      "notVideoProject": "{name} bukan proyek video",
+      "couldntLoad": "Tidak dapat memuat {name}",
+      "unsupportedMedia": "Media tidak didukung",
+      "noTrack": "{kind, select, audio {Tidak ada trek audio} video {Tidak ada trek video} other {Tidak ada trek {kind}}}",
+      "addedComposition": "Menambahkan {name}",
+      "addedArtboard": "Menambahkan artboard {name}",
+      "notDrawing": "{name} bukan gambar dengan halaman untuk ditampilkan",
+      "compositionCycle": "{chain}: komposisi yang memuat dirinya sendiri ditolak",
+      "replaced": "Replaced with {name}",
+      "pickClip": "Select a clip on the timeline to replace its media",
+      "wrongKind": "{name} is not the same kind of media as the selected clip"
+    },
+    "library": {
+      "dropToImport": "Lepaskan untuk mengimpor",
+      "nestedImportTitle": "Impor {name}",
+      "search": "Cari",
+      "remove": "Hapus dari proyek",
+      "noMatch": "Tidak ada yang cocok",
+      "empty": "Impor media, atau seret berkas ke sini",
+      "inFolder": "Di folder ini",
+      "addFile": "{path}: klik untuk menaruhnya di playhead",
+      "items": "{count, plural, one {# item} other {# item}}",
+      "replace": "Replace the selected clip's media with this"
+    },
+    "title": "Proyek",
+    "columns": {
+      "name": "Nama",
+      "size": "Ukuran",
+      "duration": "Durasi"
+    }
+  },
+  "mixer": {
+    "mute": "Bisukan {name}",
+    "solo": "Solo {name}",
+    "level": "Level",
+    "empty": "Belum ada track yang memuat suara.",
+    "master": "Master",
+    "meters": "Meter audio",
+    "effects": "Efek audio {name}",
+    "fx": "Fx",
+    "fxCount": "Fx {count}"
+  },
+  "color": {
+    "title": "Warna",
+    "empty": "Pilih klip untuk mewarnainya.",
+    "scopes": "Skop",
+    "basic": "Koreksi dasar",
+    "color": "Warna",
+    "light": "Cahaya",
+    "temperature": "Suhu",
+    "hue": "Hue",
+    "saturation": "Saturasi",
+    "exposure": "Eksposur",
+    "contrast": "Kontras",
+    "brightness": "Kecerahan",
+    "histogram": "Histogram",
+    "waveform": "Bentuk gelombang (luma)",
+    "vectorscope": "Vektorskop",
+    "creative": "Kreatif",
+    "look": "Gaya",
+    "lookNone": "Tidak ada",
+    "intensity": "Intensitas",
+    "lutFile": "LUT",
+    "lutChoose": "Pilih berkas .cube",
+    "lutUnreadable": "{name} bukan LUT .cube 3D"
+  },
+  "monitor": {
+    "scrub": "Posisi program",
+    "playhead": "Playhead",
+    "duration": "Durasi urutan",
+    "zoom": "Zoom monitor",
+    "fit": "Muat",
+    "markIn": "Tandai masuk",
+    "markOut": "Tandai keluar",
+    "goIn": "Ke masuk",
+    "goOut": "Ke keluar",
+    "stepBack": "Mundur satu frame",
+    "stepForward": "Maju satu frame",
+    "play": "Putar",
+    "pause": "Jeda",
+    "loop": "Ulang",
+    "monitors": "Monitor",
+    "sourceOf": "Sumber: {name}",
+    "programOf": "Program: {name}",
+    "closeSource": "Tutup sumber",
+    "sourceScrub": "Posisi sumber",
+    "sourcePlayhead": "Playhead sumber",
+    "insert": "Sisipkan",
+    "overwrite": "Timpa",
+    "fitToFill": "Sesuaikan untuk mengisi",
+    "fitRefused": "Sumber yang ditandai tidak dapat mengisi rentang ini pada kecepatan yang dapat ditampilkan pemutar.",
+    "inOutDuration": "Masuk ke keluar",
+    "editRefused": "Sumber tidak dapat masuk: pilih track yang tidak terkunci dengan jenis yang sama (sel di sebelah kiri header track) dan tandai masuknya sebelum keluarnya.",
+    "artboard": "Artboard",
+    "artboardOwn": "Video {width} × {height}",
+    "artboardOf": "{name} {width} × {height}",
+    "addArtboard": "Add a {ratio} artboard",
+    "addArtboardNone": "Every artboard size is added",
+    "removeArtboard": "Remove the artboard {name} and its overrides",
+    "renameArtboard": "Rename the artboard {name}",
+    "renameArtboardTaken": "An artboard is already named {name}"
+  },
+  "operations": {
+    "render": {
+      "label": "Ekspor",
+      "description": "Tulis video ke berkas: MP4, WebM, atau GIF animasi; seluruh video, atau bagian di antara awal dan akhir. Editor menulis berkas di samping video. Saat agen memanggil, render berjalan di server dan mengembalikan byte berkas; jika panggilan gagal, tidak ada berkas.",
+      "params": {
+        "format": "Format",
+        "quality": "Kualitas",
+        "start": "Dari",
+        "end": "Sampai",
+        "artboard": "Artboard"
+      },
+      "values": {
+        "format": {
+          "mp4": "MP4",
+          "webm": "WebM",
+          "gif": "GIF"
+        },
+        "quality": {
+          "high": "Tinggi",
+          "medium": "Sedang",
+          "low": "Rendah"
+        }
+      }
+    },
+    "addTrack": {
+      "label": "Tambah track",
+      "description": "Tambah track video, audio, atau MIDI kosong di atas track lain dengan jenis yang sama."
+    },
+    "addTextClip": {
+      "label": "Tambah judul",
+      "description": "Taruh klip judul di track video pada waktu tertentu, dengan durasi, teks, dan gayanya. Klip bergerak melewati klip yang akan tumpang tindih dengannya."
+    },
+    "addClipFromAsset": {
+      "label": "Taruh media",
+      "description": "Taruh media yang sudah disebut kode video pada track pada waktu tertentu. Klip bergerak melewati klip yang akan tumpang tindih dengannya. Media baru hanya masuk lewat editor browser."
+    },
+    "addEffect": {
+      "label": "Tambah efek",
+      "description": "Tumpuk efek GPU pada klip, dengan parameter numeriknya."
+    },
+    "updateClip": {
+      "label": "Perbarui klip",
+      "description": "Atur kolom satu klip: nama, awal, durasi, titik masuk, kecepatan, opasitas, volume, mode campuran, fit, transformasi, warna, pemotongan, teks dan gaya judul, serta animasi masuk dan keluarnya. Kolom yang tidak disebut tetap bernilai sama."
+    },
+    "removeClip": {
+      "label": "Hapus klip",
+      "description": "Keluarkan satu klip dari linimasa. Klip setelahnya tetap di tempatnya."
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "Pilihan"
+    },
+    "ripple": {
+      "label": "Edit riak"
+    },
+    "roll": {
+      "label": "Rolling edit"
+    },
+    "razor": {
+      "label": "Silet"
+    },
+    "slip": {
+      "label": "Geser isi"
+    },
+    "hand": {
+      "label": "Tangan"
+    },
+    "type": {
+      "label": "Ketik"
+    }
+  },
+  "stripGraph": {
+    "label": "How {name} is made",
+    "close": "Close (Esc)",
+    "ops": {
+      "source": "Source",
+      "turns": "Speaker turns",
+      "clip": "Clip",
+      "fader": "Fader",
+      "out": "Program out"
+    },
+    "madeBy": "Made by",
+    "runs": "Runs",
+    "offline": "Export only",
+    "offlineHint": "The headless render runs this; the preview plays the sound without it.",
+    "turnOn": "Turn {name} on",
+    "turnOff": "Turn {name} off",
+    "volume": "Volume",
+    "facts": {
+      "length": "Length",
+      "take": "Take",
+      "pass": "Pass",
+      "turns": "Turns",
+      "says": "Says",
+      "note": "Note",
+      "in": "In",
+      "out": "Out",
+      "at": "At",
+      "scale": "Scale",
+      "x": "X",
+      "y": "Y",
+      "dB": "dB",
+      "frame": "Frame"
+    }
+  },
+  "frameComment": {
+    "open": "Comment on this frame",
+    "hint": "Drag a region of the picture, draw on it if you like, and say what to change. The agent edits the video's code.",
+    "placeholder": "What should change here?",
+    "send": "Send to the agent",
+    "cancel": "Cancel",
+    "sent": "Sent to the agent: frame {frame}",
+    "stillFailed": "The still of the frame could not be written, so the request goes without it"
+  }
+}

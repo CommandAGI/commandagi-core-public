@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "CommandAGI Companion",
+  "version": "0.2.0",
+  "description": "A user-consented browser edge for CommandAGI. Exposes only the browser capabilities and sites you explicitly grant to the local daemon.",
+  "background": { "service_worker": "background.js" },
+  "permissions": ["activeTab", "scripting", "nativeMessaging", "alarms", "offscreen", "storage"],
+  "optional_permissions": [
+    "tabs",
+    "tabGroups",
+    "bookmarks",
+    "history",
+    "downloads",
+    "sessions",
+    "clipboardRead",
+    "clipboardWrite",
+    "notifications"
+  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "CommandAGI Companion",
+    "default_popup": "popup.html"
+  },
+  "minimum_chrome_version": "116",
+  "incognito": "not_allowed"
+}

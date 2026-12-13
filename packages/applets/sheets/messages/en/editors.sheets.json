@@ -1,0 +1,269 @@
+{
+  "editor": {
+    "loading": "Opening…",
+    "loadFailed": "Couldn't load the file ({status}).",
+    "download": "Download",
+    "close": "Close",
+    "readOnlyDataset": "Read-only dataset — query it; save a workbook to add editable sheets.",
+    "undo": "Undo (⌘Z)",
+    "redo": "Redo (⌘⇧Z)",
+    "tablesRail": "Tables",
+    "menuSave": "Save (.sheet.tsx)",
+    "csvNeedsResult": "Open {sheet} and run its query first: a CSV of a data sheet holds the result shown.",
+    "clearFilter": "Clear filter"
+  },
+  "tabs": {
+    "rename": "Rename sheet",
+    "moveLeft": "Move left",
+    "moveRight": "Move right",
+    "delete": "Delete sheet",
+    "actionsFor": "Actions for {name}",
+    "add": "Add sheet",
+    "addDataSource": "Add data source",
+    "addDataSourceTitle": "Add data source (surface / HTTP URL)",
+    "emptySubmenu": "Nothing here yet."
+  },
+  "panels": {
+    "column": "Column {column}",
+    "noTables": "No tables.",
+    "toggleColumns": "Toggle columns",
+    "viewBadge": "View",
+    "cell": "Cell",
+    "content": "Content",
+    "emptyCell": "Empty",
+    "numberFormatLabel": "Number format",
+    "style": "Style",
+    "wrap": "Wrap",
+    "alignLabel": "Align",
+    "clearCell": "Clear cell",
+    "pivot": "Pivot",
+    "chart": "Chart",
+    "align": {
+      "left": "Left",
+      "center": "Center",
+      "right": "Right"
+    },
+    "numberFormat": {
+      "general": "General",
+      "number": "Number",
+      "int": "Integer",
+      "currency": "Currency",
+      "percent": "Percent",
+      "date": "Date"
+    },
+    "deleteChart": "Delete chart",
+    "deletePivot": "Delete pivot table",
+    "filter": "Filter · {range}",
+    "removeCriterion": "Remove the test of column {column}",
+    "clearFilter": "Clear filter",
+    "filterTest": {
+      "equals": "is",
+      "notEquals": "is not",
+      "contains": "Contains",
+      "greater": "is greater than",
+      "less": "is less than",
+      "blank": "is blank",
+      "notBlank": "is not blank"
+    },
+    "bold": "Bold",
+    "italic": "Italic"
+  },
+  "chartAria": {
+    "bar": "Bar chart",
+    "line": "Line chart",
+    "area": "Area chart",
+    "scatter": "Scatter chart",
+    "pie": "Pie chart"
+  },
+  "grid": {
+    "formulaError": "Formula error",
+    "formulaPlaceholder": "Enter a value or =FORMULA",
+    "filtered": "This column is filtered",
+    "openChart": "{name} — double-click to open it in the Chart view"
+  },
+  "selectionPalette": {
+    "copy": "Copy",
+    "bold": "Bold",
+    "italic": "Italic",
+    "formatHint": "Number format",
+    "alignHint": "Align",
+    "mixed": "Mixed",
+    "autofitColumn": "Auto-fit column width",
+    "deleteRange": "Clear contents"
+  },
+  "data": {
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Run",
+    "liveSurface": "Live surface · <name>{engine}</name> — read-only projection.",
+    "refresh": "Refresh",
+    "rowCount": "{count, plural, one {{formatted} row} other {{formatted} rows}}",
+    "elapsed": "{ms} ms",
+    "capped": "Capped",
+    "runToSee": "Run a query to see results.",
+    "noResults": "No results yet."
+  },
+  "pivotView": {
+    "dataSheet": "A pivot table reads the cells of a grid sheet. To group a data sheet, use GROUP BY in its query.",
+    "none": "{sheet} has no pivot table.",
+    "insert": "Pivot table",
+    "pivots": "Pivot tables of this sheet",
+    "problem": "This pivot table cannot be shown: {message}"
+  },
+  "chartView": {
+    "needNumeric": "The chart's range has no rows under its header.",
+    "dataSheet": "A chart reads the cells of a grid sheet. A data sheet has none.",
+    "none": "{sheet} has no chart.",
+    "insert": "Insert chart",
+    "charts": "Charts of this sheet",
+    "problem": "This chart cannot be drawn: {message}"
+  },
+  "source": {
+    "title": "Add a data source",
+    "tabSurface": "Surface",
+    "tabRemote": "HTTP URL",
+    "endpointUrl": "Endpoint URL",
+    "urlPlaceholder": "https://example.com/data.parquet",
+    "urlHint": "Returns CSV, JSON, NDJSON, or Parquet. Fetched server-side (CORS-free) and loaded into the in-browser engine — fully SQL-queryable.",
+    "addSource": "Add source",
+    "surface": {
+      "threads": {
+        "label": "Threads",
+        "hint": "Your agent runs & worlds"
+      },
+      "drive": {
+        "label": "Drive files",
+        "hint": "Everything in your Drive"
+      },
+      "snapshots": {
+        "label": "Snapshots",
+        "hint": "Captured machine states"
+      },
+      "devices": {
+        "label": "Devices",
+        "hint": "Cameras, arms, hosts"
+      },
+      "notifications": {
+        "label": "Notifications",
+        "hint": "Your inbox feed"
+      },
+      "credits": {
+        "label": "Credit history",
+        "hint": "Ledger entries"
+      },
+      "marketplace": {
+        "label": "My listings",
+        "hint": "Your marketplace offers"
+      }
+    },
+    "close": "Close"
+  },
+  "summary": {
+    "readFailed": "Couldn't read workbook",
+    "loading": "Loading workbook…",
+    "extent": "{rows}×{cols}",
+    "cells": "{count, plural, one {{formatted} cell} other {{formatted} cells}}",
+    "formulas": "{count, plural, one {{formatted} formula} other {{formatted} formulas}}",
+    "dataSheet": "Data · {kind}"
+  },
+  "operations": {
+    "sortRange": {
+      "label": "Sort",
+      "description": "Sort the rows of a range by one of its columns. The rows move together; a formula in a moved row keeps pointing at its own row. Blanks go last.",
+      "params": {
+        "sheet": "Sheet",
+        "range": "Range",
+        "by": "Sort by column",
+        "descending": "Largest first",
+        "header": "First row is a header"
+      }
+    },
+    "pivotTable": {
+      "label": "Pivot table",
+      "description": "Make a pivot table of a range: a <pivot> element in the sheet's code that groups the rows by one field (and optionally a second, as columns) and aggregates a third. The Pivot view computes it from the cells every time they change; nothing is computed into the file.",
+      "params": {
+        "sheet": "Sheet",
+        "range": "Source range",
+        "rows": "Rows",
+        "columns": "Columns",
+        "value": "Value",
+        "aggregate": "Aggregate",
+        "name": "Name"
+      }
+    },
+    "export": {
+      "label": "Export",
+      "description": "Export the workbook: an Excel workbook (.xlsx: every grid sheet, formulas as Excel formulas with their results, number formats and basic styles; a filter as its range and hidden rows; a pivot table as a sheet of values; no charts) or the values of one sheet as CSV. On the server it returns the file as base64 and what the format did not keep; if it returns an error, no file exists.",
+      "params": {
+        "format": "Format",
+        "sheet": "Sheet"
+      },
+      "values": {
+        "format": {
+          "xlsx": "Excel (.xlsx)",
+          "csv": "CSV"
+        }
+      }
+    },
+    "insertChart": {
+      "label": "Insert chart",
+      "description": "Insert a chart of a range of a sheet: a <chart> element in the sheet's code. The first row of the range names the fields; one field labels the points and each series field is drawn. The Chart view shows it and edits it; nothing is computed into the file.",
+      "params": {
+        "sheet": "Sheet",
+        "range": "Range",
+        "kind": "Type",
+        "category": "Category (labels)",
+        "series": "Series (values)",
+        "title": "Title",
+        "at": "At cell",
+        "name": "Name"
+      }
+    },
+    "filter": {
+      "label": "Filter",
+      "description": "Filter a sheet by one column's test: a <filter> element in the sheet's code, with one <criterion> per column. The rows of the range under its header that fail a test are hidden; nothing is deleted. A column's earlier test is replaced.",
+      "params": {
+        "sheet": "Sheet",
+        "range": "Range",
+        "column": "Column",
+        "test": "Keep rows where it",
+        "value": "Value"
+      }
+    }
+  },
+  "values": {
+    "AggFn": {
+      "sum": "Sum",
+      "count": "Count",
+      "avg": "Average",
+      "min": "Minimum",
+      "max": "Maximum",
+      "first": "First"
+    },
+    "ChartKind": {
+      "bar": "Bar",
+      "line": "Line",
+      "area": "Area",
+      "scatter": "Scatter",
+      "pie": "Pie"
+    },
+    "FilterTest": {
+      "equals": "is",
+      "notEquals": "is not",
+      "contains": "Contains",
+      "greater": "is greater than",
+      "less": "is less than",
+      "blank": "is blank",
+      "notBlank": "is not blank"
+    }
+  },
+  "exportLosses": {
+    "title": "Not kept by this format",
+    "charts": "{count, plural, one {# chart is not in the file.} other {# charts are not in the file.}}",
+    "pivots": "{count, plural, one {# pivot table is written as a sheet of values.} other {# pivot tables are written as sheets of values.}}",
+    "filterCriteria": "{count, plural, one {The filter of # sheet keeps its range and its hidden rows, not its tests.} other {The filters of # sheets keep their ranges and their hidden rows, not their tests.}}",
+    "dataSheets": "{count, plural, one {# data sheet is not in the file.} other {# data sheets are not in the file.}}",
+    "csvOneSheet": "{count, plural, one {# other sheet is not in the file.} other {# other sheets are not in the file.}}",
+    "csvValues": "{count, plural, one {# cell loses its formula or its format: the file holds values.} other {# cells lose a formula or a format: the file holds values.}}",
+    "csvFilter": "The file holds every row: the filter is not applied."
+  }
+}

@@ -1,0 +1,3021 @@
+/*
+ * 3D editor surface styling — ported from cad-x's styles.css, scoped under `.threed-root`
+ * and recolored to the CommandAGI design system. The original was a dark "brutalist"
+ * (sharp 0-radius, hard shadows, mono accents) sheet; here we map its variables onto our
+ * monochrome tokens and soften the geometry (real radii, hairline rings, flat surfaces) so
+ * the editor reads as part of our product. Layout/structure is preserved verbatim — only
+ * color, radius, and shadow are conformed. The single `--accent` var drives every accent,
+ * so the whole editor re-themes with the rest of the app.
+ *
+ * Everything is scoped under `.threed-root` so it can never leak into the host app.
+ */
+
+.threed-root {
+  /* The 3D stage: the colour behind the model, made from theme tokens so it is light in the light theme, dark in the
+     dark one, and switches with the theme. The "None" backdrop shows this stage. Not from --text or --line: this
+     rule redefines those through themselves, which leaves them unset inside .threed-root. */
+  --threed-stage: color-mix(in oklab, var(--panel-2) 94%, var(--text-soft));
+  /* Remap cad-x's palette onto our tokens. Their dark surfaces become our elevation ramp;
+     their blue accent becomes our single configurable --accent; status colors stay semantic. */
+  --bg: var(--panel);
+  --bg-2: var(--panel-2);
+  --bg-3: var(--panel-3);
+  --line: var(--line, #e9e8e1);
+  --text: var(--text, #1c1c1a);
+  --text-dim: var(--muted, #87867d);
+  /* --accent inherits the app's configurable accent var directly (already in scope). */
+  --accent-2: var(--accent-2, #6b6b64);
+  --good: var(--good, #16a34a);
+  --bad: var(--bad, #dc2626);
+  --warn: var(--warn, #d97706);
+  --sel: var(--accent);
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  /* Flat: a hairline ring carries the edge; shadows are a whisper for depth order only. */
+  --shadow-hard: var(
+    --shadow-pop,
+    0 2px 6px rgba(20, 20, 18, 0.05),
+    0 0 0 1px rgba(20, 20, 18, 0.06)
+  );
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* When the editor is hosted in-place inside FocusFrame (the app shell owns the
+   surface), drop the absolute positioning so it lays out in normal flow and fills
+   its container. FocusFrame owns the header / left / right / toolbar bands. */
+.threed-root.threed-host {
+  position: relative;
+  inset: auto;
+}
+
+.threed-root .threed-scene-status {
+  position: absolute;
+  inset-inline-start: 12px;
+  bottom: 12px;
+  z-index: 8;
+  max-width: min(440px, calc(100% - 24px));
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill, 999px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--text-dim);
+  backdrop-filter: blur(14px) saturate(120%);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.threed-root .threed-scene-error {
+  color: var(--bad);
+}
+
+.threed-root .threed-scene-warning {
+  color: var(--warn);
+}
+.threed-root.threed-host .threed-frame.app {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  min-height: 0;
+}
+/* The cad-x design tokens (radii, mono, status colors) are scoped to `.threed-root`,
+   but FocusFrame pushes the RIGHT panel out into the app shell's RightDock — OUTSIDE
+   `.threed-root`. Re-apply the token bridge to the docked right panel host so the ported
+   RightPanel styles (tabs/sections/forms) still resolve there. */
+.threed-side-host-right {
+  --bg: var(--panel);
+  --bg-2: var(--panel-2);
+  --bg-3: var(--panel-3);
+  --text-dim: var(--muted, #87867d);
+  --accent-2: var(--accent-2, #6b6b64);
+  --sel: var(--accent);
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --shadow-hard: var(
+    --shadow-pop,
+    0 2px 6px rgba(20, 20, 18, 0.05),
+    0 0 0 1px rgba(20, 20, 18, 0.06)
+  );
+}
+
+.threed-root * {
+  box-sizing: border-box;
+}
+
+.threed-root .app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Top menu */
+.threed-root .topmenu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.threed-root .topmenu .brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-inline-end: 10px;
+  color: var(--text-strong, #0a0a09);
+}
+.threed-root .menu-item {
+  position: relative;
+}
+.threed-root .menu-dropdown {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  margin-top: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 18px);
+  min-width: 190px;
+  padding: 6px;
+  z-index: 50;
+  box-shadow: var(--shadow-pop);
+}
+.threed-root .menu-dropdown button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  border-radius: var(--r-sm, 12px);
+}
+.threed-root .menu-dropdown hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 5px 4px;
+}
+
+/* The tool ribbon is SHARED — `.cagi-ribbon*` in packages/appkit/ui/src/styles/tokens.css, mounted through
+   `Ribbon`/`RibbonGroup` from @commandagi/appkit-ui. The measurements that used to live here (the row,
+   the groups, the leading group name, the 30x34 small-caps tile, the popover-item reset) were one of
+   two copies that drift; EDA held the other. Read the tokens.css block for why they are what they are. */
+
+/* Ephemeral-mode banner — floats top-center over the viewport while in a transient mode (sketch,
+   plane-pick, material, sculpt, assembly). A title, an optional hint, and confirm (✓) / cancel (✕)
+   affordances on the right. Generalizes the old "select a plane to sketch on" prompt. */
+.threed-mode-banner {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 6px 7px 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill, 999px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  max-width: min(92%, 560px);
+  pointer-events: auto;
+}
+/* The wire tool: the banner, and under it the wire it lays (a row of the rods tables). */
+.threed-rod-tool-material {
+  position: absolute;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill, 999px);
+  pointer-events: auto;
+}
+.threed-rod-tool-material select {
+  max-width: 280px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+}
+.threed-mode-banner-icon {
+  display: inline-grid;
+  place-items: center;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.threed-mode-banner-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+/* `padding: 0`: the editor's button default (6px 10px) left the 28px button 8px of content, and the glyph was
+   squeezed to a sliver beside the title (owner, 2026-11-21: "much smaller than the text size would suggest"). The
+   glyphs keep their drawn size. */
+.threed-mode-banner > .threed-mode-banner-x,
+.threed-mode-banner > .threed-mode-banner-ok {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  flex-shrink: 0;
+  background: none;
+  transition: color 0.12s ease;
+}
+/* Both affordances signal through COLOR only — no background plate on hover/press. */
+.threed-mode-banner > .threed-mode-banner-x {
+  color: var(--text-dim);
+}
+.threed-mode-banner > .threed-mode-banner-x:hover:not(:disabled) {
+  color: var(--text);
+}
+.threed-mode-banner > .threed-mode-banner-x:active:not(:disabled) {
+  color: var(--text-strong, var(--text));
+}
+/* Done is green at rest (Onshape's finish check), a little deeper on hover and press. */
+.threed-mode-banner > .threed-mode-banner-ok {
+  color: var(--good, #34c759);
+  width: 30px;
+  height: 30px;
+  margin: -2px;
+}
+.threed-mode-banner > .threed-mode-banner-ok:hover:not(:disabled) {
+  color: color-mix(in srgb, var(--good, #34c759) 85%, #000);
+}
+.threed-mode-banner > .threed-mode-banner-ok:active:not(:disabled) {
+  color: color-mix(in srgb, var(--good, #34c759) 70%, #000);
+}
+
+/* A SERVER rebuild failure: the solids could not be rebuilt, and the editor is still the user's. It sits
+   in the viewport's top-edge slot like the mode banner (under it when both show), never over the editor —
+   the full-screen `.kernel-overlay` is reserved for a kernel that is genuinely unusable. */
+.threed-rebuild-failure {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  /* Centred, so this keeps both top corners free — the nav cube's corner on the right. */
+  max-width: min(calc(100% - 260px), 520px);
+  padding: 6px 4px 6px 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  color: var(--text);
+  pointer-events: auto;
+}
+.threed-rebuild-failure.below-mode {
+  top: 68px;
+}
+
+/* A host code part's failed run: at the viewport's bottom edge (the top edge is the rebuild's and the mode banner's),
+   and at the head of the parameters panel. The program's stderr is shown as it wrote it, in a box that scrolls. */
+.threed-host-failure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+}
+.threed-host-failure-viewport {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 21;
+  width: min(calc(100% - 32px), 560px);
+  padding: 10px 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+}
+.threed-host-failure-panel {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.threed-host-failure-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.threed-host-failure-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--warn);
+}
+.threed-host-failure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.threed-host-failure-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.threed-host-failure-state,
+.threed-host-failure-message {
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+.threed-host-failure-stderr {
+  margin: 0;
+  max-height: 9em;
+  overflow: auto;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--bg-3, rgba(0, 0, 0, 0.06));
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.threed-rebuild-failure-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--warn);
+}
+.threed-rebuild-failure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.threed-rebuild-failure-title {
+  font-weight: 600;
+}
+.threed-rebuild-failure-message {
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.threed-root button.primary.threed-rebuild-failure-retry {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  flex-shrink: 0;
+}
+.threed-rebuild-failure-x {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: none;
+  color: var(--text-dim);
+  transition: color 0.12s ease;
+}
+.threed-rebuild-failure-x:hover {
+  color: var(--text);
+}
+/* A phone: the sentence gets the whole first row, the two actions share the second, right-aligned. The
+   nav-cube clearance above is a desktop concern — here it would leave a 130 px column at 390 px. */
+@media (max-width: 640px) {
+  .threed-rebuild-failure {
+    flex-wrap: wrap;
+    width: calc(100% - 32px);
+    max-width: none;
+    padding: 10px 6px 6px 14px;
+    row-gap: 4px;
+  }
+  .threed-rebuild-failure-body {
+    flex: 1 1 calc(100% - 40px);
+  }
+  .threed-root button.primary.threed-rebuild-failure-retry {
+    margin-inline-start: auto;
+  }
+}
+
+/* The poisoned-kernel card's way back. */
+.threed-root .kernel-card .kernel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.threed-root .kernel-card .kernel-actions button {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.threed-root .kernel-card .kernel-actions button:not(.primary) {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+/* Paint tool palette — compact icon row. */
+.threed-root .threed-paint-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.threed-root .threed-paint-tools button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--r-sm, 10px);
+  background: var(--bg-2);
+  color: var(--text);
+}
+.threed-root .threed-paint-tools button.active {
+  background: var(--accent);
+  color: var(--btn-primary-fg, var(--accent-on, #fff));
+}
+
+/* Sculpt brush palette. */
+.threed-root .threed-sculpt-tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.threed-root .threed-sculpt-tools button {
+  justify-content: center;
+  padding: 7px 8px;
+  border-radius: var(--r-sm, 10px);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 12px;
+}
+.threed-root .threed-sculpt-tools button.active {
+  background: var(--accent);
+  color: var(--btn-primary-fg, var(--accent-on, #fff));
+  font-weight: 600;
+}
+
+/* A selected curve's handles: its points, and the tips of a spline's end tangents (Viewport.tsx CurveHandles). */
+.threed-curve-handles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+.threed-curve-tangents {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.threed-curve-tangents line {
+  stroke: var(--accent, #3b82f6);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.threed-root button.threed-curve-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  background: var(--bg, #fff);
+  border: 2px solid var(--accent, #3b82f6);
+  border-radius: 50%;
+}
+.threed-root button.threed-curve-handle:active {
+  cursor: grabbing;
+  background: var(--accent, #3b82f6);
+}
+.threed-root .threed-curve-handles-passive button.threed-curve-handle {
+  pointer-events: none;
+  opacity: 0.6;
+}
+.threed-root button.threed-curve-handle-tangent {
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Inline dimension editor — a small field that appears over a double-clicked dimension label. */
+.threed-dim-input {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  z-index: 25;
+  padding: 3px 6px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm, 8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  outline: none;
+}
+
+/* Buttons — flat, pill-ish, monochrome. Hover tints with the elevation ramp; active marks
+   with the accent. Primary is a solid accent block. Icons inherit currentColor.
+   A default at a bare element's weight (`:where`): a button's own class sets its padding and size. As
+   `.threed-root button` its 6px 10px outranked every icon button's own rule and squeezed the glyph (the mode
+   banner's ✓ and ✕, the mode strip's tiles; 2026-11-21). */
+:where(.threed-root) button {
+  background: transparent;
+  color: var(--text-dim);
+  border: none;
+  border-radius: var(--r-sm, 12px);
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.01em;
+  transition:
+    background var(--dur-fast, 140ms),
+    color var(--dur-fast, 140ms);
+}
+/* House grammar: naked buttons signal through COLOR on hover/press, not a background plate. The
+   meaningful SELECTED state (button.active) keeps its accent fill — that's state, not hover. */
+.threed-root button:hover:not(:disabled) {
+  color: var(--text);
+}
+.threed-root button:active:not(:disabled) {
+  color: var(--text-strong, var(--text));
+}
+.threed-root button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.threed-root button.primary {
+  background: var(--btn-primary-bg, var(--accent));
+  color: var(--btn-primary-fg, var(--accent-on, #fff));
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 11.5px;
+}
+.threed-root button.primary:hover:not(:disabled) {
+  background: var(--btn-primary-bg, var(--accent));
+  color: var(--btn-primary-fg, var(--accent-on, #fff));
+  filter: brightness(1.08);
+}
+.threed-root button.active {
+  color: var(--accent);
+  background: var(--accent-soft, var(--bg-3));
+}
+.threed-root button.danger {
+  color: var(--bad);
+}
+/* A danger button is naked too (owner, 2026-11-21: "no bg on hover. just make the icon outlining get more
+   opaque"): its glyph rests faint and comes up to full strength under the pointer. */
+.threed-root button.danger:hover:not(:disabled) {
+  background: transparent;
+  color: var(--bad);
+}
+.threed-root button.danger > svg {
+  opacity: 0.6;
+}
+.threed-root button.danger:is(:hover, :focus-visible) > svg {
+  opacity: 1;
+}
+
+/* SVG icons (lucide) always inherit our text tokens — forced monochrome. */
+.threed-root button svg,
+.threed-root .tree-item svg,
+.threed-root .icon svg,
+.threed-root svg {
+  color: currentColor;
+  stroke: currentColor;
+}
+
+/* Workarea */
+.threed-root .workarea {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.threed-root .panel {
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.threed-root .panel.left {
+  width: 260px;
+  border-inline-end: 1px solid var(--line);
+}
+.threed-root .panel.right {
+  width: 304px;
+  border-inline-start: 1px solid var(--line);
+}
+.threed-root .viewport-host {
+  flex: 1;
+  /* A COLUMN, not a block. Its one in-flow child is the shared PaneGrid, which fills its area with
+     `flex-1` — inert in a block parent, so the grid fell back to `height: auto` and every row of a
+     2x2/3x3 split sized to the only thing it had intrinsic height for: the pane header. The split
+     rendered as three 28px strips with no canvas under them. Everything else in here (the rebuild
+     badge, the text dialog) is absolutely positioned, so the column governs the grid alone. */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  /* The stage follows the theme (the renderer is transparent, so this shows through; --threed-stage above). */
+  background: var(--threed-stage);
+}
+.threed-root .viewport-host canvas {
+  display: block;
+}
+
+/* ── FocusFrame in-place layout ─────────────────────────────────────────────────────
+   The editor now wears the shared FocusFrame shell: the app header owns the file name +
+   back + More menu, FocusFrame lays out [LEFT · (TOOLBAR over) CANVAS], and the RIGHT
+   panel is pushed into the app shell's RightDock. These rules slot the ported cad-x
+   pieces into those bands. */
+
+/* The single FocusFrame inside the threed-frame wrapper must fill. */
+.threed-frame > div {
+  height: 100%;
+  width: 100%;
+}
+
+/* Tool row: the contextual modeling/sketch ribbon (the shared `Ribbon`, dense tone, overflow into a menu) sits IN-FLOW
+   inside the FocusFrame toolbar band. It is ONE row exactly the shell's header height (`--header-h`, owner 2026-10-31:
+   "the ribbon bar needs to be the same height as the headers"): icon tiles with the name in the tooltip, a hairline
+   between groups, and the tools past the width behind the ribbon's More tile. What a tile LOOKS like is
+   `.cagi-ribbon*` in packages/appkit/ui/src/styles/tokens.css; this slot only says where it goes and how it flexes. */
+.threed-toolband-tools {
+  /* BASIS 0: the band is a flex row holding the pinned undo/redo pair, this slot and the file group; at basis 0 all
+     three share one line and the ribbon cuts its own tail into the menu inside the width that is left. */
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--header-h, 32px);
+}
+.threed-toolband-tools .cagi-ribbon {
+  height: 100%;
+}
+/* The divider between groups is drawn here, not by the dense tone's border: under `.threed-root` `--line` is unset,
+   so it is `--line-strong`, and it stops 10% short of the row's top and bottom (owner, 2026-10-29). */
+.threed-toolband-tools .cagi-ribbon .cagi-ribbon-group {
+  position: relative;
+  border-inline-start: 0;
+}
+.threed-toolband-tools .cagi-ribbon .cagi-ribbon-group + .cagi-ribbon-group::before,
+.threed-toolband-files .cagi-ribbon .cagi-ribbon-group::before {
+  content: "";
+  position: absolute;
+  inset-block: 10%;
+  inset-inline-start: 0;
+  width: 1px;
+  background: var(--line-strong);
+  pointer-events: none;
+}
+/* A tool's options (a sketch tool's, a volume's, Sculpt's brush, Paint's tool) take a line of their own under the ribbon: on its line the bar
+   took the width the tools had, and the ribbon put every sketch tool behind its ⋯. The row grows by that line only while
+   such a bar is shown; otherwise it stays one row at the header's height. */
+.cagi-toolrow:has(.threed-tool-options) {
+  height: auto;
+  min-height: var(--header-h, 32px);
+}
+.cagi-toolrow-tools:has(> .threed-tool-options) {
+  flex-wrap: wrap;
+  height: auto;
+}
+.cagi-toolrow-tools > .threed-tool-options {
+  flex: 1 0 100%;
+  order: 1;
+  border-top: 1px solid var(--line-strong);
+}
+/* The tools' ribbon keeps room for a tile and its ⋯ however narrow the row: on a phone (390 px) the file group took the
+   whole row, the ribbon had no width and its ⋯ was gone with it, so no sketch tool could be reached. */
+.threed-toolband-tools:not(.threed-toolband-files) {
+  min-width: 64px;
+}
+/* Import / Export — the file group, pinned to the RIGHT end of the tool row. It is the same `Ribbon` as the tools
+   (so its tiles ARE the ribbon's tiles), as wide as its tiles where there is room; where there is not (a phone, a
+   narrow split) it shrinks and puts its tail behind a ⋯ of its own, as the tools' ribbon does. */
+.threed-toolband-files {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+.threed-toolband-files .cagi-ribbon {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+}
+/* The canvas column inside the FocusFrame main slot: the 3D viewport fills, a thin status
+   strip sits below it. */
+.threed-canvas-col {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  flex-direction: column;
+  min-height: 0;
+}
+.threed-canvas-col .viewport-host {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Left rail + docked right panel hosts — fill their FocusFrame container and column-lay
+   the ported tabbed panels. */
+.threed-side-host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.threed-side-host > * {
+  min-height: 0;
+}
+/* The right panel is rendered OUTSIDE `.threed-root` (in the app RightDock) but re-scoped
+   with `.threed-root.threed-host` so its styles resolve; ensure it fills the dock height. */
+.threed-side-host-right {
+  flex: 1;
+}
+
+/* Tabbed side panels */
+.threed-root .tab-bar {
+  display: flex;
+  gap: 2px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  flex-shrink: 0;
+  padding: 6px 8px 0;
+}
+.threed-root .tab-bar.wrap {
+  flex-wrap: wrap;
+}
+.threed-root .tab {
+  background: transparent;
+  border: none;
+  border-radius: var(--r-pill, 999px);
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.threed-root .tab:hover {
+  color: var(--text);
+  background: var(--bg-2);
+}
+.threed-root .tab.active {
+  color: var(--btn-primary-fg, var(--accent-on, #fff));
+  background: var(--accent);
+}
+.threed-root .tab-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.threed-root .section {
+  border-bottom: 1px solid var(--line);
+}
+.threed-root .section-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  padding: 10px 14px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+/* Collapsible sections (the RHS accordion): the title is a full-width toggle button. The caret turns with the open
+   state at once, with no animation (owner, 2026-11-21: "should snap instantly"); collapsing removes the bottom border
+   so a run of collapsed headers reads as a tidy list. `.section-actions` holds header controls whose clicks don't
+   toggle. */
+.threed-root button.section-title {
+  width: 100%;
+  gap: 8px;
+  background: none;
+  border-inline-start: 0;
+  border-inline-end: 0;
+  border-top: 0;
+  cursor: pointer;
+  text-align: start;
+  font: inherit;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 0;
+}
+.threed-root button.section-title:hover {
+  color: var(--text);
+  background: transparent;
+}
+.threed-root .section-caret {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-inline-end: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-inline-end: 2px;
+  opacity: 0.7;
+}
+.threed-root .section-collapsed > button.section-title {
+  border-bottom-color: transparent;
+}
+.threed-root .section-collapsed .section-caret {
+  transform: rotate(-45deg);
+}
+.threed-root .section-title-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threed-root .section-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.threed-root .section-body {
+  /* No horizontal padding so list rows (.tree-item) run wall-to-wall — their selection/hover band
+     kisses both edges. Form rows inside re-add their own inset (below). */
+  padding: 6px 0 12px;
+}
+.threed-root .section-body > label.field,
+.threed-root .section-body > .field,
+.threed-root .section-body > .hintline,
+.threed-root .section-body > .row {
+  padding-inline-start: 12px;
+  padding-inline-end: 12px;
+}
+/* The engineering panels (Engineering data, the declared checks, Fasteners, Drawing): rows inset as a whole, plain
+   bordered fields, the sheet's preview on paper white. */
+.threed-root .section-body > .threed-eng,
+.threed-root .section-body.threed-eng {
+  padding-inline-start: 12px;
+  padding-inline-end: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.threed-root .threed-eng input:not([type="checkbox"]):not([type="radio"]),
+.threed-root .threed-eng select {
+  height: 24px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text);
+  font-size: 11.5px;
+}
+.threed-root .threed-eng .threed-eng-group {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 6px;
+}
+.threed-root .threed-eng .drawing-sheet-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.threed-root .threed-eng .threed-eng-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+/* A nested query (not, ofFace, a branch of any): its own tests, one level down, under the test that holds it. */
+.threed-root .threed-eng .threed-eng-nested {
+  margin-inline-start: 6px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--line);
+}
+/* A code part's declared feature (PropertiesPanel DeclaredFeature) and a feature's inspector: their rows sit one level
+   down, inset as a whole. */
+.threed-root .section-body > [data-inspector],
+.threed-root .section-body > .threed-declared-part {
+  padding-inline-start: 12px;
+  padding-inline-end: 12px;
+}
+
+/* Feature tree */
+.threed-root .tree-group-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  padding: 10px 14px 5px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.threed-root .tree-group-label:first-child {
+  border-top: none;
+}
+.threed-root .tree-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* ComputaCo inset rounded-rect row matching the Workbench left sidebar. */
+  min-height: 30px;
+  padding: 5px 10px;
+  margin: 1px 6px;
+  cursor: pointer;
+  border-radius: var(--radius-control, 8px);
+  font-size: 12.5px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.threed-root .tree-item:hover {
+  background: var(--bg-2);
+}
+.threed-root .tree-item.selected {
+  background: var(--accent-soft, var(--bg-3));
+  color: var(--accent);
+}
+.threed-root .tree-item.suppressed {
+  opacity: 0.45;
+  font-style: italic;
+}
+.threed-root .tree-item.errored {
+  color: var(--bad);
+}
+.threed-root .tree-item .icon {
+  color: var(--text-dim);
+  display: flex;
+}
+.threed-root .tree-item .name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threed-root .tree-item .actions {
+  display: none;
+  gap: 2px;
+}
+.threed-root .tree-item:hover .actions {
+  display: flex;
+}
+.threed-root .tree-item .actions button {
+  padding: 3px 5px;
+  font-size: 10px;
+}
+.threed-root .tree-item .actions button:hover:not(:disabled) {
+  background: transparent;
+}
+
+/* Forms */
+.threed-root label.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+/* A FIELD IS NAKED (owner, 2026-11-21: "naked with only a bottom line which gets bolder on hover and esp on focus"):
+   no box, no fill, no rounded corners, and no inner padding at the sides or the top, because no edge is drawn
+   there. The one line under the value is the field: the hairline at rest, stronger under the pointer, the accent
+   and twice as thick with the caret in it. The shell's inputs are the same (workbench style.css § inputs). */
+.threed-root label.field input,
+.threed-root label.field select {
+  color: var(--text);
+  width: 120px;
+  font-size: 12px;
+}
+.threed-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.threed-root select {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong, var(--line));
+  border-radius: 0;
+  padding: 0 0 1px;
+  box-shadow: none;
+}
+.threed-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):hover,
+.threed-root select:hover {
+  border-bottom-color: var(--text-dim);
+}
+.threed-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):focus,
+.threed-root select:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+/* A colour field is its swatch, edge to edge: the system picker's inner padding hid the colour behind a frame. */
+.threed-root input[type="color"] {
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.threed-root input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--accent);
+}
+.threed-root input[type="range"] {
+  accent-color: var(--accent);
+}
+.threed-root .row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.threed-root .hintline {
+  color: var(--text-dim);
+  font-size: 11px;
+  padding: 4px 0;
+}
+
+/* Status bar */
+.threed-root .statusbar {
+  height: 28px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 14px;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
+.threed-root .statusbar .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-inline-end: 6px;
+}
+.threed-root .dot.ready {
+  background: var(--good);
+}
+.threed-root .dot.loading {
+  background: var(--warn);
+}
+.threed-root .dot.error {
+  background: var(--bad);
+}
+
+/* Sketch editor overlay */
+.threed-root .sketch-editor {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+.threed-root .sketch-toolbar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  max-width: 94vw;
+  gap: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg, 26px);
+  padding: 6px;
+  z-index: 12;
+  box-shadow: var(--shadow-pop);
+}
+.threed-root .sketch-toolbar button {
+  padding: 5px 9px;
+  font-size: 11.5px;
+}
+.threed-root .sketch-status {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill, 999px);
+  padding: 6px 14px;
+  font-size: 12px;
+  z-index: 12;
+  box-shadow: var(--shadow-pop);
+}
+
+/* Kernel overlay */
+.threed-root .kernel-overlay {
+  position: absolute;
+  inset: 0;
+  /* Opaque — this is now only the mid-session kernel-fault cover; it must fully hide the (unusable)
+     editor beneath it, not blur-reveal it. Initial-load is covered by the host's single loader. */
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.threed-root .kernel-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.threed-root .kernel-card .logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-strong, var(--text));
+  letter-spacing: 0.02em;
+}
+.threed-root .kernel-card .stage {
+  color: var(--text);
+}
+.threed-root .kernel-card .hint {
+  color: var(--text-dim);
+  font-size: 12px;
+  max-width: 360px;
+}
+.threed-root .kernel-card .err {
+  color: var(--bad);
+  max-width: 420px;
+}
+.threed-root .spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: threed-spin 0.8s linear infinite;
+}
+@keyframes threed-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.threed-root .threed-spin {
+  animation: threed-spin 0.8s linear infinite;
+}
+
+/* Floating view controls (over the 3D viewport) */
+.threed-root .view-bar {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-start: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 70%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg, 26px);
+  padding: 5px;
+  z-index: 5;
+  box-shadow: var(--shadow-pop);
+}
+.threed-root .view-bar button {
+  padding: 5px 9px;
+  font-size: 11px;
+}
+.threed-root .view-bar select,
+.threed-root .view-bar input[type="range"] {
+  background: var(--input-bg, #fff);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: var(--r-sm, 12px);
+  font-size: 11px;
+}
+.threed-root .view-bar .sep {
+  width: 1px;
+  align-self: stretch;
+  background: var(--line);
+  margin: 0 3px;
+}
+/* Field-shading legend: the cold→hot (violet→red) temperature ramp. */
+.threed-root .view-bar .field-legend {
+  display: inline-block;
+  width: 54px;
+  height: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    to right,
+    hsl(270, 85%, 50%),
+    hsl(202, 85%, 50%),
+    hsl(135, 85%, 50%),
+    hsl(67, 85%, 50%),
+    hsl(0, 85%, 50%)
+  );
+}
+
+/* Numeric placement editor — floating overlay (bottom-right of the viewport),
+   the keyboard counterpart to the transform gizmo. Conformed from cad-x's sharp
+   brutalist panel to our flat monochrome surface (real radii, hairline ring). */
+.threed-root .placement-panel {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-end: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg, 26px);
+  box-shadow: var(--shadow-pop);
+  padding: 8px 10px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: var(--mono);
+}
+.threed-root .placement-title {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+.threed-root .placement-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.threed-root .placement-lbl {
+  width: 30px;
+  font-size: 10px;
+  color: var(--text-dim);
+}
+.threed-root .placement-panel input {
+  width: 56px;
+  background: var(--input-bg, #fff);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: var(--r-sm, 12px);
+  font-size: 11px;
+  padding: 3px 6px;
+  font-family: var(--mono);
+}
+.threed-root .placement-panel button {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+/* ── Nav cube + view dropdown (top-right of the viewport) ─────────────────────────── */
+.threed-root .threed-navcube {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 14px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  user-select: none;
+}
+.threed-root .threed-navcube-stage {
+  width: 72px;
+  height: 72px;
+  cursor: grab;
+  touch-action: none;
+}
+.threed-root .threed-navcube-stage:active {
+  cursor: grabbing;
+}
+.threed-root .threed-navcube-cube {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.threed-root .threed-navcube-face {
+  position: absolute;
+  inset: 0;
+  width: 56px;
+  height: 56px;
+  border: 1px solid color-mix(in srgb, #000 14%, transparent);
+  border-radius: 4px;
+  backface-visibility: visible;
+}
+/* Light theme: a light-grey shaded cube (top brightest, sides mid, bottom darkest). */
+.threed-root .threed-navcube-face[data-shade="top"] {
+  background: #fbfbfc;
+}
+.threed-root .threed-navcube-face[data-shade="side"] {
+  background: #e7e7ea;
+}
+.threed-root .threed-navcube-face[data-shade="bottom"] {
+  background: #d2d2d7;
+}
+/* Hover comes AFTER the shade rules (equal specificity) so it wins. */
+.threed-root .threed-navcube-face:hover {
+  background: var(--accent-soft, var(--bg-3));
+  border-color: var(--accent);
+}
+
+/* Upright billboard labels (positioned + faded per-frame in JS). */
+.threed-root .threed-navcube-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.threed-root .threed-navcube-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  white-space: nowrap;
+  will-change: transform, opacity;
+  text-shadow:
+    0 0 2px var(--bg),
+    0 0 2px var(--bg),
+    0 0 3px var(--bg);
+}
+
+/* Dark mode: a dark graphite cube (still shaded top→bottom) with light labels, so it belongs to the
+   dark viewport rather than glaring white. */
+[data-theme="dark"] .threed-root .threed-navcube-face {
+  border-color: color-mix(in srgb, #fff 16%, transparent);
+}
+[data-theme="dark"] .threed-root .threed-navcube-face[data-shade="top"] {
+  background: #4b4b4e;
+}
+[data-theme="dark"] .threed-root .threed-navcube-face[data-shade="side"] {
+  background: #3a3a3d;
+}
+[data-theme="dark"] .threed-root .threed-navcube-face[data-shade="bottom"] {
+  background: #2b2b2e;
+}
+[data-theme="dark"] .threed-root .threed-navcube-face:hover {
+  background: var(--accent-soft, #4a4a4e);
+  border-color: var(--accent);
+}
+[data-theme="dark"] .threed-root .threed-navcube-label {
+  color: #ededec;
+  text-shadow:
+    0 0 2px #1c1c1a,
+    0 0 2px #1c1c1a,
+    0 0 3px #1c1c1a;
+}
+
+.threed-root .threed-navcube-menuwrap {
+  position: relative;
+}
+/* Naked: just the word + chevron, no pill/outline/shadow. */
+.threed-root .threed-navcube-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  font-size: 11px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text-dim);
+}
+.threed-root .threed-navcube-trigger:hover {
+  color: var(--text);
+}
+.threed-root .threed-navcube-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+.threed-root .threed-view-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 41;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  /* No horizontal padding so a row's hover band runs flush to both edges of the dropdown. */
+  padding: 6px 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 12px);
+  box-shadow: var(--shadow-pop);
+  max-height: min(80vh, 720px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* The plate under a row: `--bg-2` is within a shade of the menu's own `--bg` in the dark theme, so no row seemed to
+     answer the pointer. The text's colour (`currentColor`: `--text` refers to itself under `.threed-root`). */
+  --threed-menu-hover: color-mix(in srgb, currentColor 10%, transparent);
+}
+/* THE VIEW MENU'S ROWS (owner, 2026-11-21: "more vert spacing", "no anim, just snap highlight", every entry
+   homogeneous). Every entry, a view, an action, a toggle, a choice or a slider, is one row: 30px, 12px text in the
+   text colour, flush to both edges, the same plate under the pointer, shown at once. A toggle that is on carries a
+   check at its end; nothing is an icon alone. */
+.threed-root .threed-view-menu > button,
+.threed-root .threed-view-menu .threed-view-row,
+.threed-root .threed-view-menu-named {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 30px;
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: start;
+  transition: none;
+}
+.threed-root .threed-view-menu > button:hover:not(:disabled),
+.threed-root .threed-view-menu .threed-view-row:hover:not(:disabled),
+.threed-root .threed-view-menu-named:hover {
+  background: var(--threed-menu-hover);
+  color: var(--text);
+}
+.threed-root .threed-view-menu .threed-view-row:disabled {
+  opacity: 0.4;
+}
+/* The shell draws a pressed control's underline (`html button[aria-pressed=true]`); a row says "on" by its check. */
+.threed-root .threed-view-menu .threed-view-row[aria-pressed="true"],
+.threed-root .threed-view-menu .threed-view-row.active {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+}
+.threed-root .threed-view-menu .threed-view-row[aria-pressed="true"]:hover {
+  background: var(--threed-menu-hover);
+}
+.threed-root .threed-view-menu .threed-view-row > svg {
+  flex: none;
+  color: var(--text-dim);
+}
+.threed-root .threed-view-menu .threed-view-row-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threed-root .threed-view-menu .threed-view-row > svg.threed-view-row-check {
+  color: var(--accent);
+}
+.threed-root .threed-view-menu .threed-view-row > select {
+  flex: 0 1 auto;
+  min-width: 0;
+  width: auto;
+  max-width: 55%;
+  height: 22px;
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--text-dim);
+  font-size: 12px;
+  text-align: end;
+}
+.threed-root .threed-view-menu .threed-view-row > input[type="range"] {
+  flex: 0 1 96px;
+  width: 96px;
+  margin: 0;
+}
+.threed-root .threed-view-menu-sep {
+  height: 1px;
+  margin: 6px 0;
+  background: var(--line);
+}
+.threed-root .threed-view-menu-named {
+  padding: 0;
+}
+.threed-root .threed-view-menu-named > button {
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 12px;
+  transition: none;
+}
+.threed-root .threed-view-menu-named > button:first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+  color: var(--text);
+}
+.threed-root .threed-view-menu-named > button:hover:not(:disabled) {
+  background: transparent;
+}
+.threed-root .threed-view-menu-named > button.danger {
+  display: inline-grid;
+  place-items: center;
+  padding: 0 12px;
+  color: var(--text-dim);
+}
+/* The display rows (ViewBar.tsx) inside the menu: a plain column. */
+.threed-root .threed-view-menu-display .view-bar {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: none;
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  z-index: auto;
+}
+.threed-root .threed-view-menu-display .view-bar .sep {
+  width: auto;
+  height: 1px;
+  margin: 6px 0;
+  background: var(--line);
+}
+
+.threed-root .badge {
+  font-size: 9.5px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--bg-2);
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+/* Scene / Selected tab action buttons (Create drawing · Export) — open the unified ExportModal. */
+.threed-root .threed-export-actions {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+.threed-root .threed-export-actions button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  border-radius: var(--r-sm, 10px);
+  background: var(--bg-2);
+  color: var(--text);
+}
+.threed-root .threed-export-actions button:hover:not(:disabled) {
+  background: var(--accent-soft, var(--bg-3));
+  color: var(--accent);
+}
+.threed-root .threed-export-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.threed-root .badge.good {
+  background: var(--good-soft, var(--bg-2));
+  color: var(--good);
+}
+.threed-root .badge.bad {
+  background: var(--bad-soft, var(--bg-2));
+  color: var(--bad);
+}
+.threed-root .badge.warn {
+  background: var(--warn-soft, var(--bg-2));
+  color: var(--warn);
+}
+
+.threed-root .scroll {
+  overflow-y: auto;
+  flex: 1;
+}
+/* The feature tree's rows run wall to wall (owner, 2026-11-21: "the item bg should stretch from edge to edge"): a
+   scroll bar takes its width out of the box beside the rows, so the tree draws none. It scrolls by wheel, touch
+   and keys as before. */
+.threed-root .threed-tree-scroll {
+  scrollbar-width: none;
+}
+.threed-root .threed-tree-scroll::-webkit-scrollbar {
+  display: none;
+}
+.threed-root .scroll::-webkit-scrollbar {
+  width: 9px;
+}
+.threed-root .scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong, var(--line));
+  border-radius: 5px;
+}
+
+/* ── Editor chrome added by the port (exit button, menubar segment) ───────────── */
+.threed-root .threed-spacer {
+  flex: 1;
+}
+.threed-root .threed-docname {
+  color: var(--text-dim);
+  font-size: 12px;
+  max-width: 30ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threed-root .threed-iconbtn {
+  padding: 7px;
+  border-radius: var(--r-sm, 12px);
+}
+.threed-root .threed-exit {
+  color: var(--text);
+}
+.threed-root .threed-exit:hover:not(:disabled) {
+  background: var(--bad-soft, var(--bg-2));
+  color: var(--bad);
+}
+.threed-root .threed-saved {
+  color: var(--good);
+}
+
+/* ── Assembly + Sculpt modes — dedicated three.js surfaces with a docked tool panel.
+   Each fills the canvas column (.threed-canvas-col, absolute inset:0) with a flex row:
+   [ canvas | fixed-width panel ]. The panel reuses the ported .section/.tree-item styles. */
+.threed-assembly {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  background: var(--bg);
+}
+.threed-assembly-canvas {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.threed-assembly-panel {
+  width: 280px;
+  flex-shrink: 0;
+  border-inline-start: 1px solid var(--line);
+  background: var(--bg);
+  overflow-y: auto;
+}
+.threed-mate-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.threed-mate-form select,
+.threed-mate-form input {
+  font-size: 11px;
+  padding: 2px 4px;
+}
+/* Part picker (a light overlay sheet over the canvas). */
+.threed-picker-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 40;
+}
+.threed-picker {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  width: 320px;
+  max-height: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.threed-picker-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+.threed-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+.threed-picker-item {
+  text-align: start;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.threed-picker-item:hover {
+  background: var(--bg-2);
+}
+.threed-picker-cancel {
+  align-self: flex-end;
+  font-size: 12px;
+}
+
+/* Dynamics authoring (Simulate domain). */
+.threed-root .threed-dyn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 2px;
+  font-size: 12px;
+  color: var(--text);
+}
+.threed-root .threed-dyn-row select,
+.threed-root .threed-dyn-solver {
+  font-size: 11px;
+  padding: 2px 4px;
+  border-radius: var(--r-sm, 8px);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--text);
+}
+.threed-root .threed-dyn-body {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.threed-root .threed-dyn-body .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threed-root .threed-dyn-fixed {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+/* Master "Live" toggle — a touch more prominent than the family rows. */
+.threed-root .threed-dyn-live {
+  font-weight: 600;
+  color: var(--text);
+}
+/* Per-type dynamics block — first-class, always visible. A small section header + a stack of labeled
+   checkbox rows, each with a plain-language helper line. */
+.threed-root .threed-dyn-simhead {
+  margin: 8px 0 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+/* A plant of the live world (ui/ui/dynamics/OperationsPanel.tsx): its stations' states as colours, its timeline. */
+.threed-root .threed-dyn-ops { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.threed-root .threed-dyn-basis { margin-left: 6px; font: 600 9px var(--font-sans, sans-serif); letter-spacing: .03em; text-transform: uppercase; opacity: .6; }
+.threed-root .threed-dyn-ops-station { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; font-size: 11px; }
+.threed-root .threed-dyn-ops-dot { width: 8px; height: 8px; border-radius: 50%; }
+.threed-root .threed-dyn-ops-n { font: 10px var(--font-mono, monospace); opacity: .7; }
+.threed-root .threed-dyn-late { color: #d9822b; }
+.threed-root .threed-dyn-ops-play { display: flex; flex-direction: column; gap: 2px; font-size: 11px; }
+.threed-root .threed-dyn-ops-events { margin: 0; padding: 0; list-style: none; max-height: 140px; overflow: auto; font: 10px var(--font-mono, monospace); opacity: .8; }
+.threed-root .threed-dyn-simgrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.threed-root .threed-dyn-simrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 4px;
+  border-radius: var(--r-sm, 8px);
+  cursor: pointer;
+}
+.threed-root .threed-dyn-simrow:hover {
+  background: var(--bg-2);
+}
+.threed-root .threed-dyn-simrow > input {
+  margin-top: 1px;
+  flex: none;
+}
+.threed-root .threed-dyn-simlabel {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.threed-root .threed-dyn-simlabel .name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.2;
+}
+.threed-root .threed-dyn-simlabel .hint {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  line-height: 1.25;
+}
+/* Per-family activation sliders — the 4-stop "when each runs" control (off / anim / sim / always). */
+.threed-root .threed-dyn-actlist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.threed-root .threed-dyn-actrow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 4px 3px;
+  border-radius: var(--r-sm, 8px);
+}
+.threed-root .threed-dyn-actrow:hover {
+  background: var(--bg-2);
+}
+.threed-root .threed-dyn-actlabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.threed-root .threed-dyn-actlabel .name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+.threed-root .threed-dyn-actlabel .lvl {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.threed-root .threed-dyn-actlabel .lvl.off {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+.threed-root .threed-dyn-actslider {
+  width: 100%;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.threed-root .threed-dyn-actticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  padding: 0 1px;
+}
+.threed-root .threed-dyn-actticks .on {
+  color: var(--accent);
+  font-weight: 600;
+}
+/* One-click "Turn on physics" primary action — the consumer default, visually dominant. */
+.threed-root .threed-dyn-primary {
+  display: block;
+  width: 100%;
+  margin: 2px 0 2px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: var(--r-md, 12px);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast, #fff);
+  cursor: pointer;
+  transition:
+    filter 0.12s ease,
+    background 0.12s ease;
+}
+.threed-root .threed-dyn-primary:hover {
+  filter: brightness(1.06);
+}
+/* When physics is already on, the button reads as a subdued "stop" affordance, not the loud CTA. */
+.threed-root .threed-dyn-primary[aria-pressed="true"] {
+  background: var(--bg-2);
+  color: var(--text);
+  border-color: var(--line);
+}
+/* Keep the session's physics switch in the file: a quiet secondary action under the switch. */
+.threed-root .threed-dyn-save {
+  display: block;
+  width: 100%;
+  margin: 4px 0 2px;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: var(--r-md, 12px);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--text);
+  cursor: pointer;
+}
+/* Collapsible advanced solver list — keeps the panel simple by default. */
+.threed-root .threed-dyn-advanced {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+.threed-root .threed-dyn-advanced > summary {
+  cursor: pointer;
+  list-style: revert;
+  padding: 5px 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  user-select: none;
+}
+.threed-root .threed-dyn-advanced > summary:hover {
+  color: var(--text);
+}
+/* Source add-button row — wraps the emitter chips. */
+.threed-root .threed-dyn-addrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 2px 0 6px;
+}
+.threed-root .threed-dyn-addbtn {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.threed-root .threed-dyn-addbtn:hover {
+  border-color: var(--accent);
+  color: var(--text-strong, var(--text));
+}
+/* One authored source row: enable · name · rate · radius · remove. */
+.threed-root .threed-dyn-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.threed-root .threed-dyn-source .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threed-root .threed-dyn-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--text-dim);
+}
+.threed-root .threed-dyn-num input {
+  width: 48px;
+  font-size: 11px;
+  padding: 2px 4px;
+  border-radius: var(--r-sm, 8px);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--text);
+}
+/* Constraints sub-blocks (placement / mates) inside the Dynamics panel. */
+.threed-root .threed-dyn-sub {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.threed-root .threed-dyn-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+/* Dynamics op-graph nodes in the feature tree — a stacked label + channels line. */
+.threed-root .tree-dyn-node {
+  align-items: flex-start;
+}
+.threed-root .tree-dyn-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.threed-root .tree-dyn-channels {
+  font-size: 9.5px;
+  color: var(--text-dim);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threed-root .pl-hint {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+/* Per-body material selector in the Bodies list (Parts tab). */
+.threed-root .body-material {
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--text);
+  max-width: 88px;
+}
+
+/* ---- parametric optimize panel ---- */
+.threed-root .opt-panel .opt-sub {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-dim);
+  margin: 10px 0 5px;
+}
+.threed-root .opt-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm, 10px);
+  background: var(--bg-2);
+  margin-bottom: 5px;
+}
+.threed-root .opt-row select,
+.threed-root .opt-row input {
+  font-size: 11px;
+  padding: 3px 5px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  min-width: 0;
+}
+.threed-root .opt-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.threed-root .opt-line select,
+.threed-root .opt-line input {
+  flex: 1;
+}
+.threed-root .opt-line input[type="number"] {
+  flex: none;
+  width: 70px;
+}
+.threed-root .opt-expr {
+  width: 100%;
+  font-family: var(--mono);
+}
+.threed-root .opt-add {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px dashed var(--line);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  width: 100%;
+}
+.threed-root .opt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.threed-root .opt-auto {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.threed-root .opt-run {
+  flex: 1;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--bg, #fff);
+  cursor: pointer;
+}
+.threed-root .opt-run:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.threed-root .opt-result {
+  margin-top: 10px;
+}
+.threed-root .opt-res-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  padding: 2px 0;
+}
+.threed-root .opt-res-label {
+  color: var(--text);
+}
+.threed-root .opt-res-val {
+  margin-inline-start: auto;
+  font-family: var(--mono);
+  color: var(--text-dim);
+}
+
+/* Non-blocking rebuild indicator — a quiet badge shown while coalesced kernel rebuilds settle
+   (store scheduleRebuild). Pointer-transparent so it never blocks orbit/pick. */
+.threed-root .threed-rebuild-badge {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dim);
+  background: color-mix(in srgb, var(--panel) 82%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  z-index: 20;
+  animation: threed-rebuild-fade 120ms ease-out;
+}
+.threed-root .threed-rebuild-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent, currentColor);
+  animation: threed-rebuild-pulse 900ms ease-in-out infinite;
+}
+@keyframes threed-rebuild-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes threed-rebuild-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .threed-mode-banner {
+    top: 8px;
+    gap: 6px;
+    max-width: calc(100% - 16px);
+    padding: 4px 4px 4px 10px;
+  }
+  .threed-mode-banner-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .threed-mode-banner-x,
+  .threed-mode-banner-ok {
+    width: 44px;
+    height: 44px;
+  }
+  .threed-root .threed-navcube {
+    top: 8px;
+    inset-inline-end: 8px;
+  }
+  .threed-root .threed-navcube-trigger {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+/* ===========================================================================
+ * STAINED GLASS — a panel hosted in one of the shell's frosted docks must not
+ * repaint it opaque.
+ *
+ * `.threed-root` sets `background: var(--bg)`, and `--bg` is remapped to
+ * `var(--panel)` at the top of this file — a solid fill. That is right for the
+ * standalone editor (which owns the whole surface) and wrong the moment the same
+ * class is re-applied as a WRAPPER inside the LHS sidebar or the RHS dock, which
+ * already wear `.cagi-glass`: the Tree, Library, Object and Studio tabs each
+ * painted a white wall over the shell's background layer, so the 3D scene that is
+ * supposed to show through the panes was hidden behind them.
+ *
+ * `.threed-side-host` is exactly the marker for "this is a dock host, not the
+ * editor surface", so the fill is dropped there (two classes → it outranks the
+ * one-class `.threed-root` rule). Inner strata keep a plane, but a translucent
+ * one: `--glass-raise` (tokens.css) is the pane-safe stand-in for `--panel-2`.
+ * ======================================================================== */
+.threed-root.threed-side-host,
+.threed-side-host-right {
+  background: transparent;
+}
+.threed-side-host .tab-bar,
+.threed-side-host-right .tab-bar {
+  background: var(--glass-raise);
+}
+
+/* Pin prompt — the mode banner plus the two choices a pin needs before the click: what kind of b-rep
+   entity the next click means, and which point of its flattened silhouette to take. Wider than the
+   plain banner because both live inline; the anchor grid is deliberately spatial (v up, u right) so
+   "bottom-left" is read off the picture rather than off a word. */
+.threed-mode-banner.threed-pin-prompt {
+  max-width: min(96%, 720px);
+  gap: 10px;
+}
+.threed-root .threed-pin-kinds {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill, 999px);
+}
+.threed-root .threed-pin-kinds button {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: none;
+  border-radius: var(--r-pill, 999px);
+  white-space: nowrap;
+}
+.threed-root .threed-pin-kinds button:hover {
+  color: var(--text);
+}
+.threed-root .threed-pin-kinds button.active {
+  color: var(--bg-0);
+  background: var(--text);
+}
+.threed-root .threed-pin-anchors {
+  display: grid;
+  grid-template-columns: repeat(3, 14px);
+  grid-template-rows: repeat(3, 14px);
+  gap: 2px;
+  flex-shrink: 0;
+}
+.threed-root .threed-pin-anchors button {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.threed-root .threed-pin-anchors button:hover:not(:disabled) {
+  border-color: var(--text-dim);
+}
+.threed-root .threed-pin-anchors button:disabled {
+  opacity: 0.35;
+}
+.threed-root .threed-pin-anchors button.active {
+  background: var(--text);
+  border-color: var(--text);
+}
+.threed-root .threed-pin-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+.threed-root .threed-pin-anchors button.active .threed-pin-dot {
+  background: var(--bg-0);
+}
+.threed-root .threed-pin-anchor-name {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* A pinned sketch point in the properties panel — the model reference it follows, and the release. */
+.threed-root .threed-pin-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.threed-root .threed-pin-row strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* DERIVED overlays — the reader's half of routing crosshairs and simulation heatmaps.
+   A separate block from the authored `.threed-annotation-*` rows for the same reason the viewport
+   draws them into a separate group: an authored annotation is in the document and a derived one
+   provably cannot be, so one style for both would be the one place they read alike. */
+.threed-root .derived-overlay-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.threed-root .derived-overlay-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 6px 8px;
+  border-radius: 0;
+  background: var(--panel-2, rgba(255, 255, 255, 0.03));
+  border-inline-start: 3px solid var(--text-dim);
+}
+.threed-root .derived-overlay-row.trust-degraded {
+  border-inline-start-color: var(--warn, #f2c14e);
+}
+.threed-root .derived-overlay-row.trust-unreliable,
+.threed-root .derived-overlay-row.is-stale {
+  border-inline-start-color: var(--bad, #ff6b5e);
+}
+.threed-root .derived-overlay-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.threed-root .derived-overlay-badge {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.threed-root .derived-overlay-badge.badge-degraded {
+  color: var(--warn, #f2c14e);
+}
+.threed-root .derived-overlay-badge.badge-unreliable,
+.threed-root .derived-overlay-badge.badge-stale {
+  color: var(--bad, #ff6b5e);
+}
+.threed-root .derived-overlay-detail {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+.threed-root .derived-overlay-note {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ── 2D SKETCH VIEW (SketchView2D.tsx) ────────────────────────────────────────────────────────────
+   A second VIEW of the sketch, drawn by graphics' Scene2D through the Canvas2D backend. On a wide stage
+   it takes the right half beside the 3D panes; on a phone it covers the stage (the mode banner, z 20,
+   stays above it so "Done" is always reachable). The stage colour is the 3D stage's, so the sketch colours read the same. */
+.threed-root .threed-sketch2d {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--threed-stage);
+  border-inline-start: 1px solid var(--line);
+}
+/* On the promoted shell stage the canvas bleeds under the docked nav (md+) and right dock (lg+); the 2D
+   view must take half of the VISIBLE column, not half of the bleed — `left: 50%; right: 0` put its right
+   half under the dock, so a drawing framed to the pane's centre was half hidden (the rectangle of a
+   rect-and-circle sketch vanished entirely in a headless browser at 1440px). The gutters are the shell's
+   (`--cagi-stage-gutter-l/r`, tokens.css), scoped and gated exactly as `.cagi-stage-inset` is, so this
+   is a no-op off the stage and on a phone. */
+@media (min-width: 768px) {
+  .cagi-stage-layer .threed-root .threed-sketch2d {
+    --threed-sk2d-gl: var(--cagi-stage-gutter-l, 0px);
+  }
+  .threed-root .threed-sketch2d {
+    inset-inline-start: calc(
+      var(--threed-sk2d-gl, 0px) +
+        (100% - var(--threed-sk2d-gl, 0px) - var(--threed-sk2d-gr, 0px)) / 2
+    );
+    inset-inline-end: var(--threed-sk2d-gr, 0px);
+  }
+}
+@media (min-width: 1024px) {
+  .cagi-stage-layer .threed-root .threed-sketch2d {
+    --threed-sk2d-gr: var(--cagi-stage-gutter-r, 0px);
+  }
+}
+.threed-root .threed-sketch2d-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-inline: 12px 4px;
+  min-height: 44px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.threed-root .threed-sketch2d-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.threed-root .threed-sketch2d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.threed-root .threed-sketch2d-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* Backdrop picker (BackdropPanel.tsx): a regular grid of pictures of each scene box; the chosen one is ringed.
+   `> button.` outweighs the editor's button default (an inline-flex row with wide padding). --line-strong, not --line: the
+   .threed-root remap leaves --line unset. */
+.threed-backdrop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 2px 6px 6px;
+}
+.threed-backdrop-grid > button.threed-backdrop-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  min-width: 0;
+  padding: 3px;
+  border-radius: var(--r-sm, 6px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+}
+.threed-backdrop-grid > button.threed-backdrop-tile:hover:not(:disabled) {
+  background: var(--panel-2);
+}
+.threed-backdrop-grid > button.threed-backdrop-tile.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft, var(--panel-2));
+  color: var(--text-strong);
+}
+.threed-backdrop-grid > button.threed-backdrop-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.threed-backdrop-pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border-radius: calc(var(--r-sm, 6px) - 2px);
+  border: 1px solid var(--line-strong);
+  background: var(--panel-3, var(--panel-2));
+}
+.threed-backdrop-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* "None" is the theme's own stage, so its tile is drawn with the stage's colour in either theme. */
+.threed-backdrop-pic.is-none {
+  background: var(--threed-stage, color-mix(in oklab, var(--panel-2) 94%, var(--text-soft)));
+}
+.threed-backdrop-pic.is-loading {
+  background: linear-gradient(100deg, var(--panel-2) 30%, var(--panel-3, var(--panel)) 50%, var(--panel-2) 70%) 0 0 / 300% 100%;
+  animation: threed-backdrop-shimmer 1.2s linear infinite;
+}
+@keyframes threed-backdrop-shimmer {
+  to {
+    background-position: -300% 0;
+  }
+}
+.threed-backdrop-label {
+  font-size: 10px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* THE INSPECTOR'S ROWS (RightPanel `.threed-inspector`, the right dock; owner 2026-10-28, docs/regions.md § property
+   rows). One inset for every section's content: the section title's 14px. A list row (.tree-item) still runs wall
+   to wall: it takes the inset back and pads its own text by it. A property row is a grid: the label column, then a
+   value column of fixed share, so every input in a section has the same width and the same right edge. A number's
+   alignment and its stepper are the right dock's (workbench style.css § the right dock's numbers). */
+.threed-root .threed-inspector .section-body,
+.threed-root .threed-inspector .section-body.threed-eng {
+  padding: 6px var(--rdock-inset, 14px) 12px;
+}
+.threed-root .threed-inspector .section-body > label.field,
+.threed-root .threed-inspector .section-body > .field,
+.threed-root .threed-inspector .section-body > .hintline,
+.threed-root .threed-inspector .section-body > .row,
+.threed-root .threed-inspector .section-body > .threed-eng,
+.threed-root .threed-inspector .section-body > [data-inspector],
+.threed-root .threed-inspector .section-body > .threed-declared-part {
+  padding-inline-start: 0;
+  padding-inline-end: 0;
+}
+.threed-root .threed-inspector .section-body .tree-item {
+  margin-inline: -4px;
+}
+/* PARAMETERS (the kit's ParametersPanel in a section, `.threed-params`): a row is a property row of the grid below. */
+.threed-root .threed-inspector .threed-params label {
+  grid-template-columns: var(--rdock-cols, minmax(0, 1fr) minmax(0, 48%));
+  gap: 8px;
+  min-height: 28px;
+}
+.threed-root .threed-inspector .threed-params label > span {
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+.threed-root .threed-inspector .threed-params label > input {
+  height: 24px;
+  box-sizing: border-box;
+  font-size: 11.5px;
+}
+.threed-root .threed-inspector .section-body > .threed-backdrop-grid {
+  margin-inline: -6px;
+}
+.threed-root .threed-inspector label.field,
+.threed-root .threed-inspector div.field,
+.threed-root .threed-inspector .check-add > label {
+  display: grid;
+  grid-template-columns: var(--rdock-cols, minmax(0, 1fr) minmax(0, 48%));
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding-block: 2px;
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+.threed-root .threed-inspector label.field > span:first-child,
+.threed-root .threed-inspector div.field > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threed-root .threed-inspector label.field input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+.threed-root .threed-inspector label.field select,
+.threed-root .threed-inspector div.field input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+.threed-root .threed-inspector div.field select,
+.threed-root .threed-inspector .check-add > label > input,
+.threed-root .threed-inspector .check-add > label > select {
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  box-sizing: border-box;
+  font-size: 11.5px;
+}
+/* The inspector's fields are naked (the rule above `.threed-root label.field input`); here only their colours. The
+   kit's own inputs come in with a box (`border rounded-sm px-1.5`), so the line, the corners and the inset are
+   restated at this weight. `--line-strong`: the `.threed-root` remap leaves `--line` unset. */
+.threed-root .threed-inspector select,
+.threed-root .threed-inspector input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]) {
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding-inline: 0;
+  background: transparent;
+  color: var(--text);
+}
+.threed-root .threed-inspector select:hover,
+.threed-root .threed-inspector input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):hover {
+  border-bottom-color: var(--text-dim);
+}
+.threed-root .threed-inspector select:focus,
+.threed-root .threed-inspector input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):focus {
+  border-bottom-color: var(--accent);
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+.threed-root .threed-inspector label.field > input[type="checkbox"],
+.threed-root .threed-inspector label.field > input[type="color"] {
+  justify-self: end;
+}
+.threed-root .threed-inspector input[inputmode="decimal"] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+/* A vector (x y z): three equal cells in the value column. */
+.threed-root .threed-inspector div.field > .row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0;
+}
+.threed-root .threed-inspector div.field > .row > label {
+  min-width: 0;
+}
+/* The engineering forms (the declared checks, a tolerance check): a check's head, then its rows; an add action ends
+   on the value column's right edge. */
+.threed-root .threed-inspector .check-add,
+.threed-root .threed-inspector .declared-check {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.threed-root .threed-inspector .threed-eng-row {
+  flex-wrap: nowrap;
+}
+.threed-root .threed-inspector .threed-eng-row > select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.threed-root .threed-inspector .threed-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 28px;
+}
+.threed-root .threed-inspector .declared-check-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+}
+.threed-root .threed-inspector .declared-check-head > :last-child {
+  margin-inline-start: auto;
+}
+/* A section's head: the toggle and, beside it, the header's actions (Section.tsx). The head carries the rule under
+   it, so the toggle's own is off; a collapsed section's head has none. */
+.threed-root .section-head {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+/* The hover band is the whole head, wall to wall and square (owner, 2026-11-21): the toggle and its actions are one
+   row, so the band does not stop where the toggle ends. */
+.threed-root .section-head:has(> button.section-title:hover) {
+  background: var(--panel-2, rgba(127, 127, 127, 0.06));
+}
+.threed-root .section-collapsed > .section-head {
+  border-bottom-color: transparent;
+}
+.threed-root .section-head > button.section-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-bottom: 0;
+}
+.threed-root .section-head > .section-actions {
+  padding-inline-end: 8px;
+}
+.threed-root .section-head > .section-actions > button {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+}
+.threed-root .section-head > .section-actions > button:hover:not(:disabled) {
+  color: var(--text);
+}
+.threed-root .section-head > .section-actions > button:disabled {
+  opacity: 0.4;
+}
+
+/* The BOM tab (ui/BomPanel.tsx): its table is the kit's (appkit-ui/bom/BomTable.module.css); its sourcing routes on
+   the shell's globe below. */
+
+/* A cloth's fabric select keeps to the dock's width (a row's name can be long). */
+.threed-root .threed-dyn-cloth select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* A cloth's contact pressure: the ramp its coat is drawn in (Viewport.tsx pressureRamp), low to high. */
+.threed-root .threed-dyn-pressure-ramp {
+  height: 6px;
+  margin: 4px 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgb(26 89 230), rgb(26 255 230), rgb(255 255 0), rgb(255 0 0));
+}
+
+/* A VECTOR IN ONE ROW (Vec3Field.tsx): at rest the three values sit in one naked field; a click opens a small popover
+   under it with one number input per axis, stacked (Blender's colour popup). The popover is out of the row's grid. */
+.threed-root .threed-vec3 {
+  position: relative;
+}
+.threed-root .threed-vec3-value {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  justify-self: stretch;
+  min-width: 0;
+  height: 24px;
+  padding: 0 0 1px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong, var(--line));
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.threed-root .threed-vec3-value:hover:not(:disabled) {
+  background: transparent;
+  border-bottom-color: var(--text-dim);
+}
+.threed-root .threed-vec3-value[aria-expanded="true"] {
+  border-bottom-color: var(--accent);
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+.threed-root .threed-vec3-value > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threed-root .threed-vec3-pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(180px, 100%);
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: var(--r-md, 12px);
+  box-shadow: var(--shadow-pop);
+}
+.threed-root .threed-vec3-axis {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+.threed-root .threed-vec3-axis > input {
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  text-align: end;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* THE ENVIRONMENT'S CHEMICAL SPECIES (EnvironmentPanel.tsx): a list that folds under its head, the add button beside
+   the head's name; each species a row that folds to its name, its remove button beside it. Carets snap. */
+.threed-root .threed-env-group,
+.threed-root .threed-env-species-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+}
+.threed-root .threed-env-group {
+  margin-top: 8px;
+}
+.threed-root .threed-env-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.threed-root .threed-env-toggle:hover:not(:disabled) {
+  background: transparent;
+  color: var(--text);
+}
+.threed-root .threed-env-toggle[aria-expanded="false"] > .section-caret {
+  transform: rotate(-45deg);
+}
+.threed-root .threed-env-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+}
+.threed-root .threed-env-icon:hover:not(:disabled) {
+  background: transparent;
+  color: var(--text);
+}
+.threed-root .threed-env-species-head > input.name {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 24px;
+  font-size: 12px;
+}
+.threed-root .threed-env-species > label.field {
+  padding-inline-start: 16px;
+}
+
+/* WALK MODE (ui/walk/WalkMode.tsx, docs/fpv-walker.md): controls over the head camera's picture. The layer passes the
+   pointer to the picture (a drag there looks); only its controls take it. A pressed control never moves. */
+.threed-walk {
+  position: absolute;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+}
+.threed-walk-top {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  display: flex;
+  gap: 8px;
+}
+.threed-walk-icon {
+  pointer-events: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+/* Who else is here in a walk of the Matrix (walk/WalkTogether.tsx). */
+.threed-walk-people {
+  pointer-events: auto;
+  align-self: center;
+  max-width: min(46vw, 360px);
+  padding: 6px 12px;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+}
+.threed-walk-icon[aria-pressed="true"] {
+  color: var(--accent-text, #fff);
+  background: var(--accent, #4c9be8);
+}
+.threed-walk-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill, 999px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+.threed-walk-fallen {
+  pointer-events: auto;
+}
+.threed-walk-fallen button {
+  font: inherit;
+  padding: 4px 12px;
+  color: var(--accent-text, #fff);
+  background: var(--accent, #4c9be8);
+  border: none;
+  border-radius: var(--r-pill, 999px);
+  cursor: pointer;
+}
+.threed-walk-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill, 999px);
+  white-space: nowrap;
+}
+/* Bottom right, over the shell's own bottom controls and the phone's home bar. */
+.threed-walk-pad-dock {
+  position: absolute;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.threed-walk-pad {
+  pointer-events: auto;
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  touch-action: none;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg-2) 70%, transparent);
+  border: 1px solid var(--line);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.threed-walk-pad svg {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  opacity: 0.75;
+}
+.threed-walk-pad svg.lit {
+  color: var(--accent, #4c9be8);
+  opacity: 1;
+}
+.threed-walk-pad svg[data-way="forward"] { top: 8px; left: 51px; }
+.threed-walk-pad svg[data-way="back"] { bottom: 8px; left: 51px; }
+.threed-walk-pad svg[data-way="left"] { left: 8px; top: 51px; }
+.threed-walk-pad svg[data-way="right"] { right: 8px; top: 51px; }

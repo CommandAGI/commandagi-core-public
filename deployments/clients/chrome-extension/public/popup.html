@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CommandAGI</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <h1>CommandAGI</h1>
+    <p class="lede" data-i18n="popupLede">This browser, as a machine on your fleet.</p>
+
+    <div class="card" id="status"></div>
+
+    <button id="signin" data-i18n="popupSignIn">Sign in to CommandAGI</button>
+    <p class="lede" id="or" data-i18n="popupOrLink">Or pair with the CommandAGI app on this computer:</p>
+    <input
+      id="link"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Paste the connect link"
+      data-i18n-placeholder="popupLinkPlaceholder"
+    />
+    <button id="pair" class="ghost" data-i18n="popupPair">Pair this browser</button>
+    <button id="pin" class="ghost" hidden>Pin this tab</button>
+    <button id="robot" class="ghost" data-i18n="popupRobot">Connect a robot</button>
+    <button id="unpair" class="ghost" hidden data-i18n="popupUnpair">Unpair</button>
+
+    <p class="error" id="error"></p>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

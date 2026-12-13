@@ -1,0 +1,57 @@
+{
+  "semanticSegments": [
+    {
+      "startTime": "2026-11-14T18:05:00.000+01:00",
+      "endTime": "2026-11-14T19:40:00.000+01:00",
+      "startTimeTimezoneUtcOffsetMinutes": 60,
+      "endTimeTimezoneUtcOffsetMinutes": 60,
+      "visit": {
+        "hierarchyLevel": 0,
+        "probability": 0.91,
+        "topCandidate": { "placeId": "ChIJLU7jZClu5kcR4PcOOO6p3I0", "semanticType": "UNKNOWN", "probability": 0.78, "placeLocation": { "latLng": "48.8583701°, 2.2944813°" } }
+      }
+    },
+    {
+      "startTime": "2026-11-15T14:10:00.000+01:00",
+      "endTime": "2026-11-15T17:02:00.000+01:00",
+      "startTimeTimezoneUtcOffsetMinutes": 60,
+      "endTimeTimezoneUtcOffsetMinutes": 60,
+      "activity": {
+        "start": { "latLng": "48.8443°, 2.3744°" },
+        "end": { "latLng": "47.547645°, 7.589557°" },
+        "distanceMeters": 437120.0,
+        "probability": 0.97,
+        "topCandidate": { "type": "IN_TRAIN", "probability": 0.93 }
+      }
+    },
+    {
+      "startTime": "2026-11-15T17:00:00.000+01:00",
+      "endTime": "2026-11-15T19:00:00.000+01:00",
+      "timelinePath": [
+        { "point": "47.5476°, 7.5896°", "time": "2026-11-15T17:04:00.000+01:00" },
+        { "point": "47.5596°, 7.5886°", "time": "2026-11-15T17:31:00.000+01:00" },
+        { "point": "not a point", "time": "2026-11-15T17:40:00.000+01:00" }
+      ]
+    },
+    {
+      "startTime": "2026-11-15T18:00:00.000+01:00",
+      "endTime": "2026-11-16T08:30:00.000+01:00",
+      "visit": {
+        "hierarchyLevel": 0,
+        "probability": 0.88,
+        "topCandidate": { "placeId": "ChIJ2zLJZXa4kUcR8Xd4e3cZy0E", "semanticType": "INFERRED_HOME", "probability": 0.7, "placeLocation": { "latLng": "47.5576°, 7.5936°" } }
+      }
+    },
+    { "startTime": "2026-11-16T09:00:00.000+01:00", "endTime": "2026-11-16T09:30:00.000+01:00", "visit": { "topCandidate": { "placeId": "ChIJnoPlace" } } }
+  ],
+  "rawSignals": [
+    { "position": { "LatLng": "48.8566°, 2.3522°", "accuracyMeters": 13, "altitudeMeters": 41.2, "source": "WIFI", "timestamp": "2026-11-14T19:30:05.000+01:00", "speedMetersPerSecond": 0.0 } },
+    { "wifiScan": { "deliveryTime": "2026-11-14T19:30:06.000+01:00", "devicesRecords": [{ "mac": 123456789, "rawRssi": -61 }] } },
+    { "activityRecord": { "probableActivities": [{ "type": "STILL", "confidence": 0.9 }], "timestamp": "2026-11-14T19:31:00.000+01:00" } },
+    { "position": { "LatLng": "47.5596°, 7.5886°", "accuracyMeters": 20, "source": "GPS" } }
+  ],
+  "userLocationProfile": {
+    "frequentPlaces": [ { "placeId": "ChIJ2zLJZXa4kUcR8Xd4e3cZy0E", "placeLocation": "47.5576°, 7.5936°", "label": "HOME" } ],
+    "persona": { "travelModeAffinities": [ { "mode": "IN_TRAIN", "affinity": 0.4 } ] }
+  }
+}

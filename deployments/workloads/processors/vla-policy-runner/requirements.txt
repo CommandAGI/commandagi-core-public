@@ -1,0 +1,9 @@
+# Core runtime — always required.
+websockets>=12.0
+numpy>=1.26
+pillow>=10.0
+
+# Policy backends are optional and install per deployment (the service degrades to backend "off"):
+#   pip install openpi-client            # π0.5 via an openpi policy server (OPENPI_SERVER_URL)
+#   pip install "lerobot[smolvla]"       # in-process SmolVLA (SMOLVLA_CHECKPOINT)
+#   <NVIDIA Isaac GR00T distribution>    # GR00T (GROOT_CHECKPOINT)

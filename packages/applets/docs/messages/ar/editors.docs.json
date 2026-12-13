@@ -1,0 +1,165 @@
+{
+  "editor": {
+    "error": {
+      "loadFailed": "تعذّر تحميل المستند ({status}).",
+      "imagesMissing": "تعذّرت قراءة هذه الصور، وهي معروضة كمفقودة: {paths}",
+      "cannotWriteImages": "لا يستطيع هذا المضيف كتابة {count} ملف صورة يملكه هذا المستند، لذلك لم يُحفظ.",
+      "cannotWriteImage": "لا يستطيع هذا المضيف كتابة الصورة بجانب الصفحة.",
+      "docxLosses": "جزء من المستند لا يوجد له كتلة في الصفحة: {parts}.",
+      "cannotWritePage": "هذا المضيف لا يستطيع كتابة ملف الصفحة (.page.tsx) بجانب المستند، لذلك لم يُحفظ."
+    },
+    "loading": "جارٍ الفتح…",
+    "download": "تنزيل",
+    "close": "إغلاق",
+    "formatBar": "تنسيق",
+    "format": {
+      "style": "النمط",
+      "bold": "غامق",
+      "italic": "مائل",
+      "underline": "تسطير",
+      "strikethrough": "يتوسطه خط",
+      "inlineCode": "كود مضمّن"
+    },
+    "styles": {
+      "text": "نص",
+      "heading1": "العنوان 1",
+      "heading2": "العنوان 2",
+      "heading3": "العنوان 3",
+      "quote": "اقتباس",
+      "code": "كود",
+      "bulleted": "قائمة نقطية",
+      "numbered": "قائمة مرقمة",
+      "checklist": "قائمة مهام"
+    },
+    "align": {
+      "left": "محاذاة لليسار",
+      "center": "توسيط",
+      "right": "محاذاة لليمين",
+      "justify": "ضبط"
+    },
+    "block": {
+      "moveUp": "نقل لأعلى",
+      "moveDown": "نقل لأسفل",
+      "delete": "حذف الكتلة"
+    },
+    "insert": {
+      "rule": "إدراج فاصل",
+      "picture": "صورة"
+    },
+    "groups": {
+      "format": "تنسيق",
+      "paragraph": "فقرة",
+      "insert": "إدراج",
+      "view": "عرض",
+      "file": "ملف",
+      "edit": "تحرير"
+    },
+    "panels": {
+      "properties": "الخصائص",
+      "outline": "المخطط",
+      "pages": "الصفحات"
+    },
+    "properties": {
+      "paragraph": "فقرة",
+      "align": "المحاذاة",
+      "page": "الصفحة",
+      "paper": "الورق",
+      "typeface": "الخط",
+      "title": "العنوان",
+      "readOnly": "هذا المستند للقراءة فقط: لا يوجد ما يُضبط."
+    },
+    "paper": {
+      "letter": "Letter",
+      "a4": "A4"
+    },
+    "typeface": {
+      "sans": "بلا أسنان",
+      "serif": "بأسنان",
+      "mono": "أحادي المسافة"
+    },
+    "status": {
+      "page": "صفحة",
+      "pageOf": "الصفحة {page} من {count}",
+      "words": "{count, plural, zero {لا كلمات} one {كلمة واحدة} two {كلمتان} few {# كلمات} many {# كلمة} other {# كلمة}}",
+      "onePage": "صفحة واحدة"
+    },
+    "hints": {
+      "enterKeys": "Enter",
+      "enter": "فقرة جديدة",
+      "shiftEnterKeys": "Shift+Enter",
+      "shiftEnter": "سطر جديد",
+      "commands": "البحث عن أمر",
+      "newLine": "سطر جديد",
+      "leaveCodeKeys": "Enter على سطر فارغ",
+      "leaveCode": "الخروج من كتلة الكود"
+    },
+    "outline": {
+      "untitledHeading": "عنوان بلا اسم",
+      "empty": "تظهر العناوين هنا."
+    },
+    "menu": {
+      "exportHtml": "تصدير كملف HTML",
+      "exportMarkdown": "تصدير كملف Markdown",
+      "exportPdf": "تصدير كملف PDF"
+    },
+    "selectionPalette": {
+      "copy": "نسخ",
+      "replaceWith": "استبدال بـ",
+      "replaceUpload": "رفع صورة…"
+    },
+    "findReplace": {
+      "counting": "جارٍ العد…",
+      "matches": "{count, plural, =0 {لا توجد نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}",
+      "replaced": "{count, plural, zero {لم يُستبدل شيء} one {تم استبدال # عنصر} two {تم استبدال # عنصرين} few {تم استبدال # عناصر} many {تم استبدال # عنصراً} other {تم استبدال # عنصر}}"
+    },
+    "losses": {
+      "picture": "{count} صورة: الصفحة في الشيفرة تسمّي ملف صورة، ولم تُكتب الصور كملفات",
+      "table": "{count} جدول: كل خلية تُقرأ كفقرة مستقلة",
+      "footnote": "{count} حاشية: الصفحة ليس فيها حواشٍ"
+    }
+  },
+  "blocks": {
+    "placeholder": {
+      "heading1": "العنوان 1",
+      "heading2": "العنوان 2",
+      "heading3": "العنوان 3",
+      "quote": "اقتباس",
+      "code": "كود",
+      "listItem": "عنصر في قائمة",
+      "todo": "مهمة",
+      "paragraph": "اكتب شيئاً…"
+    },
+    "markDone": "وضع علامة كمنجز",
+    "markNotDone": "وضع علامة كغير منجز",
+    "image": "صورة"
+  },
+  "operations": {
+    "link": {
+      "label": "رابط",
+      "description": "تحويل النص إلى رابط: النص المحدد، أو عند الوكيل أول ظهور له في الصفحة، يشير إلى العنوان.",
+      "params": {
+        "text": "النص",
+        "href": "العنوان"
+      }
+    },
+    "insertImage": {
+      "label": "إدراج صورة",
+      "description": "إدراج صورة في الصفحة ككتلة مستقلة: ملف صورة بجانب الصفحة، أو عنوان http(s).",
+      "params": {
+        "src": "الصورة",
+        "alt": "النص البديل",
+        "after": "بعد الكتلة"
+      }
+    },
+    "findReplace": {
+      "label": "بحث واستبدال",
+      "description": "استبدال كل تطابق لنص معين في الصفحة. يقع التطابق داخل مقطع نص واحد، لا عبر حد علامة تنسيق.",
+      "params": {
+        "find": "بحث عن",
+        "replace": "استبدال بـ",
+        "matchCase": "مطابقة حالة الأحرف",
+        "wholeWord": "كلمة كاملة"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+
+# EAS / App Store Connect API key (never commit)
+credentials/
+
+# Continuous native generation: android/ and ios/ come from expo prebuild (scripts/build-android.mjs, mobile-build.yml)
+/android/
+/ios/
+/.expo/
+/dist/
+/modules/*/android/build/
+/modules/*/android/.cxx/
+# the App Review / Play review sign-in (store/SUBMIT.md); never committed
+store/*.local.*

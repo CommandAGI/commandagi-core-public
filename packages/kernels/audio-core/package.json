@@ -1,0 +1,39 @@
+{
+  "name": "@commandagi/audio-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The sound kernel: a performance (notes with expression, instruments, effects, a room, a master chain) rendered to PCM offline and block by block, the analysis of a recording (spectra, onsets, beats, key, chords, pitches, partials, structure), the comparison of two recordings, and the reconstruction of a recording as a performance. Pure and deterministic: no DOM, no AudioContext, no dependencies.",
+  "license": "MIT",
+  "author": "CommandAGI",
+  "homepage": "https://commandagi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommandAGI/commandagi-core-public.git",
+    "directory": "packages/kernels/audio-core"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./src/effects/*.ts",
+    "./src/instruments/*.ts"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./performance": "./src/performance.ts",
+    "./analysis": "./src/analysis/index.ts",
+    "./reconstruct": "./src/reconstruct/index.ts",
+    "./separation": "./src/separation/index.ts",
+    "./wav": "./src/wav.ts",
+    "./loudness": "./src/effects/loudness.ts",
+    "./instruments": "./src/instruments/index.ts",
+    "./effects": "./src/effects/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

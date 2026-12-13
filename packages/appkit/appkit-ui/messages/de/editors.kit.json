@@ -1,0 +1,579 @@
+{
+  "editorLabel": {
+    "draw": "Zeichnen",
+    "paint": "Malen",
+    "sheets": "Tabelle",
+    "3d-design": "3D",
+    "video": "Studio",
+    "music": "Musikstudio",
+    "eda": "Schaltung / Leiterplatte",
+    "data": "Daten",
+    "docs": "Dokument",
+    "decks": "Folien",
+    "code": "Code"
+  },
+  "mode": {
+    "switcherLabel": "Editor-Modus",
+    "byEditor": {
+      "draw": {
+        "paint": {
+          "label": "Malen",
+          "hint": "Ausdrucksstarke Pixelgrafik mit Pinselwerkzeugen"
+        },
+        "vector": {
+          "label": "Vektor",
+          "hint": "Feder, Formen, präzise Knoten"
+        },
+        "diagram": {
+          "label": "Diagramm",
+          "hint": "Formen, Verbinder und Haftnotizen"
+        },
+        "schematic": {
+          "label": "Schaltplan",
+          "hint": "Symbole und Leitungen, die an Pins binden"
+        },
+        "photo": {
+          "label": "Foto",
+          "hint": "Bitmap anpassen, filtern, zuschneiden"
+        },
+        "slides": {
+          "label": "Folien",
+          "hint": "Mehrseitige Folienliste und Präsentation"
+        }
+      },
+      "sheets": {
+        "grid": {
+          "label": "Raster",
+          "hint": "Zellen und Formeln"
+        },
+        "data": {
+          "label": "Daten",
+          "hint": "Große Datenmengen abfragen und Ansichten erstellen"
+        },
+        "pivot": {
+          "label": "Pivot",
+          "hint": "Gruppieren und aggregieren"
+        },
+        "chart": {
+          "label": "Diagramm",
+          "hint": "Einen Bereich visualisieren"
+        }
+      },
+      "3d-design": {
+        "object": {
+          "label": "Objekt",
+          "hint": "Modellierung von Volumenkörpern und Merkmalen"
+        },
+        "sketch": {
+          "label": "Skizze",
+          "hint": "Zweidimensionale, bemaßte Skizzen"
+        },
+        "sculpt": {
+          "label": "Modellieren",
+          "hint": "Einen vernetzten Körper mit Pinseln formen"
+        },
+        "paint": {
+          "label": "Malen",
+          "hint": "Vektoren, Text und Sticker-Dekale auf das Modell malen"
+        }
+      },
+      "video": {
+        "sequence": {
+          "label": "Sequenz",
+          "hint": "Zeitleiste / Schnitt"
+        },
+        "video": {
+          "label": "Clip",
+          "hint": "Transformation, Farbe und Effekte für einen Clip"
+        },
+        "audio": {
+          "label": "Audio",
+          "hint": "Wellenform: schneiden, Verstärkung, Ein- und Ausblenden, Mischung"
+        }
+      },
+      "eda": {
+        "overview": {
+          "label": "Übersicht",
+          "hint": "Projektzusammenfassung"
+        },
+        "pcb": {
+          "label": "Leiterplatte",
+          "hint": "Editor für das Leiterplattenlayout"
+        },
+        "sch": {
+          "label": "Schaltplan",
+          "hint": "Schaltplanerfassung"
+        },
+        "3d": {
+          "label": "3D",
+          "hint": "3D-Ansicht der Leiterplatte"
+        },
+        "setup": {
+          "label": "Einrichtung",
+          "hint": "Einrichtung der Leiterplatte / Lagenaufbau"
+        },
+        "fab": {
+          "label": "Fertigung",
+          "hint": "Fertigungs- und Plotausgaben"
+        },
+        "surfaces": {
+          "label": "Flächen",
+          "hint": "Platzieren und Verbinden auf CAD-Flächen"
+        },
+        "assembly": {
+          "label": "Baugruppe",
+          "hint": "Verbundene Leiterplatten"
+        }
+      }
+    }
+  },
+  "selectionPalette": {
+    "label": "Auswahlaktionen",
+    "emptySubmenu": "Hier ist noch nichts."
+  },
+  "import": {
+    "banner": "Importiert aus <name>{from}</name> — beim Speichern entsteht eine {native}-Datei."
+  },
+  "files": {
+    "empty": "Keine zugehörigen Dateien.",
+    "nameLabel": "Dateiname",
+    "renameFailed": "Umbenennen nicht möglich",
+    "rename": "Umbenennen",
+    "renameNamed": "{name} umbenennen",
+    "delete": "Löschen",
+    "deleteNamed": "{name} löschen"
+  },
+  "params": {
+    "title": "Parameter",
+    "none": "Diese Ressource hat keine Parameter. Fügen Sie sie unverändert ein.",
+    "cancel": "Abbrechen",
+    "insert": "Einfügen"
+  },
+  "timeline": {
+    "noTracks": "Noch keine Spuren.",
+    "addKeyHint": "Doppelklicken, um ein Keyframe hinzuzufügen",
+    "keyHint": "{at} — ziehen zum Verschieben, Rechtsklick / Umschalt-Klick zum Löschen",
+    "keyHintValued": "{at} · {value} — ziehen zum Verschieben, Rechtsklick / Umschalt-Klick zum Löschen"
+  },
+  "transport": {
+    "stop": "Anhalten und zurückspulen",
+    "jumpStart": "Zum Anfang (Pos1)",
+    "stepBack": "Einen Schritt zurück (←)",
+    "play": "Abspielen (Leertaste)",
+    "pause": "Pausieren (Leertaste)",
+    "stepForward": "Einen Schritt vor (→)",
+    "jumpEnd": "Zum Ende (Ende)",
+    "loop": "Schleife (L)",
+    "playhead": "Abspielposition",
+    "zoomOut": "Verkleinern (−)",
+    "zoomIn": "Vergrößern (+)",
+    "speed": "Wiedergabegeschwindigkeit",
+    "chooseSpeed": "Wiedergabegeschwindigkeit wählen",
+    "customSpeed": "Eigene Wiedergabegeschwindigkeit",
+    "customSpeedPlaceholder": "Eigen",
+    "paused": "Pausiert",
+    "pauseOption": "Pause",
+    "rate": "{rate}×",
+    "runningHint": "Läuft mit {rate}× — tippen zum Pausieren",
+    "pausedHint": "Pausiert — tippen zum Fortsetzen"
+  },
+  "studio": {
+    "template": {
+      "hb-exercise-response": {
+        "label": "Reaktion auf Belastung",
+        "question": "Wie verlaufen Herzfrequenz, Blutdruck und Sauerstoffsättigung bei steigender Belastung?",
+        "varies": "Belastung"
+      },
+      "hb-heat-ladder": {
+        "label": "Hitzebelastungs-Stufen",
+        "question": "Bei welcher Umgebungstemperatur kann die Thermoregulation nicht mehr mithalten?",
+        "varies": "Lufttemperatur"
+      },
+      "hb-altitude": {
+        "label": "Höhenreihe",
+        "question": "Wie weit gleicht die Belüftung aus, wenn der eingeatmete Sauerstoff sinkt?",
+        "varies": "Anteil O₂ in der Atemluft"
+      },
+      "hb-body-form": {
+        "label": "Körperformvergleich",
+        "question": "Zeigt dasselbe Protokoll bei verschiedenen Körperformen unterschiedliche Werte?",
+        "varies": "Körperparameter der Person"
+      },
+      "hb-acute-conditions": {
+        "label": "Panel akuter Zustände",
+        "question": "Wie weichen vier verschiedene akute Belastungen von derselben Ausgangslage ab?",
+        "varies": "Zustandsvorgabe"
+      },
+      "chem-notations": {
+        "label": "Ein Molekül, drei Notationen",
+        "question": "Ist dasselbe Molekül in einer SMILES-, einer Molfile- und einer XYZ-Datei gleich?",
+        "varies": "Notation"
+      },
+      "chem-aromatic-redox": {
+        "label": "Fünfgliedrige aromatische Reihe",
+        "question": "Wie verschiebt ein Heteroatom-Austausch das Oxidationspotenzial?",
+        "varies": "Struktur"
+      },
+      "chem-model-comparison": {
+        "label": "Modellvergleich",
+        "question": "Stimmen vier Solvatations- und logP-Modelle für dasselbe Molekül überein?",
+        "varies": "Vorhersagemodell"
+      },
+      "chem-temperature-ladder": {
+        "label": "Temperaturreihe",
+        "question": "Wie sieht die Bewegung desselben Moleküls von gefroren bis heiß aus?",
+        "varies": "Temperatur"
+      },
+      "chem-analgesic-panel": {
+        "label": "Panel der Schmerzmittel",
+        "question": "Wie unterscheiden sich vier gängige Schmerzmittel bei Verteilungsverhalten und Größe?",
+        "varies": "Struktur"
+      },
+      "chem-electron-cloud": {
+        "label": "Studie der Elektronenwolke",
+        "question": "Wie unterscheidet sich die Gesamtelektronendichte bei verschiedenen Bindungsordnungen?",
+        "varies": "Struktur"
+      },
+      "geo-shock-panel": {
+        "label": "Panel geoökonomischer Schocks",
+        "question": "Wie vergleichen sich vier verschiedene Schocks — die Sperrung einer Meerenge, Exportkontrollen, Zölle und eine Produktionskürzung — mit einer gemeinsamen Ausgangslage?",
+        "varies": "Art des Schocks"
+      },
+      "geo-chokepoint-severity": {
+        "label": "Schwere eines Engpasses (Hormus)",
+        "question": "Wie wirkt sich eine Sperrung der Straße von Hormus von 30 % auf 90 % aus?",
+        "varies": "Ausmaß der Sperrung"
+      },
+      "phys-medium-ladder": {
+        "label": "Wärmeleitungsreihe",
+        "question": "Wie weit reicht die Wärme eines Paars mit fester Temperatur durch Metall, Glas und Wasser?",
+        "varies": "Material"
+      },
+      "bio-division-ladder": {
+        "label": "Wachstum bis zur Teilung",
+        "question": "Wie schnell erreicht eine Zelle ihre Teilungsfläche, und teilt sie sich jemals ohne Wachstum?",
+        "varies": "Wachstumsrate"
+      },
+      "bio-adhesion-ladder": {
+        "label": "Haftung und Ausbreitung",
+        "question": "Wie weit breitet sich ein haftendes Zellpaar aus, wenn die Grenzflächenspannung sinkt?",
+        "varies": "Haftung"
+      },
+      "brain-drive-ladder": {
+        "label": "Antriebsreihe mit ihrer Steuerung",
+        "question": "Was bringt die Verbindung über den Antrieb allein hinaus, und was passiert ohne Antrieb?",
+        "varies": "Externer Antrieb"
+      }
+    },
+    "templateGallery": {
+      "startFromAnExperiment": "Mit einem Experiment beginnen",
+      "eachOneIsACohort": "Jede Vorlage ist eine Kohorte von {noun}, die sich in einer einzigen Variable unterscheiden — so wie ein echtes Protokoll aufgebaut ist. Sie können danach alles ändern.",
+      "variesVariable": "Variiert {variable}",
+      "countNoun": "{count} {noun}",
+      "writesProjectFiles": "Schreibt Projektdateien"
+    },
+    "panes": {
+      "noTrialSelected": "Wählen Sie im Raster oder im Reiter Parameter einen {noun} aus, um seine Werte zu sehen.",
+      "definitionLabel": "Definition",
+      "nothingSelected": "Klicken Sie in einer Ansicht auf ein Element — ein Atom, ein Organ, ein Land —, dann erscheinen die Details hier.",
+      "inTrial": "in <styled>{trialName}</styled>",
+      "compareShowsEvery": "Der Vergleich zeigt jeden {noun} nebeneinander, auch die ausgeblendeten. Fügen Sie einen zweiten {noun} hinzu, um den Unterschied zu sehen.",
+      "readoutHeader": "Anzeige",
+      "hiddenBadge": "Ausgeblendet",
+      "valueHeader": "Wert",
+      "factHeader": "Fakt",
+      "noTrialSelectedTitle": "Nichts ausgewählt",
+      "nothingSelectedTitle": "Nichts ausgewählt",
+      "nothingToPickTitle": "Hier gibt es nichts auszuwählen",
+      "sourceLabel": "Quelle",
+      "reference": {
+        "label": "Gegen",
+        "hint": "Womit die rechte Spalte jeden Wert vergleicht",
+        "optBand": "Angegebener Bereich",
+        "hintBand": "Sonde",
+        "optCohort": "Diese Kohorte",
+        "hintCohort": "z",
+        "optNone": "Keine",
+        "noDataset": "Kein Datensatz eingebunden — fügen Sie einen im Reiter Daten hinzu",
+        "colTrials": "Versuch in diesem Experiment",
+        "colDistribution": "Verteilung",
+        "moreTrials": "Weitere Versuche",
+        "headBand": "Normal",
+        "headTrial": "Δ gegen {name}",
+        "headCohort": "z gegen Kohorte",
+        "headDataset": "%-Rang · {label}",
+        "strapLabelBand": "Bereich",
+        "strapBand": "Der Bereich, den jede Sonde angibt — ein veranschaulichendes Intervall, keine Populationsdaten und niemals ein diagnostischer Grenzwert.",
+        "strapLabelTrial": "Gegen",
+        "strapTrial": "Versuch „{name}“, zum selben simulierten Zeitpunkt.",
+        "strapLabelCohort": "Kohorte",
+        "strapCohort": "Mittelwert ± σ über alle {count} Versuche in diesem Experiment, auch die ausgeblendeten. Er beschreibt dieses Raster, nicht darüber hinaus.",
+        "strapLabelDataset": "Datensatz",
+        "strapDataset": "Perzentil innerhalb von {label} — {count} Messungen, nach Anzeige zugeordnet. Der Vergleich ist nur so gut wie diese Datei."
+      },
+      "time": {
+        "scrub": "Diesen Versuch zu einem früheren Zeitpunkt lesen",
+        "live": "Live",
+        "scrubbed": "Anzeige",
+        "toLive": "Zurück zu Live",
+        "samples": "{count} Messwerte",
+        "samplesTruncated": "Letzte {count} Messwerte"
+      },
+      "allPicked": "Alle {count} ausgewählt"
+    },
+    "trialGrid": {
+      "nothingToObserveYet": "Noch nichts zu beobachten",
+      "experimentHoldsTrials": "Ein Experiment enthält {plural}. Fügen Sie einen hinzu, dann erhält er hier eine eigene Ansicht. Jeder weitere übernimmt die Parameter des vorherigen {singular}, sodass Sie jeweils nur eine Sache ändern.",
+      "everyTrialHidden": "Alle {noun} sind ausgeblendet. Sie laufen weiter und bleiben im Vergleich. Schalten Sie einen mit dem Auge im Reiter Parameter wieder ein.",
+      "reframe": "Neu ausrichten",
+      "viewSettingsFor": "Ansichtseinstellungen für {name}",
+      "detailsFor": "Details für {name}",
+      "backToTheGrid": "Zurück zum Raster",
+      "fillTheViewArea": "Ansichtsbereich füllen"
+    },
+    "parametersPanel": {
+      "noTrialsYet": "Noch keine {plural}. Fügen Sie einen hinzu, um das Experiment zu starten. Jeder spätere {singular} übernimmt seine Einstellungen, sodass Sie jeweils nur eine Sache ändern.",
+      "newTrial": "Neuer {noun}",
+      "experimentDefaults": "Standardwerte des Experiments",
+      "everyTrialThatHasNotSetItsOwn": "Jeder {noun}, der keine eigenen Werte festgelegt hat",
+      "collapseTrial": "{name} einklappen",
+      "expandTrial": "{name} ausklappen",
+      "selectTrial": "{name} auswählen",
+      "renameTrial": "{name} umbenennen",
+      "hideTrialInGrid": "{name} im Raster ausblenden",
+      "showTrialInGrid": "{name} im Raster anzeigen",
+      "deleteTrial": "{name} löschen",
+      "followingExperimentDefaults": "Folgt den Standardwerten des Experiments. Was Sie hier ändern, gilt nur für diesen {noun}.",
+      "settingsOfItsOwn": "{count, plural, one {# eigene Einstellung} other {# eigene Einstellungen}}",
+      "everythingElseFollowsExperiment": "— alles andere folgt weiterhin dem Experiment."
+    },
+    "paramControls": {
+      "aboutGroup": "Info zu {label}",
+      "resetToExperimentDefault": "{label} auf den Standardwert des Experiments zurücksetzen",
+      "choosePlaceholder": "Wählen …",
+      "nothingHereYet": "Hier ist noch nichts.",
+      "oneAtATime": "Einzeln",
+      "one": "Eins"
+    },
+    "viewSettingsSheet": {
+      "lightingStudio": "Studio",
+      "lightingClinical": "Klinisch",
+      "lightingInspection": "Prüfung",
+      "lightingSoft": "Weich",
+      "lightingDramatic": "Dramatisch",
+      "skyboxMatchTheme": "Wie Design",
+      "skyboxNone": "Keine",
+      "skyboxStudio": "Studio",
+      "skyboxNatural": "Natur",
+      "skyboxHome": "Zuhause",
+      "skyboxStore": "Laden",
+      "skyboxWarehouse": "Lager",
+      "skyboxFactory": "Fabrik",
+      "skyboxSpace": "Weltraum",
+      "viewOfTrial": "Ansicht · {name}",
+      "view": "Ansicht",
+      "presentation": "Darstellung",
+      "environment": "Umgebung",
+      "lighting": "Beleuchtung",
+      "skybox": "Himmelsbox",
+      "ground": "Boden",
+      "groundNote": "Ein Boden, der den Schatten des Objekts auffängt.",
+      "orthographic": "Orthografisch",
+      "orthographicNote": "Parallelprojektion — Größen bleiben über die Tiefe vergleichbar.",
+      "grid": "Raster",
+      "viewsPerRow": "Ansichten pro Zeile",
+      "everyViewInExperiment": "Jede Ansicht in diesem Experiment",
+      "thisViewOnly": "Nur diese Ansicht",
+      "useExperimentsViewSettings": "Ansichtseinstellungen des Experiments verwenden",
+      "followsExperimentHint": "Diese Ansicht folgt dem Experiment — einschließlich seiner Ebenen. Eine Änderung am Experiment wirkt sich also auch darauf aus.",
+      "keepsOwnSettingsHint": "Diese Ansicht behält eigene Einstellungen für alles, was Sie unten ändern, und für alle Ebenen, die in den Parametern nur für sie festgelegt sind. Alles andere folgt weiterhin dem Experiment.",
+      "fewerViewsPerRow": "Weniger Ansichten pro Zeile",
+      "moreViewsPerRow": "Mehr Ansichten pro Zeile",
+      "oneWideViewPerRow": "Eine breite Ansicht pro Zeile",
+      "viewsPerRowCount": "{count} Ansichten pro Zeile",
+      "close": "Schließen",
+      "howThisOpens": "So wird diese Ansicht geöffnet",
+      "openViewFromDocument": "Geöffnet so, wie der Autor des Experiments es eingerichtet hat. Alles, was Sie von hier aus ändern, gehört nur Ihnen.",
+      "openViewFromYou": "Geöffnet dort, wo Sie aufgehört haben. Setzen Sie zurück, um die Ansicht so zu sehen, wie der Autor sie eingerichtet hat.",
+      "openViewSaveAsMyDefault": "Als meine Standardeinstellung festlegen",
+      "openViewSaveAsDocument": "Als Ansicht des Experiments speichern",
+      "openViewReset": "Auf die Ansicht des Experiments zurücksetzen"
+    },
+    "toolbar": {
+      "moreViewOptions": "Weitere Ansichtsoptionen",
+      "more": "Mehr",
+      "view": "Ansicht",
+      "speedCappedLabel": "Geschwindigkeit begrenzt",
+      "speedCapped": "Läuft mit {achieved}×",
+      "speedCappedHint": "Angefordert {requested}× — dieser Löser kann im Moment nur {achieved}× halten."
+    },
+    "dataPanel": {
+      "named": "Named in this experiment",
+      "unavailable": "The library is not available here."
+    }
+  },
+  "viewport": {
+    "layers": "Ebenen",
+    "showAll": "Alle anzeigen",
+    "hideAll": "Alle ausblenden",
+    "noLayers": "Hier gibt es noch nichts anzuzeigen oder auszublenden.",
+    "layerCount": "{count, plural, one {# Element} other {# Elemente}}",
+    "splitLabel": "Ansicht teilen",
+    "splitTo": "Teilen in {layout}",
+    "paneLabel": "Bereich {n}",
+    "paneView": "Ansicht von Bereich {n}"
+  },
+  "regions": {
+    "panelActionsBar": {
+      "panelTools": "Werkzeuge des Bereichs",
+      "appTools": "App-Werkzeuge",
+      "moreTools": "Weitere Werkzeuge",
+      "moreOptions": "Weitere Optionen für {label}",
+      "emptySubmenu": "Hier gibt es noch nichts."
+    }
+  },
+  "creative": {
+    "tools": "Werkzeuge",
+    "foreground": "Vordergrundfarbe",
+    "background": "Hintergrundfarbe",
+    "swapColors": "Farben tauschen (X)",
+    "defaultColors": "Standardfarben (D)",
+    "reset": "{name} zurücksetzen",
+    "turnOn": "{name} einschalten",
+    "turnOff": "{name} ausschalten",
+    "collapse": "{name} einklappen",
+    "expand": "{name} ausklappen",
+    "scrub": "Zum Ändern ziehen oder einen Wert eingeben",
+    "scrubAtMin": "Am Minimum: {value}",
+    "scrubAtMax": "Am Maximum: {value}",
+    "pickColor": "Farbe wählen",
+    "noFile": "Keine Datei",
+    "chooseFile": "{name} auswählen",
+    "quickActions": "Schnellaktionen",
+    "layers": "Ebenen",
+    "showLayer": "{name} anzeigen",
+    "hideLayer": "{name} ausblenden",
+    "lockLayer": "{name} sperren",
+    "unlockLayer": "{name} entsperren",
+    "effects": "Effekte",
+    "showEffects": "Effekte von {name} anzeigen",
+    "hideEffects": "Effekte von {name} ausblenden",
+    "filterKind": "Nach Art filtern",
+    "allKinds": "Alle",
+    "blendMode": "Füllmodus",
+    "opacity": "Deckkraft:",
+    "fill": "Füllung:",
+    "layerCount": "{count, plural, one {# Ebene} other {# Ebenen}}",
+    "zoom": "Zoom",
+    "zoomPresets": "Zoom-Voreinstellungen",
+    "fit": "Einpassen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "findTools": "Werkzeuge und Befehle suchen",
+    "noMatch": "Kein Werkzeug und kein Befehl passt zu „{query}“",
+    "searchLabel": "Werkzeuge und Befehle",
+    "allTools": "Alle Werkzeuge",
+    "dismiss": "Ausblenden",
+    "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}}",
+    "clearSelection": "Auswahl aufheben",
+    "rating": "{count, plural, =0 {Keine Sterne} one {# Stern} other {# Sterne}}",
+    "flagged": "Markiert",
+    "rejected": "Abgelehnt",
+    "moreActions": "Weitere Aktionen",
+    "fieldLabel": "{label}:",
+    "fillColor": "Füllung (X)",
+    "strokeColor": "Kontur (X)",
+    "swapFillStroke": "Füllung und Kontur tauschen (Umschalt+X)",
+    "defaultFillStroke": "Standard für Füllung und Kontur (D)",
+    "noPaint": "Keine (/)",
+    "layerMask": "Ebenenmaske von {name}",
+    "targetLayer": "{name} als Ziel",
+    "targetedLayer": "{name} ist als Ziel gewählt"
+  },
+  "opPanel": {
+    "minimize": "Minimieren",
+    "restore": "Wiederherstellen",
+    "close": "Schließen",
+    "minimizeOp": "{name} minimieren",
+    "restoreOp": "{name} wiederherstellen",
+    "closeOp": "{name} schließen"
+  },
+  "operations": {
+    "apply": "Anwenden",
+    "cancel": "Abbrechen",
+    "failed": "Konnte nicht angewendet werden: {message}",
+    "useSelection": "Auswahl verwenden",
+    "addItem": "Zu {field} hinzufügen",
+    "removeItem": "{item} entfernen",
+    "item": "{field} {index}",
+    "nothingPicked": "Nichts ausgewählt",
+    "pickInView": "In der Ansicht auswählen…",
+    "picked": "{count, plural, one {# ausgewählt} other {# ausgewählt}}",
+    "set": "{field} festlegen",
+    "json": "JSON-Wert",
+    "invalidJson": "Das ist kein gültiges JSON.",
+    "errors": {
+      "required": "Ist erforderlich.",
+      "type": "Muss {expected} sein.",
+      "integer": "Muss eine ganze Zahl sein.",
+      "enum": "Muss einer dieser Werte sein: {expected}.",
+      "const": "Muss {expected} sein.",
+      "minimum": "Muss mindestens {expected} sein.",
+      "maximum": "Darf höchstens {expected} sein.",
+      "exclusiveMinimum": "Muss größer als {expected} sein.",
+      "exclusiveMaximum": "Muss kleiner als {expected} sein.",
+      "minItems": "Braucht mindestens {expected} Elemente.",
+      "maxItems": "Akzeptiert höchstens {expected} Elemente.",
+      "additional": "Ist kein Feld dieses Objekts.",
+      "pattern": "Hat das falsche Format.",
+      "anyOf": "Entspricht keiner zulässigen Form."
+    },
+    "useSelectionFor": "Auswahl für {field} verwenden",
+    "filter": "{field} filtern",
+    "addTo": "Zu {field} hinzufügen",
+    "choose": "Auswählen…",
+    "chooseFor": "{field} auswählen",
+    "recordName": "Name in {field}",
+    "recordValue": "Wert von {name}",
+    "recordNewName": "Neuer Name in {field}"
+  },
+  "bomTable": {
+    "quantity": "Quantity",
+    "partNumber": "Part",
+    "partNumberTitle": "The part number, else the manufacturer part number (MPN)",
+    "name": "Name",
+    "qty": "Qty",
+    "supplier": "Supplier",
+    "unit": "Unit",
+    "unitTitle": "The unit price the roll-up chose at a quantity of {quantity}",
+    "extended": "Ext.",
+    "extendedTitle": "What the line adds to one product: its order at the chosen quantity, over that quantity",
+    "made": "made",
+    "noPrice": "No price",
+    "rodNoMaterial": "No material stated",
+    "rodLength": "{length} mm",
+    "rodStrands": "{strands, plural, one {# strand} other {# strands}}",
+    "rodFrom": "Start held on {on} ({kind})",
+    "rodTo": "End held on {on} ({kind})",
+    "lines": "{lines, plural, one {# line} other {# lines}}, {parts, plural, one {# part} other {# parts}}",
+    "extendedTotal": "Lines at {quantity}: {total} per product",
+    "rollupTotal": "Roll-up total with process, assembly and inspection: {total}",
+    "unpriced": "{count, plural, one {# line has no price} other {# lines have no price}}",
+    "pending": "{count, plural, one {# design an item names is} other {# designs items name are}} priced by commandagi check",
+    "short": "Short",
+    "shortTitle": "Units the offers do not cover at a quantity of {quantity}",
+    "shortOf": "{short} of {need} not covered",
+    "needOf": "The order for {quantity} makes {need}: {use} used, the rest spares, attrition or a panel's",
+    "qtyAndNeed": "{qty} ({need})",
+    "through": "{offer} through {via}",
+    "shortLines": "{count, plural, one {# line is short} other {# lines are short}} at {quantity}",
+    "shortLine": "{part}: {covered} of {need} covered, {short} short.",
+    "shortNext": "Next: {offers}.",
+    "shortNoOffer": "No other offer fills it.",
+    "indication": "an indication, not a price",
+    "notApproved": "Not approved",
+    "useOf": "{use} × {quantity} = {total}",
+    "buys": "{offer}: buy {ordered} × {pack}",
+    "buysCount": "{offer}: buy {ordered}"
+  }
+}

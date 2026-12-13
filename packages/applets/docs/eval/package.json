@@ -1,0 +1,38 @@
+{
+  "name": "commandagi-docs-eval",
+  "version": "0.1.0",
+  "license": "MIT",
+  "optionalEnv": [
+    "DOC_EVAL_TOKEN"
+  ],
+  "private": true,
+  "type": "module",
+  "description": "Headless Document export. Renders a page (what a `.page.tsx` declares) (the block-based office 'Document' model) to PDF (the editor's own print layout run in headless Chromium, written by the editor's own composer with embedded Noto font subsets) and DOCX (structural, from the parsed run model). The render half of the editor-observation plane (docs/architecture/platform/EDITOR_OBSERVATION.md) for Document.",
+  "scripts": {
+    "bundle-layout": "node scripts/bundle-layout.mjs",
+    "prepare-engine": "node scripts/prepare.mjs",
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "selfcheck": "tsx scripts/selfcheck.ts",
+    "typecheck": "node scripts/prepare.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "@cantoo/fontkit": "^2.0.12",
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@expo-google-fonts/noto-sans": "^0.4.2",
+    "@expo-google-fonts/noto-sans-arabic": "^0.4.3",
+    "@expo-google-fonts/noto-sans-devanagari": "^0.4.1",
+    "@expo-google-fonts/noto-sans-hebrew": "^0.4.1",
+    "@expo-google-fonts/noto-sans-kr": "^0.4.4",
+    "@expo-google-fonts/noto-sans-mono": "^0.4.2",
+    "@expo-google-fonts/noto-sans-sc": "^0.4.4",
+    "@expo-google-fonts/noto-serif": "^0.4.2",
+    "docx": "^9.1.0",
+    "nanoid": "^5.1.11",
+    "puppeteer-core": "^23.11.1",
+    "tsx": "^4.22.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

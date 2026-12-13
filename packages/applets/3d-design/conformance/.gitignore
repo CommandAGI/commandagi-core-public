@@ -1,0 +1,6 @@
+node_modules/
+# A run writes results/<engine>.json and the nightly results/nightly/<date>/: neither is committed. A run that is
+# evidence is copied whole to results/<date>/ and committed with its docs/verification.md entry.
+results/*.json
+results/nightly/
+results/sweep3d-*/

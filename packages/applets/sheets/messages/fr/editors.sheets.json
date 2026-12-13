@@ -1,0 +1,269 @@
+{
+  "editor": {
+    "loading": "Ouverture…",
+    "loadFailed": "Impossible de charger le fichier ({status}).",
+    "download": "Télécharger",
+    "close": "Fermer",
+    "readOnlyDataset": "Jeu de données en lecture seule : interrogez-le. Enregistrez un classeur pour ajouter des feuilles modifiables.",
+    "undo": "Annuler (⌘Z)",
+    "redo": "Rétablir (⌘⇧Z)",
+    "tablesRail": "Tableaux",
+    "menuSave": "Enregistrer (.sheet.tsx)",
+    "csvNeedsResult": "Ouvrez {sheet} et lancez d'abord sa requête : un CSV d'une feuille de données contient le résultat affiché.",
+    "clearFilter": "Effacer le filtre"
+  },
+  "tabs": {
+    "rename": "Renommer la feuille",
+    "moveLeft": "Déplacer à gauche",
+    "moveRight": "Déplacer à droite",
+    "delete": "Supprimer la feuille",
+    "actionsFor": "Actions pour {name}",
+    "add": "Ajouter une feuille",
+    "addDataSource": "Ajouter une source de données",
+    "addDataSourceTitle": "Ajouter une source de données (surface / URL HTTP)",
+    "emptySubmenu": "Rien pour l'instant."
+  },
+  "panels": {
+    "column": "Colonne {column}",
+    "noTables": "Aucun tableau.",
+    "toggleColumns": "Afficher ou masquer les colonnes",
+    "viewBadge": "Vue",
+    "cell": "Cellule",
+    "content": "Contenu",
+    "emptyCell": "Vide",
+    "numberFormatLabel": "Format des nombres",
+    "style": "Style",
+    "wrap": "Retour à la ligne",
+    "alignLabel": "Alignement",
+    "clearCell": "Effacer la cellule",
+    "pivot": "Tableau croisé",
+    "chart": "Graphique",
+    "align": {
+      "left": "Gauche",
+      "center": "Centre",
+      "right": "Droite"
+    },
+    "numberFormat": {
+      "general": "Général",
+      "number": "Nombre",
+      "int": "Entier",
+      "currency": "Monétaire",
+      "percent": "Pourcentage",
+      "date": "Date"
+    },
+    "deleteChart": "Supprimer le graphique",
+    "deletePivot": "Supprimer le tableau croisé dynamique",
+    "filter": "Filtre · {range}",
+    "removeCriterion": "Supprimer le test de la colonne {column}",
+    "clearFilter": "Effacer le filtre",
+    "filterTest": {
+      "equals": "est",
+      "notEquals": "n'est pas",
+      "contains": "Contient",
+      "greater": "est supérieur à",
+      "less": "est inférieur à",
+      "blank": "est vide",
+      "notBlank": "n'est pas vide"
+    },
+    "bold": "Gras",
+    "italic": "Italique"
+  },
+  "chartAria": {
+    "bar": "Graphique à barres",
+    "line": "Graphique en courbes",
+    "area": "Graphique en aires",
+    "scatter": "Nuage de points",
+    "pie": "Graphique circulaire"
+  },
+  "grid": {
+    "formulaError": "Erreur de formule",
+    "formulaPlaceholder": "Saisissez une valeur ou =FORMULE",
+    "filtered": "Cette colonne est filtrée",
+    "openChart": "{name} — double-cliquez pour l'ouvrir dans la vue Graphique"
+  },
+  "selectionPalette": {
+    "copy": "Copier",
+    "bold": "Gras",
+    "italic": "Italique",
+    "formatHint": "Format des nombres",
+    "alignHint": "Alignement",
+    "mixed": "Mixte",
+    "autofitColumn": "Ajuster la largeur de la colonne",
+    "deleteRange": "Effacer le contenu"
+  },
+  "data": {
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Exécuter",
+    "liveSurface": "Surface en direct · <name>{engine}</name> — projection en lecture seule.",
+    "refresh": "Actualiser",
+    "rowCount": "{count, plural, one {{formatted} ligne} other {{formatted} lignes}}",
+    "elapsed": "{ms} ms",
+    "capped": "Limité",
+    "runToSee": "Lancez une requête pour voir les résultats.",
+    "noResults": "Aucun résultat pour l'instant."
+  },
+  "pivotView": {
+    "dataSheet": "Un tableau croisé dynamique lit les cellules d'une feuille de grille. Pour regrouper une feuille de données, utilisez GROUP BY dans sa requête.",
+    "none": "{sheet} n'a pas de tableau croisé dynamique.",
+    "insert": "Tableau croisé dynamique",
+    "pivots": "Tableaux croisés dynamiques de cette feuille",
+    "problem": "Ce tableau croisé dynamique ne peut pas être affiché : {message}"
+  },
+  "chartView": {
+    "needNumeric": "La plage du graphique n'a aucune ligne sous son en-tête.",
+    "dataSheet": "Un graphique lit les cellules d'une feuille de grille. Une feuille de données n'en a pas.",
+    "none": "{sheet} n'a pas de graphique.",
+    "insert": "Insérer un graphique",
+    "charts": "Graphiques de cette feuille",
+    "problem": "Ce graphique ne peut pas être dessiné : {message}"
+  },
+  "source": {
+    "title": "Ajouter une source de données",
+    "tabSurface": "Surface",
+    "tabRemote": "URL HTTP",
+    "endpointUrl": "URL du point d'accès",
+    "urlPlaceholder": "https://example.com/data.parquet",
+    "urlHint": "Renvoie du CSV, JSON, NDJSON ou Parquet. Récupéré côté serveur (sans CORS) et chargé dans le moteur du navigateur, entièrement interrogeable en SQL.",
+    "addSource": "Ajouter la source",
+    "surface": {
+      "threads": {
+        "label": "Conversations",
+        "hint": "Vos exécutions d'agents et vos mondes"
+      },
+      "drive": {
+        "label": "Fichiers Drive",
+        "hint": "Tout ce qui est dans votre Drive"
+      },
+      "snapshots": {
+        "label": "Instantanés",
+        "hint": "États de machines capturés"
+      },
+      "devices": {
+        "label": "Appareils",
+        "hint": "Caméras, bras, hôtes"
+      },
+      "notifications": {
+        "label": "Notifications",
+        "hint": "Le fil de votre boîte de réception"
+      },
+      "credits": {
+        "label": "Historique des crédits",
+        "hint": "Entrées du registre"
+      },
+      "marketplace": {
+        "label": "Mes annonces",
+        "hint": "Vos offres sur la place de marché"
+      }
+    },
+    "close": "Fermer"
+  },
+  "summary": {
+    "readFailed": "Impossible de lire le classeur",
+    "loading": "Chargement du classeur…",
+    "extent": "{rows}×{cols}",
+    "cells": "{count, plural, one {{formatted} cellule} other {{formatted} cellules}}",
+    "formulas": "{count, plural, one {{formatted} formule} other {{formatted} formules}}",
+    "dataSheet": "Données · {kind}"
+  },
+  "operations": {
+    "sortRange": {
+      "label": "Trier",
+      "description": "Trier les lignes d'une plage selon l'une de ses colonnes. Les lignes se déplacent ensemble ; une formule d'une ligne déplacée continue de pointer vers sa propre ligne. Les cellules vides vont en dernier.",
+      "params": {
+        "sheet": "Feuille",
+        "range": "Plage",
+        "by": "Trier par colonne",
+        "descending": "Le plus grand en premier",
+        "header": "La première ligne est un en-tête"
+      }
+    },
+    "pivotTable": {
+      "label": "Tableau croisé dynamique",
+      "description": "Créer un tableau croisé dynamique d'une plage : un élément <pivot> dans le code de la feuille, qui regroupe les lignes selon un champ (et, en option, un deuxième en colonnes) et agrège un troisième. La vue Tableau croisé dynamique le calcule à partir des cellules à chaque modification ; rien n'est calculé dans le fichier.",
+      "params": {
+        "sheet": "Feuille",
+        "range": "Plage source",
+        "rows": "Lignes",
+        "columns": "Colonnes",
+        "value": "Valeur",
+        "aggregate": "Agrégat",
+        "name": "Nom"
+      }
+    },
+    "export": {
+      "label": "Exporter",
+      "description": "Exporter le classeur : un classeur Excel (.xlsx : chaque feuille de grille, formules sous forme de formules Excel avec leurs résultats, formats de nombres et styles de base ; un filtre sous forme de plage et de lignes masquées ; un tableau croisé dynamique sous forme de feuille de valeurs ; pas de graphiques) ou les valeurs d'une feuille en CSV. Sur le serveur, la fonction renvoie le fichier en base64 et ce que le format n'a pas conservé ; en cas d'erreur, aucun fichier n'existe.",
+      "params": {
+        "format": "Format",
+        "sheet": "Feuille"
+      },
+      "values": {
+        "format": {
+          "xlsx": "Excel (.xlsx)",
+          "csv": "CSV"
+        }
+      }
+    },
+    "insertChart": {
+      "label": "Insérer un graphique",
+      "description": "Insérer un graphique d'une plage d'une feuille : un élément <chart> dans le code de la feuille. La première ligne de la plage nomme les champs ; un champ sert d'étiquette aux points, et chaque champ de série est tracé. La vue Graphique l'affiche et le modifie ; rien n'est calculé dans le fichier.",
+      "params": {
+        "sheet": "Feuille",
+        "range": "Plage",
+        "kind": "Type",
+        "category": "Catégorie (étiquettes)",
+        "series": "Séries (valeurs)",
+        "title": "Titre",
+        "at": "À la cellule",
+        "name": "Nom"
+      }
+    },
+    "filter": {
+      "label": "Filtre",
+      "description": "Filtrer une feuille par le test d'une colonne : un élément <filter> dans le code de la feuille, avec un <criterion> par colonne. Les lignes de la plage sous son en-tête qui échouent à un test sont masquées ; rien n'est supprimé. Le test précédent d'une colonne est remplacé.",
+      "params": {
+        "sheet": "Feuille",
+        "range": "Plage",
+        "column": "Colonne",
+        "test": "Garder les lignes où elle",
+        "value": "Valeur"
+      }
+    }
+  },
+  "values": {
+    "AggFn": {
+      "sum": "Somme",
+      "count": "Nombre",
+      "avg": "Moyenne",
+      "min": "Minimum",
+      "max": "Maximum",
+      "first": "Premier"
+    },
+    "ChartKind": {
+      "bar": "Barres",
+      "line": "Courbes",
+      "area": "Aires",
+      "scatter": "Nuage de points",
+      "pie": "Secteurs"
+    },
+    "FilterTest": {
+      "equals": "est",
+      "notEquals": "n'est pas",
+      "contains": "Contient",
+      "greater": "est supérieur à",
+      "less": "est inférieur à",
+      "blank": "est vide",
+      "notBlank": "n'est pas vide"
+    }
+  },
+  "exportLosses": {
+    "title": "Non conservé par ce format",
+    "charts": "{count, plural, one {# graphique n'est pas dans le fichier.} other {# graphiques ne sont pas dans le fichier.}}",
+    "pivots": "{count, plural, one {# tableau croisé dynamique est écrit sous forme de feuille de valeurs.} other {# tableaux croisés dynamiques sont écrits sous forme de feuilles de valeurs.}}",
+    "filterCriteria": "{count, plural, one {Le filtre de # feuille conserve sa plage et ses lignes masquées, pas ses tests.} other {Les filtres de # feuilles conservent leurs plages et leurs lignes masquées, pas leurs tests.}}",
+    "dataSheets": "{count, plural, one {# feuille de données n'est pas dans le fichier.} other {# feuilles de données ne sont pas dans le fichier.}}",
+    "csvOneSheet": "{count, plural, one {# autre feuille n'est pas dans le fichier.} other {# autres feuilles ne sont pas dans le fichier.}}",
+    "csvValues": "{count, plural, one {# cellule perd sa formule ou son format : le fichier contient des valeurs.} other {# cellules perdent une formule ou un format : le fichier contient des valeurs.}}",
+    "csvFilter": "Le fichier contient toutes les lignes : le filtre n'est pas appliqué."
+  }
+}

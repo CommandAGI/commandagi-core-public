@@ -1,0 +1,27 @@
+CommandAGI pone este navegador en tu cuenta como una máquina propia, para que tus agentes puedan ver y usar tus pestañas.
+
+INICIAR SESIÓN
+Haz clic en Iniciar sesión en la ventana de la barra de herramientas. Se abre una ventana de Chrome en commandagi.com, donde inicias sesión y apruebas «CommandAGI para Chrome». Eso es todo: no hace falta la app de escritorio. La extensión guarda solo lo que renueva la conexión de este navegador, nunca una clave de tu cuenta. Puedes terminarlo en cualquier momento en Apps conectadas, o con Desvincular.
+
+TUS PESTAÑAS
+Un agente al que des permiso puede listar tus pestañas y ver cuál estás mirando, observar o leer cualquiera, y hacer clic, escribir y abrir páginas en ellas. Los clics y las teclas pasan por el protocolo DevTools de Chrome, así que la página los recibe como entrada real, en tus propias sesiones iniciadas. Chrome muestra una barra mientras se controla una pestaña; cancélala y el agente se detiene en esa pestaña al instante.
+
+TÚ DECIDES
+Iniciar sesión no da control a ningún agente. Lo que un agente puede hacer con este navegador lo dicen tus permisos permanentes en CommandAGI, y cada acción se registra antes de enviarse.
+
+UN ROBOT CON CABLE
+La ventana del robot mantiene abierto un puerto serie para un robot por USB, así el puerto sobrevive a la pestaña. Eliges el puerto una vez.
+
+LO QUE NO PUEDE HACER
+No puede tocar tu equipo: ni archivos, ni programas, ni entrada fuera del navegador. No inyecta scripts en las páginas. Si quieres todo tu equipo en CommandAGI, instala la app de escritorio; cuando está abierta, esta extensión le entrega las pestañas.
+
+LOS PERMISOS QUE PIDE
+- debugger: eventos reales de ratón y teclado, capturas de pestañas y una página leída como texto.
+- tabs: títulos y direcciones de las pestañas, para que un agente las liste y tú fijes una.
+- identity: la ventana de inicio de sesión.
+- native messaging: para detectar la app de escritorio de CommandAGI y cederle el paso.
+- storage: la conexión de este navegador y tu pestaña fijada.
+- api.commandagi.com, 127.0.0.1 y localhost: para poner este navegador en tu cuenta, o vincularlo con la app de CommandAGI de este equipo.
+
+Soporte: https://commandagi.com/support
+Privacidad: https://commandagi.com/legal/privacy

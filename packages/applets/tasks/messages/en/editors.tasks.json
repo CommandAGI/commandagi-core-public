@@ -1,0 +1,77 @@
+{
+  "operations": {
+    "create": {
+      "label": "New task",
+      "description": "A task is a `.task.tsx` document in code (default folder `Tasks/`), which is the source of truth; the index that queries read is derived from it. `assignees` are `user:<id>` or `agent:<id>`: a task assigned to an agent is work that can run. `parentId` nests it as a subtask (a subtask is a task: the same fields, its own file). `projects` are project document ids; a task may be in many.",
+      "params": {
+        "title": "Title",
+        "glyph": "Glyph",
+        "status": "Status",
+        "priority": "Priority",
+        "assignees": "Assignees",
+        "projects": "Projects",
+        "blockedBy": "Blocked by",
+        "labels": "Labels",
+        "startAt": "Starts",
+        "dueAt": "Due",
+        "body": "Detail",
+        "threadId": "Thread",
+        "parentId": "Subtask of",
+        "dir": "Folder",
+        "taskKey": "Key"
+      },
+      "values": {
+        "status": {
+          "todo": "To do",
+          "doing": "Doing",
+          "blocked": "Blocked",
+          "done": "Done",
+          "cancelled": "Cancelled"
+        },
+        "priority": {
+          "none": "No priority",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "urgent": "Urgent"
+        }
+      }
+    },
+    "update": {
+      "label": "Update task",
+      "description": "Changes a task (or a subtask: they are the same thing) by id. Only the fields you pass change; a list replaces the list. A status of done or cancelled closes the task and stamps `closedAt`; reopening clears it. A write that loses a race against another edit is refused (409 or 412) and never merged: read the task again with task_get, then retry."
+    },
+    "assign": {
+      "label": "Assignees",
+      "description": "Set who is responsible for the open task. The list replaces the task's list.",
+      "params": {
+        "assignees": "Assignees"
+      }
+    },
+    "setProjects": {
+      "label": "Projects",
+      "description": "Set the projects the open task is in. The list replaces the task's list.",
+      "params": {
+        "projects": "Projects"
+      }
+    },
+    "setBlockedBy": {
+      "label": "Blocked by",
+      "description": "Set the tasks that must finish before the open task. The list replaces the task's list.",
+      "params": {
+        "blockedBy": "Blocked by"
+      }
+    }
+  },
+  "errors": {
+    "changed": "The task changed since this page read it, so nothing was written. Reload and try again.",
+    "unversioned": "This task loaded without a version, so it cannot be changed safely. Reload the page first.",
+    "notCreated": "The task was not created.",
+    "notSaved": "The change was not saved.",
+    "offline": "Nothing was written: you may be offline."
+  },
+  "picks": {
+    "agent": "Agent",
+    "notResolved": "Not resolved"
+  }
+}

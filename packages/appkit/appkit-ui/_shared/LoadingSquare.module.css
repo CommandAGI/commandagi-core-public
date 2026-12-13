@@ -1,0 +1,17 @@
+/* Layout for the "heavy dep is loading" UX: the CommandAGI looped-square mark (drawn by
+   @commandagi/ui's LogoLoader) stacked over a single percent line. Monochrome, theme-driven —
+   the mark inherits --accent; the label uses --text-dim. The mark's draw animation and
+   prefers-reduced-motion handling live in LogoLoader, so nothing motion-related lives here. */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--text-dim, #8a8a8a);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}

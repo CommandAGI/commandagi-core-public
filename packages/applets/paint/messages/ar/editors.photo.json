@@ -1,0 +1,379 @@
+{
+  "editor": {
+    "loading": "جارٍ تحميل {name}",
+    "graphTitle": "صورة فوتوغرافية",
+    "exported": "تم التصدير بصيغة {format}",
+    "groups": {
+      "tools": "الأدوات",
+      "edit": "تحرير",
+      "develop": "معالجة",
+      "layer": "طبقة",
+      "view": "عرض",
+      "file": "ملف",
+      "navigate": "تنقل"
+    },
+    "hint": {
+      "crop": "يقص الصورة ويعدل استواءها",
+      "hand": "يحرّك العرض",
+      "zoom": "يكبّر العرض ويصغّره"
+    },
+    "cmd": {
+      "undo": "تراجع",
+      "redo": "إعادة",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "fit": "ملاءمة للشاشة",
+      "actual": "100%"
+    },
+    "error": {
+      "fetch": "تعذّر تحميل الملف (HTTP {status})",
+      "open": "تعذّر فتح {fileName}: {message}",
+      "save": "تعذّر الحفظ: {message}",
+      "export": "فشل التصدير: {message}",
+      "importNeedsHost": "لا يستطيع هذا المضيف كتابة صورة فوتوغرافية في شيفرة بجانب الصورة.",
+      "saveAsFailed": "تعذّر إنشاء {name}.",
+      "missingPixels": "تعذّرت قراءة ملف الصورة {file} الذي تسمّيه الشيفرة.",
+      "notCode": "{name} ليس صورة فوتوغرافية في شيفرة (.img.tsx) ولا صورة."
+    }
+  },
+  "layers": {
+    "blend": {
+      "normal": "عادي",
+      "multiply": "ضرب",
+      "screen": "شاشة",
+      "overlay": "تراكب",
+      "darken": "تعتيم",
+      "lighten": "تفتيح",
+      "color-dodge": "تفتيح الألوان",
+      "color-burn": "حرق الألوان",
+      "hard-light": "ضوء قوي",
+      "soft-light": "ضوء ناعم",
+      "difference": "فرق",
+      "exclusion": "استثناء",
+      "hue": "تدرج اللون",
+      "saturation": "التشبع",
+      "color": "اللون",
+      "luminosity": "السطوع"
+    }
+  },
+  "studio": {
+    "adjust": {
+      "exposure": "التعريض",
+      "levels": "المستويات",
+      "curves": "المنحنيات",
+      "hsl": "تدرج اللون/التشبع",
+      "vibrance": "الحيوية",
+      "colorBalance": "توازن الألوان",
+      "blackWhite": "أبيض وأسود",
+      "invert": "عكس",
+      "threshold": "عتبة",
+      "posterize": "تبسيط الألوان",
+      "develop": "معالجة"
+    },
+    "filter": {
+      "gaussianBlur": "طمس غاوسي",
+      "unsharpMask": "قناع غير الحاد",
+      "sharpen": "تحديد الحواف",
+      "noise": "تشويش"
+    },
+    "properties": "الخصائص",
+    "layers": "الطبقات",
+    "addFilter": "إضافة فلتر",
+    "document": "المستند",
+    "canvasSize": "اللوحة",
+    "pixelLayer": "بكسلات",
+    "solidColor": "لون مصمت",
+    "gradient": "تدرج",
+    "group": "مجموعة",
+    "strokes": "{count, plural, one {ضربة واحدة} two {ضربتان} few {# ضربات} many {# ضربة} other {# ضربة}}",
+    "layerCount": "{count, plural, one {طبقة واحدة} two {طبقتان} few {# طبقات} many {# طبقة} other {# طبقة}}",
+    "layerN": "الطبقة {n}",
+    "colorFillN": "تعبئة لون {n}",
+    "newLayer": "طبقة جديدة",
+    "newFillLayer": "طبقة تعبئة جديدة",
+    "newAdjustmentLayer": "طبقة تعديل جديدة",
+    "deleteLayer": "حذف الطبقة",
+    "addMask": "إضافة قناع تدرج",
+    "removeMask": "إزالة القناع",
+    "mask": "القناع",
+    "maskStart": "البداية",
+    "maskEnd": "النهاية",
+    "invertMask": "عكس",
+    "shape": "الشكل",
+    "linear": "خطي",
+    "radial": "شعاعي",
+    "color": "اللون",
+    "position": "الموضع",
+    "clipToBelow": "قص إلى الطبقة أدناه",
+    "kindPixels": "طبقات البكسلات",
+    "kindAdjustments": "طبقات التعديل",
+    "kindFills": "طبقات التعبئة",
+    "removeFilter": "إزالة {name}",
+    "radius": "نصف القطر",
+    "amount": "المقدار",
+    "threshold": "العتبة",
+    "channel": "القناة",
+    "rgb": "RGB",
+    "red": "أحمر",
+    "green": "أخضر",
+    "blue": "أزرق",
+    "yellow": "أصفر",
+    "cyan": "سماوي",
+    "magenta": "أرجواني",
+    "offset": "الإزاحة",
+    "gamma": "غاما",
+    "hue": "تدرج اللون",
+    "saturation": "التشبع",
+    "lightness": "الإضاءة",
+    "vibrance": "الحيوية",
+    "tone": "النغمة",
+    "shadows": "الظلال",
+    "midtones": "متوسطات الإضاءة",
+    "highlights": "الأضواء",
+    "cyanRed": "سماوي–أحمر",
+    "magentaGreen": "أرجواني–أخضر",
+    "yellowBlue": "أصفر–أزرق",
+    "preserveLuminosity": "الحفاظ على السطوع",
+    "thresholdLevel": "المستوى",
+    "levels": "المستويات",
+    "curve": "منحنى النغمة",
+    "curvePoint": "النقطة {n}: الدخل {input}، الخرج {output}",
+    "inputLevels": "مستويات الدخل",
+    "outputLevels": "مستويات الخرج",
+    "inputBlack": "أسود الدخل",
+    "inputWhite": "أبيض الدخل",
+    "outputBlack": "أسود الخرج",
+    "outputWhite": "أبيض الخرج",
+    "exposure": "التعريض",
+    "contrast": "التباين",
+    "whites": "الأبيض",
+    "blacks": "الأسود",
+    "temperature": "الحرارة",
+    "tint": "الصبغة",
+    "dehaze": "إزالة الضباب",
+    "vignette": "التظليل الطرفي",
+    "grain": "الحبيبات",
+    "edit": "تحرير",
+    "histogram": "المدرج التكراري",
+    "auto": "تلقائي",
+    "bw": "أبيض وأسود",
+    "blackAndWhite": "أبيض وأسود",
+    "reset": "إعادة الضبط",
+    "resetEdit": "إعادة ضبط التعديل",
+    "profile": "الملف",
+    "profileColor": "لون",
+    "profileMono": "أحادي اللون",
+    "light": "الإضاءة",
+    "effects": "المؤثرات",
+    "cropFrame": "إطار القص، {width} × {height} بكسل",
+    "cropDone": "تم",
+    "cropCancel": "إلغاء",
+    "straighten": "تعديل الاستواء",
+    "beforeAfter": "قبل / بعد",
+    "before": "قبل",
+    "after": "بعد",
+    "filmstrip": "شريط الأفلام",
+    "rating": "التقييم",
+    "rateN": "{count, plural, =0 {بلا نجوم} one {نجمة واحدة} two {نجمتان} few {# نجوم} many {# نجمة} other {# نجمة}}",
+    "reject": "مرفوض",
+    "cannotRate": "لا يمكن تقييم {name}: صيغ PNG وJPEG وWebP فقط تحمل التقييم في XMP الخاص بهما.",
+    "pick": "مختارة",
+    "placeTitle": "ضع صورة من هذا المجلد",
+    "placeNone": "لا توجد صورة في هذا المجلد لوضعها. ضع ملف PNG أو JPEG بجانب هذا الملف.",
+    "placeName": "ضع {name}",
+    "keys": {
+      "click": "نقرة",
+      "altClick": "Alt+نقرة",
+      "drag": "سحب"
+    },
+    "hints": {
+      "pan": "للتحريك",
+      "zoomIn": "للتكبير",
+      "zoomOut": "للتصغير",
+      "beforeAfter": "قبل وبعد",
+      "rate": "نجوم",
+      "cropDrag": "مقبض للقص، والداخل للتحريك",
+      "cropDone": "للقص",
+      "cropCancel": "للإلغاء"
+    },
+    "shapeLayer": "الشكل",
+    "texture": "الملمس",
+    "clarity": "الوضوح",
+    "rotateLeft": "تدوير لليسار",
+    "rotateRight": "تدوير لليمين",
+    "canvasSizeEdit": "تغيير…",
+    "newGradientFillLayer": "طبقة تعبئة تدرج جديدة",
+    "gradientFillN": "تعبئة تدرج {n}"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "التعديلات",
+      "image": "الصورة",
+      "file": "ملف",
+      "filters": "الفلاتر"
+    },
+    "canvasSize": {
+      "label": "حجم اللوحة…",
+      "description": "اجعل حجم اللوحة جديداً؛ تحتفظ الصورة ببكسلاتها وتبقى عند المرساة.",
+      "params": {
+        "width": "العرض",
+        "height": "الارتفاع",
+        "anchor": "المرساة"
+      }
+    },
+    "addExposure": {
+      "label": "التعريض",
+      "description": "أضف طبقة تعديل تعريض: التعريض بالوقفات، والإزاحة، وغاما، في الضوء الخطي.",
+      "params": {
+        "ev": "التعريض",
+        "offset": "الإزاحة",
+        "gamma": "غاما"
+      }
+    },
+    "addLevels": {
+      "label": "المستويات",
+      "description": "أضف طبقة تعديل مستويات: نقطتا الأسود والأبيض للدخل، وغاما متوسطات الإضاءة، ونطاق الخرج.",
+      "params": {
+        "channel": "القناة",
+        "inBlack": "أسود الدخل",
+        "inWhite": "أبيض الدخل",
+        "gamma": "غاما",
+        "outBlack": "أسود الخرج",
+        "outWhite": "أبيض الخرج"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "أحمر",
+          "g": "أخضر",
+          "b": "أزرق"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "المنحنيات",
+      "description": "أضف طبقة تعديل منحنيات: منحنيات نغمة للمزيج الكامل ولكل قناة. يُرسم منحناها على الطبقة بعد إضافتها."
+    },
+    "addHsl": {
+      "label": "تدرج اللون/التشبع",
+      "description": "أضف طبقة تعديل تدرج اللون/التشبع: حوّل الألوان، وغيّر التشبع والإضاءة.",
+      "params": {
+        "hue": "تدرج اللون",
+        "saturation": "التشبع",
+        "lightness": "الإضاءة"
+      }
+    },
+    "addVibrance": {
+      "label": "الحيوية",
+      "description": "أضف طبقة تعديل حيوية: ترفع الحيوية الألوان الباهتة أكثر من الألوان المشبعة.",
+      "params": {
+        "vibrance": "الحيوية",
+        "saturation": "التشبع"
+      }
+    },
+    "addColorBalance": {
+      "label": "توازن الألوان",
+      "description": "أضف طبقة تعديل توازن الألوان: إزاحات سماوي–أحمر وأرجواني–أخضر وأصفر–أزرق في الظلال ومتوسطات الإضاءة والأضواء.",
+      "params": {
+        "shadows": "الظلال",
+        "midtones": "متوسطات الإضاءة",
+        "highlights": "الأضواء",
+        "preserveLuminosity": "الحفاظ على السطوع"
+      }
+    },
+    "addBlackWhite": {
+      "label": "أبيض وأسود",
+      "description": "أضف طبقة تعديل أبيض وأسود: مقدار ما يضيفه كل لون إلى الرمادي.",
+      "params": {
+        "red": "الأحمر",
+        "yellow": "الأصفر",
+        "green": "الأخضر",
+        "cyan": "السماوي",
+        "blue": "الأزرق",
+        "magenta": "الأرجواني"
+      }
+    },
+    "addInvert": {
+      "label": "عكس",
+      "description": "أضف طبقة تعديل عكس: عكس كل قناة."
+    },
+    "addThreshold": {
+      "label": "عتبة",
+      "description": "أضف طبقة تعديل عتبة: أسود تحت المستوى، وأبيض فوقه.",
+      "params": {
+        "level": "المستوى"
+      }
+    },
+    "addPosterize": {
+      "label": "تبسيط الألوان",
+      "description": "أضف طبقة تعديل تبسيط الألوان: كل قناة في عدد قليل من الخطوات.",
+      "params": {
+        "levels": "المستويات"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "طمس غاوسي",
+      "description": "أضف فلتر طمس غاوسي إلى طبقة بكسلات؛ لا تتغير بكسلات الطبقة.",
+      "params": {
+        "layer": "الطبقة",
+        "radius": "نصف القطر"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "قناع غير الحاد",
+      "description": "أضف فلتر قناع غير الحاد إلى طبقة بكسلات: الفرق عن الطمس، مضافاً إليه مرة أخرى.",
+      "params": {
+        "layer": "الطبقة",
+        "radius": "نصف القطر",
+        "amount": "المقدار",
+        "threshold": "العتبة"
+      }
+    },
+    "addSharpen": {
+      "label": "تحديد الحواف",
+      "description": "أضف فلتر تحديد الحواف إلى طبقة بكسلات.",
+      "params": {
+        "layer": "الطبقة",
+        "amount": "المقدار"
+      }
+    },
+    "addNoise": {
+      "label": "إضافة تشويش",
+      "description": "أضف فلتر تشويش إلى طبقة بكسلات: حبيبات تكون نفسها لنفس البذرة والموضع.",
+      "params": {
+        "layer": "الطبقة",
+        "amount": "المقدار",
+        "monochrome": "أحادي اللون",
+        "seed": "البذرة"
+      }
+    },
+    "export": {
+      "label": "تصدير…",
+      "description": "ادمج الصورة واحفظها بصيغة PNG أو JPEG أو WebP؛ لا يتغير المستند.",
+      "params": {
+        "format": "الصيغة",
+        "quality": "الجودة"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "أعلى اليسار",
+      "top": "أعلى",
+      "topRight": "أعلى اليمين",
+      "left": "يسار",
+      "center": "المركز",
+      "right": "يمين",
+      "bottomLeft": "أسفل اليسار",
+      "bottom": "أسفل",
+      "bottomRight": "أسفل اليمين"
+    }
+  }
+}

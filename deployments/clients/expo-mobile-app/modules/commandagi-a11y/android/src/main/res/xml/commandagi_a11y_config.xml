@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AccessibilityService config for CommandAGI on-device control.
+  - canPerformGestures: enables dispatchGesture (taps, swipes, drags) — the actuation half.
+  - canRetrieveWindowContent + flagRetrieveInteractiveWindows: read the AccessibilityNodeInfo tree
+    (bounds/role/text) — the UI-tree / DOM-eyes half. flagRetrieveInteractiveWindows is also what makes
+    getWindows() return anything, which is how a second visible app (split-screen / freeform) becomes
+    separately addressable instead of only whatever holds focus. It does NOT enable offscreen control:
+    a virtual display needs ADD_TRUSTED_DISPLAY / CREATE_VIRTUAL_DEVICE, both signature|privileged.
+    See ANDROID_CONTROL_REACH in ../../../../../../../index.ts.
+  We listen to a broad set of event types so the tree stays fresh as the screen changes.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+  android:accessibilityEventTypes="typeAllMask"
+  android:accessibilityFeedbackType="feedbackGeneric"
+  android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows|flagReportViewIds"
+  android:canPerformGestures="true"
+  android:canRetrieveWindowContent="true"
+  android:description="@string/commandagi_a11y_description"
+  android:notificationTimeout="100" />

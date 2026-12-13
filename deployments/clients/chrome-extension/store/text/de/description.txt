@@ -1,0 +1,27 @@
+CommandAGI bringt diesen Browser als eigene Maschine in Ihr Konto, damit Ihre Agenten Ihre Tabs sehen und nutzen können.
+
+ANMELDEN
+Klicken Sie im Pop-up der Symbolleiste auf Anmelden. Ein Chrome-Fenster öffnet commandagi.com; dort melden Sie sich an und geben „CommandAGI für Chrome“ frei. Mehr nicht: Eine Desktop-App ist nicht nötig. Die Erweiterung behält nur, was die Verbindung dieses Browsers erneuert, nie einen Schlüssel zu Ihrem Konto. Sie können das jederzeit unter Verbundene Apps oder mit Entkoppeln beenden.
+
+IHRE TABS
+Ein Agent, dem Sie eine Berechtigung geben, kann Ihre Tabs auflisten und sehen, welchen Sie gerade ansehen, jeden davon beobachten oder lesen und darin klicken, tippen und Seiten öffnen. Klicks und Tastendrücke laufen über das DevTools-Protokoll von Chrome, sodass eine Seite sie als echte Eingabe erhält, in Ihren eigenen angemeldeten Sitzungen. Chrome zeigt eine Leiste, solange ein Tab gesteuert wird; brechen Sie sie ab, und der Agent stoppt auf diesem Tab sofort.
+
+SIE ENTSCHEIDEN
+Die Anmeldung gibt keinem Agenten Kontrolle. Was ein Agent mit diesem Browser tun darf, sagen Ihre dauerhaften Berechtigungen in CommandAGI, und jede Aktion wird aufgezeichnet, bevor sie gesendet wird.
+
+EIN ROBOTER AM KABEL
+Das Roboterfenster hält einen seriellen Port für einen Roboter an USB offen, sodass der Port den Tab überdauert. Sie wählen den Port einmal.
+
+WAS SIE NICHT KANN
+Sie kann Ihren Computer nicht berühren: keine Dateien, keine Programme, keine Eingabe außerhalb des Browsers. Sie fügt keine Skripte in Seiten ein. Wenn Sie Ihren ganzen Computer in CommandAGI wollen, installieren Sie die Desktop-App; läuft sie, übergibt ihr diese Erweiterung die Tabs.
+
+DIE BERECHTIGUNGEN
+- debugger: echte Maus- und Tastaturereignisse, Tab-Screenshots und eine Seite als Text.
+- tabs: Titel und Adressen der Tabs, damit ein Agent sie auflisten und Sie einen anheften können.
+- identity: das Anmeldefenster.
+- native messaging: um die CommandAGI-Desktop-App zu erkennen und ihr den Vortritt zu lassen.
+- storage: die Verbindung dieses Browsers und Ihr angehefteter Tab.
+- api.commandagi.com, 127.0.0.1 und localhost: um diesen Browser in Ihr Konto zu bringen oder mit der CommandAGI-App auf diesem Computer zu koppeln.
+
+Support: https://commandagi.com/support
+Datenschutz: https://commandagi.com/legal/privacy

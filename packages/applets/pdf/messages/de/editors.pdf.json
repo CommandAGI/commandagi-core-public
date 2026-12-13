@@ -1,0 +1,1027 @@
+{
+  "pdfApp": {
+    "kind": "PDF",
+    "opening": "Wird geöffnet…",
+    "building": "PDF wird erstellt…",
+    "password": {
+      "title": "Dieses PDF ist geschützt",
+      "prompt": "Geben Sie das Passwort ein, um es zu öffnen.",
+      "label": "Passwort",
+      "open": "Öffnen",
+      "wrong": "Das Passwort ist nicht korrekt."
+    },
+    "failed": "Das PDF konnte nicht geöffnet werden: {reason}",
+    "empty": "Dieses PDF im Code hat noch keine Seiten.",
+    "emptyTeach": "Fügen Sie die Seiten eines PDFs in diesem Ordner hinzu oder eine leere Seite. Jede Seite, die Sie hinzufügen, ist eine <page> im Code.",
+    "notWritten": "Die letzte Änderung wurde nicht gespeichert: {reason}",
+    "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+    "cancel": "Abbrechen",
+    "done": "Fertig",
+    "apply": "Anwenden",
+    "findTools": "Werkzeuge und Befehle suchen",
+    "tasks": {
+      "label": "Aufgaben",
+      "all": "Alle Werkzeuge",
+      "read": "Lesen",
+      "edit": "Bearbeiten",
+      "convert": "Konvertieren",
+      "sign": "Signieren"
+    },
+    "hub": {
+      "title": "Alle Werkzeuge",
+      "fillsign": "Ausfüllen & Signieren",
+      "edit": "PDF bearbeiten",
+      "combine": "Dateien zusammenführen",
+      "organize": "Seiten ordnen",
+      "comment": "Kommentare hinzufügen",
+      "redact": "PDF schwärzen",
+      "prepare": "Formular vorbereiten",
+      "stamp": "Stempel hinzufügen",
+      "certificate": "Zertifikat verwenden",
+      "compare": "Dateien vergleichen",
+      "hidden": "Versteckte Informationen entfernen",
+      "watermark": "Wasserzeichen hinzufügen",
+      "transitions": "Seitenübergänge"
+    },
+    "hubKeys": {
+      "export": "speichern als bild png jpeg text drucken",
+      "fillsign": "ausfüllen formular signieren unterschrift initialen",
+      "edit": "text bild hinzufügen ersetzen verschieben schrift kopfzeile fußzeile",
+      "create": "neu leer bilder",
+      "combine": "zusammenführen verbinden dateien",
+      "organize": "seiten neu anordnen drehen löschen einfügen extrahieren",
+      "comment": "anmerken notiz markieren hervorheben überprüfen",
+      "ocr": "text erkennen scannen",
+      "protect": "passwort verschlüsseln berechtigungen",
+      "redact": "entfernen schwärzen ausblenden",
+      "compress": "optimieren verkleinern größe",
+      "prepare": "formularfelder erstellen",
+      "stamp": "genehmigt entwurf vertraulich",
+      "certificate": "digitale signatur id bestätigen",
+      "compare": "vergleich änderungen unterschiede",
+      "split": "trennen seiten dateien",
+      "headerFooter": "seitenzahlen datum laufender kopf",
+      "bates": "juristische nummerierung präfix anlagen",
+      "hidden": "bereinigen metadaten anhänge skripte javascript lesezeichen ebenen private daten sauber",
+      "deleteLayer": "ebene optionaler inhalt entfernen",
+      "mergeLayer": "ebene optionaler inhalt kombinieren",
+      "watermark": "wasserzeichen hintergrund stempel entwurf vertraulich dahinter",
+      "transitions": "präsentation diashow effekt animation übergang"
+    },
+    "groups": {
+      "tools": "Werkzeuge",
+      "view": "Ansicht",
+      "navigate": "Navigation",
+      "pages": "Seiten",
+      "comments": "Kommentare",
+      "panels": "Bereiche",
+      "edit": "Bearbeiten",
+      "pointer": "Zeiger"
+    },
+    "tools": {
+      "select": "Auswählen",
+      "hand": "Hand",
+      "sign": "Signieren",
+      "certbox": "Unterschrift platzieren"
+    },
+    "hint": {
+      "select": "über Text, um ihn auszuwählen",
+      "hand": "um die Seite zu verschieben",
+      "note": "um eine Notiz zu platzieren",
+      "textbox": "um ein Textfeld zu platzieren",
+      "highlight": "über Text, um ihn hervorzuheben",
+      "underline": "über Text, um ihn zu unterstreichen",
+      "strikeout": "über Text, um ihn durchzustreichen",
+      "squiggly": "über Text, um ihn zu markieren",
+      "draw": "um einen Strich zu zeichnen",
+      "rectangle": "um ein Rechteck zu zeichnen",
+      "ellipse": "um eine Ellipse zu zeichnen",
+      "line": "um eine Linie zu zeichnen",
+      "arrow": "um einen Pfeil zu zeichnen",
+      "sign": "um Ihre Unterschrift zu platzieren",
+      "stamp": "um den Stempel zu platzieren",
+      "redact": "über einen Bereich, um ihn zum Schwärzen zu markieren",
+      "field": "um ein Formularfeld hinzuzufügen",
+      "certbox": "um die Unterschrift zu platzieren",
+      "selectText": "über Text, um ihn auszuwählen",
+      "find": "zum Suchen",
+      "commands": "um Werkzeuge und Befehle zu finden",
+      "moveComment": "um den Kommentar zu verschieben",
+      "deleteComment": "um ihn zu löschen",
+      "organizeClick": "eine Seite, um sie auszuwählen",
+      "organizeDrag": "Seiten, um sie zu verschieben",
+      "organizeShift": "um einen Bereich auszuwählen",
+      "redactDrag": "über einen Bereich, um ihn zu markieren",
+      "redactText": "um den Text zu markieren",
+      "prepareDrag": "um das Feld zu zeichnen",
+      "prepareClick": "um es in der üblichen Größe zu platzieren",
+      "stampClick": "um den Stempel zu platzieren",
+      "stampDrag": "um die Größe festzulegen",
+      "certDrag": "um zu zeichnen, wo die Unterschrift erscheint",
+      "editClick": "um Text zu bearbeiten oder ein Bild auszuwählen",
+      "editDrag": "um es zu verschieben",
+      "prepareMove": "ein Feld, um es zu verschieben; seine Ecke, um es zu skalieren"
+    },
+    "keys": {
+      "click": "Klicken",
+      "drag": "Ziehen",
+      "shiftClick": "Shift+Klick",
+      "selectText": "Text auswählen"
+    },
+    "cmd": {
+      "find": "Im Dokument suchen",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "actualSize": "Originalgröße",
+      "fitPage": "An Seite anpassen",
+      "fitWidth": "An Breite anpassen",
+      "single": "Einzelseite",
+      "two": "Zwei Seiten",
+      "scroll": "Fortlaufendes Scrollen",
+      "rotateViewCw": "Ansicht im Uhrzeigersinn drehen",
+      "rotateViewCcw": "Ansicht gegen den Uhrzeigersinn drehen",
+      "darkPages": "Dunkle Seiten",
+      "lightPages": "Helle Seiten",
+      "print": "Drucken",
+      "nextPage": "Nächste Seite",
+      "previousPage": "Vorherige Seite",
+      "firstPage": "Erste Seite",
+      "lastPage": "Letzte Seite",
+      "goToPage": "Zu Seite springen",
+      "rotatePageCw": "Seite im Uhrzeigersinn drehen",
+      "rotatePageCcw": "Seite gegen den Uhrzeigersinn drehen",
+      "deletePage": "Seite löschen",
+      "insertBlank": "Leere Seite danach einfügen",
+      "highlightSelection": "Markierten Text hervorheben",
+      "underlineSelection": "Markierten Text unterstreichen",
+      "strikeSelection": "Markierten Text durchstreichen",
+      "deleteComment": "Kommentar löschen",
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "show_comments": "Kommentare anzeigen",
+      "show_bookmarks": "Lesezeichen anzeigen",
+      "show_pages": "Seitenminiaturen anzeigen",
+      "show_fields": "Formularfelder anzeigen",
+      "show_layers": "Ebenen anzeigen",
+      "show_attachments": "Anhänge anzeigen",
+      "show_properties": "Dokumenteigenschaften anzeigen",
+      "nextMarkTool": "Nächstes Textmarkierungswerkzeug",
+      "removeHeaderFooter": "Kopf- und Fußzeile entfernen",
+      "removeBates": "Bates-Nummern entfernen",
+      "removeWatermark": "Wasserzeichen entfernen"
+    },
+    "panels": {
+      "comments": "Kommentare",
+      "bookmarks": "Lesezeichen",
+      "pages": "Seiten",
+      "fields": "Formularfelder",
+      "layers": "Ebenen",
+      "attachments": "Anhänge",
+      "properties": "Eigenschaften"
+    },
+    "status": {
+      "page": "Seite",
+      "view": "Seitenansicht"
+    },
+    "find": {
+      "label": "Im Dokument suchen",
+      "placeholder": "Suchen",
+      "count": "{at} von {count}",
+      "none": "Kein Treffer",
+      "matchCase": "Groß-/Kleinschreibung beachten",
+      "wholeWord": "Ganze Wörter",
+      "previous": "Vorheriger Treffer",
+      "next": "Nächster Treffer",
+      "close": "Suche schließen"
+    },
+    "banner": {
+      "fields": "{count, plural, one {Dieses Dokument enthält # interaktives Formularfeld.} other {Dieses Dokument enthält # interaktive Formularfelder.}}",
+      "highlightFields": "Felder hervorheben",
+      "hideFields": "Feldmarkierungen ausblenden",
+      "signed": "Signiert von {names}.",
+      "signatureValid": "Alle Signaturen sind gültig, und das Dokument wurde seit der Signierung nicht verändert.",
+      "signatureUntrusted": "Die Signatur ist intakt: Das Dokument wurde seit der Signierung nicht verändert. Die Identität des Unterzeichners ist nicht vertrauenswürdig.",
+      "signatureChanged": "Die Signaturen sind intakt. Das Dokument wurde nach der Signierung verändert.",
+      "signatureBroken": "Eine Signatur ist beschädigt: Der signierte Inhalt wurde verändert.",
+      "signatureUnknown": "Eine Signatur konnte nicht geprüft werden.",
+      "protected": "Dieses Dokument ist geschützt. Einige Werkzeuge sind nicht verfügbar.",
+      "protectedOwner": "Dieses Dokument ist mit einem Passwort geschützt. Sie haben es mit dem Berechtigungspasswort geöffnet.",
+      "permissions": "Berechtigungen"
+    },
+    "sig": {
+      "verify": "Prüfen",
+      "details": "Details",
+      "empty": "Leeres Signaturfeld {field}",
+      "intact": "Gültig. Das Dokument wurde seit der Signierung nicht verändert.",
+      "intactChanged": "Gültig für das Signierte. Das Dokument wurde danach verändert.",
+      "broken": "Beschädigt: Der signierte Inhalt wurde verändert.",
+      "unsupported": "Nicht geprüft: {why}",
+      "selfSigned": "Selbst signiert.",
+      "issuedBy": "Ausgestellt von {issuer}.",
+      "notTrusted": "Keine vertrauenswürdige Identität.",
+      "timestamped": "Zeitgestempelt am {time} von {authority}.",
+      "timestampBroken": "Der Zeitstempel stimmt nicht überein: {why}",
+      "addValidation": "Prüfdaten hinzufügen",
+      "validationHint": "Speichern Sie die Zertifikate, Sperrlisten und OCSP-Antworten in der Datei, damit die Signaturen später ohne Netzwerk geprüft werden können.",
+      "validationAdded": "{certs} Zertifikate, {crls} Sperrlisten und {ocsps} OCSP-Antworten hinzugefügt.",
+      "validationFailed": "{count, plural, one {# Adresse} other {# Adressen}} konnte nicht gelesen werden ({url}: {why}).",
+      "revoked": "Widerrufen am {at}: Diesem Zertifikat ist nicht zu trauen.",
+      "certificateExpired": "Das Signaturzertifikat war bei der Prüfung abgelaufen.",
+      "certificateNotYetValid": "Das Signaturzertifikat war bei der Prüfung noch nicht gültig."
+    },
+    "palette": {
+      "copy": "Kopieren",
+      "redact": "Schwärzen"
+    },
+    "pending": {
+      "note": "Notiz schreiben",
+      "textbox": "Text eingeben",
+      "post": "Senden"
+    },
+    "comment": {
+      "tool": "Kommentarwerkzeug",
+      "author": "Autor",
+      "color": "Farbe"
+    },
+    "kinds": {
+      "note": "Notiz",
+      "textbox": "Textfeld",
+      "highlight": "Hervorhebung",
+      "underline": "Unterstreichung",
+      "strikeout": "Durchstreichung",
+      "squiggly": "Wellenlinie",
+      "draw": "Zeichnung",
+      "rectangle": "Rechteck",
+      "ellipse": "Ellipse",
+      "line": "Linie",
+      "polygon": "Polygon",
+      "polyline": "Polylinie",
+      "stamp": "Stempel",
+      "caret": "Text einfügen",
+      "attachment": "Anhang"
+    },
+    "comments": {
+      "add": "Kommentar hinzufügen",
+      "addOn": "Kommentar auf Seite {page} hinzufügen",
+      "search": "Kommentare durchsuchen",
+      "showResolved": "Erledigte",
+      "emptyTitle": "Noch keine Kommentare",
+      "emptyText": "Markieren Sie Text und wählen Sie Hervorheben, oder wählen Sie die Haftnotiz (N) und klicken Sie auf die Seite. Kommentare sind echte PDF-Anmerkungen: Jeder Leser zeigt sie an.",
+      "page": "Seite {page}",
+      "reply": "Antworten",
+      "replyTo": "Antworten an {name}",
+      "replyPlaceholder": "Antwort",
+      "resolve": "Erledigt",
+      "reopen": "Wieder öffnen",
+      "resolved": "Erledigt",
+      "resolvedBy": "Erledigt von {name}",
+      "reopenedBy": "Wieder geöffnet von {name}",
+      "stateBy": "{state} von {name}",
+      "delete": "Löschen",
+      "editText": "Text bearbeiten",
+      "anonymous": "Anonym",
+      "move": "Kommentar verschieben"
+    },
+    "bookmarks": {
+      "add": "Lesezeichen hinzufügen",
+      "delete": "Lesezeichen löschen",
+      "rename": "Lesezeichen umbenennen",
+      "title": "Titel des Lesezeichens",
+      "move": "Lesezeichen verschieben",
+      "untitled": "Seite {page}",
+      "emptyTitle": "Keine Lesezeichen",
+      "emptyText": "Fügen Sie ein Lesezeichen für die Seite hinzu, die Sie lesen. Ziehen Sie ein Lesezeichen auf ein anderes, um es zu verschachteln."
+    },
+    "thumbs": {
+      "go": "Zu Seite {page} springen"
+    },
+    "fields": {
+      "emptyTitle": "Keine Formularfelder",
+      "emptyText": "Bereiten Sie ein Formular vor, um Textfelder, Kontrollkästchen, Listen und Signaturfelder hinzuzufügen.",
+      "on": "Ein",
+      "off": "Aus",
+      "signed": "Signiert",
+      "unsigned": "Nicht signiert",
+      "nowhere": "Nicht auf einer Seite",
+      "remove": "{name} entfernen",
+      "emptyPreparing": "Klicken Sie auf die Seite oder ziehen Sie, um ein Feld hinzuzufügen.",
+      "tabOrder": "Tab-Reihenfolge",
+      "orderListed": "Wie aufgelistet",
+      "orderRow": "Nach Zeilen",
+      "orderColumn": "Nach Spalten",
+      "orderStructure": "Nach Struktur",
+      "required": "Pflichtfeld",
+      "buttons": "{count, plural, one {# Schaltfläche} other {# Schaltflächen}}",
+      "properties": "Feldeigenschaften",
+      "rename": "Feld umbenennen",
+      "tooltip": "Hinweistext",
+      "default": "Standard",
+      "multiline": "Mehrzeilig",
+      "readOnly": "Nur lesen"
+    },
+    "layers": {
+      "emptyTitle": "Keine Ebenen",
+      "emptyText": "Dieses Dokument hat keinen optionalen Inhalt.",
+      "note": "Ebenen ein- und ausblenden ändert nur die Ansicht, nicht die Datei.",
+      "offWhenOpened": "Beim Öffnen ausgeblendet",
+      "lock": "Ebene sperren",
+      "unlock": "Ebene entsperren",
+      "rename": "Ebene umbenennen",
+      "move": "Ebene verschieben",
+      "showWhenOpened": "Beim Öffnen der Datei anzeigen",
+      "hideWhenOpened": "Beim Öffnen der Datei ausblenden",
+      "whenOpened": "Ebenenstatus beim Öffnen"
+    },
+    "attachments": {
+      "add": "Datei anhängen",
+      "save": "In diesem Ordner speichern",
+      "remove": "Anhang entfernen",
+      "emptyTitle": "Keine Anhänge",
+      "emptyText": "Dateien, die in diesem PDF enthalten sind, werden hier angezeigt."
+    },
+    "props": {
+      "description": "Beschreibung",
+      "title": "Titel",
+      "author": "Autor",
+      "subject": "Betreff",
+      "keywords": "Schlagwörter",
+      "creator": "Anwendung",
+      "producer": "PDF-Erzeuger",
+      "created": "Erstellt",
+      "modified": "Geändert",
+      "edit": "Eigenschaften bearbeiten",
+      "file": "Datei",
+      "name": "Name",
+      "size": "Größe",
+      "version": "Version",
+      "pages": "Seiten",
+      "pageSize": "Seitengröße",
+      "labels": "Seitenbeschriftungen",
+      "labelsNone": "Seitenzahlen",
+      "labelsEdit": "Bearbeiten",
+      "labelFrom": "Ab Seite",
+      "labelStyle": "Stil",
+      "labelPrefix": "Präfix",
+      "labelStart": "Beginnen bei",
+      "labelAdd": "Bereich hinzufügen",
+      "labelRemove": "Bereich entfernen",
+      "styleNone": "Keiner",
+      "styleD": "1, 2, 3",
+      "styler": "i, ii, iii",
+      "styleR": "I, II, III",
+      "stylea": "a, b, c",
+      "styleA": "A, B, C",
+      "security": "Sicherheit",
+      "protection": "Schutz",
+      "encrypted": "Passwort ({cipher})",
+      "notEncrypted": "Keiner",
+      "openedWith": "Geöffnet mit",
+      "ownerPassword": "Berechtigungspasswort",
+      "userPassword": "Passwort zum Öffnen",
+      "signatures": "Signaturen",
+      "fonts": "Schriften",
+      "fontsReading": "Schriften werden gelesen…",
+      "fontsNone": "Keine Schriften.",
+      "embedded": "Eingebettet",
+      "notEmbedded": "Nicht eingebettet"
+    },
+    "perms": {
+      "printing": "Drucken",
+      "copying": "Text und Bilder kopieren",
+      "modifying": "Dokument ändern",
+      "annotating": "Kommentieren",
+      "fillingForms": "Formularfelder ausfüllen",
+      "documentAssembly": "Seiten einfügen, löschen und drehen",
+      "contentAccessibility": "Text für Screenreader"
+    },
+    "organize": {
+      "pages": "Seiten",
+      "selected": "{count, plural, one {# Seite ausgewählt} other {# Seiten ausgewählt}}",
+      "rotateCcw": "Gegen den Uhrzeigersinn drehen",
+      "rotateCw": "Im Uhrzeigersinn drehen",
+      "delete": "Seiten löschen",
+      "insertBlank": "Leere Seite einfügen",
+      "insertFrom": "Aus Datei einfügen",
+      "extract": "In eine neue Datei extrahieren",
+      "pagesName": "Seiten {range}",
+      "move": "Seiten verschieben",
+      "size": "Größe"
+    },
+    "combine": {
+      "add": "Dateien hinzufügen",
+      "combine": "Zusammenführen",
+      "combinedName": "zusammengeführt",
+      "files": "Zusammenzuführende Dateien",
+      "name": "Dateiname",
+      "remove": "Entfernen",
+      "selected": "{count, plural, one {# Datei ausgewählt} other {# Dateien ausgewählt}}",
+      "status": "{files, plural, one {# Datei} other {# Dateien}} · {pages, plural, one {# Seite} other {# Seiten}}",
+      "teach": "Fügen Sie die Dateien hinzu, die mit dieser zusammengeführt werden sollen. Ziehen Sie sie in die gewünschte Reihenfolge."
+    },
+    "split": {
+      "part": "Teil {n}"
+    },
+    "redact": {
+      "find": "Text suchen",
+      "markAll": "Alle markieren",
+      "noMatch": "Kein Treffer für „{query}“.",
+      "clear": "Markierungen löschen",
+      "count": "{count, plural, =0 {Keine Markierungen} one {# Markierung} other {# Markierungen}}",
+      "marks": "Schwärzungen",
+      "area": "Bereich",
+      "removeMark": "Markierung entfernen",
+      "teach": "Ziehen Sie über einen Bereich oder wählen Sie Text aus, um ihn zu markieren. „Text suchen“ markiert jeden Treffer. Nichts wird entfernt, bevor Sie anwenden.",
+      "apply": "Schwärzungen anwenden",
+      "applyTitle": "Schwärzungen anwenden",
+      "applyConfirm": "{count, plural, one {Markierten Bereich entfernen} other {# markierte Bereiche entfernen}}",
+      "warning": "{count, plural, one {Der Inhalt unter # Markierung} other {Der Inhalt unter # Markierungen}} auf {pages, plural, one {# Seite} other {# Seiten}} wird aus der Datei entfernt: Text, Bilder und Zeichnungen, nicht nur überdeckt.",
+      "warningUndo": "Die Datei wird sofort geschrieben. Rückgängig holt den Inhalt nur zurück, solange dieses Dokument hier geöffnet bleibt; danach ist er weg.",
+      "warningCode": "Die Markierungen werden als <redact> in den Code geschrieben. Das daraus erzeugte PDF hat den Inhalt entfernt; die Quelldateien behalten ihn.",
+      "done": "{glyphs} Textteile und {images} Bilder auf {pages, plural, one {# Seite} other {# Seiten}} entfernt.",
+      "doneCode": "Die Schwärzungen stehen im Code.",
+      "whole": "{count, plural, one {# Element wurde} other {# Elemente wurden}} ganz entfernt ({what}: {why}).",
+      "repeatsDone": "{count, plural, one {# Stelle} other {# Stellen}}, die dieselben Wörter enthielten, wurde ebenfalls entfernt.",
+      "repeats": "Auch {count, plural, one {die Stelle} other {# Stellen}} entfernen, an denen die Datei diese Wörter wiederholt:",
+      "repeat": {
+        "metadata": "Metadaten",
+        "bookmarks": "Lesezeichen",
+        "attachments": "Anhang",
+        "javascript": "Skript",
+        "formValues": "Formularwert",
+        "comments": "Kommentar"
+      }
+    },
+    "prepare": {
+      "textName": "Text",
+      "checkboxName": "Kontrollkästchen",
+      "dropdownName": "Dropdown",
+      "listName": "Liste",
+      "signatureName": "Signatur",
+      "name": "Name",
+      "options": "Optionen",
+      "optionsHint": "Eins, Zwei, Drei",
+      "option": "Option {n}",
+      "add": "Formularfeld hinzufügen",
+      "taken": "Das Formular hat bereits ein Feld namens {name}.",
+      "count": "{count, plural, =0 {Keine Felder} one {# Feld} other {# Felder}}",
+      "radioName": "Auswahl",
+      "choice": "Auswahl {n}",
+      "optionTaken": "Die Gruppe hat bereits eine Schaltfläche für {option}.",
+      "addButton": "Optionsschaltfläche hinzufügen",
+      "group": "Gruppe",
+      "buttonOption": "Option",
+      "required": "Pflichtfeld",
+      "moveField": "Formularfeld verschieben"
+    },
+    "stamp": {
+      "hint": "Klicken Sie auf die Seite, um ihn zu platzieren."
+    },
+    "cert": {
+      "id": "Digitale ID",
+      "none": "Noch keine",
+      "createShort": "ID erstellen",
+      "create": "Erstellen",
+      "createTitle": "Eine selbstsignierte digitale ID erstellen",
+      "createText": "Ein neuer Schlüssel und ein Zertifikat für Ihren Namen, im Speicher gehalten, solange diese App geöffnet ist. Andere sehen eine selbstsignierte Signatur: Sie belegt, dass das Dokument nicht verändert wurde, nicht, wer Sie sind.",
+      "name": "Name",
+      "email": "E-Mail",
+      "organization": "Organisation",
+      "selfSigned": "{name} (selbstsigniert)",
+      "open": "ID-Datei öffnen",
+      "passwordTitle": "{name} entsperren",
+      "password": "Passwort",
+      "unlock": "Entsperren",
+      "memoryOnly": "Das Passwort wird einmal verwendet und nicht gespeichert. Der Schlüssel bleibt nur im Speicher.",
+      "save": "ID speichern",
+      "saveTitle": "Die digitale ID speichern",
+      "saveText": "Schreibt eine PKCS #12-Datei (.p12) neben dieses Dokument, gesperrt mit einem Passwort Ihrer Wahl. Halten Sie die Datei privat: Sie enthält Ihren Signaturschlüssel.",
+      "newPassword": "Passwort für die Datei",
+      "passwordShort": "Verwenden Sie ein Passwort mit mindestens 8 Zeichen.",
+      "where": "Signatur",
+      "inField": "In Feld {name}",
+      "drawBox": "Rahmen zeichnen",
+      "invisible": "Unsichtbar",
+      "reason": "Grund",
+      "location": "Ort",
+      "sign": "Signieren",
+      "timestamp": "Zeitstempel"
+    },
+    "compress": {
+      "measuring": "Wird gemessen…",
+      "preview": "{before} → {after} (−{saved} %)",
+      "done": "Auf {size} komprimiert."
+    },
+    "protect": {
+      "remove": "Schutz entfernen",
+      "needPassword": "Geben Sie ein Passwort ein.",
+      "done": "Geschützt. Wer die Datei öffnet, braucht das Passwort."
+    },
+    "ocr": {
+      "done": "{words} Wörter auf {pages, plural, one {# Seite} other {# Seiten}} erkannt.",
+      "nothing": "Jede Seite enthielt bereits Text."
+    },
+    "export": {
+      "pageName": "Seite {n}",
+      "printName": "Druck",
+      "wrote": "{count, plural, one {# Datei geschrieben} other {# Dateien geschrieben}}"
+    },
+    "compare": {
+      "intro": "Wählen Sie eine ältere Version dieses Dokuments. Die Textänderungen werden aufgelistet und in beiden Dokumenten markiert.",
+      "choose": "Datei auswählen",
+      "another": "Andere Datei",
+      "compare": "Vergleichen",
+      "older": "Älter: {name}",
+      "newer": "Dieses: {name}",
+      "changes": "Änderungen",
+      "count": "{count, plural, =0 {Keine Änderungen} one {# Änderung} other {# Änderungen}}",
+      "teach": "Wählen Sie eine Datei zum Vergleich aus.",
+      "identical": "Die Dokumente sind identisch.",
+      "sameText": "Der Text ist gleich; die Seiten sehen unterschiedlich aus.",
+      "inserted": "Eingefügt",
+      "deleted": "Gelöscht",
+      "replaced": "Ersetzt",
+      "pageDiffers": "Seite {page}: {share} % davon sehen unterschiedlich aus"
+    },
+    "create": {
+      "pickImages": "Bilder auswählen",
+      "untitled": "Ohne Titel",
+      "needImages": "Wählen Sie mindestens ein Bild aus."
+    },
+    "fill": {
+      "hint": "Klicken Sie auf ein Feld, um es auszufüllen.",
+      "noFields": "Keine Felder: Fügen Sie Text an beliebiger Stelle hinzu.",
+      "count": "{count, plural, one {# Feld} other {# Felder}}",
+      "fill": "Formular ausfüllen",
+      "addText": "Text hinzufügen",
+      "addSignature": "Signatur hinzufügen",
+      "placeSignature": "Signatur platzieren",
+      "addInitials": "Initialen hinzufügen",
+      "placeInitials": "Initialen platzieren",
+      "newSignature": "Neue Signatur",
+      "signHere": "Hier unterschreiben"
+    },
+    "sign": {
+      "createSignature": "Signatur erstellen",
+      "createInitials": "Initialen erstellen",
+      "how": "Art",
+      "type": "Tippen",
+      "draw": "Zeichnen",
+      "image": "Bild",
+      "yourName": "Ihr Name",
+      "yourInitials": "Ihre Initialen",
+      "style": "Stil",
+      "script": "Schreibschrift",
+      "serif": "Serifen",
+      "sans": "Serifenlos",
+      "drawHere": "Zeichnen Sie Ihre Signatur in den Rahmen.",
+      "clear": "Löschen",
+      "pickImage": "Bild auswählen",
+      "use": "Verwenden"
+    },
+    "edit": {
+      "addText": "Text hinzufügen",
+      "addImage": "Bild hinzufügen",
+      "placeImage": "Klicken Sie auf die Seite, um das Bild zu platzieren",
+      "format": "Format",
+      "image": "Bild",
+      "font": "Schrift",
+      "families": {
+        "sans": "Serifenlos",
+        "serif": "Serifen",
+        "mono": "Nicht proportional"
+      },
+      "size": "Größe",
+      "style": "Stil",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "color": "Farbe",
+      "align": "Ausrichtung",
+      "aligns": {
+        "left": "Links",
+        "center": "Mitte",
+        "right": "Rechts"
+      },
+      "delete": "Löschen",
+      "replace": "Ersetzen",
+      "move": "Verschieben",
+      "editText": "Text bearbeiten",
+      "position": "Position",
+      "dimensions": "Größe auf der Seite",
+      "pixels": "Pixel",
+      "substituted": "Gesetzt in {font}: Die Schrift des Dokuments hat keine Glyphen für einige dieser Zeichen.",
+      "underline": "Unterstreichen",
+      "charSpacing": "Zeichenabstand",
+      "hScale": "Horizontale Skalierung",
+      "orientation": "Ausrichtung",
+      "rotateLeft": "Bild gegen den Uhrzeigersinn drehen",
+      "rotateRight": "Bild im Uhrzeigersinn drehen",
+      "flipX": "Bild horizontal spiegeln",
+      "flipY": "Bild vertikal spiegeln"
+    },
+    "picker": {
+      "computer": "Von diesem Computer…",
+      "filter": "Filter",
+      "reading": "Ordner wird gelesen…",
+      "noneTitle": "Keine Dateien zur Auswahl",
+      "noneText": "Dieser Ordner enthält keine {kinds}-Dateien.",
+      "use": "Auswählen",
+      "useMany": "{count} auswählen"
+    },
+    "hf": {
+      "insert": "Einfügen",
+      "page": "Seitennummer",
+      "pages": "Seitenanzahl",
+      "date": "Datum",
+      "file": "Dateiname",
+      "remove": "Entfernen",
+      "needText": "Geben Sie in mindestens einem Feld Text ein."
+    },
+    "bates": {
+      "more": "Weiter nummerieren in",
+      "written": "{count} Dateien nummeriert, {first} bis {last}.",
+      "noFiles": "Weitere Dateien können nur aus einer PDF-Datei in einem Ordner nummeriert werden."
+    },
+    "hidden": {
+      "remove": "Entfernen",
+      "done": "{count, plural, one {# verborgenen Eintrag} other {# verborgene Einträge}} entfernt.",
+      "scanning": "Datei wird durchsucht…",
+      "noneTitle": "Nichts verborgen",
+      "noneText": "Diese Datei enthält keine Metadaten, Anhänge, Kommentare, Formular, verborgenen Text oder Ebenen, Lesezeichen, Skripte oder private Daten.",
+      "metadata": "Metadaten",
+      "attachments": "Dateianhänge",
+      "comments": "Kommentare und Markierungen",
+      "formFields": "Formularfelder",
+      "hiddenText": "Verborgener Text",
+      "hiddenLayers": "Verborgene Ebenen",
+      "bookmarks": "Lesezeichen",
+      "actions": "Links, Aktionen und Skripte",
+      "privateData": "Private Daten anderer Anwendungen",
+      "more": "und {count} weitere",
+      "note": "Die Datei wird vollständig neu geschrieben, damit nichts Entferntes in einer früheren Version bleibt. Die Felder eines Formulars werden in ihre Seiten gezeichnet.",
+      "count": "{count, plural, =0 {Nichts ausgewählt} one {# Eintrag} other {# Einträge}}"
+    },
+    "missing": "{name} konnte nicht gelesen werden.",
+    "watermark": {
+      "pick": "Ein Bild für das Wasserzeichen wählen",
+      "done": "Das Wasserzeichen steht auf den Seiten."
+    }
+  },
+  "operations": {
+    "split": {
+      "label": "PDF aufteilen",
+      "params": {
+        "by": "Aufteilen nach",
+        "every": "Seiten pro Datei",
+        "ranges": "Bereiche"
+      },
+      "values": {
+        "by": {
+          "every": "Anzahl der Seiten",
+          "ranges": "Seitenbereiche",
+          "bookmarks": "Lesezeichen der obersten Ebene"
+        }
+      },
+      "description": "Schreibt die Seiten in neue Dateien neben dieser Datei: alle N Seiten, nach Seitenbereichen oder an jedem Lesezeichen der obersten Ebene."
+    },
+    "compress": {
+      "label": "PDF komprimieren",
+      "params": {
+        "jpegQuality": "JPEG-Qualität",
+        "maxDpi": "Neu abtasten über",
+        "keepImages": "Bilder unverändert lassen"
+      },
+      "description": "Macht die Datei kleiner: Bilder oberhalb einer Auflösung werden neu abgetastet, Duplikate zusammengeführt, Datenströme komprimiert und nur die Glyphen behalten, die jede Schrift verwendet."
+    },
+    "protect": {
+      "label": "PDF schützen",
+      "params": {
+        "openPassword": "Passwort zum Öffnen",
+        "permissionsPassword": "Passwort für Berechtigungen",
+        "allow": "Erlauben",
+        "printing": "Drucken"
+      },
+      "values": {
+        "allow": {
+          "all": "Alles",
+          "comment": "Kommentare und Formulare ausfüllen",
+          "fill": "Nur Formulare ausfüllen",
+          "none": "Nichts"
+        },
+        "printing": {
+          "highResolution": "Hohe Qualität",
+          "lowResolution": "Niedrige Qualität",
+          "none": "Keine"
+        }
+      },
+      "description": "Sperrt die Datei mit AES-256: ein Passwort zum Öffnen, ein Passwort zum Ändern und was eine Person mit dem Öffnungspasswort tun darf."
+    },
+    "ocr": {
+      "label": "Scannen & OCR",
+      "params": {
+        "pages": "Seiten",
+        "skipPagesWithText": "Seiten mit Text überspringen"
+      },
+      "description": "Erkennt die Wörter auf gescannten Seiten und fügt sie als unsichtbaren Text hinzu, damit sie gefunden, markiert und kopiert werden können."
+    },
+    "export": {
+      "label": "PDF exportieren",
+      "params": {
+        "format": "Format",
+        "pages": "Seiten",
+        "dpi": "Auflösung (dpi)"
+      },
+      "values": {
+        "format": {
+          "png": "Bilder (PNG)",
+          "jpeg": "Bilder (JPEG)",
+          "text": "Text",
+          "print": "PDF für den Druck",
+          "pdf": "PDF"
+        }
+      },
+      "description": "Schreibt die Seiten in neue Dateien neben dieser Datei: als Bilder, als Text, als PDF für den Druck oder als PDF selbst."
+    },
+    "headerFooter": {
+      "label": "Kopf- & Fußzeile",
+      "params": {
+        "headerLeft": "Kopfzeile, links",
+        "headerCenter": "Kopfzeile, Mitte",
+        "headerRight": "Kopfzeile, rechts",
+        "footerLeft": "Fußzeile, links",
+        "footerCenter": "Fußzeile, Mitte",
+        "footerRight": "Fußzeile, rechts",
+        "size": "Schriftgröße",
+        "margin": "Rand",
+        "inset": "Seiten",
+        "pages": "Seiten"
+      },
+      "description": "Setzt eine Kopf- und eine Fußzeile auf die Seiten: je drei Felder, mit {page}, {pages}, {date} und {file} für Seitennummer, Seitenanzahl, Datum und Dateiname. Sie ersetzt die Kopf- und Fußzeile der Datei."
+    },
+    "bates": {
+      "label": "Bates-Nummerierung",
+      "params": {
+        "prefix": "Präfix",
+        "suffix": "Suffix",
+        "start": "Beginnen bei",
+        "digits": "Stellen",
+        "position": "Position",
+        "files": "Weiter nummerieren in"
+      },
+      "description": "Nummeriert jede Seite mit einem Präfix, einer mit Nullen aufgefüllten Nummer und einem Suffix. Außerdem wird in weiteren Dateien des Ordners weiter nummeriert. Sie ersetzt die Bates-Nummern der Datei."
+    },
+    "create": {
+      "label": "PDF erstellen",
+      "params": {
+        "from": "Aus",
+        "size": "Größe",
+        "count": "Seiten",
+        "images": "Bilder",
+        "name": "Dateiname"
+      },
+      "values": {
+        "from": {
+          "blank": "Leere Seiten",
+          "images": "Bilder"
+        },
+        "size": {
+          "letter": "Letter",
+          "a4": "A4"
+        }
+      },
+      "description": "Erstellt ein neues PDF in diesem Ordner und öffnet es: leere Seiten in einer Größe oder eine Seite pro Bild (PNG oder JPEG) mit 150 dpi."
+    },
+    "deleteLayer": {
+      "label": "Ebene löschen",
+      "params": {
+        "layer": "Ebene",
+        "content": "Ihr Inhalt"
+      },
+      "values": {
+        "content": {
+          "keep": "Behalten",
+          "remove": "Entfernen"
+        }
+      },
+      "description": "Löscht eine Ebene der Datei. Was sie enthält, bleibt auf den Seiten und wird immer angezeigt, oder es wird aus der Datei entfernt."
+    },
+    "mergeLayer": {
+      "label": "Ebenen zusammenführen",
+      "params": {
+        "layer": "Ebene",
+        "into": "In"
+      },
+      "description": "Verschiebt alles, was eine Ebene enthält, in eine andere Ebene, und löscht die erste."
+    },
+    "watermark": {
+      "label": "Wasserzeichen hinzufügen",
+      "params": {
+        "text": "Text",
+        "image": "Bild",
+        "size": "Größe",
+        "color": "Farbe",
+        "opacity": "Deckkraft",
+        "rotation": "Drehung",
+        "position": "Position",
+        "behind": "Hinter dem Seiteninhalt",
+        "pages": "Seiten"
+      },
+      "description": "Zeichnet Text oder ein Bild über die Seiten: gedreht, mit einer Deckkraft, über dem Seiteninhalt oder als Hintergrund darunter. Es ersetzt das Wasserzeichen der Datei."
+    },
+    "transitions": {
+      "label": "Seitenübergänge",
+      "params": {
+        "effect": "Effekt",
+        "duration": "Dauer",
+        "direction": "Richtung",
+        "motion": "Bewegung",
+        "pages": "Seiten"
+      },
+      "values": {
+        "effect": {
+          "none": "Keiner",
+          "split": "Teilen",
+          "blinds": "Jalousie",
+          "box": "Kasten",
+          "wipe": "Wischen",
+          "dissolve": "Auflösen",
+          "glitter": "Glitzern",
+          "fly": "Fliegen",
+          "push": "Schieben",
+          "cover": "Abdecken",
+          "uncover": "Aufdecken",
+          "fade": "Überblenden"
+        },
+        "direction": {
+          "horizontal": "Waagerecht",
+          "vertical": "Senkrecht"
+        },
+        "motion": {
+          "inward": "Nach innen",
+          "outward": "Nach außen"
+        }
+      },
+      "description": "Legt fest, wie ein Präsentationsbetrachter von einer dieser Seiten zur nächsten wechselt: der Effekt, die Dauer und die Bewegungsrichtung."
+    }
+  },
+  "tools": {
+    "stamp": {
+      "options": {
+        "stamp": "Stempel",
+        "label": "Eigener Text"
+      },
+      "label": "Stempel"
+    },
+    "redact": {
+      "options": {
+        "fill": "Füllen",
+        "overlay": "Text überlagern"
+      },
+      "label": "Zum Schwärzen markieren"
+    },
+    "field": {
+      "options": {
+        "kind": "Feld",
+        "required": "Pflichtfeld"
+      },
+      "values": {
+        "kind": {
+          "text": "Textfeld",
+          "checkbox": "Kontrollkästchen",
+          "radio": "Optionsschaltflächen",
+          "dropdown": "Dropdown-Liste",
+          "list": "Listenfeld",
+          "signature": "Signaturfeld"
+        }
+      },
+      "label": "Formularfeld hinzufügen"
+    },
+    "note": {
+      "label": "Haftnotiz",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft"
+      }
+    },
+    "textbox": {
+      "label": "Textfeld",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft",
+        "size": "Größe"
+      }
+    },
+    "highlight": {
+      "label": "Markieren",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft"
+      }
+    },
+    "underline": {
+      "label": "Unterstreichen",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft"
+      }
+    },
+    "strikeout": {
+      "label": "Durchstreichen",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft"
+      }
+    },
+    "squiggly": {
+      "label": "Wellenlinie",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft"
+      }
+    },
+    "draw": {
+      "label": "Zeichnen",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft",
+        "width": "Breite"
+      }
+    },
+    "rectangle": {
+      "label": "Rechteck",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft",
+        "width": "Breite"
+      }
+    },
+    "ellipse": {
+      "label": "Ellipse",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft",
+        "width": "Breite"
+      }
+    },
+    "line": {
+      "label": "Linie",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft",
+        "width": "Breite"
+      }
+    },
+    "arrow": {
+      "label": "Pfeil",
+      "options": {
+        "color": "Farbe",
+        "opacity": "Deckkraft",
+        "width": "Breite"
+      }
+    }
+  },
+  "values": {
+    "Swatch": {
+      "yellow": "Gelb",
+      "green": "Grün",
+      "blue": "Blau",
+      "pink": "Rosa",
+      "red": "Rot",
+      "black": "Schwarz"
+    },
+    "StampName": {
+      "Approved": "Genehmigt",
+      "Draft": "Entwurf",
+      "Final": "Endgültig",
+      "Confidential": "Vertraulich",
+      "NotApproved": "Nicht genehmigt",
+      "ForComment": "Zur Kommentierung",
+      "AsIs": "So belassen",
+      "Expired": "Abgelaufen",
+      "Experimental": "Experimentell",
+      "Departmental": "Abteilung",
+      "ForPublicRelease": "Zur Veröffentlichung",
+      "NotForPublicRelease": "Nicht zur Veröffentlichung",
+      "Sold": "Verkauft",
+      "TopSecret": "Streng geheim"
+    },
+    "BatesPosition": {
+      "top-left": "Oben links",
+      "top-center": "Oben Mitte",
+      "top-right": "Oben rechts",
+      "bottom-left": "Unten links",
+      "bottom-center": "Unten Mitte",
+      "bottom-right": "Unten rechts"
+    },
+    "WatermarkPosition": {
+      "center": "Mitte",
+      "top-left": "Oben links",
+      "top": "Oben",
+      "top-right": "Oben rechts",
+      "left": "Links",
+      "right": "Rechts",
+      "bottom-left": "Unten links",
+      "bottom": "Unten",
+      "bottom-right": "Unten rechts"
+    }
+  }
+}

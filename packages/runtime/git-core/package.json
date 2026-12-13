@@ -1,0 +1,36 @@
+{
+  "name": "@commandagi/git-core",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Serverless git: a complete git implementation over pluggable object + ref storage, with NO Cloudflare, D1, R2, HTTP or React in it. Read (history/tree/blob/show), write (commit/merge), the smart-HTTP wire protocol and a commit-graph layout — one module every consumer shares (the API worker, the web UI and agent tools).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./store": "./src/store.ts",
+    "./repo": "./src/repo.ts",
+    "./history": "./src/history.ts",
+    "./tree": "./src/tree.ts",
+    "./commit": "./src/commit.ts",
+    "./diff": "./src/diff.ts",
+    "./merge": "./src/merge.ts",
+    "./protocol": "./src/protocol.ts",
+    "./graph": "./src/graph.ts",
+    "./hostfs": "./src/hostfs.ts",
+    "./held-fetch": "./src/held-fetch.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "isomorphic-git": "^1.38.5",
+    "pako": "^2.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,46 @@
+--- /dev/null
++++ b/source/SMLib/inc/SmForkRandom.h
+@@ -0,0 +1,43 @@
++// SPDX-FileCopyrightText: Copyright (c) 2026 CommandAGI, Inc.
++// SPDX-License-Identifier: Apache-2.0
++//
++// CommandAGI fork of SMLib — provenance
++//   upstream:  NVIDIA-Omniverse/usd-brep 3fd5b95 (none: a file new in the fork)
++//   licence:   Apache-2.0
++//   change:    a local, seeded pseudo-random generator for the kernel's sampling. It replaces
++//              srand((unsigned)time(NULL)) + rand() in SmShell::IsInnerShellOf and
++//              SmFace::GetPointsInFace, whose results depended on the second the code ran in.
++//   why:       docs/research/cad-kernels.md (determinism); usd-brep issue #10 gave two volumes
++//              for one input across fresh processes.
++//   agent run: 2026-10-15, geometry-kernel worktree agent-a8b4ec106ac021de8
++//   fixtures:  geometry conformance: determinism family; F09 open shell (issue #10); F10 closed shell
++
++#ifndef __SMFORKRANDOM_H__
++#define __SMFORKRANDOM_H__
++
++#include <cstdint>
++
++// splitmix64. Each caller owns one with a fixed seed, so a sample depends only on the call's
++// own inputs: not on the clock, on threads, or on earlier calls. The upstream code reseeded
++// with the same second on every call, so within one second it already repeated its sequence
++// per call; this keeps that behaviour and removes the clock.
++class SmForkRandom
++{
++  std::uint64_t m_State;
++
++public:
++  explicit SmForkRandom(std::uint64_t seed = 0x5EED5EED5EED5EEDull) : m_State(seed) {}
++
++  // uniform in [0, 1]
++  double Unit()
++  {
++    m_State += 0x9E3779B97F4A7C15ull;
++    std::uint64_t z = m_State;
++    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
++    z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
++    z ^= z >> 31;
++    return (double)(z >> 11) / 9007199254740991.0;
++  }
++};
++
++#endif // __SMFORKRANDOM_H__

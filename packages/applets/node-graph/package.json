@@ -1,0 +1,38 @@
+{
+  "name": "@commandagi/app-node-graph",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The node-graph app's declaration. Its page is also a workbench app (src/ui, React), mounted in a pane through packages/appkit/workbench/apps.json; the engine files stay React-free.",
+  "exports": {
+    "./app": "./src/app.ts",
+    ".": "./src/index.ts",
+    "./ui": "./src/ui/index.ts",
+    "./demo": "./src/ui/adapters/demo.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@commandagi/app-3d-design": "workspace:*",
+    "@commandagi/app-video": "workspace:*",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@types/three": "^0.184.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "@commandagi/app-draw": "workspace:*",
+    "@commandagi/app-music": "workspace:*",
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/primitives": "workspace:*",
+    "@commandagi/document": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@commandagi/world",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./*": "./*"
+  },
+  "dependencies": {
+    "@commandagi/neurosymbolic-harness": "github:CommandAGI/neurosymbolic-harness#8df4d5d88181bf73ff9e93314c71e11c3ff71336"
+  }
+}

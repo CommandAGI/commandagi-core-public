@@ -1,0 +1,603 @@
+{
+  "editor": {
+    "loading": "{name} を読み込んでいます",
+    "graphTitle": "ペイント",
+    "exported": "{format} で書き出しました",
+    "lockedLayer": "このレイヤーはロックされています。描くには、レイヤーでロックを解除してください。",
+    "notPixels": "描画するピクセルレイヤーを選択してください。",
+    "toolOptions": "ツールのオプション",
+    "error": {
+      "open": "{fileName} を開けませんでした: {message}",
+      "save": "保存できませんでした: {message}",
+      "export": "書き出しに失敗しました: {message}",
+      "referenceUnavailable": "その画像を読み込めませんでした。",
+      "referenceFailed": "画像を配置できませんでした: {message}",
+      "missingPixels": "コードが指定している画像ファイル {file} を読み込めません。",
+      "notCode": "{name} は、コードで書かれたペインのドキュメント (.paint.tsx) ではありません。",
+      "placeNeedsHost": "このホストは、ドキュメントの横に画像ファイルを書き込めません。"
+    },
+    "groups": {
+      "draw": "描画",
+      "color": "色",
+      "navigate": "移動",
+      "tools": "ツール",
+      "edit": "編集",
+      "layer": "レイヤー",
+      "view": "表示",
+      "file": "ファイル",
+      "select": "選択"
+    },
+    "tools": {
+      "symmetry": "対称"
+    },
+    "hint": {
+      "brush": "前景色で描きます",
+      "smudge": "線に沿って絵の具を押し広げます",
+      "eraser": "レイヤーから絵の具を取り除きます",
+      "eyedropper": "絵から色を取ります",
+      "hand": "表示を動かします",
+      "zoom": "拡大と縮小をします"
+    },
+    "cmd": {
+      "smaller": "ブラシを小さく",
+      "larger": "ブラシを大きく",
+      "undo": "元に戻す",
+      "redo": "やり直す",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "fit": "画面に合わせる",
+      "actual": "100%"
+    },
+    "panels": {
+      "color": "色"
+    },
+    "keys": {
+      "click": "クリック",
+      "altClick": "Alt+クリック",
+      "drag": "ドラッグ",
+      "spaceDrag": "Space+ドラッグ"
+    },
+    "hints": {
+      "paint": "描く",
+      "erase": "消す",
+      "smudge": "こすって広げる",
+      "size": "ブラシのサイズ",
+      "pan": "表示を動かす",
+      "pickForeground": "前景色を取る",
+      "pickBackground": "背景色を取る",
+      "zoomIn": "拡大する",
+      "zoomOut": "縮小する"
+    },
+    "library": {
+      "tab": "ライブラリ",
+      "unavailable": "このホストにはライブラリがありません。",
+      "notAPicture": "{name} はペイントに配置できる画像ではありません。"
+    }
+  },
+  "color": {
+    "wheel": "色相と彩度",
+    "value": "明度",
+    "hex": "16進数",
+    "rgb": "RGB",
+    "rgbValue": "R{r} G{g} B{b}",
+    "eyedropper": "スポイト",
+    "swatches": "スウォッチ",
+    "addSwatch": "現在の色を保存",
+    "useSwatch": "{hex} を使う",
+    "recent": "最近使った色"
+  },
+  "selectTools": {
+    "nothingToMove": "移動するレイヤーを選択してください。",
+    "locked": "このレイヤーはロックされています。変更するには、レイヤーでロックを解除してください。",
+    "shapeName": "{shape} {n}",
+    "shapes": {
+      "rect": "長方形",
+      "ellipse": "楕円",
+      "polygon": "多角形",
+      "line": "線"
+    },
+    "groups": {
+      "select": "選択",
+      "modify": "変更",
+      "edit": "編集"
+    },
+    "hint": {
+      "move": "レイヤーまたは選択したピクセルを移動します",
+      "marquee": "長方形を選択します",
+      "ellipseMarquee": "楕円を選択します",
+      "lasso": "フリーハンドで囲んだ範囲を選択します",
+      "polygonLasso": "直線の辺で囲んだ範囲を選択します",
+      "wand": "似た色のピクセルを選択します",
+      "crop": "キャンバスを長方形に切り抜きます",
+      "gradient": "色の混ざり合いを描きます",
+      "bucket": "似た色のピクセルを塗りつぶします",
+      "rect": "長方形レイヤーを描きます",
+      "ellipse": "楕円レイヤーを描きます",
+      "polygon": "多角形レイヤーを描きます",
+      "line": "線レイヤーを描きます"
+    },
+    "cmd": {
+      "all": "すべて選択",
+      "none": "選択を解除",
+      "inverse": "選択範囲を反転",
+      "feather": "ぼかし",
+      "expand": "拡張",
+      "contract": "縮小",
+      "nudgeLeft": "左へ移動",
+      "nudgeRight": "右へ移動",
+      "nudgeUp": "上へ移動",
+      "nudgeDown": "下へ移動",
+      "clear": "選択したピクセルを消去",
+      "freeTransform": "自由変形",
+      "transformCommit": "変形を確定",
+      "transformCancel": "変形をキャンセル"
+    },
+    "cropDone": "完了",
+    "cropCancel": "キャンセル",
+    "closeLasso": "投げ縄を閉じる",
+    "cancel": "キャンセル",
+    "options": {
+      "gradient": "グラデーション",
+      "addStop": "クリックして色の境界を追加",
+      "fgToBg": "前景色から背景色へ",
+      "width": "幅",
+      "height": "高さ",
+      "modify": "変更量"
+    },
+    "keys": {
+      "click": "クリック",
+      "drag": "ドラッグ",
+      "shift": "Shift",
+      "alt": "Alt",
+      "doubleClick": "ダブルクリック",
+      "enter": "Enter",
+      "arrows": "矢印キー"
+    },
+    "hints": {
+      "marquee": "長方形を選択する",
+      "ellipseMarquee": "楕円を選択する",
+      "lasso": "選択範囲を描く",
+      "polygonLasso": "角を追加する",
+      "wand": "色を選択する",
+      "add": "追加する",
+      "subtract": "差し引く",
+      "close": "閉じる",
+      "move": "レイヤーを移動する",
+      "moveSelection": "選択したピクセルを移動する",
+      "crop": "フレームの辺",
+      "cropDone": "切り抜く",
+      "bucket": "塗りつぶす",
+      "gradient": "開始色から終了色へ",
+      "shape": "図形を描く",
+      "square": "正方形に保つ",
+      "nudge": "1 px 移動します（Shift: 10）",
+      "transform": "ハンドルをドラッグして拡大縮小、上のハンドルで回転、内側で移動。Enter で確定"
+    },
+    "modifyNone": "先に選択範囲を作成してください。",
+    "modifyInverted": "反転した選択範囲には変更できる境界がありません。作り直してください。",
+    "clearNeedsPixels": "消去できるピクセルがあるのはピクセルレイヤーだけです",
+    "transformNeedsPixels": "変形できるのはピクセルレイヤーだけです",
+    "transformFrame": "自由変形の枠"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "色調補正",
+      "image": "画像",
+      "file": "ファイル",
+      "filters": "フィルター"
+    },
+    "canvasSize": {
+      "label": "キャンバスサイズ…",
+      "description": "キャンバスを新しいサイズにします。絵のピクセルは残り、基準位置に配置されます。",
+      "params": {
+        "width": "幅",
+        "height": "高さ",
+        "anchor": "基準位置"
+      }
+    },
+    "addExposure": {
+      "label": "露出",
+      "description": "露出の色調補正レイヤーを追加します。リニア光で、露出を段数で、オフセットとガンマを指定します。",
+      "params": {
+        "ev": "露出",
+        "offset": "オフセット",
+        "gamma": "ガンマ"
+      }
+    },
+    "addLevels": {
+      "label": "レベル補正",
+      "description": "レベル補正の色調補正レイヤーを追加します。入力の黒点と白点、中間調のガンマ、出力の範囲を指定します。",
+      "params": {
+        "channel": "チャンネル",
+        "inBlack": "入力の黒",
+        "inWhite": "入力の白",
+        "gamma": "ガンマ",
+        "outBlack": "出力の黒",
+        "outWhite": "出力の白"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "赤",
+          "g": "緑",
+          "b": "青"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "トーンカーブ",
+      "description": "トーンカーブの色調補正レイヤーを追加します。合成とチャンネルごとにトーンカーブを設定します。カーブは、追加後にレイヤーへ描かれます。"
+    },
+    "addHsl": {
+      "label": "色相・彩度",
+      "description": "色相・彩度の色調補正レイヤーを追加します。色相を回し、彩度と明度を変えます。",
+      "params": {
+        "hue": "色相",
+        "saturation": "彩度",
+        "lightness": "明度"
+      }
+    },
+    "addVibrance": {
+      "label": "自然な彩度",
+      "description": "自然な彩度の色調補正レイヤーを追加します。自然な彩度は、鮮やかな色よりくすんだ色をより強く上げます。",
+      "params": {
+        "vibrance": "自然な彩度",
+        "saturation": "彩度"
+      }
+    },
+    "addColorBalance": {
+      "label": "カラーバランス",
+      "description": "カラーバランスの色調補正レイヤーを追加します。シアンと赤、マゼンタと緑、イエローと青の変化を、シャドウ、中間調、ハイライトごとに加えます。",
+      "params": {
+        "shadows": "シャドウ",
+        "midtones": "中間調",
+        "highlights": "ハイライト",
+        "preserveLuminosity": "輝度を保持"
+      }
+    },
+    "addBlackWhite": {
+      "label": "白黒",
+      "description": "白黒の色調補正レイヤーを追加します。各色相が、グレーにどれだけ加わるかを指定します。",
+      "params": {
+        "red": "赤",
+        "yellow": "黄",
+        "green": "緑",
+        "cyan": "シアン",
+        "blue": "青",
+        "magenta": "マゼンタ"
+      }
+    },
+    "addInvert": {
+      "label": "反転",
+      "description": "反転の色調補正レイヤーを追加します。すべてのチャンネルを反転します。"
+    },
+    "addThreshold": {
+      "label": "しきい値",
+      "description": "しきい値の色調補正レイヤーを追加します。レベルより暗い部分は黒、明るい部分は白になります。",
+      "params": {
+        "level": "レベル"
+      }
+    },
+    "addPosterize": {
+      "label": "ポスタリゼーション",
+      "description": "ポスタリゼーションの色調補正レイヤーを追加します。各チャンネルを少ない段階に分けます。",
+      "params": {
+        "levels": "段階数"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "ガウスぼかし",
+      "description": "描画レイヤーにガウスぼかしフィルターを追加します。その下に描かれたものがぼかされます。ストロークは変わりません。",
+      "params": {
+        "layer": "レイヤー",
+        "radius": "半径"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "アンシャープマスク",
+      "description": "描画レイヤーにアンシャープマスクフィルターを追加します。ぼかしとの差を、その下に描かれたものに加えます。",
+      "params": {
+        "layer": "レイヤー",
+        "radius": "半径",
+        "amount": "量",
+        "threshold": "しきい値"
+      }
+    },
+    "addSharpen": {
+      "label": "シャープ",
+      "description": "描画レイヤーにシャープフィルターを追加します。その下に描かれたものを鮮明にします。",
+      "params": {
+        "layer": "レイヤー",
+        "amount": "量"
+      }
+    },
+    "addNoise": {
+      "label": "ノイズを追加",
+      "description": "描画レイヤーにノイズフィルターを追加します。その下に描かれたものに粒状感を加えます。",
+      "params": {
+        "layer": "レイヤー",
+        "amount": "量",
+        "monochrome": "モノクロ",
+        "seed": "シード"
+      }
+    },
+    "export": {
+      "label": "書き出し…",
+      "description": "絵を1つのレイヤーにまとめ、PNG、JPEG、WebP のファイルとして保存します。ドキュメントは変わりません。",
+      "params": {
+        "format": "形式",
+        "quality": "品質"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "tools": {
+    "brush": {
+      "label": "ブラシ",
+      "options": {
+        "preset": "ブラシ",
+        "size": "サイズ",
+        "hardness": "硬さ",
+        "opacity": "不透明度",
+        "flow": "フロー",
+        "symmetry": "対称"
+      },
+      "values": {
+        "preset": {
+          "round": "丸",
+          "soft": "ソフト",
+          "flat": "平筆",
+          "dryInk": "ドライインク",
+          "texture": "テクスチャ"
+        }
+      }
+    },
+    "smudge": {
+      "label": "指先ツール",
+      "options": {
+        "size": "サイズ",
+        "strength": "強さ",
+        "symmetry": "対称"
+      }
+    },
+    "eraser": {
+      "label": "消しゴム",
+      "options": {
+        "size": "サイズ",
+        "hardness": "硬さ",
+        "opacity": "不透明度",
+        "flow": "フロー",
+        "symmetry": "対称"
+      }
+    },
+    "marquee": {
+      "label": "長方形選択",
+      "options": {
+        "mode": "選択モード",
+        "feather": "境界のぼかし"
+      },
+      "values": {
+        "mode": {
+          "new": "新規選択",
+          "add": "選択に追加",
+          "subtract": "選択から削除",
+          "intersect": "選択範囲と交差"
+        }
+      }
+    },
+    "ellipse-marquee": {
+      "label": "楕円形選択",
+      "options": {
+        "mode": "選択モード",
+        "feather": "境界のぼかし"
+      },
+      "values": {
+        "mode": {
+          "new": "新規選択",
+          "add": "選択に追加",
+          "subtract": "選択から削除",
+          "intersect": "選択範囲と交差"
+        }
+      }
+    },
+    "lasso": {
+      "label": "投げ縄",
+      "options": {
+        "mode": "選択モード",
+        "feather": "境界のぼかし"
+      },
+      "values": {
+        "mode": {
+          "new": "新規選択",
+          "add": "選択に追加",
+          "subtract": "選択から削除",
+          "intersect": "選択範囲と交差"
+        }
+      }
+    },
+    "polygon-lasso": {
+      "label": "多角形選択",
+      "options": {
+        "mode": "選択モード",
+        "feather": "境界のぼかし"
+      },
+      "values": {
+        "mode": {
+          "new": "新規選択",
+          "add": "選択に追加",
+          "subtract": "選択から削除",
+          "intersect": "選択範囲と交差"
+        }
+      }
+    },
+    "wand": {
+      "label": "自動選択",
+      "options": {
+        "mode": "選択モード",
+        "tolerance": "許容値",
+        "contiguous": "隣接"
+      },
+      "values": {
+        "mode": {
+          "new": "新規選択",
+          "add": "選択に追加",
+          "subtract": "選択から削除",
+          "intersect": "選択範囲と交差"
+        }
+      }
+    },
+    "bucket": {
+      "label": "塗りつぶし",
+      "options": {
+        "tolerance": "許容値",
+        "contiguous": "隣接",
+        "opacity": "不透明度"
+      }
+    },
+    "gradient": {
+      "label": "グラデーション",
+      "options": {
+        "shape": "グラデーションの種類",
+        "opacity": "不透明度"
+      },
+      "values": {
+        "shape": {
+          "linear": "線形",
+          "radial": "円形"
+        }
+      }
+    },
+    "rect": {
+      "label": "長方形",
+      "options": {
+        "fill": "塗り",
+        "stroke": "線",
+        "strokeWidth": "線の太さ",
+        "strokeStyle": "線のスタイル",
+        "fillStyle": "塗りのスタイル"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "実線",
+          "dashed": "破線",
+          "dotted": "点線"
+        },
+        "fillStyle": {
+          "color": "色",
+          "none": "なし"
+        }
+      }
+    },
+    "ellipse": {
+      "label": "楕円",
+      "options": {
+        "fill": "塗り",
+        "stroke": "線",
+        "strokeWidth": "線の太さ",
+        "strokeStyle": "線のスタイル",
+        "fillStyle": "塗りのスタイル"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "実線",
+          "dashed": "破線",
+          "dotted": "点線"
+        },
+        "fillStyle": {
+          "color": "色",
+          "none": "なし"
+        }
+      }
+    },
+    "polygon": {
+      "label": "多角形",
+      "options": {
+        "fill": "塗り",
+        "stroke": "線",
+        "strokeWidth": "線の太さ",
+        "sides": "辺の数",
+        "strokeStyle": "線のスタイル",
+        "fillStyle": "塗りのスタイル"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "実線",
+          "dashed": "破線",
+          "dotted": "点線"
+        },
+        "fillStyle": {
+          "color": "色",
+          "none": "なし"
+        }
+      }
+    },
+    "line": {
+      "label": "線",
+      "options": {
+        "color": "色",
+        "weight": "太さ",
+        "strokeStyle": "線のスタイル"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "実線",
+          "dashed": "破線",
+          "dotted": "点線"
+        }
+      }
+    },
+    "move": {
+      "label": "移動",
+      "options": {
+        "autoSelect": "自動選択"
+      }
+    },
+    "crop": {
+      "label": "切り抜き",
+      "options": {
+        "aspect": "縦横比"
+      },
+      "values": {
+        "aspect": {
+          "original": "元の比率",
+          "free": "自由",
+          "1:1": "1:1",
+          "4:5": "4:5",
+          "3:2": "3:2",
+          "16:9": "16:9"
+        }
+      }
+    },
+    "eyedropper": {
+      "label": "スポイト"
+    },
+    "hand": {
+      "label": "手のひら"
+    },
+    "zoom": {
+      "label": "ズーム"
+    },
+    "type": {
+      "label": "文字"
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "左上",
+      "top": "上",
+      "topRight": "右上",
+      "left": "左",
+      "center": "中央",
+      "right": "右",
+      "bottomLeft": "左下",
+      "bottom": "下",
+      "bottomRight": "右下"
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "CommandAGI"
+  },
+  "extDescription": {
+    "message": "Coloque este navegador no CommandAGI como máquina própria: agentes controlam suas guias e um robô com fio ganha porta estável."
+  },
+  "pageLang": {
+    "message": "pt-BR"
+  },
+  "pageDir": {
+    "message": "ltr"
+  },
+  "actionTitle": {
+    "message": "CommandAGI"
+  },
+  "popupLede": {
+    "message": "Este navegador, como uma máquina da sua frota."
+  },
+  "popupLinkPlaceholder": {
+    "message": "Cole o link de conexão"
+  },
+  "popupPair": {
+    "message": "Parear este navegador"
+  },
+  "popupPin": {
+    "message": "Fixar esta guia"
+  },
+  "popupUnpin": {
+    "message": "Desafixar esta guia"
+  },
+  "popupRobot": {
+    "message": "Conectar um robô"
+  },
+  "popupUnpair": {
+    "message": "Desparear"
+  },
+  "statusRole": {
+    "message": "Função"
+  },
+  "statusRoleDefer": {
+    "message": "Guias para o app de desktop"
+  },
+  "statusRoleRegister": {
+    "message": "Este navegador é uma máquina"
+  },
+  "statusRoleChecking": {
+    "message": "Verificando…"
+  },
+  "statusWhy": {
+    "message": "Motivo"
+  },
+  "statusPaired": {
+    "message": "Pareado"
+  },
+  "statusPairedYes": {
+    "message": "sim"
+  },
+  "statusPairedNot": {
+    "message": "ainda não — entre ou cole um link de conexão"
+  },
+  "statusStatus": {
+    "message": "Status"
+  },
+  "statusScreen": {
+    "message": "Tela"
+  },
+  "statusScreenNone": {
+    "message": "nenhuma guia controlável (uma página chrome:// não pode ser depurada)"
+  },
+  "statusUntitled": {
+    "message": "(sem título)"
+  },
+  "statusScreenPinned": {
+    "message": "$1 · fixada"
+  },
+  "statusLastError": {
+    "message": "Último erro"
+  },
+  "panelNoAnswer": {
+    "message": "o processo em segundo plano da extensão não respondeu"
+  },
+  "roleNoDesktop": {
+    "message": "Não há app de desktop do CommandAGI neste computador — este navegador é uma máquina própria."
+  },
+  "roleNotRunning": {
+    "message": "O app de desktop do CommandAGI está instalado, mas não está em execução ($1) — este navegador é uma máquina própria."
+  },
+  "roleBridgeClosed": {
+    "message": "A ponte com o app de desktop foi fechada — este navegador é uma máquina própria."
+  },
+  "roleBridgeClosedBecause": {
+    "message": "A ponte com o app de desktop foi fechada ($1) — este navegador é uma máquina própria."
+  },
+  "roleDefer": {
+    "message": "Conectado ao app de desktop do CommandAGI — ele controla este computador, e esta extensão entrega as guias a ele."
+  },
+  "robotTitle": {
+    "message": "CommandAGI — robô"
+  },
+  "robotHeading": {
+    "message": "Robô com fio"
+  },
+  "robotLede": {
+    "message": "Mantenha esta janela aberta enquanto o braço estiver ativo — uma porta serial precisa de uma página, e é esta."
+  },
+  "robotNotConnected": {
+    "message": "não conectado"
+  },
+  "robotLinkPlaceholder": {
+    "message": "Cole o link de conexão do robô"
+  },
+  "robotStart": {
+    "message": "Conectar o braço"
+  },
+  "robotStop": {
+    "message": "Parar e desenergizar"
+  },
+  "robotNoWebSerial": {
+    "message": "este navegador não tem WebSerial (somente Chromium)"
+  },
+  "robotReconnecting": {
+    "message": "reconectando ao braço que esta extensão já pode acessar…"
+  },
+  "robotPickPort": {
+    "message": "escolha a porta USB do braço…"
+  },
+  "robotStopped": {
+    "message": "parado — o braço está desenergizado"
+  },
+  "optionsTitle": {
+    "message": "CommandAGI — o que esta extensão pode e não pode fazer"
+  },
+  "optionsHeading": {
+    "message": "O que esta extensão pode e não pode fazer"
+  },
+  "optionsLede": {
+    "message": "A entrada e o pareamento ficam no pop-up da barra de ferramentas. Esta página existe porque uma máquina que clicará por você deve uma explicação clara do seu alcance, e porque cada permissão pedida deve ser verificável por algo que ela realmente faz."
+  },
+  "optionsReach": {
+    "message": "Alcance"
+  },
+  "optionsTabs": {
+    "message": "Suas guias"
+  },
+  "optionsTabsBody": {
+    "message": "Sim, totalmente. Cliques e teclas são entregues pelo protocolo DevTools, então as páginas os recebem como entrada real do usuário, e não como a entrada sintética que muitos sites ignoram. O Chrome mostra um aviso em toda guia controlada; fechar o aviso faz a máquina deixar de alcançar essa guia na hora."
+  },
+  "optionsScreen": {
+    "message": "Sua tela"
+  },
+  "optionsScreenBody": {
+    "message": "Cada aba deste navegador, para um agente a quem você der permissão: ele pode listá-las, ver qual você está olhando e observar qualquer uma. Nunca a área de trabalho, nunca outro aplicativo, nunca uma janela fora do navegador."
+  },
+  "optionsRobot": {
+    "message": "Um robô com fio"
+  },
+  "optionsRobotBody": {
+    "message": "Sim, por USB serial, a partir da janela do robô. Você escolhe a porta uma vez; depois a permissão fica com a extensão, então ela não pergunta de novo."
+  },
+  "optionsComputer": {
+    "message": "Seu computador"
+  },
+  "optionsComputerNo": {
+    "message": "Não."
+  },
+  "optionsComputerBody": {
+    "message": "Nenhuma extensão de navegador consegue injetar entrada no sistema operacional, e esta não finge o contrário: ela não declara sistema de arquivos, nem shell, nem entrada de desktop, então um agente que planeje com ela vê o limite em vez de descobri-lo. Se quiser o computador inteiro na plataforma, instale o app de desktop — e, se já instalou, esta extensão não registra nada e apenas entrega as guias a ele."
+  },
+  "optionsPermissions": {
+    "message": "Permissões, e o que as usa"
+  },
+  "optionsDebuggerBody": {
+    "message": "Eventos confiáveis de mouse e teclado, capturas de tela das guias e leitura da página como texto. Um único canal para os três; é por isso que a entrada funciona em sites que rejeitam cliques por script."
+  },
+  "optionsTabsPermBody": {
+    "message": "Títulos e endereços das guias, para que a máquina possa listá-las e você possa fixar uma."
+  },
+  "optionsNativeBody": {
+    "message": "Detectar o app de desktop do CommandAGI, para que esta extensão ceda a ele em vez de adicionar uma máquina duplicada à sua frota."
+  },
+  "optionsStorageBody": {
+    "message": "Seu pareamento e sua guia fixada. O Chrome encerra uma extensão ociosa em segundos, então sem isso você teria de parear de novo toda vez."
+  },
+  "optionsSiteAccess": {
+    "message": "Acesso a sites"
+  },
+  "optionsSiteNone": {
+    "message": "Só o CommandAGI."
+  },
+  "optionsSiteBody": {
+    "message": "Esta extensão não lê nem altera dados de nenhum site e não injeta scripts nas páginas. Ela acessa a API do CommandAGI para colocar este navegador na sua conta, e 127.0.0.1 e localhost para parear com o app CommandAGI neste computador."
+  },
+  "pairNothing": {
+    "message": "nada foi colado"
+  },
+  "pairNoFragment": {
+    "message": "esse link não tem credenciais depois do '#'"
+  },
+  "pairNoHost": {
+    "message": "esse link não nomeia nenhum host (#h=<host>&n=<name>&k=<code>)"
+  },
+  "pairBadCode": {
+    "message": "o código desse link está ausente ou malformado"
+  },
+  "pairUnreachable": {
+    "message": "nenhum host do CommandAGI respondeu em $1: pareie com o host deste computador"
+  },
+  "pairRefused": {
+    "message": "$1 recusou o pareamento: $2"
+  },
+  "pairNoCredential": {
+    "message": "$1 respondeu sem uma credencial de dispositivo"
+  },
+  "pairDeferring": {
+    "message": "este navegador entrega suas abas ao app de desktop do CommandAGI, então não é pareado como máquina própria"
+  },
+  "hostGreeting": {
+    "message": "Este navegador está disponível no CommandAGI."
+  },
+  "hostSocketError": {
+    "message": "a conexão com o CommandAGI falhou; reconectando"
+  },
+  "hostUnhandled": {
+    "message": "este navegador não consegue fazer '$1'"
+  },
+  "robotNotPaired": {
+    "message": "cole primeiro o link de pareamento do braço"
+  },
+  "robotPairedWith": {
+    "message": "pareado com $1"
+  },
+  "popupSignIn": {
+    "message": "Entrar no CommandAGI"
+  },
+  "popupOrLink": {
+    "message": "Ou parear com o app CommandAGI neste computador:"
+  },
+  "statusSignedIn": {
+    "message": "conectado a $1"
+  },
+  "signInClosed": {
+    "message": "a janela de entrada foi fechada antes de você aprovar"
+  },
+  "signInRefused": {
+    "message": "você não aprovou o CommandAGI para Chrome"
+  },
+  "signInFailed": {
+    "message": "falha ao entrar ($1)"
+  },
+  "signInStateMismatch": {
+    "message": "a resposta da entrada não era desta solicitação: entre de novo"
+  },
+  "signInUnreachable": {
+    "message": "o CommandAGI não respondeu em $1"
+  },
+  "signInEnded": {
+    "message": "a entrada deste navegador foi encerrada (Apps conectados): entre de novo"
+  },
+  "signOutFailed": {
+    "message": "saiu aqui, mas a entrada não pôde ser encerrada ($1): remova o CommandAGI para Chrome em Apps conectados"
+  },
+  "optionsAccount": {
+    "message": "Conta"
+  },
+  "optionsAccountBody": {
+    "message": "Para onde vai a entrada. Deixe commandagi.com, a menos que você trabalhe no próprio CommandAGI."
+  },
+  "optionsPlatformProduction": {
+    "message": "commandagi.com"
+  },
+  "optionsPlatformDev": {
+    "message": "dev.commandagi.com"
+  },
+  "optionsPlatformLocal": {
+    "message": "este computador (localhost)"
+  },
+  "optionsIdentityBody": {
+    "message": "Entrar: uma janela do Chrome em que você entra no CommandAGI e aprova este navegador. A extensão guarda só o que renova a conexão deste navegador, nada mais da sua conta."
+  }
+}

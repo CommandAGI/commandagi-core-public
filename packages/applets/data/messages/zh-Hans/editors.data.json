@@ -1,0 +1,61 @@
+{
+  "editor": {
+    "tablesRail": "表",
+    "noTables": "未找到任何表。",
+    "unavailable": "不可用",
+    "loadingSchema": "正在加载架构…",
+    "browse": "浏览",
+    "sql": "SQL",
+    "rowCount": "{count, plural, other {{formatted} 行}}",
+    "rowCountPending": "…",
+    "loading": "加载中…",
+    "pickTable": "请选择要浏览的表。",
+    "emptyTable": "表为空。",
+    "viewBadge": "视图",
+    "toggleColumns": "展开或收起列",
+    "kindDatabase": "数据库",
+    "recoverable": "你仍然可以下载原始文件。",
+    "download": "下载",
+    "close": "关闭",
+    "readOnlyCopy": "SQLite 文件的只读副本：在此所做的更改只保留在本次会话中，不会写入文件。",
+    "skippedTable": "{name}：无法在此读取（{reason}）"
+  },
+  "export": {
+    "button": "导出",
+    "tableAsCsv": "表导出为 CSV",
+    "tableAsParquet": "表导出为 Parquet",
+    "menuCsv": "将表导出为 CSV",
+    "menuParquet": "将表导出为 Parquet",
+    "failed": "导出失败"
+  },
+  "console": {
+    "sqlLabel": "SQL 查询",
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "运行",
+    "engineShort": "DuckDB",
+    "engineLong": "DuckDB SQL · 结果上限为 {cap} 行",
+    "queryFailed": "查询失败",
+    "elapsed": "{ms} 毫秒",
+    "staleSql": "显示的是上次运行的结果；运行已编辑的 SQL 以刷新",
+    "truncated": "还有更多行；请细化查询或导出完整结果",
+    "runToSee": "运行查询以查看结果。",
+    "noResults": "还没有查询结果。"
+  },
+  "profile": {
+    "heading": "剖析",
+    "pick": "请选择一个表或运行查询，以剖析其列。",
+    "profiling": "正在剖析 {relation}…",
+    "noColumns": "没有可剖析的列。",
+    "distinct": "唯一值",
+    "nulls": "空值",
+    "min": "最小值",
+    "max": "最大值",
+    "mean": "平均值",
+    "nullsWithPct": "{count}（{pct}）",
+    "topValues": "最常见的值",
+    "emptyValue": "（空）"
+  },
+  "grid": {
+    "null": "NULL"
+  }
+}

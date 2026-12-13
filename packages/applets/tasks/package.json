@@ -1,0 +1,25 @@
+{
+  "name": "@commandagi/app-tasks",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "A task's operations (src/operations.ts, declared once: the op panels, the palette and the agent tools read them) and the agent tools they offer (src/tools.ts). A task is a file type of the Projects app, not an app (docs/home.md); the worker holds the .task.tsx document I/O.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tools": "./src/tools.ts",
+    "./operations": "./src/operations.ts",
+    "./task-operations": "./src/task-operations.ts",
+    "./messages": "./src/messages.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/primitives": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

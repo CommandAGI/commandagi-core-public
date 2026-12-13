@@ -1,0 +1,348 @@
+{
+  "editor": {
+    "toolbar": {
+      "present": "Present"
+    },
+    "selectionPalette": {
+      "format": "Format",
+      "title": "Title",
+      "heading": "Heading",
+      "body": "Body",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "replaceWith": "Replace with",
+      "replaceUrl": "From URL…",
+      "shape": "Shape"
+    },
+    "align": {
+      "left": "Align left",
+      "hcenter": "Align centres",
+      "right": "Align right",
+      "top": "Align top",
+      "vmiddle": "Align middles",
+      "bottom": "Align bottom"
+    },
+    "commands": {
+      "align": "Align",
+      "group": "Group",
+      "ungroup": "Ungroup",
+      "duplicate": "Duplicate",
+      "delete": "Delete",
+      "undo": "Undo",
+      "redo": "Redo",
+      "lock": "Lock",
+      "unlock": "Unlock",
+      "bringToFront": "Bring to front",
+      "sendToBack": "Send to back",
+      "newSlide": "New slide",
+      "duplicateSlide": "Duplicate slide",
+      "deleteSlide": "Delete slide",
+      "editMaster": "Edit master",
+      "closeMaster": "Close master",
+      "distributeHorizontal": "Distribute horizontally",
+      "distributeVertical": "Distribute vertically"
+    },
+    "groupName": "Group {number}",
+    "groups": {
+      "tools": "Tools",
+      "arrange": "Arrange",
+      "edit": "Edit",
+      "slides": "Slides",
+      "view": "View",
+      "file": "File"
+    },
+    "panels": {
+      "slides": "Slides",
+      "library": "Library",
+      "properties": "Properties",
+      "layers": "Layers",
+      "notes": "Notes",
+      "master": "Master"
+    },
+    "notesPlaceholder": "Speaker notes for this slide",
+    "keys": {
+      "click": "Click",
+      "shiftClick": "Shift+Click",
+      "drag": "Drag",
+      "doubleClick": "Double-click"
+    },
+    "hints": {
+      "select": "to select",
+      "addToSelection": "to add to the selection",
+      "move": "to move",
+      "editText": "to edit text",
+      "placeText": "to place a text box",
+      "drawBox": "to draw its box",
+      "draw": "to draw",
+      "defaultSize": "for the default size",
+      "placeImage": "to place an image"
+    },
+    "status": {
+      "slide": "Slide",
+      "oneSlide": "1 slide",
+      "noErrors": "No errors",
+      "problems": "{count, plural, one {# problem} other {# problems}}",
+      "problemsHint": "A picture without a file, or an element off its slide. Click to show the first.",
+      "layout": "Layout"
+    },
+    "menu": {
+      "export": "Export…"
+    },
+    "loading": "Opening…",
+    "download": "Download",
+    "close": "Close",
+    "prompts": {
+      "title": "Click to add a title",
+      "subtitle": "Click to add a subtitle",
+      "body": "Click to add text"
+    },
+    "master": {
+      "titleSample": "Title style",
+      "subtitleSample": "Subtitle style",
+      "bodySample": "Body text style"
+    },
+    "slideNumber": "Slide {number}",
+    "pickImage": {
+      "title": "A picture",
+      "body": "A picture file of this drive, or a path, an address or a URL typed in."
+    },
+    "error": {
+      "pptxLosses": "Some of the presentation has no element in a deck: {parts}.",
+      "cannotWriteDeck": "This host cannot write the deck file (.deck.tsx) beside the presentation, so it was not saved.",
+      "loadFailed": "Couldn't load the presentation ({status})."
+    },
+    "losses": {
+      "picture": "{count} picture(s): a deck element takes a file or a URL, and the pictures were not written as files",
+      "chart": "{count} chart(s) or table(s): a deck element has no chart or table",
+      "mixedSizes": "{count} text box(es) whose runs are not all one size: a text element has one size, and the first run's is used",
+      "group": "{count} group(s) of shapes: their boxes are set in the group's own frame, so the shapes are placed as their group's offsets say, not where the presentation draws them"
+    },
+    "library": {
+      "notAnImage": "{name} is not an image a slide can show",
+      "unavailable": "The library is not available here"
+    }
+  },
+  "slideList": {
+    "title": "Slides",
+    "addSlide": "Add slide",
+    "duplicateSlide": "Duplicate slide",
+    "deleteSlide": "Delete slide",
+    "slideAriaLabel": "Slide {number}",
+    "actionsForSlide": "Actions for slide {number}",
+    "emptySubmenu": "Nothing here yet.",
+    "master": "Master",
+    "masterTitle": "Master and layouts"
+  },
+  "inspector": {
+    "title": "Properties",
+    "sections": {
+      "slide": "Slide",
+      "style": "Style",
+      "alignSelection": "Align to the selection",
+      "alignSlide": "Align to the slide",
+      "transform": "Transform",
+      "appearance": "Appearance",
+      "text": "Text",
+      "image": "Image",
+      "textFrame": "Text frame",
+      "master": "Master",
+      "layout": "Layout",
+      "placeholder": "Placeholder"
+    },
+    "rows": {
+      "layout": "Layout",
+      "background": "Background",
+      "present": "Present",
+      "placeholder": "Placeholder",
+      "x": "X",
+      "y": "Y",
+      "w": "W",
+      "h": "H",
+      "rotation": "Rotate",
+      "fill": "Fill",
+      "stroke": "Stroke",
+      "strokeWidth": "Stroke width",
+      "corners": "Corners",
+      "opacity": "Opacity",
+      "fontSize": "Size",
+      "color": "Colour",
+      "style": "Style",
+      "align": "Align",
+      "vertical": "Vertical",
+      "columns": "Columns",
+      "gutter": "Gutter",
+      "inset": "Inset",
+      "distribute": "Distribute",
+      "spacing": "Spacing",
+      "placeholders": "Placeholders",
+      "position": "Position",
+      "size": "Size"
+    },
+    "present": {
+      "show": "Show",
+      "skip": "Skip"
+    },
+    "styles": {
+      "plain": "Plain",
+      "ink": "Ink",
+      "editorial": "Editorial",
+      "signal": "Signal"
+    },
+    "alignEdges": {
+      "left": "Align left",
+      "hcenter": "Align centres",
+      "right": "Align right",
+      "top": "Align top",
+      "vmiddle": "Align middles",
+      "bottom": "Align bottom"
+    },
+    "placeholderOf": "{name} of {layout}",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "align": {
+      "left": "Left",
+      "center": "Centre",
+      "right": "Right",
+      "justify": "Justify"
+    },
+    "valign": {
+      "top": "Top",
+      "middle": "Middle",
+      "bottom": "Bottom"
+    },
+    "distribute": {
+      "horizontal": "Distribute horizontally",
+      "vertical": "Distribute vertically"
+    },
+    "spacingAuto": "Auto",
+    "roles": {
+      "title": "Title",
+      "subtitle": "Subtitle",
+      "body": "Body",
+      "image": "Image",
+      "caption": "Caption",
+      "footer": "Footer",
+      "slideNumber": "Slide number"
+    },
+    "roleStyle": {
+      "title": "Title style",
+      "subtitle": "Subtitle style",
+      "body": "Body style"
+    }
+  },
+  "layers": {
+    "title": "Layers",
+    "kinds": {
+      "text": "Text",
+      "image": "Image",
+      "rect": "Rectangle",
+      "ellipse": "Ellipse",
+      "triangle": "Triangle",
+      "line": "Line",
+      "shape": "Shape",
+      "group": "Group"
+    }
+  },
+  "present": {
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "exitPresent": "Exit present"
+  },
+  "tools": {
+    "select": {
+      "label": "Select"
+    },
+    "text": {
+      "label": "Text"
+    },
+    "rect": {
+      "label": "Rectangle"
+    },
+    "ellipse": {
+      "label": "Ellipse"
+    },
+    "triangle": {
+      "label": "Triangle"
+    },
+    "line": {
+      "label": "Line"
+    },
+    "image": {
+      "label": "Image"
+    }
+  },
+  "operations": {
+    "export": {
+      "label": "Export",
+      "description": "Make a file of the deck: an editable PowerPoint, a vector PDF with selectable text, one HTML page, or one SVG for each slide. Every thing the format cannot carry is named.",
+      "params": {
+        "format": "Format"
+      }
+    },
+    "insertImage": {
+      "label": "Insert image",
+      "description": "Put a picture on a slide, in a box of its own.",
+      "params": {
+        "src": "Source",
+        "slide": "Slide",
+        "x": "X",
+        "y": "Y",
+        "width": "Width",
+        "height": "Height",
+        "fit": "Fit",
+        "alt": "Alt text"
+      }
+    }
+  },
+  "values": {
+    "DeckExportFormat": {
+      "pptx": "PowerPoint",
+      "pdf": "PDF",
+      "html": "HTML",
+      "svg": "SVG"
+    },
+    "ObjectFit": {
+      "fill": "Stretch",
+      "contain": "Fit",
+      "cover": "Fill and crop",
+      "none": "Original size"
+    }
+  },
+  "export": {
+    "checking": "Making the file to see what it loses…",
+    "nothingLost": "This format carries everything in the deck.",
+    "lost": "This format does not carry:",
+    "otherLoss": "Not carried ({code})",
+    "failed": "Could not make the file: {message}",
+    "losses": {
+      "advances-estimated": "Some letter widths were estimated, not measured",
+      "asset-unresolved": "A picture has no file that could be read; it is left out",
+      "codepoints-missing": "Some characters are not in the font used",
+      "color-unparsed": "A colour could not be read; a default colour is used",
+      "corner-radius-dropped": "Rounded corners are drawn square",
+      "embed-locator-missing": "An embedded document names no file; it is left out",
+      "font-substituted": "A font is replaced by a standard one",
+      "glyph-outlines-unavailable": "Text cannot be turned into outlines; it stays text",
+      "gradient-flattened": "A gradient is filled with one colour",
+      "gradient-shape-approximated": "A gradient's shape is approximate",
+      "group-opacity-approximated": "A group's opacity is applied to each of its parts",
+      "image-decode-failed": "A picture's file could not be read as an image; it is left out",
+      "image-linked-not-embedded": "A picture is linked, not embedded; it shows only where its address can be reached",
+      "image-referenced-not-embedded": "A picture is linked, not embedded; it shows only where its address can be reached",
+      "image-source-missing": "A picture has no source; it is left out",
+      "link-annotation-dropped": "A link in the text is not clickable",
+      "pattern-unsupported": "A pattern fill is left out",
+      "picture-rasterized": "A picture (SVG, WebP or GIF) is a PNG image in this format",
+      "renderable-unresolved": "A live view of another document is left out",
+      "shape-unsupported": "A drawn path has no shape in this format; it is left out",
+      "slide-hidden-skipped": "A hidden slide is left out",
+      "text-lines-frozen": "Line breaks are fixed as shown; the text does not reflow when edited",
+      "text-overflows-box": "Text is longer than its box",
+      "text-unencodable": "Some characters cannot be written in the standard font; they are left out",
+      "theme-role-unknown": "A theme colour is not known; a default colour is used",
+      "transition-dropped": "A slide transition is left out"
+    }
+  }
+}

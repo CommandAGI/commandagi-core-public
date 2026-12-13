@@ -1,0 +1,1027 @@
+{
+  "pdfApp": {
+    "kind": "PDF",
+    "opening": "Opening…",
+    "building": "Building the PDF…",
+    "password": {
+      "title": "This PDF is protected",
+      "prompt": "Enter its password to open it.",
+      "label": "Password",
+      "open": "Open",
+      "wrong": "The password is not correct."
+    },
+    "failed": "The PDF could not be opened: {reason}",
+    "empty": "This PDF in code has no pages yet.",
+    "emptyTeach": "Add the pages of a PDF in this folder, or a blank page. Each page you add is a <page> in the code.",
+    "notWritten": "The last change was not written: {reason}",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "cancel": "Cancel",
+    "done": "Done",
+    "apply": "Apply",
+    "findTools": "Find tools and commands",
+    "tasks": {
+      "label": "Tasks",
+      "all": "All tools",
+      "read": "Read",
+      "edit": "Edit",
+      "convert": "Convert",
+      "sign": "Sign"
+    },
+    "hub": {
+      "title": "All tools",
+      "fillsign": "Fill & Sign",
+      "edit": "Edit a PDF",
+      "combine": "Combine files",
+      "organize": "Organize pages",
+      "comment": "Add comments",
+      "redact": "Redact a PDF",
+      "prepare": "Prepare a form",
+      "stamp": "Add a stamp",
+      "certificate": "Use a certificate",
+      "compare": "Compare files",
+      "hidden": "Remove hidden information",
+      "watermark": "Add a watermark",
+      "transitions": "Page transitions"
+    },
+    "hubKeys": {
+      "export": "save as image png jpeg text print",
+      "fillsign": "fill form sign signature initials",
+      "edit": "text image add replace move font header footer",
+      "create": "new blank images",
+      "combine": "merge join files",
+      "organize": "pages reorder rotate delete insert extract",
+      "comment": "annotate note highlight markup review",
+      "ocr": "recognize text scan",
+      "protect": "password encrypt permissions",
+      "redact": "remove black out hide",
+      "compress": "optimize reduce size smaller",
+      "prepare": "form fields create",
+      "stamp": "approved draft confidential",
+      "certificate": "digital signature id certify",
+      "compare": "diff changes differences",
+      "split": "separate pages files",
+      "headerFooter": "page numbers date running head",
+      "bates": "legal numbering prefix exhibits",
+      "hidden": "sanitize metadata attachments scripts javascript bookmarks layers private data clean",
+      "deleteLayer": "layer optional content remove",
+      "mergeLayer": "layer optional content combine",
+      "watermark": "watermark background stamp draft confidential behind",
+      "transitions": "presentation slideshow effect animation transition"
+    },
+    "groups": {
+      "tools": "Tools",
+      "view": "View",
+      "navigate": "Navigate",
+      "pages": "Pages",
+      "comments": "Comments",
+      "panels": "Panels",
+      "edit": "Edit",
+      "pointer": "Pointer"
+    },
+    "tools": {
+      "select": "Select",
+      "hand": "Hand",
+      "sign": "Sign",
+      "certbox": "Place the signature"
+    },
+    "hint": {
+      "select": "over text to select it",
+      "hand": "to move the page",
+      "note": "to place a note",
+      "textbox": "to place a text box",
+      "highlight": "over text to highlight it",
+      "underline": "over text to underline it",
+      "strikeout": "over text to strike it out",
+      "squiggly": "over text to mark it",
+      "draw": "to draw a stroke",
+      "rectangle": "to draw a rectangle",
+      "ellipse": "to draw an ellipse",
+      "line": "to draw a line",
+      "arrow": "to draw an arrow",
+      "sign": "to place your signature",
+      "stamp": "to place the stamp",
+      "redact": "over an area to mark it for redaction",
+      "field": "to add a form field",
+      "certbox": "to place the signature",
+      "selectText": "over text to select it",
+      "find": "to find",
+      "commands": "to find tools and commands",
+      "moveComment": "to move the comment",
+      "deleteComment": "to delete it",
+      "organizeClick": "a page to select it",
+      "organizeDrag": "pages to move them",
+      "organizeShift": "to select a range",
+      "redactDrag": "over an area to mark it",
+      "redactText": "to mark the text",
+      "prepareDrag": "to draw the field",
+      "prepareClick": "to place it at its usual size",
+      "stampClick": "to place the stamp",
+      "stampDrag": "to size it",
+      "certDrag": "to draw where the signature shows",
+      "editClick": "to edit text or pick an image",
+      "editDrag": "to move it",
+      "prepareMove": "a field to move it, its corner to resize"
+    },
+    "keys": {
+      "click": "Click",
+      "drag": "Drag",
+      "shiftClick": "Shift+Click",
+      "selectText": "Select text"
+    },
+    "cmd": {
+      "find": "Find in document",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "actualSize": "Actual size",
+      "fitPage": "Fit page",
+      "fitWidth": "Fit width",
+      "single": "Single page",
+      "two": "Two pages",
+      "scroll": "Continuous scroll",
+      "rotateViewCw": "Rotate view clockwise",
+      "rotateViewCcw": "Rotate view counterclockwise",
+      "darkPages": "Dark pages",
+      "lightPages": "Light pages",
+      "print": "Print",
+      "nextPage": "Next page",
+      "previousPage": "Previous page",
+      "firstPage": "First page",
+      "lastPage": "Last page",
+      "goToPage": "Go to page",
+      "rotatePageCw": "Rotate page clockwise",
+      "rotatePageCcw": "Rotate page counterclockwise",
+      "deletePage": "Delete page",
+      "insertBlank": "Insert blank page after",
+      "highlightSelection": "Highlight selected text",
+      "underlineSelection": "Underline selected text",
+      "strikeSelection": "Strike out selected text",
+      "deleteComment": "Delete comment",
+      "undo": "Undo",
+      "redo": "Redo",
+      "show_comments": "Show comments",
+      "show_bookmarks": "Show bookmarks",
+      "show_pages": "Show page thumbnails",
+      "show_fields": "Show form fields",
+      "show_layers": "Show layers",
+      "show_attachments": "Show attachments",
+      "show_properties": "Show document properties",
+      "nextMarkTool": "Next text mark tool",
+      "removeHeaderFooter": "Remove header & footer",
+      "removeBates": "Remove Bates numbers",
+      "removeWatermark": "Remove watermark"
+    },
+    "panels": {
+      "comments": "Comments",
+      "bookmarks": "Bookmarks",
+      "pages": "Pages",
+      "fields": "Form fields",
+      "layers": "Layers",
+      "attachments": "Attachments",
+      "properties": "Properties"
+    },
+    "status": {
+      "page": "Page",
+      "view": "Page view"
+    },
+    "find": {
+      "label": "Find in document",
+      "placeholder": "Find",
+      "count": "{at} of {count}",
+      "none": "No match",
+      "matchCase": "Match case",
+      "wholeWord": "Whole words",
+      "previous": "Previous match",
+      "next": "Next match",
+      "close": "Close find"
+    },
+    "banner": {
+      "fields": "{count, plural, one {This document contains # interactive form field.} other {This document contains # interactive form fields.}}",
+      "highlightFields": "Highlight fields",
+      "hideFields": "Hide field highlights",
+      "signed": "Signed by {names}.",
+      "signatureValid": "Every signature is valid, and the document has not changed since it was signed.",
+      "signatureUntrusted": "The signature is intact: the document has not changed since it was signed. The signer's identity is not a trusted one.",
+      "signatureChanged": "The signatures are intact. The document was changed after it was signed.",
+      "signatureBroken": "A signature is broken: the signed content changed.",
+      "signatureUnknown": "A signature could not be checked.",
+      "protected": "This document is protected. Some tools are not available.",
+      "protectedOwner": "This document is protected with a password. You opened it with its permissions password.",
+      "permissions": "Permissions"
+    },
+    "sig": {
+      "verify": "Verify",
+      "details": "Details",
+      "empty": "Empty signature field {field}",
+      "intact": "Valid. The document has not changed since it was signed.",
+      "intactChanged": "Valid for what was signed. The document was changed after.",
+      "broken": "Broken: the signed content changed.",
+      "unsupported": "Not checked: {why}",
+      "selfSigned": "Self-signed.",
+      "issuedBy": "Issued by {issuer}.",
+      "notTrusted": "Not a trusted identity.",
+      "timestamped": "Timestamped {time} by {authority}.",
+      "timestampBroken": "The timestamp does not match: {why}",
+      "addValidation": "Add validation data",
+      "validationHint": "Store the certificates, revocation lists and OCSP answers in the file, so the signatures can be checked later without a network.",
+      "validationAdded": "Added {certs} certificates, {crls} revocation lists and {ocsps} OCSP answers.",
+      "validationFailed": "{count, plural, one {# address} other {# addresses}} could not be read ({url}: {why}).",
+      "revoked": "Revoked {at}: this certificate is not to be trusted.",
+      "certificateExpired": "The signing certificate had expired when this was checked.",
+      "certificateNotYetValid": "The signing certificate was not valid yet when this was checked."
+    },
+    "palette": {
+      "copy": "Copy",
+      "redact": "Redact"
+    },
+    "pending": {
+      "note": "Write a note",
+      "textbox": "Type text",
+      "post": "Post"
+    },
+    "comment": {
+      "tool": "Comment tool",
+      "author": "Author",
+      "color": "Colour"
+    },
+    "kinds": {
+      "note": "Note",
+      "textbox": "Text box",
+      "highlight": "Highlight",
+      "underline": "Underline",
+      "strikeout": "Strikethrough",
+      "squiggly": "Squiggly",
+      "draw": "Drawing",
+      "rectangle": "Rectangle",
+      "ellipse": "Ellipse",
+      "line": "Line",
+      "polygon": "Polygon",
+      "polyline": "Polyline",
+      "stamp": "Stamp",
+      "caret": "Insert text",
+      "attachment": "Attachment"
+    },
+    "comments": {
+      "add": "Add comment",
+      "addOn": "Add a comment on page {page}",
+      "search": "Search comments",
+      "showResolved": "Resolved",
+      "emptyTitle": "No comments yet",
+      "emptyText": "Select text and choose Highlight, or pick the sticky note (N) and click the page. Comments are real PDF annotations: every reader shows them.",
+      "page": "Page {page}",
+      "reply": "Reply",
+      "replyTo": "Reply to {name}",
+      "replyPlaceholder": "Reply",
+      "resolve": "Resolve",
+      "reopen": "Reopen",
+      "resolved": "Resolved",
+      "resolvedBy": "Resolved by {name}",
+      "reopenedBy": "Reopened by {name}",
+      "stateBy": "{state} by {name}",
+      "delete": "Delete",
+      "editText": "Edit text",
+      "anonymous": "Anonymous",
+      "move": "Move comment"
+    },
+    "bookmarks": {
+      "add": "Add bookmark",
+      "delete": "Delete bookmark",
+      "rename": "Rename bookmark",
+      "title": "Bookmark title",
+      "move": "Move bookmark",
+      "untitled": "Page {page}",
+      "emptyTitle": "No bookmarks",
+      "emptyText": "Add a bookmark for the page you are reading. Drag a bookmark onto another to nest it."
+    },
+    "thumbs": {
+      "go": "Go to page {page}"
+    },
+    "fields": {
+      "emptyTitle": "No form fields",
+      "emptyText": "Prepare a form to add text fields, checkboxes, lists and signature fields.",
+      "on": "On",
+      "off": "Off",
+      "signed": "Signed",
+      "unsigned": "Not signed",
+      "nowhere": "Not on a page",
+      "remove": "Remove {name}",
+      "emptyPreparing": "Click or drag on the page to add a field.",
+      "tabOrder": "Tab order",
+      "orderListed": "As listed",
+      "orderRow": "By rows",
+      "orderColumn": "By columns",
+      "orderStructure": "By structure",
+      "required": "Required",
+      "buttons": "{count, plural, one {# button} other {# buttons}}",
+      "properties": "Field properties",
+      "rename": "Rename field",
+      "tooltip": "Tooltip",
+      "default": "Default",
+      "multiline": "Multi-line",
+      "readOnly": "Read-only"
+    },
+    "layers": {
+      "emptyTitle": "No layers",
+      "emptyText": "This document has no optional content.",
+      "note": "Showing and hiding layers changes the view only, not the file.",
+      "offWhenOpened": "Hidden when opened",
+      "lock": "Lock layer",
+      "unlock": "Unlock layer",
+      "rename": "Rename layer",
+      "move": "Move layer",
+      "showWhenOpened": "Show when the file opens",
+      "hideWhenOpened": "Hide when the file opens",
+      "whenOpened": "Layer state when opened"
+    },
+    "attachments": {
+      "add": "Attach a file",
+      "save": "Save to this folder",
+      "remove": "Remove attachment",
+      "emptyTitle": "No attachments",
+      "emptyText": "Files carried inside this PDF show here."
+    },
+    "props": {
+      "description": "Description",
+      "title": "Title",
+      "author": "Author",
+      "subject": "Subject",
+      "keywords": "Keywords",
+      "creator": "Application",
+      "producer": "PDF producer",
+      "created": "Created",
+      "modified": "Modified",
+      "edit": "Edit properties",
+      "file": "File",
+      "name": "Name",
+      "size": "Size",
+      "version": "Version",
+      "pages": "Pages",
+      "pageSize": "Page size",
+      "labels": "Page labels",
+      "labelsNone": "Page numbers",
+      "labelsEdit": "Edit",
+      "labelFrom": "From page",
+      "labelStyle": "Style",
+      "labelPrefix": "Prefix",
+      "labelStart": "Start at",
+      "labelAdd": "Add range",
+      "labelRemove": "Remove range",
+      "styleNone": "None",
+      "styleD": "1, 2, 3",
+      "styler": "i, ii, iii",
+      "styleR": "I, II, III",
+      "stylea": "a, b, c",
+      "styleA": "A, B, C",
+      "security": "Security",
+      "protection": "Protection",
+      "encrypted": "Password ({cipher})",
+      "notEncrypted": "None",
+      "openedWith": "Opened with",
+      "ownerPassword": "Permissions password",
+      "userPassword": "Open password",
+      "signatures": "Signatures",
+      "fonts": "Fonts",
+      "fontsReading": "Reading the fonts…",
+      "fontsNone": "No fonts.",
+      "embedded": "Embedded",
+      "notEmbedded": "Not embedded"
+    },
+    "perms": {
+      "printing": "Printing",
+      "copying": "Copying text and images",
+      "modifying": "Changing the document",
+      "annotating": "Commenting",
+      "fillingForms": "Filling in form fields",
+      "documentAssembly": "Inserting, deleting and rotating pages",
+      "contentAccessibility": "Text for screen readers"
+    },
+    "organize": {
+      "pages": "Pages",
+      "selected": "{count, plural, one {# page selected} other {# pages selected}}",
+      "rotateCcw": "Rotate counterclockwise",
+      "rotateCw": "Rotate clockwise",
+      "delete": "Delete pages",
+      "insertBlank": "Insert blank page",
+      "insertFrom": "Insert from file",
+      "extract": "Extract to a new file",
+      "pagesName": "pages {range}",
+      "move": "Move pages",
+      "size": "Size"
+    },
+    "combine": {
+      "add": "Add files",
+      "combine": "Combine",
+      "combinedName": "combined",
+      "files": "Files to combine",
+      "name": "File name",
+      "remove": "Remove",
+      "selected": "{count, plural, one {# file selected} other {# files selected}}",
+      "status": "{files, plural, one {# file} other {# files}} · {pages, plural, one {# page} other {# pages}}",
+      "teach": "Add the files to combine with this one. Drag them into the order you want."
+    },
+    "split": {
+      "part": "part {n}"
+    },
+    "redact": {
+      "find": "Find text",
+      "markAll": "Mark all",
+      "noMatch": "No match for “{query}”.",
+      "clear": "Clear marks",
+      "count": "{count, plural, =0 {No marks} one {# mark} other {# marks}}",
+      "marks": "Redactions",
+      "area": "Area",
+      "removeMark": "Remove mark",
+      "teach": "Drag over an area or select text to mark it. Find text marks every match. Nothing is removed until you apply.",
+      "apply": "Apply redactions",
+      "applyTitle": "Apply redactions",
+      "applyConfirm": "{count, plural, one {Remove # marked area} other {Remove # marked areas}}",
+      "warning": "{count, plural, one {The content under # mark} other {The content under # marks}} on {pages, plural, one {# page} other {# pages}} is removed from the file: text, images and drawings, not only covered.",
+      "warningUndo": "The file is written at once. Undo brings the content back only while this document stays open here; after that it is gone.",
+      "warningCode": "The marks go into the code as <redact>. The PDF it builds has the content removed; the source files keep theirs.",
+      "done": "Removed {glyphs} pieces of text and {images} images on {pages, plural, one {# page} other {# pages}}.",
+      "doneCode": "The redactions are in the code.",
+      "whole": "{count, plural, one {# item was} other {# items were}} removed whole ({what}: {why}).",
+      "repeatsDone": "{count, plural, one {# place} other {# places}} that repeated the words went too.",
+      "repeats": "Also remove the {count, plural, one {place} other {# places}} where the file repeats these words:",
+      "repeat": {
+        "metadata": "Metadata",
+        "bookmarks": "Bookmark",
+        "attachments": "Attachment",
+        "javascript": "Script",
+        "formValues": "Form value",
+        "comments": "Comment"
+      }
+    },
+    "prepare": {
+      "textName": "Text",
+      "checkboxName": "Checkbox",
+      "dropdownName": "Dropdown",
+      "listName": "List",
+      "signatureName": "Signature",
+      "name": "Name",
+      "options": "Options",
+      "optionsHint": "One, Two, Three",
+      "option": "Option {n}",
+      "add": "Add form field",
+      "taken": "The form already has a field named {name}.",
+      "count": "{count, plural, =0 {No fields} one {# field} other {# fields}}",
+      "radioName": "Choice",
+      "choice": "Choice {n}",
+      "optionTaken": "The group already has a button for {option}.",
+      "addButton": "Add radio button",
+      "group": "Group",
+      "buttonOption": "Option",
+      "required": "Required",
+      "moveField": "Move form field"
+    },
+    "stamp": {
+      "hint": "Click the page to place it."
+    },
+    "cert": {
+      "id": "Digital ID",
+      "none": "None yet",
+      "createShort": "Create ID",
+      "create": "Create",
+      "createTitle": "Create a self-signed digital ID",
+      "createText": "A new key and a certificate for your name, held in memory while this app is open. Others see a self-signed signature: it proves the document did not change, not who you are.",
+      "name": "Name",
+      "email": "Email",
+      "organization": "Organization",
+      "selfSigned": "{name} (self-signed)",
+      "open": "Open ID file",
+      "passwordTitle": "Unlock {name}",
+      "password": "Password",
+      "unlock": "Unlock",
+      "memoryOnly": "The password is used once and is not kept. The key stays in memory only.",
+      "save": "Save ID",
+      "saveTitle": "Save the digital ID",
+      "saveText": "Writes a PKCS #12 file (.p12) beside this document, locked with a password you choose. Keep the file private: it holds your signing key.",
+      "newPassword": "Password for the file",
+      "passwordShort": "Use a password of at least 8 characters.",
+      "where": "Signature",
+      "inField": "In field {name}",
+      "drawBox": "Draw a box",
+      "invisible": "Invisible",
+      "reason": "Reason",
+      "location": "Location",
+      "sign": "Sign",
+      "timestamp": "Timestamp"
+    },
+    "compress": {
+      "measuring": "Measuring…",
+      "preview": "{before} → {after} (−{saved}%)",
+      "done": "Compressed to {size}."
+    },
+    "protect": {
+      "remove": "Remove protection",
+      "needPassword": "Type a password.",
+      "done": "Protected. Anyone opening the file needs the password."
+    },
+    "ocr": {
+      "done": "Recognized {words} words on {pages, plural, one {# page} other {# pages}}.",
+      "nothing": "Every page already had text."
+    },
+    "export": {
+      "pageName": "page {n}",
+      "printName": "print",
+      "wrote": "{count, plural, one {Wrote # file} other {Wrote # files}}"
+    },
+    "compare": {
+      "intro": "Choose an older version of this document. The changes in the text are listed, and marked on both.",
+      "choose": "Choose a file",
+      "another": "Another file",
+      "compare": "Compare",
+      "older": "Older: {name}",
+      "newer": "This: {name}",
+      "changes": "Changes",
+      "count": "{count, plural, =0 {No changes} one {# change} other {# changes}}",
+      "teach": "Choose a file to compare with.",
+      "identical": "The documents are the same.",
+      "sameText": "The text is the same; the pages look different.",
+      "inserted": "Inserted",
+      "deleted": "Deleted",
+      "replaced": "Replaced",
+      "pageDiffers": "Page {page}: {share}% of it looks different"
+    },
+    "create": {
+      "pickImages": "Choose images",
+      "untitled": "Untitled",
+      "needImages": "Choose at least one picture."
+    },
+    "fill": {
+      "hint": "Click a field to fill it.",
+      "noFields": "No fields: add text anywhere.",
+      "count": "{count, plural, one {# field} other {# fields}}",
+      "fill": "Fill form",
+      "addText": "Add text",
+      "addSignature": "Add signature",
+      "placeSignature": "Place signature",
+      "addInitials": "Add initials",
+      "placeInitials": "Place initials",
+      "newSignature": "New signature",
+      "signHere": "Sign here"
+    },
+    "sign": {
+      "createSignature": "Create signature",
+      "createInitials": "Create initials",
+      "how": "How",
+      "type": "Type",
+      "draw": "Draw",
+      "image": "Image",
+      "yourName": "Your name",
+      "yourInitials": "Your initials",
+      "style": "Style",
+      "script": "Script",
+      "serif": "Serif",
+      "sans": "Sans",
+      "drawHere": "Draw your signature in the box.",
+      "clear": "Clear",
+      "pickImage": "Choose a picture",
+      "use": "Use"
+    },
+    "edit": {
+      "addText": "Add text",
+      "addImage": "Add image",
+      "placeImage": "Click the page to place it",
+      "format": "Format",
+      "image": "Image",
+      "font": "Font",
+      "families": {
+        "sans": "Sans",
+        "serif": "Serif",
+        "mono": "Mono"
+      },
+      "size": "Size",
+      "style": "Style",
+      "bold": "Bold",
+      "italic": "Italic",
+      "color": "Colour",
+      "align": "Alignment",
+      "aligns": {
+        "left": "Left",
+        "center": "Center",
+        "right": "Right"
+      },
+      "delete": "Delete",
+      "replace": "Replace",
+      "move": "Move",
+      "editText": "Edit text",
+      "position": "Position",
+      "dimensions": "Size on the page",
+      "pixels": "Pixels",
+      "substituted": "Set in {font}: the document's font has no glyphs for some of these characters.",
+      "underline": "Underline",
+      "charSpacing": "Character spacing",
+      "hScale": "Horizontal scale",
+      "orientation": "Orientation",
+      "rotateLeft": "Rotate image counterclockwise",
+      "rotateRight": "Rotate image clockwise",
+      "flipX": "Flip image horizontally",
+      "flipY": "Flip image vertically"
+    },
+    "picker": {
+      "computer": "From this computer…",
+      "filter": "Filter",
+      "reading": "Reading the folder…",
+      "noneTitle": "No files to choose",
+      "noneText": "This folder has no {kinds} files.",
+      "use": "Choose",
+      "useMany": "Choose {count}"
+    },
+    "hf": {
+      "insert": "Insert",
+      "page": "Page number",
+      "pages": "Page count",
+      "date": "Date",
+      "file": "File name",
+      "remove": "Remove",
+      "needText": "Type text in at least one slot."
+    },
+    "bates": {
+      "more": "Number on into",
+      "written": "Numbered {count} files, {first} to {last}.",
+      "noFiles": "More files can be numbered only from a PDF file in a folder."
+    },
+    "hidden": {
+      "remove": "Remove",
+      "done": "Removed {count, plural, one {# item} other {# items}} of hidden information.",
+      "scanning": "Looking through the file…",
+      "noneTitle": "Nothing hidden",
+      "noneText": "This file carries no metadata, attachments, comments, form, hidden text or layers, bookmarks, scripts or private data.",
+      "metadata": "Metadata",
+      "attachments": "File attachments",
+      "comments": "Comments and markups",
+      "formFields": "Form fields",
+      "hiddenText": "Hidden text",
+      "hiddenLayers": "Hidden layers",
+      "bookmarks": "Bookmarks",
+      "actions": "Links, actions and scripts",
+      "privateData": "Private data of other applications",
+      "more": "and {count} more",
+      "note": "The file is written again whole, so nothing removed stays in an earlier version of it. A form's fields are drawn into their pages.",
+      "count": "{count, plural, =0 {Nothing chosen} one {# item} other {# items}}"
+    },
+    "missing": "{name} could not be read.",
+    "watermark": {
+      "pick": "Choose a picture for the watermark",
+      "done": "The watermark is on the pages."
+    }
+  },
+  "operations": {
+    "split": {
+      "label": "Split a PDF",
+      "params": {
+        "by": "Split by",
+        "every": "Pages per file",
+        "ranges": "Ranges"
+      },
+      "values": {
+        "by": {
+          "every": "Number of pages",
+          "ranges": "Page ranges",
+          "bookmarks": "Top-level bookmarks"
+        }
+      },
+      "description": "Write the pages into new files beside this one: every N pages, by page ranges, or at each top-level bookmark."
+    },
+    "compress": {
+      "label": "Compress a PDF",
+      "params": {
+        "jpegQuality": "JPEG quality",
+        "maxDpi": "Resample above",
+        "keepImages": "Keep images as they are"
+      },
+      "description": "Make the file smaller: resample the images drawn above a resolution, merge duplicates, compress streams and keep only the glyphs each font draws."
+    },
+    "protect": {
+      "label": "Protect a PDF",
+      "params": {
+        "openPassword": "Open password",
+        "permissionsPassword": "Permissions password",
+        "allow": "Allow",
+        "printing": "Printing"
+      },
+      "values": {
+        "allow": {
+          "all": "Everything",
+          "comment": "Comments and form filling",
+          "fill": "Form filling only",
+          "none": "Nothing"
+        },
+        "printing": {
+          "highResolution": "High quality",
+          "lowResolution": "Low quality",
+          "none": "None"
+        }
+      },
+      "description": "Lock the file with AES-256: a password to open it, a password to change it, and what a person with the open password may do."
+    },
+    "ocr": {
+      "label": "Scan & OCR",
+      "params": {
+        "pages": "Pages",
+        "skipPagesWithText": "Skip pages that have text"
+      },
+      "description": "Recognize the words on scanned pages and add them as invisible text, so they can be found, selected and copied."
+    },
+    "export": {
+      "label": "Export a PDF",
+      "params": {
+        "format": "Format",
+        "pages": "Pages",
+        "dpi": "Resolution (dpi)"
+      },
+      "values": {
+        "format": {
+          "png": "Images (PNG)",
+          "jpeg": "Images (JPEG)",
+          "text": "Text",
+          "print": "PDF ready for print",
+          "pdf": "PDF"
+        }
+      },
+      "description": "Write the pages to new files beside this one: images, the text, a PDF ready for print, or the PDF itself."
+    },
+    "headerFooter": {
+      "label": "Header & footer",
+      "params": {
+        "headerLeft": "Header, left",
+        "headerCenter": "Header, center",
+        "headerRight": "Header, right",
+        "footerLeft": "Footer, left",
+        "footerCenter": "Footer, center",
+        "footerRight": "Footer, right",
+        "size": "Font size",
+        "margin": "Margin",
+        "inset": "Sides",
+        "pages": "Pages"
+      },
+      "description": "Put a header and a footer on the pages: three slots each, with {page}, {pages}, {date} and {file} where the page number, the page count, the date and the file name go. It replaces the header and footer the file has."
+    },
+    "bates": {
+      "label": "Bates numbering",
+      "params": {
+        "prefix": "Prefix",
+        "suffix": "Suffix",
+        "start": "Start at",
+        "digits": "Digits",
+        "position": "Position",
+        "files": "Number on into"
+      },
+      "description": "Number every page with a prefix, a zero-padded number and a suffix, and number on into more files of the folder. It replaces the Bates numbers the file has."
+    },
+    "create": {
+      "label": "Create a PDF",
+      "params": {
+        "from": "From",
+        "size": "Size",
+        "count": "Pages",
+        "images": "Pictures",
+        "name": "File name"
+      },
+      "values": {
+        "from": {
+          "blank": "Blank pages",
+          "images": "Images"
+        },
+        "size": {
+          "letter": "Letter",
+          "a4": "A4"
+        }
+      },
+      "description": "Make a new PDF in this folder and open it: blank pages of a size, or one page per picture (PNG or JPEG) at 150 dpi."
+    },
+    "deleteLayer": {
+      "label": "Delete layer",
+      "params": {
+        "layer": "Layer",
+        "content": "Its content"
+      },
+      "values": {
+        "content": {
+          "keep": "Keep",
+          "remove": "Remove"
+        }
+      },
+      "description": "Delete a layer of the file. What it holds stays on the pages and is shown always, or is removed from the file."
+    },
+    "mergeLayer": {
+      "label": "Merge layers",
+      "params": {
+        "layer": "Layer",
+        "into": "Into"
+      },
+      "description": "Move everything a layer holds to another layer, and delete the first."
+    },
+    "watermark": {
+      "label": "Add a watermark",
+      "params": {
+        "text": "Words",
+        "image": "Picture",
+        "size": "Size",
+        "color": "Colour",
+        "opacity": "Opacity",
+        "rotation": "Rotation",
+        "position": "Position",
+        "behind": "Behind the page's content",
+        "pages": "Pages"
+      },
+      "description": "Draw words or a picture across the pages: turned, at an opacity, over the page's content or under it as a background. It replaces the watermark the file has."
+    },
+    "transitions": {
+      "label": "Page transitions",
+      "params": {
+        "effect": "Effect",
+        "duration": "Duration",
+        "direction": "Direction",
+        "motion": "Motion",
+        "pages": "Pages"
+      },
+      "values": {
+        "effect": {
+          "none": "None",
+          "split": "Split",
+          "blinds": "Blinds",
+          "box": "Box",
+          "wipe": "Wipe",
+          "dissolve": "Dissolve",
+          "glitter": "Glitter",
+          "fly": "Fly",
+          "push": "Push",
+          "cover": "Cover",
+          "uncover": "Uncover",
+          "fade": "Fade"
+        },
+        "direction": {
+          "horizontal": "Horizontal",
+          "vertical": "Vertical"
+        },
+        "motion": {
+          "inward": "Inward",
+          "outward": "Outward"
+        }
+      },
+      "description": "Set how a presenting viewer changes from one of these pages to the next: the effect, how long it takes and which way it moves."
+    }
+  },
+  "tools": {
+    "stamp": {
+      "options": {
+        "stamp": "Stamp",
+        "label": "Custom text"
+      },
+      "label": "Stamp"
+    },
+    "redact": {
+      "options": {
+        "fill": "Fill",
+        "overlay": "Overlay text"
+      },
+      "label": "Mark for redaction"
+    },
+    "field": {
+      "options": {
+        "kind": "Field",
+        "required": "Required"
+      },
+      "values": {
+        "kind": {
+          "text": "Text field",
+          "checkbox": "Checkbox",
+          "radio": "Radio buttons",
+          "dropdown": "Dropdown",
+          "list": "List box",
+          "signature": "Signature field"
+        }
+      },
+      "label": "Add a form field"
+    },
+    "note": {
+      "label": "Sticky note",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity"
+      }
+    },
+    "textbox": {
+      "label": "Text box",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity",
+        "size": "Size"
+      }
+    },
+    "highlight": {
+      "label": "Highlight",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity"
+      }
+    },
+    "underline": {
+      "label": "Underline",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity"
+      }
+    },
+    "strikeout": {
+      "label": "Strikethrough",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity"
+      }
+    },
+    "squiggly": {
+      "label": "Squiggly underline",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity"
+      }
+    },
+    "draw": {
+      "label": "Draw",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity",
+        "width": "Width"
+      }
+    },
+    "rectangle": {
+      "label": "Rectangle",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity",
+        "width": "Width"
+      }
+    },
+    "ellipse": {
+      "label": "Ellipse",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity",
+        "width": "Width"
+      }
+    },
+    "line": {
+      "label": "Line",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity",
+        "width": "Width"
+      }
+    },
+    "arrow": {
+      "label": "Arrow",
+      "options": {
+        "color": "Colour",
+        "opacity": "Opacity",
+        "width": "Width"
+      }
+    }
+  },
+  "values": {
+    "Swatch": {
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "pink": "Pink",
+      "red": "Red",
+      "black": "Black"
+    },
+    "StampName": {
+      "Approved": "Approved",
+      "Draft": "Draft",
+      "Final": "Final",
+      "Confidential": "Confidential",
+      "NotApproved": "Not approved",
+      "ForComment": "For comment",
+      "AsIs": "As is",
+      "Expired": "Expired",
+      "Experimental": "Experimental",
+      "Departmental": "Departmental",
+      "ForPublicRelease": "For public release",
+      "NotForPublicRelease": "Not for public release",
+      "Sold": "Sold",
+      "TopSecret": "Top secret"
+    },
+    "BatesPosition": {
+      "top-left": "Top left",
+      "top-center": "Top center",
+      "top-right": "Top right",
+      "bottom-left": "Bottom left",
+      "bottom-center": "Bottom center",
+      "bottom-right": "Bottom right"
+    },
+    "WatermarkPosition": {
+      "center": "Center",
+      "top-left": "Top left",
+      "top": "Top",
+      "top-right": "Top right",
+      "left": "Left",
+      "right": "Right",
+      "bottom-left": "Bottom left",
+      "bottom": "Bottom",
+      "bottom-right": "Bottom right"
+    }
+  }
+}

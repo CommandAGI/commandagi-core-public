@@ -1,0 +1,181 @@
+{
+  "expo": {
+    "name": "CommandAGI",
+    "slug": "commandagi",
+    "scheme": "commandagi",
+    "version": "0.1.0",
+    "description": "The CommandAGI workbench on your phone, plus worker mode: your phone becomes a device with channels (camera, screen, sensors, HID, a USB arm) that agents can use.",
+    "primaryColor": "#0a0a09",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#0a0a09",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.commandagi.mobile",
+      "associatedDomains": ["applinks:commandagi.com", "applinks:www.commandagi.com", "applinks:app.commandagi.com"],
+      "icon": {
+        "light": "./assets/icon.png",
+        "dark": "./assets/icon-dark.png",
+        "tinted": "./assets/icon-tinted.png"
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "CommandAGI streams your camera in visible worker mode and can capture one photo when you tap the on-screen shutter. It also uses ARKit LiDAR depth on supported devices.",
+        "NSMicrophoneUsageDescription": "CommandAGI streams your microphone in worker mode so the agent can hear your environment.",
+        "NSBluetoothAlwaysUsageDescription": "CommandAGI uses Bluetooth to find and set up nearby cameras, connect force/tactile peripherals in worker mode, and let you select temporary read-only data from nearby BLE devices.",
+        "NSLocationWhenInUseUsageDescription": "CommandAGI uses location to read your current Wi-Fi network during nearby-camera setup and, when you separately enable device location, to provide a current location to your agent.",
+        "NSHealthShareUsageDescription": "With your permission, CommandAGI reads a limited wellness summary—steps, active energy, heart rate, sleep, and workouts—when an agent requests it while this device is online.",
+        "NSHealthUpdateUsageDescription": "CommandAGI does not write to Health. It only reads the wellness summary you allow.",
+        "NSContactsUsageDescription": "When you connect Contacts, CommandAGI can search and save contacts for your agent while this device is online.",
+        "NSCalendarsUsageDescription": "When you connect Calendars, CommandAGI can read and save events for your agent while this device is online.",
+        "NSCalendarsFullAccessUsageDescription": "When you connect Calendars, CommandAGI can read and save events for your agent while this device is online.",
+        "NSRemindersUsageDescription": "When you connect Reminders, CommandAGI can read and save reminders for your agent while this device is online.",
+        "NSRemindersFullAccessUsageDescription": "When you connect Reminders, CommandAGI can read and save reminders for your agent while this device is online."
+      },
+      "entitlements": {
+        "com.apple.developer.networking.wifi-info": true,
+        "com.apple.developer.healthkit": true
+      }
+    },
+    "android": {
+      "package": "com.commandagi.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/adaptive-icon-monochrome.png",
+        "backgroundColor": "#fafafa"
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            { "scheme": "https", "host": "commandagi.com", "path": "/" },
+            { "scheme": "https", "host": "www.commandagi.com", "path": "/" },
+            { "scheme": "https", "host": "app.commandagi.com", "path": "/" }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT",
+        "ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_CONTACTS",
+        "android.permission.WRITE_CONTACTS",
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
+        "android.permission.health.READ_HEART_RATE",
+        "android.permission.health.READ_SLEEP",
+        "android.permission.health.READ_EXERCISE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "locales": {
+      "es": "./locales/es.json",
+      "zh-Hans": "./locales/zh-Hans.json",
+      "ja": "./locales/ja.json",
+      "pt-BR": "./locales/pt-BR.json",
+      "fr": "./locales/fr.json",
+      "de": "./locales/de.json",
+      "ar": "./locales/ar.json",
+      "id": "./locales/id.json"
+    },
+    "plugins": [
+      "expo-router",
+      "./plugins/withScreenBroadcast",
+      "./plugins/withLocationOnce",
+      "./plugins/withPlayManifest",
+      "./plugins/withLocales",
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "CommandAGI uses Bluetooth to find and set up nearby cameras, connect force/tactile peripherals in worker mode, and let you select temporary read-only data from nearby BLE devices."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow CommandAGI to stream the visible worker camera and capture one photo when you tap the on-screen shutter."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#0a0a09"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "15.1"
+          },
+          "android": {
+            "kotlinVersion": "1.9.25",
+            "minSdkVersion": 26,
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "buildToolsVersion": "36.0.0"
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#fafafa",
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#0a0a09"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "workbenchUrl": "https://app.commandagi.com",
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "5f93f2c5-b987-48fe-a61e-19b1ddba69c2",
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ScreenBroadcast",
+                  "bundleIdentifier": "com.commandagi.mobile.ScreenBroadcast",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.commandagi.mobile.screencapture"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "owner": "commandagi"
+  }
+}

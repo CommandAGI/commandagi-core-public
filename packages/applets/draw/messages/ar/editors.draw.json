@@ -1,0 +1,595 @@
+{
+  "drawEditor": {
+    "menu": {
+      "insertLinkedFile": "إدراج ملف مرتبط…"
+    },
+    "dialog": {
+      "discardTitle": "تجاهل التغييرات غير المحفوظة؟",
+      "discardBody": "ستُفقد آخر تعديلاتك.",
+      "discardConfirm": "تجاهل"
+    },
+    "badge": {
+      "linked": "مرتبط"
+    },
+    "defaults": {
+      "layerName": "طبقة {n}",
+      "imageLayerName": "صورة",
+      "stickyNoteText": "ملاحظة",
+      "groupName": "مجموعة"
+    },
+    "toast": {
+      "importNeedsHost": "يحتاج هذا الاستيراد إلى مضيف يمكنه إنشاء ملفات لحفظ الرسم كشيفرة.",
+      "saveAsFailed": "تعذّر حفظ {name}",
+      "couldntOpen": "تعذّر فتح {name}",
+      "schematicRefused": "{reason}",
+      "sketchSolveFailed": "تعذّر حل الرسم التخطيطي: {message}",
+      "groupDifferentLayers": "حدّد أشكالاً من الطبقة نفسها لتجميعها",
+      "pathfinderShapes": "تحتاج أداة المسارات إلى شكلين أو أكثر",
+      "compoundDifferentLayers": "Select shapes on the same layer to combine them",
+      "eraseCompoundRefused": "The eraser leaves a compound whole when it holds text, an image or a link. Expand it to erase it.",
+      "joinOpenPaths": "يحتاج الدمج إلى مسارين مفتوحين، أو مسار واحد",
+      "clipMaskShape": "الكائن العلوي يقص الكائنات الأخرى: يجب أن يكون شكلاً، لا نصاً أو مجموعة"
+    }
+  },
+  "modes": {
+    "tools": {
+      "select": "التحديد",
+      "pen": "القلم",
+      "rectangle": "مستطيل",
+      "ellipse": "بيضاوي",
+      "line": "قطعة مستقيمة",
+      "polygon": "مضلع",
+      "text": "كتابة",
+      "eyedropper": "قطارة الألوان",
+      "connector": "موصل",
+      "stickyNote": "ملاحظة لاصقة",
+      "wire": "سلك",
+      "symbol": "رمز",
+      "junction": "نقطة وصل",
+      "netLabel": "تسمية شبكة",
+      "sketch": "رسم تخطيطي مقيّد",
+      "sketchLine": "خط",
+      "sketchRect": "مستطيل",
+      "sketchCircle": "دائرة",
+      "sketchArc": "قوس",
+      "sketchSpline": "منحنى سبلاين",
+      "sketchPoint": "نقطة",
+      "directSelect": "التحديد المباشر",
+      "lasso": "اللاسو",
+      "star": "نجمة",
+      "curvature": "الانحناء",
+      "pencil": "قلم رصاص",
+      "eraser": "ممحاة",
+      "rotate": "تدوير",
+      "hand": "اليد",
+      "zoom": "التكبير",
+      "addAnchor": "إضافة نقطة تحكم",
+      "deleteAnchor": "حذف نقطة تحكم",
+      "anchorPoint": "نقطة تحكم",
+      "paintbrush": "فرشاة الرسم",
+      "scissors": "المقص",
+      "artboard": "لوح الرسم",
+      "rotateView": "تدوير العرض"
+    },
+    "groups": {
+      "select": "تحديد",
+      "shapes": "أشكال",
+      "draw": "رسم",
+      "modify": "تعديل",
+      "type": "كتابة",
+      "navigate": "تنقّل",
+      "color": "لون",
+      "schematic": "مخطط دائرة"
+    }
+  },
+  "layersPanel": {
+    "blends": {
+      "normal": "عادي",
+      "multiply": "ضرب",
+      "screen": "شاشة",
+      "overlay": "تراكب",
+      "darken": "تعتيم",
+      "lighten": "تفتيح",
+      "dodge": "تفتيح موضعي",
+      "burn": "تعتيم موضعي",
+      "hardLight": "ضوء قوي",
+      "softLight": "ضوء ناعم",
+      "difference": "فرق",
+      "exclusion": "استبعاد",
+      "hue": "درجة اللون",
+      "saturation": "التشبّع",
+      "color": "اللون",
+      "luminosity": "السطوع"
+    }
+  },
+  "pagesPanel": {
+    "addPage": "إضافة صفحة",
+    "moveUp": "نقل لأعلى",
+    "moveDown": "نقل لأسفل",
+    "duplicate": "تكرار",
+    "delete": "حذف"
+  },
+  "linkPicker": {
+    "title": "إدراج ملف مرتبط",
+    "searchPlaceholder": "البحث في الرسومات والصور",
+    "loading": "جارٍ التحميل…",
+    "noMatches": "لا توجد ملفات مطابقة.",
+    "empty": "لا توجد رسومات أو صور في Drive بعد.",
+    "shared": "مشترك",
+    "close": "إغلاق"
+  },
+  "sketch": {
+    "title": "رسم تخطيطي",
+    "edit": "تعديل الرسم التخطيطي",
+    "done": "تم",
+    "hints": {
+      "line": "انقر لإضافة نقاط؛ انقر النقطة الأولى لإغلاق الحلقة. النقر المزدوج أو Enter أو Esc يوقف الرسم.",
+      "rect": "انقر زاويتين متقابلتين.",
+      "circle": "انقر المركز، ثم نقطة على الدائرة.",
+      "arc": "انقر المركز، ثم البداية، ثم النهاية، عكس اتجاه عقارب الساعة.",
+      "spline": "انقر النقاط التي يمر بها المنحنى؛ انقر مرتين أو اضغط Enter للإنهاء.",
+      "point": "انقر لوضع نقطة.",
+      "select": "حدّد النقاط والقطع لتقييدها. اسحب نقطة لتحريكها؛ يُعاد حل الرسم التخطيطي."
+    },
+    "status": {
+      "loading": "جارٍ تحميل أداة الحل…",
+      "error": "تعذّر تحميل أداة الحل: {message}",
+      "pending": "لم يُحل بعد",
+      "ok": "محدد بالكامل",
+      "under": "{count, plural, one {تبقّت # درجة حرية} other {تبقّت # درجة حرية}}",
+      "over": "مقيّد أكثر من اللازم",
+      "inconsistent": "قيود متعارضة",
+      "conflicting": "متعارض: {list}",
+      "redundant": "زائد: {list}",
+      "problems": "يحتاج إلى إصلاح: {list}",
+      "selectionFree": "{count, plural, =0 {التحديد محدد بالكامل} one {يمكن للتحديد أن يتحرك # طريقة} other {يمكن للتحديد أن يتحرك # طرق}}",
+      "constraintRef": "{label} #{n}"
+    },
+    "sections": {
+      "constrain": "تقييد",
+      "constraints": "القيود",
+      "selection": "التحديد",
+      "placement": "الموضع",
+      "style": "النمط"
+    },
+    "selection": {
+      "count": "{count, plural, one {تم تحديد #} other {تم تحديد #}}",
+      "none": "لم يُحدَّد شيء"
+    },
+    "actions": {
+      "construction": "إنشائي",
+      "fix": "تثبيت",
+      "unfix": "إلغاء التثبيت",
+      "delete": "حذف",
+      "driven": "تابع",
+      "driving": "محرّك",
+      "remove": "إزالة القيد"
+    },
+    "empty": "لا توجد قيود بعد.",
+    "operands": "يحتاج إلى: {list}",
+    "operand": {
+      "point": "نقطة",
+      "line": "خط",
+      "circleLike": "دائرة أو قوس",
+      "curve": "منحنى"
+    },
+    "constraints": {
+      "coincident": "متطابق",
+      "horizontal": "أفقي",
+      "vertical": "رأسي",
+      "parallel": "متوازٍ",
+      "perpendicular": "متعامد",
+      "tangent": "مماسّ",
+      "equal": "متساوٍ",
+      "pointOnLine": "نقطة على خط",
+      "midpoint": "نقطة المنتصف",
+      "pointOnCircle": "نقطة على دائرة",
+      "symmetric": "متماثل",
+      "distance": "المسافة",
+      "horizontalDistance": "المسافة الأفقية",
+      "verticalDistance": "المسافة الرأسية",
+      "angle": "الزاوية",
+      "radius": "نصف القطر"
+    },
+    "units": {
+      "mm": "مم",
+      "cm": "سم",
+      "in": "بوصة",
+      "pt": "نقطة",
+      "px": "بكسل"
+    },
+    "fields": {
+      "x": "نقطة الأصل X",
+      "y": "نقطة الأصل Y",
+      "unit": "الوحدة",
+      "drawingScale": "المقياس",
+      "strokeColor": "الخط",
+      "strokeWidth": "العرض",
+      "fill": "التعبئة",
+      "noFill": "بدون تعبئة",
+      "annotations": "إظهار القيود"
+    },
+    "valueAria": "قيمة {label}"
+  },
+  "actions": {
+    "offsetPath": "إزاحة المسار",
+    "simplify": "تبسيط",
+    "duplicate": "تكرار",
+    "fill": "تعبئة",
+    "lock": "قفل",
+    "unlock": "فك القفل",
+    "group": "تجميع",
+    "ungroup": "فك التجميع",
+    "arrange": "ترتيب",
+    "toFront": "إحضار إلى الأمام",
+    "forward": "إحضار للأمام",
+    "backward": "إرسال للخلف",
+    "toBack": "إرسال إلى الخلف",
+    "align": "محاذاة",
+    "delete": "حذف",
+    "convertToPath": "تحويل إلى مسار",
+    "patternFill": "تعبئة بنمط…",
+    "embedImage": "تضمين الصورة",
+    "linkImage": "ربط بملف",
+    "makeClip": "إنشاء قناع قص",
+    "releaseClip": "تحرير قناع القص",
+    "join": "دمج",
+    "average": "المتوسط",
+    "averageHorizontal": "توسيط أفقي",
+    "averageVertical": "توسيط رأسي",
+    "toCorner": "تحويل إلى زاوية",
+    "toSmooth": "تحويل إلى نقطة ناعمة",
+    "cutAtAnchor": "قص المسار عند نقطة التحكم",
+    "deleteAnchor": "حذف نقطة التحكم"
+  },
+  "properties": {
+    "label": "الخصائص",
+    "document": "المستند",
+    "objects": "{count, plural, one {# كائن} other {# كائنات}}",
+    "pattern": "النمط",
+    "none": "لا شيء",
+    "addPaint": "إضافة {name}",
+    "removePaint": "لا {name}",
+    "sections": {
+      "artboard": "لوح الرسم",
+      "quickActions": "إجراءات سريعة",
+      "transform": "التحويل",
+      "appearance": "المظهر",
+      "character": "الحرف",
+      "connector": "الموصل",
+      "align": "المحاذاة",
+      "pathfinder": "أداة المسارات",
+      "paragraph": "الفقرة",
+      "link": "الرسم المرتبط"
+    },
+    "fields": {
+      "size": "الحجم",
+      "w": "العرض",
+      "h": "الارتفاع",
+      "background": "الخلفية",
+      "position": "الموضع",
+      "rotate": "التدوير",
+      "cornerRadius": "نصف قطر الزاوية",
+      "fill": "التعبئة",
+      "stroke": "الحد",
+      "weight": "السماكة",
+      "opacity": "الشفافية",
+      "font": "الخط",
+      "fontSize": "الحجم",
+      "routing": "المسار",
+      "startCap": "البداية",
+      "endCap": "النهاية",
+      "blend": "المزج",
+      "leading": "المسافة بين الأسطر",
+      "tracking": "تباعد الأحرف",
+      "kerning": "التقارب بين الحروف",
+      "auto": "تلقائي",
+      "align": "المحاذاة",
+      "indents": "المسافات البادئة",
+      "spacing": "التباعد",
+      "indentLeft": "المسافة البادئة اليسرى",
+      "indentRight": "المسافة البادئة اليمنى",
+      "indentFirst": "المسافة البادئة للسطر الأول",
+      "spaceBefore": "المسافة قبل الفقرة",
+      "spaceAfter": "المسافة بعد الفقرة",
+      "file": "الملف"
+    },
+    "kinds": {
+      "rect": "مستطيل",
+      "ellipse": "بيضاوي",
+      "polygon": "مضلع",
+      "path": "مسار",
+      "text": "نص",
+      "group": "مجموعة",
+      "image": "صورة",
+      "connector": "موصل",
+      "instance": "رسم مرتبط",
+      "raster": "بكسلات",
+      "compound": "شكل مركّب",
+      "object": "كائن",
+      "layer": "طبقة",
+      "clipGroup": "مجموعة قص",
+      "clippingPath": "مسار القص"
+    },
+    "align": {
+      "left": "محاذاة لليسار",
+      "center": "توسيط",
+      "right": "محاذاة لليمين"
+    },
+    "routing": {
+      "straight": "مستقيم",
+      "orthogonal": "زوايا قائمة",
+      "curved": "منحنٍ"
+    },
+    "cap": {
+      "none": "لا شيء",
+      "arrow": "سهم",
+      "dot": "نقطة"
+    },
+    "alignEdge": {
+      "left": "محاذاة الحواف اليسرى",
+      "centerH": "محاذاة مراكز أفقية",
+      "right": "محاذاة الحواف اليمنى",
+      "top": "محاذاة الحواف العلوية",
+      "middleV": "محاذاة مراكز رأسية",
+      "bottom": "محاذاة الحواف السفلية"
+    },
+    "distributeH": "توزيع أفقي",
+    "distributeV": "توزيع رأسي",
+    "alignTo": "محاذاة إلى…",
+    "pathfinder": {
+      "unite": "توحيد",
+      "minusFront": "طرح الأمامي",
+      "intersect": "تقاطع",
+      "exclude": "استبعاد",
+      "expand": "Expand"
+    },
+    "kerning": {
+      "auto": "تلقائي",
+      "none": "لا شيء"
+    },
+    "link": {
+      "missing": "تعذّرت قراءة هذا الملف كرسم. لن يظهر الرابط شيئاً إلى أن يصبح ذلك ممكناً.",
+      "readAgain": "إعادة قراءة الملف"
+    }
+  },
+  "layers": {
+    "label": "الطبقات",
+    "layerFallback": "طبقة",
+    "newLayer": "طبقة جديدة",
+    "delete": "حذف التحديد",
+    "search": "البحث في الطبقات",
+    "count": "{count, plural, one {# طبقة} other {# طبقات}}"
+  },
+  "options": {
+    "weight": "السماكة",
+    "name": "الاسم",
+    "newArtboard": "لوح رسم جديد",
+    "deleteArtboard": "حذف لوح الرسم"
+  },
+  "commands": {
+    "groups": {
+      "object": "كائن",
+      "view": "عرض",
+      "file": "ملف"
+    },
+    "selectAll": "تحديد الكل",
+    "swapFillStroke": "تبديل التعبئة والحد",
+    "defaultFillStroke": "التعبئة والحد الافتراضيان",
+    "zoomIn": "تكبير",
+    "zoomOut": "تصغير",
+    "fitArtboard": "ملاءمة لوح الرسم للنافذة",
+    "actualSize": "الحجم الفعلي",
+    "resetRotation": "إعادة ضبط تدوير العرض",
+    "snapToGrid": "المحاذاة إلى الشبكة"
+  },
+  "hints": {
+    "tools": {
+      "select": "**انقر** كائناً لتحديده | **Shift+Click** للإضافة | **اسحب** للتحريك | **Alt+Drag** للنسخ",
+      "direct": "**انقر** شكلاً لإظهار نقاط تحكمه | **اسحب** في مساحة فارغة لتحديد نقاط التحكم",
+      "directOnPath": "**اسحب** نقطة تحكم أو مقبضاً لتحريكه | **Shift+Click** لإضافة نقاط تحكم | **اسحب** في مساحة فارغة لتحديد نقاط التحكم",
+      "lasso": "**اسحب** حول الكائنات لتحديدها | **Shift+Drag** للإضافة",
+      "rect": "**اسحب** للرسم | **Shift+Drag** لمربع | **Alt+Drag** من المركز",
+      "ellipse": "**اسحب** للرسم | **Shift+Drag** لدائرة | **Alt+Drag** من المركز",
+      "polygon": "**اسحب** من المركز للرسم",
+      "star": "**اسحب** من المركز للرسم",
+      "line": "**اسحب** للرسم | **Shift+Drag** بخطوات 45°",
+      "connector": "**انقر** كائنين لوصلهما",
+      "pen": "**انقر** لإضافة زاوية | **اسحب** لإضافة نقطة ناعمة",
+      "penDrawing": "**انقر** النقطة الأولى للإغلاق | **Enter** للإنهاء | **اسحب** لنقطة ناعمة",
+      "curvature": "**انقر** لإضافة نقطة يمر بها المسار",
+      "curvatureDrawing": "**انقر** النقطة الأولى للإغلاق | **Enter** للإنهاء",
+      "pencil": "**اسحب** لرسم مسار حر",
+      "eraser": "**اسحب** فوق الأشكال المعبأة للمسح | **[ ]** لتغيير الحجم",
+      "sketch": "**انقر** لوضع النقاط | **Enter** للإنهاء | **Esc** للإلغاء",
+      "rotate": "**اسحب** لتدوير التحديد | **Shift+Drag** بخطوات 15°",
+      "text": "**انقر** للكتابة | **انقر** نصاً لتحريره",
+      "sticky": "**انقر** لوضع ملاحظة",
+      "hand": "**اسحب** للتمرير | **Space** للتمرير بأي أداة",
+      "zoom": "**انقر** للتكبير | **Alt+Click** للتصغير | **Ctrl+Wheel** للتكبير بأي أداة",
+      "eyedropper": "**انقر** لونًا لأخذه للتعبئة أو الحد النشط",
+      "wire": "**اسحب** بين طرفين لوصلهما",
+      "symbol": "**انقر** لوضع الرمز",
+      "junction": "**انقر** على سلك لوضع نقطة وصل",
+      "netlabel": "**انقر** سلكاً لتسمية شبكته",
+      "addAnchor": "**انقر** قطعة من المسار لإضافة نقطة تحكم",
+      "deleteAnchor": "**انقر** نقطة تحكم لحذفها",
+      "anchorPoint": "**انقر** نقطة تحكم لتحويلها إلى زاوية أو نقطة ناعمة | **اسحب** زاوية لإخراج المقابض | **اسحب** مقبضاً لتحريكه وحده",
+      "scissors": "**انقر** نقطة تحكم أو قطعة لقص المسار عندها",
+      "paintbrush": "**اسحب** لرسم حد | **[ ]** لتغيير الحجم",
+      "artboard": "**اسحب** الحافة اليمنى أو السفلية لتغيير حجم لوح الرسم | **Shift+Drag** الزاوية للحفاظ على النسب",
+      "rotateView": "**اسحب** لتدوير العرض | **Shift+Drag** بخطوات 15° | **Esc** لإعادة الضبط",
+      "lassoAnchors": "**اسحب** حول نقاط التحكم لتحديدها | **Shift+Drag** للإضافة"
+    }
+  },
+  "status": {
+    "artboard": "لوح الرسم",
+    "viewRotation": "تدوير العرض",
+    "artboardN": "لوح الرسم {n}"
+  },
+  "panels": {
+    "properties": "الخصائص",
+    "layers": "الطبقات",
+    "artboards": "ألواح الرسم",
+    "library": "المكتبة",
+    "libraryUnavailable": "المكتبة غير متاحة هنا."
+  },
+  "operations": {
+    "offsetPath": {
+      "label": "إزاحة المسار",
+      "description": "مسار جديد على مسافة من محيط الشكل (داخله عند القيمة السالبة)، يُوضع خلف الشكل مع تعبئته.",
+      "params": {
+        "node": "الشكل",
+        "distance": "المسافة",
+        "join": "الزوايا"
+      },
+      "values": {
+        "join": {
+          "round": "مستديرة",
+          "miter": "حادّة"
+        }
+      }
+    },
+    "simplify": {
+      "label": "تبسيط",
+      "description": "المسار بنقاط تحكم أقل وبالمحيط نفسه تقريباً؛ تبقى الزوايا الحادة زوايا.",
+      "params": {
+        "node": "المسار",
+        "tolerance": "التسامح"
+      }
+    },
+    "distribute": {
+      "label": "توزيع",
+      "description": "توزيع ثلاثة كائنات أو أكثر على محور واحد: فجوات متساوية بين الأول والأخير، أو فجوة محددة من الأول فما بعده.",
+      "params": {
+        "nodes": "الكائنات",
+        "axis": "المحور",
+        "gap": "الفجوة"
+      },
+      "values": {
+        "axis": {
+          "horizontal": "أفقي",
+          "vertical": "رأسي"
+        }
+      }
+    },
+    "align": {
+      "label": "محاذاة",
+      "description": "نقل الكائنات إلى حافة واحدة أو إلى خط مركزي للمربع المحيط بها، أو بلوح الرسم. الكائن الوحيد يُحاذى إلى لوح الرسم.",
+      "params": {
+        "nodes": "الكائنات",
+        "edge": "الحافة",
+        "to": "المحاذاة إلى"
+      },
+      "values": {
+        "edge": {
+          "left": "الحواف اليسرى",
+          "centerH": "المراكز الأفقية",
+          "right": "الحواف اليمنى",
+          "top": "الحواف العلوية",
+          "middleV": "المراكز الرأسية",
+          "bottom": "الحواف السفلية"
+        },
+        "to": {
+          "selection": "التحديد",
+          "artboard": "لوح الرسم"
+        }
+      }
+    },
+    "insertDrawing": {
+      "label": "إدراج رسم",
+      "description": "أول لوح رسم من رسم آخر، يُوضع على لوح الرسم المعروض في طبقة جديدة تحمل اسم الملف. النسخة تحتوي على أشكال الرسم (كل طبقة فيه مجموعة)؛ الرابط يذكر الملف ويعرضه كما هو في كل مرة يُفتح فيها هذا الرسم.",
+      "params": {
+        "drawing": "الرسم",
+        "mode": "الإدراج كـ"
+      },
+      "values": {
+        "mode": {
+          "copy": "نسخة",
+          "link": "رابط"
+        }
+      }
+    },
+    "export": {
+      "label": "تصدير",
+      "description": "ألواح الرسم كملفات PNG أو WebP أو SVG أو PDF، تُكتب بجوار الرسم: لوح واحد، أو كل لوح (ملف لكل لوح؛ صفحات ملف PDF). لا يتغير الرسم.",
+      "params": {
+        "format": "الصيغة",
+        "artboards": "ألواح الرسم",
+        "page": "لوح الرسم",
+        "scale": "المقياس"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "webp": "WebP",
+          "svg": "SVG",
+          "pdf": "PDF"
+        },
+        "artboards": {
+          "current": "هذا اللوح",
+          "all": "الكل"
+        }
+      }
+    }
+  },
+  "tools": {
+    "polygon": {
+      "label": "مضلع",
+      "options": {
+        "sides": "الأضلاع"
+      }
+    },
+    "star": {
+      "label": "نجمة",
+      "options": {
+        "points": "الرؤوس",
+        "innerRadius": "نصف القطر الداخلي"
+      }
+    },
+    "paintbrush": {
+      "label": "فرشاة الرسم",
+      "options": {
+        "brush": "الفرشاة",
+        "size": "الحجم"
+      },
+      "values": {
+        "brush": {
+          "calligraphic45": "خطّ عريض 45°",
+          "calligraphicRound": "خطّ خطّاطي مستدير",
+          "taper": "تدرّج",
+          "taperEnd": "تدرّج النهاية",
+          "ribbon": "شريط"
+        }
+      }
+    },
+    "eraser": {
+      "label": "ممحاة",
+      "options": {
+        "size": "الحجم"
+      }
+    },
+    "sketch": {
+      "label": "رسم تخطيطي",
+      "options": {
+        "shape": "رسم"
+      },
+      "values": {
+        "shape": {
+          "line": "خط",
+          "rect": "مستطيل",
+          "circle": "دائرة",
+          "arc": "قوس",
+          "spline": "منحنى سبلاين",
+          "point": "نقطة"
+        }
+      }
+    },
+    "netlabel": {
+      "label": "تسمية شبكة",
+      "options": {
+        "name": "الشبكة"
+      }
+    }
+  }
+}

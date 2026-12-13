@@ -1,0 +1,63 @@
+{
+  "name": "@commandagi/app-video",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "CommandAGI Video editor core.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./code-source": "./src/code-source.ts",
+    "./project": "./src/project.ts",
+    "./keyframes": "./src/keyframes.ts",
+    "./utils": "./src/utils.ts",
+    "./clipAnim": "./src/clipAnim.ts",
+    "./cube": "./src/cube.ts",
+    "./render-plan": "./src/render-plan.ts",
+    "./stage-graph": "./src/stage-graph.ts",
+    "./overlay": "./src/overlay.ts",
+    "./overlayRender": "./src/overlayRender.ts",
+    "./renderableClip": "./src/renderableClip.ts",
+    "./graph": "./src/graph.ts",
+    "./ui": "./src/ui/VideoEditor.tsx",
+    "./ui/VideoSummary": "./src/ui/VideoSummary.tsx",
+    "./demoProject": "./src/demoProject.ts",
+    "./app": "./src/app.ts",
+    "./tools": "./src/tools.ts",
+    "./operations": "./src/operations.ts",
+    "./operation-options": "./src/operation-options.ts",
+    "./clip-edit": "./src/clip-edit.ts",
+    "./frame-comment": "./src/frame-comment.ts",
+    "./artboards": "./src/artboards.ts",
+    "./captions": "./src/captions.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test $(find . -path ./node_modules -prune -o -path ./eval -prune -o -name \"*.test.ts\" -print) && node src/ui/__tests__/VideoEditor.mount.mjs && node src/ui/__tests__/StripGraph.mount.mjs"
+  },
+  "dependencies": {
+    "@commandagi/document": "workspace:*",
+    "@commandagi/world": "workspace:*",
+    "@commandagi/app-draw": "workspace:*",
+    "@commandagi/2d-core": "workspace:*",
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/primitives": "workspace:*",
+    "@commandagi/time": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "gifenc": "^1.0.3",
+    "mp4-muxer": "^5.2.2",
+    "react": "^19.0.0",
+    "webm-muxer": "^5.1.4",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "typescript": "^5.7.0",
+    "esbuild": "^0.24.2",
+    "jsdom": "20.0.3",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="commandagi_screen_channel">画面共有</string>
+  <string name="commandagi_screen_sharing">画面を共有しています</string>
+</resources>

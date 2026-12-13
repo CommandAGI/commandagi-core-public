@@ -1,0 +1,210 @@
+{
+ "datums": [
+  {
+   "letter": "A",
+   "on": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "surface": "plane"
+    }
+   ]
+  },
+  {
+   "letter": "A",
+   "on": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "surface": "plane"
+    }
+   ]
+  },
+  {
+   "letter": "B",
+   "on": [
+    {
+     "centre": [
+      -30.0,
+      0.0,
+      5.0
+     ],
+     "surface": "plane"
+    }
+   ]
+  }
+ ],
+ "dimensions": [
+  {
+   "lower": 0.1,
+   "on": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "surface": "plane"
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "surface": "plane"
+    }
+   ],
+   "type": "Location_LinearDistance",
+   "upper": 0.1,
+   "value": 10.0
+  },
+  {
+   "lower": 0.3,
+   "on": [
+    {
+     "centre": [
+      -30.0,
+      0.0,
+      5.0
+     ],
+     "surface": "plane"
+    },
+    {
+     "centre": [
+      30.0,
+      0.0,
+      5.0
+     ],
+     "surface": "plane"
+    }
+   ],
+   "type": "Location_LinearDistance",
+   "upper": 0.3,
+   "value": 60.0
+  },
+  {
+   "on": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "surface": "cylinder"
+    }
+   ],
+   "type": "Size_Diameter",
+   "value": 10.0
+  },
+  {
+   "class": true,
+   "on": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "surface": "cylinder"
+    }
+   ],
+   "type": "Size_Diameter",
+   "value": 10.0
+  }
+ ],
+ "finishes": [
+  {
+   "Ra": {
+    "prefix": "StepBasic_spMicro",
+    "value": 1.6
+   },
+   "manufacturing method": "milled",
+   "material removal": "required",
+   "name": "top_finish",
+   "on": {
+    "boxCentre": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "surface": "Plane"
+   }
+  }
+ ],
+ "fits": [
+  {
+   "form": "H",
+   "grade": "7",
+   "source": "ISO 286-1",
+   "zone": "hole"
+  }
+ ],
+ "tolerances": [
+  {
+   "datums": [],
+   "material": "None",
+   "modifiers": [],
+   "on": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "surface": "plane"
+    }
+   ],
+   "type": "Flatness",
+   "value": 0.05,
+   "zone": "None"
+  },
+  {
+   "datums": [
+    "A"
+   ],
+   "material": "None",
+   "modifiers": [],
+   "on": [
+    {
+     "centre": [
+      30.0,
+      0.0,
+      5.0
+     ],
+     "surface": "plane"
+    }
+   ],
+   "type": "Perpendicularity",
+   "value": 0.02,
+   "zone": "None"
+  },
+  {
+   "datums": [
+    "A",
+    "B (MaximumMaterialRequirement)"
+   ],
+   "material": "M",
+   "modifiers": [],
+   "on": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "surface": "cylinder"
+    }
+   ],
+   "type": "Position",
+   "value": 0.1,
+   "zone": "Diameter"
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+  "bar": {
+    "label": "Project operations",
+    "short": {
+      "createScenario": "New",
+      "runScenario": "Run",
+      "importWorldbank": "World Bank",
+      "importEnergy": "Energy",
+      "importTrade": "Trade",
+      "importUsTrade": "US trade",
+      "importMinerals": "Minerals",
+      "calibrateModel": "Calibrate",
+      "planWhatIf": "What if",
+      "importPlanningData": "Planning data",
+      "compareRun": "Compare"
+    }
+  },
+  "groups": {
+    "scenarios": "Scenarios",
+    "data": "Data",
+    "models": "Models"
+  },
+  "operations": {
+    "createScenario": {
+      "label": "New scenario",
+      "description": "Writes a scenario as files in the project's folder: scenarios/<name>/<name>.scenario.tsx and one .shock.tsx file per shock. It binds the model that fits the shocks (a tariff or a trade agreement: trade-gravity; an export control or a supply-chain relocation: input-output-propagation; else commodity-shock) and writes that model's file when the project has none. Returns { path, model, events }. Run it with the Run scenario operation.",
+      "params": {
+        "name": "Name",
+        "baselineDate": "Baseline month",
+        "horizonEnd": "Last month",
+        "events": "Shocks"
+      },
+      "items": {
+        "events": {
+          "eventType": "Kind",
+          "targets": "Targets",
+          "start": "Start month",
+          "durationMonths": "Duration",
+          "magnitude": "Size"
+        }
+      },
+      "values": {
+        "eventType": {
+          "tariff": "Tariff",
+          "sanction": "Sanction",
+          "export-control": "Export control",
+          "port-closure": "Port closure",
+          "route-disruption": "Route disruption",
+          "pipeline-disruption": "Pipeline disruption",
+          "production-shock": "Production shock",
+          "demand-shock": "Demand shock",
+          "commodity-shock": "Commodity shock",
+          "infrastructure": "Infrastructure",
+          "capacity-expansion": "Capacity expansion",
+          "interest-rate": "Interest rate",
+          "currency": "Currency",
+          "tax": "Tax",
+          "subsidy": "Subsidy",
+          "trade-agreement": "Trade agreement",
+          "political-crisis": "Political crisis",
+          "conflict": "Conflict",
+          "ceasefire": "Ceasefire",
+          "migration-policy": "Migration policy",
+          "natural-disaster": "Natural disaster",
+          "technology-adoption": "Technology adoption",
+          "productivity": "Productivity",
+          "reserve-accumulation": "Reserve accumulation",
+          "reserve-release": "Reserve release",
+          "supply-chain-relocation": "Supply-chain relocation"
+        }
+      }
+    },
+    "runScenario": {
+      "label": "Run scenario",
+      "description": "Runs a scenario's model over its events, its parameter sets and the project's datasets (each by the role it declares), and writes the run as a .simulation file under simulations/<the scenario's folder>/. Returns { simulation, status, deltas, warnings }. A model that lacks a dataset it reads completes with no deltas and says which in warnings.",
+      "params": {
+        "scenario": "Scenario"
+      }
+    },
+    "importWorldbank": {
+      "label": "Import from the World Bank",
+      "description": "Imports a World Bank indicator (the latest value of each country) as datasets/imported/<indicator>.dataset and a map layer over it, layers/imported/<indicator>.geolayer.tsx. GDP (NY.GDP.MKTP.CD) is the dataset the trade-gravity model reads. Returns { dataset, layer, countries }.",
+      "params": {
+        "indicator": "Indicator"
+      }
+    },
+    "importEnergy": {
+      "label": "Import energy statistics",
+      "description": "Imports a series of the U.S. EIA International Energy Statistics (the latest annual value of each country) as a .dataset under datasets/imported/ and a map layer over it. Returns { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "Series"
+      }
+    },
+    "importTrade": {
+      "label": "Import world trade",
+      "description": "Imports each country's total merchandise exports or imports with the world from UN Comtrade (USD, annual) as a .dataset under datasets/imported/ and a map layer over it. Returns { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "Series"
+      }
+    },
+    "importUsTrade": {
+      "label": "Import US trade by partner",
+      "description": "Imports what the United States exports to, or imports from, each partner country from the U.S. Census Bureau (USD, annual) as a .dataset under datasets/imported/ and a map layer over it. Returns { dataset, layer, countries, unmapped }.",
+      "params": {
+        "series": "Series"
+      }
+    },
+    "importMinerals": {
+      "label": "Import mineral production",
+      "description": "Imports the mine production of a critical mineral per country from the USGS Mineral Commodity Summaries as a .dataset under datasets/imported/ and a map layer over it. Returns { dataset, layer, countries, unmapped }.",
+      "params": {
+        "commodity": "Mineral"
+      }
+    },
+    "calibrateModel": {
+      "label": "Calibrate model",
+      "description": "Fits a model's parameters to its documented historical episodes by a grid search (the direction of the shock first, then the size of the error). Writes the fit onto the .geomodel.tsx file's validation field and the fitted values as model-presets/<runtime>-calibrated.geoparams.tsx. Returns { mae, directionAccuracy, baselineMae, preset }.",
+      "params": {
+        "model": "Model"
+      }
+    },
+    "planWhatIf": {
+      "label": "Ask a what-if",
+      "description": "Asks a planning question at a place: a chokepoint closed (logistics), a site's catchment (retail and real estate), a plant lost (energy), a hazard's exposure (insurance), or a road or rail line added (government). Writes the question's scenario under scenarios/<name>/ (its .shock.tsx at the places named and the model's .geomodel.tsx), imports the data the model needs when the project lacks it, runs it, and returns { scenario, simulation, status, imported, comparison }: the baseline beside the scenario for each quantity, with its unit, its 10th to 90th percentile, the sources read, the assumptions and what the model does not know.",
+      "params": {
+        "template": "Question",
+        "name": "Name",
+        "targets": "Where",
+        "magnitude": "Size",
+        "durationMonths": "Duration",
+        "start": "Start month"
+      }
+    },
+    "importPlanningData": {
+      "label": "Import planning data",
+      "description": "Imports the data a planning question reads as a .dataset under datasets/imported/: IMF PortWatch's mean daily transits and capacity of each chokepoint over the last year, the U.S. Census Bureau's 2020 centres of population of every census tract, or WRI's Global Power Plant Database. Returns { datasets, rows }.",
+      "params": {
+        "data": "Data"
+      }
+    },
+    "compareRun": {
+      "label": "Compare with the baseline",
+      "description": "Reads a run (a .simulation file) as a comparison: for each place and quantity the baseline, the scenario (the median of its draws), its 10th and 90th percentiles and its unit, with the sources it read, its assumptions, what its model does not know and its warnings.",
+      "params": {
+        "simulation": "Run"
+      }
+    }
+  },
+  "values": {
+    "EnergySeries": {
+      "petroleum-production": "Petroleum production",
+      "petroleum-consumption": "Petroleum consumption",
+      "natural-gas-production": "Natural gas production",
+      "primary-energy-production": "Primary energy production",
+      "primary-energy-consumption": "Primary energy consumption"
+    },
+    "TradeSeriesId": {
+      "merchandise-exports": "Exports",
+      "merchandise-imports": "Imports"
+    },
+    "UsTradeSeries": {
+      "us-exports-by-partner": "US exports",
+      "us-imports-by-partner": "US imports"
+    },
+    "MineralCommodityId": {
+      "rare-earths": "Rare earths",
+      "lithium": "Lithium",
+      "cobalt": "Cobalt",
+      "copper": "Copper",
+      "nickel": "Nickel",
+      "graphite": "Graphite",
+      "manganese": "Manganese",
+      "platinum-group": "Platinum group",
+      "bauxite": "Bauxite",
+      "niobium": "Niobium",
+      "gallium": "Gallium",
+      "antimony": "Antimony"
+    },
+    "PlanningQuestion": {
+      "chokepoint-closure": "A chokepoint closes",
+      "site-catchment": "A site's catchment",
+      "plant-outage": "A power plant is lost",
+      "hazard-exposure": "A hazard's exposure",
+      "infrastructure-link": "A new road or rail line"
+    },
+    "PlanningDataKind": {
+      "chokepoint-transits": "Chokepoint transits (IMF PortWatch)",
+      "population-centers": "Population by census tract (U.S. Census)",
+      "power-plants": "Power plants (WRI)"
+    }
+  }
+}

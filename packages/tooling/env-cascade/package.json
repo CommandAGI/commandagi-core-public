@@ -1,0 +1,56 @@
+{
+  "name": "@commandagi/secrets",
+  "version": "0.1.0",
+  "description": "An env-file cascade as the one source of a repository's secrets: push to Cloudflare Workers and GitHub, a drift check by name, key renames, and the service-account rules (SVC__<SERVICE>__<ACCOUNT>__<FIELD>, account choice and failover). Never prints a value.",
+  "license": "MIT",
+  "author": "CommandAGI",
+  "homepage": "https://commandagi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommandAGI/commandagi-core-public.git",
+    "directory": "packages/tooling/env-cascade"
+  },
+  "keywords": [
+    "secrets",
+    "dotenv",
+    "cloudflare-workers",
+    "wrangler",
+    "github-actions",
+    "service-accounts"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "commandagi-secrets": "dist/bin.js"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./services": {
+      "types": "./dist/services.d.ts",
+      "default": "./dist/services.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}

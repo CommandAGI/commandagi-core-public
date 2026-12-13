@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="commandagi_a11y_label">CommandAGI の操作</string>
+  <string name="commandagi_a11y_description">時間制限のある操作セッションの間だけ、あなたが選んだアプリを CommandAGI が読み取り・操作できるようにします。Android の権限だけではセッションは始まりません。常時表示の通知に「停止」があり、この長期の権限はここでいつでも取り消せます。</string>
+  <string name="commandagi_a11y_channel">CommandAGI のデバイス操作</string>
+  <string name="commandagi_a11y_channel_description">CommandAGI が選んだアプリを読み取り・操作できる間、表示されます</string>
+  <string name="commandagi_a11y_active">CommandAGI の操作が有効です</string>
+  <string name="commandagi_a11y_active_text">選んだアプリが読み取られたり操作されたりすることがあります。「停止」をタップするとセッションを終了します。</string>
+  <string name="commandagi_a11y_stop">停止</string>
+</resources>

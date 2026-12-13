@@ -1,0 +1,9 @@
+# CommandAGI stt service — runtime deps.
+#
+# faster-whisper pulls ctranslate2 (the CPU inference engine), tokenizers, huggingface_hub, onnxruntime
+# (for the built-in VAD), and PyAV (bundled ffmpeg — decodes the WebM/Opus/OGG/WAV clips a mic host
+# publishes). websockets is the light, pure-python transport for the publish + subscribe sockets.
+# numpy is a transitive dep of faster-whisper; pinned floor for clarity.
+faster-whisper>=1.0.3
+websockets>=12.0
+numpy>=1.24

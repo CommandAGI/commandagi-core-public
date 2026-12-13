@@ -1,0 +1,977 @@
+/* ComputaCo-grade custom controls library for CommandAGI (packages/appkit/workbench/controls.js).
+   Eliminates native OS form widgets (<select>, <input type="number">, <input type="checkbox">,
+   <input type="radio">, <input type="range">) across the shell and mounted apps.
+   Uses soft full-perimeter hairlines or borderless pills/tracks — no single-side borders.
+   Supports Dark (:root) and Light (:root[data-theme="light"]) themes. */
+
+:root {
+  --cagi-ctrl-bg: hsl(0 0% 7%);
+  --cagi-ctrl-pop-bg: hsl(0 0% 10%);
+  --cagi-ctrl-hover: hsl(0 0% 15%);
+  --cagi-ctrl-track: hsl(0 0% 13%);
+  --cagi-ctrl-border: hsl(0 0% 22%);
+  --cagi-ctrl-border-hover: hsl(0 0% 44%);
+  --cagi-ctrl-divider: hsl(0 0% 18%);
+  --cagi-ctrl-ink: hsl(var(--text-1, 0 0% 93%));
+  --cagi-ctrl-ink-2: hsl(var(--text-2, 0 0% 72%));
+  --cagi-ctrl-muted: hsl(0 0% 58%);
+  --cagi-ctrl-faint: hsl(0 0% 38%);
+  --cagi-ctrl-on-ink: hsl(var(--bg-0, 0 0% 4%));
+  --cagi-ctrl-thumb-off: hsl(0 0% 68%);
+  --cagi-ctrl-focus: hsl(var(--brand, 45 86% 69%));
+  --cagi-ctrl-focus-ring: hsl(var(--brand, 45 86% 69%) / .38);
+  --cagi-ctrl-shadow: 0 18px 44px -12px hsl(0 0% 0% / .72), 0 4px 14px -4px hsl(0 0% 0% / .52);
+  --cagi-ctrl-thumb-shadow: 0 1px 3px hsl(0 0% 0% / .48);
+  --cagi-ctrl-h: 32px;
+  --cagi-ctrl-h-sm: 26px;
+  --cagi-ctrl-h-xs: 24px;
+  --cagi-ctrl-radius: 8px;
+  --cagi-ctrl-pop-radius: 12px;
+  --cagi-ctrl-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+:root[data-theme="light"] {
+  --cagi-ctrl-bg: hsl(var(--bg-0, 0 0% 100%));
+  --cagi-ctrl-pop-bg: hsl(var(--bg-0, 0 0% 100%));
+  --cagi-ctrl-hover: hsl(var(--bg-2, 240 6% 94%));
+  --cagi-ctrl-track: hsl(240 6% 90%);
+  --cagi-ctrl-border: hsl(var(--border-2, 240 5% 84%));
+  --cagi-ctrl-border-hover: hsl(var(--text-3, 240 4% 46%));
+  --cagi-ctrl-divider: hsl(var(--border-1, 240 5% 90%));
+  --cagi-ctrl-ink: hsl(var(--text-1, 240 6% 10%));
+  --cagi-ctrl-ink-2: hsl(var(--text-2, 240 5% 26%));
+  --cagi-ctrl-muted: hsl(var(--text-3, 240 4% 42%));
+  --cagi-ctrl-faint: hsl(var(--text-4, 240 5% 65%));
+  --cagi-ctrl-on-ink: hsl(var(--bg-0, 0 0% 100%));
+  --cagi-ctrl-thumb-off: hsl(0 0% 100%);
+  --cagi-ctrl-focus: hsl(var(--brand, 42 89% 40%));
+  --cagi-ctrl-focus-ring: hsl(var(--brand, 42 89% 40%) / .32);
+  --cagi-ctrl-shadow: 0 20px 44px -18px hsl(240 12% 10% / .22), 0 4px 14px -4px hsl(240 12% 10% / .1);
+  --cagi-ctrl-thumb-shadow: 0 1px 3px hsl(240 12% 10% / .25);
+}
+
+/* ---------- Visually hidden native backing control (stays in place for React + forms + tests) ---------- */
+:root .cagi-native-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ---------- Custom Combo trigger (.cagi-combo) ---------- */
+:root button.cagi-combo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  height: var(--cagi-ctrl-h);
+  padding: 0 9px 0 10px;
+  border: 1px solid var(--cagi-ctrl-border);
+  border-radius: var(--cagi-ctrl-radius);
+  background: var(--cagi-ctrl-bg);
+  color: var(--cagi-ctrl-ink);
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-ui, 13px);
+  font-weight: 450;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  box-shadow: none;
+  transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+:root button.cagi-combo:hover:not(:disabled) {
+  border-color: var(--cagi-ctrl-border-hover);
+  background: var(--cagi-ctrl-bg);
+  color: var(--cagi-ctrl-ink);
+}
+:root button.cagi-combo[aria-expanded="true"] {
+  border-color: var(--cagi-ctrl-ink);
+  background: var(--cagi-ctrl-bg);
+  color: var(--cagi-ctrl-ink);
+}
+:root button.cagi-combo:focus-visible {
+  outline: none;
+  border-color: var(--cagi-ctrl-focus);
+  box-shadow: 0 0 0 2.5px var(--cagi-ctrl-focus-ring);
+}
+:root button.cagi-combo:disabled {
+  opacity: .5;
+  cursor: default;
+  pointer-events: none;
+}
+:root button.cagi-combo.is-placeholder .cagi-combo__text {
+  color: var(--cagi-ctrl-muted);
+}
+:root button.cagi-combo.cagi-combo--sm,
+:root button.cagi-combo[data-cagi-proxy-for="select"] {
+  height: var(--cagi-ctrl-h-sm);
+  padding: 0 8px 0 9px;
+  font-size: var(--fs-caption, 12px);
+}
+:root button.cagi-combo.cagi-combo--xs,
+.toolbar button.cagi-combo[data-cagi-proxy-for="select"],
+.pane-head button.cagi-combo[data-cagi-proxy-for="select"],
+.strip button.cagi-combo[data-cagi-proxy-for="select"],
+td button.cagi-combo[data-cagi-proxy-for="select"] {
+  height: var(--cagi-ctrl-h-xs);
+  padding: 0 7px 0 8px;
+  font-size: var(--fs-caption, 12px);
+}
+.cagi-combo__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cagi-combo__chev {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  color: var(--cagi-ctrl-muted);
+  transition: transform 160ms var(--cagi-ctrl-ease), color 120ms ease;
+}
+.cagi-combo:hover:not(:disabled) .cagi-combo__chev,
+.cagi-combo[aria-expanded="true"] .cagi-combo__chev {
+  color: var(--cagi-ctrl-ink);
+}
+.cagi-combo[aria-expanded="true"] .cagi-combo__chev {
+  transform: rotate(180deg);
+}
+
+/* ---------- Floating Popover (.cagi-pop) ---------- */
+@keyframes cagiPopIn {
+  from { opacity: 0; transform: translateY(-3px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.cagi-pop {
+  position: fixed;
+  z-index: 120;
+  background: var(--cagi-ctrl-pop-bg);
+  border: 1px solid var(--cagi-ctrl-border);
+  border-radius: var(--cagi-ctrl-pop-radius);
+  box-shadow: var(--cagi-ctrl-shadow);
+  padding: 5px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: var(--font-sans, inherit);
+  color: var(--cagi-ctrl-ink);
+  animation: cagiPopIn 120ms var(--cagi-ctrl-ease);
+}
+.cagi-pop__group {
+  font-size: var(--fs-micro, 11px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--cagi-ctrl-muted);
+  padding: 7px 10px 4px;
+  user-select: none;
+}
+.cagi-pop__sep {
+  height: 1px;
+  background: var(--cagi-ctrl-divider);
+  margin: 4px 2px;
+}
+:root .cagi-pop button.cagi-combo__opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cagi-ctrl-ink);
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-ui, 13px);
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+:root .cagi-pop button.cagi-combo__opt:hover:not(:disabled),
+:root .cagi-pop button.cagi-combo__opt:focus-visible {
+  background: var(--cagi-ctrl-hover);
+  color: var(--cagi-ctrl-ink);
+  outline: none;
+}
+:root .cagi-pop button.cagi-combo__opt[aria-selected="true"] {
+  font-weight: 550;
+  color: var(--cagi-ctrl-ink);
+}
+:root .cagi-pop button.cagi-combo__opt:disabled {
+  opacity: .42;
+  cursor: default;
+  pointer-events: none;
+}
+.cagi-combo__tick {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  color: var(--cagi-ctrl-ink);
+}
+.cagi-combo__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cagi-combo__hint {
+  flex: none;
+  font-size: var(--fs-caption, 12px);
+  color: var(--cagi-ctrl-muted);
+  margin-left: 6px;
+}
+
+/* ---------- Custom Number Stepper (.cagi-stepper) ---------- */
+.cagi-stepper {
+  display: inline-flex;
+  align-items: center;
+  min-width: 96px;
+  height: var(--cagi-ctrl-h);
+  border: 1px solid var(--cagi-ctrl-border);
+  border-radius: var(--cagi-ctrl-radius);
+  background: var(--cagi-ctrl-bg);
+  overflow: hidden;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.cagi-stepper:hover:not(.is-disabled) {
+  border-color: var(--cagi-ctrl-border-hover);
+}
+.cagi-stepper:focus-within:not(.is-disabled) {
+  border-color: var(--cagi-ctrl-focus);
+  box-shadow: 0 0 0 2.5px var(--cagi-ctrl-focus-ring);
+}
+.cagi-stepper.is-disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+.cagi-stepper.cagi-stepper--sm,
+.cagi-stepper[data-cagi-proxy-for="number"] {
+  height: var(--cagi-ctrl-h-sm);
+  min-width: 86px;
+}
+.cagi-stepper.cagi-stepper--xs,
+.toolbar .cagi-stepper[data-cagi-proxy-for="number"],
+.pane-head .cagi-stepper[data-cagi-proxy-for="number"],
+td .cagi-stepper[data-cagi-proxy-for="number"] {
+  height: var(--cagi-ctrl-h-xs);
+  min-width: 78px;
+}
+:root button.cagi-stepper__btn {
+  flex: none;
+  width: 28px;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cagi-ctrl-muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: none;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+.cagi-stepper--sm button.cagi-stepper__btn,
+.cagi-stepper[data-cagi-proxy-for="number"] button.cagi-stepper__btn {
+  width: 24px;
+}
+.cagi-stepper--xs button.cagi-stepper__btn {
+  width: 22px;
+}
+:root button.cagi-stepper__btn:hover:not(:disabled) {
+  background: var(--cagi-ctrl-hover);
+  color: var(--cagi-ctrl-ink);
+}
+:root button.cagi-stepper__btn:active:not(:disabled) {
+  background: var(--cagi-ctrl-track);
+  color: var(--cagi-ctrl-ink);
+}
+:root button.cagi-stepper__btn:disabled {
+  opacity: .3;
+  cursor: default;
+  pointer-events: none;
+}
+.cagi-stepper__sep {
+  flex: none;
+  width: 1px;
+  height: 58%;
+  background: var(--cagi-ctrl-divider);
+  pointer-events: none;
+}
+:root input.cagi-stepper__input {
+  flex: 1 1 auto;
+  min-width: 28px;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cagi-ctrl-ink);
+  text-align: center;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-ui, 13px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  outline: none;
+  box-shadow: none;
+}
+:root input.cagi-stepper__input:hover,
+:root input.cagi-stepper__input:focus,
+:root input.cagi-stepper__input:focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+.cagi-stepper--sm input.cagi-stepper__input,
+.cagi-stepper[data-cagi-proxy-for="number"] input.cagi-stepper__input {
+  font-size: var(--fs-caption, 12px);
+}
+.cagi-stepper__unit {
+  flex: none;
+  font-size: var(--fs-caption, 12px);
+  color: var(--cagi-ctrl-muted);
+  padding-right: 6px;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide ugly native OS spin arrows on every <input type="number"> everywhere */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ---------- Custom Checkbox Primitive (.cagi-chk) ---------- */
+.cagi-chk {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-ui, 13px);
+  line-height: 1.35;
+  color: var(--cagi-ctrl-ink-2);
+  cursor: pointer;
+  user-select: none;
+}
+.cagi-chk.is-disabled {
+  opacity: .5;
+  cursor: default;
+}
+:root input.cagi-chk__native {
+  position: absolute;
+  opacity: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.cagi-chk__box {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border-radius: 5px;
+  border: 1px solid var(--cagi-ctrl-border);
+  background: var(--cagi-ctrl-bg);
+  color: var(--cagi-ctrl-on-ink);
+  display: inline-grid;
+  place-items: center;
+  transition: background-color 140ms var(--cagi-ctrl-ease), border-color 140ms var(--cagi-ctrl-ease), box-shadow 140ms ease;
+}
+.cagi-chk__box svg {
+  width: 11px;
+  height: 11px;
+  overflow: visible;
+}
+.cagi-chk__mark {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 170ms var(--cagi-ctrl-ease);
+}
+.cagi-chk__dash {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.cagi-chk:hover:not(.is-disabled) .cagi-chk__box {
+  border-color: var(--cagi-ctrl-border-hover);
+}
+.cagi-chk__native:focus-visible + .cagi-chk__box {
+  box-shadow: 0 0 0 2px var(--cagi-ctrl-bg), 0 0 0 4px var(--cagi-ctrl-focus);
+}
+.cagi-chk__native:checked + .cagi-chk__box,
+.cagi-chk__native:indeterminate + .cagi-chk__box {
+  background: var(--cagi-ctrl-ink);
+  border-color: var(--cagi-ctrl-ink);
+}
+.cagi-chk__native:checked + .cagi-chk__box .cagi-chk__mark {
+  stroke-dashoffset: 0;
+}
+.cagi-chk__native:indeterminate + .cagi-chk__box .cagi-chk__mark {
+  stroke-dashoffset: 22;
+}
+.cagi-chk__native:indeterminate + .cagi-chk__box .cagi-chk__dash {
+  opacity: 1;
+}
+.cagi-chk__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.cagi-chk__label {
+  color: var(--cagi-ctrl-ink);
+}
+.cagi-chk__hint {
+  font-size: var(--fs-caption, 12px);
+  color: var(--cagi-ctrl-muted);
+}
+
+/* ---------- Custom Toggle Switch Primitive (.cagi-switch) ---------- */
+.cagi-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-ui, 13px);
+  line-height: 1.35;
+  color: var(--cagi-ctrl-ink);
+  cursor: pointer;
+  user-select: none;
+}
+.cagi-switch.is-disabled {
+  opacity: .5;
+  cursor: default;
+}
+:root input.cagi-switch__native {
+  position: absolute;
+  opacity: 0;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.cagi-switch__track {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--cagi-ctrl-track);
+  border: 1px solid var(--cagi-ctrl-border);
+  transition: background-color 160ms var(--cagi-ctrl-ease), border-color 160ms var(--cagi-ctrl-ease), box-shadow 140ms ease;
+}
+.cagi-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cagi-ctrl-thumb-off);
+  box-shadow: var(--cagi-ctrl-thumb-shadow);
+  transition: transform 180ms var(--cagi-ctrl-ease), background-color 160ms ease;
+}
+.cagi-switch:hover:not(.is-disabled) .cagi-switch__track {
+  border-color: var(--cagi-ctrl-border-hover);
+}
+.cagi-switch__native:focus-visible + .cagi-switch__track {
+  box-shadow: 0 0 0 2px var(--cagi-ctrl-bg), 0 0 0 4px var(--cagi-ctrl-focus);
+}
+.cagi-switch__native:checked + .cagi-switch__track {
+  background: var(--cagi-ctrl-ink);
+  border-color: var(--cagi-ctrl-ink);
+}
+.cagi-switch__native:checked + .cagi-switch__track .cagi-switch__thumb {
+  transform: translateX(14px);
+  background: var(--cagi-ctrl-on-ink);
+}
+.cagi-switch__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.cagi-switch__label {
+  color: var(--cagi-ctrl-ink);
+}
+.cagi-switch__hint {
+  font-size: var(--fs-caption, 12px);
+  color: var(--cagi-ctrl-muted);
+}
+
+/* ---------- Custom Slider Primitive (.cagi-slider) ---------- */
+.cagi-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 120px;
+  font-family: var(--font-sans, inherit);
+}
+.cagi-slider.is-disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+.cagi-slider__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cagi-slider__label {
+  font-size: var(--fs-caption, 12px);
+  font-weight: 500;
+  color: var(--cagi-ctrl-ink-2);
+}
+.cagi-slider__val {
+  font-size: var(--fs-caption, 12px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--cagi-ctrl-ink);
+}
+.cagi-slider__track {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+.cagi-slider__track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--cagi-ctrl-track);
+}
+.cagi-slider__fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--cagi-ctrl-ink);
+  pointer-events: none;
+}
+:root input.cagi-slider__input {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  box-shadow: none;
+}
+:root input.cagi-slider__input:hover,
+:root input.cagi-slider__input:focus,
+:root input.cagi-slider__input:focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+:root input.cagi-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cagi-ctrl-bg);
+  border: 2px solid var(--cagi-ctrl-ink);
+  box-shadow: var(--cagi-ctrl-thumb-shadow);
+  transition: transform 120ms var(--cagi-ctrl-ease), box-shadow 120ms ease;
+}
+:root input.cagi-slider__input:hover::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+:root input.cagi-slider__input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--cagi-ctrl-focus-ring);
+}
+:root input.cagi-slider__input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cagi-ctrl-bg);
+  border: 2px solid var(--cagi-ctrl-ink);
+  box-shadow: var(--cagi-ctrl-thumb-shadow);
+  transition: transform 120ms var(--cagi-ctrl-ease), box-shadow 120ms ease;
+}
+:root input.cagi-slider__input:hover::-moz-range-thumb {
+  transform: scale(1.14);
+}
+:root input.cagi-slider__input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--cagi-ctrl-focus-ring);
+}
+
+/* ---------- Custom Segmented Toggle (.cagi-seg) ---------- */
+.cagi-seg {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--cagi-ctrl-track);
+  padding: 2px;
+  gap: 2px;
+  font-family: var(--font-sans, inherit);
+}
+.cagi-seg.cagi-seg--fill {
+  display: flex;
+  width: 100%;
+}
+.cagi-seg.is-disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+html .cagi-seg button.cagi-seg__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cagi-ctrl-muted);
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-ui, 13px);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color 140ms var(--cagi-ctrl-ease), color 140ms ease;
+}
+.cagi-seg.cagi-seg--sm button.cagi-seg__btn {
+  height: 24px;
+  padding: 0 10px;
+  font-size: var(--fs-caption, 12px);
+}
+.cagi-seg.cagi-seg--fill button.cagi-seg__btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+html .cagi-seg button.cagi-seg__btn:hover:not(:disabled):not([aria-pressed="true"]) {
+  background: transparent;
+  color: var(--cagi-ctrl-ink);
+}
+html .cagi-seg button.cagi-seg__btn[aria-pressed="true"] {
+  background: var(--cagi-ctrl-ink);
+  color: var(--cagi-ctrl-on-ink);
+  border-radius: 999px;
+  box-shadow: none;
+}
+html .cagi-seg button.cagi-seg__btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--cagi-ctrl-focus);
+}
+html .cagi-seg button.cagi-seg__btn:disabled {
+  opacity: .4;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ---------- Automatic Global Upgrade: Raw Native Checkboxes, Switches, Radios, Ranges ----------
+   Applies automatically to EVERY bare native input in vanilla JS and React apps inside the workbench,
+   with ZERO DOM restructuring. Respects existing .cagi-check, [data-native-control], and StepSlider. */
+
+/* Raw <input type="checkbox"> (standard square checkbox with SVG check mask) */
+:root input[type="checkbox"]:not(.cagi-check):not(.cagi-chk__native):not(.cagi-switch__native):not([role="switch"]):not([data-native-control]):not([data-cagi-control-part]) {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--cagi-ctrl-border);
+  border-radius: 5px;
+  background: var(--cagi-ctrl-bg);
+  vertical-align: middle;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  transition: background-color 140ms var(--cagi-ctrl-ease), border-color 140ms var(--cagi-ctrl-ease), box-shadow 140ms ease;
+}
+:root input[type="checkbox"]:not(.cagi-check):not(.cagi-chk__native):not(.cagi-switch__native):not([role="switch"]):not([data-native-control]):not([data-cagi-control-part]):hover:not(:disabled) {
+  border-color: var(--cagi-ctrl-border-hover);
+}
+:root input[type="checkbox"]:not(.cagi-check):not(.cagi-chk__native):not(.cagi-switch__native):not([role="switch"]):not([data-native-control]):not([data-cagi-control-part]):focus-visible {
+  box-shadow: 0 0 0 2px var(--cagi-ctrl-bg), 0 0 0 4px var(--cagi-ctrl-focus);
+}
+:root input[type="checkbox"]:not(.cagi-check):not(.cagi-chk__native):not(.cagi-switch__native):not([role="switch"]):not([data-native-control]):not([data-cagi-control-part]):checked,
+:root input[type="checkbox"]:not(.cagi-check):not(.cagi-chk__native):not(.cagi-switch__native):not([role="switch"]):not([data-native-control]):not([data-cagi-control-part]):indeterminate {
+  background: var(--cagi-ctrl-ink);
+  border-color: var(--cagi-ctrl-ink);
+}
+:root input[type="checkbox"]:not(.cagi-check):not(.cagi-chk__native):not(.cagi-switch__native):not([role="switch"]):not([data-native-control]):not([data-cagi-control-part])::after {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: var(--cagi-ctrl-on-ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.7 9 10 3.2' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.7 9 10 3.2' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: scale(0);
+  transition: transform 160ms var(--cagi-ctrl-ease);
+}
+:root input[type="checkbox"]:not(.cagi-check):not(.cagi-chk__native):not(.cagi-switch__native):not([role="switch"]):not([data-native-control]):not([data-cagi-control-part]):checked::after {
+  transform: scale(1);
+}
+:root input[type="checkbox"]:not(.cagi-check):not(.cagi-chk__native):not(.cagi-switch__native):not([role="switch"]):not([data-native-control]):not([data-cagi-control-part]):indeterminate::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6h7' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6h7' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: scale(1);
+}
+:root input[type="checkbox"]:not(.cagi-check):not(.cagi-chk__native):not(.cagi-switch__native):not([role="switch"]):not([data-native-control]):not([data-cagi-control-part]):disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* Raw <input type="checkbox" role="switch"> (sleek 34×20 pill toggle switch) */
+:root input[type="checkbox"][role="switch"]:not(.cagi-switch__native):not([data-native-control]):not([data-cagi-control-part]) {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  min-width: 34px;
+  min-height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--cagi-ctrl-border);
+  border-radius: 999px;
+  background: var(--cagi-ctrl-track);
+  vertical-align: middle;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  transition: background-color 160ms var(--cagi-ctrl-ease), border-color 160ms var(--cagi-ctrl-ease), box-shadow 140ms ease;
+}
+:root input[type="checkbox"][role="switch"]:not(.cagi-switch__native):not([data-native-control]):not([data-cagi-control-part])::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cagi-ctrl-thumb-off);
+  box-shadow: var(--cagi-ctrl-thumb-shadow);
+  transition: transform 180ms var(--cagi-ctrl-ease), background-color 160ms ease;
+}
+:root input[type="checkbox"][role="switch"]:not(.cagi-switch__native):not([data-native-control]):not([data-cagi-control-part]):hover:not(:disabled) {
+  border-color: var(--cagi-ctrl-border-hover);
+}
+:root input[type="checkbox"][role="switch"]:not(.cagi-switch__native):not([data-native-control]):not([data-cagi-control-part]):focus-visible {
+  box-shadow: 0 0 0 2px var(--cagi-ctrl-bg), 0 0 0 4px var(--cagi-ctrl-focus);
+}
+:root input[type="checkbox"][role="switch"]:not(.cagi-switch__native):not([data-native-control]):not([data-cagi-control-part]):checked {
+  background: var(--cagi-ctrl-ink);
+  border-color: var(--cagi-ctrl-ink);
+}
+:root input[type="checkbox"][role="switch"]:not(.cagi-switch__native):not([data-native-control]):not([data-cagi-control-part]):checked::after {
+  transform: translateX(14px);
+  background: var(--cagi-ctrl-on-ink);
+}
+:root input[type="checkbox"][role="switch"]:not(.cagi-switch__native):not([data-native-control]):not([data-cagi-control-part]):disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* Raw <input type="radio"> (crisp custom concentric circle) */
+:root input[type="radio"]:not(.cagi-check):not([data-native-control]):not([data-cagi-control-part]) {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--cagi-ctrl-border);
+  border-radius: 50%;
+  background: var(--cagi-ctrl-bg);
+  vertical-align: middle;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  transition: background-color 140ms var(--cagi-ctrl-ease), border-color 140ms var(--cagi-ctrl-ease), box-shadow 140ms ease;
+}
+:root input[type="radio"]:not(.cagi-check):not([data-native-control]):not([data-cagi-control-part]):hover:not(:disabled) {
+  border-color: var(--cagi-ctrl-border-hover);
+}
+:root input[type="radio"]:not(.cagi-check):not([data-native-control]):not([data-cagi-control-part]):focus-visible {
+  box-shadow: 0 0 0 2px var(--cagi-ctrl-bg), 0 0 0 4px var(--cagi-ctrl-focus);
+}
+:root input[type="radio"]:not(.cagi-check):not([data-native-control]):not([data-cagi-control-part]):checked {
+  background: var(--cagi-ctrl-ink);
+  border-color: var(--cagi-ctrl-ink);
+}
+:root input[type="radio"]:not(.cagi-check):not([data-native-control]):not([data-cagi-control-part])::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cagi-ctrl-on-ink);
+  transform: scale(0);
+  transition: transform 160ms var(--cagi-ctrl-ease);
+}
+:root input[type="radio"]:not(.cagi-check):not([data-native-control]):not([data-cagi-control-part]):checked::after {
+  transform: scale(1);
+}
+:root input[type="radio"]:not(.cagi-check):not([data-native-control]):not([data-cagi-control-part]):disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* Raw <input type="range"> (ComputaCo hairline filled track + tactile thumb; --range-pct updated by controls.js) */
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part]) {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+}
+[data-step-slider] input[type="range"] {
+  height: 100% !important;
+}
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part]):hover,
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part]):focus,
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part]):focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part])::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--cagi-ctrl-ink) 0%,
+    var(--cagi-ctrl-ink) var(--range-pct, 0%),
+    var(--cagi-ctrl-track) var(--range-pct, 0%),
+    var(--cagi-ctrl-track) 100%
+  );
+}
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part])::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--cagi-ctrl-bg);
+  border: 2px solid var(--cagi-ctrl-ink);
+  box-shadow: var(--cagi-ctrl-thumb-shadow);
+  transition: transform 120ms var(--cagi-ctrl-ease), box-shadow 120ms ease;
+}
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part]):hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part]):focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--cagi-ctrl-focus-ring);
+}
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part])::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--cagi-ctrl-track);
+}
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part])::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--cagi-ctrl-ink);
+}
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part])::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cagi-ctrl-bg);
+  border: 2px solid var(--cagi-ctrl-ink);
+  box-shadow: var(--cagi-ctrl-thumb-shadow);
+  transition: transform 120ms var(--cagi-ctrl-ease), box-shadow 120ms ease;
+}
+:root input[type="range"]:not(.cagi-slider__input):not([data-native-control]):not([data-cagi-control-part]):disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cagi-pop,
+  .cagi-combo,
+  .cagi-combo__chev,
+  .cagi-stepper,
+  .cagi-chk__box,
+  .cagi-chk__mark,
+  .cagi-switch__track,
+  .cagi-switch__thumb,
+  .cagi-seg__btn,
+  :root input[type="checkbox"],
+  :root input[type="checkbox"]::after,
+  :root input[type="radio"],
+  :root input[type="radio"]::after,
+  :root input[type="range"]::-webkit-slider-thumb,
+  :root input[type="range"]::-moz-range-thumb {
+    animation: none !important;
+    transition: none !important;
+  }
+}

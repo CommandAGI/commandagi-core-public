@@ -1,0 +1,348 @@
+{
+  "editor": {
+    "toolbar": {
+      "present": "放映"
+    },
+    "selectionPalette": {
+      "format": "格式",
+      "title": "标题",
+      "heading": "小标题",
+      "body": "正文",
+      "bold": "粗体",
+      "italic": "斜体",
+      "underline": "下划线",
+      "replaceWith": "替换为",
+      "replaceUrl": "从网址…",
+      "shape": "形状"
+    },
+    "align": {
+      "left": "左对齐",
+      "hcenter": "水平居中对齐",
+      "right": "右对齐",
+      "top": "顶端对齐",
+      "vmiddle": "垂直居中对齐",
+      "bottom": "底端对齐"
+    },
+    "commands": {
+      "align": "对齐",
+      "group": "编组",
+      "ungroup": "取消编组",
+      "duplicate": "复制",
+      "delete": "删除",
+      "undo": "撤销",
+      "redo": "重做",
+      "lock": "锁定",
+      "unlock": "解锁",
+      "bringToFront": "置于顶层",
+      "sendToBack": "置于底层",
+      "newSlide": "新建幻灯片",
+      "duplicateSlide": "复制幻灯片",
+      "deleteSlide": "删除幻灯片",
+      "editMaster": "编辑母版",
+      "closeMaster": "关闭母版",
+      "distributeHorizontal": "水平分布",
+      "distributeVertical": "垂直分布"
+    },
+    "groupName": "编组 {number}",
+    "groups": {
+      "tools": "工具",
+      "arrange": "排列",
+      "edit": "编辑",
+      "slides": "幻灯片",
+      "view": "视图",
+      "file": "文件"
+    },
+    "panels": {
+      "slides": "幻灯片",
+      "library": "素材库",
+      "properties": "属性",
+      "layers": "图层",
+      "notes": "备注",
+      "master": "母版"
+    },
+    "notesPlaceholder": "本页的演讲者备注",
+    "keys": {
+      "click": "点击",
+      "shiftClick": "Shift+点击",
+      "drag": "拖动",
+      "doubleClick": "双击"
+    },
+    "hints": {
+      "select": "选择",
+      "addToSelection": "加入选择",
+      "move": "移动",
+      "editText": "编辑文本",
+      "placeText": "放置文本框",
+      "drawBox": "绘制它的框",
+      "draw": "绘制",
+      "defaultSize": "使用默认大小",
+      "placeImage": "放置图片"
+    },
+    "status": {
+      "slide": "幻灯片",
+      "oneSlide": "1 张幻灯片",
+      "noErrors": "没有错误",
+      "problems": "{count} 个问题",
+      "problemsHint": "没有文件的图片，或在幻灯片之外的元素。点击显示第一个。",
+      "layout": "版式"
+    },
+    "menu": {
+      "export": "导出…"
+    },
+    "loading": "正在打开…",
+    "download": "下载",
+    "close": "关闭",
+    "prompts": {
+      "title": "单击以添加标题",
+      "subtitle": "单击以添加副标题",
+      "body": "单击以添加文本"
+    },
+    "master": {
+      "titleSample": "标题样式",
+      "subtitleSample": "副标题样式",
+      "bodySample": "正文样式"
+    },
+    "slideNumber": "第 {number} 张幻灯片",
+    "pickImage": {
+      "title": "一张图片",
+      "body": "此驱动器中的图片文件，或输入的路径、地址或 URL。"
+    },
+    "error": {
+      "pptxLosses": "演示文稿的一部分在幻灯片中没有对应元素：{parts}。",
+      "cannotWriteDeck": "此主机无法在演示文稿旁写入演示文件（.deck.tsx），因此未保存。",
+      "loadFailed": "无法加载演示文稿（{status}）。"
+    },
+    "losses": {
+      "picture": "{count} 张图片：幻灯片元素取文件或 URL，而这些图片没有写为文件",
+      "chart": "{count} 个图表或表格：幻灯片元素没有图表或表格",
+      "mixedSizes": "{count} 个文本框中各片段大小不一致：一个文本元素只有一个大小，使用第一个片段的大小",
+      "group": "{count} 组形状：它们的框在组自身的坐标系中，因此形状按组的偏移放置，而不是演示文稿绘制的位置"
+    },
+    "library": {
+      "notAnImage": "{name} 不是幻灯片可以显示的图像",
+      "unavailable": "此处无法使用资源库"
+    }
+  },
+  "slideList": {
+    "title": "幻灯片",
+    "addSlide": "添加幻灯片",
+    "duplicateSlide": "复制幻灯片",
+    "deleteSlide": "删除幻灯片",
+    "slideAriaLabel": "第 {number} 张幻灯片",
+    "actionsForSlide": "第 {number} 张幻灯片的操作",
+    "emptySubmenu": "这里还没有内容。",
+    "master": "母版",
+    "masterTitle": "母版和版式"
+  },
+  "inspector": {
+    "title": "属性",
+    "sections": {
+      "slide": "幻灯片",
+      "style": "样式",
+      "alignSelection": "对齐到所选",
+      "alignSlide": "对齐到幻灯片",
+      "transform": "变换",
+      "appearance": "外观",
+      "text": "文本",
+      "image": "图片",
+      "textFrame": "文本框",
+      "master": "母版",
+      "layout": "版式",
+      "placeholder": "占位符"
+    },
+    "rows": {
+      "layout": "版式",
+      "background": "背景",
+      "present": "放映",
+      "placeholder": "占位符",
+      "x": "X",
+      "y": "Y",
+      "w": "宽",
+      "h": "高",
+      "rotation": "旋转",
+      "fill": "填充",
+      "stroke": "描边",
+      "strokeWidth": "描边宽度",
+      "corners": "圆角",
+      "opacity": "不透明度",
+      "fontSize": "字号",
+      "color": "颜色",
+      "style": "样式",
+      "align": "对齐",
+      "vertical": "垂直",
+      "columns": "栏数",
+      "gutter": "栏间距",
+      "inset": "内边距",
+      "distribute": "分布",
+      "spacing": "间距",
+      "placeholders": "占位符",
+      "position": "位置",
+      "size": "大小"
+    },
+    "present": {
+      "show": "显示",
+      "skip": "跳过"
+    },
+    "styles": {
+      "plain": "素净",
+      "ink": "墨色",
+      "editorial": "编辑",
+      "signal": "醒目"
+    },
+    "alignEdges": {
+      "left": "左对齐",
+      "hcenter": "水平居中对齐",
+      "right": "右对齐",
+      "top": "顶端对齐",
+      "vmiddle": "垂直居中对齐",
+      "bottom": "底端对齐"
+    },
+    "placeholderOf": "{layout} 的 {name}",
+    "bold": "粗体",
+    "italic": "斜体",
+    "underline": "下划线",
+    "align": {
+      "left": "左",
+      "center": "中",
+      "right": "右",
+      "justify": "两端"
+    },
+    "valign": {
+      "top": "顶",
+      "middle": "中",
+      "bottom": "底"
+    },
+    "distribute": {
+      "horizontal": "水平分布",
+      "vertical": "垂直分布"
+    },
+    "spacingAuto": "自动",
+    "roles": {
+      "title": "标题",
+      "subtitle": "副标题",
+      "body": "正文",
+      "image": "图片",
+      "caption": "说明",
+      "footer": "页脚",
+      "slideNumber": "幻灯片编号"
+    },
+    "roleStyle": {
+      "title": "标题样式",
+      "subtitle": "副标题样式",
+      "body": "正文样式"
+    }
+  },
+  "layers": {
+    "title": "图层",
+    "kinds": {
+      "text": "文本",
+      "image": "图片",
+      "rect": "矩形",
+      "ellipse": "椭圆",
+      "triangle": "三角形",
+      "line": "直线",
+      "shape": "形状",
+      "group": "编组"
+    }
+  },
+  "present": {
+    "previousSlide": "上一张",
+    "nextSlide": "下一张",
+    "exitPresent": "退出演示"
+  },
+  "tools": {
+    "select": {
+      "label": "选择"
+    },
+    "text": {
+      "label": "文本"
+    },
+    "rect": {
+      "label": "矩形"
+    },
+    "ellipse": {
+      "label": "椭圆"
+    },
+    "triangle": {
+      "label": "三角形"
+    },
+    "line": {
+      "label": "直线"
+    },
+    "image": {
+      "label": "图片"
+    }
+  },
+  "operations": {
+    "export": {
+      "label": "导出",
+      "description": "把演示文稿做成文件：可编辑的 PowerPoint、文字可选的矢量 PDF，或一个 HTML 页面。格式无法保留的内容都会列出。",
+      "params": {
+        "format": "格式"
+      }
+    },
+    "insertImage": {
+      "label": "插入图片",
+      "description": "把一张图片放到幻灯片上，放在它自己的框里。",
+      "params": {
+        "src": "来源",
+        "slide": "幻灯片",
+        "x": "X",
+        "y": "Y",
+        "width": "宽度",
+        "height": "高度",
+        "fit": "适应",
+        "alt": "替代文字"
+      }
+    }
+  },
+  "values": {
+    "DeckExportFormat": {
+      "pptx": "PowerPoint",
+      "pdf": "PDF",
+      "html": "HTML",
+      "svg": "SVG"
+    },
+    "ObjectFit": {
+      "fill": "拉伸",
+      "contain": "适应",
+      "cover": "填充并裁剪",
+      "none": "原始大小"
+    }
+  },
+  "export": {
+    "checking": "正在生成文件以查看会丢失什么…",
+    "nothingLost": "此格式可保留演示文稿中的全部内容。",
+    "lost": "此格式无法保留：",
+    "otherLoss": "未保留（{code}）",
+    "failed": "无法生成文件：{message}",
+    "losses": {
+      "advances-estimated": "部分字符宽度为估算值，未经测量",
+      "asset-unresolved": "某张图片没有可读取的文件，已省略",
+      "codepoints-missing": "所用字体缺少部分字符",
+      "color-unparsed": "某个颜色无法读取，已使用默认颜色",
+      "corner-radius-dropped": "圆角被画成直角",
+      "embed-locator-missing": "某个嵌入文档未指明文件，已省略",
+      "font-substituted": "某种字体被替换为标准字体",
+      "glyph-outlines-unavailable": "文字无法转为轮廓，仍保留为文字",
+      "gradient-flattened": "渐变被填充为单一颜色",
+      "gradient-shape-approximated": "渐变的形状为近似值",
+      "group-opacity-approximated": "组的不透明度被分别应用到各个部分",
+      "image-decode-failed": "某张图片的文件无法作为图像读取，已省略",
+      "image-linked-not-embedded": "某张图片为链接而非嵌入，仅在其地址可访问时显示",
+      "image-referenced-not-embedded": "某张图片为链接而非嵌入，仅在其地址可访问时显示",
+      "image-source-missing": "某张图片没有来源，已省略",
+      "link-annotation-dropped": "文字中的某个链接不可点击",
+      "pattern-unsupported": "图案填充已省略",
+      "picture-rasterized": "图片（SVG、WebP 或 GIF）在此格式中成为 PNG 图像",
+      "renderable-unresolved": "其他文档的实时视图已省略",
+      "shape-unsupported": "某条路径在此格式中没有对应形状，已省略",
+      "slide-hidden-skipped": "隐藏的幻灯片已省略",
+      "text-lines-frozen": "换行按当前显示固定，编辑时文字不会重新排版",
+      "text-overflows-box": "文字超出其文本框",
+      "text-unencodable": "部分字符无法用标准字体写出，已省略",
+      "theme-role-unknown": "某个主题颜色未知，已使用默认颜色",
+      "transition-dropped": "幻灯片切换效果已省略"
+    }
+  }
+}

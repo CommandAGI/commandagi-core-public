@@ -1,0 +1,20 @@
+/** A drive's folder in the file browser's path space (docs/regions.md § the new tab): types for address-paths.js. */
+export declare const ADDRESS_ROOT: string;
+export declare const ADDRESS_TAG: string;
+export declare function pathOfAddress(a: string): string | null;
+export declare function isAddressPath(path: string): boolean;
+export declare function addressOfPath(path: string): string | null;
+export declare const addressNodeId: (path: string) => string;
+export declare function pathOfAddressId(id: unknown): string | null;
+export declare function filesPageOfAddress(a: string): string | null;
+export declare function addressOfFilesPage(href: unknown): string | null;
+export declare const DRIVE_TREES: Set<string>;
+export declare const ORG_ROOT: string;
+export declare const ORG_TAG: string;
+export declare const orgPath: (org: string, path?: string) => string;
+export declare function orgOfPath(path: string): { org: string; path: string } | null;
+export declare const orgRootId: (org: string) => string;
+export declare function orgOfRootId(id: unknown): string | null;
+export declare function browserPathOf(drive: string, path: string, ownDrive?: string | null, orgDrives?: Iterable<string>): string | null;
+export declare function folderPageOf(drive: string, path: string, ownDrive?: string | null, orgDrives?: Iterable<string>): string | null;
+export declare function addressOfBrowserPath(cwd: string, ownDrive?: string | null): string | null;

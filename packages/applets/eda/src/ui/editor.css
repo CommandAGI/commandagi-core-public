@@ -1,0 +1,1676 @@
+/*
+ * EDA editor — scoped restyle of the ported KiCad editor chrome onto our
+ * monochrome design tokens. Everything lives under `.eda-root` so it never
+ * leaks into the rest of the app. We redefine the editor's own CSS custom
+ * properties in terms of our tokens, then restyle its class set
+ * (.btn / .card / .tabs / .toolbar / .side-panel / .layer-row / .net-item / …).
+ *
+ * IMPORTANT: canvas LAYER colors (PCB copper/silk/mask, schematic wire/symbol)
+ * are functional/semantic and stay KiCad-ish — they are NOT theming and live in
+ * the renderers, not here.
+ */
+
+.eda-root {
+  /*
+   * The editor's own var names, as our design tokens. Only names that are NOT tokens are mapped here;
+   * --bg, --text and --accent are tokens and arrive by inheritance. Never redefine a token on this element:
+   * `--accent: var(--x)` with `--x: var(--accent)` is a cycle, and a cycle makes both properties invalid.
+   */
+  --bg-elev: var(--panel, #f6f6f7);
+  --bg-elev2: var(--panel-2, #ececee);
+  --border: var(--line, #e3e3e6);
+  --text-dim: var(--muted, #71717a);
+  --accent-2: var(--muted, #71717a);
+  --green: var(--good, #16a34a);
+  --red: var(--bad, #dc2626);
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.eda-root a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.eda-root a:hover {
+  text-decoration: underline;
+}
+
+/*
+ * The header / tab bar is now owned by the shared <FocusFrame> (app-native:
+ * the file name · underlined tabs · naked controls live in the APP header; the
+ * editor renders in-place, reusing the app shell). The eda editor
+ * only styles its body content below. `.eda-body` is the scrollable content
+ * slot for the lighter tabs; `.eda-canvas-host` is the full-bleed slot the
+ * PCB / Schematic editors fill with their own left·canvas·right shell.
+ */
+.eda-root .eda-body {
+  height: 100%;
+  position: relative;
+  overflow: auto;
+}
+.eda-root .eda-canvas-host {
+  height: 100%;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---- generic surfaces ---- */
+.eda-root .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(16px, 2vw, 28px) clamp(16px, 2.5vw, 40px) 60px;
+}
+.eda-root .card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+.eda-root .section-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin: 24px 0 10px;
+}
+.eda-root .muted {
+  color: var(--text-dim);
+}
+.eda-root .mono {
+  font-family: var(--mono);
+}
+.eda-root .loading {
+  padding: 40px;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+/* ---- editor shell ----
+ * Column: a real, in-flow tool row (app-styled, on the panel surface, fully
+ * visible) ON TOP, then the body row (left panel · canvas · right panel) below.
+ * The tool row used to float absolutely over the dark canvas as low-contrast
+ * pills that overlapped each other and were nearly invisible — it is now a
+ * proper header band that owns its own height and receives pointer events. */
+.eda-root .viewer-shell {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* The tool row itself is the SHARED ribbon now (`.cagi-ribbon*` in packages/appkit/ui/src/styles/tokens.css,
+   mounted through `Ribbon`/`RibbonGroup` from @commandagi/appkit-ui). What was here — the strip, the
+   groups, the group labels, the `.tbtn` tiles, the field selects and the hairline — was one of the two
+   copies that drift, and it is gone. Only the SLOT rules below remain, because where a row sits is this
+   editor's business and what it looks like is not. */
+/* The body row holds the panels + canvas; it is what flexes to fill height. */
+.eda-root .viewer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+}
+.eda-root .viewer-canvas-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+.eda-root .viewer-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.eda-root .side-panel {
+  width: 280px;
+  border-inline-start: 1px solid var(--border);
+  background: var(--bg-elev);
+  overflow-y: auto;
+  padding: 14px;
+  flex-shrink: 0;
+}
+.eda-root .side-panel.left {
+  border-inline-start: none;
+  border-inline-end: 1px solid var(--border);
+}
+/* When the engine's side panels are PORTALED into the shell (a global-sidebar tab / the right inspector
+   dock) they should fill the host's width and drop the in-canvas fixed width + divider that only made
+   sense beside the canvas. The host re-applies `.eda-root` so these scoped styles still resolve. */
+.eda-root.eda-portal-host {
+  height: 100%;
+  overflow-y: auto;
+}
+.eda-root.eda-portal-host .side-panel,
+.eda-root.eda-portal-host .side-panel.left {
+  width: 100%;
+  border: none;
+  overflow-y: visible;
+  flex-shrink: 1;
+}
+
+/* The TOOL ROW SLOT — the `.eda-root` host EdaEditor hands FocusFrame for its tool row, which the board
+   and schematic engines portal their shared `Ribbon` into.
+   `.eda-root` is written for the element that OWNS the screen (full height, its own background wall,
+   `overflow: hidden`); as a strip inside someone else's band every one of those is wrong. So the slot
+   is a transparent, auto-height flex child that can shrink (`min-width: 0`) — which is what lets the
+   nowrap tool row scroll horizontally inside it instead of stretching the band — and the row itself
+   drops the surface + bottom rule that FocusFrame's own row already draws. */
+.eda-root.eda-toolbar-slot {
+  display: flex;
+  align-items: center;
+  /* Basis 0: the slot takes the row's free width, never its content's, so the ribbon keeps one line and puts
+     what does not fit in its "More tools" menu. The active tool's options bar is on the same line after it
+     (owner, 2026-10-31: the tool row is one row, never two) and folds its own overflow behind its ⋯. */
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  min-width: 0;
+  height: auto;
+  width: auto;
+  background: transparent;
+  overflow: visible;
+}
+.eda-root.eda-toolbar-slot .cagi-ribbon {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* The options bar keeps room for its ⋯ however narrow the row. */
+.eda-root.eda-toolbar-slot > div:has(> [data-options-bar]) {
+  flex: 1 1 0;
+  min-width: 36px;
+}
+
+/* ===========================================================================
+ * STAINED GLASS — the same rule the video editor already follows: a panel
+ * hosted in one of the shell's frosted docks (`.cagi-glass`) must not repaint
+ * it opaque.
+ *
+ * `.eda-root` carries `background: var(--bg)`, which is right for the editor
+ * that owns the screen and wrong for a Layers tab in the sidebar or an
+ * inspector in the right dock — both re-apply `.eda-root` to resolve the scoped
+ * styles, and inherited the wall with it. `.eda-portal-host` already means
+ * "this instance is a dock slot, not the canvas", so the fills drop under it
+ * and nowhere else. The strata that genuinely need to separate keep a plane:
+ * the pane-safe `--glass-raise` from tokens.css, never an opaque `--bg-elev`.
+ * ======================================================================== */
+.eda-root.eda-portal-host,
+.eda-root.eda-portal-host .side-panel,
+.eda-root.eda-portal-host .side-panel.left {
+  background: transparent;
+}
+.eda-root.eda-portal-host .card,
+.eda-root.eda-portal-host .tabs {
+  background: var(--glass-raise);
+}
+.eda-root .panel-h {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin: 16px 0 8px;
+}
+.eda-root .panel-h:first-child {
+  margin-top: 0;
+}
+
+/* ---- layer / net rows ---- */
+.eda-root .layer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.eda-root .layer-row:hover {
+  background: var(--bg-elev2);
+}
+.eda-root .layer-row .swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+}
+.eda-root .layer-row .lname {
+  flex: 1;
+}
+.eda-root .layer-row.off {
+  opacity: 0.4;
+}
+.eda-root .layer-row .count {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+.eda-root .net-item {
+  padding: 3px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+.eda-root .net-item:hover {
+  background: var(--bg-elev2);
+}
+.eda-root .net-item.active {
+  background: var(--accent);
+  color: var(--btn-primary-fg, #fff);
+}
+
+/* ---- stats ---- */
+.eda-root .stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.eda-root .stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.eda-root .stat-row .k {
+  color: var(--text-dim);
+}
+.eda-root .stat-row .v {
+  font-family: var(--mono);
+}
+
+/* ---- floating tool chrome over the canvas — naked pill cluster ---- */
+.eda-root .toolbar {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 5;
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 3px 5px;
+  backdrop-filter: blur(8px);
+}
+.eda-root .toolbar label {
+  color: var(--text-dim);
+  padding: 0 2px 0 6px;
+}
+.eda-root .overlay-hint {
+  position: absolute;
+  bottom: 10px;
+  inset-inline-start: 12px;
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  pointer-events: none;
+}
+.eda-root .tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 12px;
+  font-family: var(--mono);
+  z-index: 10;
+  max-width: 260px;
+}
+
+/* ---- buttons — naked pills (no fill/border at rest), tokens only ---- */
+.eda-root .btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  padding: 5px 11px;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    color 0.12s,
+    background 0.12s;
+}
+.eda-root .btn:hover {
+  color: var(--text);
+  background: var(--bg-elev2);
+}
+/* Inside the action panels every tool must be clearly legible at rest (not the muted floating-pill
+ * state), so bump rest contrast. */
+.eda-root .side-panel .btn {
+  color: var(--text);
+  border-color: var(--border);
+}
+.eda-root .side-panel .btn:hover {
+  background: var(--bg-elev2);
+}
+.eda-root .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.eda-root .btn:disabled:hover {
+  background: transparent;
+  color: var(--text-dim);
+}
+.eda-root .btn.sm {
+  padding: 4px 9px;
+}
+/* Selected tool / toggle = inked accent pill (the one solid state). */
+.eda-root .btn.active {
+  background: var(--btn-primary-bg, var(--accent));
+  color: var(--btn-primary-fg, #fff);
+  border-color: transparent;
+  outline: none;
+}
+/* Primary action (Save) = accent text, gains a subtle pill on hover. */
+.eda-root .btn.primary {
+  color: var(--accent);
+  font-weight: 600;
+}
+.eda-root .btn.primary:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* ---- inputs / selects ---- */
+.eda-root .search-box,
+.eda-root input[type="text"],
+.eda-root input[type="number"],
+.eda-root select {
+  background: var(--bg-elev2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.eda-root .search-box {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+/* ---- tables ---- */
+.eda-root table.meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.eda-root table.meta td,
+.eda-root table.meta th {
+  text-align: start;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.eda-root table.meta th {
+  color: var(--text-dim);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.eda-root table.meta td.mono {
+  font-family: var(--mono);
+}
+
+/* ---- code / report blocks ---- */
+.eda-root pre.report {
+  background: var(--bg-elev2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 70vh;
+}
+
+/* ---- component library (left panel): filters + draggable part list ---- */
+.eda-root .component-library {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.eda-root .component-library .search-box {
+  width: 100%;
+}
+.eda-root .cl-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.eda-root .cl-chip {
+  font-size: 10px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.eda-root .cl-chip:hover {
+  background: var(--bg-elev2);
+}
+.eda-root .cl-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-elev, #fff);
+}
+.eda-root .cl-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.eda-root .cl-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.eda-root .cl-seg button {
+  font-size: 10px;
+  padding: 3px 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.eda-root .cl-seg button.active {
+  background: var(--accent);
+  color: var(--bg-elev, #fff);
+}
+.eda-root .cl-row select {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev2);
+  color: var(--text);
+}
+.eda-root .cl-pins {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-dim);
+}
+.eda-root .cl-pins input {
+  width: 42px;
+  font-size: 11px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev2);
+  color: var(--text);
+}
+.eda-root .cl-clear {
+  margin-inline-start: auto;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.eda-root .cl-count {
+  font-size: 10px;
+}
+.eda-root .cl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+.eda-root .cl-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: grab;
+}
+.eda-root .cl-item:hover {
+  background: var(--bg-elev2);
+}
+.eda-root .cl-item.active {
+  border-color: var(--accent);
+  background: var(--bg-elev2);
+}
+.eda-root .cl-item svg {
+  background: var(--bg-elev2);
+  border-radius: 5px;
+  padding: 2px;
+}
+.eda-root .cl-meta {
+  min-width: 0;
+  flex: 1;
+}
+.eda-root .cl-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eda-root .cl-badges {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+.eda-root .cl-badge {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-elev2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.eda-root .cl-badge.dim {
+  opacity: 0.75;
+}
+
+/* ---- 3D tab: export-to-Drive overlay bar ---- */
+.eda-root .eda-3d-export {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elev, #16161a) 82%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.eda-root .eda-3d-export-label {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.eda-root .eda-3d-export-status {
+  font-size: 11px;
+  color: var(--accent);
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- schematic symbol library (right panel) ---- */
+.eda-root .sch-lib {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.eda-root .sch-lib .search-box {
+  width: 100%;
+}
+.eda-root .sch-lib-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.eda-root .sch-lib-chip {
+  font-size: 10px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.eda-root .sch-lib-chip:hover {
+  background: var(--bg-elev2);
+}
+.eda-root .sch-lib-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-elev, #fff);
+}
+.eda-root .sch-lib-count {
+  font-size: 10px;
+}
+.eda-root .sch-lib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 42vh;
+  overflow-y: auto;
+}
+.eda-root .sch-lib-group {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-dim);
+  margin: 6px 0 2px;
+}
+.eda-root .sch-lib-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.eda-root .sch-lib-item:hover {
+  background: var(--bg-elev2);
+}
+.eda-root .sch-lib-item.active {
+  border-color: var(--accent);
+  background: var(--bg-elev2);
+}
+.eda-root .sch-lib-item.lib {
+  opacity: 0.92;
+}
+.eda-root .sch-lib-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eda-root .sch-lib-badges {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.eda-root .sch-lib-badge {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-elev2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.eda-root .sch-lib-badge.dim {
+  opacity: 0.75;
+}
+
+/* ---- BOM panel (PCB right panel) ---- */
+.eda-root .bom-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.eda-root .bom-head {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.eda-root .bom-head > input {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+.eda-root .bom-count {
+  font-size: 10px;
+}
+.eda-root .bom-source-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.eda-root .bom-source {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  padding: 3px 8px;
+  color: var(--text-dim);
+  font-size: 10px;
+  cursor: pointer;
+}
+.eda-root .bom-source span {
+  color: var(--text-dim);
+  font-size: 9px;
+}
+.eda-root .bom-source.active {
+  border-color: var(--text);
+  color: var(--text);
+}
+.eda-root .bom-source:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.eda-root .bom-disclosure {
+  display: flex;
+  width: 100%;
+  min-height: 30px;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  padding: 4px 0;
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+}
+.eda-root .bom-disclosure span {
+  color: var(--text-dim);
+}
+.eda-root .bom-catalog-files,
+.eda-root .bom-policy,
+.eda-root .bom-import-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  padding: 4px 0 8px;
+  font-size: 10px;
+}
+.eda-root .bom-file-row {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.eda-root .bom-file-row > span {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eda-root .bom-import-preview > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.eda-root .bom-mapping {
+  display: flex;
+  max-height: 90px;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+.eda-root .bom-policy label {
+  display: grid;
+  grid-template-columns: minmax(70px, 1fr) minmax(80px, 1.4fr);
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+}
+.eda-root .bom-policy input,
+.eda-root .bom-policy select,
+.eda-root .bom-offer select {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 4px 6px;
+  color: var(--text);
+  font: inherit;
+}
+.eda-root .bom-policy .bom-check {
+  display: flex;
+}
+.eda-root .bom-quote {
+  width: 100%;
+  min-height: 32px;
+}
+.eda-root .bom-quote-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding: 2px 0 6px;
+  color: var(--text-dim);
+  font-size: 10px;
+}
+.eda-root .bom-source-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--text-dim);
+  font-size: 9px;
+}
+.eda-root .bom-source-status .bad {
+  color: var(--red);
+}
+.eda-root .bom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+.eda-root .bom-row {
+  border-bottom: 1px solid var(--border);
+  padding: 7px 1px;
+}
+.eda-root .bom-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.eda-root .bom-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.eda-root .bom-identity-button {
+  border: 0;
+  background: transparent;
+  padding: 2px;
+  color: var(--text-dim);
+  font-size: 9px;
+  cursor: pointer;
+}
+.eda-root .bom-identity-button:hover {
+  color: var(--text);
+}
+.eda-root .bom-value {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 600;
+}
+.eda-root .bom-qty {
+  font-size: 11px;
+  color: var(--accent);
+  flex: none;
+}
+.eda-root .bom-fp {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 1px;
+}
+.eda-root .bom-refs {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 3px;
+  word-break: break-word;
+}
+.eda-root .bom-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 4px;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+.eda-root .bom-identity-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+.eda-root .bom-identity-form label {
+  display: grid;
+  grid-template-columns: minmax(70px, 0.8fr) minmax(90px, 1.4fr);
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: 10px;
+}
+.eda-root .bom-identity-form input {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 4px 6px;
+  color: var(--text);
+  font: inherit;
+}
+.eda-root .bom-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  color: var(--text-dim);
+  font-size: 10px;
+}
+.eda-root .bom-offer > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.eda-root .bom-offer strong {
+  color: var(--text);
+}
+.eda-root .bom-offer select {
+  width: 100%;
+  margin-top: 2px;
+}
+.eda-root .bom-unresolved {
+  margin-top: 5px;
+  color: var(--red);
+  font-size: 10px;
+}
+.eda-root .bom-inline-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.eda-root .bom-empty {
+  padding: 8px 0;
+  font-size: 11px;
+}
+
+/* ---- DRC / ERC severity filter: the kit's segmented choice, on its own row ---- */
+.eda-root .drc-filter {
+  display: flex;
+  margin: 2px 0 6px;
+}
+
+/* Stackup control in the PCB Layers panel. */
+.eda-root .stackup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+  margin-bottom: 4px;
+}
+.eda-root .stackup-row select {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev2);
+  color: var(--text);
+}
+
+/* PCB 3D board-theme selector overlay. */
+.eda-root .eda-threed-stage {
+  position: absolute;
+  inset: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+.eda-root .eda-threed-stage > .threed-root:not(.eda-derived-overlays) {
+  width: 100%;
+  height: 100%;
+}
+.eda-root .board3d-theme {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elev, #16161a) 82%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.eda-root .board3d-theme .board3d-ghost {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+}
+.eda-root .board3d-theme .board3d-ghost[aria-pressed="true"] {
+  color: var(--accent);
+}
+.eda-root .board3d-theme select {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev2);
+  color: var(--text);
+}
+.eda-root .eda-threed-status {
+  position: absolute;
+  inset-inline-start: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elev, #16161a) 82%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--text-dim);
+  font-size: 11px;
+}
+.eda-root .eda-threed-status span + span::before {
+  content: "·";
+  margin-inline-end: 8px;
+}
+
+/* THE PCB LAYER LIST — a rendering idiom over the semantic tag groups. Order and colour come from
+   the stack (see model/layer-planes.ts); this only draws them. */
+.eda-root .eda-layer-list {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 10;
+  max-width: 240px;
+  max-height: calc(100% - 96px);
+  overflow-y: auto;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-elev, #16161a) 84%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.eda-root .eda-layer-list-title {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.eda-root .eda-layer-list-note {
+  margin: 0;
+  line-height: 1.45;
+}
+.eda-root .eda-layer-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.eda-root .eda-layer-list li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  grid-template-areas: "swatch name eye" ". meta eye";
+  align-items: center;
+  gap: 2px 7px;
+  padding: 3px 0;
+  min-height: 28px;
+}
+.eda-root .eda-layer-list li + li {
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+.eda-root .eda-layer-swatch {
+  grid-area: swatch;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.eda-root .eda-layer-name {
+  grid-area: name;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eda-root .eda-layer-meta {
+  grid-area: meta;
+  font-size: 10px;
+  opacity: 0.72;
+}
+.eda-root .eda-layer-list li button {
+  grid-area: eye;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.eda-root .eda-layer-list li button[aria-pressed="true"] {
+  opacity: 0.45;
+}
+
+/* (c) THE RATSNEST PANEL over the 3D board — the reader's half of the derived overlay.
+   Bottom-left of the stage, opposite the layer eyes, so the two halves of a PCB view ("what is
+   drawn" and "what is still missing") are never one column. `.threed-root` scopes the panel's own
+   styles, which is why the wrapper carries it: the panel is app-3d-design's, mounted here. */
+.eda-root .eda-derived-overlays {
+  position: absolute;
+  inset: auto;
+  inset-inline-start: 12px;
+  bottom: 52px;
+  height: auto;
+  z-index: 3;
+  width: min(340px, calc(100% - 24px));
+  max-height: 45%;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--panel, rgba(18, 20, 26, 0.92));
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.08));
+  backdrop-filter: blur(6px);
+}
+
+/* (c) WHAT THE RATSNEST FOUND, in words, under the producer list it belongs to.
+   Three tones and no colour of its own: `bad` and `warn` are the semantic status tokens (the one
+   place colour is allowed outside an app mark), `muted` is the ordinary secondary text. A row here
+   is only ever present when the diff has something to say — an empty list renders nothing at all,
+   because "no rows" and "a row saying zero" are different claims. */
+.eda-root .eda-ratsnest-panel {
+  padding: 0 10px 10px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.eda-root .eda-ratsnest-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.eda-root .eda-ratsnest-line {
+  padding-inline-start: 8px;
+  border-inline-start: 2px solid transparent;
+}
+.eda-root .eda-ratsnest-line.is-bad {
+  color: var(--bad, #e5484d);
+  border-inline-start-color: var(--bad, #e5484d);
+}
+.eda-root .eda-ratsnest-line.is-warn {
+  color: var(--warn, #e2a336);
+  border-inline-start-color: var(--warn, #e2a336);
+}
+.eda-root .eda-ratsnest-line.is-muted {
+  color: var(--muted, rgba(255, 255, 255, 0.55));
+}
+
+/* W7 — PCB MODE. The four bands, what the mode could not hold, and the three numbers a placement has.
+   Anchored bottom-right, above the theme pill's corner, so it never covers the layer list on the left. */
+.eda-root .eda-pcb-mode {
+  position: absolute;
+  inset-inline-end: 12px;
+  bottom: 12px;
+  z-index: 10;
+  width: 236px;
+  max-height: 52%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-elev, #16161a) 88%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.eda-root .eda-pcb-mode .panel-h {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 2px;
+}
+.eda-root .eda-pcb-mode-band {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.eda-root .eda-pcb-mode-band .name {
+  color: var(--text);
+}
+.eda-root .eda-pcb-mode-refusal {
+  color: var(--bad, #d9534f);
+  line-height: 1.35;
+}
+.eda-root .eda-pcb-mode-skipped {
+  color: var(--warn, #d0a215);
+  line-height: 1.35;
+}
+.eda-root .eda-pcb-mode label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.eda-root .eda-pcb-mode input,
+.eda-root .eda-pcb-mode select {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev2);
+  color: var(--text);
+  max-width: 118px;
+}
+.eda-root .eda-pcb-mode select {
+  max-width: 100%;
+}
+
+/* ── (a) THE NATIVE SHEET ─────────────────────────────────────────────────────────────────────────
+   The picture fills the pane; the nets and the two things the picture cannot show sit beside it. */
+.eda-root .eda-sheet-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+  background: var(--bg);
+}
+/* Hosted, the inspector is in the right dock: the sheet has the whole stage. */
+.eda-root .eda-sheet-stage:not(:has(> .eda-sheet-side)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.eda-root .eda-sheet-canvas {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.eda-root .eda-sheet-artwork,
+.eda-root .eda-sheet-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.eda-root .eda-sheet-artwork > svg {
+  display: block;
+}
+.eda-root .eda-sheet-side {
+  overflow-y: auto;
+  padding: 10px 12px;
+  border-inline-start: 1px solid var(--border);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.eda-root .eda-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.eda-root .eda-sheet-nets,
+.eda-root .eda-sheet-problems {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.eda-root .eda-sheet-nets li {
+  display: flex;
+  flex-direction: column;
+}
+.eda-root .eda-sheet-net-name {
+  font-family: var(--mono, ui-monospace, monospace);
+}
+.eda-root .eda-sheet-net-pins {
+  color: var(--muted);
+  font-size: 10px;
+  word-break: break-word;
+}
+.eda-root .eda-sheet-problems {
+  margin-top: 10px;
+}
+.eda-root .eda-sheet-problems .is-bad {
+  color: var(--bad, #f85149);
+}
+.eda-root .eda-sheet-problems .is-warn {
+  color: var(--warn, #d0a000);
+}
+
+/* ── (d) THE THERMAL OVERLAY ──────────────────────────────────────────────────────────────────────
+   The refusal comes FIRST and is styled as one: on a real four-layer board the coupled solve refuses
+   at the grid today, and a silent panel there reads as "no heat". */
+.eda-root .eda-thermal-panel {
+  padding: 0 10px 10px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.eda-root .eda-thermal-refusal {
+  margin: 0 0 6px;
+  color: var(--bad, #f85149);
+}
+.eda-root .eda-thermal-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.eda-root .eda-thermal-trust {
+  font-weight: 400;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.eda-root .eda-thermal-trust.is-degraded {
+  color: var(--warn, #d0a000);
+}
+.eda-root .eda-thermal-trust.is-unreliable {
+  color: var(--bad, #f85149);
+}
+.eda-root .eda-thermal-range,
+.eda-root .eda-thermal-power,
+.eda-root .eda-thermal-note {
+  color: var(--muted);
+}
+.eda-root .eda-thermal-warnings {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--warn, #d0a000);
+}
+.eda-root .eda-thermal-control {
+  position: absolute;
+  inset-inline-end: 12px;
+  bottom: 52px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elev, #16161a) 84%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+}
+.eda-root .eda-thermal-control label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+.eda-root .eda-thermal-control input {
+  width: 52px;
+}
+
+.eda-root .eda-board-placement { width: 100%; height: 100%; min-height: 0; touch-action: none; background: #172029; }
+.eda-root .eda-sheet-report { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ── THE INSPECTOR (the right dock: the board's, the sheet's and the placement's; a sheet not hosted keeps it
+   beside the canvas) ───────────────────────────────────────────────────────────────────────────────────
+   The dock's grammar (docs/regions.md § property rows): the kit's sections (`InspectorSection`) own the inset and the
+   heads; fields are `.cagi-inspector` property rows (tokens.css); actions are the kit's `IconAction`. These rules are
+   only the EDA content inside a section: a column of rows, read-only facts as label | value rows (values in mono,
+   right-aligned), lists that run wall to wall with their text on the inset, and a field with its one action. */
+.eda-root.eda-portal-host .eda-inspector,
+.eda-root.eda-portal-host .eda-sheet-side {
+  padding: 0;
+  border: 0;
+  overflow: visible;
+}
+.eda-root .eda-inspector :is(.cagi-section-body, fieldset, .eda-part-suppliers) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.eda-root .eda-inspector fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.eda-root .eda-inspector-name {
+  padding: 2px 0;
+  font-size: 12px;
+  color: var(--text);
+}
+.eda-root .eda-inspector .stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.eda-root .eda-inspector .stat-row {
+  display: grid;
+  grid-template-columns: var(--rdock-cols, minmax(0, 1fr) minmax(0, 48%));
+  align-items: baseline;
+  gap: 8px;
+  min-height: 24px;
+  padding-block: 3px;
+  font-size: 11.5px;
+}
+.eda-root .eda-inspector .stat-row .k {
+  color: var(--text-soft);
+}
+.eda-root .eda-inspector .stat-row .v {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+/* A list (nets, DRC's findings, a schematic's nets) runs wall to wall: its rows take the inset back as padding. */
+.eda-root .eda-inspector .eda-dock-list {
+  margin-inline: calc(-1 * var(--rdock-inset, 14px));
+  max-height: 280px;
+  overflow-y: auto;
+}
+.eda-root .eda-inspector .eda-dock-list .net-item {
+  padding: 3px var(--rdock-inset, 14px);
+  border-radius: 0;
+  font-size: 11.5px;
+}
+.eda-root .eda-inspector .drc-item {
+  display: block;
+}
+.eda-root .eda-inspector .eda-dock-filter {
+  margin-block: 2px 4px;
+}
+/* A field and the one action that acts on it share the value column: the field takes what the icon leaves. */
+.eda-root .eda-inspector .eda-value-act {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.eda-root .eda-inspector .eda-value-act > :is(input, select) {
+  flex: 1 1 0;
+  width: auto;
+}
+.eda-root .eda-inspector input.eda-numeric {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+/* A group's name and its add (Suppliers, Price breaks), or an offer's name and its remove. */
+.eda-root .eda-inspector .eda-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 24px;
+}
+.eda-root .eda-inspector .eda-group-head > legend {
+  float: none;
+  padding: 0;
+}
+.eda-root .eda-inspector :is(.eda-part-supplier, .eda-part-alternate) {
+  padding-block: 4px;
+  border-top: 1px solid var(--line);
+}
+/* An alternate's approval: the box beside its word, not a field of its own row. */
+.eda-root .eda-inspector .eda-part-alternate-approved {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.eda-root .eda-inspector .eda-part-alternate textarea {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+}
+.eda-root .eda-inspector .eda-part-supplier-price {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 24px;
+  align-items: center;
+  gap: 4px;
+}
+.eda-root .eda-inspector .drc-filter {
+  margin: 2px 0 4px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.eda-root .eda-inspector input[type="range"] {
+  width: 100%;
+}
+.eda-root .eda-inspector .eda-sheet-nets {
+  gap: 2px;
+}
+.eda-root .eda-inspector .eda-sheet-nets li {
+  padding-block: 2px;
+}
+
+/* ── BOARD SETUP ──────────────────────────────────────────────────────────────────────────────────────
+   No cards: the section title, the thickness field and the table's columns share their left edges, and
+   the only lines are the fields' underlines and one rule under the header row. */
+.eda-root .eda-setup {
+  max-width: 920px;
+}
+.eda-root .eda-setup .section-title {
+  margin: 18px 0 8px;
+}
+.eda-root .eda-setup .section-title:first-child {
+  margin-top: 0;
+}
+/* Board Setup is a form in the pane: its fields are the dock's property rows (a label beside its value, tokens.css §
+   property rows), set in as many columns of rows as the pane is wide. */
+.eda-root .eda-setup :is(.eda-setup-board, .eda-setup-fab) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  column-gap: 32px;
+  row-gap: 2px;
+  align-items: center;
+}
+.eda-root .eda-setup-scroll {
+  overflow-x: auto;
+}
+.eda-root table.meta.eda-setup-table {
+  min-width: 620px;
+  font-size: 12px;
+}
+.eda-root table.meta.eda-setup-table th,
+.eda-root table.meta.eda-setup-table td {
+  padding: 3px 12px 3px 0;
+  border-bottom: none;
+  vertical-align: bottom;
+}
+.eda-root table.meta.eda-setup-table thead th {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.eda-root table.meta.eda-setup-table th.num,
+.eda-root table.meta.eda-setup-table td.num {
+  width: 76px;
+}
+.eda-root table.meta.eda-setup-table td.num input {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.eda-root table.meta.eda-setup-table td:last-child,
+.eda-root table.meta.eda-setup-table th:last-child {
+  width: 28px;
+  padding-inline-end: 0;
+}
+/* A row that is not one label and one value (the assembly's sides) takes the same two columns. */
+.eda-root .eda-setup-checkbox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 48%);
+  column-gap: 8px;
+  align-items: center;
+  min-height: 28px;
+}
+.eda-root .eda-setup-checkbox > span:first-child {
+  color: var(--text-soft);
+}
+.eda-root .eda-setup-checkbox > span:last-child {
+  display: flex;
+  gap: 12px;
+}
+.eda-root .eda-setup-prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin: 8px 0 4px;
+}
+/* A price break: its three property rows side by side, then its remove. */
+.eda-root .eda-setup-price {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 220px)) auto;
+  column-gap: 24px;
+  align-items: center;
+}
+.eda-root .eda-setup-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+/* The simulation's samples: one rule under the header, no cell spacing; the first column starts on the sidebar's
+   edge and the numbers line up on their right. */
+.eda-root table.eda-samples {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.eda-root table.eda-samples th {
+  color: var(--text-dim);
+  font-weight: 500;
+  text-align: end;
+  border-bottom: 1px solid var(--border);
+}
+.eda-root table.eda-samples td {
+  text-align: end;
+}
+.eda-root table.eda-samples :is(th, td) {
+  padding: 1px 0 1px 8px;
+}
+.eda-root table.eda-samples :is(th, td):first-child {
+  padding-inline-start: 0;
+}

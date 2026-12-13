@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["CommandagiSensorsModule"]
+  },
+  "android": {
+    "modules": ["com.commandagi.sensors.CommandagiSensorsModule"]
+  }
+}

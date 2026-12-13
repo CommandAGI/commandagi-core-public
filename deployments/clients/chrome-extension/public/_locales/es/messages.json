@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "CommandAGI"
+  },
+  "extDescription": {
+    "message": "Pon este navegador en CommandAGI como máquina propia: los agentes manejan tus pestañas y un robot con cable tiene un puerto estable."
+  },
+  "pageLang": {
+    "message": "es"
+  },
+  "pageDir": {
+    "message": "ltr"
+  },
+  "actionTitle": {
+    "message": "CommandAGI"
+  },
+  "popupLede": {
+    "message": "Este navegador, como una máquina de tu flota."
+  },
+  "popupLinkPlaceholder": {
+    "message": "Pega el enlace de conexión"
+  },
+  "popupPair": {
+    "message": "Vincular este navegador"
+  },
+  "popupPin": {
+    "message": "Fijar esta pestaña"
+  },
+  "popupUnpin": {
+    "message": "Dejar de fijar esta pestaña"
+  },
+  "popupRobot": {
+    "message": "Conectar un robot"
+  },
+  "popupUnpair": {
+    "message": "Desvincular"
+  },
+  "statusRole": {
+    "message": "Función"
+  },
+  "statusRoleDefer": {
+    "message": "Pestañas para la aplicación de escritorio"
+  },
+  "statusRoleRegister": {
+    "message": "Este navegador es una máquina"
+  },
+  "statusRoleChecking": {
+    "message": "Comprobando…"
+  },
+  "statusWhy": {
+    "message": "Motivo"
+  },
+  "statusPaired": {
+    "message": "Vinculado"
+  },
+  "statusPairedYes": {
+    "message": "sí"
+  },
+  "statusPairedNot": {
+    "message": "todavía no — inicia sesión o pega un enlace de conexión"
+  },
+  "statusStatus": {
+    "message": "Estado"
+  },
+  "statusScreen": {
+    "message": "Pantalla"
+  },
+  "statusScreenNone": {
+    "message": "ninguna pestaña controlable (una página chrome:// no se puede depurar)"
+  },
+  "statusUntitled": {
+    "message": "(sin título)"
+  },
+  "statusScreenPinned": {
+    "message": "$1 · fijada"
+  },
+  "statusLastError": {
+    "message": "Último error"
+  },
+  "panelNoAnswer": {
+    "message": "el proceso en segundo plano de la extensión no respondió"
+  },
+  "roleNoDesktop": {
+    "message": "No hay aplicación de escritorio de CommandAGI en este ordenador — este navegador es su propia máquina."
+  },
+  "roleNotRunning": {
+    "message": "La aplicación de escritorio de CommandAGI está instalada pero no se está ejecutando ($1) — este navegador es su propia máquina."
+  },
+  "roleBridgeClosed": {
+    "message": "El puente con la aplicación de escritorio se cerró — este navegador es su propia máquina."
+  },
+  "roleBridgeClosedBecause": {
+    "message": "El puente con la aplicación de escritorio se cerró ($1) — este navegador es su propia máquina."
+  },
+  "roleDefer": {
+    "message": "Conectado a la aplicación de escritorio de CommandAGI — ella gestiona este ordenador y esta extensión le da las pestañas."
+  },
+  "robotTitle": {
+    "message": "CommandAGI — robot"
+  },
+  "robotHeading": {
+    "message": "Robot con cable"
+  },
+  "robotLede": {
+    "message": "Mantén esta ventana abierta mientras el brazo esté activo: un puerto serie necesita una página, y es esta."
+  },
+  "robotNotConnected": {
+    "message": "no conectado"
+  },
+  "robotLinkPlaceholder": {
+    "message": "Pega el enlace de conexión del robot"
+  },
+  "robotStart": {
+    "message": "Conectar el brazo"
+  },
+  "robotStop": {
+    "message": "Detener y desenergizar"
+  },
+  "robotNoWebSerial": {
+    "message": "este navegador no tiene WebSerial (solo Chromium)"
+  },
+  "robotReconnecting": {
+    "message": "reconectando con el brazo al que esta extensión ya tiene acceso…"
+  },
+  "robotPickPort": {
+    "message": "elige el puerto USB del brazo…"
+  },
+  "robotStopped": {
+    "message": "detenido — el brazo está desenergizado"
+  },
+  "optionsTitle": {
+    "message": "CommandAGI — lo que esta extensión puede y no puede hacer"
+  },
+  "optionsHeading": {
+    "message": "Lo que esta extensión puede y no puede hacer"
+  },
+  "optionsLede": {
+    "message": "El inicio de sesión y la vinculación están en la ventana de la barra de herramientas. Esta página existe porque una máquina que hará clic por ti te debe una explicación clara de su alcance, y porque cada permiso que pide debe poder comprobarse con algo que realmente hace."
+  },
+  "optionsReach": {
+    "message": "Alcance"
+  },
+  "optionsTabs": {
+    "message": "Tus pestañas"
+  },
+  "optionsTabsBody": {
+    "message": "Sí, por completo. Los clics y las pulsaciones se entregan mediante el protocolo DevTools, así que las páginas los reciben como entrada real del usuario y no como la entrada sintética que muchos sitios ignoran. Chrome muestra un aviso en cada pestaña controlada; si lo cierras, la máquina deja de llegar a esa pestaña de inmediato."
+  },
+  "optionsScreen": {
+    "message": "Tu pantalla"
+  },
+  "optionsScreenBody": {
+    "message": "Cada pestaña de este navegador, para un agente al que des permiso: puede listarlas, ver cuál estás mirando y observar cualquiera. Nunca el escritorio, nunca otra aplicación, nunca una ventana fuera del navegador."
+  },
+  "optionsRobot": {
+    "message": "Un robot con cable"
+  },
+  "optionsRobotBody": {
+    "message": "Sí, por USB serie, desde la ventana del robot. Eliges el puerto una vez; después el permiso lo conserva la extensión, así que no vuelve a preguntar."
+  },
+  "optionsComputer": {
+    "message": "Tu ordenador"
+  },
+  "optionsComputerNo": {
+    "message": "No."
+  },
+  "optionsComputerBody": {
+    "message": "Ninguna extensión del navegador puede enviar entrada al sistema operativo, y esta no finge lo contrario: no declara sistema de archivos, ni shell, ni entrada de escritorio, así que un agente que planifique con ella ve el límite en lugar de descubrirlo. Si quieres todo tu ordenador en la plataforma, instala la aplicación de escritorio; y si ya la tienes, esta extensión no registra nada y simplemente le entrega las pestañas."
+  },
+  "optionsPermissions": {
+    "message": "Permisos, y qué los usa"
+  },
+  "optionsDebuggerBody": {
+    "message": "Eventos de ratón y teclado de confianza, capturas de las pestañas y lectura de la página como texto. Un solo canal para los tres; por eso la entrada funciona en sitios que rechazan clics por script."
+  },
+  "optionsTabsPermBody": {
+    "message": "Títulos y direcciones de las pestañas, para que la máquina pueda listarlas y tú puedas fijar una."
+  },
+  "optionsNativeBody": {
+    "message": "Detectar la aplicación de escritorio de CommandAGI, para que esta extensión le ceda el control en lugar de añadir una máquina duplicada a tu flota."
+  },
+  "optionsStorageBody": {
+    "message": "Tu vinculación y tu pestaña fijada. Chrome cierra una extensión inactiva en pocos segundos, así que sin esto tendrías que vincular de nuevo cada vez."
+  },
+  "optionsSiteAccess": {
+    "message": "Acceso a sitios"
+  },
+  "optionsSiteNone": {
+    "message": "Solo CommandAGI."
+  },
+  "optionsSiteBody": {
+    "message": "Esta extensión no lee ni cambia datos de ningún sitio y no inyecta scripts en las páginas. Llega a la API de CommandAGI para poner este navegador en tu cuenta, y a 127.0.0.1 y localhost para vincularse con la app de CommandAGI en este equipo."
+  },
+  "pairNothing": {
+    "message": "no se pegó nada"
+  },
+  "pairNoFragment": {
+    "message": "ese enlace no tiene credenciales después de '#'"
+  },
+  "pairNoHost": {
+    "message": "ese enlace no nombra ningún host (#h=<host>&n=<name>&k=<code>)"
+  },
+  "pairBadCode": {
+    "message": "falta el código de ese enlace o está mal formado"
+  },
+  "pairUnreachable": {
+    "message": "ningún host de CommandAGI respondió en $1: empareja con el host de este ordenador"
+  },
+  "pairRefused": {
+    "message": "$1 rechazó el emparejamiento: $2"
+  },
+  "pairNoCredential": {
+    "message": "$1 respondió sin una credencial de dispositivo"
+  },
+  "pairDeferring": {
+    "message": "este navegador da sus pestañas a la app de escritorio de CommandAGI, así que no se empareja como máquina propia"
+  },
+  "hostGreeting": {
+    "message": "Este navegador está disponible en CommandAGI."
+  },
+  "hostSocketError": {
+    "message": "falló la conexión con CommandAGI; reconectando"
+  },
+  "hostUnhandled": {
+    "message": "este navegador no puede hacer '$1'"
+  },
+  "robotNotPaired": {
+    "message": "pega primero el enlace de emparejamiento del brazo"
+  },
+  "robotPairedWith": {
+    "message": "emparejado con $1"
+  },
+  "popupSignIn": {
+    "message": "Iniciar sesión en CommandAGI"
+  },
+  "popupOrLink": {
+    "message": "O vincula con la app de CommandAGI en este equipo:"
+  },
+  "statusSignedIn": {
+    "message": "sesión iniciada en $1"
+  },
+  "signInClosed": {
+    "message": "la ventana de inicio de sesión se cerró antes de que aprobaras"
+  },
+  "signInRefused": {
+    "message": "no aprobaste CommandAGI para Chrome"
+  },
+  "signInFailed": {
+    "message": "el inicio de sesión falló ($1)"
+  },
+  "signInStateMismatch": {
+    "message": "la respuesta del inicio de sesión no era de esta solicitud: inicia sesión de nuevo"
+  },
+  "signInUnreachable": {
+    "message": "CommandAGI no respondió en $1"
+  },
+  "signInEnded": {
+    "message": "se terminó la sesión de este navegador (Apps conectadas): inicia sesión de nuevo"
+  },
+  "signOutFailed": {
+    "message": "sesión cerrada aquí, pero no se pudo terminar la sesión ($1): quita CommandAGI para Chrome en Apps conectadas"
+  },
+  "optionsAccount": {
+    "message": "Cuenta"
+  },
+  "optionsAccountBody": {
+    "message": "Adónde va el inicio de sesión. Déjalo en commandagi.com salvo que trabajes en CommandAGI."
+  },
+  "optionsPlatformProduction": {
+    "message": "commandagi.com"
+  },
+  "optionsPlatformDev": {
+    "message": "dev.commandagi.com"
+  },
+  "optionsPlatformLocal": {
+    "message": "este equipo (localhost)"
+  },
+  "optionsIdentityBody": {
+    "message": "Inicio de sesión: una ventana de Chrome donde inicias sesión en CommandAGI y apruebas este navegador. La extensión guarda solo lo que renueva la conexión de este navegador, nada más de tu cuenta."
+  }
+}

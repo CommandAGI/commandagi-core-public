@@ -1,0 +1,595 @@
+{
+  "drawEditor": {
+    "menu": {
+      "insertLinkedFile": "Sisipkan berkas tertaut…"
+    },
+    "dialog": {
+      "discardTitle": "Buang perubahan yang belum disimpan?",
+      "discardBody": "Perubahan terakhir Anda akan hilang.",
+      "discardConfirm": "Buang"
+    },
+    "badge": {
+      "linked": "Tertaut"
+    },
+    "defaults": {
+      "layerName": "Lapisan {n}",
+      "imageLayerName": "Gambar",
+      "stickyNoteText": "Catatan",
+      "groupName": "Grup"
+    },
+    "toast": {
+      "importNeedsHost": "Impor ini memerlukan host yang dapat membuat berkas untuk disimpan sebagai gambar dalam kode.",
+      "saveAsFailed": "Tidak dapat menyimpan {name}",
+      "couldntOpen": "Tidak dapat membuka {name}",
+      "schematicRefused": "{reason}",
+      "sketchSolveFailed": "Sketsa tidak dapat diselesaikan: {message}",
+      "groupDifferentLayers": "Pilih objek pada lapisan yang sama untuk mengelompokkannya",
+      "pathfinderShapes": "Pathfinder memerlukan dua objek atau lebih",
+      "compoundDifferentLayers": "Select shapes on the same layer to combine them",
+      "eraseCompoundRefused": "The eraser leaves a compound whole when it holds text, an image or a link. Expand it to erase it.",
+      "joinOpenPaths": "Join memerlukan dua jalur terbuka, atau satu",
+      "clipMaskShape": "Objek paling atas memotong objek lain: harus berupa bentuk, bukan teks atau grup"
+    }
+  },
+  "modes": {
+    "tools": {
+      "select": "Seleksi",
+      "pen": "Pena",
+      "rectangle": "Persegi panjang",
+      "ellipse": "Elips",
+      "line": "Segmen garis",
+      "polygon": "Poligon",
+      "text": "Ketik",
+      "eyedropper": "Pipet",
+      "connector": "Konektor",
+      "stickyNote": "Catatan tempel",
+      "wire": "Kabel",
+      "symbol": "Simbol",
+      "junction": "Titik sambung",
+      "netLabel": "Label net",
+      "sketch": "Sketsa berkendala",
+      "sketchLine": "Garis",
+      "sketchRect": "Persegi panjang",
+      "sketchCircle": "Lingkaran",
+      "sketchArc": "Busur",
+      "sketchSpline": "Spline",
+      "sketchPoint": "Titik",
+      "directSelect": "Seleksi langsung",
+      "lasso": "Lasso",
+      "star": "Bintang",
+      "curvature": "Kelengkungan",
+      "pencil": "Pensil",
+      "eraser": "Penghapus",
+      "rotate": "Putar",
+      "hand": "Tangan",
+      "zoom": "Zoom",
+      "addAnchor": "Tambah titik jangkar",
+      "deleteAnchor": "Hapus titik jangkar",
+      "anchorPoint": "Titik jangkar",
+      "paintbrush": "Kuas",
+      "scissors": "Gunting",
+      "artboard": "Artboard",
+      "rotateView": "Putar tampilan"
+    },
+    "groups": {
+      "select": "Seleksi",
+      "shapes": "Bentuk",
+      "draw": "Gambar",
+      "modify": "Ubah",
+      "type": "Teks",
+      "navigate": "Navigasi",
+      "color": "Warna",
+      "schematic": "Skematik"
+    }
+  },
+  "layersPanel": {
+    "blends": {
+      "normal": "Normal",
+      "multiply": "Multiply",
+      "screen": "Screen",
+      "overlay": "Overlay",
+      "darken": "Darken",
+      "lighten": "Lighten",
+      "dodge": "Dodge",
+      "burn": "Burn",
+      "hardLight": "Cahaya keras",
+      "softLight": "Cahaya lembut",
+      "difference": "Selisih",
+      "exclusion": "Eksklusi",
+      "hue": "Rona",
+      "saturation": "Saturasi",
+      "color": "Warna",
+      "luminosity": "Luminositas"
+    }
+  },
+  "pagesPanel": {
+    "addPage": "Tambah halaman",
+    "moveUp": "Pindah ke atas",
+    "moveDown": "Pindah ke bawah",
+    "duplicate": "Duplikat",
+    "delete": "Hapus"
+  },
+  "linkPicker": {
+    "title": "Sisipkan berkas tertaut",
+    "searchPlaceholder": "Cari gambar & ilustrasi",
+    "loading": "Memuat…",
+    "noMatches": "Tidak ada berkas yang cocok.",
+    "empty": "Belum ada gambar atau ilustrasi di Drive Anda.",
+    "shared": "Dibagikan",
+    "close": "Tutup"
+  },
+  "sketch": {
+    "title": "Sketsa",
+    "edit": "Ubah sketsa",
+    "done": "Selesai",
+    "hints": {
+      "line": "Klik untuk menambah titik; klik titik pertama untuk menutup loop. Klik dua kali, Enter atau Esc untuk berhenti.",
+      "rect": "Klik dua sudut yang berseberangan.",
+      "circle": "Klik pusatnya, lalu titik pada lingkaran.",
+      "arc": "Klik pusatnya, titik awal, lalu titik akhir, berlawanan arah jarum jam.",
+      "spline": "Klik titik-titik yang dilalui kurva; klik dua kali atau Enter untuk selesai.",
+      "point": "Klik untuk menempatkan titik.",
+      "select": "Pilih titik dan segmen untuk memberi batasan. Seret titik untuk memindahkannya; sketsa dihitung ulang."
+    },
+    "status": {
+      "loading": "Memuat solver…",
+      "error": "Solver tidak dapat dimuat: {message}",
+      "pending": "Belum diselesaikan",
+      "ok": "Terdefinisi penuh",
+      "under": "{count, plural, one {# derajat kebebasan tersisa} other {# derajat kebebasan tersisa}}",
+      "over": "Terlalu banyak batasan",
+      "inconsistent": "Batasan bertentangan",
+      "conflicting": "Bertentangan: {list}",
+      "redundant": "Berlebih: {list}",
+      "problems": "Perlu diperbaiki: {list}",
+      "selectionFree": "{count, plural, =0 {seleksi terdefinisi penuh} one {seleksi masih bisa bergerak # cara} other {seleksi masih bisa bergerak # cara}}",
+      "constraintRef": "{label} #{n}"
+    },
+    "sections": {
+      "constrain": "Batasi",
+      "constraints": "Batasan",
+      "selection": "Seleksi",
+      "placement": "Penempatan",
+      "style": "Gaya"
+    },
+    "selection": {
+      "count": "{count, plural, one {# dipilih} other {# dipilih}}",
+      "none": "Tidak ada yang dipilih"
+    },
+    "actions": {
+      "construction": "Konstruksi",
+      "fix": "Kunci",
+      "unfix": "Lepas kunci",
+      "delete": "Hapus",
+      "driven": "Mengikuti",
+      "driving": "Menggerakkan",
+      "remove": "Hapus batasan"
+    },
+    "empty": "Belum ada batasan.",
+    "operands": "Perlu: {list}",
+    "operand": {
+      "point": "Titik",
+      "line": "Garis",
+      "circleLike": "Lingkaran atau busur",
+      "curve": "Kurva"
+    },
+    "constraints": {
+      "coincident": "Berimpit",
+      "horizontal": "Horizontal",
+      "vertical": "Vertikal",
+      "parallel": "Sejajar",
+      "perpendicular": "Tegak lurus",
+      "tangent": "Singgung",
+      "equal": "Sama",
+      "pointOnLine": "Titik pada garis",
+      "midpoint": "Titik tengah",
+      "pointOnCircle": "Titik pada lingkaran",
+      "symmetric": "Simetris",
+      "distance": "Jarak",
+      "horizontalDistance": "Jarak horizontal",
+      "verticalDistance": "Jarak vertikal",
+      "angle": "Sudut",
+      "radius": "Jari-jari"
+    },
+    "units": {
+      "mm": "mm",
+      "cm": "cm",
+      "in": "in",
+      "pt": "pt",
+      "px": "px"
+    },
+    "fields": {
+      "x": "Titik asal X",
+      "y": "Titik asal Y",
+      "unit": "Satuan",
+      "drawingScale": "Skala",
+      "strokeColor": "Garis",
+      "strokeWidth": "Lebar",
+      "fill": "Isi",
+      "noFill": "Tanpa isi",
+      "annotations": "Tampilkan batasan"
+    },
+    "valueAria": "Nilai {label}"
+  },
+  "actions": {
+    "offsetPath": "Offset jalur",
+    "simplify": "Sederhanakan",
+    "duplicate": "Duplikat",
+    "fill": "Isi",
+    "lock": "Kunci",
+    "unlock": "Buka kunci",
+    "group": "Grupkan",
+    "ungroup": "Lepas grup",
+    "arrange": "Atur urutan",
+    "toFront": "Bawa ke depan",
+    "forward": "Maju satu",
+    "backward": "Mundur satu",
+    "toBack": "Kirim ke belakang",
+    "align": "Rata",
+    "delete": "Hapus",
+    "convertToPath": "Ubah menjadi jalur",
+    "patternFill": "Isi pola…",
+    "embedImage": "Benamkan gambar",
+    "linkImage": "Tautkan ke berkas",
+    "makeClip": "Buat masker potong",
+    "releaseClip": "Lepas masker potong",
+    "join": "Gabung",
+    "average": "Rata-rata",
+    "averageHorizontal": "Ratakan secara horizontal",
+    "averageVertical": "Ratakan secara vertikal",
+    "toCorner": "Ubah menjadi sudut",
+    "toSmooth": "Ubah menjadi mulus",
+    "cutAtAnchor": "Potong jalur di titik jangkar",
+    "deleteAnchor": "Hapus titik jangkar"
+  },
+  "properties": {
+    "label": "Properti",
+    "document": "Dokumen",
+    "objects": "{count, plural, one {# objek} other {# objek}}",
+    "pattern": "Pola",
+    "none": "Tidak ada",
+    "addPaint": "Tambah {name}",
+    "removePaint": "Tidak ada {name}",
+    "sections": {
+      "artboard": "Artboard",
+      "quickActions": "Tindakan cepat",
+      "transform": "Transformasi",
+      "appearance": "Tampilan",
+      "character": "Karakter",
+      "connector": "Konektor",
+      "align": "Rata",
+      "pathfinder": "Pathfinder",
+      "paragraph": "Paragraf",
+      "link": "Gambar tertaut"
+    },
+    "fields": {
+      "size": "Ukuran",
+      "w": "L",
+      "h": "T",
+      "background": "Latar",
+      "position": "Posisi",
+      "rotate": "Putar",
+      "cornerRadius": "Radius sudut",
+      "fill": "Isi",
+      "stroke": "Garis",
+      "weight": "Tebal",
+      "opacity": "Opasitas",
+      "font": "Font",
+      "fontSize": "Ukuran",
+      "routing": "Rute",
+      "startCap": "Awal",
+      "endCap": "Akhir",
+      "blend": "Campuran",
+      "leading": "Spasi baris",
+      "tracking": "Jarak huruf",
+      "kerning": "Kerning",
+      "auto": "Otomatis",
+      "align": "Rata",
+      "indents": "Indentasi",
+      "spacing": "Spasi",
+      "indentLeft": "Indentasi kiri",
+      "indentRight": "Indentasi kanan",
+      "indentFirst": "Indentasi baris pertama",
+      "spaceBefore": "Spasi sebelum paragraf",
+      "spaceAfter": "Spasi sesudah paragraf",
+      "file": "Berkas"
+    },
+    "kinds": {
+      "rect": "Persegi panjang",
+      "ellipse": "Elips",
+      "polygon": "Poligon",
+      "path": "Jalur",
+      "text": "Teks",
+      "group": "Grup",
+      "image": "Gambar",
+      "connector": "Konektor",
+      "instance": "Gambar tertaut",
+      "raster": "Piksel",
+      "compound": "Bentuk gabungan",
+      "object": "Objek",
+      "layer": "Lapisan",
+      "clipGroup": "Grup masker",
+      "clippingPath": "Jalur masker"
+    },
+    "align": {
+      "left": "Rata kiri",
+      "center": "Rata tengah",
+      "right": "Rata kanan"
+    },
+    "routing": {
+      "straight": "Lurus",
+      "orthogonal": "Siku-siku",
+      "curved": "Melengkung"
+    },
+    "cap": {
+      "none": "Tidak ada",
+      "arrow": "Panah",
+      "dot": "Titik"
+    },
+    "alignEdge": {
+      "left": "Ratakan tepi kiri",
+      "centerH": "Ratakan pusat horizontal",
+      "right": "Ratakan tepi kanan",
+      "top": "Ratakan tepi atas",
+      "middleV": "Ratakan pusat vertikal",
+      "bottom": "Ratakan tepi bawah"
+    },
+    "distributeH": "Distribusikan secara horizontal",
+    "distributeV": "Distribusikan secara vertikal",
+    "alignTo": "Ratakan ke…",
+    "pathfinder": {
+      "unite": "Gabung",
+      "minusFront": "Kurangi depan",
+      "intersect": "Irisan",
+      "exclude": "Eksklusi",
+      "expand": "Expand"
+    },
+    "kerning": {
+      "auto": "Otomatis",
+      "none": "Tidak ada"
+    },
+    "link": {
+      "missing": "Berkas ini tidak dapat dibaca sebagai gambar. Tautan tidak menampilkan apa pun sampai bisa dibaca.",
+      "readAgain": "Baca berkas lagi"
+    }
+  },
+  "layers": {
+    "label": "Lapisan",
+    "layerFallback": "Lapisan",
+    "newLayer": "Lapisan baru",
+    "delete": "Hapus seleksi",
+    "search": "Cari lapisan",
+    "count": "{count, plural, one {# lapisan} other {# lapisan}}"
+  },
+  "options": {
+    "weight": "Tebal",
+    "name": "Nama",
+    "newArtboard": "Artboard baru",
+    "deleteArtboard": "Hapus artboard"
+  },
+  "commands": {
+    "groups": {
+      "object": "Objek",
+      "view": "Tampilan",
+      "file": "Berkas"
+    },
+    "selectAll": "Pilih semua",
+    "swapFillStroke": "Tukar isi dan garis",
+    "defaultFillStroke": "Isi dan garis default",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "fitArtboard": "Sesuaikan artboard ke jendela",
+    "actualSize": "Ukuran asli",
+    "resetRotation": "Atur ulang rotasi tampilan",
+    "snapToGrid": "Tempel ke kisi"
+  },
+  "hints": {
+    "tools": {
+      "select": "**Klik** objek untuk memilihnya | **Shift+Klik** untuk menambah | **Seret** untuk memindahkan | **Alt+Seret** untuk menyalin",
+      "direct": "**Klik** bentuk untuk menampilkan titik jangkarnya | **Seret** pada kanvas kosong untuk memilih titik jangkar",
+      "directOnPath": "**Seret** titik jangkar atau pegangan untuk memindahkannya | **Shift+Klik** untuk menambah titik jangkar | **Seret** pada kanvas kosong untuk memilih titik jangkar",
+      "lasso": "**Seret** di sekitar objek untuk memilihnya | **Shift+Seret** untuk menambah",
+      "rect": "**Seret** untuk menggambar | **Shift+Seret** untuk persegi | **Alt+Seret** dari pusat",
+      "ellipse": "**Seret** untuk menggambar | **Shift+Seret** untuk lingkaran | **Alt+Seret** dari pusat",
+      "polygon": "**Seret** dari pusat untuk menggambar",
+      "star": "**Seret** dari pusat untuk menggambar",
+      "line": "**Seret** untuk menggambar | **Shift+Seret** dalam langkah 45°",
+      "connector": "**Klik** dua objek untuk menghubungkannya",
+      "pen": "**Klik** untuk menambah sudut | **Seret** untuk menambah titik mulus",
+      "penDrawing": "**Klik** titik pertama untuk menutup | **Enter** untuk selesai | **Seret** untuk titik mulus",
+      "curvature": "**Klik** untuk menambah titik yang dilalui jalur",
+      "curvatureDrawing": "**Klik** titik pertama untuk menutup | **Enter** untuk selesai",
+      "pencil": "**Seret** untuk menggambar jalur bebas",
+      "eraser": "**Seret** di atas bentuk berisi untuk menghapus | **[ ]** untuk mengubah ukuran",
+      "sketch": "**Klik** untuk menempatkan titik | **Enter** untuk selesai | **Esc** untuk membatalkan",
+      "rotate": "**Seret** untuk memutar seleksi | **Shift+Seret** dalam langkah 15°",
+      "text": "**Klik** untuk mengetik | **Klik** teks untuk mengubahnya",
+      "sticky": "**Klik** untuk menempatkan catatan",
+      "hand": "**Seret** untuk menggulir | **Spasi** menggulir dengan alat apa pun",
+      "zoom": "**Klik** untuk memperbesar | **Alt+Klik** untuk memperkecil | **Ctrl+Roda** memperbesar dengan alat apa pun",
+      "eyedropper": "**Klik** warna untuk mengambilnya sebagai isi atau garis aktif",
+      "wire": "**Seret** di antara dua pin untuk menghubungkannya",
+      "symbol": "**Klik** untuk menempatkan simbol",
+      "junction": "**Klik** pada kabel untuk menempatkan titik sambung",
+      "netlabel": "**Klik** kabel untuk memberi nama net-nya",
+      "addAnchor": "**Klik** segmen jalur untuk menambah titik jangkar",
+      "deleteAnchor": "**Klik** titik jangkar untuk menghapusnya",
+      "anchorPoint": "**Klik** titik jangkar untuk menjadikannya sudut atau mulus | **Seret** sudut untuk menarik pegangan | **Seret** pegangan untuk memindahkannya sendiri",
+      "scissors": "**Klik** titik jangkar atau segmen untuk memotong jalur di sana",
+      "paintbrush": "**Seret** untuk mengecat goresan | **[ ]** untuk mengubah ukuran",
+      "artboard": "**Seret** tepi kanan atau bawah untuk mengubah ukuran artboard | **Shift+Seret** sudut untuk menjaga proporsinya",
+      "rotateView": "**Seret** untuk memutar tampilan | **Shift+Seret** dalam langkah 15° | **Esc** untuk mengatur ulang",
+      "lassoAnchors": "**Seret** di sekitar titik jangkar untuk memilihnya | **Shift+Seret** untuk menambah"
+    }
+  },
+  "status": {
+    "artboard": "Artboard",
+    "viewRotation": "Rotasi tampilan",
+    "artboardN": "Artboard {n}"
+  },
+  "panels": {
+    "properties": "Properti",
+    "layers": "Lapisan",
+    "artboards": "Artboard",
+    "library": "Pustaka",
+    "libraryUnavailable": "Pustaka tidak tersedia di sini."
+  },
+  "operations": {
+    "offsetPath": {
+      "label": "Offset jalur",
+      "description": "Jalur baru dengan jarak tertentu dari garis tepi bentuk (ke dalam bentuk jika negatif), ditempatkan di belakang bentuk beserta isinya.",
+      "params": {
+        "node": "Bentuk",
+        "distance": "Jarak",
+        "join": "Sudut"
+      },
+      "values": {
+        "join": {
+          "round": "Bulat",
+          "miter": "Miter"
+        }
+      }
+    },
+    "simplify": {
+      "label": "Sederhanakan",
+      "description": "Jalur dengan lebih sedikit titik jangkar pada garis tepi yang hampir sama; sudut tajam tetap menjadi sudut.",
+      "params": {
+        "node": "Jalur",
+        "tolerance": "Toleransi"
+      }
+    },
+    "distribute": {
+      "label": "Distribusikan",
+      "description": "Atur tiga objek atau lebih sepanjang satu sumbu: jarak sama antara yang pertama dan yang terakhir, atau jarak tertentu dari yang pertama.",
+      "params": {
+        "nodes": "Objek",
+        "axis": "Sumbu",
+        "gap": "Jarak"
+      },
+      "values": {
+        "axis": {
+          "horizontal": "Horizontal",
+          "vertical": "Vertikal"
+        }
+      }
+    },
+    "align": {
+      "label": "Rata",
+      "description": "Ratakan objek ke satu tepi atau garis tengah dari kotak di sekelilingnya, atau dari artboard. Satu objek saja diratakan ke artboard-nya.",
+      "params": {
+        "nodes": "Objek",
+        "edge": "Tepi",
+        "to": "Ratakan ke"
+      },
+      "values": {
+        "edge": {
+          "left": "Tepi kiri",
+          "centerH": "Pusat horizontal",
+          "right": "Tepi kanan",
+          "top": "Tepi atas",
+          "middleV": "Pusat vertikal",
+          "bottom": "Tepi bawah"
+        },
+        "to": {
+          "selection": "Seleksi",
+          "artboard": "Artboard"
+        }
+      }
+    },
+    "insertDrawing": {
+      "label": "Sisipkan gambar",
+      "description": "Artboard pertama dari gambar lain, ditempatkan pada artboard yang tampil di lapisan baru yang dinamai sesuai berkas. Salinan berisi bentuk-bentuk gambar (setiap lapisannya menjadi grup); tautan menyebut berkasnya dan menampilkannya sesuai isi berkas setiap kali gambar ini dibuka.",
+      "params": {
+        "drawing": "Gambar",
+        "mode": "Sisipkan sebagai"
+      },
+      "values": {
+        "mode": {
+          "copy": "Salin",
+          "link": "Tautkan"
+        }
+      }
+    },
+    "export": {
+      "label": "Ekspor",
+      "description": "Artboard gambar sebagai file PNG, WebP, SVG, atau PDF, ditulis di samping gambar: satu artboard, atau masing-masing (satu file per artboard; halaman sebuah PDF). Gambar tidak diubah.",
+      "params": {
+        "format": "Format",
+        "artboards": "Artboard",
+        "page": "Artboard",
+        "scale": "Skala"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "webp": "WebP",
+          "svg": "SVG",
+          "pdf": "PDF"
+        },
+        "artboards": {
+          "current": "Yang ini",
+          "all": "Semua"
+        }
+      }
+    }
+  },
+  "tools": {
+    "polygon": {
+      "label": "Poligon",
+      "options": {
+        "sides": "Sisi"
+      }
+    },
+    "star": {
+      "label": "Bintang",
+      "options": {
+        "points": "Titik",
+        "innerRadius": "Jari-jari dalam"
+      }
+    },
+    "paintbrush": {
+      "label": "Kuas",
+      "options": {
+        "brush": "Kuas",
+        "size": "Ukuran"
+      },
+      "values": {
+        "brush": {
+          "calligraphic45": "Kaligrafi 45°",
+          "calligraphicRound": "Kaligrafi bulat",
+          "taper": "Meruncing",
+          "taperEnd": "Ujung meruncing",
+          "ribbon": "Pita"
+        }
+      }
+    },
+    "eraser": {
+      "label": "Penghapus",
+      "options": {
+        "size": "Ukuran"
+      }
+    },
+    "sketch": {
+      "label": "Sketsa",
+      "options": {
+        "shape": "Gambar"
+      },
+      "values": {
+        "shape": {
+          "line": "Garis",
+          "rect": "Persegi panjang",
+          "circle": "Lingkaran",
+          "arc": "Busur",
+          "spline": "Spline",
+          "point": "Titik"
+        }
+      }
+    },
+    "netlabel": {
+      "label": "Label net",
+      "options": {
+        "name": "Net"
+      }
+    }
+  }
+}

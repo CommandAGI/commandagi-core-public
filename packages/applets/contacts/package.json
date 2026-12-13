@@ -1,0 +1,19 @@
+{
+  "name": "@commandagi/app-contacts",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The contacts app: its declaration plus the agent tools it offers (src/tools.ts). A navigation surface — its UI is the route at deployments/platform/cloudflare/web-app-worker/src/routes/app/, per docs/operations/REPO_LAYOUT.md; the worker holds the address-book I/O.",
+  "exports": {
+    "./app": "./src/app.ts",
+    ".": "./src/index.ts",
+    "./tools": "./src/tools.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

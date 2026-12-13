@@ -1,0 +1,36 @@
+[
+  {
+    "id": "113487264123456789", "created_at": "2026-11-14T09:20:00.000Z", "in_reply_to_id": null, "in_reply_to_account_id": null,
+    "sensitive": false, "spoiler_text": "", "visibility": "public", "language": "en",
+    "uri": "https://mastodon.social/users/alex/statuses/113487264123456789", "url": "https://mastodon.social/@alex/113487264123456789",
+    "replies_count": 0, "reblogs_count": 1, "favourites_count": 4,
+    "content": "<p>Packing for Basel &amp; the <a href=\"https://mastodon.social/tags/rhine\" class=\"mention hashtag\" rel=\"tag\">#<span>rhine</span></a>.</p>",
+    "reblog": null, "account": { "id": "109302113471234567", "username": "alex", "acct": "alex", "display_name": "Alex Example", "url": "https://mastodon.social/@alex" },
+    "media_attachments": [], "mentions": [], "tags": [{ "name": "rhine", "url": "https://mastodon.social/tags/rhine" }], "emojis": [], "card": null, "poll": null
+  },
+  {
+    "id": "113487299876543210", "created_at": "2026-11-14T10:02:00.000Z", "in_reply_to_id": "113487290000000001", "in_reply_to_account_id": "108200000000000042",
+    "sensitive": false, "spoiler_text": "", "visibility": "public", "language": "en",
+    "uri": "https://mastodon.social/users/alex/statuses/113487299876543210", "url": "https://mastodon.social/@alex/113487299876543210",
+    "replies_count": 0, "reblogs_count": 0, "favourites_count": 1,
+    "content": "<p><span class=\"h-card\"><a href=\"https://fosstodon.org/@sam\" class=\"u-url mention\">@<span>sam</span></a></span> see you at the station</p>",
+    "reblog": null, "account": { "id": "109302113471234567", "username": "alex", "acct": "alex" },
+    "media_attachments": [], "mentions": [{ "id": "108200000000000042", "username": "sam", "url": "https://fosstodon.org/@sam", "acct": "Sam@fosstodon.org" }], "tags": [], "emojis": []
+  },
+  {
+    "id": "113487310000000777", "created_at": "2026-11-14T10:30:00.000Z", "in_reply_to_id": null, "in_reply_to_account_id": null,
+    "sensitive": false, "spoiler_text": "", "visibility": "public", "language": null,
+    "uri": "https://mastodon.social/users/alex/statuses/113487310000000777/activity", "url": null,
+    "replies_count": 0, "reblogs_count": 0, "favourites_count": 0, "content": "",
+    "reblog": {
+      "id": "113487000000000555", "created_at": "2026-11-14T08:00:00.000Z", "in_reply_to_id": null, "visibility": "public",
+      "uri": "https://fosstodon.org/users/sam/statuses/113487000000000555", "url": "https://fosstodon.org/@sam/113487000000000555",
+      "replies_count": 2, "reblogs_count": 9, "favourites_count": 30,
+      "content": "", "account": { "id": "108200000000000042", "username": "sam", "acct": "Sam@fosstodon.org" },
+      "media_attachments": [{ "id": "113486999000000001", "type": "image", "url": "https://files.fosstodon.org/media_attachments/files/113/486/999/original/a.jpg", "description": "The Rhine at dawn" }],
+      "mentions": [], "tags": [], "emojis": []
+    },
+    "account": { "id": "109302113471234567", "username": "alex", "acct": "alex" },
+    "media_attachments": [], "mentions": [], "tags": [], "emojis": []
+  }
+]

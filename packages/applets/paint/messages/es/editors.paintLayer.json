@@ -1,0 +1,116 @@
+{
+  "hints": {
+    "pointText": "para una línea de texto",
+    "boxText": "para un cuadro de texto",
+    "commit": "para confirmar",
+    "maskPaint": "para pintar la máscara: el negro oculta, el blanco muestra"
+  },
+  "keys": {
+    "escape": "Esc",
+    "modEnter": "Ctrl+Intro"
+  },
+  "placeholder": "Lorem Ipsum",
+  "typeLayer": "Texto",
+  "character": "Carácter",
+  "font": "Fuente",
+  "style": "Estilo",
+  "weight": {
+    "400": "Normal",
+    "700": "Negrita"
+  },
+  "size": "Tamaño",
+  "color": "Color",
+  "align": "Alinear",
+  "alignLeft": "Izquierda",
+  "alignCenter": "Centro",
+  "alignRight": "Derecha",
+  "box": "Cuadro",
+  "commitType": "Confirmar el texto",
+  "layerStyle": "Estilo de capa",
+  "addStyle": "Añadir un estilo de capa",
+  "styles": {
+    "dropShadow": "Sombra paralela",
+    "innerShadow": "Sombra interior",
+    "outerGlow": "Resplandor exterior",
+    "stroke": "Trazo",
+    "colorOverlay": "Superposición de color",
+    "gradientOverlay": "Superposición de degradado",
+    "innerGlow": "Resplandor interior",
+    "bevelEmboss": "Bisel y relieve",
+    "satin": "Satén",
+    "patternOverlay": "Superposición de motivo"
+  },
+  "removeStyle": "Quitar {name}",
+  "opacity": "Opacidad",
+  "angle": "Ángulo",
+  "distance": "Distancia",
+  "spread": "Extensión",
+  "choke": "Contracción",
+  "styleSize": "Tamaño",
+  "position": "Posición",
+  "positions": {
+    "outside": "Fuera",
+    "inside": "Dentro",
+    "center": "Centro"
+  },
+  "from": "Desde",
+  "to": "Hasta",
+  "blend": "Modo",
+  "gradientAlign": "Alineación",
+  "alignCanvas": "Lienzo",
+  "alignWithLayer": "Capa",
+  "mask": "Máscara de capa",
+  "maskTitle": "{layer}, máscara de capa",
+  "addMask": "Añadir una máscara de capa",
+  "invertMask": "Invertir",
+  "disableMask": "Desactivar",
+  "enableMask": "Activar",
+  "applyMask": "Aplicar",
+  "deleteMask": "Eliminar la máscara",
+  "applyFailed": "No se pudo aplicar la máscara: {message}",
+  "channels": "Canales",
+  "channel": {
+    "rgb": "RGB",
+    "r": "Rojo",
+    "g": "Verde",
+    "b": "Azul",
+    "a": "Alfa"
+  },
+  "showChannel": "Mostrar {name}",
+  "hideChannel": "Ocultar {name}",
+  "tracking": "Interletraje",
+  "leading": "Interlínea",
+  "pattern": "Motivo",
+  "patterns": {
+    "checks": "Cuadros",
+    "stripes": "Rayas",
+    "dots": "Puntos",
+    "grid": "Rejilla"
+  },
+  "source": "Origen",
+  "sources": {
+    "edge": "Borde",
+    "center": "Centro"
+  },
+  "bevelStyle": "Estilo",
+  "bevelStyles": {
+    "inner": "Bisel interior",
+    "outer": "Bisel exterior",
+    "emboss": "Relieve"
+  },
+  "depth": "Profundidad",
+  "direction": "Dirección",
+  "directions": {
+    "up": "Arriba",
+    "down": "Abajo"
+  },
+  "soften": "Suavizar",
+  "altitude": "Altitud",
+  "highlight": "Luz",
+  "shadow": "Sombra",
+  "invert": "Invertir",
+  "on": "Sí",
+  "off": "No",
+  "highlightBlend": "Modo de fusión de la luz",
+  "shadowBlend": "Modo de fusión de la sombra"
+}

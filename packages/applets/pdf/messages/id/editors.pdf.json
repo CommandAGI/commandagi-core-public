@@ -1,0 +1,1027 @@
+{
+  "pdfApp": {
+    "kind": "PDF",
+    "opening": "Membuka…",
+    "building": "Membangun PDF…",
+    "password": {
+      "title": "PDF ini dilindungi",
+      "prompt": "Masukkan kata sandinya untuk membukanya.",
+      "label": "Kata sandi",
+      "open": "Buka",
+      "wrong": "Kata sandi tidak benar."
+    },
+    "failed": "PDF tidak dapat dibuka: {reason}",
+    "empty": "PDF dalam kode ini belum memiliki halaman.",
+    "emptyTeach": "Tambahkan halaman PDF di folder ini, atau halaman kosong. Setiap halaman yang Anda tambahkan menjadi <page> dalam kode.",
+    "notWritten": "Perubahan terakhir belum disimpan: {reason}",
+    "pages": "{count, plural, one {# halaman} other {# halaman}}",
+    "cancel": "Batal",
+    "done": "Selesai",
+    "apply": "Terapkan",
+    "findTools": "Cari alat dan perintah",
+    "tasks": {
+      "label": "Tugas",
+      "all": "Semua alat",
+      "read": "Baca",
+      "edit": "Edit",
+      "convert": "Konversi",
+      "sign": "Tanda tangan"
+    },
+    "hub": {
+      "title": "Semua alat",
+      "fillsign": "Isi & tanda tangan",
+      "edit": "Edit PDF",
+      "combine": "Gabungkan berkas",
+      "organize": "Atur halaman",
+      "comment": "Tambahkan komentar",
+      "redact": "Sensor PDF",
+      "prepare": "Siapkan formulir",
+      "stamp": "Tambahkan cap",
+      "certificate": "Gunakan sertifikat",
+      "compare": "Bandingkan berkas",
+      "hidden": "Hapus informasi tersembunyi",
+      "watermark": "Tambahkan tanda air",
+      "transitions": "Transisi halaman"
+    },
+    "hubKeys": {
+      "export": "simpan sebagai gambar png jpeg teks cetak",
+      "fillsign": "isi formulir tanda tangan paraf",
+      "edit": "teks gambar tambah ganti pindah font header footer",
+      "create": "baru kosong gambar",
+      "combine": "gabung satukan berkas",
+      "organize": "halaman urutkan putar hapus sisipkan ekstrak",
+      "comment": "anotasi catatan sorot markup tinjau",
+      "ocr": "kenali teks pindai",
+      "protect": "kata sandi enkripsi izin",
+      "redact": "hapus hitamkan sembunyikan",
+      "compress": "optimalkan kecilkan ukuran",
+      "prepare": "kolom formulir buat",
+      "stamp": "disetujui konsep rahasia",
+      "certificate": "tanda tangan digital id sertifikasi",
+      "compare": "beda perubahan perbedaan",
+      "split": "pisahkan halaman berkas",
+      "headerFooter": "nomor halaman tanggal kepala",
+      "bates": "penomoran hukum awalan lampiran",
+      "hidden": "bersihkan metadata lampiran skrip javascript bookmark lapisan data pribadi",
+      "deleteLayer": "lapisan konten opsional hapus",
+      "mergeLayer": "lapisan konten opsional gabung",
+      "watermark": "tanda air latar belakang stempel draf rahasia di belakang",
+      "transitions": "presentasi slide efek animasi transisi"
+    },
+    "groups": {
+      "tools": "Alat",
+      "view": "Tampilan",
+      "navigate": "Navigasi",
+      "pages": "Halaman",
+      "comments": "Komentar",
+      "panels": "Panel",
+      "edit": "Edit",
+      "pointer": "Penunjuk"
+    },
+    "tools": {
+      "select": "Pilih",
+      "hand": "Tangan",
+      "sign": "Tanda tangan",
+      "certbox": "Letakkan tanda tangan"
+    },
+    "hint": {
+      "select": "di atas teks untuk memilihnya",
+      "hand": "untuk memindahkan halaman",
+      "note": "untuk meletakkan catatan",
+      "textbox": "untuk meletakkan kotak teks",
+      "highlight": "di atas teks untuk menyorotnya",
+      "underline": "di atas teks untuk menggarisbawahinya",
+      "strikeout": "di atas teks untuk mencoretnya",
+      "squiggly": "di atas teks untuk menandainya",
+      "draw": "untuk menggambar goresan",
+      "rectangle": "untuk menggambar persegi panjang",
+      "ellipse": "untuk menggambar elips",
+      "line": "untuk menggambar garis",
+      "arrow": "untuk menggambar panah",
+      "sign": "untuk meletakkan tanda tangan Anda",
+      "stamp": "untuk meletakkan cap",
+      "redact": "di atas area untuk menandainya untuk disensor",
+      "field": "untuk menambahkan kolom formulir",
+      "certbox": "untuk meletakkan tanda tangan",
+      "selectText": "di atas teks untuk memilihnya",
+      "find": "untuk mencari",
+      "commands": "untuk mencari alat dan perintah",
+      "moveComment": "untuk memindahkan komentar",
+      "deleteComment": "untuk menghapusnya",
+      "organizeClick": "sebuah halaman untuk memilihnya",
+      "organizeDrag": "halaman untuk memindahkannya",
+      "organizeShift": "untuk memilih rentang",
+      "redactDrag": "di atas area untuk menandainya",
+      "redactText": "untuk menandai teks",
+      "prepareDrag": "untuk menggambar kolom",
+      "prepareClick": "untuk meletakkannya pada ukuran biasa",
+      "stampClick": "untuk meletakkan cap",
+      "stampDrag": "untuk mengatur ukurannya",
+      "certDrag": "untuk menggambar tempat tanda tangan muncul",
+      "editClick": "untuk mengedit teks atau memilih gambar",
+      "editDrag": "untuk memindahkannya",
+      "prepareMove": "sebuah kolom untuk memindahkannya, sudutnya untuk mengubah ukuran"
+    },
+    "keys": {
+      "click": "Klik",
+      "drag": "Seret",
+      "shiftClick": "Shift+Klik",
+      "selectText": "Pilih teks"
+    },
+    "cmd": {
+      "find": "Cari di dokumen",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "actualSize": "Ukuran asli",
+      "fitPage": "Sesuaikan halaman",
+      "fitWidth": "Sesuaikan lebar",
+      "single": "Satu halaman",
+      "two": "Dua halaman",
+      "scroll": "Gulir berkelanjutan",
+      "rotateViewCw": "Putar tampilan searah jarum jam",
+      "rotateViewCcw": "Putar tampilan berlawanan arah jarum jam",
+      "darkPages": "Halaman gelap",
+      "lightPages": "Halaman terang",
+      "print": "Cetak",
+      "nextPage": "Halaman berikutnya",
+      "previousPage": "Halaman sebelumnya",
+      "firstPage": "Halaman pertama",
+      "lastPage": "Halaman terakhir",
+      "goToPage": "Ke halaman",
+      "rotatePageCw": "Putar halaman searah jarum jam",
+      "rotatePageCcw": "Putar halaman berlawanan arah jarum jam",
+      "deletePage": "Hapus halaman",
+      "insertBlank": "Sisipkan halaman kosong setelah",
+      "highlightSelection": "Sorot teks yang dipilih",
+      "underlineSelection": "Garisbawahi teks yang dipilih",
+      "strikeSelection": "Coret teks yang dipilih",
+      "deleteComment": "Hapus komentar",
+      "undo": "Urungkan",
+      "redo": "Ulangi",
+      "show_comments": "Tampilkan komentar",
+      "show_bookmarks": "Tampilkan bookmark",
+      "show_pages": "Tampilkan miniatur halaman",
+      "show_fields": "Tampilkan kolom formulir",
+      "show_layers": "Tampilkan lapisan",
+      "show_attachments": "Tampilkan lampiran",
+      "show_properties": "Tampilkan properti dokumen",
+      "nextMarkTool": "Alat penanda teks berikutnya",
+      "removeHeaderFooter": "Hapus kepala & kaki",
+      "removeBates": "Hapus nomor Bates",
+      "removeWatermark": "Hapus tanda air"
+    },
+    "panels": {
+      "comments": "Komentar",
+      "bookmarks": "Bookmark",
+      "pages": "Halaman",
+      "fields": "Kolom formulir",
+      "layers": "Lapisan",
+      "attachments": "Lampiran",
+      "properties": "Properti"
+    },
+    "status": {
+      "page": "Halaman",
+      "view": "Tampilan halaman"
+    },
+    "find": {
+      "label": "Cari di dokumen",
+      "placeholder": "Cari",
+      "count": "{at} dari {count}",
+      "none": "Tidak ada yang cocok",
+      "matchCase": "Cocokkan huruf besar/kecil",
+      "wholeWord": "Kata utuh",
+      "previous": "Kecocokan sebelumnya",
+      "next": "Kecocokan berikutnya",
+      "close": "Tutup pencarian"
+    },
+    "banner": {
+      "fields": "{count, plural, one {Dokumen ini berisi # kolom formulir interaktif.} other {Dokumen ini berisi # kolom formulir interaktif.}}",
+      "highlightFields": "Sorot kolom",
+      "hideFields": "Sembunyikan sorotan kolom",
+      "signed": "Ditandatangani oleh {names}.",
+      "signatureValid": "Setiap tanda tangan valid, dan dokumen tidak berubah sejak ditandatangani.",
+      "signatureUntrusted": "Tanda tangan utuh: dokumen tidak berubah sejak ditandatangani. Identitas penandatangan bukan identitas tepercaya.",
+      "signatureChanged": "Tanda tangan utuh. Dokumen diubah setelah ditandatangani.",
+      "signatureBroken": "Ada tanda tangan yang rusak: isi yang ditandatangani telah berubah.",
+      "signatureUnknown": "Tanda tangan tidak dapat diperiksa.",
+      "protected": "Dokumen ini dilindungi. Beberapa alat tidak tersedia.",
+      "protectedOwner": "Dokumen ini dilindungi dengan kata sandi. Anda membukanya dengan kata sandi izinnya.",
+      "permissions": "Izin"
+    },
+    "sig": {
+      "verify": "Verifikasi",
+      "details": "Rincian",
+      "empty": "Kolom tanda tangan kosong {field}",
+      "intact": "Valid. Dokumen tidak berubah sejak ditandatangani.",
+      "intactChanged": "Valid untuk isi yang ditandatangani. Dokumen diubah setelahnya.",
+      "broken": "Rusak: isi yang ditandatangani telah berubah.",
+      "unsupported": "Tidak diperiksa: {why}",
+      "selfSigned": "Ditandatangani sendiri.",
+      "issuedBy": "Diterbitkan oleh {issuer}.",
+      "notTrusted": "Bukan identitas tepercaya.",
+      "timestamped": "Diberi cap waktu {time} oleh {authority}.",
+      "timestampBroken": "Cap waktu tidak cocok: {why}",
+      "addValidation": "Tambahkan data validasi",
+      "validationHint": "Simpan sertifikat, daftar pencabutan, dan jawaban OCSP di dalam berkas, agar tanda tangan dapat diperiksa nanti tanpa jaringan.",
+      "validationAdded": "Ditambahkan {certs} sertifikat, {crls} daftar pencabutan, dan {ocsps} jawaban OCSP.",
+      "validationFailed": "{count, plural, one {# alamat} other {# alamat}} tidak dapat dibaca ({url}: {why}).",
+      "revoked": "Dicabut pada {at}: sertifikat ini tidak tepercaya.",
+      "certificateExpired": "Sertifikat penanda tangan sudah kedaluwarsa saat diperiksa.",
+      "certificateNotYetValid": "Sertifikat penanda tangan belum berlaku saat diperiksa."
+    },
+    "palette": {
+      "copy": "Salin",
+      "redact": "Sensor"
+    },
+    "pending": {
+      "note": "Tulis catatan",
+      "textbox": "Ketik teks",
+      "post": "Kirim"
+    },
+    "comment": {
+      "tool": "Alat komentar",
+      "author": "Penulis",
+      "color": "Warna"
+    },
+    "kinds": {
+      "note": "Catatan",
+      "textbox": "Kotak teks",
+      "highlight": "Sorotan",
+      "underline": "Garis bawah",
+      "strikeout": "Coretan",
+      "squiggly": "Bergelombang",
+      "draw": "Gambar",
+      "rectangle": "Persegi panjang",
+      "ellipse": "Elips",
+      "line": "Garis",
+      "polygon": "Poligon",
+      "polyline": "Garis poligon",
+      "stamp": "Cap",
+      "caret": "Sisipkan teks",
+      "attachment": "Lampiran"
+    },
+    "comments": {
+      "add": "Tambahkan komentar",
+      "addOn": "Tambahkan komentar di halaman {page}",
+      "search": "Cari komentar",
+      "showResolved": "Selesai",
+      "emptyTitle": "Belum ada komentar",
+      "emptyText": "Pilih teks lalu pilih Sorot, atau pilih catatan tempel (N) dan klik halaman. Komentar adalah anotasi PDF sungguhan: setiap pembaca menampilkannya.",
+      "page": "Halaman {page}",
+      "reply": "Balas",
+      "replyTo": "Balas {name}",
+      "replyPlaceholder": "Balas",
+      "resolve": "Selesaikan",
+      "reopen": "Buka lagi",
+      "resolved": "Selesai",
+      "resolvedBy": "Diselesaikan oleh {name}",
+      "reopenedBy": "Dibuka lagi oleh {name}",
+      "stateBy": "{state} oleh {name}",
+      "delete": "Hapus",
+      "editText": "Edit teks",
+      "anonymous": "Anonim",
+      "move": "Pindahkan komentar"
+    },
+    "bookmarks": {
+      "add": "Tambahkan bookmark",
+      "delete": "Hapus bookmark",
+      "rename": "Ganti nama bookmark",
+      "title": "Judul bookmark",
+      "move": "Pindahkan bookmark",
+      "untitled": "Halaman {page}",
+      "emptyTitle": "Tidak ada bookmark",
+      "emptyText": "Tambahkan bookmark untuk halaman yang sedang Anda baca. Seret bookmark ke bookmark lain untuk menyarangkannya."
+    },
+    "thumbs": {
+      "go": "Ke halaman {page}"
+    },
+    "fields": {
+      "emptyTitle": "Tidak ada kolom formulir",
+      "emptyText": "Siapkan formulir untuk menambahkan kolom teks, kotak centang, daftar, dan kolom tanda tangan.",
+      "on": "Aktif",
+      "off": "Nonaktif",
+      "signed": "Ditandatangani",
+      "unsigned": "Belum ditandatangani",
+      "nowhere": "Tidak ada di halaman",
+      "remove": "Hapus {name}",
+      "emptyPreparing": "Klik atau seret di halaman untuk menambahkan kolom.",
+      "tabOrder": "Urutan tab",
+      "orderListed": "Sesuai daftar",
+      "orderRow": "Per baris",
+      "orderColumn": "Per kolom",
+      "orderStructure": "Sesuai struktur",
+      "required": "Wajib",
+      "buttons": "{count, plural, one {# tombol} other {# tombol}}",
+      "properties": "Properti kolom",
+      "rename": "Ganti nama kolom",
+      "tooltip": "Teks bantuan",
+      "default": "Bawaan",
+      "multiline": "Banyak baris",
+      "readOnly": "Hanya baca"
+    },
+    "layers": {
+      "emptyTitle": "Tidak ada lapisan",
+      "emptyText": "Dokumen ini tidak memiliki konten opsional.",
+      "note": "Menampilkan dan menyembunyikan lapisan hanya mengubah tampilan, bukan berkas.",
+      "offWhenOpened": "Tersembunyi saat dibuka",
+      "lock": "Kunci lapisan",
+      "unlock": "Buka kunci lapisan",
+      "rename": "Ganti nama lapisan",
+      "move": "Pindahkan lapisan",
+      "showWhenOpened": "Tampilkan saat berkas dibuka",
+      "hideWhenOpened": "Sembunyikan saat berkas dibuka",
+      "whenOpened": "Status lapisan saat dibuka"
+    },
+    "attachments": {
+      "add": "Lampirkan berkas",
+      "save": "Simpan ke folder ini",
+      "remove": "Hapus lampiran",
+      "emptyTitle": "Tidak ada lampiran",
+      "emptyText": "Berkas yang disimpan di dalam PDF ini tampil di sini."
+    },
+    "props": {
+      "description": "Deskripsi",
+      "title": "Judul",
+      "author": "Penulis",
+      "subject": "Subjek",
+      "keywords": "Kata kunci",
+      "creator": "Aplikasi",
+      "producer": "Produsen PDF",
+      "created": "Dibuat",
+      "modified": "Diubah",
+      "edit": "Edit properti",
+      "file": "Berkas",
+      "name": "Nama",
+      "size": "Ukuran",
+      "version": "Versi",
+      "pages": "Halaman",
+      "pageSize": "Ukuran halaman",
+      "labels": "Label halaman",
+      "labelsNone": "Nomor halaman",
+      "labelsEdit": "Edit",
+      "labelFrom": "Dari halaman",
+      "labelStyle": "Gaya",
+      "labelPrefix": "Awalan",
+      "labelStart": "Mulai dari",
+      "labelAdd": "Tambahkan rentang",
+      "labelRemove": "Hapus rentang",
+      "styleNone": "Tidak ada",
+      "styleD": "1, 2, 3",
+      "styler": "i, ii, iii",
+      "styleR": "I, II, III",
+      "stylea": "a, b, c",
+      "styleA": "A, B, C",
+      "security": "Keamanan",
+      "protection": "Perlindungan",
+      "encrypted": "Kata sandi ({cipher})",
+      "notEncrypted": "Tidak ada",
+      "openedWith": "Dibuka dengan",
+      "ownerPassword": "Kata sandi izin",
+      "userPassword": "Kata sandi buka",
+      "signatures": "Tanda tangan",
+      "fonts": "Font",
+      "fontsReading": "Membaca font…",
+      "fontsNone": "Tidak ada font.",
+      "embedded": "Tersemat",
+      "notEmbedded": "Tidak tersemat"
+    },
+    "perms": {
+      "printing": "Mencetak",
+      "copying": "Menyalin teks dan gambar",
+      "modifying": "Mengubah dokumen",
+      "annotating": "Memberi komentar",
+      "fillingForms": "Mengisi kolom formulir",
+      "documentAssembly": "Menyisipkan, menghapus, dan memutar halaman",
+      "contentAccessibility": "Teks untuk pembaca layar"
+    },
+    "organize": {
+      "pages": "Halaman",
+      "selected": "{count, plural, one {# halaman dipilih} other {# halaman dipilih}}",
+      "rotateCcw": "Putar berlawanan arah jarum jam",
+      "rotateCw": "Putar searah jarum jam",
+      "delete": "Hapus halaman",
+      "insertBlank": "Sisipkan halaman kosong",
+      "insertFrom": "Sisipkan dari berkas",
+      "extract": "Ekstrak ke berkas baru",
+      "pagesName": "halaman {range}",
+      "move": "Pindahkan halaman",
+      "size": "Ukuran"
+    },
+    "combine": {
+      "add": "Tambahkan berkas",
+      "combine": "Gabungkan",
+      "combinedName": "gabungan",
+      "files": "Berkas yang akan digabungkan",
+      "name": "Nama berkas",
+      "remove": "Hapus",
+      "selected": "{count, plural, one {# berkas dipilih} other {# berkas dipilih}}",
+      "status": "{files, plural, one {# berkas} other {# berkas}} · {pages, plural, one {# halaman} other {# halaman}}",
+      "teach": "Tambahkan berkas yang akan digabungkan dengan berkas ini. Seret berkas ke urutan yang Anda inginkan."
+    },
+    "split": {
+      "part": "bagian {n}"
+    },
+    "redact": {
+      "find": "Cari teks",
+      "markAll": "Tandai semua",
+      "noMatch": "Tidak ada yang cocok dengan “{query}”.",
+      "clear": "Hapus tanda",
+      "count": "{count, plural, =0 {Tidak ada tanda} one {# tanda} other {# tanda}}",
+      "marks": "Sensor",
+      "area": "Area",
+      "removeMark": "Hapus tanda",
+      "teach": "Seret di atas area atau pilih teks untuk menandainya. Cari teks menandai setiap kecocokan. Tidak ada yang dihapus sampai Anda menerapkannya.",
+      "apply": "Terapkan sensor",
+      "applyTitle": "Terapkan sensor",
+      "applyConfirm": "{count, plural, one {Hapus # area yang ditandai} other {Hapus # area yang ditandai}}",
+      "warning": "{count, plural, one {Konten di bawah # tanda} other {Konten di bawah # tanda}} pada {pages, plural, one {# halaman} other {# halaman}} dihapus dari berkas: teks, gambar, dan goresan, bukan hanya ditutupi.",
+      "warningUndo": "Berkas ditulis seketika. Urungkan mengembalikan konten hanya selama dokumen ini tetap terbuka di sini; setelah itu konten hilang.",
+      "warningCode": "Tanda masuk ke dalam kode sebagai <redact>. PDF yang dibangun darinya tidak memiliki konten tersebut; berkas sumber tetap menyimpannya.",
+      "done": "Menghapus {glyphs} potongan teks dan {images} gambar pada {pages, plural, one {# halaman} other {# halaman}}.",
+      "doneCode": "Sensor sudah ada di dalam kode.",
+      "whole": "{count, plural, one {# item dihapus} other {# item dihapus}} seluruhnya ({what}: {why}).",
+      "repeatsDone": "{count, plural, one {# tempat} other {# tempat}} yang berisi kata-kata itu juga ikut dihapus.",
+      "repeats": "Hapus juga {count, plural, one {tempat} other {# tempat}} tempat berkas mengulang kata-kata ini:",
+      "repeat": {
+        "metadata": "Metadata",
+        "bookmarks": "Bookmark",
+        "attachments": "Lampiran",
+        "javascript": "Skrip",
+        "formValues": "Nilai formulir",
+        "comments": "Komentar"
+      }
+    },
+    "prepare": {
+      "textName": "Teks",
+      "checkboxName": "Kotak centang",
+      "dropdownName": "Menu tarik-turun",
+      "listName": "Daftar",
+      "signatureName": "Tanda tangan",
+      "name": "Nama",
+      "options": "Pilihan",
+      "optionsHint": "Satu, Dua, Tiga",
+      "option": "Pilihan {n}",
+      "add": "Tambahkan kolom formulir",
+      "taken": "Formulir sudah memiliki kolom bernama {name}.",
+      "count": "{count, plural, =0 {Tidak ada kolom} one {# kolom} other {# kolom}}",
+      "radioName": "Pilihan",
+      "choice": "Pilihan {n}",
+      "optionTaken": "Grup ini sudah memiliki tombol untuk {option}.",
+      "addButton": "Tambahkan tombol radio",
+      "group": "Grup",
+      "buttonOption": "Pilihan",
+      "required": "Wajib",
+      "moveField": "Pindahkan kolom formulir"
+    },
+    "stamp": {
+      "hint": "Klik halaman untuk meletakkannya."
+    },
+    "cert": {
+      "id": "ID digital",
+      "none": "Belum ada",
+      "createShort": "Buat ID",
+      "create": "Buat",
+      "createTitle": "Buat ID digital yang ditandatangani sendiri",
+      "createText": "Kunci dan sertifikat baru untuk nama Anda, disimpan di memori selama aplikasi ini terbuka. Pihak lain melihat tanda tangan yang ditandatangani sendiri: tanda tangan ini membuktikan dokumen tidak berubah, bukan siapa Anda.",
+      "name": "Nama",
+      "email": "Email",
+      "organization": "Organisasi",
+      "selfSigned": "{name} (ditandatangani sendiri)",
+      "open": "Buka berkas ID",
+      "passwordTitle": "Buka kunci {name}",
+      "password": "Kata sandi",
+      "unlock": "Buka kunci",
+      "memoryOnly": "Kata sandi dipakai sekali dan tidak disimpan. Kunci hanya disimpan di memori.",
+      "save": "Simpan ID",
+      "saveTitle": "Simpan ID digital",
+      "saveText": "Menulis berkas PKCS #12 (.p12) di samping dokumen ini, dikunci dengan kata sandi yang Anda pilih. Jaga berkas ini tetap pribadi: berkas ini berisi kunci penandatangan Anda.",
+      "newPassword": "Kata sandi untuk berkas",
+      "passwordShort": "Gunakan kata sandi minimal 8 karakter.",
+      "where": "Tanda tangan",
+      "inField": "Di kolom {name}",
+      "drawBox": "Gambar kotak",
+      "invisible": "Tidak terlihat",
+      "reason": "Alasan",
+      "location": "Lokasi",
+      "sign": "Tandatangani",
+      "timestamp": "Cap waktu"
+    },
+    "compress": {
+      "measuring": "Mengukur…",
+      "preview": "{before} → {after} (−{saved}%)",
+      "done": "Dikompresi menjadi {size}."
+    },
+    "protect": {
+      "remove": "Hapus proteksi",
+      "needPassword": "Ketik kata sandi.",
+      "done": "Dilindungi. Siapa pun yang membuka berkas memerlukan kata sandi."
+    },
+    "ocr": {
+      "done": "Mengenali {words} kata pada {pages, plural, one {# halaman} other {# halaman}}.",
+      "nothing": "Setiap halaman sudah memiliki teks."
+    },
+    "export": {
+      "pageName": "halaman {n}",
+      "printName": "cetak",
+      "wrote": "{count, plural, one {Menulis # berkas} other {Menulis # berkas}}"
+    },
+    "compare": {
+      "intro": "Pilih versi lama dari dokumen ini. Perubahan pada teks didaftar dan ditandai di kedua dokumen.",
+      "choose": "Pilih berkas",
+      "another": "Berkas lain",
+      "compare": "Bandingkan",
+      "older": "Lebih lama: {name}",
+      "newer": "Ini: {name}",
+      "changes": "Perubahan",
+      "count": "{count, plural, =0 {Tidak ada perubahan} one {# perubahan} other {# perubahan}}",
+      "teach": "Pilih berkas untuk dibandingkan.",
+      "identical": "Kedua dokumen sama.",
+      "sameText": "Teksnya sama; halamannya terlihat berbeda.",
+      "inserted": "Disisipkan",
+      "deleted": "Dihapus",
+      "replaced": "Diganti",
+      "pageDiffers": "Halaman {page}: {share}% terlihat berbeda"
+    },
+    "create": {
+      "pickImages": "Pilih gambar",
+      "untitled": "Tanpa judul",
+      "needImages": "Pilih minimal satu gambar."
+    },
+    "fill": {
+      "hint": "Klik kolom untuk mengisinya.",
+      "noFields": "Tidak ada kolom: tambahkan teks di mana saja.",
+      "count": "{count, plural, one {# kolom} other {# kolom}}",
+      "fill": "Isi formulir",
+      "addText": "Tambah teks",
+      "addSignature": "Tambah tanda tangan",
+      "placeSignature": "Letakkan tanda tangan",
+      "addInitials": "Tambah paraf",
+      "placeInitials": "Letakkan paraf",
+      "newSignature": "Tanda tangan baru",
+      "signHere": "Tandatangani di sini"
+    },
+    "sign": {
+      "createSignature": "Buat tanda tangan",
+      "createInitials": "Buat paraf",
+      "how": "Cara",
+      "type": "Ketik",
+      "draw": "Gambar",
+      "image": "Citra",
+      "yourName": "Nama Anda",
+      "yourInitials": "Paraf Anda",
+      "style": "Gaya",
+      "script": "Tulisan tangan",
+      "serif": "Serif",
+      "sans": "Sans",
+      "drawHere": "Gambar tanda tangan Anda di dalam kotak.",
+      "clear": "Hapus",
+      "pickImage": "Pilih gambar",
+      "use": "Gunakan"
+    },
+    "edit": {
+      "addText": "Tambah teks",
+      "addImage": "Tambah gambar",
+      "placeImage": "Klik halaman untuk meletakkan gambar",
+      "format": "Format",
+      "image": "Gambar",
+      "font": "Font",
+      "families": {
+        "sans": "Sans",
+        "serif": "Serif",
+        "mono": "Mono"
+      },
+      "size": "Ukuran",
+      "style": "Gaya",
+      "bold": "Tebal",
+      "italic": "Miring",
+      "color": "Warna",
+      "align": "Perataan",
+      "aligns": {
+        "left": "Kiri",
+        "center": "Tengah",
+        "right": "Kanan"
+      },
+      "delete": "Hapus",
+      "replace": "Ganti",
+      "move": "Pindahkan",
+      "editText": "Edit teks",
+      "position": "Posisi",
+      "dimensions": "Ukuran di halaman",
+      "pixels": "Piksel",
+      "substituted": "Ditulis dengan {font}: font dokumen tidak memiliki glif untuk sebagian karakter ini.",
+      "underline": "Garis bawah",
+      "charSpacing": "Jarak antarkarakter",
+      "hScale": "Skala horizontal",
+      "orientation": "Orientasi",
+      "rotateLeft": "Putar gambar berlawanan arah jarum jam",
+      "rotateRight": "Putar gambar searah jarum jam",
+      "flipX": "Balik gambar horizontal",
+      "flipY": "Balik gambar vertikal"
+    },
+    "picker": {
+      "computer": "Dari komputer ini…",
+      "filter": "Filter",
+      "reading": "Membaca folder…",
+      "noneTitle": "Tidak ada berkas untuk dipilih",
+      "noneText": "Folder ini tidak memiliki berkas {kinds}.",
+      "use": "Pilih",
+      "useMany": "Pilih {count}"
+    },
+    "hf": {
+      "insert": "Sisipkan",
+      "page": "Nomor halaman",
+      "pages": "Jumlah halaman",
+      "date": "Tanggal",
+      "file": "Nama berkas",
+      "remove": "Hapus",
+      "needText": "Ketik teks di minimal satu slot."
+    },
+    "bates": {
+      "more": "Lanjutkan penomoran ke",
+      "written": "Memberi nomor {count} berkas, dari {first} sampai {last}.",
+      "noFiles": "Berkas lain hanya dapat diberi nomor dari berkas PDF dalam folder."
+    },
+    "hidden": {
+      "remove": "Hapus",
+      "done": "Menghapus {count, plural, one {# item} other {# item}} informasi tersembunyi.",
+      "scanning": "Memeriksa berkas…",
+      "noneTitle": "Tidak ada yang tersembunyi",
+      "noneText": "Berkas ini tidak memuat metadata, lampiran, komentar, formulir, teks atau lapisan tersembunyi, penanda buku, skrip, atau data pribadi.",
+      "metadata": "Metadata",
+      "attachments": "Lampiran berkas",
+      "comments": "Komentar dan anotasi",
+      "formFields": "Kolom formulir",
+      "hiddenText": "Teks tersembunyi",
+      "hiddenLayers": "Lapisan tersembunyi",
+      "bookmarks": "Penanda buku",
+      "actions": "Tautan, aksi, dan skrip",
+      "privateData": "Data pribadi aplikasi lain",
+      "more": "dan {count} lagi",
+      "note": "Berkas ditulis ulang secara utuh, jadi tidak ada yang dihapus yang tersisa di versi sebelumnya. Kolom formulir digambar ke dalam halamannya.",
+      "count": "{count, plural, =0 {Tidak ada yang dipilih} one {# item} other {# item}}"
+    },
+    "missing": "{name} tidak dapat dibaca.",
+    "watermark": {
+      "pick": "Pilih gambar untuk tanda air",
+      "done": "Tanda air ada di halaman."
+    }
+  },
+  "operations": {
+    "split": {
+      "label": "Pisah PDF",
+      "params": {
+        "by": "Pisah menurut",
+        "every": "Halaman per berkas",
+        "ranges": "Rentang"
+      },
+      "values": {
+        "by": {
+          "every": "Jumlah halaman",
+          "ranges": "Rentang halaman",
+          "bookmarks": "Penanda buku tingkat atas"
+        }
+      },
+      "description": "Tulis halaman ke berkas baru di samping berkas ini: setiap N halaman, menurut rentang halaman, atau di setiap penanda buku tingkat atas."
+    },
+    "compress": {
+      "label": "Kompres PDF",
+      "params": {
+        "jpegQuality": "Kualitas JPEG",
+        "maxDpi": "Ubah sampel di atas",
+        "keepImages": "Pertahankan gambar seperti semula"
+      },
+      "description": "Perkecil berkas: ubah sampel gambar yang digambar di atas resolusi tertentu, gabungkan duplikat, kompres aliran data, dan simpan hanya glif yang digambar setiap font."
+    },
+    "protect": {
+      "label": "Lindungi PDF",
+      "params": {
+        "openPassword": "Kata sandi buka",
+        "permissionsPassword": "Kata sandi izin",
+        "allow": "Izinkan",
+        "printing": "Pencetakan"
+      },
+      "values": {
+        "allow": {
+          "all": "Semua",
+          "comment": "Komentar dan pengisian formulir",
+          "fill": "Hanya pengisian formulir",
+          "none": "Tidak ada"
+        },
+        "printing": {
+          "highResolution": "Kualitas tinggi",
+          "lowResolution": "Kualitas rendah",
+          "none": "Tidak ada"
+        }
+      },
+      "description": "Kunci berkas dengan AES-256: kata sandi untuk membukanya, kata sandi untuk mengubahnya, dan apa yang boleh dilakukan orang yang memiliki kata sandi buka."
+    },
+    "ocr": {
+      "label": "Pindai & OCR",
+      "params": {
+        "pages": "Halaman",
+        "skipPagesWithText": "Lewati halaman yang sudah memiliki teks"
+      },
+      "description": "Kenali kata pada halaman hasil pindaian dan tambahkan sebagai teks tak terlihat, agar dapat dicari, dipilih, dan disalin."
+    },
+    "export": {
+      "label": "Ekspor PDF",
+      "params": {
+        "format": "Format",
+        "pages": "Halaman",
+        "dpi": "Resolusi (dpi)"
+      },
+      "values": {
+        "format": {
+          "png": "Gambar (PNG)",
+          "jpeg": "Gambar (JPEG)",
+          "text": "Teks",
+          "print": "PDF siap cetak",
+          "pdf": "PDF"
+        }
+      },
+      "description": "Tulis halaman ke berkas baru di samping berkas ini: gambar, teks, PDF siap cetak, atau PDF itu sendiri."
+    },
+    "headerFooter": {
+      "label": "Kepala & kaki halaman",
+      "params": {
+        "headerLeft": "Kepala halaman, kiri",
+        "headerCenter": "Kepala halaman, tengah",
+        "headerRight": "Kepala halaman, kanan",
+        "footerLeft": "Kaki halaman, kiri",
+        "footerCenter": "Kaki halaman, tengah",
+        "footerRight": "Kaki halaman, kanan",
+        "size": "Ukuran font",
+        "margin": "Margin",
+        "inset": "Sisi",
+        "pages": "Halaman"
+      },
+      "description": "Pasang kepala dan kaki halaman pada halaman: masing-masing tiga slot, dengan {page}, {pages}, {date}, dan {file} untuk nomor halaman, jumlah halaman, tanggal, dan nama berkas. Ini menggantikan kepala dan kaki halaman yang dimiliki berkas."
+    },
+    "bates": {
+      "label": "Penomoran Bates",
+      "params": {
+        "prefix": "Awalan",
+        "suffix": "Akhiran",
+        "start": "Mulai dari",
+        "digits": "Digit",
+        "position": "Posisi",
+        "files": "Lanjutkan penomoran ke"
+      },
+      "description": "Beri nomor setiap halaman dengan awalan, nomor yang diisi nol di depan, dan akhiran, lalu lanjutkan penomoran ke berkas lain dalam folder. Ini menggantikan nomor Bates yang dimiliki berkas."
+    },
+    "create": {
+      "label": "Buat PDF",
+      "params": {
+        "from": "Dari",
+        "size": "Ukuran",
+        "count": "Halaman",
+        "images": "Gambar",
+        "name": "Nama berkas"
+      },
+      "values": {
+        "from": {
+          "blank": "Halaman kosong",
+          "images": "Gambar"
+        },
+        "size": {
+          "letter": "Letter",
+          "a4": "A4"
+        }
+      },
+      "description": "Buat PDF baru di folder ini dan buka: halaman kosong dengan ukuran tertentu, atau satu halaman per gambar (PNG atau JPEG) pada 150 dpi."
+    },
+    "deleteLayer": {
+      "label": "Hapus lapisan",
+      "params": {
+        "layer": "Lapisan",
+        "content": "Isinya"
+      },
+      "values": {
+        "content": {
+          "keep": "Simpan",
+          "remove": "Hapus"
+        }
+      },
+      "description": "Hapus satu lapisan berkas. Isinya tetap ada di halaman dan selalu ditampilkan, atau dihapus dari berkas."
+    },
+    "mergeLayer": {
+      "label": "Gabungkan lapisan",
+      "params": {
+        "layer": "Lapisan",
+        "into": "Ke"
+      },
+      "description": "Pindahkan semua isi satu lapisan ke lapisan lain, lalu hapus lapisan pertama."
+    },
+    "watermark": {
+      "label": "Tambahkan tanda air",
+      "params": {
+        "text": "Kata",
+        "image": "Gambar",
+        "size": "Ukuran",
+        "color": "Warna",
+        "opacity": "Kelegapan",
+        "rotation": "Rotasi",
+        "position": "Posisi",
+        "behind": "Di belakang isi halaman",
+        "pages": "Halaman"
+      },
+      "description": "Menggambar kata atau gambar di seluruh halaman: diputar, dengan kelegapan, di atas isi halaman atau di bawahnya sebagai latar belakang. Ini menggantikan tanda air yang ada di berkas."
+    },
+    "transitions": {
+      "label": "Transisi halaman",
+      "params": {
+        "effect": "Efek",
+        "duration": "Durasi",
+        "direction": "Arah",
+        "motion": "Gerakan",
+        "pages": "Halaman"
+      },
+      "values": {
+        "effect": {
+          "none": "Tidak ada",
+          "split": "Belah",
+          "blinds": "Tirai",
+          "box": "Kotak",
+          "wipe": "Sapu",
+          "dissolve": "Larut",
+          "glitter": "Kilau",
+          "fly": "Terbang",
+          "push": "Dorong",
+          "cover": "Tutup",
+          "uncover": "Buka",
+          "fade": "Pudar"
+        },
+        "direction": {
+          "horizontal": "Horizontal",
+          "vertical": "Vertikal"
+        },
+        "motion": {
+          "inward": "Ke dalam",
+          "outward": "Ke luar"
+        }
+      },
+      "description": "Mengatur cara penampil presentasi berpindah dari salah satu halaman ini ke halaman berikutnya: efek, lamanya, dan arah gerakannya."
+    }
+  },
+  "tools": {
+    "stamp": {
+      "options": {
+        "stamp": "Cap",
+        "label": "Teks kustom"
+      },
+      "label": "Cap"
+    },
+    "redact": {
+      "options": {
+        "fill": "Isi",
+        "overlay": "Teks penutup"
+      },
+      "label": "Tandai untuk redaksi"
+    },
+    "field": {
+      "options": {
+        "kind": "Jenis",
+        "required": "Wajib"
+      },
+      "values": {
+        "kind": {
+          "text": "Kolom teks",
+          "checkbox": "Kotak centang",
+          "radio": "Tombol radio",
+          "dropdown": "Daftar turun",
+          "list": "Kotak daftar",
+          "signature": "Kolom tanda tangan"
+        }
+      },
+      "label": "Tambah kolom formulir"
+    },
+    "note": {
+      "label": "Catatan tempel",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas"
+      }
+    },
+    "textbox": {
+      "label": "Kotak teks",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas",
+        "size": "Ukuran"
+      }
+    },
+    "highlight": {
+      "label": "Sorot",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas"
+      }
+    },
+    "underline": {
+      "label": "Garis bawah",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas"
+      }
+    },
+    "strikeout": {
+      "label": "Coret",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas"
+      }
+    },
+    "squiggly": {
+      "label": "Garis bawah bergelombang",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas"
+      }
+    },
+    "draw": {
+      "label": "Gambar",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas",
+        "width": "Lebar"
+      }
+    },
+    "rectangle": {
+      "label": "Persegi panjang",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas",
+        "width": "Lebar"
+      }
+    },
+    "ellipse": {
+      "label": "Elips",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas",
+        "width": "Lebar"
+      }
+    },
+    "line": {
+      "label": "Garis",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas",
+        "width": "Lebar"
+      }
+    },
+    "arrow": {
+      "label": "Panah",
+      "options": {
+        "color": "Warna",
+        "opacity": "Opasitas",
+        "width": "Lebar"
+      }
+    }
+  },
+  "values": {
+    "Swatch": {
+      "yellow": "Kuning",
+      "green": "Hijau",
+      "blue": "Biru",
+      "pink": "Merah muda",
+      "red": "Merah",
+      "black": "Hitam"
+    },
+    "StampName": {
+      "Approved": "Disetujui",
+      "Draft": "Draf",
+      "Final": "Final",
+      "Confidential": "Rahasia",
+      "NotApproved": "Tidak disetujui",
+      "ForComment": "Untuk komentar",
+      "AsIs": "Apa adanya",
+      "Expired": "Kedaluwarsa",
+      "Experimental": "Eksperimental",
+      "Departmental": "Departemen",
+      "ForPublicRelease": "Untuk rilis publik",
+      "NotForPublicRelease": "Bukan untuk rilis publik",
+      "Sold": "Terjual",
+      "TopSecret": "Sangat rahasia"
+    },
+    "BatesPosition": {
+      "top-left": "Kiri atas",
+      "top-center": "Tengah atas",
+      "top-right": "Kanan atas",
+      "bottom-left": "Kiri bawah",
+      "bottom-center": "Tengah bawah",
+      "bottom-right": "Kanan bawah"
+    },
+    "WatermarkPosition": {
+      "center": "Tengah",
+      "top-left": "Kiri atas",
+      "top": "Atas",
+      "top-right": "Kanan atas",
+      "left": "Kiri",
+      "right": "Kanan",
+      "bottom-left": "Kiri bawah",
+      "bottom": "Bawah",
+      "bottom-right": "Kanan bawah"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+appId: com.commandagi.desktop
+productName: CommandAGI
+copyright: © 2026 CommandAGI, Inc.
+
+# The one update feed: electron-builder's generic provider at the bucket root, which src/workbench/updates.mjs
+# (electron-updater) reads. Builds run with `--publish never`; scripts/workbench/publish-update.mjs verifies the
+# artifacts against the latest*.yml electron-builder writes and uploads artifacts first, feeds last.
+# The URL is the API worker's `/downloads/*` (the same bucket keys) and not the bucket's public r2.dev address: a
+# differential update asks for several byte ranges in one request, which R2's own address answers with 400.
+publish:
+  provider: generic
+  url: https://api.commandagi.com/downloads/
+
+directories:
+  output: out
+  buildResources: build
+
+# commandagi:// deep links (the sign-in callback and in-app routes, src/main.ts handleDeepLink): electron-builder writes
+# the scheme into each platform's registration — CFBundleURLTypes in the macOS Info.plist, MimeType=x-scheme-handler/commandagi
+# in the Linux .desktop file (.deb and AppImage), and the registry keys of the NSIS installer.
+protocols:
+  - name: CommandAGI
+    schemes: [commandagi]
+
+# Don't run node-gyp at package time. The CI matrix installs each OS's prebuilt native binaries
+# (sharp/@img, get-windows) via pnpm, so a rebuild is unnecessary — and
+# it would otherwise fail on runners where node-gyp's toolchain isn't set up (e.g. Python 3.12
+# dropped distutils on macOS).
+npmRebuild: false
+
+# Ship deps as plain files, NOT inside an asar archive. Our native modules (sharp, get-windows, @img) carry .node binaries that electron-builder force-unpacks to
+# app.asar.unpacked — but once unpacked, a module's __dirname is the real unpacked path, so its
+# `require()` walks the unpacked tree and CANNOT see pure-JS deps (sharp → semver/color/detect-libc)
+# that stayed packed in the asar → "Cannot find module 'semver/functions/coerce'" at boot. With pnpm's
+# layout, asarUnpack globs don't reliably co-locate that closure. Disabling asar keeps the whole flat
+# node_modules on disk so every native module finds its deps. (The workbench already ships unpacked as an
+# extraResource; app code is small.)
+asar: false
+
+# Bundled main/preload + native deps. The workbench (local host, shell, ontology, adapters, seed) is packed as an
+# extra resource.
+files:
+  - dist/**
+  - package.json
+  - "!**/*.ts"
+  - "!workbench-stage/**"
+
+extraResources:
+  # ONE directory, produced whole by `pnpm stage` (scripts/stage-workbench.mjs): the workbench tree in the
+  # repository layout the local host expects, with packages/runtime/local-host/build.json stamping the version.
+  # src/main.ts starts the host from resources/workbench. Local-only CAD (*.local.glb) is never staged.
+  - from: workbench-stage
+    to: workbench
+    filter:
+      - "**/*"
+      - "!**/*.local.glb"
+
+asarUnpack:
+  # powershell.exe can't read inside an asar — the window-capture helper must live on disk
+  # (window-capture.ts hops to app.asar.unpacked when resolving it).
+  - "dist/*.ps1"
+  # Chrome's native-messaging launcher runs this with the app binary as node
+  # (ELECTRON_RUN_AS_NODE=1); plain node can't read inside an asar either.
+  - "dist/native-host.js"
+  # Unpack the WHOLE dependency tree, not just the native modules. The native deps
+  # (sharp, @img, get-windows) carry .node binaries and must be
+  # unpacked, but once a module is unpacked its `__dirname` is the real app.asar.unpacked path — so
+  # `require()` walks the unpacked tree, NOT the asar. If a native module's pure-JS deps (e.g. sharp's
+  # semver/color/detect-libc) stayed packed in the asar, that require fails with "Cannot find module".
+  # Co-locating the entire closure on disk avoids the asar split-brain for every native dep at once.
+  - "**/node_modules/**"
+
+# URL-safe, arch-tagged names (no spaces); scripts/workbench/publish-update.mjs describes artifacts by this name.
+artifactName: commandagi-${version}-${os}-${arch}.${ext}
+
+mac:
+  category: public.app-category.productivity
+  # Universal = one binary for Intel + Apple Silicon. Needs both-arch native modules at package time
+  # (see supportedArchitectures in pnpm-workspace.yaml). Avoids depending on scarce Intel-Mac runners.
+  target:
+    - target: dmg
+      arch: universal
+    - target: zip
+      arch: universal
+  # Our native modules ship per-arch packages (sharp/@img, esbuild, @next/swc, etc.) and the bundled
+  # web server's build tools are arch-specific — both ASARs end up byte-identical (both arch variants
+  # present, picked at runtime). Tell @electron/universal to leave such identical mach-O files as-is
+  # instead of trying to lipo-merge them (only the Electron framework itself is fat-merged).
+  x64ArchFiles: "**"
+  hardenedRuntime: true
+  # Notarization is turned on by the release workflow (-c.mac.notarize=true) only when the owner has added the Apple
+  # credentials: electron-builder then uploads with notarytool from APPLE_ID + APPLE_APP_SPECIFIC_PASSWORD + APPLE_TEAM_ID
+  # (or APPLE_API_KEY + APPLE_API_KEY_ID + APPLE_API_ISSUER) and staples the ticket. Signing takes CSC_LINK + CSC_KEY_PASSWORD
+  # (a Developer ID Application .p12). Without them the build is unsigned and the updater offers a download instead.
+  gatekeeperAssess: false
+  files:
+    - "!**/node_modules/@img/sharp-*{linux,win32}*/**"
+    - "!**/node_modules/@nut-tree-fork/libnut-{linux,win32}/**"
+    - "!**/node_modules/get-windows/lib/binding/*-{linux,win32}-*/**"
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSCameraUsageDescription: CommandAGI streams your camera in Worker mode when you make this computer available.
+    NSMicrophoneUsageDescription: CommandAGI streams your microphone in Worker mode when you make this computer available.
+    # The workbench's locales (src/l10n.ts): macOS lists them in the app's own language setting, and
+    # app.getPreferredSystemLanguages() returns the one chosen there.
+    CFBundleDevelopmentRegion: en
+    CFBundleLocalizations: [en, es, zh-Hans, ja, pt-BR, fr, de, ar, id]
+  # The permission prompts in each locale: build/locales/<locale>.lproj/InfoPlist.strings into Contents/Resources.
+  extraResources:
+    - from: build/locales
+      to: .
+      filter: ["**/InfoPlist.strings"]
+
+win:
+  # An NSIS installer (updates itself through electron-updater) and a portable zip (an unzipped copy is offered a
+  # download of the new version instead, src/workbench/updates.mjs installKind). The architecture is the runner's:
+  # x64 on windows-latest, arm64 on windows-11-arm (.github/workflows/desktop-build.yml).
+  target: [nsis, zip]
+  # Authenticode: electron-builder signs when WIN_CSC_LINK / WIN_CSC_KEY_PASSWORD (a .pfx) are set; the release workflow
+  # passes them only when the owner has added them, and builds unsigned otherwise.
+  # Another platform's native binaries are not shipped (a Linux cross-build installs every OS's optional packages).
+  files:
+    - "!**/node_modules/@img/sharp-*{linux,darwin}*/**"
+    - "!**/node_modules/@nut-tree-fork/libnut-{linux,darwin}/**"
+    - "!**/node_modules/@nut-tree-fork/node-mac-permissions/**"
+    - "!**/node_modules/get-windows/lib/binding/*-{darwin,linux}-*/**"
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+
+linux:
+  # The Linux binary and .desktop name (the scoped package name would otherwise leak into it).
+  executableName: commandagi
+  # AppImage updates itself (electron-updater); a .deb is offered a download of the new package instead.
+  target: [AppImage, deb]
+  files:
+    - "!**/node_modules/@img/sharp-*{win32,darwin}*/**"
+    - "!**/node_modules/@nut-tree-fork/libnut-{win32,darwin}/**"
+    - "!**/node_modules/@nut-tree-fork/node-mac-permissions/**"
+    - "!**/node_modules/get-windows/lib/binding/*-{darwin,win32}-*/**"
+  category: Development
+  maintainer: Jacob Valdez <JacobFV@users.noreply.github.com>

@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+  <!-- Screen capture (MediaProjection) needs a media-projection foreground service on Android 10+. -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+  <!-- ARCore is optional: depth is reported unsupported where unavailable rather than failing. -->
+  <uses-feature android:name="android.hardware.camera.ar" android:required="false" />
+
+  <application>
+    <!-- Inside <application>, where ARCore's own min_apk_version is; Play refuses a bundle that has one without this. -->
+    <meta-data android:name="com.google.ar.core" android:value="optional" />
+    <service
+      android:name="com.commandagi.sensors.ScreenCaptureService"
+      android:exported="false"
+      android:foregroundServiceType="mediaProjection" />
+  </application>
+</manifest>

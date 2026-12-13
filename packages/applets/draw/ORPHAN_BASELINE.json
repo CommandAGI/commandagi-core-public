@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-10-30T12:41:33.035Z",
+  "subject": "packages/applets/draw/src/**",
+  "why": "REMEDIATION.md §0: a well-tested pure function that nothing calls, recorded as 'enforced'. These are the value exports that already have no production consumer. The list is a debt ledger and is meant to shrink — see scripts/checks/check-orphan-exports.mjs.",
+  "consumers": [
+    {
+      "pkg": "deployments/platform/cloudflare/api-worker"
+    },
+    {
+      "pkg": "deployments/platform/cloudflare/web-app-worker"
+    },
+    {
+      "pkg": "packages/appkit/apps-registry"
+    },
+    {
+      "pkg": "packages/applets/3d-design"
+    },
+    {
+      "pkg": "packages/applets/eda"
+    },
+    {
+      "pkg": "packages/applets/node-graph"
+    },
+    {
+      "pkg": "packages/applets/video"
+    }
+  ],
+  "entries": [
+    {
+      "file": "packages/applets/draw/src/graph/document.ts",
+      "symbol": "evaluateDrawPages",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Found 2026-10-27 when this check stopped reading packages/appkit/workbench/dist-apps (task grp-1a2b7a9eef92): the shell's built bundle named it, no source does. No production caller today; delete or wire it in the next batch."
+    },
+    {
+      "file": "packages/applets/draw/src/graph/values.ts",
+      "symbol": "PORT_RASTER",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "Found 2026-10-27 when this check stopped reading packages/appkit/workbench/dist-apps (task grp-1a2b7a9eef92): the shell's built bundle named it, no source does. No production caller today; delete or wire it in the next batch."
+    },
+    {
+      "file": "packages/applets/draw/src/graph/values.ts",
+      "symbol": "PORT_VECTOR",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "Found 2026-10-27 when this check stopped reading packages/appkit/workbench/dist-apps (task grp-1a2b7a9eef92): the shell's built bundle named it, no source does. No production caller today; delete or wire it in the next batch."
+    },
+    {
+      "file": "packages/applets/draw/src/renderable.ts",
+      "symbol": "drawRenderableDigest",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/draw/src/sdk.ts",
+      "symbol": "drawingGraph",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/draw/src/stage-graph.ts",
+      "symbol": "drawStageGraph",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/draw/src/ui/render.ts",
+      "symbol": "renderPageSurface",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    }
+  ],
+  "seededOrphans": 4
+}

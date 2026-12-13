@@ -1,0 +1,10 @@
+Third-party data in this package
+
+countries.js, places.js: label points of countries and ISO 3166-2 subdivisions from Natural Earth 1:10m Cultural
+Vectors 5.1.1, "Admin 0 - Countries" and "Admin 1 - States, Provinces" (https://www.naturalearthdata.com/). Natural
+Earth is in the public domain; no attribution is required. Made with Natural Earth.
+
+places.js: six subdivision label points (GB-ENG, GB-SCT, GB-WLS, GB-NIR, AU-NSW, MX-CMX) as LexSims holds them
+(lexsims.com/lib/geo/jurisdictions.ts).
+
+countries.js: country names from Debian's iso-codes (ISO 3166-1).

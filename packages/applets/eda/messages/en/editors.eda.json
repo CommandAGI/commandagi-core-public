@@ -1,0 +1,1635 @@
+{
+  "edaEditor": {
+    "source": {
+      "kicadSchematic": "KiCad schematic",
+      "kicadPcb": "KiCad PCB",
+      "kicadProject": "KiCad project",
+      "kicad": "KiCad"
+    },
+    "loading": {
+      "file": "Loading {name}",
+      "editor": "Loading editor"
+    },
+    "error": {
+      "openFailed": "Failed to open: {message}",
+      "saveFailed": "Couldn't save this circuit.",
+      "notCircuit": "{file} is not a circuit: a circuit is a schematic in code (.sch.tsx) or a board in code (.pcb.tsx), and a KiCad file opens as an import.",
+      "closedOrReadOnly": "This circuit is closed or read-only.",
+      "importNeedsFiles": "This import is saved as files beside it, and this folder cannot be written.",
+      "notCode": "This import cannot be written as code: {reason}"
+    },
+    "dismiss": "Dismiss",
+    "menu": {
+      "import": "Import…",
+      "downloadCircuitFiles": "Download as circuit files",
+      "exportBoard": "Export board as .kicad_pcb",
+      "exportSchematic": "Export schematic as .kicad_sch"
+    },
+    "info": {
+      "file": "File",
+      "parts": "Parts",
+      "nets": "Nets",
+      "board": "Board",
+      "schematic": "Schematic",
+      "project": "Project",
+      "libraries": "Libraries",
+      "editable": "Editable",
+      "yes": "Yes",
+      "readOnly": "Read-only",
+      "importedFromKicad": "Imported from KiCad",
+      "connectivityFrom": "Connectivity read from",
+      "disagreementsLabel": "Board/schematic disagree on",
+      "disagreements": "{count, plural, one {# pin} other {# pins}}",
+      "carriedVerbatim": "Carried verbatim",
+      "droppedDerived": "Recomputed on open",
+      "droppedSummary": "{count, plural, one {# fill result} other {# fill results}}, derived from the outline",
+      "carriedSummary": "{count, plural, one {# form} other {# forms}} across {kinds, plural, one {# kind} other {# kinds}}",
+      "attached": "Attached"
+    },
+    "fab": {
+      "title": "Fabrication & Plot",
+      "description": "Manufacturing outputs (Gerber RS-274X, Excellon drill, BOM, pick-and-place, IPC-2581, ODB++, 3D) and vector plots, generated client-side from the board and saved to your Drive."
+    },
+    "export3d": {
+      "step": "Save the 3D model as STEP",
+      "obj": "Save the 3D model as OBJ",
+      "building": "Building {format}…",
+      "opened": "Opened {name}",
+      "saved": "Saved {name} to your Drive",
+      "failed": "Export failed: {message}"
+    },
+    "code": {
+      "declared": "{file} declares the parts, nets and board shown here. An edit to them is written into the file.",
+      "source": "{file} is the source of this schematic. Each edit is written into it.",
+      "boardSource": "{file} is the source of this board. Each edit is written into it.",
+      "notWritable": "{file} cannot be written here.",
+      "openTheCode": "Open the code"
+    },
+    "rightTabs": {
+      "details": "Details",
+      "changes": "Changes",
+      "bom": "BOM"
+    },
+    "leftPanels": {
+      "library": "Library",
+      "libraryUnavailable": "The library is not available here."
+    }
+  },
+  "projectMeta": {
+    "circuit": "Circuit",
+    "parts": "Parts",
+    "placed": "Placed",
+    "placedOf": "{placed} of {total}",
+    "nets": "Nets",
+    "libraries": "Libraries",
+    "designRules": "Design rules",
+    "noMetadata": "No design rules — this circuit carries no .kicad_pro.",
+    "minClearance": "Min clearance",
+    "minTrackWidth": "Min track width",
+    "minViaDiameter": "Min via diameter",
+    "minThroughHole": "Min through hole",
+    "netClasses": "{count, plural, one {Net class (#)} other {Net classes (#)}}",
+    "colName": "Name",
+    "colClearance": "Clearance",
+    "colTrack": "Track",
+    "colViaDiameter": "Via Ø",
+    "colViaDrill": "Via drill",
+    "colNets": "Nets",
+    "textVariables": "Text variables"
+  },
+  "componentLibrary": {
+    "title": "Component library",
+    "searchPlaceholder": "Search parts, packages, keywords…",
+    "categories": {
+      "resistor": "Resistor",
+      "capacitor": "Capacitor",
+      "inductor": "Inductor",
+      "diode": "Diode",
+      "led": "LED",
+      "transistor": "Transistor",
+      "ic": "IC",
+      "connector": "Connector",
+      "crystal": "Crystal",
+      "mechanical": "Mechanical"
+    },
+    "categoryFilterTitle": "Filter: {category}",
+    "allTech": "All",
+    "padTechnologyLabel": "Pad technology",
+    "packageFamilyTitle": "Package family",
+    "allFamilies": "All families",
+    "pinsLabel": "Pins",
+    "clear": "Clear",
+    "clearFiltersTitle": "Clear all filters",
+    "resultCount": "{count, plural, one {# part} other {# parts}} · drag onto the board or click then click to place",
+    "noResults": "No parts match these filters.",
+    "itemTooltip": "{id}\n{category} · {tech} · {pinCount, plural, one {# pin} other {# pins}} · {family}",
+    "moreResults": "+{count} more — refine filters to narrow."
+  },
+  "boardSetupPanel": {
+    "error": {
+      "invalidFiles": "Board setup files are invalid.",
+      "needsNets": "The net class {name} names no net. Name its nets, or call it Default to hold every other net.",
+      "unavailableTitle": "Board setup unavailable"
+    },
+    "title": "Board Setup",
+    "thickness": {
+      "label": "Board thickness (mm)"
+    },
+    "copperLayers": "Copper layers: {count}",
+    "fab": {
+      "title": "Fabrication",
+      "notStated": "Not stated",
+      "house": "Fab house",
+      "housePlaceholder": "JLCPCB",
+      "currency": "Currency",
+      "source": "Quote source",
+      "sourcePlaceholder": "The quote's page and the day it was read",
+      "date": "Quote date",
+      "leadTimeDays": "Lead time (days)",
+      "prices": {
+        "title": "Price breaks",
+        "quantity": "Quantity",
+        "unitPrice": "Unit price",
+        "unitPriceHigh": "Unit price, high",
+        "add": "+ Add price break",
+        "remove": "Remove price break"
+      },
+      "finish": "Finish",
+      "mask": "Solder mask",
+      "maskPlaceholder": "Green",
+      "silk": "Silkscreen",
+      "silkPlaceholder": "White",
+      "minTrack": "Min track (mm)",
+      "minSpace": "Min space (mm)",
+      "minDrill": "Min drill (mm)",
+      "minAnnularRing": "Min annular ring (mm)",
+      "maxLayers": "Max layers",
+      "thicknesses": "Thicknesses (mm)",
+      "assembly": {
+        "title": "Assembly",
+        "house": "Assembly house",
+        "sides": "Sides",
+        "top": "Top",
+        "bottom": "Bottom"
+      },
+      "inspection": {
+        "title": "Inspection",
+        "electrical": "Electrical test",
+        "flyingProbe": "Flying probe",
+        "fixture": "Fixture",
+        "none": "None",
+        "procedure": "Procedure",
+        "acceptance": "Acceptance"
+      },
+      "compliance": {
+        "title": "Compliance",
+        "rohs": "RoHS",
+        "reach": "REACH",
+        "eccn": "ECCN",
+        "compliant": "Compliant",
+        "exempt": "Exempt",
+        "nonCompliant": "Non-compliant",
+        "svhc": "SVHC",
+        "unknown": "Unknown"
+      },
+      "shipping": {
+        "title": "Shipping",
+        "hsCode": "HS code",
+        "origin": "Country of origin",
+        "hazmat": "Hazmat",
+        "hazmatPlaceholder": "None"
+      },
+      "error": {
+        "number": "{field} must be a number above zero.",
+        "thicknesses": "Thicknesses are lengths in mm, separated by commas.",
+        "price": "Price break {row} needs a quantity above zero and a unit price of zero or more.",
+        "house": "A price needs its fab house: name it."
+      }
+    },
+    "netClasses": {
+      "title": "Net Classes",
+      "columns": {
+        "nets": "Nets",
+        "name": "Name",
+        "clearance": "Clearance",
+        "trackWidth": "Track width",
+        "viaDiameter": "Via Ø",
+        "viaDrill": "Via drill",
+        "netsHint": "Net names, separated by commas; NAME* matches by prefix"
+      },
+      "empty": "No net classes. Add one to get started.",
+      "deleteRow": "Remove net class",
+      "addClass": "+ Add class"
+    },
+    "save": {
+      "saving": "Saving…",
+      "save": "Save",
+      "success": "Board setup saved"
+    }
+  },
+  "importSheet": {
+    "title": "Import to schematic",
+    "description": "Pick a Drive file and convert it into a KiCad schematic. tscircuit <code>.tsx</code> sources are compiled in your browser into a schematic; the list shows only files an importer supports.",
+    "listError": "Couldn’t list files: {error}",
+    "loading": "Loading your files…",
+    "empty": "No importable files found. Author a tscircuit <code>.tsx</code> in Drive, then import it here.",
+    "convertWith": "Convert “{name}” with",
+    "importing": "Importing…",
+    "importFailed": "Import failed: {error}",
+    "errors": {
+      "cannotReadFile": "Could not read the selected file."
+    },
+    "importer": {
+      "tscircuit": "tscircuit (.tsx) → Schematic"
+    },
+    "close": "Close"
+  },
+  "plotPanel": {
+    "title": "Plot {kind}",
+    "plotButton": "Plot to SVG",
+    "plotting": "Plotting…",
+    "description": "Saves a vector SVG to your Drive. You can print the SVG to PDF from your browser."
+  },
+  "fabPanel": {
+    "title": "Fabrication outputs",
+    "source": "Source: <code>{stem}.kicad_pcb</code> — every artifact is saved to your Drive.",
+    "generating": "Generating…",
+    "validating": "Validating…",
+    "formats": {
+      "pdf": "PDF (board)",
+      "obj": "OBJ (3D)",
+      "step": "STEP (3D)",
+      "validate": "Validate Outputs"
+    },
+    "validation": {
+      "label": "Validation:",
+      "gerbersCount": "{count, plural, one {# gerber} other {# gerbers}}",
+      "drillsCount": "{count, plural, one {# drill} other {# drills}}",
+      "errorsCount": "{count, plural, one {# error} other {# errors}}",
+      "warningsCount": "{count, plural, one {# warning} other {# warnings}}",
+      "severity": {
+        "error": "Error",
+        "warning": "Warning"
+      }
+    },
+    "error": {
+      "prefix": "Error: {message}"
+    },
+    "saved": {
+      "summary": "{count, plural, one {Saved # file to Drive:} other {Saved # files to Drive:}}"
+    },
+    "table": {
+      "file": "File",
+      "size": "Size"
+    }
+  },
+  "simPanel": {
+    "title": "SPICE Simulation",
+    "close": "Close",
+    "run": {
+      "button": "Run simulation",
+      "running": "Running…",
+      "simulating": "Simulating…"
+    },
+    "plot": {
+      "noData": "No finite data points to plot."
+    },
+    "unavailable": {
+      "title": "Simulation unavailable",
+      "deckLabel": "SPICE deck:"
+    },
+    "result": {
+      "noVectors": "Simulation succeeded but produced no signal vectors to plot.",
+      "opPointLabel": "Operating point (node values)",
+      "noData": "Simulation succeeded but returned no data."
+    },
+    "log": {
+      "show": "Show ngspice log",
+      "hide": "Hide ngspice log",
+      "empty": "(no log output)"
+    },
+    "error": {
+      "unexpected": "Unexpected error: {message}"
+    }
+  },
+  "board3d": {
+    "theme": {
+      "label": "Board",
+      "title": "Solder mask and surface finish",
+      "ariaLabel": "Board solder mask and surface finish"
+    },
+    "themes": {
+      "green-hasl": "Green · HASL",
+      "green-enig": "Green · ENIG",
+      "red-enig": "Red · ENIG",
+      "blue-hasl": "Blue · HASL",
+      "black-enig": "Black · ENIG",
+      "purple-enig": "Purple · ENIG",
+      "white-hasl": "White · HASL"
+    },
+    "status": {
+      "linked": "{count, plural, one {# linked} other {# linked}}",
+      "generated": "{count, plural, one {# generated} other {# generated}}",
+      "unsupported": "{count, plural, one {# unsupported} other {# unsupported}}"
+    },
+    "ghost": {
+      "label": "Ghost parts",
+      "title": "Draw the placed components translucent so the copper under them is readable. A view preference — the board is not changed."
+    },
+    "pcbMode": {
+      "title": "PCB mode",
+      "counts": "{held} held · {bodies} bodies follow · {mechanical} mechanical",
+      "unmovable": "{count, plural, one {# generated body cannot follow its component} other {# generated bodies cannot follow their component}}",
+      "placement": {
+        "title": "Placement",
+        "componentAriaLabel": "Component held on a layer plane",
+        "u": "u (mm)",
+        "v": "v (mm)",
+        "rotation": "Rotation (°)"
+      },
+      "autoplace": {
+        "label": "Auto-place this layer",
+        "title": "Optimise every component held on this layer plane, writing the result as mate parameters and saving the board"
+      },
+      "status": {
+        "moved": "{name} moved — the board was saved and re-projected",
+        "autoplaced": "{count, plural, one {# component} other {# components}} re-placed, {percent}% better",
+        "dragged": "{name} dragged to u {u} · v {v} — {points, plural, =0 {no pinned trace point followed} one {# pinned trace point followed} other {# pinned trace points followed}}"
+      },
+      "drag": {
+        "hint": "Drag a placed part in the 3D view to move it on its layer plane ({count} can be dragged)."
+      }
+    },
+    "thermal": {
+      "part": "Thermal",
+      "off": "Off",
+      "supply": "Vin",
+      "output": "Vout",
+      "load": "mA"
+    }
+  },
+  "ratsnest": {
+    "refused": "The ratsnest could not be derived:",
+    "noPads": "{footprint} contributes no pads:",
+    "unheld": "{component} is not held on any layer plane:",
+    "toRoute": "{count, plural, one {# connection still to route} other {# connections still to route}}",
+    "short": "Copper joins {pads} pads across the schematic nets {nets} — the schematic joins none of them.",
+    "unrealised": "{ref}.{pin} on {net} has no copper:",
+    "undeclared": "{count, plural, one {# placement declares no schematic part} other {# placements declare no schematic part}} ({ids}).",
+    "unbound": "{count, plural, one {# piece of copper declares no binding} other {# pieces of copper declare no binding}}, so none of it realises a net here. An imported board carries net numbers rather than bindings.",
+    "unclaimed": "{count, plural, one {# pad is on no schematic net} other {# pads are on no schematic net}}.",
+    "routed": "{count, plural, one {# net fully routed} other {# nets fully routed}}.",
+    "clean": "Every net the schematic declares is realised in copper."
+  },
+  "bomPanel": {
+    "search": {
+      "placeholder": "Filter BOM…"
+    },
+    "exportCsv": {
+      "title": "Export the simple BOM as CSV to your Drive"
+    },
+    "count": "{lines, plural, one {# line} other {# lines}} · {parts, plural, one {# part} other {# parts}}",
+    "sources": {
+      "aria": "Catalog sources",
+      "includeTitle": "Include {name}",
+      "unconfiguredTitle": "{name} is not configured",
+      "status": {
+        "on": "on",
+        "off": "Off",
+        "setup": "Setup"
+      }
+    },
+    "sourceStatus": {
+      "ok": "Ok",
+      "unconfigured": "Unconfigured",
+      "unknown": "Unknown",
+      "error": "Error"
+    },
+    "catalogs": {
+      "disclosure": "Private catalogs",
+      "loading": "Loading files…",
+      "empty": "Add a CSV, TSV, JSON, or JSONL catalog to this Drive folder.",
+      "preview": "Preview",
+      "listError": "Couldn't list catalog files in this project folder.",
+      "previewError": "Couldn't read {name} as a component catalog.",
+      "importSuccess": "{name} is ready for quoting.",
+      "importError": "Couldn't normalize this catalog."
+    },
+    "import": {
+      "rowSummary": "{rows, plural, one {# row} other {# rows}} · {mpns, plural, one {# MPN} other {# MPNs}} · {offers, plural, one {# offer} other {# offers}}",
+      "mappingKept": "Kept as attribute",
+      "cancel": "Cancel",
+      "importButton": "Import catalog",
+      "importing": "Importing…"
+    },
+    "policy": {
+      "disclosure": "Quote policy",
+      "builds": "Builds",
+      "preferred": "Preferred",
+      "lowestCost": "Lowest landed cost",
+      "maxLeadDays": "Max lead days",
+      "anyPlaceholder": "Any",
+      "authorizedOnly": "Authorized offers only",
+      "bindingOnly": "Only offers someone will honor",
+      "note": "USD · preferred suppliers may cost up to 5% more."
+    },
+    "quote": {
+      "button": "{count, plural, one {Quote # build} other {Quote # builds}}",
+      "quoting": "Quoting…",
+      "resolved": "{resolved}/{total} resolved",
+      "noTotal": "No total",
+      "noOffers": "No purchasable offers were found. Check source access and part identities.",
+      "failed": "Couldn't quote this BOM. Try fewer sources or check catalog access."
+    },
+    "list": {
+      "empty": "No components placed.",
+      "noMatch": "No lines match.",
+      "identityButton": "Identity",
+      "addIdentityButton": "Add identity",
+      "suppliersButton": "Suppliers",
+      "addSuppliersButton": "Add suppliers",
+      "ipnValue": "IPN {ipn}",
+      "orderSummary": "{currency} {price} · order {qty}",
+      "offerAria": "Offer for {refs}",
+      "unresolvedPrefix": "Unresolved · {reason}"
+    },
+    "identityForm": {
+      "ipnLabel": "IPN",
+      "ipnPlaceholder": "Stable team part",
+      "manufacturerLabel": "Manufacturer",
+      "mpnLabel": "MPN",
+      "cancel": "Cancel",
+      "save": "Save identity"
+    },
+    "save": {
+      "bom": "Save BOM",
+      "lock": "Save lock",
+      "success": "{name} saved to your Drive."
+    }
+  },
+  "pcbPreview": {
+    "error": "Couldn't render board",
+    "loading": "Loading board…"
+  },
+  "schPreview": {
+    "error": "Couldn't render schematic",
+    "loading": "Loading schematic…"
+  },
+  "schEditor": {
+    "loading": "Loading schematic…",
+    "loadError": "Failed to load schematic: {message}",
+    "empty": {
+      "title": "No schematic file",
+      "body": "There is no schematic for <strong>{name}</strong> yet. You can start a blank one and begin drawing.",
+      "create": "Create new schematic"
+    },
+    "toolbar": {
+      "groups": {
+        "tools": "Tools",
+        "view": "View",
+        "checks": "Checks"
+      },
+      "placeSymbolPlaceholder": "— pick symbol —",
+      "fit": {
+        "title": "Fit to view"
+      },
+      "undo": "Undo",
+      "redo": "Redo",
+      "annotate": {
+        "title": "Assign references to unannotated symbols",
+        "label": "Annotate"
+      },
+      "erc": {
+        "title": "Electrical Rules Check",
+        "label": "ERC"
+      },
+      "spice": {
+        "title": "Export an ngspice .cir deck from the schematic netlist",
+        "label": "SPICE"
+      },
+      "sim": {
+        "title": "Run an in-browser ngspice simulation",
+        "label": "Sim"
+      }
+    },
+    "hints": {
+      "select": "click = select · drag symbol = move · R = rotate · Del = delete · scroll = zoom",
+      "wire": "click = add point · double-click/Esc = finish",
+      "junction": "click = place junction",
+      "label": "click = place label",
+      "power": "pick a net · click = place power symbol",
+      "delete": "click element = delete",
+      "symbol": "pick a symbol · click = place"
+    },
+    "sheet": {
+      "unnamed": "(unnamed)",
+      "placeholder": "(sheet)",
+      "noFile": "(no file)",
+      "toast": "Sheet \"{name}\" → {file}"
+    },
+    "toast": {
+      "readOnly": "Read-only — cannot save.",
+      "saved": "Saved.",
+      "saveError": "Save error: {message}",
+      "annotated": "{count, plural, one {Annotated # symbol.} other {Annotated # symbols.}}",
+      "resolveFailed": "Couldn't resolve {ref}",
+      "placed": "Added {name} — click to place",
+      "addFailed": "Add failed: {message}",
+      "readSymbolFailed": "Couldn't read symbol {name}",
+      "labelEmpty": "Type the label in the options bar first."
+    },
+    "panel": {
+      "symbolLibrary": "Symbol library",
+      "properties": "Properties",
+      "nothingSelected": "Nothing selected.",
+      "selected": "Selected {kind}.",
+      "kinds": {
+        "wire": "Wire",
+        "label": "Label",
+        "junction": "Junction"
+      },
+      "delete": "Delete",
+      "netlist": {
+        "title": "Netlist",
+        "nets": "Nets: {count}",
+        "components": "Components: {count}"
+      },
+      "spice": {
+        "title": "SPICE deck (.cir)",
+        "warnings": "{count, plural, one {# warning:} other {# warnings:}} {list}",
+        "note": "Saved as .cir to your Drive — run with ngspice (native) or the in-browser wasm engine below."
+      },
+      "erc": {
+        "title": "ERC ({count})",
+        "filter": {
+          "all": "All {count}",
+          "error": "Errors {count}",
+          "warning": "Warnings {count}"
+        },
+        "none": "No violations.",
+        "severity": {
+          "error": "Error",
+          "warning": "Warning"
+        }
+      }
+    },
+    "properties": {
+      "reference": "Reference",
+      "value": "Value",
+      "bomIdentity": "BOM identity",
+      "ipnLabel": "Internal part (IPN)",
+      "ipnPlaceholder": "Stable team part number",
+      "manufacturerLabel": "Manufacturer",
+      "mpnLabel": "Manufacturer part (MPN)",
+      "drawLabel": "Draw",
+      "rotate": "Rotate 90°",
+      "suppliers": "Suppliers",
+      "supplier": "Supplier",
+      "supplierSku": "Their part number",
+      "supplierCurrency": "Currency",
+      "supplierMoq": "Minimum order",
+      "supplierMultiple": "Order multiple",
+      "supplierLeadTime": "Lead time (days)",
+      "supplierStock": "Stock",
+      "supplierPreorder": "Can pre-order now",
+      "supplierPool": "Shares stock with (pool)",
+      "supplierVia": "Bought through (supplier file)",
+      "supplierSource": "Where the price came from",
+      "supplierDate": "Price read on",
+      "supplierLink": "Link",
+      "supplierPriceBreaks": "Price breaks",
+      "price_quantity": "From quantity",
+      "price_unitPrice": "Unit price",
+      "price_unitPriceHigh": "Unit price, high",
+      "priceBreakAdd": "Add price break",
+      "priceBreakRemove": "Remove price break",
+      "supplierAdd": "Add supplier",
+      "supplierRemove": "Remove supplier",
+      "supplierNone": "No supplier yet: the sourcing check names this part.",
+      "supplierUnreadable": "The supplier terms of this part are not JSON. Set them in the code.",
+      "supplierSameName": "Two suppliers have the same name.",
+      "supplierBadCurrency": "A currency is three capital letters: USD.",
+      "supplierBadDate": "A date is YYYY-MM-DD.",
+      "supplierBadNumber": "A price break takes a whole quantity from 1 and a price from 0; its high price is not under its low one.",
+      "supplierLeadTimeHigh": "Lead time, high (days)",
+      "supplierSamplesDays": "Samples (days)",
+      "supplierTooling": "Tooling (a cost, or unknown)",
+      "supplierFile": "Supplier file",
+      "supplierService": "Bought through (service)",
+      "supplierKind": "Offer",
+      "kind_stock": "Stock",
+      "kind_quote": "Quote",
+      "kind_listing": "Listing",
+      "kind_broker": "Broker lot",
+      "supplierConfidence": "Can be bought at",
+      "confidence_default": "As its kind says",
+      "confidence_firm": "Firm",
+      "confidence_indication": "An indication",
+      "supplierBadTooling": "Tooling is a cost from 0, or the word unknown.",
+      "alternates": "Alternates",
+      "need": "Need per order",
+      "need_spares": "Spares per order",
+      "need_attrition": "Attrition (rate)",
+      "need_attritionMin": "Attrition, at least",
+      "need_multiple": "Round up to a multiple of",
+      "alternate": "Alternate",
+      "alternateAdd": "Add alternate",
+      "alternateRemove": "Remove alternate",
+      "alternate_manufacturer": "Manufacturer",
+      "alternate_mpn": "Manufacturer part (MPN)",
+      "alternate_note": "Note",
+      "alternate_datasheet": "Datasheet",
+      "alternate_approved": "Approved",
+      "alternate_differences": "Differences, one a line",
+      "alternate_differencesHint": "rated stroke 1.5 mm, not 2.0 mm",
+      "alternateOffers": "{count, plural, one {# offer} other {# offers}} in the code"
+    }
+  },
+  "schSymbolLibrary": {
+    "searchPlaceholder": "Search symbols…",
+    "categories": {
+      "passive": "Passive",
+      "semiconductor": "Semiconductor",
+      "ic": "IC",
+      "power": "Power",
+      "connector": "Connector",
+      "other": "Other"
+    },
+    "count": "{count} in document · click to place",
+    "countWithLibraries": "{count} in document · {libCount} in libraries · click to place",
+    "libGroup": "Libraries (add on place)",
+    "powerBadge": "Pwr",
+    "pinBadge": "{count}p",
+    "noMatch": "No symbols match."
+  },
+  "pcbEditor": {
+    "loading": "Parsing PCB…",
+    "loadError": "Failed to load PCB: {message}",
+    "toolbar": {
+      "groups": {
+        "tools": "Tools",
+        "view": "View",
+        "board": "Board",
+        "edit": "Edit",
+        "checks": "Checks",
+        "output": "Output"
+      },
+      "fit": {
+        "title": "Fit to view"
+      },
+      "zoomIn": {
+        "title": "Zoom in"
+      },
+      "zoomOut": {
+        "title": "Zoom out"
+      },
+      "undo": {
+        "label": "Undo",
+        "withLabel": "Undo: {label}"
+      },
+      "redo": {
+        "label": "Redo"
+      },
+      "updateFromSch": {
+        "title": "Place unplaced schematic parts with their library footprints"
+      },
+      "findPlaceholder": "Find ref…",
+      "ruleWidth": "{rule} class: {width} mm",
+      "ruleWidthTitle": "Net class {rule} draws {net} at {width} mm, wider than the width chosen"
+    },
+    "panel": {
+      "layers": "Layers",
+      "stackup": {
+        "title": "Number of copper layers in the board stackup",
+        "label": "Copper layers"
+      },
+      "objectRows": {
+        "footprints": "Footprints / Pads",
+        "zoneFills": "Zone fills",
+        "text": "Text",
+        "ratsnest": "Ratsnest (airwires)"
+      },
+      "placingHint": "placing <accent>{id}</accent> — click the board (or drag from the library)",
+      "placementOptimizer": {
+        "title": "Layout constraints",
+        "convictionLabel": "{ref} conviction",
+        "convictionTitle": "How much you mean this footprint's position: 0 = free, 1 = pinned",
+        "netClass": {
+          "normal": "Normal",
+          "noisy": "Noisy",
+          "sensitive": "Sensitive"
+        },
+        "criticalityLabel": "Criticality",
+        "criticalityTitle": "Net criticality — higher = the placer and the router shorten it first",
+        "currentLabel": "Current (A)",
+        "currentTitle": "Signal current (A) — field source strength for the EMI term",
+        "counts": "Classified nets {nets} · held parts {pinned}",
+        "countsTitle": "Nets classed noisy or sensitive, and parts with a conviction. Each is a constraint in the board file.",
+        "netEdit": "Net class of {net}",
+        "convictionEdit": "Conviction of {ref}"
+      },
+      "bom": {
+        "title": "Bill of materials"
+      },
+      "drc": {
+        "title": "DRC ({count})",
+        "filter": {
+          "all": "All {count}",
+          "error": "Errors {count}",
+          "warning": "Warnings {count}"
+        },
+        "none": "No violations.",
+        "noneAtSeverity": "None at this severity.",
+        "accepted": "Accepted by {id}",
+        "severity": {
+          "error": "Error",
+          "warning": "Warning"
+        }
+      },
+      "selection": {
+        "title": "Selection",
+        "nothingSelected": "Nothing selected",
+        "rotate90": "Rotate 90",
+        "flip": "Flip",
+        "delete": "Delete",
+        "pad": {
+          "number": "Pad {number}",
+          "netLabel": "Net",
+          "noNet": "(no net)",
+          "netAria": "Pad net"
+        },
+        "track": {
+          "title": "Track",
+          "rule": "Routing rule",
+          "rules": {
+            "45": "Route at 45°",
+            "90": "Route at 90°",
+            "any": "Route at any angle"
+          }
+        },
+        "via": {
+          "title": "Via"
+        },
+        "fields": {
+          "library": "Library",
+          "layer": "Layer",
+          "rotation": "Rotation",
+          "position": "Position",
+          "shape": "Pad",
+          "layers": "Layers",
+          "netLength": "Net length"
+        }
+      },
+      "board": {
+        "title": "Board",
+        "stats": {
+          "footprints": "Footprints",
+          "pads": "Pads",
+          "tracks": "Tracks",
+          "arcs": "Arcs",
+          "vias": "Vias",
+          "zones": "Zones",
+          "nets": "Nets",
+          "trackLength": "Track length",
+          "thickness": "Thickness",
+          "size": "Size"
+        }
+      },
+      "nets": {
+        "title": "Nets ({count})",
+        "filterPlaceholder": "Filter nets…"
+      }
+    },
+    "hints": {
+      "select": "click = select · drag empty = box-select · shift-click = multi · drag footprint(s) = move · middle-drag = pan · scroll = zoom",
+      "track": "click = commit legs · / = angle · space = flip corner · backspace = undo segment · esc / right-click / double-click = end",
+      "via": "click = place via",
+      "line": "click two points to draw a line on {layer} · esc = end",
+      "text": "click to place text on {layer}",
+      "delete": "click = delete element",
+      "footprint": "pick a footprint from the library → click board to place",
+      "zone": "click = a corner of the zone on {layer} · a corner on a pad of its net · enter / double-click / first corner = close · backspace = undo corner · esc = cancel"
+    },
+    "measure": {
+      "info": "Dist {d} mm · dx {dx} · dy {dy} mm",
+      "clickEndPoint": " · click end point"
+    },
+    "routeTooltip": {
+      "main": "Len {len} mm · {ang}° · {angleMode} · {width} mm",
+      "angleMode": {
+        "45": "45°",
+        "90": "90°",
+        "free": "Any angle",
+        "arc": "Arc corner"
+      },
+      "snap": " · snap"
+    },
+    "toast": {
+      "shoveConflict": "Shove: route has unresolved conflicts",
+      "shoveFailed": "Shove failed: {message}",
+      "footprintLoading": "Footprint still loading — try again",
+      "placeFailed": "Place failed: {message}",
+      "routeIncomplete": "Routed {routed, plural, one {# net} other {# nets}}. Not routed ({count}): {connections}",
+      "diffPairRouted": "Routed diff pair {net1} / {net2}",
+      "tuned": "Length {oldLen} → {newLen} mm",
+      "footprintNotFound": "No footprint matching \"{query}\"",
+      "updateFromSchSummary": "{added} placed",
+      "updateFromSchUnresolved": ", {count} unresolved",
+      "updateFromSch": "Update from Sch: {summary}",
+      "updateFromSchFailed": "Update from Sch failed: {message}",
+      "readOnly": "Read-only — cannot save",
+      "saved": "Saved",
+      "saveFailed": "Save failed: {message}",
+      "drcResult": "DRC: {count, plural, one {# violation} other {# violations}}",
+      "zonesFilled": "Filled {count, plural, one {# zone} other {# zones}}: {area} mm² of copper",
+      "laidOut": "Laid out: every net routed, {drc, plural, one {# DRC error} other {# DRC errors}}, score {score}",
+      "layoutIncomplete": "Laid out with {count, plural, one {# connection} other {# connections}} not routed",
+      "layoutScored": "Layout score {total} · {failing, plural, =0 {every check passes} one {# check fails} other {# checks fail}}",
+      "layoutChecked": "{failing, plural, =0 {Every layout check passes} one {# layout check fails} other {# layout checks fail}}",
+      "netsRouted": "Routed {routed, plural, one {# net} other {# nets}}, {left, plural, one {# connection} other {# connections}} left",
+      "groupPlaced": "Placed {count, plural, one {# part} other {# parts}}",
+      "rippedUp": "Removed {count, plural, one {# piece} other {# pieces}} of copper",
+      "constrained": "The constraint is written into the board",
+      "bomCsvSaved": "BOM CSV saved to your Drive",
+      "bomIdentityUpdated": "Updated BOM identity for {refs}",
+      "bomOffersUpdated": "Updated BOM offers for {refs}",
+      "trackTouchesNothing": "Start or end the track on a pad, a via or a track. On a board whose schematic owns the nets, copper that touches nothing has no net.",
+      "textEmpty": "Type the text in the options bar first.",
+      "filesWritten": "{count, plural, one {Wrote {name}.} other {Wrote # files.}}",
+      "writeFailed": "Could not write the files: {message}",
+      "zoneAdded": "Zone on {layer}, net {net}. Fill zones makes its copper.",
+      "zoneTouchesNothing": "No corner of the zone is on a pad, a via or a track of {net}. On a board whose schematic owns the nets, a zone has its net from what its corners land on.",
+      "libraryDropOnPart": "Drop {name} on a part of the board, or select a part first.",
+      "libraryUnread": "{ref} cannot be read."
+    },
+    "statusBar": {
+      "x": "X {value}",
+      "y": "Y {value} mm",
+      "grid": "Grid {value} mm",
+      "tool": "Tool: {tool}",
+      "selectedCount": "{count, plural, one {# selected} other {# selected}}"
+    }
+  },
+  "pcbLayerList": {
+    "title": "Layers",
+    "noStack": "This board states no cross-section, so it has no layer planes. Fill in Board Setup → Physical Stackup and the planes and layer tags follow from it.",
+    "offset": "{mm} mm",
+    "noOffset": "Elevation not stated",
+    "members": "{count, plural, one {# body} other {# bodies}}",
+    "show": "Show {layer}",
+    "hide": "Hide {layer}"
+  },
+  "sheetView": {
+    "aria": "Schematic sheet, {nets} nets",
+    "nets": "{count, plural, one {# net} other {# nets}}",
+    "dangling": "{node} is bound to something that is gone:",
+    "fit": "Fit to view",
+    "undo": "Undo",
+    "redo": "Redo",
+    "remove": "Delete",
+    "save": "Save",
+    "saving": "Saving…",
+    "readOnly": "Read-only: select, pan and zoom.",
+    "unsaved": "Unsaved changes",
+    "saved": "No unsaved changes",
+    "wireStart": "Click a pin or junction to start.",
+    "wireEnd": "Click the end pin or junction. Esc cancels.",
+    "choosePart": "Choose a part…",
+    "selected": "Selected: {node}",
+    "placeholder": "Dashed boxes are pin-derived placeholders, not library artwork.",
+    "component": "Component",
+    "addComponent": "Add component",
+    "idealHint": "Ideal simulation parts. Assign a footprint before board placement.",
+    "ideal": {
+      "R": "Resistor",
+      "C": "Capacitor",
+      "L": "Inductor",
+      "V": "DC voltage source",
+      "I": "DC current source",
+      "GND": "Ground"
+    },
+    "value": "Value",
+    "applyValue": "Apply value",
+    "rotate": "Rotate 90°",
+    "mirrorX": "Mirror left to right",
+    "mirrorY": "Mirror top to bottom",
+    "ercPass": "ERC: no electrical rule violations.",
+    "accepted": "Accepted ({id}): {message}",
+    "skipped": "Not run ({id}): {reason}",
+    "refused": "Accept {id} refused: {reason}",
+    "logisticsCost": "Unit cost at {quantity}: {total}{unpriced, plural, =0 {} one { (# part has no price)} other { (# parts have no price)}}",
+    "logisticsLead": "longest lead time: {days} days ({line})",
+    "logisticsLeadUnknown": "No lead time is known",
+    "boardPlacement": "Place on board",
+    "backToSheet": "Back to schematic",
+    "placementHint": "Choose a part and footprint, then click the board. Repeat to move it. When all parts are placed, open PCB to route copper and run DRC.",
+    "footprintHint": "These are generic authored pad patterns. Verify pad dimensions against your selected parts and fabrication process.",
+    "groups": {
+      "board": "Board",
+      "tools": "Tools",
+      "edit": "Edit"
+    },
+    "parts": "Parts",
+    "check": "Check",
+    "place": "Place parts",
+    "placementHintShort": "Click the board to place the part. Then route it in PCB.",
+    "codePart": "Code part: a file in the drive that declares parts, by its path from this circuit",
+    "codePartShort": "Code part",
+    "codePartTitle": "A code part runs a file that declares parts; an edit to what it declares is written into that file",
+    "addCodePart": "Add code part",
+    "createBoardHint": "Create the board first: Create board, in the tool row.",
+    "noFootprint": "No footprint yet",
+    "libraryNoSymbol": "{name} holds no symbol.",
+    "libraryCodeElsewhere": "{ref} is on another drive. A code part is a file in the folder of this circuit or below it.",
+    "libraryNotTaken": "The sheet does not take {name}.",
+    "pinoutVerified": "Pinout verified",
+    "footprintVerified": "Footprint verified",
+    "verifiedHint": "memory, datasheet <url> p. <page>, <YYYY-MM-DD>, or measured <YYYY-MM-DD>",
+    "applyVerified": "Apply verification",
+    "partNumber": "Part number",
+    "manufacturer": "Manufacturer",
+    "mpn": "MPN",
+    "rating": "Rating",
+    "attrs": "Attributes",
+    "applyField": "Set field",
+    "removeAttr": "Remove attribute",
+    "attrName": "Attribute name",
+    "attrValue": "Value",
+    "addAttr": "Add attribute"
+  },
+  "thermal": {
+    "refused": "The thermal overlay could not be produced:",
+    "range": "{min} – {max} K",
+    "applied": "{watts} W applied",
+    "unplaced": "{ref} dissipates {watts} W and is not placed on this board, so the field is short by that much.",
+    "trust": {
+      "trusted": "Trusted",
+      "degraded": "Degraded",
+      "unreliable": "Unreliable"
+    },
+    "clause": "Precondition clause: {clause}",
+    "method": {
+      "planar-extraction": "Planar extraction (closed form)",
+      "field": "3D field solve",
+      "refused": "Refused"
+    }
+  },
+  "sheetLibrary": {
+    "title": "Component libraries",
+    "file": "Symbol library file",
+    "symbol": "Library symbol",
+    "style": "Symbol body style",
+    "add": "Add library component",
+    "footprintFile": "Footprint library file",
+    "footprintExists": "There is already a different {path} beside this circuit; rename one of them.",
+    "deleteComponent": "Delete component and attached copper",
+    "fileShort": "Symbol library",
+    "footprintFileShort": "Footprint library",
+    "drive": "Symbol library in the drive, by its path from this circuit",
+    "driveShort": "Library path",
+    "driveTitle": "A library in the drive: a part added from it names the library by its path, so a circuit in code names the symbol by its ref",
+    "open": "Open",
+    "notFound": "There is no {path} beside this circuit"
+  },
+  "sheetAnalysis": {
+    "title": "Simulation",
+    "stale": "Out of date. Run the simulation again.",
+    "dcResult": "DC node voltages",
+    "probe": "Probe net",
+    "magnitude": "Magnitude (V)",
+    "voltage": "Voltage (V)",
+    "frequency": "Frequency (Hz)",
+    "time": "Time (s)",
+    "phase": "Phase (degrees)",
+    "samples": "{count} samples",
+    "sampleTable": "Simulation samples",
+    "samplePages": "Simulation sample pages",
+    "previous": "Previous samples",
+    "next": "Next samples",
+    "hint": "Run Analysis from the tool row to see the net voltages here."
+  },
+  "surfaceBoard": {
+    "missingCad": "The CAD file was not found.",
+    "loadHint": "Load a CAD part to select its planar faces.",
+    "atlas": "Unfolded CAD faces",
+    "cadRef": "CAD file (.3d.tsx)",
+    "load": "Load CAD part",
+    "faceHint": "Click planar faces in the 3D view. Click a selected face again to remove it. Finish face selection before placing components.",
+    "placeHint": "Choose a component and footprint, then click a face in the unfolded view.",
+    "routeHint": "Click a pad, click any bend points, then click another pad on the same net.",
+    "cancelRoute": "Cancel route",
+    "clear": "No surface violations.",
+    "removePart": "Remove placement",
+    "removeTrace": "Remove trace",
+    "stackHint": "Declare the copper and the existing CAD substrate. This does not add a substrate slab.",
+    "undo": "Undo",
+    "redo": "Redo",
+    "groups": {
+      "tools": "Tools",
+      "edit": "Edit"
+    }
+  },
+  "assembly": {
+    "title": "PCB assembly",
+    "filename": "Assembly filename",
+    "new": "New assembly",
+    "open": "Open assembly",
+    "save": "Save assembly",
+    "unsaved": "Unsaved changes",
+    "sameFolder": "Enter a .3d.tsx filename in this folder. Board paths are relative to this folder.",
+    "missing": "The assembly file does not exist.",
+    "notAssembly": "This file is not a 3D assembly.",
+    "opened": "Assembly opened.",
+    "saved": "Assembly saved.",
+    "description": "Place linked boards in 3D and connect their pins. The assembly stores relative references and cable connections; each board keeps its own schematic and layout.",
+    "boardPath": "Board path",
+    "addBoard": "Add board",
+    "board": "Board",
+    "chooseBoard": "Choose a board",
+    "placement": "Placement",
+    "position": "Position",
+    "removeBoard": "Remove board",
+    "connections": "Cable connections",
+    "from": "From pin",
+    "to": "To pin",
+    "choosePin": "Choose a pin",
+    "connect": "Connect pins",
+    "removeConnection": "Remove connection",
+    "check": "Check assembly",
+    "simulate": "Run assembly DC",
+    "checksPass": "Assembly checks passed.",
+    "voltages": "Assembly DC voltages",
+    "net": "Net",
+    "readOnly": "This host cannot save an assembly.",
+    "rotationAxis": "Rotation {axis} (°)",
+    "undo": "Undo",
+    "redo": "Redo"
+  },
+  "operations": {
+    "drc": {
+      "label": "Design rule check",
+      "description": "Checks the board against its design rules and lists every violation.",
+      "params": {
+        "clearance": "Clearance",
+        "trackWidth": "Track width",
+        "viaDiameter": "Via diameter",
+        "viaDrill": "Via drill",
+        "annularRing": "Annular ring",
+        "holeClearance": "Hole clearance",
+        "edgeClearance": "Edge clearance"
+      }
+    },
+    "fillZones": {
+      "label": "Fill zones",
+      "description": "Fills the copper pours. A fill is derived from the board, so it is shown and plotted, not saved.",
+      "params": {
+        "connect": "Pad connection",
+        "thermalSpokeWidth": "Spoke width",
+        "thermalGap": "Relief gap",
+        "clearance": "Clearance",
+        "minThickness": "Minimum width"
+      },
+      "values": {
+        "connect": {
+          "thermal": "Thermal relief",
+          "solid": "Solid"
+        }
+      }
+    },
+    "diffPair": {
+      "label": "Diff pair",
+      "description": "Routes two nets as a differential pair, side by side at a fixed gap.",
+      "params": {
+        "net": "Net",
+        "pairNet": "Pair net",
+        "layer": "Layer",
+        "width": "Width",
+        "gap": "Gap"
+      }
+    },
+    "tuneLength": {
+      "label": "Tune length",
+      "description": "Lengthens a track with meanders to a target length.",
+      "params": {
+        "track": "Track",
+        "length": "Target length",
+        "amplitude": "Amplitude"
+      }
+    },
+    "fabricate": {
+      "label": "Fabricate",
+      "description": "Writes the manufacturing files of the board (Gerber, drill, BOM, pick-and-place and more) beside it, with every pour filled.",
+      "params": {
+        "gerber": "Gerber layers",
+        "drill": "Drill files",
+        "bom": "BOM (CSV)",
+        "pickplace": "Pick and place (CSV)",
+        "fabNotes": "Fab notes (what is ordered)",
+        "gerberJob": "Gerber job",
+        "drillMap": "Drill map (SVG)",
+        "ipc2581": "IPC-2581",
+        "odbpp": "ODB++",
+        "jlcpcb": "JLCPCB BOM + CPL",
+        "pcbway": "PCBWay BOM"
+      }
+    },
+    "plot": {
+      "label": "Plot",
+      "description": "Writes the board as an SVG plot in millimetres, with every pour filled.",
+      "params": {
+        "layers": "Layers",
+        "dark": "Dark background"
+      }
+    },
+    "model3d": {
+      "label": "3D model",
+      "description": "Writes the board as a 3D file beside it. STEP is an assembly: the board with its holes, and each part as its own 3D model where the footprint names one that can be read, else as a bounding body that says so.",
+      "params": {
+        "format": "Format"
+      },
+      "values": {
+        "format": {
+          "step": "STEP (solids)",
+          "obj": "OBJ (mesh)"
+        }
+      }
+    },
+    "exportKicad": {
+      "label": "Export KiCad",
+      "description": "Writes the board as a KiCad project beside it: the board (.kicad_pcb, with every technical layer so KiCad plots mask and paste), a schematic KiCad's parity check compares with the board, the net classes (.kicad_pro) and the footprint libraries the parts name (fp-lib-table). Open the .kicad_pro in KiCad.",
+      "params": {
+        "schematic": "Schematic"
+      }
+    },
+    "layoutScore": {
+      "label": "Layout score",
+      "description": "Measures the board against its constraints: each term of the objective (unrouted, DRC errors, overlaps, keep-outs, regions, wire length, vias …) with its weight, the weighted sum, and each layout check's verdict.",
+      "params": {
+        "checks": "With the checks"
+      }
+    },
+    "checkLayout": {
+      "label": "Check layout",
+      "description": "Runs the layout checks (placed, routed, DRC with the net classes, courtyards, keep-outs, regions, near, width, length, vias, skew, heat, octolinear, detour, return path) and says what each found and where.",
+      "params": {
+        "only": "Only these checks",
+        "limit": "Findings per check"
+      }
+    },
+    "constrain": {
+      "label": "Set a constraint",
+      "description": "Sets or removes one constraint of the board (a net class, a differential pair, a group, a keep-out, a heat rule, the objective). It is written into the board file as its element.",
+      "params": {
+        "constraint": "Element",
+        "name": "Name",
+        "attributes": "Attributes",
+        "remove": "Remove it"
+      },
+      "values": {
+        "constraint": {
+          "netclass": "Net class",
+          "diffpair": "Differential pair",
+          "group": "Group",
+          "keepout": "Keep-out",
+          "thermal": "Heat",
+          "objective": "Objective",
+          "bus": "Bus"
+        }
+      }
+    },
+    "placeGroup": {
+      "label": "Place a group",
+      "description": "Places the parts of one group (or the parts named) by the constraint model; the others stay. The copper of their nets is ripped up, to be routed again.",
+      "params": {
+        "group": "Group",
+        "parts": "Parts",
+        "seed": "Seed",
+        "channel": "Routing channel"
+      }
+    },
+    "routeNets": {
+      "label": "Route nets",
+      "description": "Routes what is still open of the nets named (all when none is named) with their net classes' width, clearance and via, from the copper they have, on the copper layers given (vias between them). Rip up asks it to remove the nets' copper first and route each whole; other copper always stays. Sensitive nets keep away from the field of noisy ones. Says what it could not route.",
+      "params": {
+        "nets": "Nets",
+        "ripUp": "Rip up first",
+        "layers": "Layers",
+        "grid": "Grid",
+        "rounds": "Negotiation rounds"
+      }
+    },
+    "ripUp": {
+      "label": "Rip up",
+      "description": "Removes the tracks and vias of the nets named.",
+      "params": {
+        "nets": "Nets"
+      }
+    },
+    "layout": {
+      "label": "Lay out",
+      "description": "Places and routes the board by its constraints, checks it, repairs what the DRC finds, and scores it; again with another seed, a wider channel or a finer grid until it is clean or the budget is spent. Says each attempt.",
+      "params": {
+        "place": "Parts to place",
+        "attempts": "Attempts",
+        "budgetMinutes": "Budget (minutes)",
+        "seed": "Seed",
+        "channel": "Routing channel",
+        "grid": "Grid",
+        "improve": "Keep improving",
+        "layers": "Copper layers",
+        "pour": "Ground plane",
+        "pourNets": "Nets to pour"
+      },
+      "values": {
+        "place": {
+          "unplaced": "Those with no place",
+          "all": "Every part not fixed",
+          "none": "None"
+        },
+        "pour": {
+          "ground": "For the ground net",
+          "none": "None"
+        }
+      }
+    },
+    "groups": {
+      "simulation": "Simulation",
+      "board": "Board",
+      "surface": "Surface",
+      "bom": "BOM",
+      "checks": "Checks"
+    },
+    "pins": {
+      "label": "Pins",
+      "description": "Lists the pins of a part with the net on each and the GPIO its name says: the table a firmware takes its pins from.",
+      "params": {
+        "part": "Part"
+      }
+    },
+    "analyze": {
+      "label": "Analysis",
+      "description": "Solves the circuit the sheet declares with the built-in solver: the DC operating point, an AC sweep or a transient run. It returns each net's values.",
+      "params": {
+        "kind": "Analysis",
+        "start": "Start frequency",
+        "stop": "Stop frequency",
+        "points": "Points",
+        "duration": "Duration",
+        "step": "Maximum step"
+      },
+      "values": {
+        "kind": {
+          "dc": "DC",
+          "ac": "AC sweep",
+          "transient": "Transient"
+        }
+      }
+    },
+    "excitation": {
+      "label": "Excitation",
+      "description": "Sets how an independent source drives the circuit: its AC magnitude and phase, and its waveform in a transient run. Levels are in volts for a voltage source and in amperes for a current source.",
+      "params": {
+        "source": "Source",
+        "acMagnitude": "AC magnitude",
+        "acPhase": "AC phase",
+        "waveform": "Transient waveform",
+        "offset": "Offset",
+        "amplitude": "Amplitude",
+        "frequency": "Frequency",
+        "phase": "Phase",
+        "low": "Low level",
+        "high": "High level",
+        "delay": "Delay",
+        "rise": "Rise time",
+        "fall": "Fall time",
+        "width": "Pulse width",
+        "period": "Period"
+      },
+      "values": {
+        "waveform": {
+          "constant": "Constant",
+          "sin": "Sine",
+          "pulse": "Pulse"
+        }
+      }
+    },
+    "createBoard": {
+      "label": "Create board",
+      "description": "Gives the circuit a board: a rectangular outline and a two-layer stack of the stated thicknesses.",
+      "params": {
+        "width": "Width",
+        "height": "Height",
+        "coreThickness": "Core thickness",
+        "copperThickness": "Copper thickness per face"
+      }
+    },
+    "assignFootprint": {
+      "label": "Assign footprint",
+      "description": "Gives a two-pin part a built-in pad pattern. Check the pad dimensions against the part and the fabrication process.",
+      "params": {
+        "part": "Part",
+        "footprint": "Footprint"
+      },
+      "values": {
+        "footprint": {
+          "smd-0805": "0805 chip",
+          "axial-7": {
+            "62": "Axial, 7.62 mm"
+          },
+          "header-2": {
+            "54": "Header, 2.54 mm"
+          }
+        }
+      }
+    },
+    "libraryFootprint": {
+      "label": "Library footprint",
+      "description": "Gives a part a footprint of a KiCad library in the drive: a .kicad_mod file in a .pretty folder, by its path from the circuit's file.",
+      "params": {
+        "part": "Part",
+        "file": "Footprint file"
+      }
+    },
+    "surfaceStack": {
+      "label": "Surface stack",
+      "description": "Declares the copper on the selected CAD faces and the body under it. It does not add a substrate slab.",
+      "params": {
+        "copperMaterial": "Copper material",
+        "copperThicknessMm": "Copper thickness",
+        "copperConductivity": "Copper conductivity",
+        "substrateThicknessMm": "Substrate thickness",
+        "substrateMaterial": "Substrate material"
+      }
+    },
+    "surfaceCheck": {
+      "label": "Check surfaces",
+      "description": "Checks the copper on the CAD faces: clearance between nets, copper outside its face, and nets that are not connected.",
+      "params": {
+        "clearance": "Minimum clearance"
+      }
+    },
+    "overrideOffer": {
+      "label": "Override offer",
+      "description": "Chooses another offer for one line of the quoted BOM and quotes again. The reason is saved in the BOM lock for reviewers and later builds.",
+      "params": {
+        "line": "Line",
+        "offer": "Offer",
+        "reason": "Reason"
+      }
+    },
+    "erc": {
+      "label": "Electrical rule check",
+      "description": "Checks the circuit against the electrical rules, with no editor open: pins left open, pin types that conflict on a net, a power input that no power output drives, and parts not placed on the sheet. It reads the netlist the circuit states and lists each violation with its pins and the code elements that declare them. The rules are CommandAGI's own; this is not KiCad's ERC."
+    },
+    "logistics": {
+      "label": "Logistics check",
+      "description": "Runs the logistics checks the circuit declares (sourcing, process, assembly, inspection, compliance, shipping, lifecycle, cost) on what its parts and its board's <fab> state, and rolls up the cost at the product quantities and the longest lead time. Each finding names the part. Prices are the ones the code states; nothing is fetched."
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "Select",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "move": {
+      "label": "Move",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "track": {
+      "label": "Track",
+      "options": {
+        "layer": "Layer",
+        "net": "Net",
+        "angle": "Track angle",
+        "shove": "Shove",
+        "grid": "Grid",
+        "width": "Width"
+      },
+      "values": {
+        "angle": {
+          "45": "45°",
+          "90": "90°",
+          "free": "Any angle",
+          "arc": "Arc corner"
+        }
+      }
+    },
+    "via": {
+      "label": "Via",
+      "options": {
+        "net": "Net",
+        "grid": "Grid"
+      }
+    },
+    "footprint": {
+      "label": "Footprint",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "line": {
+      "label": "Line",
+      "options": {
+        "layer": "Layer",
+        "width": "Width",
+        "grid": "Grid"
+      }
+    },
+    "text": {
+      "label": "Text",
+      "options": {
+        "layer": "Layer",
+        "text": "Text",
+        "size": "Size",
+        "grid": "Grid"
+      }
+    },
+    "dimension": {
+      "label": "Dimension",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "measure": {
+      "label": "Measure"
+    },
+    "delete": {
+      "label": "Delete"
+    },
+    "sch-select": {
+      "label": "Select",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "sch-wire": {
+      "label": "Wire",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "sch-label": {
+      "label": "Label",
+      "options": {
+        "name": "Label",
+        "grid": "Grid"
+      }
+    },
+    "sch-junction": {
+      "label": "Junction",
+      "options": {
+        "grid": "Grid"
+      }
+    },
+    "sch-symbol": {
+      "label": "Symbol",
+      "options": {
+        "symbol": "Symbol",
+        "grid": "Grid"
+      }
+    },
+    "sch-power": {
+      "label": "Power",
+      "options": {
+        "net": "Net",
+        "grid": "Grid"
+      },
+      "values": {
+        "net": {
+          "GND": "GND",
+          "+3V3": "+3V3",
+          "+5V": "+5V",
+          "VCC": "VCC",
+          "+12V": "+12V"
+        }
+      }
+    },
+    "sch-delete": {
+      "label": "Delete"
+    },
+    "sheet-select": {
+      "label": "Select"
+    },
+    "sheet-wire": {
+      "label": "Wire"
+    },
+    "sheet-junction": {
+      "label": "Junction"
+    },
+    "sheet-symbol": {
+      "label": "Symbol",
+      "options": {
+        "part": "Part",
+        "unit": "Unit"
+      }
+    },
+    "sheet-netlabel": {
+      "label": "Net label",
+      "options": {
+        "name": "Net name"
+      }
+    },
+    "sheet-pan": {
+      "label": "Pan"
+    },
+    "board-place": {
+      "label": "Place parts",
+      "options": {
+        "part": "Board component",
+        "rotation": "Rotation",
+        "side": "Side"
+      },
+      "values": {
+        "side": {
+          "top": "F.Cu",
+          "bottom": "B.Cu"
+        }
+      }
+    },
+    "surface-faces": {
+      "label": "Select faces"
+    },
+    "surface-place": {
+      "label": "Place components",
+      "options": {
+        "part": "Component",
+        "rotation": "Rotation"
+      }
+    },
+    "surface-route": {
+      "label": "Route traces",
+      "options": {
+        "width": "Trace width"
+      }
+    },
+    "zone": {
+      "label": "Zone",
+      "options": {
+        "layer": "Layer",
+        "net": "Net",
+        "clearance": "Clearance",
+        "priority": "Priority",
+        "grid": "Grid"
+      }
+    }
+  },
+  "changesPanel": {
+    "title": "Changes",
+    "noHost": "This file's drive has no host to compare its versions on. Open the file from a folder of this computer.",
+    "since": "What the edits do since the file's last commit.",
+    "comparing": "Comparing the two versions…",
+    "notCompared": "Not compared: {reason}",
+    "same": "No change since the last commit.",
+    "partAdded": "Part {ref} added {value}",
+    "partRemoved": "Part {ref} removed {value}",
+    "partChanged": "Part {ref}: {fields}",
+    "partMoved": "Part {ref} moved {distance} mm on the board",
+    "partPlaced": "Part {ref} placed on the board",
+    "partUnplaced": "Part {ref} taken off the board",
+    "netAdded": "Net {name} added: {pins}",
+    "netRemoved": "Net {name} removed",
+    "netRenamed": "Net {from} renamed {to}",
+    "netChanged": "Net {name}: {pins}",
+    "pinMoved": "Pin {pin} moved from {from} to {to}",
+    "noNet": "No net",
+    "copper": "Copper on {net}: {from} → {to} mm ({delta} mm)",
+    "legend": "On the sheet and the board: added parts and nets are green, changed ones teal, moved ones blue (a part moved on the board, or a pin of it moved to another net)."
+  },
+  "sheetPins": {
+    "title": "Pins",
+    "hint": "Run Pins on a part to list its pins with their nets.",
+    "stale": "Out of date. Run Pins again.",
+    "number": "Pin",
+    "name": "Name",
+    "net": "Net",
+    "gpio": "GPIO",
+    "open": "Open",
+    "table": "Pins of {ref}"
+  },
+  "bodiesPanel": {
+    "title": "3D bodies",
+    "modelLabel": "The 3D document, by its path from the board's folder",
+    "modelPlaceholder": "../cad/Assembly.3d.tsx",
+    "join": "Join the board's parts to this 3D document",
+    "notThreeD": "Name a 3D document in code (.3d.tsx, .3d.py or .3d.rs)",
+    "reading": "Reading the 3D document and the files it places…",
+    "empty": "Name a 3D document to join each part to its body by designator and part number.",
+    "counts": "{mapped} mapped, {mismatch} part number differs, {missing} with no body",
+    "status": {
+      "mapped": "Mapped",
+      "pn_mismatch": "Part number differs",
+      "missing": "No body"
+    },
+    "noBody": "No body",
+    "unclaimed": "{count} bodies with a part number that no part claims"
+  },
+  "bomTab": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the circuit declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "notRun": "The roll-up did not run: {reason}"
+  }
+}

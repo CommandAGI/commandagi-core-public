@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "CommandAGI";
+"NSCameraUsageDescription" = "CommandAGI streams your camera in Worker mode when you make this computer available.";
+"NSMicrophoneUsageDescription" = "CommandAGI streams your microphone in Worker mode when you make this computer available.";

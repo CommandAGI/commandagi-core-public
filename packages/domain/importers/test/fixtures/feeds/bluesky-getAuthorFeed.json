@@ -1,0 +1,46 @@
+{
+  "feed": [
+    {
+      "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3lbxyz2kq2c2a",
+        "cid": "bafyreia3tbsfxe3cc75xrxyyn6qc42oupi73fxiox76prlyi5bpx7hr72u",
+        "author": { "did": "did:plc:z72i7hdynmk6r22z27h6tvur", "handle": "alex.bsky.social", "displayName": "Alex Example", "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreia@jpeg", "labels": [], "createdAt": "2024-02-01T10:00:00.000Z" },
+        "record": { "$type": "app.bsky.feed.post", "createdAt": "2026-11-14T09:12:00.000Z", "langs": ["en"], "text": "Morning light over the Seine." },
+        "replyCount": 1, "repostCount": 2, "likeCount": 7, "quoteCount": 0,
+        "indexedAt": "2026-11-14T09:12:01.234Z", "labels": []
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3lbxyz9rr4d2b",
+        "cid": "bafyreib2rxk3rh6kzwq4c2v6dmcnf4upw2tzalq7mhzosm2pv6mefdr6la",
+        "author": { "did": "did:plc:z72i7hdynmk6r22z27h6tvur", "handle": "alex.bsky.social", "displayName": "Alex Example" },
+        "record": {
+          "$type": "app.bsky.feed.post", "createdAt": "2026-11-14T11:40:00.000Z", "langs": ["en"], "text": "@priya.bsky.social yes, the 14:10 train.",
+          "reply": {
+            "root": { "uri": "at://did:plc:q6gjnaw2blty4crticxkmujt/app.bsky.feed.post/3lbxyw5ab1c2x", "cid": "bafyreihroot" },
+            "parent": { "uri": "at://did:plc:q6gjnaw2blty4crticxkmujt/app.bsky.feed.post/3lbxyw5ab1c2x", "cid": "bafyreihroot" }
+          }
+        },
+        "replyCount": 0, "repostCount": 0, "likeCount": 1, "quoteCount": 0,
+        "indexedAt": "2026-11-14T11:40:00.900Z"
+      },
+      "reply": {
+        "root": { "$type": "app.bsky.feed.defs#postView", "uri": "at://did:plc:q6gjnaw2blty4crticxkmujt/app.bsky.feed.post/3lbxyw5ab1c2x", "author": { "did": "did:plc:q6gjnaw2blty4crticxkmujt", "handle": "priya.bsky.social" } },
+        "parent": { "$type": "app.bsky.feed.defs#postView", "uri": "at://did:plc:q6gjnaw2blty4crticxkmujt/app.bsky.feed.post/3lbxyw5ab1c2x", "author": { "did": "did:plc:q6gjnaw2blty4crticxkmujt", "handle": "priya.bsky.social" } }
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:q6gjnaw2blty4crticxkmujt/app.bsky.feed.post/3lbxzaa77k2c2",
+        "cid": "bafyreiepost",
+        "author": { "did": "did:plc:q6gjnaw2blty4crticxkmujt", "handle": "Priya.bsky.social", "displayName": "Priya K" },
+        "record": { "$type": "app.bsky.feed.post", "createdAt": "2026-11-14T12:00:00.000Z", "text": "Basel by 17:00." },
+        "replyCount": 0, "repostCount": 1, "likeCount": 3, "quoteCount": 0,
+        "indexedAt": "2026-11-14T12:00:01.000Z"
+      },
+      "reason": { "$type": "app.bsky.feed.defs#reasonRepost", "by": { "did": "did:plc:z72i7hdynmk6r22z27h6tvur", "handle": "alex.bsky.social" }, "indexedAt": "2026-11-14T12:05:00.000Z" }
+    }
+  ],
+  "cursor": "2026-11-14T09:12:00.000Z"
+}

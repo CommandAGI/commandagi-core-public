@@ -1,0 +1,3920 @@
+{
+  "viewport": {
+    "dimension": {
+      "length": "Nilai dimensi",
+      "angle": "Sudut dalam derajat"
+    },
+    "curve": {
+      "point": "Titik {index} dari {curve}",
+      "startTangent": "Garis singgung awal {curve}",
+      "endTangent": "Garis singgung akhir {curve}"
+    }
+  },
+  "domainBar": {
+    "ariaLabel": "Domain",
+    "domains": {
+      "solid": {
+        "label": "Solid",
+        "hint": "B-rep 3D parametrik"
+      },
+      "mesh": {
+        "label": "Mesh",
+        "hint": "Mesh segitiga (WRL/GLB/OBJ/STL)"
+      },
+      "volume": {
+        "label": "Volume",
+        "hint": "Gaussian splat, volume voxel, awan titik, kerangka"
+      },
+      "simulate": {
+        "label": "Simulasi",
+        "hint": "Dinamika — jalankan desain sebagai simulasi fisika"
+      },
+      "touch": {
+        "label": "Touch",
+        "hint": "Touch the live world with a finger: press a pin, a part or a socket, drag it, and push pins into sockets. Two fingers turn and zoom the view."
+      }
+    },
+    "makeHuman": {
+      "label": "Tubuh manusia",
+      "hint": "Mesh dasar hm08 dari MakeHuman, dibentuk ulang oleh target makro-nya — permukaan anatomi nyata dengan sendi dan bobot kulit milik MakeHuman, dibuat ulang dari parameter pada setiap pembangunan ulang."
+    },
+    "added": "{name} ditambahkan",
+    "place": {
+      "serverless": "On a server",
+      "container": "In a server container",
+      "moving": "Moving to a server",
+      "back": "Moving back to this page",
+      "refused": "Stays here: {reason}",
+      "why": "The simulation runs here: {why}"
+    }
+  },
+  "library": {
+    "unavailable": "Pustaka tidak tersedia di sini.",
+    "notAModel": "{name} bukan model 3D yang dapat ditempatkan dokumen ini.",
+    "noModel": "{name} has no 3D model to place: its definition names none.",
+    "notDrawn": "{name} is placed, but nothing of it is drawn: {reason}"
+  },
+  "sculptMode": {
+    "defaultFeatureName": "Pahat"
+  },
+  "app": {
+    "importFile": {
+      "multiSelectError": "Pilih berkas model bersama berkas material, buffer, dan tekstur pendampingnya.",
+      "multiPreviewNotice": "Pengimpor header hanya menampilkan pratinjau satu model setiap kali; model pertama yang dipilih digunakan.",
+      "readError": "Berkas itu tidak dapat dibaca: {error}"
+    },
+    "save": {
+      "error": "Tidak dapat menyimpan: {error}"
+    },
+    "simulation": {
+      "launching": "Memulai simulasi…",
+      "launchFailed": "Gagal memulai: {error}",
+      "launchGenericFailed": "Simulasi tidak dapat dimulai.",
+      "defaultTitle": "Desain",
+      "commandIgnored": "Command not read ({problem})",
+      "commandRefused": "The simulation refused {verb} at {at} s: {reason}",
+      "routeInside": "{person} cannot do goal {goal} ({do}): the place [{x}, {y}] m is in furniture",
+      "routeNoWay": "{person} cannot do goal {goal} ({do}): no way to [{x}, {y}] m round the furniture"
+    },
+    "rightTabs": {
+      "object": "Objek",
+      "studio": "Studio",
+      "checks": "Pemeriksaan",
+      "bom": "BOM",
+      "changes": "Perubahan",
+      "drawing": "Gambar"
+    },
+    "leftPanels": {
+      "tree": "Pohon",
+      "library": "Pustaka"
+    },
+    "simToolband": {
+      "group": "Simulasi",
+      "pauseTitle": "Jeda simulasi",
+      "pause": "Jeda",
+      "playTitle": "Jalankan desain sebagai simulasi fisika",
+      "resume": "Lanjutkan",
+      "play": "Putar",
+      "stepTitle": "Maju satu langkah",
+      "step": "Langkah",
+      "resetTitle": "Kembali ke pose yang dibuat",
+      "reset": "Atur ulang"
+    },
+    "header": {
+      "save": "Simpan",
+      "import": "Impor",
+      "export": "Ekspor",
+      "animate": "Animasikan",
+      "importTitle": "Impor berkas ({formats})",
+      "exportSelectedTitle": "Ekspor komponen yang dipilih",
+      "exportSceneTitle": "Ekspor seluruh studio",
+      "sketch2d": "2D",
+      "sketch2dTitle": "Tampilkan sketsa ini datar, dalam 2D",
+      "exportSketchTitle": "Ekspor sketsa ini (DXF, SVG, PDF)"
+    },
+    "rebuilding": "Membangun ulang…",
+    "buildingParts": "Membangun {names}… {done} dari {total}",
+    "lastBuildShown": "Showing the last build; the new one is building…",
+    "draftShown": "Drawn on this page; the exact build is on its way…",
+    "modeBanner": {
+      "sketch": "Sketsa",
+      "sketchConfirm": "Selesaikan sketsa",
+      "sculpt": "Pahat",
+      "sculptConfirm": "Simpan sebagai badan mesh",
+      "paint": "Cat",
+      "paintConfirm": "Terapkan cat"
+    },
+    "kernelError": "Kernel gagal dimuat: {error}",
+    "hostCodeFailed": {
+      "title": "{source} did not run",
+      "exited": "{source} exited with {code}",
+      "lastGood": "The body shown is the last good result, not one made with the values shown.",
+      "noResult": "No result was made with these values, and there is no earlier one to show.",
+      "stderr": "The program's error output"
+    },
+    "rebuildFailure": {
+      "title": "Solid belum dibangun ulang",
+      "retry": "Coba lagi",
+      "retrying": "Mencoba lagi…",
+      "dismiss": "Tutup"
+    },
+    "kernelRecovery": {
+      "undo": "Batalkan perubahan terakhir",
+      "reload": "Muat ulang editor"
+    }
+  },
+  "paintMode": {
+    "stickerImage": "Gambar stiker",
+    "clearAllPaint": "Hapus semua cat",
+    "clear": "Hapus"
+  },
+  "fabrication": {
+    "title": "Fabrikasi",
+    "error": {
+      "dismissLabel": "Tutup"
+    },
+    "making": {
+      "label": "Membuat:",
+      "wholeModel": "Seluruh model",
+      "selectPrompt": "Pilih sisi / tepi"
+    },
+    "target": {
+      "selectedFace": "Sisi yang dipilih",
+      "edgesCount": "{count, plural, one {# tepi} other {# tepi}}"
+    },
+    "operationSelect": {
+      "ariaLabel": "Operasi"
+    },
+    "profileSelect": {
+      "ariaLabel": "Profil"
+    },
+    "groups": {
+      "print": "Cetak",
+      "drill": "Bor",
+      "mill": "Frais",
+      "cut": "Potong"
+    },
+    "produceButton": {
+      "running": "{verb}…",
+      "cutSelection": "{verb} {target}",
+      "selectFaceToCut": "Pilih sisi untuk dipotong",
+      "produceBody": "{verb} badan yang dipilih",
+      "produceWhole": "{verb} seluruh model"
+    },
+    "hints": {
+      "selectFace": "Pilih sisi datar (atau tepi yang tersambung) di viewport untuk dipotong.",
+      "needsGeometry": "Buat dulu badan solid — fabrikasi membutuhkan geometri.",
+      "camServer": "Operasi pengurangan berjalan di server CAM (FreeCAD Path) — atur CAM_URL untuk mengaktifkannya.",
+      "planarNote": "Menelusuri garis luar sisi yang dipilih (atau tepi) — dibuat di peramban, tanpa server."
+    },
+    "errors": {
+      "saveLinkFailed": "Tautan tidak dapat disimpan.",
+      "listFilesFailed": "Berkas di drive Anda tidak dapat didaftar.",
+      "modelNotReady": "Model belum siap.",
+      "noProfileParams": "Profil potong ini tidak memiliki parameter.",
+      "no2dProfile": "Profil 2D tidak dapat diambil — pilih satu sisi datar, atau tepi yang membentuk jalur.",
+      "cutSaveFailed": "Potongan dibuat, tetapi berkasnya tidak dapat disimpan.",
+      "cutFailedFallback": "Pemotongan gagal.",
+      "nothingToMake": "Tidak ada yang dibuat — model belum memiliki badan solid.",
+      "noMesh": "Badan yang dipilih tidak memiliki mesh — pilih badan solid, atau batalkan pilihan untuk seluruh model.",
+      "stepExportFailed": "Geometri tidak dapat diekspor ke STEP.",
+      "notConfigured": "{label} berjalan di instans server yang belum dikonfigurasi (atur {envVar}).",
+      "verbFailedFallback": "{verb} gagal.",
+      "gcodeSaveFailed": "{verb} berhasil, tetapi berkas G-code tidak dapat disimpan."
+    },
+    "outputs": {
+      "header": "Keluaran",
+      "attachButton": "Lampirkan",
+      "empty": "Belum ada keluaran fabrikasi. Iris komponen, atau lampirkan .gcode / mesh / .cam.tsx yang sudah ada.",
+      "openTitle": "Buka keluaran",
+      "profileSuffix": "· {value}",
+      "scopeModel": "model",
+      "scopeBoundTitle": "Terikat ke sebuah badan",
+      "scopeWholeTitle": "Seluruh model",
+      "detachLabel": "Lepaskan",
+      "defaultBodyName": "badan"
+    },
+    "attachPicker": {
+      "linkTo": "Tautkan ke {target}",
+      "theModel": "model",
+      "closeLabel": "Tutup",
+      "empty": "Belum ada berkas .gcode / mesh / .cam.tsx di drive Anda."
+    }
+  },
+  "toolbar": {
+    "groups": {
+      "new": "Baru",
+      "create": "Buat",
+      "modify": "Ubah",
+      "features": "Fitur",
+      "primitives": "Primitif",
+      "convert": "Konversi",
+      "pattern": "Pola",
+      "sheetMetal": "Sheet metal",
+      "weldment": "Weldments",
+      "surface": "Surface"
+    },
+    "sketch": {
+      "button": "Sketsa",
+      "title": "Sketsa — lalu pilih bidang acuan atau sisi untuk digambar"
+    },
+    "generate": {
+      "trigger": "Hasilkan",
+      "title": "Hasilkan konten 3D dengan model AI",
+      "tasks": {
+        "imageToSplat": "Gambar → Gaussian Splat",
+        "meshToSplat": "Model → Gaussian Splat",
+        "imageTo3d": "Gambar → Model 3D",
+        "textTo3d": "Teks → Model 3D"
+      }
+    },
+    "modify": {
+      "mateFlush": "Ratakan Pasangan",
+      "mateFlushTitle": "Pasangkan: pindahkan badan dari sisi kedua yang dipilih agar rata dengan sisi pertama (sisi sejajar)"
+    },
+    "convert": {
+      "trigger": "Konversi",
+      "titleReady": "Konversi pilihan ke representasi lain",
+      "toMesh": "Ke mesh",
+      "toPoints": "Ke awan titik",
+      "toSplat": "Ke gaussian splat",
+      "titlePick": "Convert a body, a mesh, a point cloud or a splat to another representation: choose one, then pick the body"
+    },
+    "fields": {
+      "planeFront": "Depan (XZ)",
+      "planeTop": "Atas (XY)",
+      "planeRight": "Kanan (YZ)"
+    },
+    "wire": {
+      "label": "Kawat",
+      "title": "Pasang kawat di antara dua port: klik awalnya, lalu ujungnya"
+    }
+  },
+  "propertiesPanel": {
+    "sectionTitle": "Dipilih",
+    "emptyHint": "Pilih fitur untuk mengedit parameternya.",
+    "export": {
+      "drawingTitle": "Gambar {name}",
+      "drawingTitleGeneric": "Gambar pilihan",
+      "drawingButton": "Buat gambar",
+      "exportTitle": "Ekspor {name}",
+      "exportTitleGeneric": "Ekspor pilihan",
+      "exportButton": "Ekspor objek",
+      "defaultSelectionName": "badan yang dipilih"
+    },
+    "sketchInfo": {
+      "points": "Titik: {count}",
+      "segments": "Segmen: {count}",
+      "constraints": "Batasan: {count}",
+      "regions": "Wilayah: {count}",
+      "solveStatus": {
+        "ok": "Baik",
+        "under": "Kurang",
+        "over": "Berlebih",
+        "inconsistent": "Tidak konsisten"
+      },
+      "fullyDefined": "Terdefinisi penuh",
+      "free": "{count, plural, one {# derajat kebebasan tersisa} other {# derajat kebebasan tersisa}}",
+      "conflicting": "Bertentangan: {list}",
+      "redundant": "Berlebih: {list}",
+      "problems": "{count, plural, one {# masalah struktural} other {# masalah struktural}}"
+    },
+    "conductor": {
+      "layer": "Lapisan",
+      "thickness": "Ketebalan akhir",
+      "realised": "Konektivitas terwujud",
+      "net": "Net",
+      "noNet": "Tidak berada di net mana pun",
+      "unbound": "{point} berakhir di udara — tempelkan ke pad atau tidak akan tersambung",
+      "dangling": "Pengikatan merujuk ke pad {pad}, yang sudah tidak ada",
+      "stranded": "Pengikatan merujuk ke titik {point}, yang tidak lagi dilewati oleh eksekusi ini",
+      "conductivity": "Konduktivitas",
+      "iacs": "100% IACS (tembaga yang dianil)",
+      "alsoOnNet": "Juga berada di net ini",
+      "notJoined": "Kedua ujung berada di net BERBEDA — eksekusi ini terputus"
+    },
+    "planar": {
+      "free": "Penempatan bebas — tidak ditahan pada bidang",
+      "plane": "Ditahan pada",
+      "u": "u (mm)",
+      "v": "v (mm)",
+      "rotation": "Rotasi (°)",
+      "side": "Sisi",
+      "top": "Sisi normal",
+      "bottom": "Sisi jauh",
+      "hold": "Tahan pada bidang",
+      "holdNone": "Dokumen ini tidak memiliki bidang acuan untuk menahannya — tambahkan satu terlebih dahulu",
+      "holdPick": "Pilih bidang…",
+      "release": "Lepaskan"
+    },
+    "mesh": {
+      "title": "Pengubah mesh",
+      "input": "Mesh masukan",
+      "choose": "Pilih mesh",
+      "operator": "Operator",
+      "target": "Mesh target",
+      "next": "Pengubah berikutnya",
+      "add": "Tambah pengubah",
+      "limits": "Mesh segitiga yang diimpor dan keluaran pengubah. Perubahan topologi atau tampilan yang tidak didukung menghasilkan galat; sumbernya tetap dapat diedit.",
+      "kinds": {
+        "displace": "Geser sepanjang normal",
+        "smooth": "Haluskan",
+        "subdivide": "Subdivisi",
+        "solidify": "Padatkan",
+        "shrinkwrap": "Bungkus susut"
+      }
+    },
+    "code": {
+      "declared": "Dideklarasikan oleh {file}: hanya baca di sini. Fiturnya diedit dalam kode.",
+      "declaredWritable": "Dideklarasikan oleh {file}. Setiap perubahan di sini ditulis ke dalamnya.",
+      "editTheCode": "Edit kode",
+      "parameters": "Parameter",
+      "changes": "Mengubah {names}, dideklarasikan oleh {file}"
+    }
+  },
+  "sketchToolbar": {
+    "groups": {
+      "draw": "Draw",
+      "edit": "Edit",
+      "create": "Buat",
+      "tools": "Alat",
+      "modify": "Ubah",
+      "snap": "Tempel",
+      "constraints": "Batasan",
+      "sketch": "Sketsa"
+    },
+    "modify": {
+      "mirrorX": "Cerminkan X",
+      "mirrorXTitle": "Cerminkan pilihan terhadap sumbu X",
+      "mirrorY": "Cerminkan Y",
+      "mirrorYTitle": "Cerminkan pilihan terhadap sumbu Y",
+      "mirrorLine": "Garis Cermin",
+      "mirrorLineTitle": "Cerminkan pilihan melintasi garis yang dipilih",
+      "construction": "Konstruksi",
+      "constructionTitle": "Aktifkan/nonaktifkan geometri konstruksi (acuan)",
+      "project": "Proyeksi",
+      "projectTitleNone": "Belum ada badan yang dibangun sebelum sketsa ini untuk diproyeksikan",
+      "projectTitleSelected": "Proyeksikan tepi badan yang dipilih — tepi tetap tertaut dan mengikuti model",
+      "projectTitleAll": "Proyeksikan tepi setiap badan sebelumnya — tepi tetap tertaut dan mengikuti model",
+      "pin": "Sematkan…",
+      "pinTitle": "Sematkan titik ini ke suatu tempat pada model",
+      "pinTitleNone": "Belum ada badan yang dibangun sebelum sketsa ini untuk disematkan",
+      "pinTitleNoPoint": "Pilih satu titik sketsa untuk disematkan",
+      "unpin": "Lepas sematan",
+      "unpinTitle": "Lepaskan titik ini dari {label} dan kembalikan ke solver",
+      "unproject": "Lepas tautan",
+      "unprojectTitle": "Hapus semua {count} proyeksi dan geometri yang dihasilkannya"
+    },
+    "snap": {
+      "enable": "Tempel",
+      "enableTitle": "Aktifkan penempelan",
+      "endpoint": "Ujung",
+      "endpointTitle": "Tempel ke ujung",
+      "midpoint": "Tengah",
+      "midpointTitle": "Tempel ke titik tengah",
+      "grid": "Kisi",
+      "gridTitle": "Tempel ke kisi",
+      "gridSizeTitle": "Ukuran kisi",
+      "auto": "Otomatis",
+      "autoTitle": "Tambahkan batasan horizontal/vertikal secara otomatis saat menggambar",
+      "model": "Model",
+      "modelTitle": "Tempel ke model yang diproyeksikan ke bidang ini — sudut, pusat lubang, titik tengah tepi",
+      "modelEdge": "Pada tepi",
+      "modelEdgeTitle": "Tempel juga di mana saja sepanjang tepi model yang diproyeksikan",
+      "autoOnce": "Batasi otomatis",
+      "autoOnceTitle": "Tahan garis yang digambar datar atau tegak dan satukan titik di satu tempat, sekali (pilihan atau seluruh sketsa)"
+    },
+    "constraints": {
+      "coincident": {
+        "label": "Berimpit",
+        "hint": "2 titik"
+      },
+      "horizontal": {
+        "label": "Horizontal",
+        "hint": "1 garis"
+      },
+      "vertical": {
+        "label": "Vertikal",
+        "hint": "1 garis"
+      },
+      "parallel": {
+        "label": "Sejajar",
+        "hint": "2 garis"
+      },
+      "perpendicular": {
+        "label": "Tegak lurus",
+        "hint": "2 garis"
+      },
+      "tangent": {
+        "label": "Singgung",
+        "hint": "garis+kurva atau 2 kurva"
+      },
+      "equal": {
+        "label": "Sama",
+        "hint": "2 garis atau 2 lingkaran"
+      },
+      "midpoint": {
+        "label": "Titik tengah",
+        "hint": "titik + garis"
+      },
+      "pointOnLine": {
+        "label": "Titik pada garis",
+        "hint": "titik + garis"
+      },
+      "pointOnCircle": {
+        "label": "Titik pada lingkaran",
+        "hint": "titik + lingkaran/busur"
+      },
+      "symmetric": {
+        "label": "Simetris",
+        "hint": "2 titik + garis"
+      },
+      "distance": {
+        "label": "Jarak",
+        "hint": "2 titik"
+      },
+      "horizontalDistance": {
+        "label": "Jarak horiz",
+        "hint": "2 titik"
+      },
+      "verticalDistance": {
+        "label": "Jarak vert",
+        "hint": "2 titik"
+      },
+      "angle": {
+        "label": "Sudut",
+        "hint": "2 garis"
+      },
+      "radius": {
+        "label": "Jari-jari",
+        "hint": "1 lingkaran/busur"
+      },
+      "deleteTitle": "Hapus yang dipilih",
+      "diameter": {
+        "label": "Diameter",
+        "hint": "1 lingkaran/busur"
+      },
+      "concentric": {
+        "label": "Konsentris",
+        "hint": "2 lingkaran/busur"
+      },
+      "collinear": {
+        "label": "Kolinear",
+        "hint": "2 garis"
+      },
+      "pointLineDistance": {
+        "label": "Point to line",
+        "hint": "point + line"
+      },
+      "arcLength": {
+        "label": "Arc length",
+        "hint": "1 arc"
+      },
+      "conicRho": {
+        "label": "Conic rho",
+        "hint": "1 conic"
+      },
+      "fix": {
+        "label": "Kunci/Lepas",
+        "hint": "titik atau segmen"
+      },
+      "ordinateX": {
+        "label": "Ordinate X",
+        "hint": "datum point, then a point"
+      },
+      "ordinateY": {
+        "label": "Ordinate Y",
+        "hint": "datum point, then a point"
+      },
+      "axisAngle": {
+        "label": "Angle to axis",
+        "hint": "1 line"
+      },
+      "chamferDistance": {
+        "label": "Chamfer distance",
+        "hint": "chamfer + a line it joins"
+      }
+    },
+    "status": {
+      "ok": "Terdefinisi penuh",
+      "under": "Kurang batasan",
+      "over": "Batasan berlebih",
+      "inconsistent": "Tidak konsisten",
+      "empty": "Sketsa kosong",
+      "free": "{count, plural, one {# derajat bebas} other {# derajat bebas}}",
+      "conflicting": "Bertentangan: {list}",
+      "redundant": "Berlebihan: {list}",
+      "selectConstraints": "Pilih batasan ini",
+      "constraintRef": "{label} #{n}",
+      "selectionDefined": "Pilihan sudah terdefinisi penuh",
+      "selectionFree": "{count, plural, one {Pilihan: # derajat bebas} other {Pilihan: # derajat bebas}}",
+      "refusedConflict": "{label} refused: it conflicts with {list}",
+      "refusedRepeat": "{label} refused: {list} already hold it"
+    },
+    "text": {
+      "addFont": "Add a font…",
+      "addFontTitle": "Add a TrueType, OpenType or WOFF file to the design's folder as a typeface"
+    }
+  },
+  "synthesisPanel": {
+    "title": "Sintesis Target",
+    "hint": "Jelaskan komponen yang Anda butuhkan; aplikasi 3D membangun grafik fitur untuk mencapainya.",
+    "baseShapeLabel": "Bentuk dasar",
+    "baseShapes": {
+      "plate": "Pelat",
+      "block": "Blok",
+      "cylinder": "Silinder"
+    },
+    "fields": {
+      "width": "Lebar",
+      "height": "Tinggi",
+      "thickness": "Tebal",
+      "diameter": "Diameter",
+      "cols": "Kolom",
+      "rows": "Baris",
+      "spacingX": "jarak X",
+      "spacingY": "jarak Y",
+      "holeDiameter": "diameter lubang",
+      "depth": "Kedalaman",
+      "radius": "Radius",
+      "targetVolumeValue": "Nilai (mm³)"
+    },
+    "toggles": {
+      "boltPattern": "Pola baut",
+      "centralBore": "Lubang pusat",
+      "pocket": "Kantong",
+      "filletVerticalEdges": "Fillet tepi vertikal",
+      "shell": "Cangkang",
+      "targetVolume": "Volume target"
+    },
+    "synthesizeButton": "Sintesis",
+    "presetsLabel": "Prasetel",
+    "presets": {
+      "mountingPlate": "Pelat Pemasangan",
+      "enclosureBase": "Dasar kotak",
+      "flangedBushing": "Bushing Berflens"
+    },
+    "report": {
+      "title": "Laporan Sintesis",
+      "stepsLabel": "Langkah",
+      "measurementsLabel": "Pengukuran",
+      "optimizedParametersLabel": "Parameter yang dioptimasi",
+      "warningsLabel": "Peringatan",
+      "satisfied": "Ok",
+      "unsatisfied": "Gagal"
+    }
+  },
+  "annotationsPanel": {
+    "sectionTitle": "Anotasi",
+    "hint": "Pilih muka/tepi, lalu tambahkan dimensi, catatan, datum, bingkai kontrol GD&T, atau kekasaran permukaan. Anotasi terkait dengan geometri dan tetap ada setelah dibangun ulang.",
+    "addButtons": {
+      "dimension": {
+        "label": "Dimensi",
+        "title": "Jarak lurus antara dua muka/tepi yang dipilih"
+      },
+      "diameter": {
+        "label": "Ø Diameter",
+        "title": "Diameter tepi melingkar yang dipilih"
+      },
+      "radius": {
+        "label": "R Radius",
+        "title": "Radius tepi melingkar yang dipilih"
+      },
+      "angle": {
+        "label": "Sudut",
+        "title": "Sudut antara dua muka yang dipilih"
+      },
+      "note": {
+        "label": "Catatan",
+        "title": "Catatan dengan garis penunjuk pada pilihan"
+      },
+      "datum": {
+        "label": "Datum",
+        "title": "Label fitur datum (A/B/C…) pada pilihan"
+      },
+      "controlFrame": {
+        "label": "Bingkai kontrol",
+        "title": "Bingkai kontrol fitur GD&T pada pilihan"
+      },
+      "surfaceFinish": {
+        "label": "Kekasaran permukaan",
+        "title": "Simbol kekasaran permukaan (Ra) pada pilihan"
+      },
+      "size": {
+        "label": "Size",
+        "title": "A size of the picked feature: a thickness, a length, a cone's angle"
+      },
+      "datumTarget": {
+        "label": "Datum target",
+        "title": "A datum target (A1) on the picked face, for the last datum letter"
+      }
+    },
+    "empty": "Belum ada anotasi.",
+    "row": {
+      "visibilityToggleTitle": "Ubah visibilitas tanpa menghapus",
+      "deleteTitle": "Hapus anotasi",
+      "labelOverridePlaceholder": "Ganti label"
+    },
+    "kinds": {
+      "linearDimension": "Dimensi linear",
+      "radialDimension": "Dimensi radial",
+      "angularDimension": "Dimensi sudut",
+      "note": "Catatan",
+      "datumFeature": "Fitur datum",
+      "featureControlFrame": "Bingkai kontrol",
+      "surfaceFinish": "Kekasaran permukaan",
+      "sizeDimension": "Size dimension",
+      "datumTarget": "Datum target"
+    },
+    "gdt": {
+      "straightness": "Kelurusan",
+      "flatness": "Kerataan",
+      "circularity": "Kebulatan",
+      "cylindricity": "Kesilindrisan",
+      "profileLine": "Profil garis",
+      "profileSurface": "Profil permukaan",
+      "angularity": "Kesudutan",
+      "perpendicularity": "Ketegaklurusan",
+      "parallelism": "Kesejajaran",
+      "position": "Posisi",
+      "concentricity": "Kesumbuan",
+      "symmetry": "Simetri",
+      "circularRunout": "Runout melingkar",
+      "totalRunout": "Runout total"
+    },
+    "editor": {
+      "datumLetterLabel": "Huruf",
+      "datumLetterTitle": "Huruf datum",
+      "characteristicTitle": "Karakteristik geometris",
+      "toleranceLabel": "Tol",
+      "toleranceTitle": "Zona toleransi (mm)",
+      "diameterZoneTitle": "Zona toleransi diameter Ø",
+      "datumsLabel": "Datum",
+      "datumsTitle": "Referensi datum (huruf, misalnya A B C)",
+      "roughnessTitle": "Kekasaran Ra (µm)",
+      "requirementTitle": "Syarat pemesinan",
+      "requirementOptions": {
+        "any": "Proses apa pun",
+        "required": "Pembuangan material wajib",
+        "prohibited": "Pembuangan material dilarang"
+      },
+      "axisLabel": "sepanjang",
+      "axisTitle": "Ukur jarak sepanjang satu sumbu model, atau jarak sebenarnya",
+      "axisOptions": {
+        "true": "Jarak sebenarnya"
+      },
+      "toleranceWayLabel": "Toleransi",
+      "toleranceWayTitle": "Cara ukuran boleh bervariasi: penyimpangan, kelas dari tabel ISO 286 dan ISO 492, atau dasar",
+      "toleranceWays": {
+        "none": "Tidak ada",
+        "deviations": "+/- penyimpangan",
+        "class": "Kelas (H7, g6 …)",
+        "basic": "Dasar (tepat)"
+      },
+      "upperLabel": "Atas",
+      "lowerLabel": "Bawah",
+      "classLabel": "Kelas",
+      "classTitle": "Kelas toleransi: kelas ISO 286 (H7 untuk lubang, g6 untuk poros) atau kelas lubang, luar, atau lebar ISO 492",
+      "moreLabel": "More",
+      "moreTitle": "The rarer fields: modifiers, notes, limits, zones, the segment of a composite frame",
+      "measureLabel": "Measure",
+      "measureTitle": "What the size is, by its AP242 name: thickness, curve length, angular size …",
+      "valueLabel": "Value",
+      "valueTitle": "The size it states (mm, or radians for an angular size)",
+      "limitsLabel": "Limits",
+      "limitsTitle": "Write the tolerance as its limits (35.2 / 34.8), not as deviations from the nominal",
+      "notesLabel": "Notes",
+      "notesTitle": "Its dimensional notes by their AP242 names (auxiliary, statistical …), separated by commas",
+      "modifiersLabel": "Modifiers",
+      "dimensionModifiersTitle": "Its dimension modifiers by their AP242 names (controlled radius, square, continuous feature …), separated by commas",
+      "noValueLabel": "No value",
+      "noValueTitle": "The dimension states no value",
+      "datumOfLabel": "Datum",
+      "datumOfTitle": "This size is also a datum feature: its letter",
+      "propertyLabel": "Property",
+      "propertyTitle": "The property a STEP file holds the note as (semantic text); empty for a note of the drawing only",
+      "targetLabel": "Target",
+      "targetTitle": "The target's number: the 1 of A1",
+      "frameModifiersTitle": "Its tolerance modifiers by their AP242 names (free_state, tangent_plane, common_zone …), separated by commas",
+      "zoneLabel": "Zone",
+      "zoneTitle": "The zone's form when it is not a Ø zone (spherical, within a circle …)",
+      "unequalTitle": "An unequally disposed zone (UZ): its displacement (mm)",
+      "projectedTitle": "A projected zone (Ⓟ): its length (mm)",
+      "perUnitLabel": "per",
+      "perUnitTitle": "A tolerance per unit length: the length it applies to (mm)",
+      "maximumLabel": "Max",
+      "maximumTitle": "The largest the tolerance may grow to when a modifier lets it (mm)",
+      "segmentOfLabel": "Segment of",
+      "segmentOfTitle": "This frame is the lower segment of a composite frame: that frame's id"
+    },
+    "defaults": {
+      "noteText": "Catatan"
+    },
+    "picked": "Dipilih: {list}",
+    "pickedNone": "Belum ada yang dipilih: klik muka atau tepi (Shift menambah satu).",
+    "corner": {
+      "label": "Pilih sudut",
+      "waiting": "Klik sudut…",
+      "title": "Tampilkan sudut benda sebagai titik; klik di dekat salah satunya menambahkan verteks itu ke pilihan",
+      "clear": "{count, plural, other {Hapus # sudut}}"
+    }
+  },
+  "exportModal": {
+    "title": "Ekspor",
+    "sections": {
+      "parts": "Komponen",
+      "format": "Format",
+      "quality": "Kualitas",
+      "quad": "Quad mesh"
+    },
+    "parts": {
+      "selectAll": "Semua",
+      "selectNone": "Tidak ada",
+      "empty": "Belum ada komponen.",
+      "meshBadge": "Mesh",
+      "defaultBodyName": "Badan {number}",
+      "defaultMeshName": "Mesh {number}"
+    },
+    "formats": {
+      "step": {
+        "label": "STEP (.step)",
+        "hint": "B-rep eksak — paling baik untuk pertukaran 3D"
+      },
+      "stl": {
+        "label": "STL (.stl)",
+        "hint": "Mesh — pencetakan 3D / slicer"
+      },
+      "3mf": {
+        "label": "3MF (.3mf)",
+        "hint": "Paket mesh — setiap badan sebagai objek bernama, dalam milimeter"
+      },
+      "obj": {
+        "label": "OBJ (.obj)",
+        "hint": "Mesh — alat DCC (Blender, …)"
+      },
+      "gltf": {
+        "label": "glTF (.gltf)",
+        "hint": "Mesh — web / waktu nyata"
+      },
+      "glb": {
+        "label": "GLB (.glb)",
+        "hint": "Mesh — web / waktu nyata (biner)"
+      },
+      "iges": {
+        "label": "IGES (.igs)",
+        "hint": "Permukaan eksak — 3D lama"
+      },
+      "urdf": {
+        "label": "URDF (.zip)",
+        "hint": "Robot description — a link per body, a joint per joint, STL meshes"
+      },
+      "dxf": {
+        "label": "DXF (.dxf)",
+        "hint": "Geometri CAD eksak — garis, busur, lingkaran, elips, spline"
+      },
+      "dxfLines": {
+        "label": "DXF · polyline (.dxf)",
+        "hint": "Hanya garis dan busur — untuk mesin laser dan CAM yang tidak dapat membaca spline"
+      },
+      "sketchSvg": {
+        "label": "SVG (.svg)",
+        "hint": "Gambar vektor dengan batasan dan dimensi, skala 1:1"
+      },
+      "sketchPdf": {
+        "label": "PDF (.pdf)",
+        "hint": "Gambar vektor yang dapat dicetak, skala 1:1"
+      },
+      "quad": {
+        "label": "Quad mesh (.obj, .glb)",
+        "hint": "Quads made from the exact B-rep: an OBJ with a group for each CAD face, and a GLB"
+      }
+    },
+    "quality": {
+      "draft": "Draf",
+      "standard": "Standar",
+      "fine": "Halus",
+      "hint": "Lebih halus = faset lebih kecil, berkas lebih besar. Mesh yang diimpor mempertahankan resolusinya sendiri."
+    },
+    "quad": {
+      "allQuads": "All quads",
+      "quadDominant": "Mostly quads",
+      "coarse": "Coarse",
+      "medium": "Medium",
+      "fine": "Fine",
+      "edge": "Edge length",
+      "edgeLength": "Edge length",
+      "mm": "mm",
+      "hint": "Coarse, medium and fine set the size from the part: 20, 40 or 80 edges along its diagonal."
+    },
+    "errors": {
+      "selectPart": "Pilih minimal satu komponen.",
+      "needsBrepBodies": "Format ini memerlukan badan B-rep padat — komponen yang dipilih adalah mesh. Pilih STL / OBJ / glTF / GLB sebagai gantinya.",
+      "nothingToExport": "Tidak ada yang bisa diekspor.",
+      "noSketch": "Sketsa ini sudah tidak ada.",
+      "notExact": "Bagian ini masih dibangun. Ekspor setelah pembangunan selesai.",
+      "quadSize": "The edge length is a length in mm, more than 0.",
+      "quadFailed": "The quad mesh was not made: {reason}"
+    },
+    "actions": {
+      "cancel": "Batal",
+      "export": "Ekspor",
+      "exporting": "Mengekspor…"
+    },
+    "close": "Tutup"
+  },
+  "threeDEditor": {
+    "featureGraphTitle": "Fitur 3D",
+    "importSaveNeedsHost": "Model yang diimpor ini memerlukan host Drive untuk disimpan sebagai .3d.tsx.",
+    "importedModelDefaultName": "Model yang diimpor",
+    "saveAsCreateFailed": "Tidak dapat membuat {nativeName}.",
+    "kernelLoadFailed": "Kernel 3D gagal dimuat.",
+    "fetchFailed": "Gagal mengambil berkas ({status})",
+    "errorCard": {
+      "message": "Tidak dapat membuka {fileName}: {error}",
+      "close": "Tutup"
+    },
+    "code": {
+      "notWritable": "{file} tidak dapat ditulis di sini.",
+      "tracingNumbers": "Mencari angka dalam berkas yang menentukan nilai ini ({runs} proses sejauh ini). Perubahan Anda diterapkan setelah selesai."
+    }
+  },
+  "modelGenerateDialog": {
+    "captureFailed": "Tidak dapat mengambil gambar viewport.",
+    "fillRequired": "Isi input yang diperlukan.",
+    "notConfigured": "Model ini belum dikonfigurasi di deployment ini.",
+    "loadResultFailed": "Sudah dihasilkan, tetapi bytes hasilnya tidak dapat dimuat.",
+    "cantPlace": "Hasilnya tidak dapat ditempatkan di editor ini.",
+    "generationFailed": "Pembuatan gagal.",
+    "optionalSuffix": " (opsional)",
+    "recaptureViewButton": "Ambil ulang tampilan",
+    "captureViewButton": "Ambil tampilan saat ini",
+    "changeImageButton": "Ganti gambar",
+    "addImageButton": "Tambah gambar",
+    "removeButton": "Hapus",
+    "seedPlaceholder": "Acak",
+    "unavailableNotice": "Pembuatan belum tersedia di deployment ini — kunci penyedia belum dikonfigurasi.",
+    "modelLabel": "Model",
+    "nonCommercialNotice": "Lisensi nonkomersial — untuk penggunaan pribadi / evaluasi.",
+    "placedResult": "Hasil sudah ditempatkan. Simpan, atau buang dan coba lagi.",
+    "discard": "Buang",
+    "regenerate": "Buat ulang",
+    "keep": "Simpan",
+    "cancel": "Batal",
+    "generate": "Buat",
+    "generating": "Membuat…",
+    "close": "Tutup"
+  },
+  "constraintsPanel": {
+    "title": "Batasan (Rakitan)",
+    "addPartTitle": "Tambahkan berkas komponen sebagai komponen tertaut",
+    "addPartButton": "+ Komponen",
+    "enableHint": "Aktifkan solver <strong>Batasan</strong> di atas untuk menyelesaikan kopling ini secara langsung — rakitan adalah simpul dinamika batasan (posisi komponen masuk → orientasi yang memenuhi kopling keluar).",
+    "emptyParts": "Belum ada komponen. Tautkan komponen .3d.tsx, STEP, WRL, glTF, OBJ, atau STL.",
+    "openPartTitle": "Buka komponen ini di tab tersendiri",
+    "openPartButton": "Buka",
+    "removeComponentTitle": "Hapus komponen",
+    "placementLabel": "Penempatan — {name}",
+    "matesLabel": "Kopling",
+    "solveTitle": "Selesaikan kopling sekarang",
+    "solveButton": "Selesaikan",
+    "noMates": "Belum ada kopling.",
+    "mateKinds": {
+      "coincident": "Berimpit",
+      "offset": "Offset"
+    },
+    "removeMateTitle": "Hapus kopling",
+    "addPartsHint": "Tambahkan 2 komponen atau lebih untuk membuat kopling.",
+    "componentAPlaceholder": "Komponen A…",
+    "componentBPlaceholder": "Komponen B…",
+    "addMateButton": "Tambah kopling",
+    "pickerTitle": "Tambahkan komponen",
+    "pickerEmpty": "Tidak ada komponen 3D di Drive Anda.",
+    "pickerCancel": "Batal",
+    "sharedSuffix": " (dibagikan)",
+    "posLabel": "Pos",
+    "scaleLabel": "Skala",
+    "resetButton": "Atur ulang",
+    "refused": "Not placed: {reason}"
+  },
+  "environmentPanel": {
+    "sectionTitle": "Lingkungan",
+    "addSpeciesButtonTitle": "Tambah spesies kimia",
+    "hint": "Kondisi batas SI yang tersedia untuk solver. Input ini tidak divalidasi sebagai simulasi organ, pembuluh, atau fisiologis.",
+    "fields": {
+      "dryBulbTemperature": "Bola kering (°C)",
+      "absolutePressure": "Tekanan absolut (kPa)",
+      "relativeHumidity": "Kelembapan relatif (%)",
+      "meanRadiant": "Radiasi rata-rata (°C)",
+      "gravity": "Gravitasi (m/s²)",
+      "bulkFlow": "Aliran massal (m/s)",
+      "turbulenceIntensity": "Intensitas turbulensi",
+      "turbulenceScale": "Skala turbulensi (m)",
+      "heatTransfer": "Perpindahan panas (W/m²·K)",
+      "massTransfer": "Perpindahan massa (m/s)"
+    },
+    "speciesSectionTitle": "Spesies kimia",
+    "speciesNameAriaLabel": "nama {id}",
+    "speciesDetailsTitle": "{name}: show or hide its values",
+    "removeSpeciesTitle": "Hapus {name}",
+    "defaultSpeciesName": "Spesies {number}",
+    "speciesFields": {
+      "moleFraction": "Fraksi mol",
+      "concentration": "Konsentrasi (mol/m³)",
+      "molarMass": "Massa molar (kg/mol)"
+    },
+    "provenanceSectionTitle": "Asal-usul",
+    "provenanceFields": {
+      "validation": "Validasi",
+      "source": "Sumber",
+      "method": "Metode"
+    },
+    "validationOptions": {
+      "unvalidated": "Belum divalidasi",
+      "estimated": "Diperkirakan",
+      "measured": "Diukur",
+      "validated": "Tervalidasi"
+    }
+  },
+  "dynamicsPanel": {
+    "sectionDynamics": "Dinamika",
+    "sectionSources": "Sumber",
+    "sectionBodies": "Badan",
+    "primaryOnLabel": "■ Fisika aktif — matikan",
+    "primaryOffLabel": "▶ Aktifkan fisika",
+    "primaryOnTitle": "Kembalikan tumbukan ke mode Putar saja",
+    "primaryOffTitle": "Gravitasi + tumbukan + bidang tanah, berjalan langsung saat Anda mengedit",
+    "primaryOnHint": "Badan jatuh, bertumbukan, dan menetap secara langsung. Seret badan untuk mendorongnya — badan tidak dapat menembus badan lain.",
+    "primaryOffHint": "Satu klik: gravitasi, tumbukan, dan bidang tanah — berjalan langsung saat Anda mengedit.",
+    "noGeometryHint": "Tambahkan badan untuk melihat fisika berlaku.",
+    "whenEachRuns": "Kapan setiap berjalan",
+    "families": {
+      "constraint": {
+        "label": "Rakitan",
+        "hint": "Komponen bergerak untuk memenuhi koplingnya"
+      },
+      "rigid": {
+        "label": "Tumbukan",
+        "hint": "Kontak kaku + bunyi klik saat benturan"
+      },
+      "soft": {
+        "label": "Elastisitas",
+        "hint": "Badan lunak yang dapat berubah bentuk melentur"
+      },
+      "cloth": {
+        "label": "Kain",
+        "hint": "Kain tipis terjuntai dan terlipat"
+      },
+      "rod": {
+        "label": "Batang",
+        "hint": "Kawat, kaki komponen, tali, dan rambut melentur, kembali, dan mempertahankan lekukan melewati titik luluh"
+      },
+      "fluid": {
+        "label": "Fluida",
+        "hint": "Air mengalir di atas geometri Anda"
+      },
+      "em": {
+        "label": "Elektromagnetik",
+        "hint": "Muatan & arus membangkitkan medan E/B"
+      },
+      "thermal": {
+        "label": "Panas",
+        "hint": "Panas mengalir dan menyebar melalui adegan"
+      },
+      "scalar-transport": {
+        "label": "Transpor",
+        "hint": "Sebuah skalar dibawa oleh angin dan menyebar melalui difusi"
+      },
+      "electroquasistatic": {
+        "label": "Arus",
+        "hint": "Arus tunak melalui konduktor — potensial dan penurunan IR"
+      },
+      "reaction": {
+        "label": "Kimia",
+        "hint": "Dua spesies bereaksi dan berdifusi membentuk pola Turing"
+      },
+      "molecular": {
+        "label": "Molekuler",
+        "hint": "Atom ditarik oleh medan gaya molekuler"
+      },
+      "particles": {
+        "label": "Partikel",
+        "hint": "Pasir, puing & serbuk menumpuk"
+      },
+      "optics": {
+        "label": "Optik",
+        "hint": "Transpor cahaya — lampu, laser dan berkas. Detektor membaca iradiansi dan daya."
+      },
+      "pyro": {
+        "label": "Piroteknik",
+        "hint": "Bintang yang terbakar — warnanya berasal dari garam logam dan suhu pembakaran, bukan dari contoh warna."
+      },
+      "choreography": {
+        "label": "Koreografi armada",
+        "hint": "Lintasan minimum-snap untuk armada drone, dengan amplop pemisahan yang terbukti."
+      },
+      "activationAria": "Aktivasi {label}"
+    },
+    "activation": {
+      "off": {
+        "short": "Mati",
+        "label": "Nonaktif",
+        "hint": "Tidak pernah berjalan"
+      },
+      "animation": {
+        "short": "Anim",
+        "label": "Selama animasi",
+        "hint": "Berjalan saat linimasa animasi diputar"
+      },
+      "simulation": {
+        "short": "Sim",
+        "label": "Selama simulasi",
+        "hint": "Berjalan saat animasi ATAU Putar sedang berjalan"
+      },
+      "always": {
+        "short": "Aktif",
+        "label": "Selalu aktif",
+        "hint": "Berjalan terus menerus, termasuk saat Anda menyunting"
+      }
+    },
+    "gravityTitle": "Semua benda jatuh sesuai beratnya",
+    "gravityLabel": "Gravitasi",
+    "groundTitle": "Bidang tanah tak hingga tempat benda bertumpu",
+    "groundLabel": "Bidang tanah",
+    "advanced": "Lanjutan",
+    "runtimeLabel": "Runtime",
+    "runtimeTitle": "Tempat simulasi berjalan — backend bersifat otoritatif; klien adalah pratinjau opsional",
+    "runtimeAuto": "Otomatis",
+    "runtimeClient": "Pratinjau klien",
+    "runtimeBackend": "Backend (otoritatif)",
+    "sourceKinds": {
+      "fluid": {
+        "button": "Sumber air",
+        "buttonLower": "sumber air",
+        "display": "Air"
+      },
+      "heat": {
+        "button": "Sumber panas",
+        "buttonLower": "sumber panas",
+        "display": "Panas"
+      },
+      "em": {
+        "button": "Sumber EM",
+        "buttonLower": "sumber EM",
+        "display": "EM"
+      },
+      "reactant": {
+        "button": "Sumber reaktan",
+        "buttonLower": "sumber reaktan",
+        "display": "Reaktan"
+      },
+      "wind": {
+        "button": "Angin",
+        "buttonLower": "angin",
+        "display": "Angin"
+      },
+      "light": {
+        "button": "Sumber cahaya",
+        "buttonLower": "sumber cahaya",
+        "display": "Cahaya"
+      }
+    },
+    "sources": {
+      "addTitle": "Tambah {kind} di titik asal",
+      "emptyHint": "Tidak ada sumber. Tambahkan pemancar air, panas, EM, reaktan, angin, atau cahaya di atas.",
+      "toggleTitle": "Aktifkan atau nonaktifkan pemancar ini tanpa menghapusnya",
+      "rateTitle": "Laju emisi",
+      "rateLabel": "Laju",
+      "radiusTitle": "Radius efektif (mm)",
+      "removeTitle": "Hapus sumber"
+    },
+    "bodies": {
+      "emptyHint": "Belum ada benda untuk disimulasikan.",
+      "defaultName": "Benda {index}",
+      "pinTitle": "Kunci benda ini (tidak dapat bergerak)",
+      "fixedLabel": "Tetap",
+      "solverTitle": "Pemecah fisika untuk benda ini",
+      "playHint": "Tekan Putar di bilah alat untuk menjalankan. Backend menjalankan simulasi otoritatif; klien mencerminkannya untuk umpan balik langsung.",
+      "solverOf": "Physics solver of {name}",
+      "fixedOf": "{name} is fixed"
+    },
+    "bodySolvers": {
+      "rigid": "Kaku",
+      "soft": "Benda lunak",
+      "cloth": "Kain",
+      "particles": "Partikel"
+    },
+    "place": {
+      "section": "Place",
+      "emptyHint": "A latitude and longitude put this world on the real Earth: its gravity follows the place, and the view draws the real ground around the camera.",
+      "placedHint": "This world stands at {lat}°, {lon}°. Its frame is valid {km} km from there; the ground beyond is drawn, not simulated.",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "stand": "Stand the world here",
+      "standTitle": "Georeference this document at the latitude and longitude above",
+      "remove": "Remove the place",
+      "removeTitle": "Make this document a design in an abstract box again",
+      "capturesHint": "A captured place is Gaussian splats of a real place: a capture folder's capture.json, or one .ply or .spz file. It is drawn where its pose puts it, with its capture date and source; it is never live.",
+      "captureSrc": "Capture file",
+      "captureAdd": "Add the captured place",
+      "captureAddTitle": "Draw this capture in the world: a capture folder's capture.json, or a .ply or .spz file placed at the world's origin",
+      "captureNotOne": "Not a capture: give a capture folder's capture.json, a .ply or a .spz",
+      "captureRemove": "Remove {id}"
+    },
+    "cloth": {
+      "section": "Cloth",
+      "fabric": "Fabric",
+      "fabricTitle": "The materials row the fabric is read from: its areal density, its tension along the course and the wale, its shear and bending",
+      "fabricOwnGrade": "The body's own grade",
+      "collidesWith": "Collides with",
+      "collideWith": "Collide with {name}",
+      "collidesNamed": "Collides with the {count} bodies ticked",
+      "collidesNear": "Collides with the bodies near it (tick bodies to name its group)",
+      "pressure": "Contact pressure: up to {max} Pa",
+      "onBody": "On {name}: presses with {press} N over {area} cm²; net {net} N (z {fz} N)",
+      "limited": "Preview: the fabric is stiffer than the preview's steps resolve, so it acts stiffer than it is. Record a run for its forces."
+    },
+    "ops": {
+      "section": "Plant",
+      "simulated": "Simulated",
+      "basisTitle": "Every number here comes from a simulated run: never a measurement of a real plant",
+      "readout": "Takt {takt} s · {rate} finished an hour · {wip} in process · {completed} finished · OEE {oee}",
+      "bottleneck": "Bottleneck: {station}",
+      "waiting": "No station limits it: the plant waits for work",
+      "early": "Too early to name a bottleneck",
+      "rule": {
+        "active": "The bottleneck is the station with the largest share of its time working or down, the least held up by its neighbours",
+        "demand": "Every station is active under 85% of its time, so no station limits the plant",
+        "none": "The first window has not closed yet"
+      },
+      "state": {
+        "idle": "Idle",
+        "starved": "Starved",
+        "ready": "Ready",
+        "active": "Active",
+        "blocked": "Blocked",
+        "faulted": "Faulted",
+        "maintenance": "Maintenance",
+        "e-stopped": "E-stopped"
+      },
+      "stationTitle": "{state}. Over the window: active {active}, blocked {blocked}, starved or waiting {starved}, down {down}; {done} done, {scrap} scrapped. Simulated.",
+      "stationNote": "{queue} waiting · OEE {oee}",
+      "location": "{location}: {count} of {capacity}",
+      "order": "Order {order}: {done} of {qty}",
+      "live": "As it runs",
+      "playedAt": "Played back at {time}",
+      "playback": "A moment of the run to show",
+      "editThere": "To change the plant, open this file with Simulation"
+    },
+    "savePhysics": "Simpan pengaturan ini ke berkas",
+    "savePhysicsHint": "Fisika hanya aktif untuk Anda. Simpan ke berkas agar berkas terbuka dengannya."
+  },
+  "featureTree": {
+    "datumPlanesLabel": "Bidang acuan",
+    "newSketchOnTitle": "Sketsa baru pada {name}",
+    "datumBadge": "Acuan",
+    "featuresLabel": "Fitur",
+    "sketchEditTitle": "{name} — klik dua kali untuk menyunting",
+    "suppressTitle": "Tangguhkan",
+    "unsuppressTitle": "Aktifkan kembali",
+    "codeBadge": "Kode",
+    "hostCodeLastResult": "Last result",
+    "hostCodeLastResultTitle": "{source} runs on a local host (the desktop app, or commandagi daemon). This page has none, so it shows the last result the folder holds: it was not run with the values shown here.",
+    "moveUpTitle": "Pindah ke atas",
+    "moveDownTitle": "Pindah ke bawah",
+    "deleteFeatureTitle": "Hapus",
+    "dynamicsLabel": "Dinamika",
+    "toggleFamilyTitle": "{enabled, select, true {Nonaktifkan} other {Aktifkan}} keluarga {family}",
+    "armaturesLabel": "Armatur",
+    "armatureTitle": "{name} — {count, plural, one {# tulang} other {# tulang}}",
+    "boneTitle": "Tulang {name}",
+    "deleteArmatureTitle": "Hapus armatur",
+    "annotationsLabel": "Anotasi",
+    "showAnnotationTitle": "Tampilkan",
+    "hideAnnotationTitle": "Sembunyikan",
+    "deleteAnnotationTitle": "Hapus",
+    "moveUpPinnedTitle": "Tidak dapat dipindah ke atas fitur tempat sketsa ini dikunci",
+    "deleteFeaturePinnedTitle": "Hapus — {count} sketsa yang dikunci ke fitur ini akan menggantung",
+    "curveStartPlane": "Bidang awal {name}"
+  },
+  "threeDTimeline": {
+    "defaultBodyName": "Benda {number}",
+    "channels": {
+      "px": "Posisi X",
+      "py": "Posisi Y",
+      "pz": "Posisi Z",
+      "rx": "Rot X",
+      "ry": "Rot Y",
+      "rz": "Rot Z",
+      "scale": "Skala",
+      "value": "Nilai"
+    },
+    "keyBody": "Kunci benda",
+    "keyBodyTooltip": "Tambahkan kunci untuk benda yang dipilih pada posisi kepala putar",
+    "selectBodyFirst": "Pilih benda dalam mode Objek terlebih dahulu",
+    "track": "Lintasan",
+    "bodyTransform": "Transformasi benda",
+    "allBodiesAdded": "Semua benda sudah ditambahkan",
+    "parameter": "Parameter",
+    "allParametersAdded": "Semua parameter sudah ditambahkan",
+    "noParameters": "Tidak ada parameter",
+    "bone": "Tulang",
+    "allBonesAdded": "Semua tulang sudah ditambahkan",
+    "emptySubmenu": "Belum ada apa-apa di sini.",
+    "previewRefused": "Pratinjau ditolak pada {time} s",
+    "previewRefusedDetail": "{reason} Model menampilkan desain yang dibuat sampai kepala putar mencapai waktu yang tersampel dengan bersih."
+  },
+  "viewCube": {
+    "stageTitle": "Seret untuk mengorbit · klik sisi untuk menempel",
+    "viewsButton": "Tampilan",
+    "viewNames": {
+      "top": "Atas",
+      "bottom": "Bawah",
+      "front": "Depan",
+      "back": "Belakang",
+      "left": "Kiri",
+      "right": "Kanan",
+      "iso": "Isometrik"
+    },
+    "fit": "Sesuaikan",
+    "fitSelection": "Sesuaikan pilihan",
+    "saveView": "Simpan tampilan saat ini…",
+    "viewName": "Tampilan {number}",
+    "applyViewTitle": "Terapkan tampilan",
+    "deleteViewTitle": "Hapus tampilan",
+    "exploded": "Terurai",
+    "animate": "Animasi",
+    "animateTitle": "Animasikan tampilan terurai",
+    "stopTitle": "Hentikan animasi penguraian"
+  },
+  "rigPanel": {
+    "title": "Rig · Animasi rangka",
+    "noArmatureHint": "Armatur adalah hierarki tulang yang membengkokkan mesh terikat (linear-blend skinning). Rig otomatis mesh yang dipilih dengan satu klik, atau bangun satu per satu tulang di bawah.",
+    "autoRigButton": {
+      "label": "✳ Rig otomatis mesh terpilih",
+      "title": "Bangun rantai tulang sepanjang sumbu terpanjang mesh ini lalu ikat (bobot otomatis)"
+    },
+    "selectMeshHint": "Pilih benda mesh untuk di-rig otomatis dengan satu klik.",
+    "boneCount": "{count, plural, one {# tulang} other {# tulang}}",
+    "deleteArmatureTitle": "Hapus armatur",
+    "newArmatureButton": "Armatur baru",
+    "bonesHeading": "Tulang — {name}",
+    "noBones": "Belum ada tulang.",
+    "rootOption": "(akar)",
+    "parentBoneTitle": "Tulang induk",
+    "deleteBoneTitle": "Hapus tulang",
+    "addBoneButton": "Tambah tulang",
+    "skinHeading": "Kulit",
+    "unbindButton": "Lepas ikatan mesh terpilih",
+    "bindButton": {
+      "label": "Ikat mesh terpilih (bobot otomatis)",
+      "enabledTitle": "Ikat otomatis berdasarkan jarak amplop tulang",
+      "disabledTitle": "Pilih mesh atau benda subdiv terlebih dahulu"
+    },
+    "skinnedCount": "{count, plural, one {# mesh dikulit ke armatur ini} other {# mesh dikulit ke armatur ini}}",
+    "poseHeading": "Pose",
+    "poseToggle": {
+      "enter": "Masuk ke mode pose",
+      "exit": "Keluar dari mode pose"
+    },
+    "keyPoseButton": {
+      "label": "Kunci pose",
+      "title": "Beri kunci pada pose saat ini di t={time}s"
+    },
+    "resetPoseButton": "Atur ulang pose",
+    "personRigHint": "A person's rig is its joints: pose a bone and each turns only as far as its joint allows. Key pose writes the pose into the file.",
+    "poseHint": "Dalam mode pose, klik tulang di viewport lalu putar dengan gizmo. Geser linimasa Animasi, lalu klik \"Kunci pose\" untuk memberi kunci.",
+    "dynamicsHeading": "Dinamika",
+    "ragdollToggle": {
+      "simulate": "Simulasikan (ragdoll)",
+      "stop": "Hentikan ragdoll"
+    },
+    "ragdollHint": "Ragdoll memperlakukan setiap tulang sebagai benda kaku yang dihubungkan oleh sambungan bola dan jatuh di bawah mesin dinamika langsung, lalu mengulit mesh dari tulang yang disimulasikan. Pratinjau ringan (tanpa batas sambungan, aktuator, atau tumbukan diri)."
+  },
+  "optimizePanel": {
+    "title": "Optimasi",
+    "hint": "Atur parameter untuk mencapai target (volume, massa, ukuran…).",
+    "setupButton": "Siapkan optimasi",
+    "objectivesLabel": "Tujuan",
+    "noObjectivesHint": "Belum ada tujuan — tambahkan apa yang harus dicapai komponen.",
+    "objKinds": {
+      "volume": "Volume (mm³)",
+      "mass": "Massa (g)",
+      "bboxX": "Batas X (mm)",
+      "bboxY": "Batas Y (mm)",
+      "bboxZ": "Batas Z (mm)",
+      "surfaceArea": "Luas permukaan (mm²)",
+      "expr": "Ekspresi"
+    },
+    "exprPlaceholder": "mis. volume / bboxZ",
+    "targetValueTitle": "Nilai target",
+    "weightTitle": "Bobot",
+    "removeTitle": "Hapus",
+    "addObjectiveButton": "+ tujuan",
+    "parametersLabel": "Parameter",
+    "noParamsHint": "Tidak ada parameter yang dapat diatur — pilih kolom fitur untuk disesuaikan.",
+    "featurePlaceholder": "Fitur…",
+    "fieldPlaceholder": "Kolom…",
+    "minPlaceholder": "Min",
+    "maxPlaceholder": "Maks",
+    "addParameterButton": "+ parameter",
+    "autoLabel": "Otomatis",
+    "autoTitle": "Optimasi ulang setiap kali fitur masukan berubah",
+    "runButton": "Optimalkan sekarang",
+    "resultLabel": "Hasil",
+    "resultConverged": "Konvergen ✓",
+    "resultEvals": "{count, plural, one {# evaluasi} other {# evaluasi}}",
+    "runningButton": "Mengoptimalkan…",
+    "cancelButton": "Batal"
+  },
+  "viewBar": {
+    "grid": "Kisi",
+    "edges": "Tepi",
+    "orthographic": "Orthographic",
+    "shading": "Shading",
+    "field": "Field",
+    "falloff": "Falloff",
+    "legend": "Scale",
+    "background": "Background",
+    "sectionPlane": "Plane",
+    "sectionPosition": "Offset {value} mm",
+    "shadeModeTitle": "Mode pembayangan permukaan",
+    "shadeModes": {
+      "material": {
+        "label": "Material",
+        "hint": "Pembayangan material berbasis fisika"
+      },
+      "flat": {
+        "label": "Datar",
+        "hint": "Pembayangan bersisi matte (tanpa pantulan)"
+      },
+      "wireframe": {
+        "label": "Kawat",
+        "hint": "Hanya kerangka kawat"
+      },
+      "field": {
+        "label": "Medan",
+        "hint": "Warnai permukaan berdasarkan medan termal/EMI analitik"
+      },
+      "density": {
+        "label": "Kerapatan",
+        "hint": "Warnai setiap benda berdasarkan kerapatan materialnya"
+      }
+    },
+    "fieldTitle": "Medan analitik (visualisasi, bukan penyelesaian FEA)",
+    "fieldKinds": {
+      "thermalRadial": "Termal (radial)",
+      "emiPoint": "EMI (sumber titik)",
+      "gradientZ": "Gradien Z",
+      "gradientX": "Gradien X",
+      "gradientY": "Gradien Y"
+    },
+    "falloffTitle": "Peluruhan {value}mm",
+    "legendTitle": "Dingin → panas (ungu → merah)",
+    "sourceFromFace": "Sumber dari sisi",
+    "sourceFromFaceTitle": "Atur sumber medan ke pusat sisi yang dipilih",
+    "centerReset": "Pusat ✕",
+    "centerResetTitle": "Atur ulang sumber medan ke pusat model",
+    "orthoTitle": "Ortografis / perspektif",
+    "backgroundTitle": "Latar belakang adegan",
+    "bgPresets": {
+      "none": "Tidak ada",
+      "studio": "Studio",
+      "natural": "Alami",
+      "home": "Rumah",
+      "store": "Toko",
+      "warehouse": "Gudang",
+      "factory": "Pabrik",
+      "space": "Ruang angkasa",
+      "grid": "Kisi"
+    },
+    "customImage": "Gambar kustom",
+    "uploadImage": "Unggah gambar…",
+    "gizmos": {
+      "translate": "Pindah",
+      "rotate": "Putar",
+      "scale": "Skala"
+    },
+    "gizmoTitle": "Gizmo: {label}",
+    "snap": "Tempel",
+    "snapTitle": "Tempelkan gizmo ke kisi {size}mm / 15° (Alt+seret = salin)",
+    "curveSnapTitle": "Tempelkan pegangan kurva ke kisi {size} mm",
+    "sectionTitle": "Tampilan potongan",
+    "section": "Potongan",
+    "facePlaneClear": "Bidang sisi ✕",
+    "facePlaneClearTitle": "Gunakan sisi sebagai bidang potongan (hapus)",
+    "fromFace": "Dari sisi",
+    "fromFaceTitle": "Potong terhadap sisi yang dipilih",
+    "flip": "Balik",
+    "flipTitle": "Balik sisi",
+    "sketches": "Sketsa",
+    "sketchesTitle": "Tampilkan sketsa di atas model"
+  },
+  "threeDScene": {
+    "loading": "Memuat 3D…",
+    "unresolvedLinkedModels": "{count, plural, one {# model tertaut belum terselesaikan} other {# model tertaut belum terselesaikan}}"
+  },
+  "checksPanel": {
+    "title": "Pemeriksaan",
+    "declaredNone": "Desain ini tidak mendeklarasikan pemeriksaan. Elemen <check> dalam kodenya menyatakan apa yang harus dilaluinya; pemeriksaan kemudian berjalan setelah setiap penyuntingan.",
+    "addInterference": "Tambahkan pemeriksaan interferensi",
+    "noService": "Layanan desain 3D tidak dapat dijangkau dari sini, sehingga pemeriksaan tidak berjalan",
+    "running": "Memeriksa…",
+    "notRun": "Pemeriksaan tidak berjalan: {reason}",
+    "show": "Tampilkan di tampilan",
+    "hide": "Sembunyikan di tampilan",
+    "summary": "Kesalahan: {errors}, peringatan: {warnings}, diterima atau diizinkan: {accepted}",
+    "rollupCost": "Biaya satuan pada {quantity}: {total}",
+    "rollupUnpriced": "{count, plural, one {# komponen belum} other {# komponen belum}} memiliki harga",
+    "rollupLead": "Waktu tunggu terpanjang: {days} hari ({line})",
+    "rollupLeadUnknown": "Waktu tunggu tidak diketahui",
+    "rollupPending": "{count, plural, one {# desain yang disebut sebuah item belum} other {# desain yang disebut item belum}} diberi harga oleh commandagi check",
+    "status": {
+      "passed": "Lulus",
+      "warned": "Peringatan",
+      "failed": "Gagal",
+      "skipped": "Tidak dijalankan"
+    },
+    "severity": {
+      "error": "Kesalahan",
+      "warning": "Peringatan",
+      "info": "Catatan"
+    },
+    "acceptRefused": "Penerimaan {id} ditolak: {reason}",
+    "acceptedBy": "Diterima oleh {id}",
+    "permittedBy": "Diizinkan oleh {id}",
+    "at": "pada {world}, dalam bingkainya sendiri {local}",
+    "accept": "Terima…",
+    "reason": "Mengapa ini benar secara sengaja",
+    "acceptConfirm": "Terima",
+    "cancel": "Batal",
+    "passed": "Semua pemeriksaan yang dideklarasikan lulus.",
+    "addToleranceCheck": "Tambahkan pemeriksaan toleransi",
+    "addCheck": "Tambahkan pemeriksaan",
+    "kinds": {
+      "tolerances": "Setiap toleransi dan pembacaan bingkai",
+      "fit": "kesesuaian (lubang dan poros)",
+      "stackup": "rangkaian dimensi (rantai ukuran)",
+      "interference": "Interferensi",
+      "clearance": "Celah",
+      "holes": "Lubang kosong",
+      "fasteners": "Pengencang",
+      "edges": "Tepi tajam",
+      "symmetry": "Simetri",
+      "printability": "Kemampuan cetak",
+      "mill": "Pemesinan frais",
+      "sourcing": "Pengadaan",
+      "process": "Cara pembuatan",
+      "assembly": "Perakitan",
+      "inspection": "Pemeriksaan",
+      "compliance": "Kepatuhan",
+      "shipping": "Pengiriman",
+      "lifecycle": "Siklus hidup",
+      "chemicals": "Bahan kimia proses",
+      "cost": "Biaya"
+    },
+    "hole": "Lubang",
+    "shaft": "Poros",
+    "intent": "Kesesuaian yang dimaksud",
+    "intents": {
+      "clearance": "Celah",
+      "transition": "Transisi",
+      "interference": "Interferensi"
+    },
+    "chain": "Rantai",
+    "chainTitle": "Suku seperti +depth -width -0.5*bore, masing-masing sebuah ukuran dokumen: {sizes}",
+    "limitMin": "setidaknya (mm)",
+    "limitMax": "paling banyak (mm)",
+    "method": "Dinilai dengan",
+    "methods": {
+      "worstCase": "Kasus terburuk",
+      "rss": "RSS",
+      "monteCarlo": "Monte Carlo"
+    },
+    "fitResult": "{fit} kesesuaian {kind}: celah {min} sampai {max} mm (dimaksud: {intent})",
+    "stackNominal": "Dimensi penutup pada nominal: {nominal} mm",
+    "stackWorstCase": "Kasus terburuk: {min} sampai {max} mm",
+    "stackRss": "RSS: {min} sampai {max} mm",
+    "stackMonteCarlo": "Monte Carlo ({samples} sampel, ±3σ): {min} sampai {max} mm; {outside} % di luar batas",
+    "contributor": "Ukuran",
+    "sensitivity": "Sensitivitas",
+    "size": "Nominal dan toleransi",
+    "worstShare": "dari kasus terburuk",
+    "rssShare": "dari RSS",
+    "kind": "Jenis pemeriksaan",
+    "removeCheck": "Hapus pemeriksaan {id}",
+    "declared": {
+      "params": {
+        "minVolume": "Volume bersama terkecil (mm³)",
+        "min": "Celah terkecil",
+        "maxRadius": "Radius lubang terbesar",
+        "angle": "Tajam dari (derajat)",
+        "breakWidth": "Patah lebih sempit dari",
+        "plane": "Bidang cermin",
+        "tolerance": "Toleransi",
+        "severity": "Tingkat keparahan",
+        "bodies": "Benda"
+      },
+      "options": {
+        "device": "Definisi perangkat",
+        "tools": "Diameter alat"
+      },
+      "values": {
+        "severity": {
+          "error": "Kesalahan",
+          "warning": "Peringatan"
+        },
+        "plane": {
+          "yz": "YZ",
+          "xz": "XZ",
+          "xy": "XY"
+        }
+      }
+    },
+    "addDeclaredCheck": "Tambahkan pemeriksaan"
+  },
+  "changesPanel": {
+    "title": "Perubahan",
+    "noHost": "Drive berkas ini tidak memiliki host untuk membandingkan versinya. Buka berkas dari folder di komputer ini.",
+    "since": "Apa yang dilakukan penyuntingan sejak {version}, commit terakhir berkas.",
+    "comparing": "Membandingkan kedua versi…",
+    "notCompared": "Tidak dibandingkan: {reason}",
+    "same": "Tidak ada perubahan sejak commit terakhir.",
+    "massDelta": "Massa {delta} g",
+    "facesMoved": "{count, plural, one {# sisi berpindah} other {# sisi berpindah}}",
+    "costDelta": "Biaya {delta} {currency}",
+    "parameter": "Parameter {name}: {from} → {to} {unit}",
+    "featureAdded": "Fitur {name} ({type}) ditambahkan",
+    "featureRemoved": "Fitur {name} ({type}) dihapus",
+    "bodyAdded": "Badan {name} ditambahkan: {volume} mm³",
+    "bodyRemoved": "Badan {name} dihapus: {volume} mm³",
+    "mass": "Massa {from} → {to} g ({delta} g)",
+    "volume": "Volume {from} → {to} mm³ ({delta})",
+    "size": "Ukuran {from} → {to} mm",
+    "faces": "Sisi: {moved} dipindahkan, {reshaped} dibentuk ulang, {added} ditambahkan, {removed} dihapus",
+    "faceMoved": "Sisi {index} dipindahkan {offset} mm sepanjang normalnya",
+    "faceTurned": "Sisi {index} dari {feature} diputar {angle}°",
+    "legend": "Di tampilan: sisi yang dipindahkan berwarna biru, sisi yang dibentuk ulang hijau kebiruan, sisi yang diputar ungu, sisi yang ditambahkan hijau; titik merah menandai tempat sisi dihapus."
+  },
+  "measurePanel": {
+    "title": "Ukur",
+    "kernelNotReady": "Kernel belum siap.",
+    "notExact": "Pengukuran muncul setelah pembangunan perubahan ini selesai.",
+    "modelSectionTitle": "Model",
+    "rows": {
+      "bodies": "Badan",
+      "totalVolume": "Volume total",
+      "totalArea": "Luas total",
+      "totalMass": "Massa total",
+      "centerOfMass": "Pusat massa",
+      "volume": "Volume",
+      "material": "Material",
+      "mass": "Massa",
+      "surfaceArea": "Luas permukaan",
+      "boundingBox": "Kotak pembatas",
+      "bboxDiagonal": "Diagonal kotak pembatas",
+      "bboxMin": "Kotak pembatas min",
+      "bboxMax": "Kotak pembatas maks",
+      "distance": "Jarak",
+      "angle": "Sudut",
+      "minClearance": "Jarak bebas minimum",
+      "faceAngle": "Sudut sisi"
+    },
+    "hints": {
+      "measureHint": "Sifat massa badan yang dipilih; pilih 2 sisi atau tepi untuk jarak dan sudut.",
+      "selectBody": "Pilih badan untuk melihat sifat massanya.",
+      "oneEntitySelected": "1 entitas dipilih — pilih satu lagi.",
+      "noEntitiesSelected": "Tidak ada sisi atau tepi yang dipilih.",
+      "noInterference": "Tidak ada interferensi."
+    },
+    "interference": {
+      "sectionTitle": "Interferensi",
+      "checkButton": "Periksa interferensi ({count, plural, one {# badan} other {# badan}})",
+      "bodyFallback": "Badan {number}"
+    }
+  },
+  "materialsPanel": {
+    "title": "Material",
+    "noBodiesHint": "Belum ada badan.",
+    "defaultBodyName": "Badan {number}",
+    "fields": {
+      "body": "Badan",
+      "color": "Warna",
+      "metalness": "Metalik",
+      "roughness": "Kekasaran",
+      "envIntensity": "Intensitas lingkungan"
+    },
+    "presets": {
+      "aluminum": "Aluminium",
+      "steel": "Baja",
+      "plastic": "Plastik",
+      "brass": "Kuningan",
+      "copper": "Tembaga",
+      "chrome": "Krom",
+      "rubber": "Karet",
+      "custom": "Kustom"
+    },
+    "electrical": {
+      "title": "Listrik",
+      "conductivity": "Konduktivitas",
+      "thickness": "Ketebalan jadi",
+      "dielectric": "Dielektrik εr",
+      "hint": "Dinyatakan pada konduktor, tidak pernah diisi otomatis."
+    }
+  },
+  "placementEditor": {
+    "title": "Penempatan",
+    "placedTitle": "Pergeseran di {file}",
+    "posLabel": "Pos",
+    "rotLabel": "Rot°",
+    "scaleLabel": "Skala",
+    "resetTitle": "Atur ulang penempatan",
+    "resetButton": "Atur ulang"
+  },
+  "importModal": {
+    "title": "Impor",
+    "unsupported": {
+      "cantImport": "<strong>.{ext}</strong> tidak dapat diimpor langsung.",
+      "defaultMessage": "Berkas ini tidak berisi geometri yang dapat dibaca aplikasi 3D. Ekspor sebagai STEP, OBJ, atau GLB mandiri, lalu coba lagi."
+    },
+    "sections": {
+      "file": "Berkas",
+      "name": "Nama",
+      "importAs": "Impor sebagai"
+    },
+    "brepHint": "B-rep tepat · {format} — diimpor sebagai solid.",
+    "meshHint": "Mesh · {verts} verteks · {tris} segitiga · {size} mm",
+    "meshBody": {
+      "label": "Badan mesh",
+      "hint": "Permukaan segitiga — cat, pahat, ekspor."
+    },
+    "pointCloud": {
+      "label": "{recommended, select, true {Awan titik (disarankan)} other {Awan titik}}",
+      "hint": "Hanya verteks — sumbernya memiliki {pointsCandidate, select, true {tanpa sisi} other {sisi, tetapi Anda bisa membuangnya}}."
+    },
+    "defaultBrepName": "Impor {format}",
+    "defaultPointCloudName": "Awan titik",
+    "defaultMeshName": "Mesh impor",
+    "close": "Tutup",
+    "cancel": "Batal",
+    "importButton": "Impor",
+    "nativeHint": "Graf native yang dapat diedit · {count} simpul sumber dan pengubah."
+  },
+  "threeDSummary": {
+    "readError": "Tidak dapat membaca komponen",
+    "loadingLabel": "Memuat komponen…",
+    "featureCount": "{count, plural, one {# fitur} other {# fitur}}",
+    "timelineLabel": "Linimasa",
+    "noFeaturesLabel": "Tidak ada fitur.",
+    "suppressedBadge": "Ditekan",
+    "errorBadge": "Galat",
+    "parametersLabel": "Parameter",
+    "featureTypes": {
+      "sketch": "Sketsa",
+      "extrude": "Ekstrusi",
+      "revolve": "Putar",
+      "sweep": "Sapuan",
+      "loft": "Loft",
+      "fillet": "Pembulatan",
+      "chamfer": "Pemotongan sudut",
+      "shell": "Cangkang",
+      "hole": "Lubang",
+      "pattern": "Pola",
+      "mirror": "Cermin",
+      "boolean": "Boolean",
+      "draft": "Kemiringan"
+    }
+  },
+  "rightPanel": {
+    "launchSection": {
+      "title": "Simulasi",
+      "launchButton": "Jalankan simulasi…",
+      "secondsLabel": "Seconds to simulate",
+      "commandsLabel": "Commands (one JSON object per line)",
+      "commandsPlaceholder": "For example {example}",
+      "commandProblems": "Commands not read: {problems}"
+    },
+    "replaySection": {
+      "title": "Replay a run",
+      "runLabel": "Run of this design",
+      "pickRun": "Pick a run to replay",
+      "noRuns": "No run of this design yet",
+      "refresh": "List the runs again",
+      "clear": "Stop the replay",
+      "frameLabel": "Frame of the run",
+      "frameAt": "Frame {frame} of {frames} · {seconds} s",
+      "unmapped": "{count} bodies of the run are not in this design: {ids}",
+      "missing": "{count} bodies have no mesh here: {ids}",
+      "jointsRefused": "The jointed bodies stand where their own frames put them: {reason}",
+      "jointAtRad": "Joint {joint}: {value} rad",
+      "jointAtMm": "Joint {joint}: {value} mm",
+      "noFrames": "This run recorded no simulation frames.",
+      "flightsHere": "Flights in this place",
+      "scenesHere": "Runs of the scenes placed here",
+      "worldRuns": "Runs of the world this models"
+    },
+    "trackReplaySection": {
+      "title": "Replay recorded tracks",
+      "recordingLabel": "Recorded track stream",
+      "pickRecording": "Pick a recording to replay",
+      "noRecordings": "No recorded track stream beside this document",
+      "recordingRow": "{name} · {kind}, {tracks} tracks",
+      "kinds": {
+        "aircraft": "Aircraft",
+        "vessel": "Vessels",
+        "satellite": "Satellites",
+        "vehicle": "Ground vehicles"
+      },
+      "refresh": "List the recordings again",
+      "clear": "Return the tracks to real time",
+      "at": "Drawn at {time}",
+      "span": "Recorded {start} to {end}",
+      "timeBar": "The time bar scrubs, plays and pauses this replay.",
+      "noTimeBar": "This page has no time bar: the replay stays at the instant it was given."
+    },
+    "rideSection": {
+      "title": "Ride",
+      "subjectLabel": "What the camera rides",
+      "pickSubject": "Pick a track or a unit to ride",
+      "noSubjects": "Nothing to ride is drawn here yet",
+      "row": "{name} · {timing}",
+      "kinds": {
+        "aircraft": "Aircraft",
+        "vessel": "Vessels",
+        "satellite": "Satellites",
+        "vehicle": "Ground vehicles",
+        "body": "Units and bodies of this document"
+      },
+      "timings": {
+        "live": "Live",
+        "recorded": "Recorded",
+        "simulated": "Simulated",
+        "document": "in this document"
+      },
+      "viewLabel": "How the camera rides it",
+      "views": {
+        "chase": "Chase: behind and above it",
+        "cockpit": "Cockpit: at it, looking where it points",
+        "orbit": "Orbit: circling it (drag to move round it)"
+      },
+      "ride": "Ride it",
+      "stop": "Stop riding",
+      "refresh": "List what is drawn again",
+      "now": "Riding {target} · {view}"
+    }
+  },
+  "scenePanel": {
+    "sectionTitle": "Adegan",
+    "createDrawingButton": "Buat gambar",
+    "exportSceneButton": "Ekspor adegan",
+    "noBodiesHint": "Belum ada badan."
+  },
+  "backdropPanel": {
+    "title": "Latar",
+    "hint": "Adegan 3D di sekitar model. Ikut berputar dengan kamera. Pantulan tidak berubah.",
+    "presets": {
+      "none": "Tidak ada",
+      "studio": "Studio",
+      "natural": "Alami",
+      "home": "Rumah",
+      "store": "Toko",
+      "warehouse": "Gudang",
+      "factory": "Pabrik",
+      "space": "Antariksa",
+      "grid": "Kisi"
+    }
+  },
+  "modeBanner": {
+    "cancelTitle": "Batal (Esc)",
+    "done": "Selesai"
+  },
+  "sketchPlanePrompt": {
+    "title": "Pilih bidang atau sisi"
+  },
+  "layers": {
+    "label": "Badan",
+    "groups": "Grup",
+    "grid": "Kisi",
+    "edges": "Tepi",
+    "section": "Potongan silang",
+    "sectionHint": "Potong adegan dengan bidang yang Anda seret di viewport."
+  },
+  "sketchPinPrompt": {
+    "title": "Klik model untuk dipasangi pin",
+    "kindLabel": "Dipasangi pin pada",
+    "anchorLabel": "Titik yang mana",
+    "cancel": "Batalkan pemasangan pin",
+    "kinds": {
+      "vertex": {
+        "label": "Verteks",
+        "hint": "Pasang pin pada sudut model"
+      },
+      "edge": {
+        "label": "Tepi",
+        "hint": "Pasang pin pada titik di rentang tepi yang diratakan"
+      },
+      "face": {
+        "label": "Sisi",
+        "hint": "Pasang pin pada titik di rentang sisi yang diratakan"
+      },
+      "body": {
+        "label": "Badan",
+        "hint": "Pasang pin pada titik di rentang seluruh solid yang diratakan"
+      }
+    },
+    "anchors": {
+      "vertex": "Verteks",
+      "centroid": "Titik berat",
+      "center": "Pusat",
+      "minU": "Tepi kiri",
+      "maxU": "Tepi kanan",
+      "minV": "Tepi bawah",
+      "maxV": "Tepi atas",
+      "minU_minV": "Kiri bawah",
+      "maxU_minV": "Kanan bawah",
+      "minU_maxV": "Kiri atas",
+      "maxU_maxV": "Kanan atas"
+    }
+  },
+  "derivedOverlayPanel": {
+    "title": "Lapisan turunan",
+    "empty": "Belum ada yang diturunkan dari desain ini.",
+    "stale": "Sudah usang",
+    "marks": "{count} tanda",
+    "neverSaved": "Lapisan turunan dihitung dari desain dan tidak pernah disimpan bersama desain. Saat dokumen ini dibuka lagi, tidak ada lapisan sampai dihitung ulang.",
+    "trust": {
+      "trusted": "Tepercaya",
+      "degraded": "Menurun",
+      "unreliable": "Tidak andal"
+    },
+    "moved": {
+      "added": "fitur ditambahkan",
+      "removed": "fitur dihapus",
+      "changed": "fitur diubah",
+      "planes": "bidang datum dipindahkan",
+      "parameters": "parameter terikat diubah",
+      "document": "pengaturan lingkungan, dinamika, atau badan diubah"
+    },
+    "dismiss": "Tutup"
+  },
+  "sceneConstraints": {
+    "title": "Batasan adegan",
+    "scope": "Batasi verteks, tepi, dan segitiga mesh yang ditulis, entitas sketsa, datum, atau seluruh titik jangkar rute datar. Pilih sumber dan target, lalu pilih koordinat yang boleh diubah solver. Identitas B-rep yang dihasilkan dan geometri komponen tertaut tidak didukung. Selesaikan menerapkan satu suntingan yang dapat dibatalkan; Simpan menetapkannya.",
+    "invalid": "Referensi adegan tidak valid",
+    "unsatisfied": "Relasi tidak dapat semuanya dipenuhi; sumber dipertahankan.",
+    "refused": "Solver menolak sumber ini; tidak ada suntingan yang diterapkan.",
+    "failed": "Penyelesaian adegan gagal",
+    "targetA": "Target A",
+    "targetB": "Target B",
+    "relation": "Relasi",
+    "value": "Jarak (mm) atau sudut (derajat)",
+    "tolerance": "Toleransi absolut",
+    "addRelation": "Tambah relasi",
+    "variables": "Koordinat yang boleh diubah solver",
+    "feature": "Fitur sumber",
+    "field": "Koordinat",
+    "selectFeature": "Pilih sumber",
+    "selectField": "Pilih koordinat",
+    "minimum": "Minimum",
+    "maximum": "Maksimum",
+    "addVariable": "Tambah koordinat",
+    "remove": "Hapus",
+    "residual": "Residu absolut saat ini",
+    "solve": "Selesaikan adegan",
+    "solving": "Menyelesaikan…",
+    "cancel": "Batal",
+    "unavailable": "Penyelesaian adegan memerlukan dokumen native berbasis cloud dan layanan komputasi 3D yang tersedia.",
+    "selectTarget": "Pilih target",
+    "relations": {
+      "distance": "Jarak",
+      "coincident": "Berimpit",
+      "parallel": "Sejajar (arah sama)",
+      "perpendicular": "Tegak lurus",
+      "angle": "Sudut",
+      "pointOnPlane": "Titik pada bidang"
+    },
+    "targets": {
+      "vertex": "Verteks sumber",
+      "edge": "Tepi sumber",
+      "face": "Segitiga sumber",
+      "point": "Titik sketsa",
+      "line": "Garis sketsa",
+      "plane": "Datum",
+      "midpoint": "Titik tengah rute utuh",
+      "edgeLeft": "Tepi kiri rute utuh",
+      "edgeRight": "Tepi kanan rute utuh"
+    }
+  },
+  "sketchView2D": {
+    "title": "{name} · 2D",
+    "fit": "Sesuaikan dengan tampilan",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "export": "Ekspor sketsa",
+    "close": "Tutup tampilan 2D",
+    "canvasLabel": "Gambar sketsa, {segments, plural, one {# segmen} other {# segmen}}",
+    "empty": "Belum ada yang digambar pada sketsa ini.",
+    "dropped": "{count, plural, one {# item tidak digambar} other {# item tidak digambar}}"
+  },
+  "operations": {
+    "extrude": {
+      "label": "Ekstrusi",
+      "description": "Mengekstrusi area sketsa menjadi solid.",
+      "params": {
+        "profile": "Profil",
+        "distance": "Jarak",
+        "symmetric": "Simetris",
+        "reverse": "Balik",
+        "distance2": "Jarak 2",
+        "draftAngle": "Sudut kemiringan",
+        "through": "Tembus semua",
+        "upToFace": "Sampai sisi",
+        "operation": "Operasi",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "revolve": {
+      "label": "Putar",
+      "description": "Memutar area sketsa terhadap sumbu menjadi solid.",
+      "params": {
+        "profile": "Profil",
+        "axis": "Sumbu",
+        "angle": "Sudut",
+        "reverse": "Balik",
+        "operation": "Operasi",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "sweep": {
+      "label": "Sapuan",
+      "description": "Menyapu profil sketsa sepanjang sketsa jalur atau kurva dalam ruang.",
+      "params": {
+        "profile": "Profil",
+        "path": "Jalur",
+        "frame": "Kerangka",
+        "up": "Arah atas",
+        "guide": "Kurva pemandu",
+        "twist": "Puntiran",
+        "operation": "Operasi",
+        "surface": "Surface (no inside)"
+      },
+      "values": {
+        "frame": {
+          "minimal": "Minimal",
+          "frenet": "Frenet",
+          "up": "Atas tetap",
+          "guide": "Kurva pemandu"
+        }
+      }
+    },
+    "curve": {
+      "label": "Kurva",
+      "description": "Kurva dalam ruang yang diikuti sapuan: spline melalui titik, polyline dengan tekukan, atau heliks.",
+      "params": {
+        "kind": "Jenis",
+        "points": "Titik",
+        "startTangent": "Tangen awal",
+        "endTangent": "Tangen akhir",
+        "tangents": "Tangen dalam",
+        "tangentScale": "Skala tangen",
+        "closed": "Tertutup",
+        "bendRadius": "Jari-jari tekukan",
+        "origin": "Titik asal",
+        "axis": "Sumbu",
+        "radius": "Jari-jari",
+        "pitch": "Kisar",
+        "turns": "Putaran",
+        "rightHanded": "Arah kanan",
+        "start": "Arah awal",
+        "xAxis": "Sumbu x bidang awal"
+      },
+      "values": {
+        "kind": {
+          "spline": "Spline",
+          "polyline": "Polyline",
+          "helix": "Heliks"
+        }
+      },
+      "items": {
+        "tangents": {
+          "at": "Titik",
+          "direction": "Arah"
+        }
+      }
+    },
+    "rod": {
+      "label": "Batang",
+      "description": "Kawat, kaki komponen, tali, rambut, atau kabel pita: batang elastis dengan penampang dan bahannya, ujungnya ditahan di port atau pada bodi; keluarga batang menyimulasikannya.",
+      "params": {
+        "points": "Titik",
+        "strands": "Untaian",
+        "material": "Bahan",
+        "section": "Penampang",
+        "from": "Dari",
+        "to": "Ke",
+        "length": "Panjang",
+        "slack": "Kelonggaran",
+        "up": "Arah lebar",
+        "segment": "Jarak simpul",
+        "file": "Berkas helai",
+        "pins": "Pin",
+        "guides": "Helai pemandu"
+      },
+      "items": {
+        "from": {
+          "port": "Port",
+          "body": "Bodi",
+          "hold": "Penahan"
+        },
+        "to": {
+          "port": "Port",
+          "body": "Bodi",
+          "hold": "Penahan"
+        },
+        "pins": {
+          "strand": "Helai",
+          "along": "Sepanjang",
+          "at": "Di"
+        }
+      }
+    },
+    "loft": {
+      "label": "Loft",
+      "description": "Membuat solid melalui dua atau lebih penampang sketsa.",
+      "params": {
+        "profiles": "Profil",
+        "ruled": "Bergaris",
+        "closed": "Tertutup",
+        "operation": "Operasi",
+        "surface": "Surface (no inside)"
+      }
+    },
+    "fillet": {
+      "label": "Pembulatan",
+      "description": "Membulatkan tepi yang dipilih.",
+      "params": {
+        "edges": "Tepi",
+        "radius": "Jari-jari",
+        "radius2": "Jari-jari ujung"
+      }
+    },
+    "chamfer": {
+      "label": "Pemotongan sudut",
+      "description": "Membevel tepi yang dipilih.",
+      "params": {
+        "edges": "Tepi",
+        "distance": "Jarak",
+        "distance2": "Jarak 2"
+      }
+    },
+    "shell": {
+      "label": "Cangkang",
+      "description": "Mengosongkan badan dan membuka sisi yang dipilih.",
+      "params": {
+        "faces": "Sisi",
+        "thickness": "Ketebalan",
+        "outward": "Ke luar"
+      }
+    },
+    "box": {
+      "label": "Kotak",
+      "description": "Menambahkan kotak.",
+      "params": {
+        "center": "Pusat",
+        "size": "Ukuran",
+        "operation": "Operasi"
+      }
+    },
+    "import": {
+      "label": "Impor",
+      "description": "Menanamkan solid STEP atau IGES ke dalam komponen."
+    },
+    "externalPart": {
+      "label": "Komponen tertaut",
+      "description": "Menempatkan komponen dari berkas lain di sini, secara tertaut: suntingan pada berkas itu tampil di sini."
+    },
+    "cylinder": {
+      "label": "Silinder",
+      "description": "Menambahkan silinder.",
+      "params": {
+        "center": "Pusat",
+        "axis": "Sumbu",
+        "radius": "Jari-jari",
+        "height": "Tinggi",
+        "operation": "Operasi"
+      }
+    },
+    "sphere": {
+      "label": "Bola",
+      "description": "Menambahkan bola.",
+      "params": {
+        "center": "Pusat",
+        "radius": "Jari-jari",
+        "operation": "Operasi"
+      }
+    },
+    "cone": {
+      "label": "Kerucut",
+      "description": "Menambahkan kerucut atau kerucut terpotong.",
+      "params": {
+        "center": "Pusat",
+        "axis": "Sumbu",
+        "radius1": "Jari-jari dasar",
+        "radius2": "Jari-jari ujung",
+        "height": "Tinggi",
+        "operation": "Operasi"
+      }
+    },
+    "makeHuman": {
+      "label": "Tubuh manusia",
+      "description": "Menambahkan badan MakeHuman yang dibentuk oleh penggeser makronya.",
+      "params": {
+        "gender": "Jenis kelamin",
+        "age": "Usia",
+        "muscle": "Otot",
+        "weight": "Berat badan",
+        "height": "Tinggi",
+        "proportions": "Proporsi",
+        "cupsize": "Ukuran cup",
+        "firmness": "Kekencangan",
+        "african": "Afrika",
+        "asian": "Asia",
+        "caucasian": "Kaukasia",
+        "subdivision": "Subdivisi"
+      }
+    },
+    "linearPattern": {
+      "label": "Pola linear",
+      "description": "Menyalin badan fitur sepanjang satu atau dua arah.",
+      "params": {
+        "seedFeature": "Fitur",
+        "direction": "Arah",
+        "spacing": "Jarak antar",
+        "count": "Jumlah",
+        "direction2": "Arah 2",
+        "spacing2": "Jarak antar 2",
+        "count2": "Jumlah 2",
+        "operation": "Operation"
+      }
+    },
+    "circularPattern": {
+      "label": "Pola melingkar",
+      "description": "Menyalin badan fitur mengelilingi sumbu.",
+      "params": {
+        "seedFeature": "Fitur",
+        "axis": "Sumbu",
+        "count": "Jumlah",
+        "angle": "Sudut",
+        "operation": "Operation"
+      }
+    },
+    "pathPattern": {
+      "label": "Pola jalur",
+      "description": "Menyalin badan fitur sepanjang jalur sketsa.",
+      "params": {
+        "seedFeature": "Fitur",
+        "path": "Jalur",
+        "count": "Jumlah",
+        "alignToPath": "Sejajarkan dengan jalur",
+        "operation": "Operation"
+      }
+    },
+    "mirror": {
+      "label": "Cermin",
+      "description": "Mencerminkan badan fitur, atau semua badan, terhadap bidang.",
+      "params": {
+        "seedFeature": "Fitur",
+        "plane": "Bidang",
+        "keepOriginal": "Pertahankan asli"
+      }
+    },
+    "datumPlane": {
+      "label": "Bidang datum",
+      "description": "Menambahkan bidang pada jarak dari bidang lain.",
+      "params": {
+        "base": "Dasar",
+        "offset": "Offset",
+        "angle": "Sudut",
+        "method": "Placed by",
+        "base2": "Second plane",
+        "edge": "Edge",
+        "edge2": "Second edge",
+        "axis": "Axis",
+        "point": "Point",
+        "point2": "Second point",
+        "point3": "Third point",
+        "face": "Face",
+        "along": "Along the edge"
+      }
+    },
+    "draft": {
+      "label": "Kemiringan",
+      "description": "Mengerucutkan sisi yang dipilih.",
+      "params": {
+        "faces": "Sisi",
+        "angle": "Sudut",
+        "pullDirection": "Arah tarik"
+      }
+    },
+    "hole": {
+      "label": "Lubang",
+      "description": "Mengebor lubang ke sisi yang dipilih.",
+      "params": {
+        "face": "Sisi",
+        "positions": "Posisi",
+        "sketch": "Sketsa posisi",
+        "diameter": "Diameter",
+        "through": "Tembus semua",
+        "depth": "Kedalaman",
+        "style": "Gaya",
+        "headDiameter": "Diameter kepala",
+        "headDepth": "Kedalaman kepala",
+        "size": "Ukuran standar",
+        "tolerance": "Toleransi",
+        "spare": "Cadangan (dibiarkan kosong)",
+        "thread": "Ulir",
+        "threadDepth": "Thread depth",
+        "threadKind": "Jenis ulir"
+      },
+      "items": {
+        "tolerance": {
+          "upper": "Deviasi atas",
+          "lower": "Deviasi bawah",
+          "class": "Kelas toleransi",
+          "basic": "Dimensi dasar"
+        }
+      },
+      "values": {
+        "threadKind": {
+          "cosmetic": "Cosmetic",
+          "modeled": "Modelled"
+        }
+      }
+    },
+    "transform": {
+      "label": "Pindahkan fitur",
+      "description": "Memindahkan dan memutar badan fitur.",
+      "params": {
+        "seedFeature": "Fitur",
+        "translate": "Pindah",
+        "rotateAxis": "Sumbu rotasi",
+        "rotateAngle": "Sudut rotasi"
+      }
+    },
+    "sheetMetal": {
+      "label": "Sheet metal rules",
+      "description": "The sheet's thickness, bend radius, K-factor and bend relief, which every sheet-metal feature of the part uses.",
+      "params": {
+        "thickness": "Thickness",
+        "bendRadius": "Bend radius",
+        "kFactor": "K-factor",
+        "relief": "Relief",
+        "reliefWidth": "Relief width",
+        "reliefDepth": "Relief depth",
+        "cornerRelief": "Corner relief",
+        "cornerReliefSize": "Corner relief size",
+        "gaugeTable": "Gauge table",
+        "gauge": "Gauge",
+        "gauges": "Custom gauges"
+      },
+      "items": {
+        "gauges": {
+          "gauge": "Gauge",
+          "thickness": "Thickness",
+          "bendRadius": "Bend radius",
+          "kFactor": "K-factor"
+        }
+      }
+    },
+    "sheetCorner": {
+      "label": "Corner relief",
+      "description": "Sets the relief where two flanges' bends meet at one corner.",
+      "params": {
+        "flanges": "Flanges",
+        "relief": "Relief",
+        "size": "Size"
+      }
+    },
+    "sheetConvert": {
+      "label": "Convert to sheet metal",
+      "description": "Makes a thin-walled part sheet metal: its walls become flanges on the base wall picked.",
+      "params": {
+        "face": "Base face",
+        "bendRadius": "Bend radius"
+      }
+    },
+    "sheetBase": {
+      "label": "Base flange",
+      "description": "Makes a closed sketch profile into a sheet as thick as the rules say.",
+      "params": {
+        "profile": "Profile",
+        "thickness": "Thickness",
+        "reverse": "Reverse"
+      }
+    },
+    "sheetFlange": {
+      "label": "Flensa",
+      "description": "Menekuk dinding lembaran logam ke atas dari tepi yang dipilih.",
+      "params": {
+        "edge": "Tepi",
+        "length": "Panjang",
+        "angle": "Sudut",
+        "thickness": "Ketebalan",
+        "bendRadius": "Jari-jari tekuk",
+        "position": "Bend position",
+        "startOffset": "Start offset",
+        "endOffset": "End offset"
+      }
+    },
+    "sheetHem": {
+      "label": "Hem",
+      "description": "Folds the sheet's edge right back on itself.",
+      "params": {
+        "edge": "Edge",
+        "length": "Length",
+        "gap": "Gap",
+        "thickness": "Thickness"
+      }
+    },
+    "sheetFold": {
+      "label": "Fold",
+      "description": "Bends a flat sheet along a line sketched on it.",
+      "params": {
+        "sketch": "Sketch",
+        "line": "Line",
+        "angle": "Angle",
+        "bendRadius": "Bend radius",
+        "flip": "Flip side",
+        "reverse": "Reverse"
+      }
+    },
+    "sheetForm": {
+      "label": "Bead or louvre",
+      "description": "Presses a bead or a louvre into a flat sheet along a line sketched on it.",
+      "params": {
+        "kind": "Kind",
+        "sketch": "Sketch",
+        "line": "Line",
+        "width": "Width",
+        "depth": "Depth",
+        "thickness": "Thickness",
+        "reverse": "Reverse",
+        "flip": "Flip side"
+      }
+    },
+    "unfold": {
+      "label": "Pola datar",
+      "description": "Membuka flens lembaran logam menjadi pola datar.",
+      "params": {
+        "kFactor": "Faktor K",
+        "bends": "Bends"
+      }
+    },
+    "sheetRefold": {
+      "label": "Refold",
+      "description": "Bends again what an unfold flattened, with what was cut across it.",
+      "params": {
+        "unfold": "Unfold"
+      }
+    },
+    "frameMember": {
+      "label": "Frame member",
+      "description": "Sweeps a structural section along the lines of a sketch, one member per line, trimmed where two meet.",
+      "params": {
+        "sketch": "Sketch",
+        "segments": "Lines",
+        "section": "Section",
+        "size": "Size",
+        "corner": "Corners",
+        "rotate": "Rotate",
+        "joint": "Joints"
+      }
+    },
+    "endCap": {
+      "label": "End cap",
+      "description": "Closes the open end of a frame member with a plate.",
+      "params": {
+        "face": "End face",
+        "thickness": "Thickness",
+        "inside": "Inside the tube",
+        "member": "Member",
+        "segment": "Line",
+        "end": "End"
+      },
+      "values": {
+        "end": {
+          "start": "Start",
+          "end": "End",
+          "both": "Both"
+        }
+      }
+    },
+    "wrapText": {
+      "label": "Bungkus",
+      "description": "Membungkus templat 2D di sekeliling sisi silinder, timbul atau dipotong.",
+      "params": {
+        "depth": "Kedalaman",
+        "mode": "Mode"
+      },
+      "values": {
+        "mode": {
+          "emboss": "Timbul",
+          "engrave": "Ukir"
+        }
+      }
+    },
+    "deleteFace": {
+      "label": "Hapus sisi",
+      "description": "Menghapus sisi yang dipilih dan menyambung kembali badan.",
+      "params": {
+        "faces": "Sisi"
+      }
+    },
+    "fullRound": {
+      "label": "Lengkung penuh",
+      "description": "Mengganti sisi jalur yang dipilih dengan transisi bola bergulir.",
+      "params": {
+        "face": "Sisi"
+      }
+    },
+    "dome": {
+      "label": "Kubah",
+      "description": "Menggembungkan sisi yang dipilih.",
+      "params": {
+        "face": "Sisi",
+        "height": "Tinggi",
+        "rings": "Kehalusan"
+      }
+    },
+    "copyBody": {
+      "label": "Salin badan",
+      "description": "Menyalin badan, dipindah dan diputar.",
+      "params": {
+        "bodyId": "Badan",
+        "translate": "Pindah",
+        "rotateAxis": "Sumbu putar",
+        "rotateAngle": "Sudut putar",
+        "count": "Jumlah"
+      }
+    },
+    "thread": {
+      "label": "Ulir",
+      "description": "Memotong atau menimbulkan ulir pada sisi silinder yang dipilih.",
+      "params": {
+        "face": "Sisi",
+        "pitch": "Langkah",
+        "length": "Panjang",
+        "depth": "Kedalaman",
+        "internal": "Internal",
+        "rightHanded": "Putaran kanan"
+      }
+    },
+    "coil": {
+      "label": "Gulungan",
+      "description": "Menyapu profil sketsa dalam heliks mengelilingi sumbu.",
+      "params": {
+        "profile": "Profil",
+        "axis": "Sumbu",
+        "pitch": "Langkah",
+        "turns": "Putaran",
+        "rightHanded": "Putaran kanan",
+        "operation": "Operasi"
+      }
+    },
+    "combine": {
+      "label": "Gabungkan",
+      "description": "Menggabungkan, mengurangi, atau mengambil irisan dari setiap badan.",
+      "params": {
+        "operation": "Operasi"
+      },
+      "values": {
+        "operation": {
+          "union": "Gabung",
+          "subtract": "Kurangi",
+          "intersect": "Irisan"
+        }
+      }
+    },
+    "offsetFaces": {
+      "label": "Offset sisi",
+      "description": "Mendorong atau menarik sisi yang dipilih sepanjang normalnya.",
+      "params": {
+        "faces": "Sisi",
+        "distance": "Jarak"
+      }
+    },
+    "thicken": {
+      "label": "Tebalkan",
+      "description": "Memperbesar (+) atau memperkecil (−) setiap badan secara merata.",
+      "params": {
+        "distance": "Jarak",
+        "bodies": "Surfaces",
+        "symmetric": "Both sides"
+      }
+    },
+    "split": {
+      "label": "Belah",
+      "description": "Memotong badan menjadi beberapa bagian dengan sebuah bidang.",
+      "params": {
+        "plane": "Bidang"
+      }
+    },
+    "scale": {
+      "label": "Skala",
+      "description": "Menskalakan setiap badan secara merata terhadap sebuah titik.",
+      "params": {
+        "factor": "Faktor",
+        "center": "Pusat"
+      }
+    },
+    "rib": {
+      "label": "Rusuk",
+      "description": "Membuat dinding dengan ketebalan tertentu sepanjang rantai sketsa.",
+      "params": {
+        "sketch": "Sketsa",
+        "thickness": "Ketebalan",
+        "depth": "Kedalaman",
+        "bothSides": "Kedua sisi",
+        "operation": "Operasi"
+      }
+    },
+    "sketch": {
+      "label": "Sketsa",
+      "description": "Menambahkan sketsa 2D pada bidang atau sisi: titik, segmen, dan batasan."
+    },
+    "code": {
+      "label": "Komponen kode",
+      "description": "Menambahkan komponen yang dinyatakan berkas kode (TS, JS, Python, atau Rust, dengan SDK CommandAGI)."
+    },
+    "subdivBody": {
+      "label": "Badan subdivisi",
+      "description": "Menambahkan badan subdivisi Catmull-Clark dari kerangka kontrol."
+    },
+    "meshBody": {
+      "label": "Badan mesh",
+      "description": "Menambahkan badan mesh segitiga."
+    },
+    "meshModifier": {
+      "label": "Modifier mesh",
+      "description": "Mengubah mesh lain: menggeser, memuluskan, membagi, memadatkan, atau membungkus susut.",
+      "params": {
+        "distance": "Jarak (mm)",
+        "normalWeighting": "Pembobotan normal",
+        "thickness": "Ketebalan (mm)",
+        "levels": "Tingkat subdivisi",
+        "limitSurface": "Proyeksikan ke permukaan batas",
+        "iterations": "Iterasi",
+        "factor": "Faktor",
+        "preserveBoundary": "Pertahankan batas",
+        "offset": "Offset (mm)"
+      },
+      "values": {
+        "normalWeighting": {
+          "area": "Luas segitiga",
+          "angle": "Sudut sudut poligon"
+        }
+      }
+    },
+    "generate": {
+      "label": "Hasilkan",
+      "description": "Model generatif sebagai satu langkah komponen; hasilnya menjadi fitur tersendiri."
+    },
+    "pointCloud": {
+      "label": "Awan titik",
+      "description": "Menambahkan awan titik."
+    },
+    "gaussianSplat": {
+      "label": "Splat Gaussian",
+      "description": "Menambahkan volume splat Gaussian."
+    },
+    "molecule": {
+      "label": "Molekul",
+      "description": "Menambahkan atom dan ikatan."
+    },
+    "skeleton": {
+      "label": "Kerangka",
+      "description": "Menambahkan pohon node dengan jari-jari (neuron, pembuluh)."
+    },
+    "volume": {
+      "label": "Volume",
+      "description": "Menambahkan volume voxel (CT, MRI, mikroskopi)."
+    },
+    "graph": {
+      "label": "Graf",
+      "description": "Menambahkan node pada posisi 3D yang dihubungkan oleh tepi."
+    },
+    "pcbTrace": {
+      "label": "Jejak",
+      "description": "Menambahkan jejak tembaga sepanjang titik sketsa.",
+      "params": {
+        "rule": "Aturan perutean",
+        "bias": "Bias sudut",
+        "width": "Lebar (mm)"
+      }
+    },
+    "generateVia": {
+      "label": "Via",
+      "description": "Menambahkan via berlapis melalui lapisan tembaga.",
+      "params": {
+        "drillMm": "Bor (mm)",
+        "padDiameterMm": "Pad Ø (mm)"
+      }
+    },
+    "platedHole": {
+      "label": "Lubang berlapis",
+      "description": "Menambahkan lubang tembus berlapis dengan pad.",
+      "params": {
+        "drillMm": "Bor (mm)",
+        "padDiameterMm": "Pad Ø (mm)"
+      }
+    },
+    "copperPour": {
+      "label": "Tuangan tembaga",
+      "description": "Mengisi wilayah tertutup pada lapisan tembaga."
+    },
+    "embossText": {
+      "label": "Timbulkan",
+      "description": "Menimbulkan teks dari sisi yang dipilih, atau memotongnya ke dalam sisi.",
+      "params": {
+        "face": "Sisi",
+        "text": "Teks",
+        "size": "Ukuran",
+        "depth": "Kedalaman",
+        "mode": "Mode",
+        "wrap": "Bungkus di sekeliling sisi"
+      },
+      "values": {
+        "mode": {
+          "emboss": "Timbul",
+          "engrave": "Ukir"
+        }
+      }
+    },
+    "filletAllEdges": {
+      "label": "Lengkungkan semua tepi",
+      "description": "Membulatkan setiap tepi dari setiap badan.",
+      "params": {
+        "radius": "Radius"
+      }
+    },
+    "chamferAllEdges": {
+      "label": "Serong semua tepi",
+      "description": "Membuat serong setiap tepi dari setiap badan.",
+      "params": {
+        "distance": "Jarak"
+      }
+    },
+    "sketchOffset": {
+      "label": "Offset",
+      "description": "Menambahkan salinan geometri sketsa yang dipilih pada jarak darinya.",
+      "params": {
+        "entities": "Geometry",
+        "distance": "Jarak"
+      }
+    },
+    "sketchMove": {
+      "label": "Pindah",
+      "description": "Memindahkan geometri sketsa yang dipilih, atau salinannya.",
+      "params": {
+        "entities": "Geometry",
+        "across": "Melintang",
+        "up": "Ke atas",
+        "copy": "Salin"
+      }
+    },
+    "sketchPattern": {
+      "label": "Pola",
+      "description": "Menyalin geometri sketsa yang dipilih dalam baris dan kolom.",
+      "params": {
+        "entities": "Geometry",
+        "across": "Jarak melintang",
+        "up": "Jarak ke atas",
+        "columns": "Kolom",
+        "rows": "Baris"
+      }
+    },
+    "sketchCircularPattern": {
+      "label": "Pola melingkar",
+      "description": "Menyalin geometri sketsa yang dipilih mengelilingi sebuah pusat.",
+      "params": {
+        "entities": "Geometry",
+        "centerX": "Pusat X",
+        "centerY": "Pusat Y",
+        "count": "Salinan",
+        "sweep": "Sapuan"
+      }
+    },
+    "sketchText": {
+      "label": "Teks",
+      "description": "Menambahkan garis tepi sebuah teks ke sketsa.",
+      "params": {
+        "text": "Teks",
+        "size": "Ukuran",
+        "font": "Typeface",
+        "x": "Start X",
+        "y": "Start Y",
+        "angle": "Angle"
+      }
+    },
+    "sketchScale": {
+      "label": "Scale",
+      "description": "Scales the selected sketch geometry about a point, or a copy of it; the dimensions within it scale too.",
+      "params": {
+        "entities": "Geometry",
+        "factor": "Factor",
+        "centerX": "Centre X",
+        "centerY": "Centre Y",
+        "copy": "Copy"
+      }
+    },
+    "sketchEquation": {
+      "label": "Equation curve",
+      "description": "Adds a curve drawn by x(t) and y(t) over a range of t.",
+      "params": {
+        "id": "Curve",
+        "x": "x(t)",
+        "y": "y(t)",
+        "from": "t from",
+        "to": "t to",
+        "points": "Points"
+      }
+    },
+    "sketchInsertDrawing": {
+      "label": "Insert drawing",
+      "description": "Reads a DXF or SVG drawing into the sketch, at its size in its units."
+    },
+    "saveView": {
+      "label": "Simpan tampilan",
+      "description": "Menyimpan kamera dengan nama dalam dokumen: menu Tampilan menerapkannya.",
+      "params": {
+        "name": "Nama",
+        "camera": "Kamera",
+        "ride": "Ride"
+      },
+      "items": {
+        "ride": {
+          "target": "Rides",
+          "view": "View"
+        }
+      }
+    },
+    "datumAxis": {
+      "label": "Datum axis",
+      "description": "Adds a construction axis: a round face's axis, at right angles to a face, where two planes meet, through two points, or along an edge.",
+      "params": {
+        "method": "Placed by",
+        "face": "Face",
+        "edge": "Edge",
+        "plane": "First plane",
+        "plane2": "Second plane",
+        "point": "Point",
+        "point2": "Second point"
+      }
+    },
+    "datumPoint": {
+      "label": "Datum point",
+      "description": "Adds a construction point: at a corner, where an edge meets a plane, where three planes meet, or at a circle's or a sphere's centre.",
+      "params": {
+        "method": "Placed by",
+        "point": "Point",
+        "edge": "Edge",
+        "face": "Sphere",
+        "plane": "First plane",
+        "plane2": "Second plane",
+        "plane3": "Third plane"
+      }
+    },
+    "trimSurface": {
+      "label": "Trim",
+      "description": "Cuts a surface by a plane and keeps one side.",
+      "params": {
+        "body": "Surface",
+        "tool": "Cutting plane",
+        "keepFront": "Keep the side the plane faces",
+        "toolBody": "Cutting surface"
+      }
+    },
+    "untrimSurface": {
+      "label": "Untrim",
+      "description": "Fills the openings cut into a surface's faces.",
+      "params": {
+        "body": "Surface",
+        "edges": "Openings (an edge of each)"
+      }
+    },
+    "extendSurface": {
+      "label": "Extend",
+      "description": "Grows a surface past its open edges.",
+      "params": {
+        "edges": "Open edges",
+        "distance": "Distance"
+      }
+    },
+    "stitch": {
+      "label": "Stitch",
+      "description": "Joins surfaces that share their edges into one body; a solid when they close a volume.",
+      "params": {
+        "bodies": "Surfaces",
+        "tolerance": "Gap tolerance"
+      }
+    },
+    "offsetSurface": {
+      "label": "Offset surface",
+      "description": "Makes a surface at a distance from a surface, along its normal.",
+      "params": {
+        "body": "Surface",
+        "distance": "Distance"
+      }
+    },
+    "replaceFace": {
+      "label": "Replace face",
+      "description": "Replaces a face of a solid by a surface: the faces next to it are continued to the surface.",
+      "params": {
+        "face": "Face",
+        "surface": "Surface"
+      }
+    }
+  },
+  "values": {
+    "RideView": {
+      "chase": "Chase",
+      "cockpit": "Cockpit",
+      "orbit": "Orbit"
+    },
+    "BooleanMode": {
+      "new": "Badan baru",
+      "add": "Tambah",
+      "cut": "Potong",
+      "intersect": "Irisan"
+    },
+    "HoleStyle": {
+      "simple": "Sederhana",
+      "counterbore": "Bor tenggelam",
+      "countersink": "Kerucut tenggelam",
+      "tapped": "Tapped"
+    },
+    "RoutingRule": {
+      "45": "45°",
+      "90": "90° (Manhattan)",
+      "any": "Sudut bebas"
+    },
+    "RouteBias": {
+      "x-first": "Sepanjang u dulu",
+      "y-first": "Sepanjang v dulu"
+    },
+    "ManufacturingProcess": {
+      "cnc-milling": "Frais CNC",
+      "cnc-turning": "Bubut CNC",
+      "laser-cutting": "Pemotongan laser",
+      "waterjet-cutting": "Pemotongan waterjet",
+      "sheet-metal-bending": "Penekukan lembaran logam",
+      "extrusion": "Ekstrusi",
+      "casting": "Pengecoran",
+      "injection-moulding": "Cetak injeksi",
+      "fdm-printing": "Cetak FDM",
+      "sla-printing": "Cetak SLA",
+      "sls-printing": "Cetak SLS",
+      "mjf-printing": "Cetak MJF",
+      "welding": "Pengelasan",
+      "grinding": "Penggerindaan",
+      "manual": "Dibuat dengan tangan",
+      "purchased": "Dibeli",
+      "other": "Lainnya",
+      "glass-working": "Pengerjaan kaca",
+      "saw-cutting": "Pemotongan gergaji",
+      "reference": "Hanya referensi"
+    },
+    "RodHold": {
+      "solder": "Disolder",
+      "crimp": "Dikrimp",
+      "insert": "Disisipkan",
+      "pin": "Pin"
+    },
+    "QuantityUnit": {
+      "each": "buah",
+      "g": "g",
+      "kg": "kg",
+      "m": "m",
+      "mm": "mm",
+      "ml": "ml"
+    },
+    "CellChemistry": {
+      "alkaline": "Alkalin",
+      "lithium": "Litium (Li-FeS2)",
+      "nimh": "Nikel-metal hidrida",
+      "li-ion": "Litium-ion",
+      "li-polymer": "Litium-polimer",
+      "lifepo4": "Litium besi fosfat"
+    },
+    "SheetRelief": {
+      "none": "None",
+      "rectangular": "Rectangular",
+      "obround": "Obround"
+    },
+    "SheetFormKind": {
+      "bead": "Bead",
+      "louvre": "Louvre"
+    },
+    "FlangePosition": {
+      "outside": "Bend outside",
+      "materialInside": "Material inside",
+      "materialOutside": "Material outside"
+    },
+    "FrameProfile": {
+      "squareTube": "Square tube",
+      "rectTube": "Rectangular tube",
+      "angle": "Angle",
+      "channel": "Channel",
+      "roundTube": "Round tube"
+    },
+    "FrameCorner": {
+      "miter": "Miter",
+      "butt": "Butt",
+      "none": "None"
+    },
+    "DatumPlaneMethod": {
+      "offset": "Offset or angle",
+      "midplane": "Midplane",
+      "twoEdges": "Two edges",
+      "axisPoint": "Axis and point",
+      "threePoints": "Three points",
+      "tangent": "Tangent",
+      "alongPath": "Along an edge",
+      "perpendicular": "Perpendicular"
+    },
+    "DatumAxisMethod": {
+      "cylinder": "Round face's axis",
+      "perpendicular": "Perpendicular to a face",
+      "twoPlanes": "Two planes",
+      "twoPoints": "Two points",
+      "edge": "Along an edge"
+    },
+    "DatumPointMethod": {
+      "vertex": "At a point",
+      "edgePlane": "Edge and plane",
+      "threePlanes": "Three planes",
+      "center": "Centre"
+    },
+    "CornerRelief": {
+      "none": "None",
+      "square": "Square",
+      "round": "Round",
+      "tear": "Tear"
+    },
+    "GaugeTable": {
+      "steel": "Steel",
+      "stainless": "Stainless steel",
+      "aluminium": "Aluminium",
+      "custom": "Custom"
+    },
+    "FrameJoint": {
+      "trim": "Trim to member",
+      "cope": "Cope",
+      "butt": "Butt",
+      "none": "None"
+    }
+  },
+  "tools": {
+    "sculpt": {
+      "label": "Kuas pahat",
+      "options": {
+        "brush": "Kuas",
+        "radius": "Radius",
+        "strength": "Kekuatan",
+        "invert": "Balik"
+      },
+      "values": {
+        "brush": {
+          "grab": "Cengkeram",
+          "draw": "Gambar",
+          "smooth": "Haluskan",
+          "inflate": "Tiup",
+          "pinch": "Cubit",
+          "flatten": "Ratakan"
+        }
+      }
+    },
+    "paint": {
+      "label": "Cat",
+      "options": {
+        "tool": "Alat",
+        "color": "Warna",
+        "width": "Lebar",
+        "fill": "Isi",
+        "text": "Teks yang diletakkan"
+      },
+      "values": {
+        "tool": {
+          "move": "Pindah / orbit",
+          "brush": "Kuas",
+          "line": "Garis",
+          "rect": "Persegi panjang",
+          "ellipse": "Elips",
+          "text": "Teks",
+          "sticker": "Stiker",
+          "eraser": "Hapus"
+        }
+      }
+    },
+    "volume": {
+      "label": "Volume",
+      "options": {
+        "render": "Tampilan",
+        "iso": "Ambang"
+      },
+      "values": {
+        "render": {
+          "slices": "Irisan",
+          "iso": "Isopermukaan"
+        }
+      }
+    },
+    "sketch-polygon": {
+      "label": "Poligon",
+      "options": {
+        "sides": "Sisi",
+        "mode": "Jenis"
+      },
+      "values": {
+        "mode": {
+          "inscribed": "Dalam",
+          "circumscribed": "Luar",
+          "edge": "Dengan sisi"
+        }
+      }
+    },
+    "sketch-fillet": {
+      "label": "Lengkung",
+      "options": {
+        "radius": "Radius"
+      }
+    },
+    "sketch-chamfer": {
+      "label": "Serong",
+      "options": {
+        "mode": "Kind",
+        "distance": "Jarak",
+        "distance2": "Jarak 2",
+        "angle": "Angle"
+      },
+      "values": {
+        "mode": {
+          "equal": "Equal distance",
+          "twoDistances": "Two distances",
+          "distanceAngle": "Distance and angle"
+        }
+      }
+    },
+    "sketch-select": {
+      "label": "Pilih"
+    },
+    "sketch-line": {
+      "label": "Garis"
+    },
+    "sketch-rectangle": {
+      "label": "Persegi panjang",
+      "options": {
+        "mode": "Jenis"
+      },
+      "values": {
+        "mode": {
+          "corner": "2 titik",
+          "center": "Pusat",
+          "threePoint": "3 titik"
+        }
+      }
+    },
+    "sketch-circle": {
+      "label": "Lingkaran",
+      "options": {
+        "mode": "Jenis"
+      },
+      "values": {
+        "mode": {
+          "center": "Pusat",
+          "twoPoint": "2 titik",
+          "threePoint": "3 titik",
+          "twoTangent": "2-tangent",
+          "threeTangent": "3-tangent"
+        }
+      }
+    },
+    "sketch-arc": {
+      "label": "Busur (pusat)",
+      "options": {
+        "mode": "Jenis"
+      },
+      "values": {
+        "mode": {
+          "center": "Pusat",
+          "tangent": "Singgung"
+        }
+      }
+    },
+    "sketch-arc3": {
+      "label": "Busur 3 titik"
+    },
+    "sketch-ellipse": {
+      "label": "Elips",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "full": "Ellipse",
+          "arc": "Elliptical arc"
+        }
+      }
+    },
+    "sketch-slot": {
+      "label": "Slot",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "centerToCenter": "Centre to centre",
+          "overall": "Overall",
+          "centerPoint": "Centre point",
+          "threePointArc": "3-point arc",
+          "centerPointArc": "Centre-point arc"
+        }
+      }
+    },
+    "sketch-conic": {
+      "label": "Conic",
+      "options": {
+        "rho": "Rho"
+      }
+    },
+    "sketch-break": {
+      "label": "Break"
+    },
+    "sketch-divide": {
+      "label": "Divide",
+      "options": {
+        "count": "Pieces"
+      }
+    },
+    "sketch-blend": {
+      "label": "Blend curve"
+    },
+    "sketch-spline": {
+      "label": "Spline",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "fit": "Fit points",
+          "controlPoints": "Control points"
+        }
+      }
+    },
+    "sketch-trim": {
+      "label": "Potong"
+    },
+    "sketch-extend": {
+      "label": "Perpanjang"
+    },
+    "sketch-split": {
+      "label": "Belah"
+    },
+    "sketch-dimension": {
+      "label": "Dimensi",
+      "options": {
+        "mode": "Kind"
+      },
+      "values": {
+        "mode": {
+          "smart": "Smart",
+          "ordinate": "Ordinate",
+          "angleToAxis": "Angle to axis",
+          "chamfer": "Chamfer"
+        }
+      }
+    },
+    "sketch-text": {
+      "label": "Text",
+      "options": {
+        "text": "Words",
+        "font": "Typeface",
+        "size": "Height",
+        "angle": "Angle"
+      },
+      "values": {
+        "font": {
+          "liberation-sans": "Liberation Sans",
+          "noto-serif": "Noto Serif",
+          "noto-sans-mono": "Noto Sans Mono"
+        }
+      }
+    }
+  },
+  "picks": {
+    "face": "Pilih sisi…",
+    "edge": "Pilih tepi…",
+    "corner": "Pilih tepi, sisi, atau sudut…",
+    "view": "Tampilan sekarang",
+    "profile": "Pick a sketch or a profile…",
+    "axis": "Pick an axis: a straight edge…",
+    "plane": "Pick a plane: a flat face…",
+    "sketch": "Pick a sketch…",
+    "sketchEntities": "Pick points and segments of the sketch…",
+    "path": "Pick a path: a sketch…",
+    "body": "Pick a body…",
+    "feature": "Pick the body of a feature…",
+    "twoFaces": "Pick two faces of two bodies…",
+    "point": "Pick a point: a corner, an edge or a face…"
+  },
+  "inspector": {
+    "params": {
+      "name": "Nama",
+      "suppressed": "Dinonaktifkan"
+    }
+  },
+  "engineeringPanel": {
+    "title": "Data teknik",
+    "pickBody": "Pilih badan untuk menyatakan bahan dan caranya dibuat.",
+    "name": "Nama badan",
+    "material": "Kelas material",
+    "noMaterial": "Tanpa kelas",
+    "materialRow": "Massa jenis {density} g/cm³. Sumber: {source}",
+    "materialNotShipped": "{id} tidak ada dalam tabel material bawaan: tabel di folder ini harus memilikinya.",
+    "massDeclared": "Massa {grams} g (dinyatakan: {source})",
+    "massFromDensity": "Massa {grams} g (volume × massa jenis kelas)",
+    "massUnknown": "Tidak ada massa: beri kelas material atau massa hasil timbangan.",
+    "params": {
+      "partNumber": "Nomor komponen",
+      "description": "Deskripsi",
+      "designation": "Penamaan",
+      "process": "Proses",
+      "finish": "Finishing",
+      "mass": "Massa hasil timbangan",
+      "processName": "Nama proses",
+      "manufacturer": "Produsen",
+      "mpn": "Nomor komponen produsen",
+      "datasheet": "Lembar data",
+      "suppliers": "Pemasok",
+      "alternates": "Sumber alternatif",
+      "make": "Cara pembuatan",
+      "inspection": "Inspeksi",
+      "compliance": "Kepatuhan",
+      "shipping": "Pengiriman",
+      "lifecycle": "Siklus hidup",
+      "chemical": "Bahan kimia proses",
+      "envelope": "Selubung komponen beli",
+      "mountingHoles": "Lubang pemasangan",
+      "need": "Kebutuhan per pesanan",
+      "lead": "Tempat kabelnya keluar",
+      "view": "Yang terlihat dari luar",
+      "cells": "Sel yang dimuat",
+      "clear": "Meneruskan cahaya"
+    },
+    "items": {
+      "mass": {
+        "grams": "Gram",
+        "source": "Sumber"
+      },
+      "suppliers": {
+        "name": "Pemasok",
+        "sku": "Nomor komponen pemasok",
+        "url": "Halaman",
+        "currency": "Mata uang",
+        "priceBreaks": "Harga bertingkat",
+        "moq": "Pesanan minimum",
+        "orderMultiple": "Kelipatan pesanan",
+        "pack": "Isi satu satuan yang dijual",
+        "leadTimeDays": "Waktu tunggu (hari)",
+        "stock": "Stok",
+        "source": "Sumber",
+        "date": "Tanggal dibaca",
+        "supplier": "Berkas pemasok",
+        "confidence": "Kepastian",
+        "dates": "Tanggal baca",
+        "incoming": "Stok masuk",
+        "kind": "Jenis penawaran",
+        "leadTimeDaysHigh": "Waktu tunggu, tertinggi (hari)",
+        "pool": "Stok bersama",
+        "preorder": "Bisa dipesan lebih dulu",
+        "samplesDays": "Hari sampai sampel",
+        "service": "Layanan",
+        "tooling": "Biaya perkakas",
+        "via": "Dibeli melalui"
+      },
+      "priceBreaks": {
+        "quantity": "Mulai jumlah",
+        "unitPrice": "Harga satuan",
+        "unitPriceHigh": "Harga satuan, batas atas"
+      },
+      "alternates": {
+        "manufacturer": "Produsen",
+        "mpn": "Nomor komponen produsen",
+        "note": "Catatan",
+        "approved": "Disetujui",
+        "datasheet": "Lembar data",
+        "differences": "Perbedaan",
+        "suppliers": "Pemasok"
+      },
+      "mountingHoles": {
+        "at": "Posisi",
+        "axis": "Sumbu",
+        "diameter": "Diameter",
+        "depth": "Kedalaman"
+      },
+      "make": {
+        "device": "Perangkat",
+        "shop": "Bengkel",
+        "flow": "Alur proses",
+        "parameters": "Parameter proses",
+        "setupMinutes": "Waktu penyiapan",
+        "cycleMinutes": "Waktu siklus",
+        "ratePerHour": "Tarif per jam",
+        "ratePerHourHigh": "Tarif per jam, batas atas",
+        "currency": "Mata uang",
+        "leadTimeDays": "Waktu tunggu (hari)",
+        "setups": "Penyetelan (sumbu spindel)",
+        "stock": "Bahan baku"
+      },
+      "inspection": {
+        "dimensions": "Dimensi yang diperiksa",
+        "procedure": "Prosedur",
+        "acceptance": "Kriteria penerimaan",
+        "sampling": "Pengambilan sampel",
+        "electrical": "Uji kelistrikan",
+        "minutes": "Waktu inspeksi",
+        "ratePerHour": "Tarif per jam",
+        "currency": "Mata uang"
+      },
+      "dimensions": {
+        "name": "Nama",
+        "nominal": "Nominal",
+        "plus": "Toleransi plus",
+        "minus": "Toleransi minus",
+        "unit": "Satuan",
+        "method": "Diukur dengan"
+      },
+      "compliance": {
+        "rohs": "RoHS",
+        "rohsExemption": "Pengecualian RoHS",
+        "reach": "REACH",
+        "conflictMinerals": "Mineral konflik",
+        "eccn": "Klasifikasi ekspor (ECCN)",
+        "certifications": "Sertifikasi"
+      },
+      "shipping": {
+        "hsCode": "Kode HS",
+        "origin": "Negara asal",
+        "hazmat": "Barang berbahaya",
+        "packaged": "Ukuran dan massa terkemas",
+        "packaging": "Kemasan"
+      },
+      "packaged": {
+        "size": "Ukuran",
+        "grams": "Gram"
+      },
+      "lifecycle": {
+        "status": "Status",
+        "lastTimeBuy": "Pembelian terakhir",
+        "onHand": "Tersedia",
+        "reorderPoint": "Titik pemesanan ulang",
+        "source": "Sumber",
+        "date": "Tanggal dibaca"
+      },
+      "chemical": {
+        "substance": "Zat",
+        "cas": "Nomor CAS",
+        "hazard": "Kelas bahaya",
+        "litres": "Liter tersedia",
+        "kilograms": "Kilogram tersedia",
+        "containmentLitres": "Penampungan tumpahan",
+        "exhaust": "Pembuangan udara",
+        "exhaustFlow": "Exhaust flow",
+        "interlocks": "Interlock",
+        "sds": "Lembar data keselamatan",
+        "shutoff": "Pemutus saat bocor"
+      },
+      "stock": {
+        "name": "Yang dibeli",
+        "partNumber": "Nomor bagian",
+        "perPart": "Jumlah per bagian",
+        "unit": "Satuan",
+        "suppliers": "Siapa yang menjual"
+      },
+      "dates": {
+        "incoming": "Stok masuk dibaca pada",
+        "leadTimeDays": "Waktu tunggu dibaca pada",
+        "preorder": "Pra-pesan dibaca pada",
+        "priceBreaks": "Jenjang harga dibaca pada",
+        "stock": "Stok dibaca pada"
+      },
+      "incoming": {
+        "date": "Tanggal tiba",
+        "quantity": "Jumlah"
+      },
+      "need": {
+        "attrition": "Laju susut",
+        "attritionMin": "Susut minimum",
+        "multiple": "Kelipatan pesanan",
+        "spares": "Cadangan per pesanan"
+      },
+      "view": {
+        "at": "Tengah",
+        "facing": "Menghadap",
+        "diameter": "Diameter area",
+        "size": "Ukuran area",
+        "coneDeg": "Setengah sudut kerucut"
+      },
+      "cells": {
+        "count": "Sel seri",
+        "chemistry": "Kimia",
+        "size": "Ukuran sel"
+      }
+    },
+    "values": {
+      "electrical": {
+        "none": "Tidak ada",
+        "flying-probe": "Flying probe",
+        "fixture": "Jig uji"
+      },
+      "unit": {
+        "mm": "mm",
+        "um": "µm",
+        "nm": "nm",
+        "deg": "°"
+      },
+      "rohs": {
+        "compliant": "Patuh",
+        "exempt": "Dikecualikan",
+        "non-compliant": "Tidak patuh",
+        "unknown": "Tidak diketahui"
+      },
+      "reach": {
+        "compliant": "Patuh",
+        "non-compliant": "Tidak patuh",
+        "unknown": "Tidak diketahui",
+        "svhc": "Mengandung SVHC"
+      },
+      "conflictMinerals": {
+        "none": "Tidak ada",
+        "unknown": "Tidak diketahui",
+        "reported": "Dilaporkan"
+      },
+      "status": {
+        "active": "Aktif",
+        "nrnd": "Tidak untuk desain baru",
+        "eol": "Akhir masa pakai",
+        "obsolete": "Usang"
+      },
+      "confidence": {
+        "firm": "Pasti",
+        "indication": "Perkiraan"
+      },
+      "kind": {
+        "broker": "Lot broker",
+        "listing": "Daftar jual",
+        "quote": "Penawaran harga",
+        "stock": "Stok"
+      }
+    },
+    "materialRowFrom": "Massa jenis {density} g/cm³. Sumber: {source}. Tabel: {table}"
+  },
+  "fastenersPanel": {
+    "title": "Pengencang",
+    "none": "Desain ini tidak memasang pengencang.",
+    "clamps": "Menjepit {clamped} ke dalam {into}",
+    "remove": "Hapus",
+    "insert": "Sisipkan pengencang…",
+    "screw": "Sekrup",
+    "thread": "Ulir",
+    "hole": "Lubang",
+    "picking": "Klik di tampilan…",
+    "repick": "Pilih lagi",
+    "pickHole": "Pilih lubang",
+    "at": "Menumpu di {at}, batang sepanjang {axis}",
+    "clamped": "Menjepit",
+    "pickClamped": "Tambahkan komponen yang dijepit",
+    "receiver": "Ke dalam",
+    "nutInstead": "mur",
+    "pickReceiver": "Pilih penerima",
+    "nut": "Mur",
+    "noNut": "Tanpa mur (penerima berulir)",
+    "washer": "Ring di bawah kepala",
+    "fit": "Suaian kelonggaran",
+    "fits": {
+      "close": "Rapat",
+      "normal": "Normal",
+      "loose": "Longgar"
+    },
+    "length": "Panjang (mm)",
+    "useSuggested": "Pakai {length} mm",
+    "clampDepth": "Komponen yang dijepit tebalnya {depth} mm sepanjang sekrup.",
+    "needs": {
+      "hole": "Pilih tepi lubang tempat sekrup masuk, di sisi kepala.",
+      "receiver": "Pilih komponen tempat sekrup diputar, atau pilih mur.",
+      "length": "Beri panjang sekrup."
+    },
+    "checking": "Memeriksa tumpukan…",
+    "notRun": "Pemeriksaan pengencang tidak berjalan: {reason}",
+    "passes": "{id} lolos pemeriksaan pengencang.",
+    "insertConfirm": "Sisipkan",
+    "cancel": "Batal",
+    "noService": "Layanan desain 3D tidak dapat dijangkau di sini, jadi pemeriksaan pengencang tidak berjalan",
+    "pickRim": "Pilih tepi bulat lubang, atau sisi di sekelilingnya.",
+    "pickOneRim": "Sisi ini memiliki lebih dari satu lubang: pilih tepi bulat lubang tempat sekrup masuk.",
+    "alreadyClamped": "{name} sudah dijepit.",
+    "receiverIsClamped": "{name} dijepit: penerima adalah komponen lain.",
+    "standards": {
+      "iso-4762": "Sekrup kepala silinder ISO 4762",
+      "iso-4017": "Sekrup kepala heksagon ISO 4017",
+      "iso-4014": "Baut kepala heksagon ISO 4014",
+      "iso-7380-1": "Sekrup kepala kancing ISO 7380-1",
+      "iso-10642": "Sekrup benam ISO 10642",
+      "iso-4032": "Mur heksagon ISO 4032",
+      "iso-4035": "Mur heksagon tipis ISO 4035"
+    },
+    "pickPoint": "Pilih titik",
+    "pickFace": "Pilih titik pada permukaan sebuah bagian."
+  },
+  "drawingsPanel": {
+    "title": "Lembar gambar",
+    "sheet": "Lembar",
+    "none": "Desain ini tidak punya lembar gambar.",
+    "newSheet": "Lembar baru",
+    "waiting": "Lembar digambar saat komponen dibangun ulang.",
+    "page": "Lembar {n} dari {count}",
+    "exporting": "Mengekspor…",
+    "export": {
+      "svg": "Ekspor SVG",
+      "pdf": "Ekspor PDF",
+      "dxf": "Ekspor DXF"
+    },
+    "sheetSection": "Lembar",
+    "fit": "Sesuaikan ke lembar",
+    "removeSheet": "Hapus lembar",
+    "viewsSection": "Tampilan",
+    "views": {
+      "front": "Depan",
+      "top": "Atas",
+      "right": "Sisi kanan",
+      "left": "Sisi kiri",
+      "bottom": "Bawah",
+      "back": "Belakang",
+      "iso": "Isometrik",
+      "section": "Potongan",
+      "detail": "Detail"
+    },
+    "detailOf": "dari {of}, radius {radius} mm",
+    "removeView": "Hapus tampilan {id}",
+    "viewKind": "Tampilan",
+    "sectionNormal": "Potong melintang",
+    "cutHole": "Sumbu lubang yang dipilih",
+    "pickHoleAt": "Pilih lubang yang dipotong sepanjang sumbunya…",
+    "pickPoint": "Pilih titik pada komponen…",
+    "addView": "Tambah tampilan",
+    "dimensionsSection": "Dimensi",
+    "dimensionsHint": "Pilih pada komponen. Setiap lembar menampilkan dimensi pada tampilan tempat dimensi itu berada, diukur pada komponen yang sudah dibangun ulang.",
+    "picks": {
+      "linear": {
+        "0": "Pilih sisi, tepi, atau sudut pertama…",
+        "1": "Pilih sisi, tepi, atau sudut kedua…"
+      },
+      "diameter": {
+        "0": "Pilih tepi bulat…"
+      },
+      "radius": {
+        "0": "Pilih tepi bulat…"
+      },
+      "angle": {
+        "0": "Pilih sisi pertama…",
+        "1": "Pilih sisi kedua…"
+      },
+      "aligned": {
+        "0": "Pick the first face, edge or corner…",
+        "1": "Pick the second face, edge or corner…"
+      }
+    },
+    "add": {
+      "linear": "Linear",
+      "diameter": "Diameter",
+      "radius": "Radius",
+      "angle": "Sudut",
+      "aligned": "Aligned"
+    },
+    "dimensions": {
+      "linear": "Linear",
+      "diameter": "Diameter",
+      "radius": "Radius",
+      "angle": "Sudut",
+      "aligned": "Aligned"
+    },
+    "removeDimension": "Hapus dimensi",
+    "inNoView": "(tidak ada di tampilan lembar ini)",
+    "titleSection": "Blok judul",
+    "fromDocument": "Dari dokumen: {title}, nomor {number}, bahan {material}, massa {mass}",
+    "noRebuild": "Komponen belum dibangun ulang.",
+    "detailNeedsView": "Detail memperbesar tampilan ortografis: tambahkan satu tampilan terlebih dahulu.",
+    "pickCircle": "Pilih tepi bulat, atau sisi dengan satu lubang.",
+    "pickOneCircle": "Sisi ini memiliki lebih dari satu lubang: pilih tepi bulat yang Anda maksud.",
+    "params": {
+      "name": "Nama",
+      "size": "Kertas",
+      "scale": "Skala",
+      "projection": "Proyeksi",
+      "hiddenLines": "Garis tersembunyi",
+      "holeCallouts": "Penanda lubang",
+      "overallDimensions": "Dimensi keseluruhan",
+      "partsList": "Parts list and balloons"
+    },
+    "values": {
+      "size": {
+        "A4": "A4",
+        "A3": "A3",
+        "A2": "A2",
+        "A1": "A1",
+        "A0": "A0",
+        "ANSI A": "ANSI A",
+        "ANSI B": "ANSI B",
+        "ANSI C": "ANSI C",
+        "ANSI D": "ANSI D",
+        "ANSI E": "ANSI E"
+      },
+      "projection": {
+        "first-angle": "Sudut pertama",
+        "third-angle": "Sudut ketiga"
+      }
+    },
+    "items": {
+      "title": {
+        "title": "Judul",
+        "drawingNumber": "Nomor gambar",
+        "revision": "Revisi",
+        "drawnBy": "Digambar oleh",
+        "checkedBy": "Diperiksa oleh",
+        "date": "Tanggal",
+        "company": "Perusahaan",
+        "tolerance": "Toleransi umum"
+      }
+    },
+    "print": "Print"
+  },
+  "selectorEditor": {
+    "facesThat": "Permukaan yang: {query}",
+    "edgesThat": "Tepi yang: {query}",
+    "everything": "Semua",
+    "andPicked": "dan {count} dipilih",
+    "chosen": "{count} dipilih sekarang",
+    "cannotRead": "Tidak dapat dibaca",
+    "pickedFace": "Permukaan yang dipilih di {at}",
+    "pickedEdge": "Tepi yang dipilih di {at}",
+    "chooseByQuery": "Pilih lewat kueri",
+    "remove": "Hapus",
+    "removeTest": "Hapus uji {test}",
+    "testToAdd": "Tambahkan uji…",
+    "addTest": "Tambahkan",
+    "boxMin": "Sudut terkecil",
+    "boxMax": "Sudut terbesar",
+    "atLeast": "Setidaknya",
+    "atMost": "Paling banyak",
+    "or": "atau",
+    "branch": "Pilihan {n}",
+    "addBranch": "Tambahkan pilihan",
+    "removeBranch": "Hapus pilihan ini",
+    "tests": {
+      "geometry": "Jenis",
+      "normal": "Arah",
+      "parallel": "Sepanjang",
+      "perpendicular": "Tegak lurus terhadap",
+      "axis": "Terhadap sumbu",
+      "radius": "Jari-jari (mm)",
+      "area": "Luas (mm²)",
+      "length": "Panjang (mm)",
+      "at": "Melalui titik",
+      "inBox": "Pusat di dalam kotak",
+      "farthest": "Paling jauh sepanjang",
+      "createdBy": "Dibuat oleh",
+      "ofFace": "Permukaan pembatas yang",
+      "not": "Bukan",
+      "any": "Salah satu"
+    },
+    "says": {
+      "geometry": "{value}",
+      "normal": "menghadap {value}",
+      "parallel": "sepanjang {value}",
+      "perpendicular": "tegak lurus terhadap {value}",
+      "axis": "terhadap sumbu sepanjang {value}",
+      "radius": "jari-jari {value} mm",
+      "area": "luas {value} mm²",
+      "length": "panjang {value} mm",
+      "at": "melalui {value}",
+      "inBox": "berpusat di {value}",
+      "farthest": "paling jauh sepanjang {value}",
+      "createdBy": "dibuat oleh {value}",
+      "ofFace": "permukaan pembatas yang {value}",
+      "not": "bukan {value}",
+      "any": "salah satu: {value}"
+    },
+    "geometry": {
+      "plane": "datar",
+      "cylinder": "silinder",
+      "cone": "kerucut",
+      "sphere": "bola",
+      "torus": "torus",
+      "spline": "permukaan atau kurva bebas",
+      "other": "jenis lain",
+      "line": "lurus",
+      "circle": "lingkaran",
+      "arc": "busur",
+      "ellipse": "elips"
+    }
+  },
+  "interferencePanel": {
+    "title": "Interferensi",
+    "clearance": "Kelonggaran (mm)",
+    "noClearance": "Tidak ada",
+    "run": "Tampilkan laporan",
+    "stop": "Sembunyikan laporan",
+    "noBuild": "Model belum dibuat.",
+    "badClearance": "Kelonggaran adalah jarak dalam milimeter, 0 atau lebih.",
+    "failed": "Laporan tidak dapat dibuat: {reason}",
+    "summary": "{pairs} pasangan dibandingkan: {clashes} bertabrakan, {engagements} bertaut pada ulir, {close} lebih dekat daripada kelonggaran",
+    "clash": "{a} dan {b} berbagi {volume} mm³ ({outside} mm³ di luar setiap ulir)",
+    "engagement": "{a} dan {b} bertaut pada ulir ({threads}): {volume} mm³",
+    "close": "{a} dan {b} berjarak {distance} mm",
+    "unmeasured": "{a} dan {b} tidak diukur: {reason}",
+    "clear": "Tidak ada pasangan yang berbagi volume.",
+    "show": "Tampilkan",
+    "hide": "Sembunyikan",
+    "noService": "Tidak ada layanan 3D yang dapat dijangkau dari sini, jadi laporan tidak dapat dibuat."
+  },
+  "jointsPanel": {
+    "title": "Sendi",
+    "add": "+ Sendi",
+    "addTitle": "Hubungkan dua bodi: satu bergerak terhadap yang lain",
+    "noBodies": "Tambahkan bodi untuk dihubungkan: sendi menghubungkan dua bodi.",
+    "emptyHint": "Belum ada sendi: setiap bodi bergerak sendiri. Tambahkan satu untuk engsel, geser, atau penggerak.",
+    "joint": "Sendi {index}",
+    "removeTitle": "Hapus sendi ini",
+    "kind": "Jenis",
+    "kindTitle": "Bagaimana kedua bodi boleh bergerak satu terhadap yang lain",
+    "moves": "Bergerak",
+    "movesTitle": "Bodi yang bergerak",
+    "relativeTo": "Terhadap",
+    "relativeToTitle": "Bodi yang menjadi acuan geraknya; dunia menahannya tetap",
+    "world": "dunia",
+    "axis": "Sumbu",
+    "axisTitle": "Sumbu tempat ia berputar atau bergeser",
+    "anchor": "Jangkar",
+    "anchorTitle": "Sebuah titik pada sumbu sendi, dalam mm",
+    "anchorAria": "Jangkar {axis} (mm)",
+    "limits": "Batas",
+    "limitsTitle": "Ujung geraknya: radian saat berputar, mm saat bergeser",
+    "limitAria": "Batas {end}",
+    "from": "dari",
+    "to": "sampai",
+    "drive": "Penggerak",
+    "driveTitle": "Apa yang menggerakkannya: posisi atau kecepatan yang diperintah, atau gaya",
+    "target": "Sasaran",
+    "targetTitle": "Ke mana penggerak membawanya: radian, mm, atau rad/s, mm/s",
+    "gain": "Kekakuan",
+    "gainTitle": "Seberapa kuat penggerak menahan sasarannya",
+    "missingBody": "Sendi ini menamai {body}, yang bukan bodi dalam desain ini.",
+    "movingHint": "{a} bergerak terhadap {b}.",
+    "kinds": {
+      "revolute": "Putar (revolute)",
+      "prismatic": "Geser (prismatik)",
+      "cylindrical": "Putar dan geser (silindris)",
+      "screw": "Turn that advances (screw)",
+      "planar": "Geser dalam bidang (planar)",
+      "spherical": "Putar bebas (sferis)",
+      "universal": "Dua putaran (universal)",
+      "fixed": "Tetap (fixed)"
+    },
+    "drives": {
+      "none": "Tidak ada",
+      "position": "Tahan posisi",
+      "velocity": "Tahan kecepatan",
+      "torque": "Dorong dengan gaya"
+    },
+    "faces": "Faces",
+    "pickTitle": "Pick a face of each body in the view: the joint takes its anchor and axis from the first",
+    "pickMoving": "Pick a face of the moving body",
+    "pickOther": "Pick a face of the body it moves relative to",
+    "pickingMoving": "Click a face of the moving body.",
+    "pickingOther": "Click a face of the other body.",
+    "pickNoBody": "That face is not on a body of this design.",
+    "faceLabel": "Face of {body}",
+    "noFace": "No face",
+    "facesHint": "Faces: {a}; {b}.",
+    "pitch": "Pitch",
+    "pitchTitle": "How far the screw advances along its axis in one turn, in mm",
+    "home": "Home",
+    "homeTitle": "Where the joint sits when the design is assembled: radians where it turns, mm where it slides",
+    "homeTravel": "Home slide (mm)",
+    "homeTravelTitle": "Where the slide of a cylindrical joint sits when the design is assembled, in mm",
+    "refused": "Not placed: {reason}"
+  },
+  "bomPanel": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the document declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "running": "Pricing the roll-up…",
+    "notRun": "The roll-up did not run: {reason}"
+  },
+  "rodTool": {
+    "start": "Klik port tempat kawat dimulai",
+    "end": "Dari {port}: klik port tempat kawat berakhir",
+    "material": "Kawat"
+  },
+  "operationPreview": {
+    "failed": "The preview failed: {message}",
+    "afterApply": "Preview after Apply."
+  },
+  "matrixStatus": {
+    "bar": "Status peta",
+    "reality": {
+      "live": "Langsung",
+      "recorded": "Rekaman",
+      "simulated": "Simulasi"
+    },
+    "realityTitle": {
+      "live": "Langsung: gambar menunjukkan saat ini, beserta jejak langsung",
+      "recorded": "Rekaman: gambar adalah rekaman yang diputar ulang",
+      "simulated": "Simulasi: gambar adalah hasil jalan simulasi"
+    },
+    "realityLabel": "Realitas",
+    "scale": "Skala di titik yang terlihat",
+    "camera": "Kamera {height}",
+    "cameraLabel": "Tinggi kamera",
+    "elevation": "Permukaan tanah {height}",
+    "elevationLabel": "Tinggi permukaan tanah",
+    "imagery": "Citra {date}",
+    "imageryPublished": "Citra diterbitkan {date}",
+    "imageryUndated": "Citra tanpa tanggal",
+    "imageryMixed": "tampilan memadukan beberapa tanggal",
+    "imageryLabel": "Tanggal citra",
+    "noGround": "Tidak ada tanah di sini",
+    "pointer": "Di bawah penunjuk",
+    "centre": "Di tengah tampilan",
+    "credits": "Atribusi data",
+    "licence": "Lisensi {licence}",
+    "layer": {
+      "imagery": "Citra",
+      "elevation": "Ketinggian",
+      "water": "Air",
+      "buildings": "Bangunan",
+      "trees": "Pohon",
+      "aircraft": "Pesawat",
+      "vessel": "Kapal",
+      "satellite": "Satelit",
+      "vehicle": "Kendaraan"
+    }
+  },
+  "walk": {
+    "label": "Walk",
+    "hint": "Walk in first person: click where to stand, then W A S D or the thumbpad. Esc pauses, Esc again leaves.",
+    "spawn": "Click where to stand",
+    "runTitle": "Walk in {name}",
+    "notAPerson": "{unit} is no person of the live world",
+    "saveFirst": "Save the design first: the walk file names it by its address",
+    "noPane": "This view cannot open the walk file in its pane",
+    "notWritten": "The walk file was not written: {reason}",
+    "noWorld": "The live world did not start, so there is nobody to walk",
+    "show": "Show the walker (H)",
+    "hide": "Hide the walker (H)",
+    "leave": "Leave walk mode",
+    "loadingGround": "Loading the ground…",
+    "starting": "Starting the walk…",
+    "paused": "Click to walk · Esc to leave",
+    "pausedTouch": "Tap to walk · ✕ to leave",
+    "fallen": "The walker fell",
+    "standUp": "Stand up",
+    "keys": "Mouse looks · W A S D walk · Shift runs · C crouches · Esc pauses",
+    "keysMatrix": "Mouse looks · W A S D walk · Shift runs · C crouches · H shows or hides · Esc pauses",
+    "crouch": "Crouch",
+    "thumbpad": "Walk: push to move, to the edge to run",
+    "notStarted": "The walk did not start: {reason}",
+    "peopleHere": "Here: {names}",
+    "nobodyHere": "Nobody near you is shown",
+    "youHidden": "Nobody sees you: show your walker to be seen",
+    "youShown": "Everyone near you sees your walker, never your real location"
+  }
+}

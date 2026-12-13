@@ -1,0 +1,1635 @@
+{
+  "edaEditor": {
+    "source": {
+      "kicadSchematic": "esquema de KiCad",
+      "kicadPcb": "PCB de KiCad",
+      "kicadProject": "proyecto de KiCad",
+      "kicad": "KiCad"
+    },
+    "loading": {
+      "file": "Cargando {name}",
+      "editor": "Cargando editor"
+    },
+    "error": {
+      "openFailed": "No se pudo abrir: {message}",
+      "saveFailed": "No se pudo guardar este circuito.",
+      "notCircuit": "{file} no es un circuito: un circuito es un esquema en código (.sch.tsx) o una placa en código (.pcb.tsx), y un archivo de KiCad se abre como importación.",
+      "closedOrReadOnly": "Este circuito está cerrado o es de solo lectura.",
+      "importNeedsFiles": "Esta importación se guarda como archivos a su lado, y no se puede escribir en esta carpeta.",
+      "notCode": "Esta importación no se puede escribir como código: {reason}"
+    },
+    "dismiss": "Descartar",
+    "menu": {
+      "import": "Importar…",
+      "downloadCircuitFiles": "Descargar como archivos de circuito",
+      "exportBoard": "Exportar placa como .kicad_pcb",
+      "exportSchematic": "Exportar esquema como .kicad_sch"
+    },
+    "info": {
+      "file": "Archivo",
+      "parts": "Componentes",
+      "nets": "Redes",
+      "board": "Placa",
+      "schematic": "Esquema",
+      "project": "Proyecto",
+      "libraries": "Bibliotecas",
+      "editable": "Editable",
+      "yes": "Sí",
+      "readOnly": "Solo lectura",
+      "importedFromKicad": "Importado desde KiCad",
+      "connectivityFrom": "Conectividad leída de",
+      "disagreementsLabel": "Placa y esquema no coinciden en",
+      "disagreements": "{count, plural, one {# pin} other {# pines}}",
+      "carriedVerbatim": "Conservado sin cambios",
+      "droppedDerived": "Recalculado al abrir",
+      "droppedSummary": "{count, plural, one {# resultado de relleno} other {# resultados de relleno}}, derivados del contorno",
+      "carriedSummary": "{count, plural, one {# forma} other {# formas}} en {kinds, plural, one {# tipo} other {# tipos}}",
+      "attached": "Adjunto"
+    },
+    "fab": {
+      "title": "Fabricación y trazado",
+      "description": "Salidas de fabricación (Gerber RS-274X, taladro Excellon, BOM, pick-and-place, IPC-2581, ODB++, 3D) y trazados vectoriales, generados en el cliente a partir de la placa y guardados en tu Drive."
+    },
+    "export3d": {
+      "step": "Save the 3D model as STEP",
+      "obj": "Save the 3D model as OBJ",
+      "building": "Generando {format}…",
+      "opened": "Se abrió {name}",
+      "saved": "Se guardó {name} en tu Drive",
+      "failed": "Error al exportar: {message}"
+    },
+    "code": {
+      "declared": "{file} declara las piezas, redes y placa que se muestran aquí. Una edición de ellas se escribe en el archivo.",
+      "source": "{file} es la fuente de este esquema. Cada edición se escribe en él.",
+      "boardSource": "{file} es la fuente de esta placa. Cada edición se escribe en él.",
+      "notWritable": "{file} no se puede escribir aquí.",
+      "openTheCode": "Abrir el código"
+    },
+    "rightTabs": {
+      "details": "Detalles",
+      "changes": "Cambios",
+      "bom": "BOM"
+    },
+    "leftPanels": {
+      "library": "Biblioteca",
+      "libraryUnavailable": "La biblioteca no está disponible aquí."
+    }
+  },
+  "projectMeta": {
+    "circuit": "Circuito",
+    "parts": "Componentes",
+    "placed": "Colocados",
+    "placedOf": "{placed} de {total}",
+    "nets": "Redes",
+    "libraries": "Bibliotecas",
+    "designRules": "Reglas de diseño",
+    "noMetadata": "Sin reglas de diseño: este circuito no incluye ningún .kicad_pro.",
+    "minClearance": "Separación mínima",
+    "minTrackWidth": "Ancho mínimo de pista",
+    "minViaDiameter": "Diámetro mínimo de vía",
+    "minThroughHole": "Orificio pasante mínimo",
+    "netClasses": "{count, plural, one {Clase de red (#)} other {Clases de red (#)}}",
+    "colName": "Nombre",
+    "colClearance": "Separación",
+    "colTrack": "Pista",
+    "colViaDiameter": "Ø de vía",
+    "colViaDrill": "Taladro de vía",
+    "colNets": "Redes",
+    "textVariables": "Variables de texto"
+  },
+  "componentLibrary": {
+    "title": "Biblioteca de componentes",
+    "searchPlaceholder": "Buscar piezas, encapsulados, palabras clave…",
+    "categories": {
+      "resistor": "Resistencia",
+      "capacitor": "Condensador",
+      "inductor": "Inductor",
+      "diode": "Diodo",
+      "led": "LED",
+      "transistor": "Transistor",
+      "ic": "CI",
+      "connector": "Conector",
+      "crystal": "Cristal",
+      "mechanical": "Mecánico"
+    },
+    "categoryFilterTitle": "Filtrar: {category}",
+    "allTech": "Todo",
+    "padTechnologyLabel": "Tecnología de pad",
+    "packageFamilyTitle": "Familia de encapsulado",
+    "allFamilies": "Todas las familias",
+    "pinsLabel": "Pines",
+    "clear": "Limpiar",
+    "clearFiltersTitle": "Borrar todos los filtros",
+    "resultCount": "{count, plural, one {# pieza} other {# piezas}} · arrastra hasta la placa o haz clic y luego clic para colocarlo",
+    "noResults": "Ningún componente coincide con estos filtros.",
+    "itemTooltip": "{id}\n{category} · {tech} · {pinCount, plural, one {# pin} other {# pines}} · {family}",
+    "moreResults": "+{count} más — refina los filtros para acotar."
+  },
+  "boardSetupPanel": {
+    "error": {
+      "invalidFiles": "Los archivos de configuración de la placa no son válidos.",
+      "needsNets": "La clase de red {name} no nombra ninguna red. Nombre sus redes, o llámela Default para que contenga todas las demás redes.",
+      "unavailableTitle": "Configuración de la placa no disponible"
+    },
+    "title": "Configuración de la placa",
+    "thickness": {
+      "label": "Grosor de la placa (mm)"
+    },
+    "copperLayers": "Capas de cobre: {count}",
+    "fab": {
+      "title": "Fabricación",
+      "notStated": "Sin indicar",
+      "house": "Casa de fabricación",
+      "housePlaceholder": "JLCPCB",
+      "currency": "Moneda",
+      "source": "Origen de la cotización",
+      "sourcePlaceholder": "La página de la cotización y el día en que se leyó",
+      "date": "Fecha de la cotización",
+      "leadTimeDays": "Plazo de entrega (días)",
+      "prices": {
+        "title": "Escalones de precio",
+        "quantity": "Cantidad",
+        "unitPrice": "Precio unitario",
+        "unitPriceHigh": "Precio unitario, máximo",
+        "add": "+ Añadir escalón de precio",
+        "remove": "Quitar escalón de precio"
+      },
+      "finish": "Acabado",
+      "mask": "Máscara de soldadura",
+      "maskPlaceholder": "Verde",
+      "silk": "Serigrafía",
+      "silkPlaceholder": "Blanca",
+      "minTrack": "Pista mínima (mm)",
+      "minSpace": "Separación mínima (mm)",
+      "minDrill": "Taladro mínimo (mm)",
+      "minAnnularRing": "Anillo anular mínimo (mm)",
+      "maxLayers": "Capas máximas",
+      "thicknesses": "Espesores (mm)",
+      "assembly": {
+        "title": "Ensamblaje",
+        "house": "Casa de ensamblaje",
+        "sides": "Caras",
+        "top": "Superior",
+        "bottom": "Inferior"
+      },
+      "inspection": {
+        "title": "Inspección",
+        "electrical": "Prueba eléctrica",
+        "flyingProbe": "Sonda volante",
+        "fixture": "Útil de prueba",
+        "none": "Ninguna",
+        "procedure": "Procedimiento",
+        "acceptance": "Criterio de aceptación"
+      },
+      "compliance": {
+        "title": "Cumplimiento",
+        "rohs": "RoHS",
+        "reach": "REACH",
+        "eccn": "ECCN",
+        "compliant": "Conforme",
+        "exempt": "Exento",
+        "nonCompliant": "No conforme",
+        "svhc": "SVHC",
+        "unknown": "Desconocido"
+      },
+      "shipping": {
+        "title": "Envío",
+        "hsCode": "Código SA",
+        "origin": "País de origen",
+        "hazmat": "Mercancías peligrosas",
+        "hazmatPlaceholder": "Ninguna"
+      },
+      "error": {
+        "number": "{field} debe ser un número mayor que cero.",
+        "thicknesses": "Los espesores son longitudes en mm, separadas por comas.",
+        "price": "El escalón de precio {row} necesita una cantidad mayor que cero y un precio unitario de cero o más.",
+        "house": "Un precio necesita su casa de fabricación: indícala."
+      }
+    },
+    "netClasses": {
+      "title": "Clases de redes",
+      "columns": {
+        "nets": "Redes",
+        "name": "Nombre",
+        "clearance": "Espaciado",
+        "trackWidth": "Ancho de pista",
+        "viaDiameter": "Ø de vía",
+        "viaDrill": "Taladro de vía",
+        "netsHint": "Nombres de redes, separados por comas; NOMBRE* coincide por prefijo"
+      },
+      "empty": "No hay clases de redes. Añade una para empezar.",
+      "deleteRow": "Eliminar clase de red",
+      "addClass": "+ Añadir clase"
+    },
+    "save": {
+      "saving": "Guardando…",
+      "save": "Guardar",
+      "success": "Configuración de la placa guardada"
+    }
+  },
+  "importSheet": {
+    "title": "Importar a esquemático",
+    "description": "Elige un archivo de Drive y conviértelo en un esquemático de KiCad. Los orígenes de tscircuit <code>.tsx</code> se compilan en tu navegador en un esquemático; la lista solo muestra archivos que algún importador admite.",
+    "listError": "No se pudieron listar los archivos: {error}",
+    "loading": "Cargando tus archivos…",
+    "empty": "No se encontraron archivos importables. Crea un <code>.tsx</code> de tscircuit en Drive y luego impórtalo aquí.",
+    "convertWith": "Convertir “{name}” con",
+    "importing": "Importando…",
+    "importFailed": "Error al importar: {error}",
+    "errors": {
+      "cannotReadFile": "No se pudo leer el archivo seleccionado."
+    },
+    "importer": {
+      "tscircuit": "tscircuit (.tsx) → Esquemático"
+    },
+    "close": "Cerrar"
+  },
+  "plotPanel": {
+    "title": "Trazar {kind}",
+    "plotButton": "Trazar a SVG",
+    "plotting": "Trazando…",
+    "description": "Guarda un SVG vectorial en tu Drive. Puedes imprimir el SVG a PDF desde tu navegador."
+  },
+  "fabPanel": {
+    "title": "Salidas de fabricación",
+    "source": "Origen: <code>{stem}.kicad_pcb</code> — cada artefacto se guarda en tu Drive.",
+    "generating": "Generando…",
+    "validating": "Validando…",
+    "formats": {
+      "pdf": "PDF (placa)",
+      "obj": "OBJ (3D)",
+      "step": "STEP (3D)",
+      "validate": "Validar salidas"
+    },
+    "validation": {
+      "label": "Validación:",
+      "gerbersCount": "{count, plural, one {# gerber} other {# gerbers}}",
+      "drillsCount": "{count, plural, one {# taladro} other {# taladros}}",
+      "errorsCount": "{count, plural, one {# error} other {# errores}}",
+      "warningsCount": "{count, plural, one {# advertencia} other {# advertencias}}",
+      "severity": {
+        "error": "Error",
+        "warning": "Advertencia"
+      }
+    },
+    "error": {
+      "prefix": "Error: {message}"
+    },
+    "saved": {
+      "summary": "{count, plural, one {Se guardó # archivo en Drive:} other {Se guardaron # archivos en Drive:}}"
+    },
+    "table": {
+      "file": "Archivo",
+      "size": "Tamaño"
+    }
+  },
+  "simPanel": {
+    "title": "Simulación SPICE",
+    "close": "Cerrar",
+    "run": {
+      "button": "Ejecutar simulación",
+      "running": "Ejecutando…",
+      "simulating": "Simulando…"
+    },
+    "plot": {
+      "noData": "No hay puntos de datos finitos que graficar."
+    },
+    "unavailable": {
+      "title": "Simulación no disponible",
+      "deckLabel": "Deck de SPICE:"
+    },
+    "result": {
+      "noVectors": "La simulación tuvo éxito, pero no produjo vectores de señal para graficar.",
+      "opPointLabel": "Punto de operación (valores de nodo)",
+      "noData": "La simulación tuvo éxito, pero no devolvió datos."
+    },
+    "log": {
+      "show": "Mostrar registro de ngspice",
+      "hide": "Ocultar registro de ngspice",
+      "empty": "(sin salida de registro)"
+    },
+    "error": {
+      "unexpected": "Error inesperado: {message}"
+    }
+  },
+  "board3d": {
+    "theme": {
+      "label": "Placa",
+      "title": "Máscara de soldadura y acabado superficial",
+      "ariaLabel": "Máscara de soldadura y acabado superficial de la placa"
+    },
+    "themes": {
+      "green-hasl": "Verde · HASL",
+      "green-enig": "Verde · ENIG",
+      "red-enig": "Rojo · ENIG",
+      "blue-hasl": "Azul · HASL",
+      "black-enig": "Negro · ENIG",
+      "purple-enig": "Púrpura · ENIG",
+      "white-hasl": "Blanco · HASL"
+    },
+    "status": {
+      "linked": "{count, plural, one {# vinculado} other {# vinculados}}",
+      "generated": "{count, plural, one {# generado} other {# generados}}",
+      "unsupported": "{count, plural, one {# sin soporte} other {# sin soporte}}"
+    },
+    "ghost": {
+      "label": "Piezas fantasma",
+      "title": "Dibuja los componentes colocados translúcidos para poder leer el cobre que hay debajo. Es una preferencia de vista — la placa no cambia."
+    },
+    "pcbMode": {
+      "title": "Modo PCB",
+      "counts": "{held} sujetos · {bodies} cuerpos siguen · {mechanical} mecánicos",
+      "unmovable": "{count, plural, one {# cuerpo generado no puede seguir a su componente} other {# cuerpos generados no pueden seguir a su componente}}",
+      "placement": {
+        "title": "Colocación",
+        "componentAriaLabel": "Componente sujeto a un plano de capa",
+        "u": "u (mm)",
+        "v": "v (mm)",
+        "rotation": "Rotación (°)"
+      },
+      "autoplace": {
+        "label": "Auto-colocar esta capa",
+        "title": "Optimiza cada componente sujeto a este plano de capa, escribiendo el resultado como parámetros de la restricción y guardando la placa"
+      },
+      "status": {
+        "moved": "{name} se movió — la placa se guardó y se volvió a proyectar",
+        "autoplaced": "{count, plural, one {# componente} other {# componentes}} recolocados, {percent}% mejor",
+        "dragged": "{name} arrastrado a u {u} · v {v} — {points, plural, =0 {ningún punto de traza fijado lo siguió} one {# punto de traza fijado lo siguió} other {# puntos de traza fijados lo siguieron}}"
+      },
+      "drag": {
+        "hint": "Arrastra una pieza colocada en la vista 3D para moverla sobre su plano de capa ({count} se pueden arrastrar)."
+      }
+    },
+    "thermal": {
+      "part": "Térmico",
+      "off": "Desactivado",
+      "supply": "Vin",
+      "output": "Vout",
+      "load": "mA"
+    }
+  },
+  "ratsnest": {
+    "refused": "No se pudo derivar la telaraña:",
+    "noPads": "{footprint} no aporta ningún pad:",
+    "unheld": "{component} no está sujeto a ningún plano de capa:",
+    "toRoute": "{count, plural, one {# conexión aún por rutar} other {# conexiones aún por rutar}}",
+    "short": "El cobre une {pads} pads de las redes {nets} del esquema — el esquema no une ninguna de ellas.",
+    "unrealised": "{ref}.{pin} en {net} no tiene cobre:",
+    "undeclared": "{count, plural, one {# colocación no declara ninguna pieza del esquema} other {# colocaciones no declaran ninguna pieza del esquema}} ({ids}).",
+    "unbound": "{count, plural, one {# tramo de cobre no declara ningún enlace} other {# tramos de cobre no declaran ningún enlace}}, así que ninguno realiza una red aquí. Una placa importada lleva números de red, no enlaces.",
+    "unclaimed": "{count, plural, one {# pad no está en ninguna red del esquema} other {# pads no están en ninguna red del esquema}}.",
+    "routed": "{count, plural, one {# red totalmente rutada} other {# redes totalmente rutadas}}.",
+    "clean": "Todas las redes que declara el esquema están realizadas en cobre."
+  },
+  "bomPanel": {
+    "search": {
+      "placeholder": "Filtrar BOM…"
+    },
+    "exportCsv": {
+      "title": "Exportar la BOM simple como CSV a tu Drive"
+    },
+    "count": "{lines, plural, one {# línea} other {# líneas}} · {parts, plural, one {# componente} other {# componentes}}",
+    "sources": {
+      "aria": "Fuentes de catálogo",
+      "includeTitle": "Incluir {name}",
+      "unconfiguredTitle": "{name} no está configurado",
+      "status": {
+        "on": "activo",
+        "off": "Inactivo",
+        "setup": "Configurar"
+      }
+    },
+    "sourceStatus": {
+      "ok": "Ok",
+      "unconfigured": "Sin configurar",
+      "unknown": "Desconocido",
+      "error": "Error"
+    },
+    "catalogs": {
+      "disclosure": "Catálogos privados",
+      "loading": "Cargando archivos…",
+      "empty": "Añade un catálogo CSV, TSV, JSON o JSONL a esta carpeta de Drive.",
+      "preview": "Vista previa",
+      "listError": "No se pudieron listar los archivos de catálogo en esta carpeta del proyecto.",
+      "previewError": "No se pudo leer {name} como catálogo de componentes.",
+      "importSuccess": "{name} está listo para cotizar.",
+      "importError": "No se pudo normalizar este catálogo."
+    },
+    "import": {
+      "rowSummary": "{rows, plural, one {# fila} other {# filas}} · {mpns, plural, one {# MPN} other {# MPN}} · {offers, plural, one {# oferta} other {# ofertas}}",
+      "mappingKept": "Conservado como atributo",
+      "cancel": "Cancelar",
+      "importButton": "Importar catálogo",
+      "importing": "Importando…"
+    },
+    "policy": {
+      "disclosure": "Política de cotización",
+      "builds": "Unidades",
+      "preferred": "Preferido",
+      "lowestCost": "Costo total más bajo",
+      "maxLeadDays": "Días de entrega máx.",
+      "anyPlaceholder": "Cualquiera",
+      "authorizedOnly": "Solo ofertas autorizadas",
+      "bindingOnly": "Solo ofertas que alguien respaldará",
+      "note": "USD · los proveedores preferidos pueden costar hasta un 5 % más."
+    },
+    "quote": {
+      "button": "{count, plural, one {Cotizar # unidad} other {Cotizar # unidades}}",
+      "quoting": "Cotizando…",
+      "resolved": "{resolved}/{total} resueltos",
+      "noTotal": "Sin total",
+      "noOffers": "No se encontraron ofertas disponibles para compra. Revisa el acceso a las fuentes y las identidades de los componentes.",
+      "failed": "No se pudo cotizar esta BOM. Prueba con menos fuentes o revisa el acceso al catálogo."
+    },
+    "list": {
+      "empty": "No hay componentes colocados.",
+      "noMatch": "Ninguna línea coincide.",
+      "identityButton": "Identidad",
+      "addIdentityButton": "Añadir identidad",
+      "suppliersButton": "Proveedores",
+      "addSuppliersButton": "Añadir proveedores",
+      "ipnValue": "IPN {ipn}",
+      "orderSummary": "{currency} {price} · pedido {qty}",
+      "offerAria": "Oferta para {refs}",
+      "unresolvedPrefix": "Sin resolver · {reason}"
+    },
+    "identityForm": {
+      "ipnLabel": "IPN",
+      "ipnPlaceholder": "Referencia interna estable",
+      "manufacturerLabel": "Fabricante",
+      "mpnLabel": "MPN",
+      "cancel": "Cancelar",
+      "save": "Guardar identidad"
+    },
+    "save": {
+      "bom": "Guardar BOM",
+      "lock": "Guardar bloqueo",
+      "success": "{name} se guardó en tu Drive."
+    }
+  },
+  "pcbPreview": {
+    "error": "No se pudo mostrar la placa",
+    "loading": "Cargando placa…"
+  },
+  "schPreview": {
+    "error": "No se pudo mostrar el esquema",
+    "loading": "Cargando esquema…"
+  },
+  "schEditor": {
+    "loading": "Cargando esquema…",
+    "loadError": "No se pudo cargar el esquema: {message}",
+    "empty": {
+      "title": "No hay esquema",
+      "body": "Todavía no hay ningún esquema para <strong>{name}</strong>. Puedes empezar uno en blanco y comenzar a dibujar.",
+      "create": "Crear nuevo esquema"
+    },
+    "toolbar": {
+      "groups": {
+        "tools": "Herramientas",
+        "view": "Vista",
+        "checks": "Verificaciones"
+      },
+      "placeSymbolPlaceholder": "— elegir símbolo —",
+      "fit": {
+        "title": "Ajustar a la vista"
+      },
+      "undo": "Deshacer",
+      "redo": "Rehacer",
+      "annotate": {
+        "title": "Asignar referencias a los símbolos sin anotar",
+        "label": "Anotar"
+      },
+      "erc": {
+        "title": "Verificación de reglas eléctricas",
+        "label": "ERC"
+      },
+      "spice": {
+        "title": "Exportar un archivo .cir de ngspice a partir de la red del esquema",
+        "label": "SPICE"
+      },
+      "sim": {
+        "title": "Ejecutar una simulación de ngspice en el navegador",
+        "label": "Sim"
+      }
+    },
+    "hints": {
+      "select": "clic = seleccionar · arrastrar símbolo = mover · R = rotar · Supr = eliminar · rueda = zoom",
+      "wire": "clic = añadir punto · doble clic/Esc = finalizar",
+      "junction": "clic = colocar unión",
+      "label": "clic = colocar etiqueta",
+      "power": "elige una red · clic = colocar símbolo de alimentación",
+      "delete": "clic en un elemento = eliminar",
+      "symbol": "elige un símbolo · clic = colocar"
+    },
+    "sheet": {
+      "unnamed": "(sin nombre)",
+      "placeholder": "(hoja)",
+      "noFile": "(sin archivo)",
+      "toast": "Hoja \"{name}\" → {file}"
+    },
+    "toast": {
+      "readOnly": "Solo lectura — no se puede guardar.",
+      "saved": "Guardado.",
+      "saveError": "Error al guardar: {message}",
+      "annotated": "{count, plural, one {Se anotó # símbolo.} other {Se anotaron # símbolos.}}",
+      "resolveFailed": "No se pudo resolver {ref}",
+      "placed": "Se añadió {name} — haz clic para colocarlo",
+      "addFailed": "Error al añadir: {message}",
+      "readSymbolFailed": "No se pudo leer el símbolo {name}",
+      "labelEmpty": "Escriba primero la etiqueta en la barra de opciones."
+    },
+    "panel": {
+      "symbolLibrary": "Biblioteca de símbolos",
+      "properties": "Propiedades",
+      "nothingSelected": "Nada seleccionado.",
+      "selected": "Seleccionado: {kind}.",
+      "kinds": {
+        "wire": "Línea",
+        "label": "Etiqueta",
+        "junction": "Unión"
+      },
+      "delete": "Eliminar",
+      "netlist": {
+        "title": "Lista de redes",
+        "nets": "Redes: {count}",
+        "components": "Componentes: {count}"
+      },
+      "spice": {
+        "title": "Deck de SPICE (.cir)",
+        "warnings": "{count, plural, one {# advertencia:} other {# advertencias:}} {list}",
+        "note": "Guardado como .cir en tu Drive — ejecútalo con ngspice (nativo) o con el motor wasm integrado a continuación."
+      },
+      "erc": {
+        "title": "ERC ({count})",
+        "filter": {
+          "all": "Todo {count}",
+          "error": "Errores {count}",
+          "warning": "Advertencias {count}"
+        },
+        "none": "Sin infracciones.",
+        "severity": {
+          "error": "Error",
+          "warning": "Advertencia"
+        }
+      }
+    },
+    "properties": {
+      "reference": "Referencia",
+      "value": "Valor",
+      "bomIdentity": "Identidad de BOM",
+      "ipnLabel": "Pieza interna (IPN)",
+      "ipnPlaceholder": "Número de pieza interna estable",
+      "manufacturerLabel": "Fabricante",
+      "mpnLabel": "Pieza del fabricante (MPN)",
+      "drawLabel": "Draw",
+      "rotate": "Girar 90°",
+      "suppliers": "Proveedores",
+      "supplier": "Proveedor",
+      "supplierSku": "Su número de pieza",
+      "supplierCurrency": "Moneda",
+      "supplierMoq": "Pedido mínimo",
+      "supplierMultiple": "Múltiplo de pedido",
+      "supplierLeadTime": "Plazo de entrega (días)",
+      "supplierStock": "Existencias",
+      "supplierPreorder": "Can pre-order now",
+      "supplierPool": "Shares stock with (pool)",
+      "supplierVia": "Bought through (supplier file)",
+      "supplierSource": "De dónde vino el precio",
+      "supplierDate": "Precio leído el",
+      "supplierLink": "Enlace",
+      "supplierPriceBreaks": "Tramos de precio",
+      "price_quantity": "Desde cantidad",
+      "price_unitPrice": "Precio unitario",
+      "price_unitPriceHigh": "Precio unitario, alto",
+      "priceBreakAdd": "Añadir tramo de precio",
+      "priceBreakRemove": "Quitar tramo de precio",
+      "supplierAdd": "Añadir proveedor",
+      "supplierRemove": "Quitar proveedor",
+      "supplierNone": "Aún no hay proveedor: la comprobación de abastecimiento nombra esta pieza.",
+      "supplierUnreadable": "Las condiciones de proveedor de esta pieza no son JSON. Edítalas en el código.",
+      "supplierSameName": "Dos proveedores tienen el mismo nombre.",
+      "supplierBadCurrency": "Una moneda son tres letras mayúsculas: USD.",
+      "supplierBadDate": "Una fecha es AAAA-MM-DD.",
+      "supplierBadNumber": "Un tramo de precio toma una cantidad entera desde 1 y un precio desde 0; su precio alto no es menor que el bajo.",
+      "supplierLeadTimeHigh": "Lead time, high (days)",
+      "supplierSamplesDays": "Samples (days)",
+      "supplierTooling": "Tooling (a cost, or unknown)",
+      "supplierFile": "Supplier file",
+      "supplierService": "Bought through (service)",
+      "supplierKind": "Offer",
+      "kind_stock": "Stock",
+      "kind_quote": "Quote",
+      "kind_listing": "Listing",
+      "kind_broker": "Broker lot",
+      "supplierConfidence": "Can be bought at",
+      "confidence_default": "As its kind says",
+      "confidence_firm": "Firm",
+      "confidence_indication": "An indication",
+      "supplierBadTooling": "Tooling is a cost from 0, or the word unknown.",
+      "alternates": "Alternates",
+      "need": "Need per order",
+      "need_spares": "Spares per order",
+      "need_attrition": "Attrition (rate)",
+      "need_attritionMin": "Attrition, at least",
+      "need_multiple": "Round up to a multiple of",
+      "alternate": "Alternate",
+      "alternateAdd": "Add alternate",
+      "alternateRemove": "Remove alternate",
+      "alternate_manufacturer": "Manufacturer",
+      "alternate_mpn": "Manufacturer part (MPN)",
+      "alternate_note": "Note",
+      "alternate_datasheet": "Datasheet",
+      "alternate_approved": "Approved",
+      "alternate_differences": "Differences, one a line",
+      "alternate_differencesHint": "rated stroke 1.5 mm, not 2.0 mm",
+      "alternateOffers": "{count, plural, one {# offer} other {# offers}} in the code"
+    }
+  },
+  "schSymbolLibrary": {
+    "searchPlaceholder": "Buscar símbolos…",
+    "categories": {
+      "passive": "Pasivo",
+      "semiconductor": "Semiconductor",
+      "ic": "CI",
+      "power": "Alimentación",
+      "connector": "Conector",
+      "other": "Otro"
+    },
+    "count": "{count} en el documento · clic para colocar",
+    "countWithLibraries": "{count} en el documento · {libCount} en bibliotecas · clic para colocar",
+    "libGroup": "Bibliotecas (se añaden al colocar)",
+    "powerBadge": "Alim",
+    "pinBadge": "{count}p",
+    "noMatch": "Ningún símbolo coincide."
+  },
+  "pcbEditor": {
+    "loading": "Analizando la PCB…",
+    "loadError": "No se pudo cargar la PCB: {message}",
+    "toolbar": {
+      "groups": {
+        "tools": "Herramientas",
+        "view": "Vista",
+        "board": "Placa",
+        "edit": "Edición",
+        "checks": "Comprobaciones",
+        "output": "Salida"
+      },
+      "fit": {
+        "title": "Ajustar a la vista"
+      },
+      "zoomIn": {
+        "title": "Acercar"
+      },
+      "zoomOut": {
+        "title": "Alejar"
+      },
+      "undo": {
+        "label": "Deshacer",
+        "withLabel": "Deshacer: {label}"
+      },
+      "redo": {
+        "label": "Rehacer"
+      },
+      "updateFromSch": {
+        "title": "Colocar las piezas del esquema sin colocar con sus huellas de biblioteca"
+      },
+      "findPlaceholder": "Buscar referencia…",
+      "ruleWidth": "Clase {rule}: {width} mm",
+      "ruleWidthTitle": "La clase de red {rule} traza {net} a {width} mm, más ancho que el grosor elegido"
+    },
+    "panel": {
+      "layers": "Capas",
+      "stackup": {
+        "title": "Número de capas de cobre en el stackup de la placa",
+        "label": "Capas de cobre"
+      },
+      "objectRows": {
+        "footprints": "Huellas / Pads",
+        "zoneFills": "Rellenos de zona",
+        "text": "Texto",
+        "ratsnest": "Ratsnest (líneas aéreas)"
+      },
+      "placingHint": "colocando <accent>{id}</accent> — haz clic en la placa (o arrastra desde la biblioteca)",
+      "placementOptimizer": {
+        "title": "Restricciones del diseño",
+        "convictionLabel": "convicción de {ref}",
+        "convictionTitle": "Cuánto te importa la posición de esta huella: 0 = libre, 1 = fijada",
+        "netClass": {
+          "normal": "Normal",
+          "noisy": "Ruidosa",
+          "sensitive": "Sensible"
+        },
+        "criticalityLabel": "Criticidad",
+        "criticalityTitle": "Criticidad de la red: cuanto más alta, antes la acortan el colocador y el enrutador",
+        "currentLabel": "Corriente (A)",
+        "currentTitle": "Corriente de la señal (A) — intensidad de la fuente de campo para el término EMI",
+        "counts": "Redes clasificadas {nets} · piezas fijadas {pinned}",
+        "countsTitle": "Redes marcadas como ruidosas o sensibles, y piezas con convicción. Cada una es una restricción en el archivo de la placa.",
+        "netEdit": "Clase de red de {net}",
+        "convictionEdit": "Convicción de {ref}"
+      },
+      "bom": {
+        "title": "Lista de materiales"
+      },
+      "drc": {
+        "title": "DRC ({count})",
+        "filter": {
+          "all": "Todo {count}",
+          "error": "Errores {count}",
+          "warning": "Advertencias {count}"
+        },
+        "none": "Sin infracciones.",
+        "noneAtSeverity": "Ninguna en este nivel.",
+        "accepted": "Aceptada por {id}",
+        "severity": {
+          "error": "Error",
+          "warning": "Advertencia"
+        }
+      },
+      "selection": {
+        "title": "Selección",
+        "nothingSelected": "Nada seleccionado",
+        "rotate90": "Girar 90",
+        "flip": "Voltear",
+        "delete": "Eliminar",
+        "pad": {
+          "number": "Pad {number}",
+          "netLabel": "Red",
+          "noNet": "(sin red)",
+          "netAria": "Red del pad"
+        },
+        "track": {
+          "title": "Pista",
+          "rule": "Routing rule",
+          "rules": {
+            "45": "Route at 45°",
+            "90": "Route at 90°",
+            "any": "Route at any angle"
+          }
+        },
+        "via": {
+          "title": "Vía"
+        },
+        "fields": {
+          "library": "Biblioteca",
+          "layer": "Capa",
+          "rotation": "Rotación",
+          "position": "Posición",
+          "shape": "Pad",
+          "layers": "Capas",
+          "netLength": "Longitud de red"
+        }
+      },
+      "board": {
+        "title": "Placa",
+        "stats": {
+          "footprints": "Huellas",
+          "pads": "Pads",
+          "tracks": "Pistas",
+          "arcs": "Arcos",
+          "vias": "Vías",
+          "zones": "Zonas",
+          "nets": "Redes",
+          "trackLength": "Longitud de pistas",
+          "thickness": "Grosor",
+          "size": "Tamaño"
+        }
+      },
+      "nets": {
+        "title": "Redes ({count})",
+        "filterPlaceholder": "Filtrar redes…"
+      }
+    },
+    "hints": {
+      "select": "clic = seleccionar · arrastrar en vacío = selección por caja · shift-clic = múltiple · arrastrar huella(s) = mover · arrastre central = desplazar · rueda = zoom",
+      "track": "clic = confirmar tramo · / = ángulo · espacio = invertir esquina · retroceso = deshacer segmento · esc / clic derecho / doble clic = finalizar",
+      "via": "clic = colocar vía",
+      "line": "haz clic en dos puntos para dibujar una línea en {layer} · esc = finalizar",
+      "text": "haz clic para colocar texto en {layer}",
+      "delete": "clic = eliminar elemento",
+      "footprint": "elige una huella de la biblioteca → haz clic en la placa para colocarla",
+      "zone": "clic = un vértice de la zona en {layer} · un vértice sobre un pad de su red · intro / doble clic / primer vértice = cerrar · retroceso = deshacer vértice · esc = cancelar"
+    },
+    "measure": {
+      "info": "Dist {d} mm · dx {dx} · dy {dy} mm",
+      "clickEndPoint": " · haz clic en el punto final"
+    },
+    "routeTooltip": {
+      "main": "Long {len} mm · {ang}° · {angleMode} · {width} mm",
+      "angleMode": {
+        "45": "45°",
+        "90": "90°",
+        "free": "Cualquier ángulo",
+        "arc": "Esquina en arco"
+      },
+      "snap": " · ajuste"
+    },
+    "toast": {
+      "shoveConflict": "Empuje: el trazado tiene conflictos sin resolver",
+      "shoveFailed": "Error de empuje: {message}",
+      "footprintLoading": "La huella todavía se está cargando — inténtalo de nuevo",
+      "placeFailed": "Error al colocar: {message}",
+      "routeIncomplete": "Enrutadas {routed, plural, one {# red} other {# redes}}. Sin enrutar ({count}): {connections}",
+      "diffPairRouted": "Par diferencial {net1} / {net2} enrutado",
+      "tuned": "Longitud {oldLen} → {newLen} mm",
+      "footprintNotFound": "No hay ninguna huella que coincida con \"{query}\"",
+      "updateFromSchSummary": "{added} colocadas",
+      "updateFromSchUnresolved": ", {count} sin resolver",
+      "updateFromSch": "Actualizar desde esquema: {summary}",
+      "updateFromSchFailed": "Error al actualizar desde el esquema: {message}",
+      "readOnly": "Solo lectura — no se puede guardar",
+      "saved": "Guardado",
+      "saveFailed": "Error al guardar: {message}",
+      "drcResult": "DRC: {count, plural, one {# infracción} other {# infracciones}}",
+      "zonesFilled": "{count, plural, one {# zona rellenada} other {# zonas rellenadas}}: {area} mm² de cobre",
+      "laidOut": "Diseñada: todas las redes enrutadas, {drc, plural, one {# error de DRC} other {# errores de DRC}}, puntuación {score}",
+      "layoutIncomplete": "Diseñada con {count, plural, one {# conexión} other {# conexiones}} sin enrutar",
+      "layoutScored": "Puntuación del diseño {total} · {failing, plural, =0 {todas las comprobaciones pasan} one {# comprobación falla} other {# comprobaciones fallan}}",
+      "layoutChecked": "{failing, plural, =0 {Todas las comprobaciones del diseño pasan} one {# comprobación del diseño falla} other {# comprobaciones del diseño fallan}}",
+      "netsRouted": "Enrutadas {routed, plural, one {# red} other {# redes}}, {left, plural, one {queda # conexión} other {quedan # conexiones}}",
+      "groupPlaced": "Colocadas {count, plural, one {# pieza} other {# piezas}}",
+      "rippedUp": "Quitados {count, plural, one {# trozo} other {# trozos}} de cobre",
+      "constrained": "La restricción está escrita en la placa",
+      "bomCsvSaved": "CSV de la BOM guardado en tu Drive",
+      "bomIdentityUpdated": "Identidad de BOM actualizada para {refs}",
+      "bomOffersUpdated": "Ofertas de BOM actualizadas para {refs}",
+      "trackTouchesNothing": "Empieza o termina la pista en un pad, una vía o una pista. En una placa cuyas redes son del esquema, el cobre que no toca nada no tiene red.",
+      "textEmpty": "Escriba primero el texto en la barra de opciones.",
+      "filesWritten": "{count, plural, one {Se escribió {name}.} other {Se escribieron # archivos.}}",
+      "writeFailed": "No se pudieron escribir los archivos: {message}",
+      "zoneAdded": "Zona en {layer}, red {net}. Rellenar zonas crea su cobre.",
+      "zoneTouchesNothing": "Ningún vértice de la zona está sobre un pad, una vía o una pista de {net}. En una placa cuyo esquema define las redes, una zona toma su red de aquello sobre lo que caen sus vértices.",
+      "libraryDropOnPart": "Suelte {name} sobre una pieza de la placa o seleccione antes una pieza.",
+      "libraryUnread": "No se puede leer {ref}."
+    },
+    "statusBar": {
+      "x": "X {value}",
+      "y": "Y {value} mm",
+      "grid": "Cuadrícula {value} mm",
+      "tool": "Herramienta: {tool}",
+      "selectedCount": "{count, plural, one {# seleccionado} other {# seleccionados}}"
+    }
+  },
+  "pcbLayerList": {
+    "title": "Capas",
+    "noStack": "Esta placa no declara una sección transversal, por lo que no tiene planos de capa. Complete Configuración de placa → Apilamiento físico y los planos y las etiquetas de capa se derivan de ahí.",
+    "offset": "{mm} mm",
+    "noOffset": "Elevación no declarada",
+    "members": "{count, plural, one {# cuerpo} other {# cuerpos}}",
+    "show": "Mostrar {layer}",
+    "hide": "Ocultar {layer}"
+  },
+  "sheetView": {
+    "aria": "Hoja de esquema, {nets} redes",
+    "nets": "{count, plural, one {# red} other {# redes}}",
+    "dangling": "{node} está enlazado a algo que ya no existe:",
+    "fit": "Ajustar a la vista",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "remove": "Eliminar",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "readOnly": "Solo lectura: seleccionar, desplazar y hacer zoom.",
+    "unsaved": "Cambios sin guardar",
+    "saved": "Sin cambios pendientes",
+    "wireStart": "Haz clic en un pin o una unión para empezar.",
+    "wireEnd": "Haz clic en el pin o la unión final. Esc cancela.",
+    "choosePart": "Elige un componente…",
+    "selected": "Seleccionado: {node}",
+    "placeholder": "Los recuadros discontinuos son marcadores derivados de los pines, no dibujos de biblioteca.",
+    "component": "Componente",
+    "addComponent": "Añadir componente",
+    "idealHint": "Piezas ideales para simulación. Asigna una huella antes de colocarlas en la placa.",
+    "ideal": {
+      "R": "Resistencia",
+      "C": "Condensador",
+      "L": "Inductor",
+      "V": "Fuente de tensión CC",
+      "I": "Fuente de corriente CC",
+      "GND": "Tierra"
+    },
+    "value": "Valor",
+    "applyValue": "Aplicar valor",
+    "rotate": "Girar 90°",
+    "mirrorX": "Reflejar de izquierda a derecha",
+    "mirrorY": "Reflejar de arriba abajo",
+    "ercPass": "ERC: sin infracciones eléctricas.",
+    "accepted": "Aceptado ({id}): {message}",
+    "skipped": "No ejecutado ({id}): {reason}",
+    "refused": "Aceptación {id} rechazada: {reason}",
+    "logisticsCost": "Coste unitario a {quantity}: {total}{unpriced, plural, =0 {} one { (# pieza sin precio)} other { (# piezas sin precio)}}",
+    "logisticsLead": "plazo de entrega más largo: {days} días ({line})",
+    "logisticsLeadUnknown": "No se conoce ningún plazo de entrega",
+    "boardPlacement": "Colocar en placa",
+    "backToSheet": "Volver al esquema",
+    "placementHint": "Elija un componente y su huella y haga clic en la placa. Repita para moverlo. Después de colocar todos los componentes, abra PCB para trazar cobre y ejecutar DRC.",
+    "footprintHint": "Estos son patrones genéricos de pads. Verifique sus dimensiones con los componentes y el proceso de fabricación elegidos.",
+    "groups": {
+      "board": "Placa",
+      "tools": "Herramientas",
+      "edit": "Edición"
+    },
+    "parts": "Piezas",
+    "check": "Comprobar",
+    "place": "Colocar piezas",
+    "placementHintShort": "Haz clic en la placa para colocar la pieza. Después, rútala en PCB.",
+    "codePart": "Pieza de código: un archivo en la unidad que declara piezas, por su ruta desde este circuito",
+    "codePartShort": "Pieza de código",
+    "codePartTitle": "Una pieza de código ejecuta un archivo que declara piezas; una edición de lo que declara se escribe en ese archivo",
+    "addCodePart": "Añadir pieza de código",
+    "createBoardHint": "Cree primero la placa: Crear placa, en la fila de herramientas.",
+    "noFootprint": "Aún sin huella",
+    "libraryNoSymbol": "{name} no contiene ningún símbolo.",
+    "libraryCodeElsewhere": "{ref} está en otra unidad. Una parte de código es un archivo de la carpeta de este circuito o de una inferior.",
+    "libraryNotTaken": "La hoja no admite {name}.",
+    "pinoutVerified": "Pinout verified",
+    "footprintVerified": "Footprint verified",
+    "verifiedHint": "memory, datasheet <url> p. <page>, <YYYY-MM-DD>, or measured <YYYY-MM-DD>",
+    "applyVerified": "Apply verification",
+    "partNumber": "Part number",
+    "manufacturer": "Manufacturer",
+    "mpn": "MPN",
+    "rating": "Rating",
+    "attrs": "Attributes",
+    "applyField": "Set field",
+    "removeAttr": "Remove attribute",
+    "attrName": "Attribute name",
+    "attrValue": "Value",
+    "addAttr": "Add attribute"
+  },
+  "thermal": {
+    "refused": "No se pudo producir la superposición térmica:",
+    "range": "{min} – {max} K",
+    "applied": "{watts} W aplicados",
+    "unplaced": "{ref} disipa {watts} W y no está colocado en esta placa, así que al campo le faltan esos vatios.",
+    "trust": {
+      "trusted": "Fiable",
+      "degraded": "Degradado",
+      "unreliable": "No fiable"
+    },
+    "clause": "Cláusula de precondición: {clause}",
+    "method": {
+      "planar-extraction": "Extracción planar (forma cerrada)",
+      "field": "Solución de campo 3D",
+      "refused": "Rechazado"
+    }
+  },
+  "sheetLibrary": {
+    "title": "Bibliotecas de componentes",
+    "file": "Archivo de biblioteca de símbolos",
+    "symbol": "Símbolo de biblioteca",
+    "style": "Estilo del símbolo",
+    "add": "Añadir componente de biblioteca",
+    "footprintFile": "Archivo de biblioteca de huellas",
+    "footprintExists": "Ya hay otro {path} distinto junto a este circuito; cambia el nombre de uno de los dos.",
+    "deleteComponent": "Eliminar componente y cobre conectado",
+    "fileShort": "Biblioteca de símbolos",
+    "footprintFileShort": "Biblioteca de huellas",
+    "drive": "Biblioteca de símbolos en la unidad, por su ruta desde este circuito",
+    "driveShort": "Ruta de la biblioteca",
+    "driveTitle": "Una biblioteca en la unidad: una pieza añadida desde ella nombra la biblioteca por su ruta, así un circuito en código nombra el símbolo por su referencia",
+    "open": "Abrir",
+    "notFound": "No hay {path} junto a este circuito"
+  },
+  "sheetAnalysis": {
+    "title": "Simulación",
+    "stale": "Desactualizado. Ejecuta la simulación de nuevo.",
+    "dcResult": "Tensiones de nodos de CC",
+    "probe": "Red de la sonda",
+    "magnitude": "Magnitud (V)",
+    "voltage": "Tensión (V)",
+    "frequency": "Frecuencia (Hz)",
+    "time": "Tiempo (s)",
+    "phase": "Fase (grados)",
+    "samples": "{count} muestras",
+    "sampleTable": "Muestras de simulación",
+    "samplePages": "Páginas de muestras de simulación",
+    "previous": "Muestras anteriores",
+    "next": "Muestras siguientes",
+    "hint": "Ejecute Análisis desde la fila de herramientas para ver aquí las tensiones de las redes."
+  },
+  "surfaceBoard": {
+    "missingCad": "No se encontró el archivo CAD.",
+    "loadHint": "Cargue una pieza CAD para seleccionar sus caras planas.",
+    "atlas": "Caras CAD desplegadas",
+    "cadRef": "Archivo CAD (.3d.tsx)",
+    "load": "Cargar pieza CAD",
+    "faceHint": "Haga clic en las caras planas de la vista 3D. Vuelva a pulsar una cara seleccionada para quitarla. Termine de seleccionar las caras antes de colocar componentes.",
+    "placeHint": "Elija un componente y una huella, y pulse una cara en la vista desplegada.",
+    "routeHint": "Pulse un pad, marque los puntos de giro y pulse otro pad de la misma red.",
+    "cancelRoute": "Cancelar trazado",
+    "clear": "No hay infracciones de superficie.",
+    "removePart": "Quitar colocación",
+    "removeTrace": "Quitar pista",
+    "stackHint": "Declare el cobre y el sustrato CAD existente. Esto no añade una placa de sustrato.",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "groups": {
+      "tools": "Herramientas",
+      "edit": "Editar"
+    }
+  },
+  "assembly": {
+    "title": "Conjunto de PCB",
+    "filename": "Nombre del archivo del conjunto",
+    "new": "Nuevo conjunto",
+    "open": "Abrir conjunto",
+    "save": "Guardar conjunto",
+    "unsaved": "Cambios sin guardar",
+    "sameFolder": "Introduzca un nombre .3d.tsx en esta carpeta. Las rutas de las placas son relativas a esta carpeta.",
+    "missing": "El archivo del conjunto no existe.",
+    "notAssembly": "Este archivo no es un conjunto 3D.",
+    "opened": "Conjunto abierto.",
+    "saved": "Conjunto guardado.",
+    "description": "Coloque placas vinculadas en 3D y conecte sus pines. El conjunto guarda referencias relativas y conexiones por cable; cada placa conserva su propio esquema y diseño.",
+    "boardPath": "Ruta de la placa",
+    "addBoard": "Añadir placa",
+    "board": "Placa",
+    "chooseBoard": "Elegir una placa",
+    "placement": "Colocación",
+    "position": "Posición",
+    "removeBoard": "Quitar placa",
+    "connections": "Conexiones por cable",
+    "from": "Pin de origen",
+    "to": "Pin de destino",
+    "choosePin": "Elegir un pin",
+    "connect": "Conectar pines",
+    "removeConnection": "Quitar conexión",
+    "check": "Comprobar conjunto",
+    "simulate": "Simular CC del conjunto",
+    "checksPass": "Comprobaciones del conjunto superadas.",
+    "voltages": "Tensiones de CC del conjunto",
+    "net": "Red",
+    "readOnly": "Este host no puede guardar un conjunto.",
+    "rotationAxis": "Rotación {axis} (°)",
+    "undo": "Deshacer",
+    "redo": "Rehacer"
+  },
+  "operations": {
+    "drc": {
+      "label": "Comprobación de reglas de diseño",
+      "description": "Comprueba la placa contra sus reglas de diseño y lista cada infracción.",
+      "params": {
+        "clearance": "Holgura",
+        "trackWidth": "Ancho de pista",
+        "viaDiameter": "Diámetro de vía",
+        "viaDrill": "Taladro de vía",
+        "annularRing": "Anillo anular",
+        "holeClearance": "Holgura de agujero",
+        "edgeClearance": "Holgura al borde"
+      }
+    },
+    "fillZones": {
+      "label": "Rellenar zonas",
+      "description": "Rellena los rellenos de cobre. Un relleno se deriva de la placa: se muestra y se traza, no se guarda.",
+      "params": {
+        "connect": "Conexión de pad",
+        "thermalSpokeWidth": "Ancho de radio",
+        "thermalGap": "Separación térmica",
+        "clearance": "Holgura",
+        "minThickness": "Ancho mínimo"
+      },
+      "values": {
+        "connect": {
+          "thermal": "Alivio térmico",
+          "solid": "Sólida"
+        }
+      }
+    },
+    "diffPair": {
+      "label": "Par diferencial",
+      "description": "Enruta dos redes como un par diferencial, una junto a otra a una separación fija.",
+      "params": {
+        "net": "Red",
+        "pairNet": "Red pareja",
+        "layer": "Capa",
+        "width": "Ancho",
+        "gap": "Separación"
+      }
+    },
+    "tuneLength": {
+      "label": "Ajustar longitud",
+      "description": "Alarga una pista con meandros hasta una longitud objetivo.",
+      "params": {
+        "track": "Pista",
+        "length": "Longitud objetivo",
+        "amplitude": "Amplitud"
+      }
+    },
+    "fabricate": {
+      "label": "Fabricar",
+      "description": "Escribe los archivos de fabricación de la placa (Gerber, taladro, lista de materiales, posiciones de montaje y más) junto a ella, con cada vertido relleno.",
+      "params": {
+        "gerber": "Capas Gerber",
+        "drill": "Archivos de taladro",
+        "bom": "Lista de materiales (CSV)",
+        "pickplace": "Posiciones de montaje (CSV)",
+        "fabNotes": "Notas de fabricación (lo que se pide)",
+        "gerberJob": "Trabajo Gerber",
+        "drillMap": "Mapa de taladros (SVG)",
+        "ipc2581": "IPC-2581",
+        "odbpp": "ODB++",
+        "jlcpcb": "JLCPCB BOM + CPL",
+        "pcbway": "PCBWay BOM"
+      }
+    },
+    "plot": {
+      "label": "Trazar",
+      "description": "Escribe la placa como un trazado SVG en milímetros, con cada vertido relleno.",
+      "params": {
+        "layers": "Capas",
+        "dark": "Fondo oscuro"
+      }
+    },
+    "model3d": {
+      "label": "Modelo 3D",
+      "description": "Escribe la placa como un archivo 3D junto a ella. STEP es un ensamblaje: la placa con sus taladros y cada componente con su propio modelo 3D cuando la huella nombra uno que se puede leer; si no, con un cuerpo envolvente que lo indica.",
+      "params": {
+        "format": "Formato"
+      },
+      "values": {
+        "format": {
+          "step": "STEP (sólidos)",
+          "obj": "OBJ (malla)"
+        }
+      }
+    },
+    "exportKicad": {
+      "label": "Exportar a KiCad",
+      "description": "Escribe la placa como un proyecto de KiCad junto a ella: la placa (.kicad_pcb, con todas las capas técnicas para que KiCad trace la máscara y la pasta), un esquema que la comprobación de paridad de KiCad compara con la placa, las clases de red (.kicad_pro) y las bibliotecas de huellas que nombran los componentes (fp-lib-table). Abra el .kicad_pro en KiCad.",
+      "params": {
+        "schematic": "Esquema"
+      }
+    },
+    "layoutScore": {
+      "label": "Puntuación del diseño",
+      "description": "Mide la placa frente a sus restricciones: cada término del objetivo (sin enrutar, errores de DRC, solapes, zonas prohibidas, regiones, longitud de cable, vías …) con su peso, la suma ponderada y el veredicto de cada comprobación del diseño.",
+      "params": {
+        "checks": "Con las comprobaciones"
+      }
+    },
+    "checkLayout": {
+      "label": "Comprobar el diseño",
+      "description": "Ejecuta las comprobaciones del diseño (colocadas, enrutadas, DRC con las clases de red, patios, zonas prohibidas, regiones, cercanía, ancho, longitud, vías, desfase, calor, octolineal, rodeo, camino de retorno) y dice qué encontró cada una y dónde.",
+      "params": {
+        "only": "Solo estas comprobaciones",
+        "limit": "Hallazgos por comprobación"
+      }
+    },
+    "constrain": {
+      "label": "Fijar una restricción",
+      "description": "Fija o quita una restricción de la placa (una clase de red, un par diferencial, un grupo, una zona prohibida, una regla de calor, el objetivo). Se escribe en el archivo de la placa como su elemento.",
+      "params": {
+        "constraint": "Elemento",
+        "name": "Nombre",
+        "attributes": "Atributos",
+        "remove": "Quitarla"
+      },
+      "values": {
+        "constraint": {
+          "netclass": "Clase de red",
+          "diffpair": "Par diferencial",
+          "group": "Grupo",
+          "keepout": "Zona prohibida",
+          "thermal": "Calor",
+          "objective": "Objetivo",
+          "bus": "Bus"
+        }
+      }
+    },
+    "placeGroup": {
+      "label": "Colocar un grupo",
+      "description": "Coloca las piezas de un grupo (o las piezas nombradas) según el modelo de restricciones; las demás se quedan. El cobre de sus redes se levanta, para enrutarlo de nuevo.",
+      "params": {
+        "group": "Grupo",
+        "parts": "Piezas",
+        "seed": "Semilla",
+        "channel": "Canal de enrutado"
+      }
+    },
+    "routeNets": {
+      "label": "Enrutar redes",
+      "description": "Enruta lo que sigue abierto de las redes indicadas (todas si no se indica ninguna) con el ancho, la separación y la vía de sus clases de red, desde el cobre que ya tienen, en las capas de cobre indicadas (con vías entre ellas). Levantar primero quita antes el cobre de las redes y enruta cada una entera; el resto del cobre siempre se queda. Las redes sensibles se alejan del campo de las ruidosas. Indica lo que no pudo enrutar.",
+      "params": {
+        "nets": "Redes",
+        "ripUp": "Levantar primero",
+        "layers": "Capas",
+        "grid": "Rejilla",
+        "rounds": "Rondas de negociación"
+      }
+    },
+    "ripUp": {
+      "label": "Levantar",
+      "description": "Quita las pistas y las vías de las redes nombradas.",
+      "params": {
+        "nets": "Redes"
+      }
+    },
+    "layout": {
+      "label": "Diseñar la placa",
+      "description": "Coloca y enruta la placa según sus restricciones, la comprueba, repara lo que encuentra el DRC y la puntúa; de nuevo con otra semilla, un canal más ancho o una rejilla más fina hasta que quede limpia o se agote el presupuesto. Dice cada intento.",
+      "params": {
+        "place": "Piezas a colocar",
+        "attempts": "Intentos",
+        "budgetMinutes": "Presupuesto (minutos)",
+        "seed": "Semilla",
+        "channel": "Canal de enrutado",
+        "grid": "Rejilla",
+        "improve": "Seguir mejorando",
+        "layers": "Capas de cobre",
+        "pour": "Plano de tierra",
+        "pourNets": "Redes a verter"
+      },
+      "values": {
+        "place": {
+          "unplaced": "Las que no tienen sitio",
+          "all": "Todas las que no están fijas",
+          "none": "Ninguna"
+        },
+        "pour": {
+          "ground": "Para la red de tierra",
+          "none": "Ninguno"
+        }
+      }
+    },
+    "groups": {
+      "simulation": "Simulación",
+      "board": "Placa",
+      "surface": "Superficie",
+      "bom": "Lista de materiales",
+      "checks": "Comprobaciones"
+    },
+    "pins": {
+      "label": "Pins",
+      "description": "Lists the pins of a part with the net on each and the GPIO its name says: the table a firmware takes its pins from.",
+      "params": {
+        "part": "Part"
+      }
+    },
+    "analyze": {
+      "label": "Análisis",
+      "description": "Resuelve el circuito que declara la hoja con el solucionador integrado: el punto de operación en CC, un barrido en CA o una simulación transitoria. Devuelve los valores de cada red.",
+      "params": {
+        "kind": "Análisis",
+        "start": "Frecuencia inicial",
+        "stop": "Frecuencia final",
+        "points": "Puntos",
+        "duration": "Duración",
+        "step": "Paso máximo"
+      },
+      "values": {
+        "kind": {
+          "dc": "CC",
+          "ac": "Barrido en CA",
+          "transient": "Transitorio"
+        }
+      }
+    },
+    "excitation": {
+      "label": "Excitación",
+      "description": "Define cómo una fuente independiente excita el circuito: su magnitud y fase en CA y su forma de onda en una simulación transitoria. Los niveles van en voltios para una fuente de tensión y en amperios para una de corriente.",
+      "params": {
+        "source": "Fuente",
+        "acMagnitude": "Magnitud en CA",
+        "acPhase": "Fase en CA",
+        "waveform": "Forma de onda transitoria",
+        "offset": "Desplazamiento",
+        "amplitude": "Amplitud",
+        "frequency": "Frecuencia",
+        "phase": "Fase",
+        "low": "Nivel bajo",
+        "high": "Nivel alto",
+        "delay": "Retardo",
+        "rise": "Tiempo de subida",
+        "fall": "Tiempo de bajada",
+        "width": "Ancho del pulso",
+        "period": "Período"
+      },
+      "values": {
+        "waveform": {
+          "constant": "Constante",
+          "sin": "Seno",
+          "pulse": "Pulso"
+        }
+      }
+    },
+    "createBoard": {
+      "label": "Crear placa",
+      "description": "Da una placa al circuito: un contorno rectangular y un apilado de dos capas con los grosores indicados.",
+      "params": {
+        "width": "Ancho",
+        "height": "Alto",
+        "coreThickness": "Grosor del núcleo",
+        "copperThickness": "Grosor del cobre por cara"
+      }
+    },
+    "assignFootprint": {
+      "label": "Asignar huella",
+      "description": "Da a un componente de dos pines un patrón de pads integrado. Compruebe las dimensiones de los pads con el componente y el proceso de fabricación.",
+      "params": {
+        "part": "Componente",
+        "footprint": "Huella"
+      },
+      "values": {
+        "footprint": {
+          "smd-0805": "Chip 0805",
+          "axial-7": {
+            "62": "Axial, 7,62 mm"
+          },
+          "header-2": {
+            "54": "Tira de pines, 2,54 mm"
+          }
+        }
+      }
+    },
+    "libraryFootprint": {
+      "label": "Huella de biblioteca",
+      "description": "Da a un componente una huella de una biblioteca de KiCad de la unidad: un archivo .kicad_mod en una carpeta .pretty, por su ruta desde el archivo del circuito.",
+      "params": {
+        "part": "Componente",
+        "file": "Archivo de la huella"
+      }
+    },
+    "surfaceStack": {
+      "label": "Apilado de superficie",
+      "description": "Declara el cobre sobre las caras CAD seleccionadas y el cuerpo que hay debajo. No añade una losa de sustrato.",
+      "params": {
+        "copperMaterial": "Material del cobre",
+        "copperThicknessMm": "Grosor del cobre",
+        "copperConductivity": "Conductividad del cobre",
+        "substrateThicknessMm": "Grosor del sustrato",
+        "substrateMaterial": "Material del sustrato"
+      }
+    },
+    "surfaceCheck": {
+      "label": "Comprobar superficies",
+      "description": "Comprueba el cobre sobre las caras CAD: la separación entre redes, el cobre fuera de su cara y las redes sin conectar.",
+      "params": {
+        "clearance": "Separación mínima"
+      }
+    },
+    "overrideOffer": {
+      "label": "Cambiar oferta",
+      "description": "Elige otra oferta para una línea de la lista de materiales cotizada y cotiza de nuevo. El motivo se guarda en el bloqueo de la lista para los revisores y las fabricaciones posteriores.",
+      "params": {
+        "line": "Línea",
+        "offer": "Oferta",
+        "reason": "Motivo"
+      }
+    },
+    "erc": {
+      "label": "Comprobación de reglas eléctricas",
+      "description": "Comprueba el circuito con las reglas eléctricas, sin abrir un editor: pines sin conectar, tipos de pin que entran en conflicto en una red, una entrada de alimentación que ninguna salida de alimentación alimenta y piezas sin colocar en la hoja. Lee la lista de redes que declara el circuito y enumera cada infracción con sus pines y los elementos de código que los declaran. Las reglas son las de CommandAGI; no es el ERC de KiCad."
+    },
+    "logistics": {
+      "label": "Comprobación logística",
+      "description": "Ejecuta las comprobaciones logísticas que declara el circuito (abastecimiento, proceso, montaje, inspección, cumplimiento, envío, ciclo de vida, coste) sobre lo que declaran sus piezas y el <fab> de su placa, y suma el coste a las cantidades de producto y el plazo de entrega más largo. Cada hallazgo nombra la pieza. Los precios son los que declara el código; no se consulta nada."
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "Seleccionar",
+      "options": {
+        "grid": "Rejilla"
+      }
+    },
+    "move": {
+      "label": "Mover",
+      "options": {
+        "grid": "Rejilla"
+      }
+    },
+    "track": {
+      "label": "Pista",
+      "options": {
+        "layer": "Capa",
+        "net": "Red",
+        "angle": "Ángulo de pista",
+        "shove": "Empujar",
+        "grid": "Rejilla",
+        "width": "Ancho"
+      },
+      "values": {
+        "angle": {
+          "45": "45°",
+          "90": "90°",
+          "free": "Cualquier ángulo",
+          "arc": "Esquina en arco"
+        }
+      }
+    },
+    "via": {
+      "label": "Vía",
+      "options": {
+        "net": "Red",
+        "grid": "Rejilla"
+      }
+    },
+    "footprint": {
+      "label": "Huella",
+      "options": {
+        "grid": "Rejilla"
+      }
+    },
+    "line": {
+      "label": "Línea",
+      "options": {
+        "layer": "Capa",
+        "width": "Ancho",
+        "grid": "Rejilla"
+      }
+    },
+    "text": {
+      "label": "Texto",
+      "options": {
+        "layer": "Capa",
+        "text": "Texto",
+        "size": "Tamaño",
+        "grid": "Rejilla"
+      }
+    },
+    "dimension": {
+      "label": "Cota",
+      "options": {
+        "grid": "Rejilla"
+      }
+    },
+    "measure": {
+      "label": "Medir"
+    },
+    "delete": {
+      "label": "Eliminar"
+    },
+    "sch-select": {
+      "label": "Seleccionar",
+      "options": {
+        "grid": "Rejilla"
+      }
+    },
+    "sch-wire": {
+      "label": "Línea",
+      "options": {
+        "grid": "Rejilla"
+      }
+    },
+    "sch-label": {
+      "label": "Etiqueta",
+      "options": {
+        "name": "Etiqueta",
+        "grid": "Rejilla"
+      }
+    },
+    "sch-junction": {
+      "label": "Unión",
+      "options": {
+        "grid": "Rejilla"
+      }
+    },
+    "sch-symbol": {
+      "label": "Símbolo",
+      "options": {
+        "symbol": "Símbolo",
+        "grid": "Rejilla"
+      }
+    },
+    "sch-power": {
+      "label": "Alimentación",
+      "options": {
+        "net": "Red",
+        "grid": "Rejilla"
+      },
+      "values": {
+        "net": {
+          "GND": "GND",
+          "+3V3": "+3V3",
+          "+5V": "+5V",
+          "VCC": "VCC",
+          "+12V": "+12V"
+        }
+      }
+    },
+    "sch-delete": {
+      "label": "Eliminar"
+    },
+    "sheet-select": {
+      "label": "Seleccionar"
+    },
+    "sheet-wire": {
+      "label": "Cable"
+    },
+    "sheet-junction": {
+      "label": "Unión"
+    },
+    "sheet-symbol": {
+      "label": "Símbolo",
+      "options": {
+        "part": "Pieza",
+        "unit": "Unidad"
+      }
+    },
+    "sheet-netlabel": {
+      "label": "Etiqueta de red",
+      "options": {
+        "name": "Nombre de red"
+      }
+    },
+    "sheet-pan": {
+      "label": "Desplazar"
+    },
+    "board-place": {
+      "label": "Colocar componentes",
+      "options": {
+        "part": "Componente de la placa",
+        "rotation": "Rotación",
+        "side": "Cara"
+      },
+      "values": {
+        "side": {
+          "top": "F.Cu",
+          "bottom": "B.Cu"
+        }
+      }
+    },
+    "surface-faces": {
+      "label": "Seleccionar caras"
+    },
+    "surface-place": {
+      "label": "Colocar componentes",
+      "options": {
+        "part": "Componente",
+        "rotation": "Rotación"
+      }
+    },
+    "surface-route": {
+      "label": "Trazar pistas",
+      "options": {
+        "width": "Ancho de pista"
+      }
+    },
+    "zone": {
+      "label": "Zona",
+      "options": {
+        "layer": "Capa",
+        "net": "Red",
+        "clearance": "Separación",
+        "priority": "Prioridad",
+        "grid": "Rejilla"
+      }
+    }
+  },
+  "changesPanel": {
+    "title": "Cambios",
+    "noHost": "La unidad de este archivo no tiene un host donde comparar sus versiones. Abra el archivo desde una carpeta de este ordenador.",
+    "since": "Lo que hacen las ediciones desde el último commit del archivo.",
+    "comparing": "Comparando las dos versiones…",
+    "notCompared": "No comparado: {reason}",
+    "same": "Sin cambios desde el último commit.",
+    "partAdded": "Pieza {ref} añadida {value}",
+    "partRemoved": "Pieza {ref} quitada {value}",
+    "partChanged": "Pieza {ref}: {fields}",
+    "partMoved": "Pieza {ref} movida {distance} mm en la placa",
+    "partPlaced": "Pieza {ref} colocada en la placa",
+    "partUnplaced": "Pieza {ref} retirada de la placa",
+    "netAdded": "Red {name} añadida: {pins}",
+    "netRemoved": "Red {name} quitada",
+    "netRenamed": "Red {from} renombrada {to}",
+    "netChanged": "Red {name}: {pins}",
+    "pinMoved": "Pin {pin} movido de {from} a {to}",
+    "noNet": "Ninguna red",
+    "copper": "Cobre en {net}: {from} → {to} mm ({delta} mm)",
+    "legend": "En el esquema y la placa: las piezas y redes añadidas son verdes, las cambiadas turquesa, las movidas azules (una pieza movida en la placa, o un pin suyo movido a otra red)."
+  },
+  "sheetPins": {
+    "title": "Pins",
+    "hint": "Run Pins on a part to list its pins with their nets.",
+    "stale": "Out of date. Run Pins again.",
+    "number": "Pin",
+    "name": "Name",
+    "net": "Net",
+    "gpio": "GPIO",
+    "open": "Open",
+    "table": "Pins of {ref}"
+  },
+  "bodiesPanel": {
+    "title": "3D bodies",
+    "modelLabel": "The 3D document, by its path from the board's folder",
+    "modelPlaceholder": "../cad/Assembly.3d.tsx",
+    "join": "Join the board's parts to this 3D document",
+    "notThreeD": "Name a 3D document in code (.3d.tsx, .3d.py or .3d.rs)",
+    "reading": "Reading the 3D document and the files it places…",
+    "empty": "Name a 3D document to join each part to its body by designator and part number.",
+    "counts": "{mapped} mapped, {mismatch} part number differs, {missing} with no body",
+    "status": {
+      "mapped": "Mapped",
+      "pn_mismatch": "Part number differs",
+      "missing": "No body"
+    },
+    "noBody": "No body",
+    "unclaimed": "{count} bodies with a part number that no part claims"
+  },
+  "bomTab": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the circuit declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "notRun": "The roll-up did not run: {reason}"
+  }
+}

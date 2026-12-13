@@ -1,0 +1,19 @@
+SOURCE,COMMODITY,COUNTRY,TYPE,UNIT_MEAS,PROD_2023,PROD_EST_ 2024,PROD_NOTES,CAP_2023,CAP_EST_ 2024,CAP_NOTES,RESERVES_2024,RESERVE_NOTES
+MCS2025,Rare earths,United States,"Mine production, rare-earth-oxide equivalent",metric tons,41600,45000,,,,,1900000,
+MCS2025,Rare earths,Australia,"Mine production, rare-earth-oxide equivalent",metric tons,16000,13000,"Estimated based on reported import data for China. Source: Zen Innovations, Global Trade Tracker.",,,,5700000,"For Australia, Joint Ore Reserves Committee-compliant or equivalent reserves were 3.3 million tons."
+MCS2025,Rare earths,Brazil,"Mine production, rare-earth-oxide equivalent",metric tons,140,20,,,,,21000000,
+MCS2025,Rare earths,Burma,"Mine production, rare-earth-oxide equivalent",metric tons,43000,31000,"Estimated based on reported import data for China. Source: Zen Innovations, Global Trade Tracker.",,,,,NA
+MCS2025,Rare earths,Canada ,"Mine production, rare-earth-oxide equivalent",metric tons,,,,,,,830000,
+MCS2025,Rare earths,China,"Mine production, rare-earth-oxide equivalent",metric tons,255000,270000,Production quota; does not include undocumented production.,,,,44000000,
+MCS2025,Rare earths,Greenland,"Mine production, rare-earth-oxide equivalent",metric tons,,,,,,,1500000,
+MCS2025,Rare earths,India,"Mine production, rare-earth-oxide equivalent",metric tons,2900,2900,,,,,6900000,
+MCS2025,Rare earths,Madagascar,"Mine production, rare-earth-oxide equivalent",metric tons,2100,2000,"Estimated based on reported import data for China. Source: Zen Innovations, Global Trade Tracker.",,,,,NA
+MCS2025,Rare earths,Malaysia,"Mine production, rare-earth-oxide equivalent",metric tons,310,130,"Estimated based on reported import data for China. Source: Zen Innovations, Global Trade Tracker.",,,,,NA
+MCS2025,Rare earths,Nigeria,"Mine production, rare-earth-oxide equivalent",metric tons,7200,13000,"Estimated based on reported import data for China. Source: Zen Innovations, Global Trade Tracker.",,,,,NA
+MCS2025,Rare earths,Russia ,"Mine production, rare-earth-oxide equivalent",metric tons,2500,2500,,,,,3800000,
+MCS2025,Rare earths,South Africa ,"Mine production, rare-earth-oxide equivalent",metric tons,,,,,,,860000,
+MCS2025,Rare earths,Tanzania,"Mine production, rare-earth-oxide equivalent",metric tons,,,,,,,890000,
+MCS2025,Rare earths,Thailand,"Mine production, rare-earth-oxide equivalent",metric tons,3600,13000,"Estimated based on reported import data for China. Source: Zen Innovations, Global Trade Tracker.",,,,4500,
+MCS2025,Rare earths,Vietnam,"Mine production, rare-earth-oxide equivalent",metric tons,300,300,"Estimated based on reported import data for China. Source: Zen Innovations, Global Trade Tracker.",,,,3500000,
+MCS2025,Rare earths,Other Countries,"Mine production, rare-earth-oxide equivalent",metric tons,1440,1100,,,,,,NA
+MCS2025,Rare earths,World total (rounded),"Mine production, rare-earth-oxide equivalent",metric tons,376000,390000,,,,,>90000000,

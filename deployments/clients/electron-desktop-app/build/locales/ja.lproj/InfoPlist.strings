@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "CommandAGI";
+"NSCameraUsageDescription" = "このコンピュータを利用可能にすると、CommandAGI はワーカーモードでカメラの映像を配信します。";
+"NSMicrophoneUsageDescription" = "このコンピュータを利用可能にすると、CommandAGI はワーカーモードでマイクの音声を配信します。";

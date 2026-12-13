@@ -1,0 +1,603 @@
+{
+  "editor": {
+    "loading": "جارٍ تحميل {name}",
+    "graphTitle": "الرسم",
+    "exported": "تم التصدير بصيغة {format}",
+    "lockedLayer": "هذه الطبقة مقفلة. افتحها من الطبقات لترسم عليها.",
+    "notPixels": "حدّد طبقة بكسلات لترسم عليها.",
+    "toolOptions": "خيارات الأداة",
+    "error": {
+      "open": "تعذّر فتح {fileName}: {message}",
+      "save": "تعذّر الحفظ: {message}",
+      "export": "فشل التصدير: {message}",
+      "referenceUnavailable": "تعذّرت قراءة هذه الصورة.",
+      "referenceFailed": "تعذّر وضع الصورة: {message}",
+      "missingPixels": "لا يمكن قراءة ملف الصورة {file} الذي يذكره الكود.",
+      "notCode": "{name} ليس مستند رسم في الكود (.paint.tsx).",
+      "placeNeedsHost": "لا يستطيع هذا المضيف كتابة ملف صورة الرسم بجوار المستند."
+    },
+    "groups": {
+      "draw": "رسم",
+      "color": "اللون",
+      "navigate": "التنقل",
+      "tools": "الأدوات",
+      "edit": "تحرير",
+      "layer": "الطبقة",
+      "view": "عرض",
+      "file": "ملف",
+      "select": "تحديد"
+    },
+    "tools": {
+      "symmetry": "التماثل"
+    },
+    "hint": {
+      "brush": "يرسم باللون الأمامي",
+      "smudge": "يدفع اللون على طول الخط",
+      "eraser": "يزيل اللون من الطبقة",
+      "eyedropper": "يلتقط لونًا من الصورة",
+      "hand": "يحرّك العرض",
+      "zoom": "يكبّر العرض ويصغّره"
+    },
+    "cmd": {
+      "smaller": "فرشاة أصغر",
+      "larger": "فرشاة أكبر",
+      "undo": "تراجع",
+      "redo": "إعادة",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "fit": "ملاءمة للشاشة",
+      "actual": "100%"
+    },
+    "panels": {
+      "color": "اللون"
+    },
+    "keys": {
+      "click": "نقرة",
+      "altClick": "Alt+نقرة",
+      "drag": "سحب",
+      "spaceDrag": "Space+سحب"
+    },
+    "hints": {
+      "paint": "للرسم",
+      "erase": "للمحو",
+      "smudge": "للتلطيخ",
+      "size": "حجم الفرشاة",
+      "pan": "للتحريك",
+      "pickForeground": "لالتقاط اللون الأمامي",
+      "pickBackground": "يلتقط اللون الخلفي",
+      "zoomIn": "للتكبير",
+      "zoomOut": "للتصغير"
+    },
+    "library": {
+      "tab": "المكتبة",
+      "unavailable": "لا توجد مكتبة في هذا المضيف.",
+      "notAPicture": "{name} ليست صورة يمكن للوحة وضعها."
+    }
+  },
+  "color": {
+    "wheel": "الصبغة والتشبع",
+    "value": "القيمة",
+    "hex": "Hex",
+    "rgb": "RGB",
+    "rgbValue": "R{r} G{g} B{b}",
+    "eyedropper": "قاطر الألوان",
+    "swatches": "العينات",
+    "addSwatch": "حفظ اللون الحالي",
+    "useSwatch": "استخدام {hex}",
+    "recent": "الأخيرة"
+  },
+  "selectTools": {
+    "nothingToMove": "حدّد طبقة لتحريكها.",
+    "locked": "هذه الطبقة مقفلة. افتحها من الطبقات لتغييرها.",
+    "shapeName": "{shape} {n}",
+    "shapes": {
+      "rect": "مستطيل",
+      "ellipse": "بيضاوي",
+      "polygon": "مضلع",
+      "line": "خط"
+    },
+    "groups": {
+      "select": "تحديد",
+      "modify": "تعديل",
+      "edit": "تحرير"
+    },
+    "hint": {
+      "move": "يحرّك الطبقة أو البكسلات المحددة",
+      "marquee": "يحدّد مستطيلًا",
+      "ellipseMarquee": "يحدّد بيضاوياً",
+      "lasso": "يحدّد منطقة بخط حرّ",
+      "polygonLasso": "يحدّد منطقة بحواف مستقيمة",
+      "wand": "يحدّد البكسلات ذات اللون المتشابه",
+      "crop": "يقصّ اللوحة إلى مستطيل",
+      "gradient": "يرسم مزيجًا من الألوان",
+      "bucket": "يملأ البكسلات ذات اللون المتشابه",
+      "rect": "يرسم طبقة مستطيل",
+      "ellipse": "يرسم طبقة بيضاوية",
+      "polygon": "يرسم طبقة مضلع",
+      "line": "يرسم طبقة خط"
+    },
+    "cmd": {
+      "all": "تحديد الكل",
+      "none": "إلغاء التحديد",
+      "inverse": "عكس التحديد",
+      "feather": "تنعيم الحواف",
+      "expand": "توسيع",
+      "contract": "تضييق",
+      "nudgeLeft": "إزاحة إلى اليسار",
+      "nudgeRight": "إزاحة إلى اليمين",
+      "nudgeUp": "إزاحة إلى الأعلى",
+      "nudgeDown": "إزاحة إلى الأسفل",
+      "clear": "مسح البكسلات المحددة",
+      "freeTransform": "تحويل حر",
+      "transformCommit": "تطبيق التحويل",
+      "transformCancel": "إلغاء التحويل"
+    },
+    "cropDone": "تم",
+    "cropCancel": "إلغاء",
+    "closeLasso": "أغلق اللاسو",
+    "cancel": "إلغاء",
+    "options": {
+      "gradient": "التدرج",
+      "addStop": "انقر لإضافة نقطة لون",
+      "fgToBg": "من الأمامي إلى الخلفي",
+      "width": "W",
+      "height": "H",
+      "modify": "مقدار التعديل"
+    },
+    "keys": {
+      "click": "نقرة",
+      "drag": "سحب",
+      "shift": "Shift",
+      "alt": "Alt",
+      "doubleClick": "نقرتان",
+      "enter": "Enter",
+      "arrows": "الأسهم"
+    },
+    "hints": {
+      "marquee": "لتحديد مستطيل",
+      "ellipseMarquee": "لتحديد بيضاوي",
+      "lasso": "لرسم التحديد",
+      "polygonLasso": "لإضافة زاوية",
+      "wand": "لتحديد لون",
+      "add": "يضيف",
+      "subtract": "يطرح",
+      "close": "يغلق",
+      "move": "لتحريك الطبقة",
+      "moveSelection": "لتحريك البكسلات المحددة",
+      "crop": "حواف الإطار",
+      "cropDone": "يقصّ",
+      "bucket": "للملء",
+      "gradient": "من لون البداية إلى لون النهاية",
+      "shape": "لرسم الشكل",
+      "square": "يجعله مربعًا",
+      "nudge": "للإزاحة بمقدار 1 بكسل (Shift: 10)",
+      "transform": "اسحب مقبضًا للتحجيم، والمقبض العلوي للتدوير، والداخل للتحريك؛ Enter يطبّق"
+    },
+    "modifyNone": "أنشئ تحديدًا أولًا.",
+    "modifyInverted": "التحديد المعكوس ليس له حافة تُعدَّل؛ أنشئه من جديد.",
+    "clearNeedsPixels": "طبقة البكسلات وحدها تحتوي بكسلات لمسحها",
+    "transformNeedsPixels": "طبقة البكسلات وحدها يمكن تحويلها",
+    "transformFrame": "إطار التحويل الحر"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "التعديلات",
+      "image": "الصورة",
+      "file": "ملف",
+      "filters": "المرشحات"
+    },
+    "canvasSize": {
+      "label": "حجم اللوحة…",
+      "description": "اجعل اللوحة بحجم جديد؛ تحتفظ الصورة ببكسلاتها وتبقى عند نقطة الارتكاز.",
+      "params": {
+        "width": "العرض",
+        "height": "الارتفاع",
+        "anchor": "نقطة الارتكاز"
+      }
+    },
+    "addExposure": {
+      "label": "التعريض الضوئي",
+      "description": "أضف طبقة تعديل التعريض الضوئي: التعريض بالوحدات، وإزاحة، وقيمة غاما، في الضوء الخطي.",
+      "params": {
+        "ev": "التعريض الضوئي",
+        "offset": "الإزاحة",
+        "gamma": "غاما"
+      }
+    },
+    "addLevels": {
+      "label": "المستويات",
+      "description": "أضف طبقة تعديل المستويات: نقطتا السواد والبياض للإدخال، وقيمة غاما لمنتصف الدرجات، ونطاق الإخراج.",
+      "params": {
+        "channel": "القناة",
+        "inBlack": "سواد الإدخال",
+        "inWhite": "بياض الإدخال",
+        "gamma": "غاما",
+        "outBlack": "سواد الإخراج",
+        "outWhite": "بياض الإخراج"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "أحمر",
+          "g": "أخضر",
+          "b": "أزرق"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "المنحنيات",
+      "description": "أضف طبقة تعديل المنحنيات: منحنيات الدرجات للصورة المركبة ولكل قناة. يُرسم منحناها على الطبقة بعد إضافتها."
+    },
+    "addHsl": {
+      "label": "الصبغة/التشبع",
+      "description": "أضف طبقة تعديل الصبغة/التشبع: حوّل الصبغات، وغيّر التشبع والإضاءة.",
+      "params": {
+        "hue": "الصبغة",
+        "saturation": "التشبع",
+        "lightness": "الإضاءة"
+      }
+    },
+    "addVibrance": {
+      "label": "الحيوية",
+      "description": "أضف طبقة تعديل الحيوية: ترفع الحيوية الألوان الباهتة أكثر من الألوان المشبعة.",
+      "params": {
+        "vibrance": "الحيوية",
+        "saturation": "التشبع"
+      }
+    },
+    "addColorBalance": {
+      "label": "توازن الألوان",
+      "description": "أضف طبقة تعديل توازن الألوان: إزاحات سماوي–أحمر، وأرجواني–أخضر، وأصفر–أزرق للظلال ومنتصف الدرجات والإضاءات.",
+      "params": {
+        "shadows": "الظلال",
+        "midtones": "منتصف الدرجات",
+        "highlights": "الإضاءات",
+        "preserveLuminosity": "الحفاظ على السطوع"
+      }
+    },
+    "addBlackWhite": {
+      "label": "أبيض وأسود",
+      "description": "أضف طبقة تعديل أبيض وأسود: مقدار ما تضيفه كل صبغة إلى الرمادي.",
+      "params": {
+        "red": "الأحمر",
+        "yellow": "الأصفر",
+        "green": "الأخضر",
+        "cyan": "السماوي",
+        "blue": "الأزرق",
+        "magenta": "الأرجواني"
+      }
+    },
+    "addInvert": {
+      "label": "عكس الألوان",
+      "description": "أضف طبقة تعديل عكس الألوان: يُعكس كل لون."
+    },
+    "addThreshold": {
+      "label": "العتبة",
+      "description": "أضف طبقة تعديل العتبة: أسود تحت المستوى، وأبيض فوقه.",
+      "params": {
+        "level": "المستوى"
+      }
+    },
+    "addPosterize": {
+      "label": "تقليل الألوان",
+      "description": "أضف طبقة تعديل تقليل الألوان: تُختزل كل قناة إلى عدد قليل من الدرجات.",
+      "params": {
+        "levels": "المستويات"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "طمس غاوسي",
+      "description": "أضف مرشح الطمس الغاوسي إلى طبقة مرسومة: يُطمس ما يقع تحتها من رسم؛ ولا تتغير الخطوط.",
+      "params": {
+        "layer": "الطبقة",
+        "radius": "نصف القطر"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "قناع عدم الحدة",
+      "description": "أضف مرشح قناع عدم الحدة إلى طبقة مرسومة: الفرق عن الطمس، يُضاف إلى ما يقع تحتها من رسم.",
+      "params": {
+        "layer": "الطبقة",
+        "radius": "نصف القطر",
+        "amount": "المقدار",
+        "threshold": "العتبة"
+      }
+    },
+    "addSharpen": {
+      "label": "زيادة الحدة",
+      "description": "أضف مرشح زيادة الحدة إلى طبقة مرسومة: يزيد حدة ما يقع تحتها من رسم.",
+      "params": {
+        "layer": "الطبقة",
+        "amount": "المقدار"
+      }
+    },
+    "addNoise": {
+      "label": "إضافة ضوضاء",
+      "description": "أضف مرشح الضوضاء إلى طبقة مرسومة: حبيبات على ما يقع تحتها من رسم.",
+      "params": {
+        "layer": "الطبقة",
+        "amount": "المقدار",
+        "monochrome": "أحادي اللون",
+        "seed": "البذرة"
+      }
+    },
+    "export": {
+      "label": "تصدير…",
+      "description": "ادمج الرسم واحفظه بصيغة PNG أو JPEG أو WebP؛ ولا يتغير المستند.",
+      "params": {
+        "format": "الصيغة",
+        "quality": "الجودة"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "tools": {
+    "brush": {
+      "label": "الفرشاة",
+      "options": {
+        "preset": "الفرشاة",
+        "size": "الحجم",
+        "hardness": "الصلابة",
+        "opacity": "العتامة",
+        "flow": "التدفق",
+        "symmetry": "التماثل"
+      },
+      "values": {
+        "preset": {
+          "round": "دائرية",
+          "soft": "ناعمة",
+          "flat": "مسطحة",
+          "dryInk": "حبر جاف",
+          "texture": "قوام"
+        }
+      }
+    },
+    "smudge": {
+      "label": "التلطيخ",
+      "options": {
+        "size": "الحجم",
+        "strength": "القوة",
+        "symmetry": "التماثل"
+      }
+    },
+    "eraser": {
+      "label": "الممحاة",
+      "options": {
+        "size": "الحجم",
+        "hardness": "الصلابة",
+        "opacity": "العتامة",
+        "flow": "التدفق",
+        "symmetry": "التماثل"
+      }
+    },
+    "marquee": {
+      "label": "التحديد المستطيل",
+      "options": {
+        "mode": "وضع التحديد",
+        "feather": "التنعيم"
+      },
+      "values": {
+        "mode": {
+          "new": "تحديد جديد",
+          "add": "إضافة إلى التحديد",
+          "subtract": "طرح من التحديد",
+          "intersect": "تقاطع مع التحديد"
+        }
+      }
+    },
+    "ellipse-marquee": {
+      "label": "التحديد البيضاوي",
+      "options": {
+        "mode": "وضع التحديد",
+        "feather": "التنعيم"
+      },
+      "values": {
+        "mode": {
+          "new": "تحديد جديد",
+          "add": "إضافة إلى التحديد",
+          "subtract": "طرح من التحديد",
+          "intersect": "تقاطع مع التحديد"
+        }
+      }
+    },
+    "lasso": {
+      "label": "اللاسو",
+      "options": {
+        "mode": "وضع التحديد",
+        "feather": "التنعيم"
+      },
+      "values": {
+        "mode": {
+          "new": "تحديد جديد",
+          "add": "إضافة إلى التحديد",
+          "subtract": "طرح من التحديد",
+          "intersect": "تقاطع مع التحديد"
+        }
+      }
+    },
+    "polygon-lasso": {
+      "label": "اللاسو المضلع",
+      "options": {
+        "mode": "وضع التحديد",
+        "feather": "التنعيم"
+      },
+      "values": {
+        "mode": {
+          "new": "تحديد جديد",
+          "add": "إضافة إلى التحديد",
+          "subtract": "طرح من التحديد",
+          "intersect": "تقاطع مع التحديد"
+        }
+      }
+    },
+    "wand": {
+      "label": "عصا التحديد السحرية",
+      "options": {
+        "mode": "وضع التحديد",
+        "tolerance": "التسامح",
+        "contiguous": "متصل"
+      },
+      "values": {
+        "mode": {
+          "new": "تحديد جديد",
+          "add": "إضافة إلى التحديد",
+          "subtract": "طرح من التحديد",
+          "intersect": "تقاطع مع التحديد"
+        }
+      }
+    },
+    "bucket": {
+      "label": "دلو الطلاء",
+      "options": {
+        "tolerance": "التسامح",
+        "contiguous": "متصل",
+        "opacity": "العتامة"
+      }
+    },
+    "gradient": {
+      "label": "التدرج",
+      "options": {
+        "shape": "نوع التدرج",
+        "opacity": "العتامة"
+      },
+      "values": {
+        "shape": {
+          "linear": "خطي",
+          "radial": "شعاعي"
+        }
+      }
+    },
+    "rect": {
+      "label": "مستطيل",
+      "options": {
+        "fill": "التعبئة",
+        "stroke": "الحد",
+        "strokeWidth": "عرض الحد",
+        "strokeStyle": "نمط الحد",
+        "fillStyle": "نمط التعبئة"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "متصل",
+          "dashed": "متقطع",
+          "dotted": "منقّط"
+        },
+        "fillStyle": {
+          "color": "لون",
+          "none": "بلا"
+        }
+      }
+    },
+    "ellipse": {
+      "label": "بيضاوي",
+      "options": {
+        "fill": "التعبئة",
+        "stroke": "الحد",
+        "strokeWidth": "عرض الحد",
+        "strokeStyle": "نمط الحد",
+        "fillStyle": "نمط التعبئة"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "متصل",
+          "dashed": "متقطع",
+          "dotted": "منقّط"
+        },
+        "fillStyle": {
+          "color": "لون",
+          "none": "بلا"
+        }
+      }
+    },
+    "polygon": {
+      "label": "مضلع",
+      "options": {
+        "fill": "التعبئة",
+        "stroke": "الحد",
+        "strokeWidth": "عرض الحد",
+        "sides": "الأضلاع",
+        "strokeStyle": "نمط الحد",
+        "fillStyle": "نمط التعبئة"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "متصل",
+          "dashed": "متقطع",
+          "dotted": "منقّط"
+        },
+        "fillStyle": {
+          "color": "لون",
+          "none": "بلا"
+        }
+      }
+    },
+    "line": {
+      "label": "خط",
+      "options": {
+        "color": "اللون",
+        "weight": "السُّمك",
+        "strokeStyle": "نمط الحد"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "متصل",
+          "dashed": "متقطع",
+          "dotted": "منقّط"
+        }
+      }
+    },
+    "move": {
+      "label": "تحريك",
+      "options": {
+        "autoSelect": "التحديد التلقائي"
+      }
+    },
+    "crop": {
+      "label": "قص",
+      "options": {
+        "aspect": "نسبة الأبعاد"
+      },
+      "values": {
+        "aspect": {
+          "original": "الأصلية",
+          "free": "حرة",
+          "1:1": "1:1",
+          "4:5": "4:5",
+          "3:2": "3:2",
+          "16:9": "16:9"
+        }
+      }
+    },
+    "eyedropper": {
+      "label": "قاطر الألوان"
+    },
+    "hand": {
+      "label": "اليد"
+    },
+    "zoom": {
+      "label": "تكبير"
+    },
+    "type": {
+      "label": "النص"
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "أعلى اليسار",
+      "top": "أعلى",
+      "topRight": "أعلى اليمين",
+      "left": "يسار",
+      "center": "المركز",
+      "right": "يمين",
+      "bottomLeft": "أسفل اليسار",
+      "bottom": "أسفل",
+      "bottomRight": "أسفل اليمين"
+    }
+  }
+}

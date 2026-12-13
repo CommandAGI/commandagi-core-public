@@ -1,0 +1,18 @@
+{
+  "name": "@commandagi/slicer-eval",
+  "version": "0.1.0",
+  "license": "MIT",
+  "optionalEnv": [
+    "SLICER_TOKEN"
+  ],
+  "private": true,
+  "type": "module",
+  "description": "Headless slicer HTTP service — STL + profile → G-code (wraps a GPL slicer CLI).",
+  "scripts": {
+    "start": "node main.mjs",
+    "healthcheck": "node -e \"fetch('http://localhost:'+(process.env.PORT||8092)+'/healthz').then(r=>r.text()).then(t=>{console.log(t);process.exit(t==='ok'?0:1)}).catch(()=>process.exit(1))\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

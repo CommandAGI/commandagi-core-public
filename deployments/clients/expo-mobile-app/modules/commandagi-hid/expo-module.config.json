@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["CommandagiHidModule"]
+  },
+  "android": {
+    "modules": ["com.commandagi.hid.CommandagiHidModule"]
+  }
+}

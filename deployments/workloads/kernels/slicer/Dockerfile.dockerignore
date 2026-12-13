@@ -1,0 +1,3 @@
+# The image's build context is the repository's root: only the files the Dockerfile copies go in.
+*
+!deployments/workloads/kernels/slicer

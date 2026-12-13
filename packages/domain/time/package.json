@@ -1,0 +1,35 @@
+{
+  "name": "@commandagi/time",
+  "version": "0.1.1",
+  "private": true,
+  "description": "The CommandAGI time algebra: what a time is, and the rules for comparing and converting them.",
+  "license": "MIT",
+  "author": "CommandAGI",
+  "homepage": "https://commandagi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommandAGI/commandagi-core-public.git",
+    "directory": "packages/domain/time"
+  },
+  "keywords": [
+    "commandagi",
+    "time",
+    "timecode",
+    "clock",
+    "duration"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "bar": {
+    "label": "プロジェクト操作",
+    "short": {
+      "createScenario": "新規",
+      "runScenario": "実行",
+      "importWorldbank": "世界銀行",
+      "importEnergy": "エネルギー",
+      "importTrade": "貿易",
+      "importUsTrade": "米国貿易",
+      "importMinerals": "鉱物",
+      "calibrateModel": "校正",
+      "planWhatIf": "What if",
+      "importPlanningData": "Planning data",
+      "compareRun": "Compare"
+    }
+  },
+  "groups": {
+    "scenarios": "シナリオ",
+    "data": "データ",
+    "models": "モデル"
+  },
+  "operations": {
+    "createScenario": {
+      "label": "新規シナリオ",
+      "description": "プロジェクトのフォルダーにシナリオをファイルとして書き込みます。scenarios/<name>/<name>.scenario.tsx と、ショックごとに 1 つの .shock.tsx ファイルを作成します。ショックに合うモデルを割り当てます（関税または貿易協定は trade-gravity、輸出規制またはサプライチェーンの移転は input-output-propagation、それ以外は commodity-shock）。プロジェクトにそのモデルのファイルがない場合は、そのファイルも書き込みます。{ path, model, events } を返します。実行するには「シナリオを実行」操作を使ってください。",
+      "params": {
+        "name": "名前",
+        "baselineDate": "基準月",
+        "horizonEnd": "最終月",
+        "events": "ショック"
+      },
+      "items": {
+        "events": {
+          "eventType": "種類",
+          "targets": "対象",
+          "start": "開始月",
+          "durationMonths": "期間",
+          "magnitude": "規模"
+        }
+      },
+      "values": {
+        "eventType": {
+          "tariff": "関税",
+          "sanction": "制裁",
+          "export-control": "輸出規制",
+          "port-closure": "港湾閉鎖",
+          "route-disruption": "輸送経路の混乱",
+          "pipeline-disruption": "パイプラインの混乱",
+          "production-shock": "生産ショック",
+          "demand-shock": "需要ショック",
+          "commodity-shock": "商品ショック",
+          "infrastructure": "インフラ",
+          "capacity-expansion": "生産能力の拡大",
+          "interest-rate": "金利",
+          "currency": "通貨",
+          "tax": "税",
+          "subsidy": "補助金",
+          "trade-agreement": "貿易協定",
+          "political-crisis": "政治危機",
+          "conflict": "紛争",
+          "ceasefire": "停戦",
+          "migration-policy": "移民政策",
+          "natural-disaster": "自然災害",
+          "technology-adoption": "技術導入",
+          "productivity": "生産性",
+          "reserve-accumulation": "備蓄の積み増し",
+          "reserve-release": "備蓄の放出",
+          "supply-chain-relocation": "サプライチェーンの移転"
+        }
+      }
+    },
+    "runScenario": {
+      "label": "シナリオを実行",
+      "description": "シナリオのモデルを、そのイベント、パラメーターセット、プロジェクトのデータセットに対して実行します（各データは、モデルが宣言した役割で使われます）。実行結果は simulations/<the scenario's フォルダ>/ 配下の .simulation ファイルとして書き込まれます。{ simulation, status, deltas, warnings } を返します。モデルが読み込むデータセットがない場合、差分なしで完了し、どのデータセットがないかを warnings に示します。",
+      "params": {
+        "scenario": "シナリオ"
+      }
+    },
+    "importWorldbank": {
+      "label": "世界銀行からインポート",
+      "description": "世界銀行の指標（各国の最新値）をインポートします。datasets/imported/<indicator>.dataset として保存し、その上に地図レイヤー layers/imported/<indicator>.geolayer.tsx を作成します。GDP（NY.GDP.MKTP.CD）は trade-gravity モデルが読み込むデータセットです。{ dataset, layer, countries } を返します。",
+      "params": {
+        "indicator": "指標"
+      }
+    },
+    "importEnergy": {
+      "label": "エネルギー統計をインポート",
+      "description": "米国 EIA の国際エネルギー統計の系列（各国の最新の年間値）をインポートします。datasets/imported/ 配下に .dataset として保存し、その上に地図レイヤーを作成します。{ dataset, layer, countries, unmapped } を返します。",
+      "params": {
+        "series": "系列"
+      }
+    },
+    "importTrade": {
+      "label": "世界の貿易をインポート",
+      "description": "国連貿易統計（UN Comtrade）から、各国の商品の総輸出額または総輸入額（相手は世界全体、USD、年次）をインポートします。datasets/imported/ 配下に .dataset として保存し、その上に地図レイヤーを作成します。{ dataset, layer, countries, unmapped } を返します。",
+      "params": {
+        "series": "系列"
+      }
+    },
+    "importUsTrade": {
+      "label": "相手国別の米国貿易をインポート",
+      "description": "米国商務省センサス局から、米国が各相手国へ輸出する額、または各相手国から輸入する額（USD、年次）をインポートします。datasets/imported/ 配下に .dataset として保存し、その上に地図レイヤーを作成します。{ dataset, layer, countries, unmapped } を返します。",
+      "params": {
+        "series": "系列"
+      }
+    },
+    "importMinerals": {
+      "label": "鉱物生産量をインポート",
+      "description": "USGS の Mineral Commodity Summaries から、重要鉱物の国別鉱山生産量をインポートします。datasets/imported/ 配下に .dataset として保存し、その上に地図レイヤーを作成します。{ dataset, layer, countries, unmapped } を返します。",
+      "params": {
+        "commodity": "鉱物"
+      }
+    },
+    "calibrateModel": {
+      "label": "モデルを校正",
+      "description": "モデルのパラメーターを、その文書化された過去の事例に合わせて、グリッドサーチで当てはめます（まずショックの方向、次に誤差の大きさ）。当てはめ結果を .geomodel.tsx ファイルの validation フィールドに書き込み、当てはめた値を model-presets/<runtime>-calibrated.geoparams.tsx として書き込みます。{ mae, directionAccuracy, baselineMae, preset } を返します。",
+      "params": {
+        "model": "モデル"
+      }
+    },
+    "planWhatIf": {
+      "label": "Ask a what-if",
+      "description": "Asks a planning question at a place: a chokepoint closed (logistics), a site's catchment (retail and real estate), a plant lost (energy), a hazard's exposure (insurance), or a road or rail line added (government). Writes the question's scenario under scenarios/<name>/ (its .shock.tsx at the places named and the model's .geomodel.tsx), imports the data the model needs when the project lacks it, runs it, and returns { scenario, simulation, status, imported, comparison }: the baseline beside the scenario for each quantity, with its unit, its 10th to 90th percentile, the sources read, the assumptions and what the model does not know.",
+      "params": {
+        "template": "Question",
+        "name": "Name",
+        "targets": "Where",
+        "magnitude": "Size",
+        "durationMonths": "Duration",
+        "start": "Start month"
+      }
+    },
+    "importPlanningData": {
+      "label": "Import planning data",
+      "description": "Imports the data a planning question reads as a .dataset under datasets/imported/: IMF PortWatch's mean daily transits and capacity of each chokepoint over the last year, the U.S. Census Bureau's 2020 centres of population of every census tract, or WRI's Global Power Plant Database. Returns { datasets, rows }.",
+      "params": {
+        "data": "Data"
+      }
+    },
+    "compareRun": {
+      "label": "Compare with the baseline",
+      "description": "Reads a run (a .simulation file) as a comparison: for each place and quantity the baseline, the scenario (the median of its draws), its 10th and 90th percentiles and its unit, with the sources it read, its assumptions, what its model does not know and its warnings.",
+      "params": {
+        "simulation": "Run"
+      }
+    }
+  },
+  "values": {
+    "EnergySeries": {
+      "petroleum-production": "石油生産量",
+      "petroleum-consumption": "石油消費量",
+      "natural-gas-production": "天然ガス生産量",
+      "primary-energy-production": "一次エネルギー生産量",
+      "primary-energy-consumption": "一次エネルギー消費量"
+    },
+    "TradeSeriesId": {
+      "merchandise-exports": "輸出",
+      "merchandise-imports": "輸入"
+    },
+    "UsTradeSeries": {
+      "us-exports-by-partner": "米国の輸出",
+      "us-imports-by-partner": "米国の輸入"
+    },
+    "MineralCommodityId": {
+      "rare-earths": "希土類",
+      "lithium": "リチウム",
+      "cobalt": "コバルト",
+      "copper": "銅",
+      "nickel": "ニッケル",
+      "graphite": "黒鉛",
+      "manganese": "マンガン",
+      "platinum-group": "白金族",
+      "bauxite": "ボーキサイト",
+      "niobium": "ニオブ",
+      "gallium": "ガリウム",
+      "antimony": "アンチモン"
+    },
+    "PlanningQuestion": {
+      "chokepoint-closure": "A chokepoint closes",
+      "site-catchment": "A site's catchment",
+      "plant-outage": "A power plant is lost",
+      "hazard-exposure": "A hazard's exposure",
+      "infrastructure-link": "A new road or rail line"
+    },
+    "PlanningDataKind": {
+      "chokepoint-transits": "Chokepoint transits (IMF PortWatch)",
+      "population-centers": "Population by census tract (U.S. Census)",
+      "power-plants": "Power plants (WRI)"
+    }
+  }
+}

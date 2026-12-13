@@ -1,0 +1,23 @@
+/** The world's operations (docs/operations-and-tools.md § the shell): types for world-operations.js. */
+type Declaration = { id: string; label: string; icon?: string; params: any; defaults?(ctx: any): any; run(params: any, ctx: any): any };
+type Surface = { prefix: string; root: string; messages: any; target: { properties: Record<string, any>; required?: readonly string[] }; note?: string };
+export declare const WORLD_ROOT: string;
+export declare const WORLD_MESSAGES: { operations: Record<string, any>; errors: Record<string, string> };
+export declare const placeUnitOperation: Declaration;
+export declare const addSimulatedComputerOperation: Declaration;
+export declare const SIMULATED_COMPUTERS: Readonly<Record<'ubuntu' | 'macos' | 'windows' | 'ios' | 'android', { device: string; channel: string }>>;
+export declare const setDeviceOperation: Declaration;
+export declare const removeUnitOperation: Declaration;
+export declare const addGroupOperation: Declaration;
+export declare const patchGroupOperation: Declaration;
+export declare const removeGroupOperation: Declaration;
+export declare const setUnitGroupOperation: Declaration;
+export declare const mountPartOperation: Declaration;
+export declare const WORLD_PALETTE: { op: Declaration; id: string; when(world: any): boolean }[];
+export declare const renameOperation: Declaration;
+export declare const createOperation: Declaration;
+export declare const WORLD_OPERATIONS: Declaration[];
+export declare const WORLD_AGENT: Surface;
+export declare const WORLDS_AGENT: Surface;
+export declare const WORLD_DECLARED: { op: Declaration; agent: Surface; host?: string }[];
+export declare const WORLD: { root: string; messages: any; operations: Declaration[]; agents: { op: Declaration; agent: Surface; host?: string }[] };

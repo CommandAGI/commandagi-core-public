@@ -1,0 +1,815 @@
+{
+  "videoEditor": {
+    "menu": {
+      "export": "导出…",
+      "exitEditor": "退出编辑器"
+    },
+    "loadError": {
+      "close": "关闭"
+    },
+    "errors": {
+      "couldNotLoad": "无法加载 {fileName}",
+      "unsupportedMedia": "编辑器不支持此媒体格式。",
+      "importNeedsHost": "保存此导入需要一个能在其旁边创建文件的宿主。",
+      "saveAsFailed": "无法创建 {name}。"
+    },
+    "toast": {
+      "openFailed": "打开失败：{message}",
+      "saveFailed": "保存失败：{message}",
+      "projectSaved": "项目已保存"
+    },
+    "loading": "正在加载 {name}",
+    "untitledProject": "未命名项目",
+    "header": {
+      "export": "导出",
+      "exportTitle": "将序列导出为视频文件（MP4、WebM 或 GIF）"
+    },
+    "code": {
+      "missingMedia": "代码旁缺少这些媒体文件：{files}",
+      "compositionCycle": "{chain}：包含自身的合成会被拒绝",
+      "artboardFollowed": "{files} now show the artboard {name}",
+      "artboardNotFollowed": "{files} may still name the artboard {from}: change it to {to} in the code"
+    },
+    "panels": {
+      "controls": "效果控件",
+      "color": "颜色",
+      "effects": "效果",
+      "project": "项目",
+      "audio": "音频混合器"
+    },
+    "groups": {
+      "tools": "工具",
+      "playback": "播放",
+      "edit": "编辑",
+      "marks": "标记",
+      "sequence": "序列",
+      "view": "视图"
+    },
+    "commands": {
+      "play": "播放或暂停",
+      "shuttleBack": "倒放",
+      "shuttleStop": "停止",
+      "shuttleForward": "正放",
+      "markIn": "标记入点",
+      "markOut": "标记出点",
+      "clearInOut": "清除入点和出点",
+      "addMarker": "添加标记",
+      "previousMarker": "转到上一个标记",
+      "nextMarker": "转到下一个标记",
+      "split": "在播放头处拆分",
+      "rippleTrimStart": "波纹修剪起点到播放头",
+      "rippleTrimEnd": "波纹修剪终点到播放头",
+      "delete": "删除",
+      "rippleDelete": "波纹删除",
+      "duplicate": "复制一份",
+      "copy": "复制",
+      "cut": "剪切",
+      "paste": "在播放头处粘贴",
+      "addTitle": "添加标题",
+      "addAdjustment": "添加调整图层",
+      "addMidiClip": "添加 MIDI 剪辑",
+      "addVideoTrack": "添加视频轨道",
+      "addAudioTrack": "添加音频轨道",
+      "addMidiTrack": "添加 MIDI 轨道",
+      "snapping": "开关对齐",
+      "zoomIn": "放大时间轴",
+      "zoomOut": "缩小时间轴",
+      "zoomFit": "使序列适合时间轴",
+      "insert": "插入源",
+      "overwrite": "用源覆盖",
+      "fitToFill": "让源适配填充节目范围",
+      "matchFrame": "匹配帧",
+      "closeSource": "关闭源监视器",
+      "detachAudio": "分离音频"
+    },
+    "hints": {
+      "click": "单击",
+      "drag": "拖动",
+      "altDrag": "Alt+拖动",
+      "select": "剪辑以选择它",
+      "move": "以移动它，拖动边缘以修剪",
+      "slip": "以更改剪辑显示的内容",
+      "ctrlDrag": "Ctrl+拖动",
+      "rearrange": "以插入到剪切点并闭合间隙",
+      "rippleTrim": "边缘以修剪并闭合间隙",
+      "rippleToPlayhead": "修剪到播放头",
+      "razor": "剪辑以在该处切开",
+      "splitAtPlayhead": "在播放头处拆分",
+      "hand": "以移动时间轴",
+      "type": "节目监视器以在该处添加标题",
+      "backToSelect": "返回选择",
+      "markSource": "标记源的入点和出点",
+      "insert": "在播放头处插入",
+      "overwrite": "从播放头处覆盖",
+      "backToProgram": "返回节目"
+    },
+    "facts": {
+      "fps": "{fps} fps"
+    }
+  },
+  "export": {
+    "progress": "{phase} — {percent}%",
+    "empty": "时间线为空",
+    "cancelled": "导出已取消",
+    "complete": "导出完成 — 已将 {format} 保存到你的 Drive",
+    "cancel": "取消",
+    "emptyPart": "“从”和“到”之间没有内容。请修改它们，或将其关闭以导出整个视频。",
+    "noArtboard": "The video has no artboard named {name}",
+    "artboardOf": "{name} ({width} × {height})",
+    "artboardShown": "The frame the monitor shows"
+  },
+  "centerViewer": {
+    "backToProgram": "返回节目 (Esc)",
+    "title": {
+      "audio": "波形编辑器",
+      "midiPiano": "钢琴卷帘",
+      "midiNotation": "乐谱",
+      "curves": "曲线编辑器",
+      "default": "编辑器"
+    }
+  },
+  "rightPanel": {
+    "tabs": {
+      "controls": "效果控件"
+    },
+    "group": {
+      "text": "文字",
+      "shape": "形状",
+      "transition": "转场",
+      "animation": "入场与出场",
+      "motion": "运动",
+      "audio": "音频",
+      "midi": "MIDI 乐器",
+      "keyframes": "关键帧",
+      "settings": "序列",
+      "markers": "标记",
+      "parameters": "参数",
+      "opacity": "不透明度",
+      "speed": "速度",
+      "crop": "裁剪",
+      "source": "源",
+      "trim": "滑移与波纹",
+      "artboardCrop": "Artboard crop",
+      "artboardInputs": "Artboard inputs"
+    },
+    "transform": {
+      "blendModes": {
+        "normal": "正常",
+        "add": "线性减淡（添加）",
+        "screen": "滤色",
+        "multiply": "正片叠底",
+        "lighten": "变亮",
+        "darken": "变暗",
+        "overlay": "叠加",
+        "softLight": "柔光",
+        "hardLight": "强光",
+        "difference": "差值",
+        "exclusion": "排除",
+        "colorDodge": "颜色减淡",
+        "colorBurn": "颜色加深",
+        "hue": "色相",
+        "saturation": "饱和度",
+        "color": "颜色",
+        "luminosity": "明度"
+      }
+    },
+    "animation": {
+      "intro": "入场",
+      "outro": "出场",
+      "introTime": "入场时长",
+      "outroTime": "出场时长",
+      "presetNames": {
+        "none": "无",
+        "fade": "淡入淡出",
+        "slideL": "滑动 ←（从左侧）",
+        "slideR": "滑动 →（从右侧）",
+        "slideU": "滑动 ↑（从上方）",
+        "slideD": "滑动 ↓（从下方）",
+        "pop": "弹出（缩放）",
+        "rise": "上升（提升+淡入）",
+        "spin": "旋转"
+      }
+    },
+    "transition": {
+      "type": "类型",
+      "duration": "时长",
+      "alignment": "对齐",
+      "alignCenter": "居中于剪切点",
+      "alignStart": "起始于剪切点",
+      "alignEnd": "结束于剪切点",
+      "color": "颜色",
+      "shape": "形状",
+      "shapeNames": {
+        "0": "圆形",
+        "1": "方形",
+        "2": "菱形",
+        "3": "星形",
+        "4": "加号",
+        "5": "六边形",
+        "6": "花形",
+        "7": "百叶窗",
+        "8": "条纹",
+        "9": "圆环"
+      }
+    },
+    "effects": {
+      "remove": "移除 {name}",
+      "reorder": "在链中移动 {name}（拖动，或 Alt+↑ / Alt+↓）"
+    },
+    "text": {
+      "content": "内容",
+      "fontSize": "字号",
+      "color": "颜色",
+      "align": "对齐方式",
+      "alignLeft": "左对齐",
+      "alignCenter": "居中",
+      "alignRight": "右对齐",
+      "style": "样式",
+      "background": "背景",
+      "backgroundTransparent": "透明",
+      "backgroundSolid": "纯色",
+      "outline": "描边",
+      "typewriter": "打字机效果",
+      "bold": "粗体",
+      "italic": "斜体"
+    },
+    "shape": {
+      "emoji": "表情符号",
+      "fill": "填充",
+      "stroke": "描边",
+      "strokeWidth": "描边宽度"
+    },
+    "motion": {
+      "position": "位置",
+      "positionX": "位置 X",
+      "positionY": "位置 Y",
+      "scale": "缩放",
+      "scaleHeight": "缩放高度",
+      "scaleWidth": "缩放宽度",
+      "rotation": "旋转",
+      "anchor": "锚点",
+      "fit": "适合帧",
+      "fitLetterbox": "适合（加黑边）",
+      "fitFill": "填充（裁剪）",
+      "fitStretch": "拉伸"
+    },
+    "audio": {
+      "volume": "音量",
+      "fadeIn": "淡入",
+      "fadeOut": "淡出"
+    },
+    "midi": {
+      "instrument": "乐器",
+      "gain": "增益",
+      "notes": "音符",
+      "instrumentNames": {
+        "grandPiano": "三角钢琴",
+        "electricPiano": "电钢琴",
+        "synthLead": "合成主音",
+        "synthPad": "合成垫音",
+        "strings": "弦乐",
+        "organ": "风琴",
+        "bass": "贝斯",
+        "pluck": "拨奏",
+        "bell": "钟琴"
+      }
+    },
+    "project": {
+      "presetNames": {
+        "hd1080": "1080p 16:9",
+        "hd720": "720p 16:9",
+        "uhd4k": "4K UHD",
+        "vertical": "竖屏 9:16",
+        "square": "正方形 1:1"
+      },
+      "width": "宽度",
+      "height": "高度",
+      "frameRate": "帧率",
+      "fpsOption": "{count} fps",
+      "background": "背景",
+      "custom": "自定义",
+      "frameSize": "帧大小",
+      "size": "宽 × 高"
+    },
+    "markers": {
+      "color": "{name} 的颜色",
+      "empty": "按 M 在播放头处添加标记。",
+      "jump": "转到标记",
+      "name": "标记名称",
+      "remove": "移除 {name}"
+    },
+    "keyframes": {
+      "easingNames": {
+        "linear": "线性",
+        "easeIn": "缓入",
+        "easeOut": "缓出",
+        "easeInOut": "缓入缓出",
+        "hold": "保持",
+        "bezier": "贝塞尔"
+      },
+      "graph": "图表编辑器",
+      "newKeys": "新关键帧",
+      "mixed": "混合",
+      "easing": "缓动",
+      "bezier": "贝塞尔",
+      "handleOut": "Bezier handle: leaving the key",
+      "handleIn": "Bezier handle: arriving at the next key"
+    },
+    "clip": {
+      "name": "剪辑名称",
+      "duration": "剪辑时长"
+    },
+    "keys": {
+      "add": "在播放头处添加关键帧",
+      "remove": "移除播放头处的关键帧",
+      "animate": "为 {name} 制作动画",
+      "stopAnimating": "停止为 {name} 制作动画（移除其关键帧）",
+      "previous": "转到上一个关键帧",
+      "next": "转到下一个关键帧",
+      "lane": "{name} 的关键帧",
+      "at": "位于 {time} 秒的关键帧",
+      "copy": "复制",
+      "delete": "删除"
+    },
+    "opacity": {
+      "opacity": "不透明度",
+      "blend": "混合模式"
+    },
+    "speed": {
+      "speed": "速度"
+    },
+    "crop": {
+      "left": "左",
+      "top": "上",
+      "right": "右",
+      "bottom": "下"
+    },
+    "source": {
+      "file": "文件",
+      "frame": "画面",
+      "frameRate": "帧速率",
+      "fps": "{fps} fps",
+      "fpsUnknown": "未声明",
+      "duration": "时长",
+      "replace": "Replace media",
+      "replaceFailed": "Could not replace the media: {message}",
+      "wrongKind": "{name} is not the same kind of media as this clip"
+    },
+    "trim": {
+      "slipBy": "滑移",
+      "rippleBy": "波纹修剪",
+      "edge": "边缘",
+      "start": "起点",
+      "end": "终点"
+    },
+    "artboardCrop": {
+      "reset": "Show the whole page",
+      "hint": "Artboard crop · drag the edges or corners to crop the page",
+      "unresolved": "The drawing is not loaded yet, so its page cannot be cropped.",
+      "rect": "{width} × {height} at {x}, {y}",
+      "whole": "The whole page"
+    },
+    "override": {
+      "title": "On {artboard}",
+      "some": "Edits change this clip on {artboard} only. {count} properties differ there.",
+      "none": "Edits change this clip on {artboard} only.",
+      "reset": "Use the clip's own {name} on {artboard}",
+      "keysOf": "{name} keys",
+      "noKeys": "{name}: no keys here"
+    },
+    "composition": {
+      "title": "Composition",
+      "artboard": "Artboard",
+      "ownFrame": "The video's own frame",
+      "artboardOf": "{name} ({width} × {height})",
+      "missing": "{name} (not in that video)"
+    }
+  },
+  "timeline": {
+    "toolbar": {
+      "addMarker": "添加标记 (M)",
+      "addVideoTrack": "视频轨道",
+      "addAudioTrack": "音频轨道",
+      "addMidiTrack": "MIDI 轨道",
+      "snapping": "对齐",
+      "addTrack": "添加轨道",
+      "zoom": "时间轴缩放（双击：适合）"
+    },
+    "trackHeader": {
+      "mute": "静音 {name}",
+      "lock": "锁定 {name}",
+      "solo": "独奏 {name}",
+      "output": "在节目中显示 {name}",
+      "patch": "将 {name} 设为源的目标轨道",
+      "untarget": "Stop sending the source to {name}"
+    },
+    "workArea": {
+      "rangeIn": "范围入点 — 拖动可调整",
+      "rangeOut": "范围出点 — 拖动可调整"
+    },
+    "transition": {
+      "title": "转场：{name}（{duration} 秒）"
+    },
+    "actions": {
+      "label": "所选剪辑",
+      "split": "在播放头处拆分 (S)",
+      "delete": "删除 (Delete)",
+      "rippleDelete": "波纹删除 (Shift+Delete)",
+      "duplicate": "复制一份",
+      "trimStartToPlayhead": "修剪起点到播放头",
+      "trimEndToPlayhead": "修剪终点到播放头",
+      "addEffect": "添加效果",
+      "detachAudio": "将音频分离为声音剪辑",
+      "more": "More actions",
+      "link": "Link picture and sound (Ctrl+L)",
+      "unlink": "Unlink picture and sound (Ctrl+L)"
+    }
+  },
+  "midiEditor": {
+    "ariaLabel": "MIDI 视图",
+    "views": {
+      "piano": "钢琴卷帘",
+      "sheet": "五线谱",
+      "tab": "吉他谱"
+    }
+  },
+  "library": {
+    "toast": {
+      "selectClip": "请选择一个片段，或将其拖到片段上",
+      "selectSoundClip": "请先选择一个带声音的片段"
+    },
+    "transitions": {
+      "names": {
+        "none": "无",
+        "cut": "硬切",
+        "crossDissolve": "交叉溶解",
+        "fadeToBlack": "淡出至黑",
+        "fadeToWhite": "淡出至白",
+        "dipToColor": "溶入纯色",
+        "wipeLeft": "向左擦除",
+        "wipeRight": "向右擦除",
+        "wipeUp": "向上擦除",
+        "wipeDown": "向下擦除",
+        "diagonalWipe": "对角擦除",
+        "barnDoors": "对开门",
+        "iris": "光圈（圆形）",
+        "diamond": "菱形",
+        "clockWipe": "时钟擦除",
+        "pixelDissolve": "像素溶解",
+        "pushLeft": "向左推",
+        "pushRight": "向右推",
+        "slideUp": "向上滑动",
+        "slideDown": "向下滑动",
+        "zoomIn": "放大",
+        "zoomBlur": "缩放模糊",
+        "glitch": "故障",
+        "kineticMatte": "动态遮罩",
+        "shapeWipe": "形状擦除"
+      }
+    },
+    "effects": {
+      "categories": {
+        "color": "色彩",
+        "blur": "模糊",
+        "stylize": "风格化",
+        "distort": "扭曲",
+        "keying": "抠像",
+        "mask": "蒙版"
+      },
+      "names": {
+        "brightnessContrast": "亮度/对比度",
+        "saturation": "饱和度",
+        "hueRotate": "色相旋转",
+        "gaussianBlur": "高斯模糊",
+        "sharpen": "锐化",
+        "pixelate": "像素化",
+        "chromaKey": "绿幕抠像",
+        "twist": "扭曲漩涡",
+        "wave": "波浪变形",
+        "mirror": "镜像/万花筒",
+        "vignette": "暗角",
+        "glow": "辉光",
+        "grayscale": "灰度",
+        "sepia": "怀旧色",
+        "invert": "反相",
+        "posterize": "海报化",
+        "edges": "边缘检测",
+        "chromaticAberration": "色差",
+        "bulge": "膨胀/收缩",
+        "colorWheels": "三色轮（阴影/中间调/高光）",
+        "duotone": "双色调",
+        "mask": "形状蒙版",
+        "lut": "LUT（.cube）"
+      }
+    },
+    "titles": {
+      "presets": {
+        "headline": {
+          "name": "标题",
+          "text": "标题"
+        },
+        "subtitle": {
+          "name": "副标题",
+          "text": "副标题文字"
+        },
+        "lowerThird": {
+          "name": "下三分之一字幕",
+          "text": "姓名\n职位"
+        },
+        "caption": {
+          "name": "字幕",
+          "text": "字幕"
+        },
+        "bigBold": {
+          "name": "大号加粗",
+          "text": "大字"
+        }
+      }
+    },
+    "clipart": {
+      "shapeNames": {
+        "rect": "矩形",
+        "ellipse": "椭圆",
+        "triangle": "三角形",
+        "star": "星形",
+        "heart": "心形",
+        "arrow": "箭头",
+        "speech": "对话气泡"
+      }
+    },
+    "groups": {
+      "videoEffects": "视频效果",
+      "transitions": "视频过渡",
+      "titles": "标题",
+      "shapes": "形状",
+      "audioEffects": "音频效果"
+    },
+    "search": "搜索效果",
+    "noMatch": "没有匹配项。",
+    "audioEffects": {
+      "add": "添加音频效果…",
+      "names": {
+        "lowpass": "低通",
+        "highpass": "高通",
+        "bandpass": "带通",
+        "compressor": "压缩器",
+        "reverb": "混响",
+        "delay": "延迟",
+        "distortion": "失真",
+        "eq": "均衡器",
+        "gain": "增益",
+        "denoise": "Denoise",
+        "loudness": "Loudness"
+      },
+      "params": {
+        "frequency": "频率",
+        "q": "Q 值",
+        "threshold": "阈值",
+        "ratio": "比率",
+        "attack": "起音",
+        "release": "释音",
+        "decay": "衰减",
+        "mix": "混合",
+        "time": "时间",
+        "feedback": "反馈",
+        "amount": "驱动",
+        "gain": "增益",
+        "lowGain": "低频",
+        "midGain": "中频",
+        "highGain": "高频",
+        "reduction": "Reduction",
+        "floor": "Noise floor",
+        "target": "Target",
+        "peak": "Peak"
+      }
+    }
+  },
+  "project": {
+    "toolbar": {
+      "importTitle": "导入媒体…",
+      "importLabel": "导入媒体",
+      "importingStart": "正在导入…",
+      "importingCount": "正在导入 {done}/{total}",
+      "importingNamed": "正在导入 {done}/{total} — {name}"
+    },
+    "toast": {
+      "noMediaFound": "未找到支持的媒体文件",
+      "importFailed": "导入失败：{message}",
+      "notVideoProject": "{name} 不是视频项目",
+      "couldntLoad": "无法加载 {name}",
+      "unsupportedMedia": "不支持的媒体",
+      "noTrack": "{kind, select, audio {没有音频轨道} video {没有视频轨道} other {没有 {kind} 轨道}}",
+      "addedComposition": "已添加 {name}",
+      "addedArtboard": "已添加画板 {name}",
+      "notDrawing": "{name} 不是有可显示页面的绘图",
+      "compositionCycle": "{chain}：包含自身的合成会被拒绝",
+      "replaced": "Replaced with {name}",
+      "pickClip": "Select a clip on the timeline to replace its media",
+      "wrongKind": "{name} is not the same kind of media as the selected clip"
+    },
+    "library": {
+      "dropToImport": "拖放以导入",
+      "nestedImportTitle": "导入 {name}",
+      "search": "搜索",
+      "remove": "从项目中移除",
+      "noMatch": "没有匹配项",
+      "empty": "导入媒体，或将文件拖放到此处",
+      "inFolder": "此文件夹中",
+      "addFile": "{path}：单击以放到播放头处",
+      "items": "{count} 项",
+      "replace": "Replace the selected clip's media with this"
+    },
+    "title": "项目",
+    "columns": {
+      "name": "名称",
+      "size": "尺寸",
+      "duration": "时长"
+    }
+  },
+  "mixer": {
+    "mute": "静音 {name}",
+    "solo": "独奏 {name}",
+    "level": "电平",
+    "empty": "还没有带声音的轨道。",
+    "master": "主控",
+    "meters": "音频电平表",
+    "effects": "{name} 的音频效果",
+    "fx": "Fx",
+    "fxCount": "Fx {count}"
+  },
+  "color": {
+    "title": "颜色",
+    "empty": "选择一个剪辑来调色。",
+    "scopes": "示波器",
+    "basic": "基本校正",
+    "color": "颜色",
+    "light": "光照",
+    "temperature": "色温",
+    "hue": "色相",
+    "saturation": "饱和度",
+    "exposure": "曝光",
+    "contrast": "对比度",
+    "brightness": "亮度",
+    "histogram": "直方图",
+    "waveform": "波形（亮度）",
+    "vectorscope": "矢量示波器",
+    "creative": "创意",
+    "look": "外观",
+    "lookNone": "无",
+    "intensity": "强度",
+    "lutFile": "LUT",
+    "lutChoose": "选择 .cube 文件",
+    "lutUnreadable": "{name} 不是 3D .cube LUT"
+  },
+  "monitor": {
+    "scrub": "节目位置",
+    "playhead": "播放头",
+    "duration": "序列时长",
+    "zoom": "监视器缩放",
+    "fit": "适合",
+    "markIn": "标记入点",
+    "markOut": "标记出点",
+    "goIn": "转到入点",
+    "goOut": "转到出点",
+    "stepBack": "后退一帧",
+    "stepForward": "前进一帧",
+    "play": "播放",
+    "pause": "暂停",
+    "loop": "循环",
+    "monitors": "监视器",
+    "sourceOf": "源：{name}",
+    "programOf": "节目：{name}",
+    "closeSource": "关闭源",
+    "sourceScrub": "源位置",
+    "sourcePlayhead": "源播放头",
+    "insert": "插入",
+    "overwrite": "覆盖",
+    "fitToFill": "适配填充",
+    "fitRefused": "标记的源无法以播放器能显示的速度填满此范围。",
+    "inOutDuration": "入点到出点",
+    "editRefused": "源无法放入：请选择一条同类且未锁定的轨道（轨道头左侧的格子），并让入点在出点之前。",
+    "artboard": "Artboard",
+    "artboardOwn": "Video {width} × {height}",
+    "artboardOf": "{name} {width} × {height}",
+    "addArtboard": "Add a {ratio} artboard",
+    "addArtboardNone": "Every artboard size is added",
+    "removeArtboard": "Remove the artboard {name} and its overrides",
+    "renameArtboard": "Rename the artboard {name}",
+    "renameArtboardTaken": "An artboard is already named {name}"
+  },
+  "operations": {
+    "render": {
+      "label": "导出",
+      "description": "将视频写入文件：MP4、WebM 或动画 GIF；整个视频，或起点与终点之间的部分。编辑器把文件写在视频旁边。智能体的调用在服务器上渲染并返回文件的字节；调用失败时没有文件。",
+      "params": {
+        "format": "格式",
+        "quality": "质量",
+        "start": "从",
+        "end": "到",
+        "artboard": "Artboard"
+      },
+      "values": {
+        "format": {
+          "mp4": "MP4",
+          "webm": "WebM",
+          "gif": "GIF"
+        },
+        "quality": {
+          "high": "高",
+          "medium": "中",
+          "low": "低"
+        }
+      }
+    },
+    "addTrack": {
+      "label": "添加轨道",
+      "description": "在同类轨道之上添加一条空的视频、音频或 MIDI 轨道。"
+    },
+    "addTextClip": {
+      "label": "添加标题",
+      "description": "在视频轨道的某一时间放置一个标题片段，带有时长、文字和样式。若会与片段重叠，则顺延到其后。"
+    },
+    "addClipFromAsset": {
+      "label": "放置媒体",
+      "description": "将视频代码已命名的媒体放到轨道的某一时间。若会与片段重叠，则顺延到其后。新媒体只能通过浏览器编辑器导入。"
+    },
+    "addEffect": {
+      "label": "添加效果",
+      "description": "在片段上叠加一个 GPU 效果及其数值参数。"
+    },
+    "updateClip": {
+      "label": "更新片段",
+      "description": "设置一个片段的字段：名称、起点、时长、入点、速度、不透明度、音量、混合模式、适配、变换、颜色、裁剪、标题的文字和样式，以及入场和出场动画。未给出的字段保持原值。"
+    },
+    "removeClip": {
+      "label": "移除片段",
+      "description": "从时间线上移除一个片段。其后的片段留在原处。"
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "选择"
+    },
+    "ripple": {
+      "label": "波纹编辑"
+    },
+    "roll": {
+      "label": "Rolling edit"
+    },
+    "razor": {
+      "label": "剃刀"
+    },
+    "slip": {
+      "label": "滑移"
+    },
+    "hand": {
+      "label": "抓手"
+    },
+    "type": {
+      "label": "文字"
+    }
+  },
+  "stripGraph": {
+    "label": "How {name} is made",
+    "close": "Close (Esc)",
+    "ops": {
+      "source": "Source",
+      "turns": "Speaker turns",
+      "clip": "Clip",
+      "fader": "Fader",
+      "out": "Program out"
+    },
+    "madeBy": "Made by",
+    "runs": "Runs",
+    "offline": "Export only",
+    "offlineHint": "The headless render runs this; the preview plays the sound without it.",
+    "turnOn": "Turn {name} on",
+    "turnOff": "Turn {name} off",
+    "volume": "Volume",
+    "facts": {
+      "length": "Length",
+      "take": "Take",
+      "pass": "Pass",
+      "turns": "Turns",
+      "says": "Says",
+      "note": "Note",
+      "in": "In",
+      "out": "Out",
+      "at": "At",
+      "scale": "Scale",
+      "x": "X",
+      "y": "Y",
+      "dB": "dB",
+      "frame": "Frame"
+    }
+  },
+  "frameComment": {
+    "open": "Comment on this frame",
+    "hint": "Drag a region of the picture, draw on it if you like, and say what to change. The agent edits the video's code.",
+    "placeholder": "What should change here?",
+    "send": "Send to the agent",
+    "cancel": "Cancel",
+    "sent": "Sent to the agent: frame {frame}",
+    "stillFailed": "The still of the frame could not be written, so the request goes without it"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "generated": 1788130313000,
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson",
+    "title": "USGS All Earthquakes, Past Hour",
+    "status": 200,
+    "api": "2.7.0",
+    "count": 8
+  },
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 1.1,
+        "place": "33 km WSW of Ackerly, Texas",
+        "time": 1788129837368,
+        "updated": 1788130077025,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026rcdcou",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/tx2026rcdcou.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "automatic",
+        "tsunami": 0,
+        "sig": 19,
+        "net": "tx",
+        "code": "2026rcdcou",
+        "ids": ",tx2026rcdcou,",
+        "sources": ",tx,",
+        "types": ",origin,phase-data,",
+        "nst": 28,
+        "dmin": 0,
+        "rms": 0.6,
+        "gap": 87,
+        "magType": "ml",
+        "type": "earthquake",
+        "title": "M 1.1 - 33 km WSW of Ackerly, Texas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.056,
+          32.424,
+          4.9348
+        ]
+      },
+      "id": "tx2026rcdcou"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 1.05,
+        "place": "21 km E of Little Lake, CA",
+        "time": 1788129488640,
+        "updated": 1788129694470,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41539400",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41539400.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "automatic",
+        "tsunami": 0,
+        "sig": 17,
+        "net": "ci",
+        "code": "41539400",
+        "ids": ",ci41539400,",
+        "sources": ",ci,",
+        "types": ",nearby-cities,origin,phase-data,",
+        "nst": 27,
+        "dmin": 0.02308,
+        "rms": 0.13,
+        "gap": 52,
+        "magType": "ml",
+        "type": "earthquake",
+        "title": "M 1.1 - 21 km E of Little Lake, CA"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.678666666667,
+          35.9503333333333,
+          4.42
+        ]
+      },
+      "id": "ci41539400"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 1.12,
+        "place": "3 km ESE of Pacifica, CA",
+        "time": 1788129332500,
+        "updated": 1788129427159,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75427412",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75427412.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "automatic",
+        "tsunami": 0,
+        "sig": 19,
+        "net": "nc",
+        "code": "75427412",
+        "ids": ",nc75427412,",
+        "sources": ",nc,",
+        "types": ",nearby-cities,origin,phase-data,",
+        "nst": 11,
+        "dmin": 0.03437,
+        "rms": 0.05,
+        "gap": 89,
+        "magType": "md",
+        "type": "earthquake",
+        "title": "M 1.1 - 3 km ESE of Pacifica, CA"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.455497741699,
+          37.6020011901855,
+          7.46999979019165
+        ]
+      },
+      "id": "nc75427412"
+    }
+  ]
+}

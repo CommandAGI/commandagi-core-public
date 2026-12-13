@@ -1,0 +1,184 @@
+{
+  "app": {
+    "shell": {
+      "bottomPane": {
+        "tabCompare": "Compare",
+        "tabGraph": "Graph",
+        "tabTerminal": "Terminal",
+        "graphUnknownEditorTitle": "No graph published",
+        "graphUnknownEditorDetail": "This editor has not published a graph to the pane.",
+        "graphWaitingTitle": "Graph not published yet",
+        "graphAbsentTitle": "This document has no graph",
+        "graphWaiting3d": "A 3D document is a feature graph flowing into a stage graph. Its features appear here once the document has loaded.",
+        "graphWaitingDraw": "A .draw.tsx drawing and a .paint.tsx painting are both 2D op-graphs — every stroke, fill and filter is a node. It appears here once the document has loaded.",
+        "graphWaitingVideo": "A .vid.tsx project is an op-graph of sources, clips, effects and composites. It appears here once the project has loaded.",
+        "graphWaitingMusic": "A .mus.tsx song is an op-graph of clips, instruments, effects and tracks. It appears here once the song has loaded.",
+        "graphWaitingEda": "A circuit IS a graph — its parts and the nets between them. It appears here once this circuit has loaded.",
+        "graphWaitingPhoto": "A .img.tsx photo is an op-graph: every layer, adjustment, mask and filter is a node, and the picture is what it renders to. It appears here once the document has loaded.",
+        "graphAbsentData": "The Data workbench queries a database file. A query is not stored as a graph — the document here is the data, and the SQL you run over it is not part of it.",
+        "graphAbsentSheet": "A workbook is sheets of cells. Its formulas do form a dependency chain, but per cell — there is no document-level graph to draw.",
+        "graphAbsentDoc": "A page is an ordered list of blocks. There is no graph behind it.",
+        "graphAbsentCode": "A text or code file does not define a document graph.",
+        "graphAbsentDeck": "A deck is ordered slides of positioned elements. There is no graph behind it.",
+        "graphAbsentNest": "A nest holds the parts, the sheet and the beam. The layout is recomputed from them every time you change one — it is an answer, not something authored, so there is no graph behind it.",
+        "graphAbsentSlice": "A slicing setup holds the mesh, the profile and the parameters. The toolpath is produced from them by a slicer on a server — it is an answer, not something authored, so there is no graph behind it.",
+        "graphAbsentCam": "A machining setup holds the solid, the stock, the machine and the ordered list of cuts. The toolpaths are produced from them by a CAM engine on a server, one per operation — they are an answer, not something authored, so there is no graph behind it.",
+        "studioNoTrialTitle": "No trial selected",
+        "studioNoTrialDetail": "The graph is a trial's stage graph. Select a trial to see what it is made of and what runs over it.",
+        "studioNoStageGraphTitle": "This studio compiles no stage graph",
+        "studioNoStageGraphDetail": "Its trials are stepped by the studio's own solver rather than by a routed stage plan, so there is no plan to draw.",
+        "serverlessTerminalLabel": "Serverless shell",
+        "defaultComputerLabel": "Computer",
+        "terminalRestoreNotice": "Reconnected to {label}. This is a new shell — the previous session's process and scrollback are gone."
+      }
+    },
+    "studio": {
+      "shell": {
+        "parameters": "Parameters",
+        "data": "Data",
+        "trial": "Trial",
+        "entity": "Entity",
+        "agent": "Agent"
+      },
+      "stagePanel": {
+        "stagesHeading": "Stages",
+        "nothingRouted": "Nothing routed — no stage reaches an output.",
+        "reasonUnsatisfiable": "Unsatisfiable — {error}",
+        "reasonUnsupportedClaim": "This studio claims to step {solver}, but no {solver} solver is registered — the studio's declaration is wrong.",
+        "reasonExecuting": "Executing — a registered {solver} solver, stepped by this studio.",
+        "reasonNotExecutingRegistered": "Declared, not executing — a {solver} solver is registered, but this studio does not step it.",
+        "reasonNotExecutingUnregistered": "Declared, not executing — no {solver} solver is registered in this studio.",
+        "memberCountAtScale": "{count, plural, one {# member} other {# members}} at {level} scale.",
+        "declaredNotExecuting": "{count} declared, not executing",
+        "unsupportedClaimsTooltip": "This studio declares it steps these families, but no solver factory is registered for them.",
+        "unsupportedClaimsCount": "{count, plural, one {# unsupported claim} other {# unsupported claims}}",
+        "orphanClaimsTooltip": "Declared but unregistered — the studio's solver import is missing.",
+        "unregisteredList": "Unregistered: {list}",
+        "unsatisfiableCount": "{count} unsatisfiable",
+        "graphTitle": "Stages"
+      },
+      "template": {
+        "hb-exercise-response": {
+          "trials": {
+            "rest": "Rest",
+            "light30": "Light (30%)",
+            "moderate60": "Moderate (60%)",
+            "heavy90": "Heavy (90%)"
+          }
+        },
+        "hb-heat-ladder": {
+          "trials": {
+            "temperate22C": "Temperate 22°C",
+            "warm32C": "Warm 32°C",
+            "hot38C": "Hot 38°C",
+            "extreme44C": "Extreme 44°C"
+          }
+        },
+        "hb-altitude": {
+          "trials": {
+            "seaLevel": "Sea level",
+            "n2500M": "2 500 m",
+            "n4000M": "4 000 m",
+            "n5500M": "5 500 m"
+          }
+        },
+        "hb-body-form": {
+          "trials": {
+            "slightBuild": "Slight build",
+            "averageBuild": "Average build",
+            "muscularBuild": "Muscular build",
+            "olderAdult": "Older adult"
+          }
+        },
+        "hb-acute-conditions": {
+          "trials": {
+            "baseline": "Baseline",
+            "dehydration": "Dehydration",
+            "bloodLoss": "Blood loss",
+            "airwayObstruction": "Airway obstruction",
+            "fever": "Fever"
+          }
+        },
+        "chem-notations": {
+          "trials": {
+            "smiles": "SMILES",
+            "mdlMolfile": "MDL molfile",
+            "xyz": "XYZ"
+          }
+        },
+        "chem-aromatic-redox": {
+          "trials": {
+            "cyclopentadiene": "Cyclopentadiene",
+            "pyrroleN": "Pyrrole (N)",
+            "furanO": "Furan (O)",
+            "thiopheneS": "Thiophene (S)",
+            "imidazole2N": "Imidazole (2×N)"
+          }
+        },
+        "chem-model-comparison": {
+          "trials": {
+            "logpV1": "logP v1",
+            "solvationLogpV2": "Solvation + logP v2",
+            "solvationLogpV3": "Solvation + logP v3",
+            "solvationEnergyWater": "Solvation energy (water)"
+          }
+        },
+        "chem-temperature-ladder": {
+          "trials": {
+            "n10K": "10 K",
+            "n300KRoom": "300 K (room)",
+            "n600K": "600 K",
+            "n900K": "900 K"
+          }
+        },
+        "chem-analgesic-panel": {
+          "trials": {
+            "aspirin": "Aspirin",
+            "paracetamol": "Paracetamol",
+            "ibuprofen": "Ibuprofen",
+            "naproxen": "Naproxen"
+          }
+        },
+        "chem-electron-cloud": {
+          "trials": {
+            "ethaneSingle": "Ethane (single)",
+            "etheneDouble": "Ethene (double)",
+            "ethyneTriple": "Ethyne (triple)",
+            "benzeneAromatic": "Benzene (aromatic)"
+          }
+        },
+        "phys-medium-ladder": {
+          "trials": {
+            "aluminium": "Aluminium",
+            "steel": "Steel",
+            "glass": "Glass",
+            "water": "Water"
+          }
+        },
+        "bio-division-ladder": {
+          "trials": {
+            "noGrowth": "No growth (control)",
+            "slow": "Slow growth",
+            "moderate": "Moderate growth",
+            "fast": "Fast growth"
+          }
+        },
+        "bio-adhesion-ladder": {
+          "trials": {
+            "none": "No adhesion (control)",
+            "weak": "Weak adhesion",
+            "strong": "Strong adhesion"
+          }
+        },
+        "brain-drive-ladder": {
+          "trials": {
+            "silent": "No drive (control)",
+            "subthreshold": "Below threshold",
+            "threshold": "At threshold",
+            "driven": "Driven"
+          }
+        }
+      }
+    }
+  }
+}

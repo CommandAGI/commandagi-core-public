@@ -1,0 +1,16 @@
+{
+  "CFBundleDisplayName": "CommandAGI",
+  "NSCameraUsageDescription": "يبث CommandAGI الكاميرا في وضع العامل الظاهر، ويمكنه التقاط صورة واحدة عندما تنقر على زر الالتقاط على الشاشة. ويستخدم أيضًا عمق LiDAR من ARKit على الأجهزة المدعومة.",
+  "NSMicrophoneUsageDescription": "يبث CommandAGI الميكروفون في وضع العامل كي يتمكن الوكيل من سماع ما حولك.",
+  "NSBluetoothAlwaysUsageDescription": "يستخدم CommandAGI البلوتوث للعثور على الكاميرات القريبة وإعدادها، وتوصيل ملحقات القوة أو اللمس في وضع العامل، وليتيح لك اختيار بيانات مؤقتة للقراءة فقط من أجهزة BLE القريبة.",
+  "NSLocationWhenInUseUsageDescription": "يستخدم CommandAGI الموقع لقراءة شبكة Wi-Fi الحالية أثناء إعداد كاميرا قريبة، ولتزويد وكيلك بموقعك الحالي عندما تفعّل موقع الجهاز بشكل منفصل.",
+  "NSHealthShareUsageDescription": "بإذنك، يقرأ CommandAGI ملخصًا محدودًا للعافية — الخطوات والطاقة النشطة ومعدل ضربات القلب والنوم والتمارين — عندما يطلبه وكيل أثناء اتصال هذا الجهاز.",
+  "NSHealthUpdateUsageDescription": "لا يكتب CommandAGI في تطبيق الصحة. إنه يقرأ فقط ملخص العافية الذي تسمح به.",
+  "NSContactsUsageDescription": "عندما توصل جهات الاتصال، يستطيع CommandAGI البحث عن جهات الاتصال وحفظها لوكيلك أثناء اتصال هذا الجهاز.",
+  "NSCalendarsUsageDescription": "عندما توصل التقويمات، يستطيع CommandAGI قراءة الأحداث وحفظها لوكيلك أثناء اتصال هذا الجهاز.",
+  "NSRemindersUsageDescription": "عندما توصل التذكيرات، يستطيع CommandAGI قراءة التذكيرات وحفظها لوكيلك أثناء اتصال هذا الجهاز.",
+  "NSCalendarsFullAccessUsageDescription": "عندما توصل التقويمات، يستطيع CommandAGI قراءة الأحداث وحفظها لوكيلك أثناء اتصال هذا الجهاز.",
+  "NSRemindersFullAccessUsageDescription": "عندما توصل التذكيرات، يستطيع CommandAGI قراءة التذكيرات وحفظها لوكيلك أثناء اتصال هذا الجهاز.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "اسمح لـ CommandAGI بالوصول إلى موقعك.",
+  "NSLocationAlwaysUsageDescription": "اسمح لـ CommandAGI بالوصول إلى موقعك."
+}

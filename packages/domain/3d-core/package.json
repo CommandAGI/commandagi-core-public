@@ -1,0 +1,43 @@
+{
+  "name": "@commandagi/3d-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The 3D design document (`.3d.tsx` declares it): feature graph, sketches in 3D, assembly and scene constraints, annotations and GD&T, materials, rig and animation, and its pure (de)serialization. Headless; the OCCT geometry kernel and the editor stay in @commandagi/app-3d-design.",
+  "license": "MIT",
+  "author": "CommandAGI",
+  "homepage": "https://commandagi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommandAGI/commandagi-core-public.git",
+    "directory": "packages/domain/3d-core"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./makehuman": "./makehuman/index.ts",
+    "./unwrap": "./unwrap/index.ts",
+    "./*": "./*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test $(find . -path ./node_modules -prune -o -name \"*.test.ts\" -print)",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@commandagi/2d-core": "workspace:*",
+    "@commandagi/document": "workspace:*",
+    "@commandagi/gcs-core": "workspace:*",
+    "@commandagi/geo-core": "workspace:*",
+    "@commandagi/node-kinds": "workspace:*",
+    "@commandagi/world": "workspace:*",
+    "commandagi": "workspace:*",
+    "fflate": "^0.8.3",
+    "nanoid": "^5.1.11",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.184.1",
+    "typescript": "^5.7.0"
+  }
+}

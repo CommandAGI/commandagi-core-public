@@ -1,0 +1,61 @@
+{
+  "editor": {
+    "tablesRail": "Tabellen",
+    "noTables": "Keine Tabellen gefunden.",
+    "unavailable": "Nicht verfügbar",
+    "loadingSchema": "Schema wird geladen…",
+    "browse": "Durchsuchen",
+    "sql": "SQL",
+    "rowCount": "{count, plural, one {{formatted} Zeile} other {{formatted} Zeilen}}",
+    "rowCountPending": "…",
+    "loading": "Wird geladen…",
+    "pickTable": "Wählen Sie eine Tabelle zum Durchsuchen aus.",
+    "emptyTable": "Leere Tabelle.",
+    "viewBadge": "Ansicht",
+    "toggleColumns": "Spalten ein- oder ausblenden",
+    "kindDatabase": "Datenbank",
+    "recoverable": "Sie können die Rohdatei weiterhin herunterladen.",
+    "download": "Herunterladen",
+    "close": "Schließen",
+    "readOnlyCopy": "Eine schreibgeschützte Kopie der SQLite-Datei: Änderungen hier bleiben in dieser Sitzung und werden nicht in die Datei geschrieben.",
+    "skippedTable": "{name}: hier nicht lesbar ({reason})"
+  },
+  "export": {
+    "button": "Exportieren",
+    "tableAsCsv": "Tabelle als CSV",
+    "tableAsParquet": "Tabelle als Parquet",
+    "menuCsv": "Tabelle als CSV exportieren",
+    "menuParquet": "Tabelle als Parquet exportieren",
+    "failed": "Export fehlgeschlagen"
+  },
+  "console": {
+    "sqlLabel": "SQL-Abfrage",
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Ausführen",
+    "engineShort": "DuckDB",
+    "engineLong": "DuckDB SQL · Ergebnisse auf {cap} Zeilen begrenzt",
+    "queryFailed": "Abfrage fehlgeschlagen",
+    "elapsed": "{ms} ms",
+    "staleSql": "Es wird das letzte Ergebnis angezeigt; führen Sie das geänderte SQL aus, um es zu aktualisieren",
+    "truncated": "Weitere Zeilen verfügbar; verfeinern Sie die Abfrage oder exportieren Sie die vollständige Abfrage",
+    "runToSee": "Führen Sie eine Abfrage aus, um die Ergebnisse zu sehen.",
+    "noResults": "Noch keine Abfrageergebnisse."
+  },
+  "profile": {
+    "heading": "Profil",
+    "pick": "Wählen Sie eine Tabelle aus oder führen Sie eine Abfrage aus, um ihre Spalten zu profilieren.",
+    "profiling": "{relation} wird profiliert…",
+    "noColumns": "Keine Spalten zum Profilieren.",
+    "distinct": "Eindeutig",
+    "nulls": "NULL-Werte",
+    "min": "Min",
+    "max": "Max",
+    "mean": "Mittelwert",
+    "nullsWithPct": "{count} ({pct})",
+    "topValues": "Häufigste Werte",
+    "emptyValue": "(leer)"
+  },
+  "grid": {
+    "null": "NULL"
+  }
+}

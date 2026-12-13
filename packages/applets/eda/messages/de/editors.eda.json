@@ -1,0 +1,1635 @@
+{
+  "edaEditor": {
+    "source": {
+      "kicadSchematic": "KiCad-Schaltplan",
+      "kicadPcb": "KiCad-Leiterplatte",
+      "kicadProject": "KiCad-Projekt",
+      "kicad": "KiCad"
+    },
+    "loading": {
+      "file": "{name} wird geladen",
+      "editor": "Editor wird geladen"
+    },
+    "error": {
+      "openFailed": "Öffnen fehlgeschlagen: {message}",
+      "saveFailed": "Diese Schaltung konnte nicht gespeichert werden.",
+      "notCircuit": "{file} ist keine Schaltung. Eine Schaltung ist ein Schaltplan als Code (.sch.tsx) oder eine Leiterplatte als Code (.pcb.tsx). Eine KiCad-Datei wird als Import geöffnet.",
+      "closedOrReadOnly": "Diese Schaltung ist geschlossen oder schreibgeschützt.",
+      "importNeedsFiles": "Dieser Import ist als Dateien daneben gespeichert, und dieser Ordner kann nicht beschrieben werden.",
+      "notCode": "Dieser Import kann nicht als Code geschrieben werden: {reason}"
+    },
+    "dismiss": "Schließen",
+    "menu": {
+      "import": "Importieren…",
+      "downloadCircuitFiles": "Als Schaltungsdateien herunterladen",
+      "exportBoard": "Leiterplatte als .kicad_pcb exportieren",
+      "exportSchematic": "Schaltplan als .kicad_sch exportieren"
+    },
+    "info": {
+      "file": "Datei",
+      "parts": "Teile",
+      "nets": "Netze",
+      "board": "Leiterplatte",
+      "schematic": "Schaltplan",
+      "project": "Projekt",
+      "libraries": "Bibliotheken",
+      "editable": "Bearbeitbar",
+      "yes": "Ja",
+      "readOnly": "Schreibgeschützt",
+      "importedFromKicad": "Aus KiCad importiert",
+      "connectivityFrom": "Verbindungen gelesen aus",
+      "disagreementsLabel": "Leiterplatte und Schaltplan widersprechen sich bei",
+      "disagreements": "{count, plural, one {# Pin} other {# Pins}}",
+      "carriedVerbatim": "Unverändert übernommen",
+      "droppedDerived": "Beim Öffnen neu berechnet",
+      "droppedSummary": "{count, plural, one {# Füllergebnis} other {# Füllergebnisse}}, aus dem Umriss abgeleitet",
+      "carriedSummary": "{count, plural, one {# Form} other {# Formen}} in {kinds, plural, one {# Art} other {# Arten}}",
+      "attached": "Angehängt"
+    },
+    "fab": {
+      "title": "Fertigung und Plot",
+      "description": "Fertigungsausgaben (Gerber RS-274X, Excellon-Bohrdaten, BOM, Bestückungsdaten, IPC-2581, ODB++, 3D) und Vektorplots. Sie werden im Browser aus der Leiterplatte erzeugt und in Ihrem Laufwerk gespeichert."
+    },
+    "export3d": {
+      "step": "Save the 3D model as STEP",
+      "obj": "Save the 3D model as OBJ",
+      "building": "{format} wird erstellt…",
+      "opened": "{name} geöffnet",
+      "saved": "{name} in Ihrem Laufwerk gespeichert",
+      "failed": "Export fehlgeschlagen: {message}"
+    },
+    "code": {
+      "declared": "{file} legt die Teile, Netze und die Leiterplatte fest, die hier gezeigt werden. Eine Änderung daran wird in die Datei geschrieben.",
+      "source": "{file} ist die Quelle dieses Schaltplans. Jede Änderung wird in die Datei geschrieben.",
+      "boardSource": "{file} ist die Quelle dieser Leiterplatte. Jede Änderung wird in die Datei geschrieben.",
+      "notWritable": "{file} kann hier nicht geschrieben werden.",
+      "openTheCode": "Code öffnen"
+    },
+    "rightTabs": {
+      "details": "Details",
+      "changes": "Änderungen",
+      "bom": "BOM"
+    },
+    "leftPanels": {
+      "library": "Bibliothek",
+      "libraryUnavailable": "Die Bibliothek ist hier nicht verfügbar."
+    }
+  },
+  "projectMeta": {
+    "circuit": "Schaltung",
+    "parts": "Teile",
+    "placed": "Platziert",
+    "placedOf": "{placed} von {total}",
+    "nets": "Netze",
+    "libraries": "Bibliotheken",
+    "designRules": "Designregeln",
+    "noMetadata": "Keine Designregeln — diese Schaltung enthält keine .kicad_pro.",
+    "minClearance": "Min. Abstand",
+    "minTrackWidth": "Min. Leiterbahnbreite",
+    "minViaDiameter": "Min. Via-Durchmesser",
+    "minThroughHole": "Min. Bohrung",
+    "netClasses": "{count, plural, one {Netzklasse (#)} other {Netzklassen (#)}}",
+    "colName": "Name",
+    "colClearance": "Abstand",
+    "colTrack": "Leiterbahn",
+    "colViaDiameter": "Via Ø",
+    "colViaDrill": "Via-Bohrung",
+    "colNets": "Netze",
+    "textVariables": "Textvariablen"
+  },
+  "componentLibrary": {
+    "title": "Bauteilbibliothek",
+    "searchPlaceholder": "Teile, Gehäuse, Stichwörter suchen…",
+    "categories": {
+      "resistor": "Widerstand",
+      "capacitor": "Kondensator",
+      "inductor": "Spule",
+      "diode": "Diode",
+      "led": "LED",
+      "transistor": "Transistor",
+      "ic": "IC",
+      "connector": "Steckverbinder",
+      "crystal": "Quarz",
+      "mechanical": "Mechanik"
+    },
+    "categoryFilterTitle": "Filter: {category}",
+    "allTech": "Alle",
+    "padTechnologyLabel": "Pad-Technik",
+    "packageFamilyTitle": "Gehäusefamilie",
+    "allFamilies": "Alle Familien",
+    "pinsLabel": "Pins",
+    "clear": "Leeren",
+    "clearFiltersTitle": "Alle Filter löschen",
+    "resultCount": "{count, plural, one {# Teil} other {# Teile}} · auf die Leiterplatte ziehen oder anklicken, dann klicken zum Platzieren",
+    "noResults": "Keine Teile passen zu diesen Filtern.",
+    "itemTooltip": "{id}\n{category} · {tech} · {pinCount, plural, one {# Pin} other {# Pins}} · {family}",
+    "moreResults": "+{count} weitere — Filter verfeinern, um einzugrenzen."
+  },
+  "boardSetupPanel": {
+    "error": {
+      "invalidFiles": "Die Dateien der Leiterplatteneinrichtung sind ungültig.",
+      "needsNets": "Die Netzklasse {name} nennt kein Netz. Nennen Sie ihre Netze, oder nennen Sie sie Default, damit sie alle anderen Netze enthält.",
+      "unavailableTitle": "Leiterplatteneinrichtung nicht verfügbar"
+    },
+    "title": "Leiterplatteneinrichtung",
+    "thickness": {
+      "label": "Leiterplattendicke (mm)"
+    },
+    "copperLayers": "Kupferlagen: {count}",
+    "fab": {
+      "title": "Fertigung",
+      "notStated": "Nicht angegeben",
+      "house": "Platinenfertiger",
+      "housePlaceholder": "JLCPCB",
+      "currency": "Währung",
+      "source": "Quelle des Angebots",
+      "sourcePlaceholder": "Die Angebotsseite und der Tag, an dem sie gelesen wurde",
+      "date": "Angebotsdatum",
+      "leadTimeDays": "Lieferzeit (Tage)",
+      "prices": {
+        "title": "Preisstaffeln",
+        "quantity": "Menge",
+        "unitPrice": "Stückpreis",
+        "unitPriceHigh": "Stückpreis, hoch",
+        "add": "+ Preisstaffel hinzufügen",
+        "remove": "Preisstaffel entfernen"
+      },
+      "finish": "Oberfläche",
+      "mask": "Lötstoppmaske",
+      "maskPlaceholder": "Grün",
+      "silk": "Bestückungsdruck",
+      "silkPlaceholder": "Weiß",
+      "minTrack": "Min. Leiterbahn (mm)",
+      "minSpace": "Min. Abstand (mm)",
+      "minDrill": "Min. Bohrung (mm)",
+      "minAnnularRing": "Min. Ringbreite (mm)",
+      "maxLayers": "Max. Lagen",
+      "thicknesses": "Dicken (mm)",
+      "assembly": {
+        "title": "Bestückung",
+        "house": "Bestücker",
+        "sides": "Seiten",
+        "top": "Oben",
+        "bottom": "Unten"
+      },
+      "inspection": {
+        "title": "Prüfung",
+        "electrical": "Elektrische Prüfung",
+        "flyingProbe": "Fliegende Nadel",
+        "fixture": "Prüfadapter",
+        "none": "Keine",
+        "procedure": "Ablauf",
+        "acceptance": "Abnahmekriterium"
+      },
+      "compliance": {
+        "title": "Konformität",
+        "rohs": "RoHS",
+        "reach": "REACH",
+        "eccn": "ECCN",
+        "compliant": "Konform",
+        "exempt": "Ausgenommen",
+        "nonCompliant": "Nicht konform",
+        "svhc": "SVHC",
+        "unknown": "Unbekannt"
+      },
+      "shipping": {
+        "title": "Versand",
+        "hsCode": "HS-Code",
+        "origin": "Ursprungsland",
+        "hazmat": "Gefahrgut",
+        "hazmatPlaceholder": "Keines"
+      },
+      "error": {
+        "number": "{field} muss eine Zahl größer als null sein.",
+        "thicknesses": "Dicken sind Längen in mm, durch Kommas getrennt.",
+        "price": "Preisstaffel {row} braucht eine Menge größer als null und einen Stückpreis von null oder mehr.",
+        "house": "Ein Preis braucht seinen Platinenfertiger: nennen Sie ihn."
+      }
+    },
+    "netClasses": {
+      "title": "Netzklassen",
+      "columns": {
+        "nets": "Netze",
+        "name": "Name",
+        "clearance": "Abstand",
+        "trackWidth": "Leiterbahnbreite",
+        "viaDiameter": "Via Ø",
+        "viaDrill": "Via-Bohrung",
+        "netsHint": "Netznamen, durch Kommas getrennt"
+      },
+      "empty": "Keine Netzklassen. Fügen Sie eine hinzu, um zu beginnen.",
+      "deleteRow": "Netzklasse entfernen",
+      "addClass": "+ Klasse hinzufügen"
+    },
+    "save": {
+      "saving": "Wird gespeichert…",
+      "save": "Speichern",
+      "success": "Leiterplatteneinrichtung gespeichert"
+    }
+  },
+  "importSheet": {
+    "title": "In Schaltplan importieren",
+    "description": "Wählen Sie eine Datei aus Ihrem Laufwerk und wandeln Sie sie in einen KiCad-Schaltplan um. tscircuit-<code>.tsx</code>-Quellen werden im Browser zu einem Schaltplan kompiliert. Die Liste zeigt nur Dateien, die ein Importer unterstützt.",
+    "listError": "Dateien konnten nicht aufgelistet werden: {error}",
+    "loading": "Ihre Dateien werden geladen…",
+    "empty": "Keine importierbaren Dateien gefunden. Erstellen Sie eine tscircuit-<code>.tsx</code>-Datei in Ihrem Laufwerk und importieren Sie sie hier.",
+    "convertWith": "„{name}“ umwandeln mit",
+    "importing": "Wird importiert…",
+    "importFailed": "Import fehlgeschlagen: {error}",
+    "errors": {
+      "cannotReadFile": "Die ausgewählte Datei konnte nicht gelesen werden."
+    },
+    "importer": {
+      "tscircuit": "tscircuit (.tsx) → Schaltplan"
+    },
+    "close": "Schließen"
+  },
+  "plotPanel": {
+    "title": "{kind} plotten",
+    "plotButton": "Als SVG plotten",
+    "plotting": "Wird geplottet…",
+    "description": "Speichert einen Vektor-SVG in Ihrem Laufwerk. Sie können die SVG-Datei über Ihren Browser als PDF drucken."
+  },
+  "fabPanel": {
+    "title": "Fertigungsausgaben",
+    "source": "Quelle: <code>{stem}.kicad_pcb</code> — jede Ausgabe wird in Ihrem Laufwerk gespeichert.",
+    "generating": "Wird erstellt…",
+    "validating": "Wird geprüft…",
+    "formats": {
+      "pdf": "PDF (Leiterplatte)",
+      "obj": "OBJ (3D)",
+      "step": "STEP (3D)",
+      "validate": "Ausgaben prüfen"
+    },
+    "validation": {
+      "label": "Prüfung:",
+      "gerbersCount": "{count, plural, one {# Gerber-Datei} other {# Gerber-Dateien}}",
+      "drillsCount": "{count, plural, one {# Bohrdatei} other {# Bohrdateien}}",
+      "errorsCount": "{count, plural, one {# Fehler} other {# Fehler}}",
+      "warningsCount": "{count, plural, one {# Warnung} other {# Warnungen}}",
+      "severity": {
+        "error": "Fehler",
+        "warning": "Warnung"
+      }
+    },
+    "error": {
+      "prefix": "Fehler: {message}"
+    },
+    "saved": {
+      "summary": "{count, plural, one {# Datei in Ihrem Laufwerk gespeichert:} other {# Dateien in Ihrem Laufwerk gespeichert:}}"
+    },
+    "table": {
+      "file": "Datei",
+      "size": "Größe"
+    }
+  },
+  "simPanel": {
+    "title": "SPICE-Simulation",
+    "close": "Schließen",
+    "run": {
+      "button": "Simulation starten",
+      "running": "Läuft…",
+      "simulating": "Wird simuliert…"
+    },
+    "plot": {
+      "noData": "Keine endlichen Datenpunkte zum Plotten."
+    },
+    "unavailable": {
+      "title": "Simulation nicht verfügbar",
+      "deckLabel": "SPICE-Deck:"
+    },
+    "result": {
+      "noVectors": "Die Simulation war erfolgreich, hat aber keine Signalvektoren zum Plotten erzeugt.",
+      "opPointLabel": "Arbeitspunkt (Knotenspannungen)",
+      "noData": "Die Simulation war erfolgreich, hat aber keine Daten geliefert."
+    },
+    "log": {
+      "show": "ngspice-Protokoll anzeigen",
+      "hide": "ngspice-Protokoll ausblenden",
+      "empty": "(keine Protokollausgabe)"
+    },
+    "error": {
+      "unexpected": "Unerwarteter Fehler: {message}"
+    }
+  },
+  "board3d": {
+    "theme": {
+      "label": "Leiterplatte",
+      "title": "Lötstopplack und Oberflächenfinish",
+      "ariaLabel": "Lötstopplack und Oberflächenfinish der Leiterplatte"
+    },
+    "themes": {
+      "green-hasl": "Grün · HASL",
+      "green-enig": "Grün · ENIG",
+      "red-enig": "Rot · ENIG",
+      "blue-hasl": "Blau · HASL",
+      "black-enig": "Schwarz · ENIG",
+      "purple-enig": "Lila · ENIG",
+      "white-hasl": "Weiß · HASL"
+    },
+    "status": {
+      "linked": "{count, plural, one {# verknüpft} other {# verknüpft}}",
+      "generated": "{count, plural, one {# erzeugt} other {# erzeugt}}",
+      "unsupported": "{count, plural, one {# nicht unterstützt} other {# nicht unterstützt}}"
+    },
+    "ghost": {
+      "label": "Geister-Teile",
+      "title": "Zeichnet die platzierten Bauteile durchscheinend, damit das Kupfer darunter lesbar bleibt. Eine Ansichtseinstellung — die Leiterplatte wird nicht verändert."
+    },
+    "pcbMode": {
+      "title": "PCB-Modus",
+      "counts": "{held} gehalten · {bodies} Körper folgen · {mechanical} mechanisch",
+      "unmovable": "{count, plural, one {# erzeugter Körper kann seinem Bauteil nicht folgen} other {# erzeugte Körper können ihrem Bauteil nicht folgen}}",
+      "placement": {
+        "title": "Platzierung",
+        "componentAriaLabel": "Bauteil auf einer Lagenebene gehalten",
+        "u": "u (mm)",
+        "v": "v (mm)",
+        "rotation": "Drehung (°)"
+      },
+      "autoplace": {
+        "label": "Diese Lage automatisch bestücken",
+        "title": "Jedes auf dieser Lagenebene gehaltene Bauteil optimieren, das Ergebnis als Passungsparameter schreiben und die Leiterplatte speichern"
+      },
+      "status": {
+        "moved": "{name} verschoben — die Leiterplatte wurde gespeichert und neu projiziert",
+        "autoplaced": "{count, plural, one {# Bauteil} other {# Bauteile}} neu platziert, {percent} % besser",
+        "dragged": "{name} auf u {u} · v {v} gezogen — {points, plural, =0 {kein angehefteter Leiterbahnpunkt gefolgt} one {# angehefteter Leiterbahnpunkt gefolgt} other {# angeheftete Leiterbahnpunkte gefolgt}}"
+      },
+      "drag": {
+        "hint": "Ein platziertes Teil in der 3D-Ansicht ziehen, um es auf seiner Lagenebene zu verschieben ({count} können gezogen werden)."
+      }
+    },
+    "thermal": {
+      "part": "Thermisch",
+      "off": "Aus",
+      "supply": "Vin",
+      "output": "Vout",
+      "load": "mA"
+    }
+  },
+  "ratsnest": {
+    "refused": "Das Ratsnest konnte nicht abgeleitet werden:",
+    "noPads": "{footprint} liefert keine Pads:",
+    "unheld": "{component} ist auf keiner Lagenebene gehalten:",
+    "toRoute": "{count, plural, one {# Verbindung noch zu verlegen} other {# Verbindungen noch zu verlegen}}",
+    "short": "Das Kupfer verbindet {pads} Pads über die Schaltplan-Netze {nets} — der Schaltplan verbindet keines davon.",
+    "unrealised": "{ref}.{pin} an {net} hat kein Kupfer:",
+    "undeclared": "{count, plural, one {# Platzierung deklariert kein Schaltplanteil} other {# Platzierungen deklarieren kein Schaltplanteil}} ({ids}).",
+    "unbound": "{count, plural, one {# Kupferteil ohne Bindung} other {# Kupferteile ohne Bindung}}, daher bildet keines davon hier ein Netz ab. Eine importierte Leiterplatte enthält Netznummern statt Bindungen.",
+    "unclaimed": "{count, plural, one {# Pad liegt auf keinem Schaltplan-Netz} other {# Pads liegen auf keinem Schaltplan-Netz}}.",
+    "routed": "{count, plural, one {# Netz vollständig verlegt} other {# Netze vollständig verlegt}}.",
+    "clean": "Jedes Netz, das der Schaltplan deklariert, ist in Kupfer ausgeführt."
+  },
+  "bomPanel": {
+    "search": {
+      "placeholder": "BOM filtern…"
+    },
+    "exportCsv": {
+      "title": "Die einfache BOM als CSV in Ihr Laufwerk exportieren"
+    },
+    "count": "{lines, plural, one {# Zeile} other {# Zeilen}} · {parts, plural, one {# Teil} other {# Teile}}",
+    "sources": {
+      "aria": "Katalogquellen",
+      "includeTitle": "{name} einbeziehen",
+      "unconfiguredTitle": "{name} ist nicht eingerichtet",
+      "status": {
+        "on": "an",
+        "off": "Aus",
+        "setup": "Einrichten"
+      }
+    },
+    "sourceStatus": {
+      "ok": "Ok",
+      "unconfigured": "Nicht eingerichtet",
+      "unknown": "Unbekannt",
+      "error": "Fehler"
+    },
+    "catalogs": {
+      "disclosure": "Private Kataloge",
+      "loading": "Dateien werden geladen…",
+      "empty": "Fügen Sie einen CSV-, TSV-, JSON- oder JSONL-Katalog in diesen Laufwerksordner hinzu.",
+      "preview": "Vorschau",
+      "listError": "Katalogdateien in diesem Projektordner konnten nicht aufgelistet werden.",
+      "previewError": "{name} konnte nicht als Bauteilkatalog gelesen werden.",
+      "importSuccess": "{name} ist für Angebote bereit.",
+      "importError": "Dieser Katalog konnte nicht normalisiert werden."
+    },
+    "import": {
+      "rowSummary": "{rows, plural, one {# Zeile} other {# Zeilen}} · {mpns, plural, one {# MPN} other {# MPNs}} · {offers, plural, one {# Angebot} other {# Angebote}}",
+      "mappingKept": "Als Attribut behalten",
+      "cancel": "Abbrechen",
+      "importButton": "Katalog importieren",
+      "importing": "Wird importiert…"
+    },
+    "policy": {
+      "disclosure": "Angebotsrichtlinie",
+      "builds": "Fertigungen",
+      "preferred": "Bevorzugt",
+      "lowestCost": "Niedrigste Gesamtkosten",
+      "maxLeadDays": "Max. Lieferzeit in Tagen",
+      "anyPlaceholder": "Beliebig",
+      "authorizedOnly": "Nur autorisierte Angebote",
+      "bindingOnly": "Nur Angebote, die jemand einhält",
+      "note": "USD · bevorzugte Lieferanten dürfen bis zu 5 % mehr kosten."
+    },
+    "quote": {
+      "button": "{count, plural, one {# Fertigung anbieten} other {# Fertigungen anbieten}}",
+      "quoting": "Angebot wird erstellt…",
+      "resolved": "{resolved}/{total} aufgelöst",
+      "noTotal": "Keine Summe",
+      "noOffers": "Keine kaufbaren Angebote gefunden. Prüfen Sie den Quellenzugriff und die Teileidentitäten.",
+      "failed": "Diese BOM konnte nicht angeboten werden. Versuchen Sie weniger Quellen oder prüfen Sie den Katalogzugriff."
+    },
+    "list": {
+      "empty": "Keine Bauteile platziert.",
+      "noMatch": "Keine Zeilen passen.",
+      "identityButton": "Identität",
+      "addIdentityButton": "Identität hinzufügen",
+      "suppliersButton": "Lieferanten",
+      "addSuppliersButton": "Lieferanten hinzufügen",
+      "ipnValue": "IPN {ipn}",
+      "orderSummary": "{currency} {price} · Bestellmenge {qty}",
+      "offerAria": "Angebot für {refs}",
+      "unresolvedPrefix": "Ungelöst · {reason}"
+    },
+    "identityForm": {
+      "ipnLabel": "IPN",
+      "ipnPlaceholder": "Stabiles Teil des Teams",
+      "manufacturerLabel": "Hersteller",
+      "mpnLabel": "MPN",
+      "cancel": "Abbrechen",
+      "save": "Identität speichern"
+    },
+    "save": {
+      "bom": "BOM speichern",
+      "lock": "Sperre speichern",
+      "success": "{name} in Ihrem Laufwerk gespeichert."
+    }
+  },
+  "pcbPreview": {
+    "error": "Leiterplatte konnte nicht dargestellt werden",
+    "loading": "Leiterplatte wird geladen…"
+  },
+  "schPreview": {
+    "error": "Schaltplan konnte nicht dargestellt werden",
+    "loading": "Schaltplan wird geladen…"
+  },
+  "schEditor": {
+    "loading": "Schaltplan wird geladen…",
+    "loadError": "Schaltplan konnte nicht geladen werden: {message}",
+    "empty": {
+      "title": "Keine Schaltplan-Datei",
+      "body": "Für <strong>{name}</strong> gibt es noch keinen Schaltplan. Sie können einen leeren Schaltplan anlegen und mit dem Zeichnen beginnen.",
+      "create": "Neuen Schaltplan anlegen"
+    },
+    "toolbar": {
+      "groups": {
+        "tools": "Werkzeuge",
+        "view": "Ansicht",
+        "checks": "Prüfungen"
+      },
+      "placeSymbolPlaceholder": "— Symbol wählen —",
+      "fit": {
+        "title": "An Ansicht anpassen"
+      },
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "annotate": {
+        "title": "Bezeichnungen für nicht benannte Symbole vergeben",
+        "label": "Benennen"
+      },
+      "erc": {
+        "title": "Elektrische Regelprüfung",
+        "label": "ERC"
+      },
+      "spice": {
+        "title": "Einen ngspice-.cir-Deck aus der Schaltplan-Netzliste exportieren",
+        "label": "SPICE"
+      },
+      "sim": {
+        "title": "Eine ngspice-Simulation im Browser starten",
+        "label": "Sim"
+      }
+    },
+    "hints": {
+      "select": "Klick = auswählen · Symbol ziehen = verschieben · R = drehen · Entf = löschen · Scrollen = zoomen",
+      "wire": "Klick = Punkt hinzufügen · Doppelklick/Esc = beenden",
+      "junction": "Klick = Verbindungspunkt setzen",
+      "label": "Klick = Label setzen",
+      "power": "Netz wählen · Klick = Versorgungssymbol setzen",
+      "delete": "Element anklicken = löschen",
+      "symbol": "Symbol wählen · Klick = setzen"
+    },
+    "sheet": {
+      "unnamed": "(unbenannt)",
+      "placeholder": "(Blatt)",
+      "noFile": "(keine Datei)",
+      "toast": "Blatt „{name}“ → {file}"
+    },
+    "toast": {
+      "readOnly": "Schreibgeschützt — kann nicht gespeichert werden.",
+      "saved": "Gespeichert.",
+      "saveError": "Speicherfehler: {message}",
+      "annotated": "{count, plural, one {# Symbol benannt.} other {# Symbole benannt.}}",
+      "resolveFailed": "{ref} konnte nicht aufgelöst werden",
+      "placed": "{name} hinzugefügt — klicken zum Platzieren",
+      "addFailed": "Hinzufügen fehlgeschlagen: {message}",
+      "readSymbolFailed": "Symbol {name} konnte nicht gelesen werden",
+      "labelEmpty": "Geben Sie zuerst das Label in der Optionsleiste ein."
+    },
+    "panel": {
+      "symbolLibrary": "Symbolbibliothek",
+      "properties": "Eigenschaften",
+      "nothingSelected": "Nichts ausgewählt.",
+      "selected": "{kind} ausgewählt.",
+      "kinds": {
+        "wire": "Leitung",
+        "label": "Label",
+        "junction": "Verbindungspunkt"
+      },
+      "delete": "Löschen",
+      "netlist": {
+        "title": "Netzliste",
+        "nets": "Netze: {count}",
+        "components": "Bauteile: {count}"
+      },
+      "spice": {
+        "title": "SPICE-Deck (.cir)",
+        "warnings": "{count, plural, one {# Warnung:} other {# Warnungen:}} {list}",
+        "note": "Als .cir in Ihrem Laufwerk gespeichert — mit ngspice (nativ) oder der WASM-Engine im Browser unten ausführen."
+      },
+      "erc": {
+        "title": "ERC ({count})",
+        "filter": {
+          "all": "Alle {count}",
+          "error": "Fehler {count}",
+          "warning": "Warnungen {count}"
+        },
+        "none": "Keine Verstöße.",
+        "severity": {
+          "error": "Fehler",
+          "warning": "Warnung"
+        }
+      }
+    },
+    "properties": {
+      "reference": "Referenz",
+      "value": "Wert",
+      "bomIdentity": "BOM-Kennung",
+      "ipnLabel": "Interne Teilenummer (IPN)",
+      "ipnPlaceholder": "Stabile Teilenummer des Teams",
+      "manufacturerLabel": "Hersteller",
+      "mpnLabel": "Herstellerteilenummer (MPN)",
+      "drawLabel": "Draw",
+      "rotate": "Um 90° drehen",
+      "suppliers": "Lieferanten",
+      "supplier": "Lieferant",
+      "supplierSku": "Deren Teilenummer",
+      "supplierCurrency": "Währung",
+      "supplierMoq": "Mindestbestellung",
+      "supplierMultiple": "Bestellvielfaches",
+      "supplierLeadTime": "Lieferzeit (Tage)",
+      "supplierStock": "Bestand",
+      "supplierPreorder": "Can pre-order now",
+      "supplierPool": "Shares stock with (pool)",
+      "supplierVia": "Bought through (supplier file)",
+      "supplierSource": "Herkunft des Preises",
+      "supplierDate": "Preis gelesen am",
+      "supplierLink": "Link",
+      "supplierPriceBreaks": "Preisstaffeln",
+      "price_quantity": "Ab Menge",
+      "price_unitPrice": "Stückpreis",
+      "price_unitPriceHigh": "Stückpreis, hoch",
+      "priceBreakAdd": "Preisstaffel hinzufügen",
+      "priceBreakRemove": "Preisstaffel entfernen",
+      "supplierAdd": "Lieferant hinzufügen",
+      "supplierRemove": "Lieferant entfernen",
+      "supplierNone": "Noch kein Lieferant: die Beschaffungsprüfung nennt dieses Teil.",
+      "supplierUnreadable": "Die Lieferantenbedingungen dieses Teils sind kein JSON. Ändern Sie sie im Code.",
+      "supplierSameName": "Zwei Lieferanten haben denselben Namen.",
+      "supplierBadCurrency": "Eine Währung sind drei Großbuchstaben: USD.",
+      "supplierBadDate": "Ein Datum ist JJJJ-MM-TT.",
+      "supplierBadNumber": "Eine Preisstaffel hat eine ganze Menge ab 1 und einen Preis ab 0; ihr hoher Preis liegt nicht unter dem niedrigen.",
+      "supplierLeadTimeHigh": "Lead time, high (days)",
+      "supplierSamplesDays": "Samples (days)",
+      "supplierTooling": "Tooling (a cost, or unknown)",
+      "supplierFile": "Supplier file",
+      "supplierService": "Bought through (service)",
+      "supplierKind": "Offer",
+      "kind_stock": "Stock",
+      "kind_quote": "Quote",
+      "kind_listing": "Listing",
+      "kind_broker": "Broker lot",
+      "supplierConfidence": "Can be bought at",
+      "confidence_default": "As its kind says",
+      "confidence_firm": "Firm",
+      "confidence_indication": "An indication",
+      "supplierBadTooling": "Tooling is a cost from 0, or the word unknown.",
+      "alternates": "Alternates",
+      "need": "Need per order",
+      "need_spares": "Spares per order",
+      "need_attrition": "Attrition (rate)",
+      "need_attritionMin": "Attrition, at least",
+      "need_multiple": "Round up to a multiple of",
+      "alternate": "Alternate",
+      "alternateAdd": "Add alternate",
+      "alternateRemove": "Remove alternate",
+      "alternate_manufacturer": "Manufacturer",
+      "alternate_mpn": "Manufacturer part (MPN)",
+      "alternate_note": "Note",
+      "alternate_datasheet": "Datasheet",
+      "alternate_approved": "Approved",
+      "alternate_differences": "Differences, one a line",
+      "alternate_differencesHint": "rated stroke 1.5 mm, not 2.0 mm",
+      "alternateOffers": "{count, plural, one {# offer} other {# offers}} in the code"
+    }
+  },
+  "schSymbolLibrary": {
+    "searchPlaceholder": "Symbole suchen…",
+    "categories": {
+      "passive": "Passiv",
+      "semiconductor": "Halbleiter",
+      "ic": "IC",
+      "power": "Versorgung",
+      "connector": "Steckverbinder",
+      "other": "Sonstige"
+    },
+    "count": "{count} im Dokument · klicken zum Platzieren",
+    "countWithLibraries": "{count} im Dokument · {libCount} in Bibliotheken · klicken zum Platzieren",
+    "libGroup": "Bibliotheken (beim Platzieren hinzufügen)",
+    "powerBadge": "Vers.",
+    "pinBadge": "{count} Pins",
+    "noMatch": "Keine Symbole gefunden."
+  },
+  "pcbEditor": {
+    "loading": "PCB wird analysiert…",
+    "loadError": "PCB konnte nicht geladen werden: {message}",
+    "toolbar": {
+      "groups": {
+        "tools": "Werkzeuge",
+        "view": "Ansicht",
+        "board": "Leiterplatte",
+        "edit": "Bearbeiten",
+        "checks": "Prüfungen",
+        "output": "Ausgabe"
+      },
+      "fit": {
+        "title": "An Ansicht anpassen"
+      },
+      "zoomIn": {
+        "title": "Vergrößern"
+      },
+      "zoomOut": {
+        "title": "Verkleinern"
+      },
+      "undo": {
+        "label": "Rückgängig",
+        "withLabel": "Rückgängig: {label}"
+      },
+      "redo": {
+        "label": "Wiederholen"
+      },
+      "updateFromSch": {
+        "title": "Nicht platzierte Schaltplanteile mit ihren Bibliotheks-Footprints platzieren"
+      },
+      "findPlaceholder": "Referenz suchen…",
+      "ruleWidth": "Klasse {rule}: {width} mm",
+      "ruleWidthTitle": "Die Netzklasse {rule} zeichnet {net} mit {width} mm, breiter als die gewählte Breite"
+    },
+    "panel": {
+      "layers": "Lagen",
+      "stackup": {
+        "title": "Anzahl der Kupferlagen im Lagenaufbau der Leiterplatte",
+        "label": "Kupferlagen"
+      },
+      "objectRows": {
+        "footprints": "Footprints / Pads",
+        "zoneFills": "Zonenfüllungen",
+        "text": "Text",
+        "ratsnest": "Ratsnest (Luftleitungen)"
+      },
+      "placingHint": "Platziert <accent>{id}</accent> — klicken Sie auf die Leiterplatte (oder ziehen Sie aus der Bibliothek)",
+      "placementOptimizer": {
+        "title": "Layout-Einschränkungen",
+        "convictionLabel": "Festlegung {ref}",
+        "convictionTitle": "Wie fest Sie die Position dieses Footprints meinen: 0 = frei, 1 = fixiert",
+        "netClass": {
+          "normal": "Normal",
+          "noisy": "Störend",
+          "sensitive": "Empfindlich"
+        },
+        "criticalityLabel": "Kritikalität",
+        "criticalityTitle": "Kritikalität des Netzes — höher = Platzierer und Router kürzen es zuerst",
+        "currentLabel": "Strom (A)",
+        "currentTitle": "Signalstrom (A) — Feldstärke der Quelle für den EMV-Term",
+        "counts": "Klassifizierte Netze {nets} · festgelegte Teile {pinned}",
+        "countsTitle": "Netze als störend oder empfindlich eingestuft sowie Teile mit einer Festlegung. Jedes ist eine Einschränkung in der Leiterplattendatei.",
+        "netEdit": "Netzklasse von {net}",
+        "convictionEdit": "Festlegung von {ref}"
+      },
+      "bom": {
+        "title": "Stückliste"
+      },
+      "drc": {
+        "title": "DRC ({count})",
+        "filter": {
+          "all": "Alle {count}",
+          "error": "Fehler {count}",
+          "warning": "Warnungen {count}"
+        },
+        "none": "Keine Verletzungen.",
+        "noneAtSeverity": "Bei dieser Schwere keine.",
+        "accepted": "Akzeptiert von {id}",
+        "severity": {
+          "error": "Fehler",
+          "warning": "Warnung"
+        }
+      },
+      "selection": {
+        "title": "Auswahl",
+        "nothingSelected": "Nichts ausgewählt",
+        "rotate90": "90° drehen",
+        "flip": "Spiegeln",
+        "delete": "Löschen",
+        "pad": {
+          "number": "Pad {number}",
+          "netLabel": "Netz",
+          "noNet": "(kein Netz)",
+          "netAria": "Pad-Netz"
+        },
+        "track": {
+          "title": "Leiterbahn",
+          "rule": "Routing rule",
+          "rules": {
+            "45": "Route at 45°",
+            "90": "Route at 90°",
+            "any": "Route at any angle"
+          }
+        },
+        "via": {
+          "title": "Via"
+        },
+        "fields": {
+          "library": "Bibliothek",
+          "layer": "Lage",
+          "rotation": "Drehung",
+          "position": "Position",
+          "shape": "Pad",
+          "layers": "Lagen",
+          "netLength": "Netzlänge"
+        }
+      },
+      "board": {
+        "title": "Leiterplatte",
+        "stats": {
+          "footprints": "Footprints",
+          "pads": "Pads",
+          "tracks": "Leiterbahnen",
+          "arcs": "Bögen",
+          "vias": "Vias",
+          "zones": "Zonen",
+          "nets": "Netze",
+          "trackLength": "Leiterbahnlänge",
+          "thickness": "Dicke",
+          "size": "Größe"
+        }
+      },
+      "nets": {
+        "title": "Netze ({count})",
+        "filterPlaceholder": "Netze filtern…"
+      }
+    },
+    "hints": {
+      "select": "Klick = auswählen · Ziehen auf leerer Fläche = Rahmenauswahl · Umschalt-Klick = mehrere · Footprint(s) ziehen = verschieben · Mitteltaste ziehen = Ansicht verschieben · Scrollen = zoomen",
+      "track": "Klick = Abschnitte übernehmen · / = Winkel · Leertaste = Ecke spiegeln · Rücktaste = Segment zurücknehmen · Esc / Rechtsklick / Doppelklick = beenden",
+      "via": "Klick = Via setzen",
+      "line": "Klicken Sie zwei Punkte, um eine Linie auf {layer} zu zeichnen · Esc = beenden",
+      "text": "Klicken Sie, um Text auf {layer} zu platzieren",
+      "delete": "Klick = Element löschen",
+      "footprint": "Wählen Sie einen Footprint aus der Bibliothek → klicken Sie auf die Leiterplatte, um ihn zu platzieren",
+      "zone": "Klick = eine Ecke der Zone auf {layer} · eine Ecke auf einem Pad ihres Netzes · Enter / Doppelklick / erste Ecke = schließen · Rücktaste = Ecke zurücknehmen · Esc = abbrechen"
+    },
+    "measure": {
+      "info": "Abstand {d} mm · dx {dx} · dy {dy} mm",
+      "clickEndPoint": " · Endpunkt klicken"
+    },
+    "routeTooltip": {
+      "main": "Länge {len} mm · {ang}° · {angleMode} · {width} mm",
+      "angleMode": {
+        "45": "45°",
+        "90": "90°",
+        "free": "Beliebiger Winkel",
+        "arc": "Bogenecke"
+      },
+      "snap": " · Einrasten"
+    },
+    "toast": {
+      "shoveConflict": "Verdrängen: Route hat ungelöste Konflikte",
+      "shoveFailed": "Verdrängen fehlgeschlagen: {message}",
+      "footprintLoading": "Footprint wird noch geladen — bitte erneut versuchen",
+      "placeFailed": "Platzieren fehlgeschlagen: {message}",
+      "routeIncomplete": "{routed, plural, one {# Netz} other {# Netze}} geroutet. Nicht geroutet ({count}): {connections}",
+      "diffPairRouted": "Differenzpaar {net1} / {net2} geroutet",
+      "tuned": "Länge {oldLen} → {newLen} mm",
+      "footprintNotFound": "Kein Footprint passend zu „{query}“",
+      "updateFromSchSummary": "{added} platziert",
+      "updateFromSchUnresolved": ", {count} ungelöst",
+      "updateFromSch": "Aktualisierung aus dem Schaltplan: {summary}",
+      "updateFromSchFailed": "Aktualisierung aus dem Schaltplan fehlgeschlagen: {message}",
+      "readOnly": "Nur lesbar — Speichern nicht möglich",
+      "saved": "Gespeichert",
+      "saveFailed": "Speichern fehlgeschlagen: {message}",
+      "drcResult": "DRC: {count, plural, one {# Verletzung} other {# Verletzungen}}",
+      "zonesFilled": "{count, plural, one {# Zone} other {# Zonen}} gefüllt: {area} mm² Kupfer",
+      "laidOut": "Layout erstellt: jedes Netz geroutet, {drc, plural, one {# DRC-Fehler} other {# DRC-Fehler}}, Bewertung {score}",
+      "layoutIncomplete": "Layout mit {count, plural, one {# Verbindung} other {# Verbindungen}} ohne Route erstellt",
+      "layoutScored": "Layout-Bewertung {total} · {failing, plural, =0 {alle Prüfungen bestanden} one {# Prüfung fehlgeschlagen} other {# Prüfungen fehlgeschlagen}}",
+      "layoutChecked": "{failing, plural, =0 {Alle Layout-Prüfungen bestanden} one {# Layout-Prüfung fehlgeschlagen} other {# Layout-Prüfungen fehlgeschlagen}}",
+      "netsRouted": "{routed, plural, one {# Netz} other {# Netze}} geroutet, {left, plural, one {# Verbindung} other {# Verbindungen}} offen",
+      "groupPlaced": "{count, plural, one {# Teil} other {# Teile}} platziert",
+      "rippedUp": "{count, plural, one {# Kupferstück} other {# Kupferstücke}} entfernt",
+      "constrained": "Die Einschränkung ist in der Leiterplatte festgehalten",
+      "bomCsvSaved": "BOM-CSV in Ihrem Laufwerk gespeichert",
+      "bomIdentityUpdated": "BOM-Kennung für {refs} aktualisiert",
+      "bomOffersUpdated": "BOM-Angebote für {refs} aktualisiert",
+      "trackTouchesNothing": "Beginnen oder beenden Sie die Leiterbahn auf einem Pad, einer Via oder einer Leiterbahn. Auf einer Leiterplatte, deren Schaltplan die Netze festlegt, hat Kupfer ohne Berührung kein Netz.",
+      "textEmpty": "Geben Sie zuerst den Text in der Optionsleiste ein.",
+      "filesWritten": "{count, plural, one {{name} geschrieben.} other {# Dateien geschrieben.}}",
+      "writeFailed": "Die Dateien konnten nicht geschrieben werden: {message}",
+      "zoneAdded": "Zone auf {layer}, Netz {net}. Zonen füllen erzeugt ihr Kupfer.",
+      "zoneTouchesNothing": "Keine Ecke der Zone liegt auf einem Pad, einer Via oder einer Leiterbahn von {net}. Auf einer Leiterplatte, deren Schaltplan die Netze festlegt, erhält eine Zone ihr Netz von dem, worauf ihre Ecken liegen.",
+      "libraryDropOnPart": "Legen Sie {name} auf ein Bauteil der Platine ab oder wählen Sie zuerst ein Bauteil.",
+      "libraryUnread": "{ref} kann nicht gelesen werden."
+    },
+    "statusBar": {
+      "x": "X {value}",
+      "y": "Y {value} mm",
+      "grid": "Raster {value} mm",
+      "tool": "Werkzeug: {tool}",
+      "selectedCount": "{count, plural, one {# ausgewählt} other {# ausgewählt}}"
+    }
+  },
+  "pcbLayerList": {
+    "title": "Lagen",
+    "noStack": "Diese Leiterplatte gibt keinen Querschnitt an, daher hat sie keine Lagenebenen. Füllen Sie Leiterplatten-Setup → Physikalischer Lagenaufbau aus, dann folgen die Ebenen und Lagenmarkierungen daraus.",
+    "offset": "{mm} mm",
+    "noOffset": "Höhe nicht angegeben",
+    "members": "{count, plural, one {# Körper} other {# Körper}}",
+    "show": "{layer} anzeigen",
+    "hide": "{layer} ausblenden"
+  },
+  "sheetView": {
+    "aria": "Schaltplanblatt, {nets} Netze",
+    "nets": "{count, plural, one {# Netz} other {# Netze}}",
+    "dangling": "{node} ist an etwas gebunden, das nicht mehr existiert:",
+    "fit": "An Ansicht anpassen",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "remove": "Löschen",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "readOnly": "Nur lesbar: auswählen, verschieben und zoomen.",
+    "unsaved": "Nicht gespeicherte Änderungen",
+    "saved": "Keine nicht gespeicherten Änderungen",
+    "wireStart": "Klicken Sie auf einen Pin oder Knotenpunkt, um zu beginnen.",
+    "wireEnd": "Klicken Sie auf den Endpin oder Knotenpunkt. Esc bricht ab.",
+    "choosePart": "Teil wählen…",
+    "selected": "Ausgewählt: {node}",
+    "placeholder": "Gestrichelte Kästen sind aus Pins abgeleitete Platzhalter, keine Bibliotheksgrafik.",
+    "component": "Bauteil",
+    "addComponent": "Bauteil hinzufügen",
+    "idealHint": "Ideale Simulationsteile. Weisen Sie vor der Platzierung auf der Leiterplatte einen Footprint zu.",
+    "ideal": {
+      "R": "Widerstand",
+      "C": "Kondensator",
+      "L": "Spule",
+      "V": "Gleichspannungsquelle",
+      "I": "Gleichstromquelle",
+      "GND": "Masse"
+    },
+    "value": "Wert",
+    "applyValue": "Wert übernehmen",
+    "rotate": "Um 90° drehen",
+    "mirrorX": "Von links nach rechts spiegeln",
+    "mirrorY": "Von oben nach unten spiegeln",
+    "ercPass": "ERC: keine Verletzungen elektrischer Regeln.",
+    "accepted": "Akzeptiert ({id}): {message}",
+    "skipped": "Nicht ausgeführt ({id}): {reason}",
+    "refused": "Akzeptieren von {id} abgelehnt: {reason}",
+    "logisticsCost": "Stückpreis bei {quantity}: {total}{unpriced, plural, =0 {} one { (# Teil hat keinen Preis)} other { (# Teile haben keinen Preis)}}",
+    "logisticsLead": "längste Lieferzeit: {days} Tage ({line})",
+    "logisticsLeadUnknown": "Keine Lieferzeit bekannt",
+    "boardPlacement": "Auf der Leiterplatte platzieren",
+    "backToSheet": "Zurück zum Schaltplan",
+    "placementHint": "Wählen Sie ein Teil und einen Footprint, dann klicken Sie auf die Leiterplatte. Wiederholen, um es zu verschieben. Wenn alle Teile platziert sind, öffnen Sie PCB, um Kupfer zu routen und DRC auszuführen.",
+    "footprintHint": "Dies sind allgemeine Pad-Muster. Prüfen Sie die Pad-Maße anhand Ihrer gewählten Teile und Ihres Fertigungsprozesses.",
+    "groups": {
+      "board": "Leiterplatte",
+      "tools": "Werkzeuge",
+      "edit": "Bearbeiten"
+    },
+    "parts": "Teile",
+    "check": "Prüfen",
+    "place": "Teile platzieren",
+    "placementHintShort": "Klicken Sie auf die Leiterplatte, um das Teil zu platzieren. Dann routen Sie es in PCB.",
+    "codePart": "Code-Teil: eine Datei im Laufwerk, die Teile deklariert, mit ihrem Pfad ab diesem Schaltkreis",
+    "codePartShort": "Code-Teil",
+    "codePartTitle": "Ein Code-Teil führt eine Datei aus, die Teile deklariert; eine Änderung an dem, was sie deklariert, wird in diese Datei geschrieben",
+    "addCodePart": "Code-Teil hinzufügen",
+    "createBoardHint": "Erstellen Sie zuerst die Leiterplatte: Leiterplatte erstellen, in der Werkzeugzeile.",
+    "noFootprint": "Noch kein Footprint",
+    "libraryNoSymbol": "{name} enthält kein Symbol.",
+    "libraryCodeElsewhere": "{ref} liegt auf einem anderen Laufwerk. Ein Code-Teil ist eine Datei im Ordner dieser Schaltung oder darunter.",
+    "libraryNotTaken": "Das Blatt nimmt {name} nicht an.",
+    "pinoutVerified": "Pinout verified",
+    "footprintVerified": "Footprint verified",
+    "verifiedHint": "memory, datasheet <url> p. <page>, <YYYY-MM-DD>, or measured <YYYY-MM-DD>",
+    "applyVerified": "Apply verification",
+    "partNumber": "Part number",
+    "manufacturer": "Manufacturer",
+    "mpn": "MPN",
+    "rating": "Rating",
+    "attrs": "Attributes",
+    "applyField": "Set field",
+    "removeAttr": "Remove attribute",
+    "attrName": "Attribute name",
+    "attrValue": "Value",
+    "addAttr": "Add attribute"
+  },
+  "thermal": {
+    "refused": "Das thermische Overlay konnte nicht erzeugt werden:",
+    "range": "{min} – {max} K",
+    "applied": "{watts} W angewendet",
+    "unplaced": "{ref} gibt {watts} W ab und ist auf dieser Leiterplatte nicht platziert, daher ist das Feld um diesen Betrag zu niedrig.",
+    "trust": {
+      "trusted": "Vertrauenswürdig",
+      "degraded": "Eingeschränkt",
+      "unreliable": "Unzuverlässig"
+    },
+    "clause": "Voraussetzung: {clause}",
+    "method": {
+      "planar-extraction": "Planare Extraktion (geschlossene Form)",
+      "field": "3D-Feldlösung",
+      "refused": "Abgelehnt"
+    }
+  },
+  "sheetLibrary": {
+    "title": "Bauteilbibliotheken",
+    "file": "Symbolbibliotheksdatei",
+    "symbol": "Bibliothekssymbol",
+    "style": "Stil des Symbolkörpers",
+    "add": "Bibliotheksbauteil hinzufügen",
+    "footprintFile": "Footprint-Bibliotheksdatei",
+    "footprintExists": "Neben dieser Schaltung liegt bereits eine andere {path}; benenne eine davon um.",
+    "deleteComponent": "Bauteil und zugehöriges Kupfer löschen",
+    "fileShort": "Symbolbibliothek",
+    "footprintFileShort": "Footprint-Bibliothek",
+    "drive": "Symbolbibliothek im Laufwerk, mit ihrem Pfad ab diesem Schaltkreis",
+    "driveShort": "Bibliothekspfad",
+    "driveTitle": "Eine Bibliothek im Laufwerk: Ein daraus hinzugefügtes Teil nennt die Bibliothek mit ihrem Pfad, daher benennt ein Schaltkreis im Code das Symbol über seine Referenz",
+    "open": "Öffnen",
+    "notFound": "Neben diesem Schaltkreis gibt es kein {path}"
+  },
+  "sheetAnalysis": {
+    "title": "Simulation",
+    "stale": "Veraltet. Führen Sie die Simulation erneut aus.",
+    "dcResult": "Gleichspannungs-Knotenspannungen",
+    "probe": "Netz messen",
+    "magnitude": "Betrag (V)",
+    "voltage": "Spannung (V)",
+    "frequency": "Frequenz (Hz)",
+    "time": "Zeit (s)",
+    "phase": "Phase (Grad)",
+    "samples": "{count} Messwerte",
+    "sampleTable": "Simulationsmesswerte",
+    "samplePages": "Seiten der Simulationsmesswerte",
+    "previous": "Vorherige Messwerte",
+    "next": "Nächste Messwerte",
+    "hint": "Starten Sie die Analyse in der Werkzeugzeile, um hier die Netzspannungen zu sehen."
+  },
+  "surfaceBoard": {
+    "missingCad": "Die CAD-Datei wurde nicht gefunden.",
+    "loadHint": "Laden Sie ein CAD-Teil, um seine ebenen Flächen auszuwählen.",
+    "atlas": "Abgewickelte CAD-Flächen",
+    "cadRef": "CAD-Datei (.3d.tsx)",
+    "load": "CAD-Teil laden",
+    "faceHint": "Klicken Sie in der 3D-Ansicht auf ebene Flächen. Klicken Sie eine ausgewählte Fläche erneut, um sie zu entfernen. Beenden Sie die Flächenauswahl, bevor Sie Bauteile platzieren.",
+    "placeHint": "Wählen Sie ein Bauteil und einen Footprint, dann klicken Sie in der abgewickelten Ansicht auf eine Fläche.",
+    "routeHint": "Klicken Sie auf ein Pad, dann auf die Biegepunkte, dann auf ein anderes Pad im selben Netz.",
+    "cancelRoute": "Route abbrechen",
+    "clear": "Keine Verletzungen auf Flächen.",
+    "removePart": "Platzierung entfernen",
+    "removeTrace": "Leiterbahn entfernen",
+    "stackHint": "Deklarieren Sie das Kupfer und das vorhandene CAD-Substrat. Dies fügt keine Substratplatte hinzu.",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "groups": {
+      "tools": "Werkzeuge",
+      "edit": "Bearbeiten"
+    }
+  },
+  "assembly": {
+    "title": "PCB-Baugruppe",
+    "filename": "Dateiname der Baugruppe",
+    "new": "Neue Baugruppe",
+    "open": "Baugruppe öffnen",
+    "save": "Baugruppe speichern",
+    "unsaved": "Nicht gespeicherte Änderungen",
+    "sameFolder": "Geben Sie einen Dateinamen mit .3d.tsx in diesem Ordner ein. Leiterplattenpfade sind relativ zu diesem Ordner.",
+    "missing": "Die Baugruppendatei existiert nicht.",
+    "notAssembly": "Diese Datei ist keine 3D-Baugruppe.",
+    "opened": "Baugruppe geöffnet.",
+    "saved": "Baugruppe gespeichert.",
+    "description": "Verbinden Sie verknüpfte Leiterplatten in 3D und verbinden Sie ihre Pins. Die Baugruppe speichert relative Referenzen und Kabelverbindungen; jede Leiterplatte behält ihren eigenen Schaltplan und ihr Layout.",
+    "boardPath": "Leiterplattenpfad",
+    "addBoard": "Leiterplatte hinzufügen",
+    "board": "Leiterplatte",
+    "chooseBoard": "Leiterplatte wählen",
+    "placement": "Platzierung",
+    "position": "Position",
+    "removeBoard": "Leiterplatte entfernen",
+    "connections": "Kabelverbindungen",
+    "from": "Von Pin",
+    "to": "Zu Pin",
+    "choosePin": "Pin wählen",
+    "connect": "Pins verbinden",
+    "removeConnection": "Verbindung entfernen",
+    "check": "Baugruppe prüfen",
+    "simulate": "Baugruppen-Gleichstrom ausführen",
+    "checksPass": "Baugruppenprüfungen bestanden.",
+    "voltages": "Gleichspannungen der Baugruppe",
+    "net": "Netz",
+    "readOnly": "Dieser Host kann keine Baugruppe speichern.",
+    "rotationAxis": "Drehung {axis} (°)",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen"
+  },
+  "operations": {
+    "drc": {
+      "label": "Entwurfsregelprüfung",
+      "description": "Prüft die Leiterplatte gegen ihre Entwurfsregeln und listet jede Verletzung auf.",
+      "params": {
+        "clearance": "Abstand",
+        "trackWidth": "Leiterbahnbreite",
+        "viaDiameter": "Via-Durchmesser",
+        "viaDrill": "Via-Bohrung",
+        "annularRing": "Restring",
+        "holeClearance": "Bohrungsabstand",
+        "edgeClearance": "Randabstand"
+      }
+    },
+    "fillZones": {
+      "label": "Zonen füllen",
+      "description": "Füllt die Kupferflächen. Eine Füllung wird aus der Leiterplatte abgeleitet, daher wird sie angezeigt und geplottet, nicht gespeichert.",
+      "params": {
+        "connect": "Pad-Anbindung",
+        "thermalSpokeWidth": "Speichenbreite",
+        "thermalGap": "Freistellungsabstand",
+        "clearance": "Abstand",
+        "minThickness": "Mindestbreite"
+      },
+      "values": {
+        "connect": {
+          "thermal": "Thermische Anbindung",
+          "solid": "Voll"
+        }
+      }
+    },
+    "diffPair": {
+      "label": "Differenzpaar",
+      "description": "Routet zwei Netze als Differenzpaar, nebeneinander mit festem Abstand.",
+      "params": {
+        "net": "Netz",
+        "pairNet": "Paarnetz",
+        "layer": "Lage",
+        "width": "Breite",
+        "gap": "Abstand"
+      }
+    },
+    "tuneLength": {
+      "label": "Länge anpassen",
+      "description": "Verlängert eine Leiterbahn mit Mäandern auf eine Ziellänge.",
+      "params": {
+        "track": "Leiterbahn",
+        "length": "Ziellänge",
+        "amplitude": "Amplitude"
+      }
+    },
+    "fabricate": {
+      "label": "Fertigen",
+      "description": "Schreibt die Fertigungsdateien der Leiterplatte (Gerber, Bohrdaten, BOM, Bestückungsdaten und mehr) neben die Leiterplatte, mit allen gefüllten Kupferflächen.",
+      "params": {
+        "gerber": "Gerber-Lagen",
+        "drill": "Bohrdateien",
+        "bom": "BOM (CSV)",
+        "pickplace": "Bestückungsdaten (CSV)",
+        "fabNotes": "Fertigungshinweise (was bestellt wird)",
+        "gerberJob": "Gerber-Job",
+        "drillMap": "Bohrplan (SVG)",
+        "ipc2581": "IPC-2581",
+        "odbpp": "ODB++",
+        "jlcpcb": "JLCPCB BOM + CPL",
+        "pcbway": "PCBWay BOM"
+      }
+    },
+    "plot": {
+      "label": "Plot",
+      "description": "Schreibt die Leiterplatte als SVG-Plot in Millimetern, mit allen gefüllten Kupferflächen.",
+      "params": {
+        "layers": "Lagen",
+        "dark": "Dunkler Hintergrund"
+      }
+    },
+    "model3d": {
+      "label": "3D-Modell",
+      "description": "Schreibt die Leiterplatte als 3D-Datei daneben. STEP ist eine Baugruppe: die Leiterplatte mit ihren Bohrungen, und jedes Teil als eigenes 3D-Modell, wenn der Footprint ein lesbares Modell nennt, sonst als Begrenzungskörper, der das sagt.",
+      "params": {
+        "format": "Format"
+      },
+      "values": {
+        "format": {
+          "step": "STEP (Volumenkörper)",
+          "obj": "OBJ (Netz)"
+        }
+      }
+    },
+    "exportKicad": {
+      "label": "Als KiCad exportieren",
+      "description": "Schreibt die Leiterplatte daneben als KiCad-Projekt: die Leiterplatte (.kicad_pcb, mit allen technischen Lagen, damit KiCad Lötstopp und Paste plottet), einen Schaltplan, mit dem der Abgleich der Prüfung von KiCad mit der Leiterplatte arbeitet, die Netzklassen (.kicad_pro) und die Footprint-Bibliotheken, die die Teile nennen (fp-lib-table). Öffnen Sie die .kicad_pro in KiCad.",
+      "params": {
+        "schematic": "Schaltplan"
+      }
+    },
+    "layoutScore": {
+      "label": "Layout-Bewertung",
+      "description": "Misst die Leiterplatte gegen ihre Vorgaben: jeden Term der Zielfunktion (nicht verbunden, DRC-Fehler, Überlappungen, Sperrbereiche, Regionen, Leitungslänge, Durchkontaktierungen …) mit seiner Gewichtung, die gewichtete Summe und das Ergebnis jeder Layout-Prüfung.",
+      "params": {
+        "checks": "Mit den Prüfungen"
+      }
+    },
+    "checkLayout": {
+      "label": "Layout prüfen",
+      "description": "Führt die Layout-Prüfungen aus (platziert, verlegt, DRC mit den Netzklassen, Courtyards, Sperrbereiche, Regionen, Nähe, Breite, Länge, Durchkontaktierungen, Skew, Wärme, Oktolinear, Umweg, Rückstrompfad) und sagt, was jede Prüfung gefunden hat und wo.",
+      "params": {
+        "only": "Nur diese Prüfungen",
+        "limit": "Befunde je Prüfung"
+      }
+    },
+    "constrain": {
+      "label": "Vorgabe setzen",
+      "description": "Setzt oder entfernt eine Vorgabe der Leiterplatte (eine Netzklasse, ein Differenzpaar, eine Gruppe, einen Sperrbereich, eine Wärmeregel, die Zielfunktion). Sie wird als ihr Element in die Leiterplattendatei geschrieben.",
+      "params": {
+        "constraint": "Element",
+        "name": "Name",
+        "attributes": "Attribute",
+        "remove": "Entfernen"
+      },
+      "values": {
+        "constraint": {
+          "netclass": "Netzklasse",
+          "diffpair": "Differenzpaar",
+          "group": "Gruppe",
+          "keepout": "Sperrbereich",
+          "thermal": "Wärme",
+          "objective": "Zielfunktion",
+          "bus": "Bus"
+        }
+      }
+    },
+    "placeGroup": {
+      "label": "Gruppe platzieren",
+      "description": "Platziert die Teile einer Gruppe (oder der genannten Teile) nach dem Vorgabenmodell; die anderen bleiben. Das Kupfer ihrer Netze wird entfernt, um neu verlegt zu werden.",
+      "params": {
+        "group": "Gruppe",
+        "parts": "Teile",
+        "seed": "Startwert",
+        "channel": "Routing-Kanal"
+      }
+    },
+    "routeNets": {
+      "label": "Netze verlegen",
+      "description": "Verlegt, was bei den genannten Netzen noch offen ist (alle, wenn keines genannt wird), mit der Breite, dem Abstand und der Durchkontaktierung ihrer Netzklassen, aus dem Kupfer, das sie haben, auf den angegebenen Kupferlagen (Durchkontaktierungen dazwischen). Auftrennen verlangt, zuerst das Kupfer der Netze zu entfernen und jedes ganz neu zu verlegen; anderes Kupfer bleibt immer. Empfindliche Netze halten Abstand zum Feld lauter Netze. Sagt, was nicht verlegt werden konnte.",
+      "params": {
+        "nets": "Netze",
+        "ripUp": "Vorher auftrennen",
+        "layers": "Lagen",
+        "grid": "Raster",
+        "rounds": "Verhandlungsrunden"
+      }
+    },
+    "ripUp": {
+      "label": "Auftrennen",
+      "description": "Entfernt die Leiterbahnen und Durchkontaktierungen der genannten Netze.",
+      "params": {
+        "nets": "Netze"
+      }
+    },
+    "layout": {
+      "label": "Layout erstellen",
+      "description": "Platziert und verlegt die Leiterplatte nach ihren Vorgaben, prüft sie, behebt, was die DRC findet, und bewertet sie; erneut mit einem anderen Startwert, einem breiteren Kanal oder einem feineren Raster, bis sie sauber ist oder das Budget aufgebraucht ist. Sagt jeden Versuch.",
+      "params": {
+        "place": "Zu platzierende Teile",
+        "attempts": "Versuche",
+        "budgetMinutes": "Budget (Minuten)",
+        "seed": "Startwert",
+        "channel": "Routing-Kanal",
+        "grid": "Raster",
+        "improve": "Weiter verbessern",
+        "layers": "Kupferlagen",
+        "pour": "Massefläche",
+        "pourNets": "Zu vergießende Netze"
+      },
+      "values": {
+        "place": {
+          "unplaced": "Die ohne Platz",
+          "all": "Jedes nicht fixierte Teil",
+          "none": "Keine"
+        },
+        "pour": {
+          "ground": "Für das Massenetz",
+          "none": "Keine"
+        }
+      }
+    },
+    "groups": {
+      "simulation": "Simulation",
+      "board": "Leiterplatte",
+      "surface": "Oberfläche",
+      "bom": "BOM",
+      "checks": "Prüfungen"
+    },
+    "pins": {
+      "label": "Pins",
+      "description": "Lists the pins of a part with the net on each and the GPIO its name says: the table a firmware takes its pins from.",
+      "params": {
+        "part": "Part"
+      }
+    },
+    "analyze": {
+      "label": "Analyse",
+      "description": "Löst die Schaltung, die das Blatt angibt, mit dem eingebauten Löser: den Arbeitspunkt (DC), einen AC-Sweep oder einen Transient-Lauf. Sie liefert die Werte jedes Netzes.",
+      "params": {
+        "kind": "Analyse",
+        "start": "Startfrequenz",
+        "stop": "Stoppfrequenz",
+        "points": "Punkte",
+        "duration": "Dauer",
+        "step": "Maximale Schrittweite"
+      },
+      "values": {
+        "kind": {
+          "dc": "DC",
+          "ac": "AC-Sweep",
+          "transient": "Transient"
+        }
+      }
+    },
+    "excitation": {
+      "label": "Anregung",
+      "description": "Legt fest, wie eine unabhängige Quelle die Schaltung antreibt: ihren AC-Betrag und ihre Phase sowie ihre Signalform in einem Transient-Lauf. Pegel sind in Volt für eine Spannungsquelle und in Ampere für eine Stromquelle.",
+      "params": {
+        "source": "Quelle",
+        "acMagnitude": "AC-Betrag",
+        "acPhase": "AC-Phase",
+        "waveform": "Transient-Signalform",
+        "offset": "Offset",
+        "amplitude": "Amplitude",
+        "frequency": "Frequenz",
+        "phase": "Phase",
+        "low": "Low-Pegel",
+        "high": "High-Pegel",
+        "delay": "Verzögerung",
+        "rise": "Anstiegszeit",
+        "fall": "Abfallzeit",
+        "width": "Pulsbreite",
+        "period": "Periode"
+      },
+      "values": {
+        "waveform": {
+          "constant": "Konstant",
+          "sin": "Sinus",
+          "pulse": "Puls"
+        }
+      }
+    },
+    "createBoard": {
+      "label": "Leiterplatte anlegen",
+      "description": "Gibt der Schaltung eine Leiterplatte: einen rechteckigen Umriss und einen zweilagigen Aufbau mit den angegebenen Dicken.",
+      "params": {
+        "width": "Breite",
+        "height": "Höhe",
+        "coreThickness": "Kerndicke",
+        "copperThickness": "Kupferdicke je Seite"
+      }
+    },
+    "assignFootprint": {
+      "label": "Footprint zuweisen",
+      "description": "Gibt einem Zweipol-Teil ein eingebautes Pad-Muster. Prüfen Sie die Pad-Maße gegen das Teil und den Fertigungsprozess.",
+      "params": {
+        "part": "Teil",
+        "footprint": "Footprint"
+      },
+      "values": {
+        "footprint": {
+          "smd-0805": "0805-Chip",
+          "axial-7": {
+            "62": "Axial, 7.62 mm"
+          },
+          "header-2": {
+            "54": "Stiftleiste, 2.54 mm"
+          }
+        }
+      }
+    },
+    "libraryFootprint": {
+      "label": "Bibliotheks-Footprint",
+      "description": "Gibt einem Teil einen Footprint aus einer KiCad-Bibliothek im Laufwerk: eine .kicad_mod-Datei in einem .pretty-Ordner, über ihren Pfad ab der Datei der Schaltung.",
+      "params": {
+        "part": "Teil",
+        "file": "Footprint-Datei"
+      }
+    },
+    "surfaceStack": {
+      "label": "Oberflächenaufbau",
+      "description": "Legt das Kupfer auf den gewählten CAD-Flächen und den Körper darunter fest. Es fügt keine Substratplatte hinzu.",
+      "params": {
+        "copperMaterial": "Kupfermaterial",
+        "copperThicknessMm": "Kupferdicke",
+        "copperConductivity": "Kupferleitfähigkeit",
+        "substrateThicknessMm": "Substratdicke",
+        "substrateMaterial": "Substratmaterial"
+      }
+    },
+    "surfaceCheck": {
+      "label": "Flächen prüfen",
+      "description": "Prüft das Kupfer auf den CAD-Flächen: Abstand zwischen Netzen, Kupfer außerhalb seiner Fläche und Netze, die nicht verbunden sind.",
+      "params": {
+        "clearance": "Mindestabstand"
+      }
+    },
+    "overrideOffer": {
+      "label": "Angebot überschreiben",
+      "description": "Wählt für eine Zeile der angebotenen BOM ein anderes Angebot und fragt erneut an. Der Grund wird in der BOM-Sperre für Prüfer und spätere Builds gespeichert.",
+      "params": {
+        "line": "Zeile",
+        "offer": "Angebot",
+        "reason": "Grund"
+      }
+    },
+    "erc": {
+      "label": "Elektrische Regelprüfung",
+      "description": "Prüft die Schaltung gegen die elektrischen Regeln, auch ohne geöffneten Editor: offene Pins, Pin-Typen, die sich auf einem Netz widersprechen, ein Versorgungseingang, den kein Versorgungsausgang treibt, und Teile, die nicht auf dem Schaltplan platziert sind. Sie liest die Netzliste, die die Schaltung angibt, und listet jede Verletzung mit ihren Pins und den Code-Elementen, die sie deklarieren. Die Regeln sind die von CommandAGI; dies ist nicht die ERC von KiCad."
+    },
+    "logistics": {
+      "label": "Logistikprüfung",
+      "description": "Führt die Logistikprüfungen aus, die die Schaltung deklariert (Beschaffung, Prozess, Bestückung, Inspektion, Compliance, Versand, Lebenszyklus, Kosten), für ihre Teile und den <fab>-Zustand ihrer Leiterplatte. Sie summiert die Kosten bei den Produktmengen und die längste Lieferzeit. Jeder Befund nennt das Teil. Preise sind die, die der Code angibt; es wird nichts abgerufen."
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "Auswählen",
+      "options": {
+        "grid": "Raster"
+      }
+    },
+    "move": {
+      "label": "Verschieben",
+      "options": {
+        "grid": "Raster"
+      }
+    },
+    "track": {
+      "label": "Leiterbahn",
+      "options": {
+        "layer": "Lage",
+        "net": "Netz",
+        "angle": "Leiterbahnwinkel",
+        "shove": "Schieben",
+        "grid": "Raster",
+        "width": "Breite"
+      },
+      "values": {
+        "angle": {
+          "45": "45°",
+          "90": "90°",
+          "free": "Beliebiger Winkel",
+          "arc": "Bogenecke"
+        }
+      }
+    },
+    "via": {
+      "label": "Durchkontaktierung",
+      "options": {
+        "net": "Netz",
+        "grid": "Raster"
+      }
+    },
+    "footprint": {
+      "label": "Footprint",
+      "options": {
+        "grid": "Raster"
+      }
+    },
+    "line": {
+      "label": "Linie",
+      "options": {
+        "layer": "Lage",
+        "width": "Breite",
+        "grid": "Raster"
+      }
+    },
+    "text": {
+      "label": "Text",
+      "options": {
+        "layer": "Lage",
+        "text": "Text",
+        "size": "Größe",
+        "grid": "Raster"
+      }
+    },
+    "dimension": {
+      "label": "Bemaßung",
+      "options": {
+        "grid": "Raster"
+      }
+    },
+    "measure": {
+      "label": "Messen"
+    },
+    "delete": {
+      "label": "Löschen"
+    },
+    "sch-select": {
+      "label": "Auswählen",
+      "options": {
+        "grid": "Raster"
+      }
+    },
+    "sch-wire": {
+      "label": "Leitung",
+      "options": {
+        "grid": "Raster"
+      }
+    },
+    "sch-label": {
+      "label": "Label",
+      "options": {
+        "name": "Label",
+        "grid": "Raster"
+      }
+    },
+    "sch-junction": {
+      "label": "Verbindungspunkt",
+      "options": {
+        "grid": "Raster"
+      }
+    },
+    "sch-symbol": {
+      "label": "Symbol",
+      "options": {
+        "symbol": "Symbol",
+        "grid": "Raster"
+      }
+    },
+    "sch-power": {
+      "label": "Versorgung",
+      "options": {
+        "net": "Netz",
+        "grid": "Raster"
+      },
+      "values": {
+        "net": {
+          "GND": "GND",
+          "+3V3": "+3V3",
+          "+5V": "+5V",
+          "VCC": "VCC",
+          "+12V": "+12V"
+        }
+      }
+    },
+    "sch-delete": {
+      "label": "Löschen"
+    },
+    "sheet-select": {
+      "label": "Auswählen"
+    },
+    "sheet-wire": {
+      "label": "Leitung"
+    },
+    "sheet-junction": {
+      "label": "Verbindungspunkt"
+    },
+    "sheet-symbol": {
+      "label": "Symbol",
+      "options": {
+        "part": "Teil",
+        "unit": "Einheit"
+      }
+    },
+    "sheet-netlabel": {
+      "label": "Netzbezeichnung",
+      "options": {
+        "name": "Netzname"
+      }
+    },
+    "sheet-pan": {
+      "label": "Schwenken"
+    },
+    "board-place": {
+      "label": "Teile platzieren",
+      "options": {
+        "part": "Leiterplattenbauteil",
+        "rotation": "Drehung",
+        "side": "Seite"
+      },
+      "values": {
+        "side": {
+          "top": "F.Cu",
+          "bottom": "B.Cu"
+        }
+      }
+    },
+    "surface-faces": {
+      "label": "Flächen auswählen"
+    },
+    "surface-place": {
+      "label": "Bauteile platzieren",
+      "options": {
+        "part": "Bauteil",
+        "rotation": "Drehung"
+      }
+    },
+    "surface-route": {
+      "label": "Leiterbahnen verlegen",
+      "options": {
+        "width": "Leiterbahnbreite"
+      }
+    },
+    "zone": {
+      "label": "Zone",
+      "options": {
+        "layer": "Lage",
+        "net": "Netz",
+        "clearance": "Abstand",
+        "priority": "Priorität",
+        "grid": "Raster"
+      }
+    }
+  },
+  "changesPanel": {
+    "title": "Änderungen",
+    "noHost": "Das Laufwerk dieser Datei hat keinen Host, auf dem ihre Versionen verglichen werden können. Öffnen Sie die Datei aus einem Ordner dieses Computers.",
+    "since": "Was die Bearbeitungen seit dem letzten Commit der Datei bewirken.",
+    "comparing": "Die beiden Versionen werden verglichen…",
+    "notCompared": "Nicht verglichen: {reason}",
+    "same": "Keine Änderung seit dem letzten Commit.",
+    "partAdded": "Bauteil {ref} hinzugefügt {value}",
+    "partRemoved": "Bauteil {ref} entfernt {value}",
+    "partChanged": "Bauteil {ref}: {fields}",
+    "partMoved": "Bauteil {ref} auf der Platine um {distance} mm verschoben",
+    "partPlaced": "Bauteil {ref} auf der Platine platziert",
+    "partUnplaced": "Bauteil {ref} von der Platine genommen",
+    "netAdded": "Netz {name} hinzugefügt: {pins}",
+    "netRemoved": "Netz {name} entfernt",
+    "netRenamed": "Netz {from} umbenannt in {to}",
+    "netChanged": "Netz {name}: {pins}",
+    "pinMoved": "Pin {pin} von {from} nach {to} verschoben",
+    "noNet": "Kein Netz",
+    "copper": "Kupfer auf {net}: {from} → {to} mm ({delta} mm)",
+    "legend": "Auf dem Schaltplan und der Platine: hinzugefügte Bauteile und Netze sind grün, geänderte türkis, verschobene blau (ein auf der Platine verschobenes Bauteil oder ein Pin davon in einem anderen Netz)."
+  },
+  "sheetPins": {
+    "title": "Pins",
+    "hint": "Run Pins on a part to list its pins with their nets.",
+    "stale": "Out of date. Run Pins again.",
+    "number": "Pin",
+    "name": "Name",
+    "net": "Net",
+    "gpio": "GPIO",
+    "open": "Open",
+    "table": "Pins of {ref}"
+  },
+  "bodiesPanel": {
+    "title": "3D bodies",
+    "modelLabel": "The 3D document, by its path from the board's folder",
+    "modelPlaceholder": "../cad/Assembly.3d.tsx",
+    "join": "Join the board's parts to this 3D document",
+    "notThreeD": "Name a 3D document in code (.3d.tsx, .3d.py or .3d.rs)",
+    "reading": "Reading the 3D document and the files it places…",
+    "empty": "Name a 3D document to join each part to its body by designator and part number.",
+    "counts": "{mapped} mapped, {mismatch} part number differs, {missing} with no body",
+    "status": {
+      "mapped": "Mapped",
+      "pn_mismatch": "Part number differs",
+      "missing": "No body"
+    },
+    "noBody": "No body",
+    "unclaimed": "{count} bodies with a part number that no part claims"
+  },
+  "bomTab": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the circuit declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "notRun": "The roll-up did not run: {reason}"
+  }
+}

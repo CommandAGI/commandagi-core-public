@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="commandagi_a11y_label">تحكم CommandAGI</string>
+  <string name="commandagi_a11y_description">يتيح لـ CommandAGI قراءة التطبيقات التي تختارها فقط والتحكم فيها خلال جلسة تحكم محدودة المدة. إذن Android وحده لا يبدأ جلسة. يتضمن إشعار مستمر زر الإيقاف، ويمكنك إلغاء الإذن الدائم من هنا في أي وقت.</string>
+  <string name="commandagi_a11y_channel">التحكم في الجهاز من CommandAGI</string>
+  <string name="commandagi_a11y_channel_description">يظهر ما دام CommandAGI يستطيع قراءة التطبيقات المحددة أو التحكم فيها</string>
+  <string name="commandagi_a11y_active">تحكم CommandAGI نشط</string>
+  <string name="commandagi_a11y_active_text">قد تُقرأ التطبيقات المحددة أو يُتحكم فيها. انقر على إيقاف لإنهاء الجلسة.</string>
+  <string name="commandagi_a11y_stop">إيقاف</string>
+</resources>

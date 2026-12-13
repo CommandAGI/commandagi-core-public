@@ -1,0 +1,12 @@
+#usda 1.0
+(
+    defaultPrim = "Part"
+    metersPerUnit = 0.001
+    upAxis = "Z"
+)
+
+def Mesh "Part" (
+    prepend references = @./body-plain.usda@</Body>
+)
+{
+}

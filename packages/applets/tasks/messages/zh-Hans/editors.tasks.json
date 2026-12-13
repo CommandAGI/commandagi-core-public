@@ -1,0 +1,77 @@
+{
+  "operations": {
+    "create": {
+      "label": "新建任务",
+      "description": "任务是一个代码形式的 `.task.tsx` 文档（默认文件夹 `Tasks/`），它是事实来源；查询所读的索引由它派生。`assignees` 是 `user:<id>` 或 `agent:<id>`：分配给智能体的任务是可以运行的工作。`parentId` 将其嵌套为子任务（子任务就是任务：相同的字段，独立的文件）。`projects` 是项目文档的 id；一个任务可以属于多个项目。",
+      "params": {
+        "title": "标题",
+        "glyph": "图标",
+        "status": "状态",
+        "priority": "优先级",
+        "assignees": "负责人",
+        "projects": "项目",
+        "blockedBy": "受阻于",
+        "labels": "标签",
+        "startAt": "开始",
+        "dueAt": "截止",
+        "body": "详情",
+        "threadId": "线程",
+        "parentId": "所属任务",
+        "dir": "文件夹",
+        "taskKey": "键"
+      },
+      "values": {
+        "status": {
+          "todo": "待办",
+          "doing": "进行中",
+          "blocked": "受阻",
+          "done": "已完成",
+          "cancelled": "已取消"
+        },
+        "priority": {
+          "none": "无优先级",
+          "low": "低",
+          "medium": "中",
+          "high": "高",
+          "urgent": "紧急"
+        }
+      }
+    },
+    "update": {
+      "label": "更新任务",
+      "description": "按 id 修改任务（或子任务：两者是同一种东西）。只有你传入的字段会改变；列表会替换原列表。状态为已完成或已取消会关闭任务并记录 `closedAt`；重新打开会清除它。与另一次编辑冲突的写入会被拒绝（409 或 412），绝不合并：请用 task_get 重新读取任务后重试。"
+    },
+    "assign": {
+      "label": "负责人",
+      "description": "设置当前任务的负责人。该列表会替换任务原有的列表。",
+      "params": {
+        "assignees": "负责人"
+      }
+    },
+    "setProjects": {
+      "label": "项目",
+      "description": "设置当前任务所属的项目。该列表会替换任务原有的列表。",
+      "params": {
+        "projects": "项目"
+      }
+    },
+    "setBlockedBy": {
+      "label": "受阻于",
+      "description": "设置必须先完成的任务。该列表会替换任务原有的列表。",
+      "params": {
+        "blockedBy": "受阻于"
+      }
+    }
+  },
+  "errors": {
+    "changed": "自本页面读取后任务已发生变化，因此未写入任何内容。请刷新后重试。",
+    "unversioned": "此任务加载时没有版本信息，因此无法安全修改。请先刷新页面。",
+    "notCreated": "未创建任务。",
+    "notSaved": "未保存更改。",
+    "offline": "未写入任何内容：你可能已离线。"
+  },
+  "picks": {
+    "agent": "智能体",
+    "notResolved": "未解析"
+  }
+}

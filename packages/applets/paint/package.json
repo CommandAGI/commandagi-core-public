@@ -1,0 +1,55 @@
+{
+  "name": "@commandagi/app-paint",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "CommandAGI's one bitmap 2D app: Paint, the brush-stroke editor (.paint.tsx: a layer stack whose strokes are real, undoable, non-destructive graph nodes over a raster base, as code), and its photo mode (.img.tsx and raster images: adjustment layers, photographic filters, masks; `./photo/*`, folded in from the old Photo app per docs/wave-g.md owner decision 4). Float32 buffers, pure TS engines shared by the editor and headless consumers.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./code-source": "./src/code-source.ts",
+    "./document": "./src/document.ts",
+    "./registry": "./src/registry.ts",
+    "./brush": "./src/brush.ts",
+    "./tools": "./src/tools.ts",
+    "./operations": "./src/operations.ts",
+    "./canvas": "./src/canvas.ts",
+    "./app": "./src/app.ts",
+    "./ui": "./src/ui/PaintApp.tsx",
+    "./surface": "./src/surface.ts",
+    "./plan": "./src/plan.ts",
+    "./operators": "./src/operators.ts",
+    "./ui/PaintEditor": "./src/ui/PaintEditor.tsx",
+    "./photo": "./src/photo/index.ts",
+    "./photo/types": "./src/photo/types.ts",
+    "./photo/surface": "./src/photo/surface.ts",
+    "./photo/adjust": "./src/photo/adjust.ts",
+    "./photo/filters": "./src/photo/filters.ts",
+    "./photo/operators": "./src/photo/operators.ts",
+    "./photo/document": "./src/photo/document.ts",
+    "./photo/plan": "./src/photo/plan.ts",
+    "./photo/tools": "./src/photo/tools.ts",
+    "./photo/ui": "./src/photo/ui/PhotoEditor.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "bench": "node --import tsx bench/photo-tiles.ts",
+    "test": "node --import tsx --test $(find . -path ./node_modules -prune -o -path ./eval -prune -o -name \"*.test.ts\" -print)"
+  },
+  "dependencies": {
+    "@commandagi/2d-core": "workspace:*",
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/document": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "fflate": "^0.8.2",
+    "lucide-react": "^0.468.0",
+    "nanoid": "^5.1.11",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "typescript": "^5.7.2"
+  }
+}

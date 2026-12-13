@@ -1,0 +1,24 @@
+/** Addresses and refs (docs/addresses.md): types for addresses.js. */
+export declare const SCHEMES: string[];
+export declare const isAddress: (ref: unknown) => boolean;
+export declare function parseAddress(a: string): { scheme: string; drive: string; path: string };
+export declare function address(drive: string, path?: string): string;
+export declare const driveOf: (a: string) => string;
+export declare const pathOf: (a: string) => string;
+export declare function folderOf(a: string): string;
+export declare function resolveRef(from: string, ref: string): string;
+export declare function refFrom(from: string, to: string): string;
+export declare function within(a: string, root: string): boolean;
+export declare const nameOf: (a: string) => string;
+export declare const validSegment: (s: string) => boolean;
+export declare function fileHref(a: string, opts?: { question?: string }): string;
+export declare const SHIPPED_ACCOUNT: string;
+export declare const SHIPPED_DRIVE: string;
+export declare const GLOBAL: string;
+export declare const EXAMPLES: string;
+export declare const SHIPPED_FOLDERS: readonly string[];
+export declare function shippedPath(a: unknown): string | null;
+export declare const isShipped: (a: unknown) => boolean;
+export declare const globalAddress: (path?: string) => string;
+export declare function freeName(name: string, taken: Set<string>): string;
+export declare function globalPathOf(a: unknown): string | null;

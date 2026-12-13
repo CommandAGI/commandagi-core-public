@@ -1,0 +1,379 @@
+{
+  "editor": {
+    "loading": "{name} を読み込んでいます",
+    "graphTitle": "フォト",
+    "exported": "{format} で書き出しました",
+    "groups": {
+      "tools": "ツール",
+      "edit": "編集",
+      "develop": "現像",
+      "layer": "レイヤー",
+      "view": "表示",
+      "file": "ファイル",
+      "navigate": "移動"
+    },
+    "hint": {
+      "crop": "写真を切り抜き、傾きを補正します",
+      "hand": "表示を移動します",
+      "zoom": "拡大と縮小をします"
+    },
+    "cmd": {
+      "undo": "元に戻す",
+      "redo": "やり直す",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "fit": "画面に合わせる",
+      "actual": "100%"
+    },
+    "error": {
+      "fetch": "ファイルを読み込めません (HTTP {status})",
+      "open": "{fileName} を開けません: {message}",
+      "save": "保存できません: {message}",
+      "export": "書き出しに失敗しました: {message}",
+      "importNeedsHost": "このホストは、写真のコードを写真の横に書き込めません。",
+      "saveAsFailed": "{name} を作成できません。",
+      "missingPixels": "コードが指定している画像ファイル {file} を読み込めません。",
+      "notCode": "{name} は、コードの写真 (.img.tsx) でも画像でもありません。"
+    }
+  },
+  "layers": {
+    "blend": {
+      "normal": "通常",
+      "multiply": "乗算",
+      "screen": "スクリーン",
+      "overlay": "オーバーレイ",
+      "darken": "比較（暗）",
+      "lighten": "比較（明）",
+      "color-dodge": "覆い焼きカラー",
+      "color-burn": "焼き込みカラー",
+      "hard-light": "ハードライト",
+      "soft-light": "ソフトライト",
+      "difference": "差の絶対値",
+      "exclusion": "除外",
+      "hue": "色相",
+      "saturation": "彩度",
+      "color": "カラー",
+      "luminosity": "輝度"
+    }
+  },
+  "studio": {
+    "adjust": {
+      "exposure": "露出",
+      "levels": "レベル補正",
+      "curves": "トーンカーブ",
+      "hsl": "色相/彩度",
+      "vibrance": "自然な彩度",
+      "colorBalance": "カラーバランス",
+      "blackWhite": "白黒",
+      "invert": "階調の反転",
+      "threshold": "しきい値",
+      "posterize": "階調化",
+      "develop": "現像"
+    },
+    "filter": {
+      "gaussianBlur": "ガウスぼかし",
+      "unsharpMask": "アンシャープマスク",
+      "sharpen": "シャープ",
+      "noise": "ノイズ"
+    },
+    "properties": "プロパティ",
+    "layers": "レイヤー",
+    "addFilter": "フィルターを追加",
+    "document": "ドキュメント",
+    "canvasSize": "キャンバス",
+    "pixelLayer": "ピクセル",
+    "solidColor": "べた塗り",
+    "gradient": "グラデーション",
+    "group": "グループ",
+    "strokes": "{count, plural, one {# ストローク} other {# ストローク}}",
+    "layerCount": "{count, plural, one {# レイヤー} other {# レイヤー}}",
+    "layerN": "レイヤー {n}",
+    "colorFillN": "カラーの塗り {n}",
+    "newLayer": "新規レイヤー",
+    "newFillLayer": "新規の塗りレイヤー",
+    "newAdjustmentLayer": "新規の調整レイヤー",
+    "deleteLayer": "レイヤーを削除",
+    "addMask": "グラデーションマスクを追加",
+    "removeMask": "マスクを削除",
+    "mask": "マスク",
+    "maskStart": "開始",
+    "maskEnd": "終了",
+    "invertMask": "反転",
+    "shape": "形状",
+    "linear": "直線",
+    "radial": "円形",
+    "color": "カラー",
+    "position": "位置",
+    "clipToBelow": "下のレイヤーでクリッピング",
+    "kindPixels": "ピクセルレイヤー",
+    "kindAdjustments": "調整レイヤー",
+    "kindFills": "塗りレイヤー",
+    "removeFilter": "{name} を削除",
+    "radius": "半径",
+    "amount": "量",
+    "threshold": "しきい値",
+    "channel": "チャンネル",
+    "rgb": "RGB",
+    "red": "赤",
+    "green": "緑",
+    "blue": "青",
+    "yellow": "黄",
+    "cyan": "シアン",
+    "magenta": "マゼンタ",
+    "offset": "オフセット",
+    "gamma": "ガンマ",
+    "hue": "色相",
+    "saturation": "彩度",
+    "lightness": "明度",
+    "vibrance": "自然な彩度",
+    "tone": "階調",
+    "shadows": "シャドウ",
+    "midtones": "中間調",
+    "highlights": "ハイライト",
+    "cyanRed": "シアン–レッド",
+    "magentaGreen": "マゼンタ–グリーン",
+    "yellowBlue": "イエロー–ブルー",
+    "preserveLuminosity": "輝度を保持",
+    "thresholdLevel": "レベル",
+    "levels": "レベル補正",
+    "curve": "トーンカーブ",
+    "curvePoint": "ポイント {n}: 入力 {input}、出力 {output}",
+    "inputLevels": "入力レベル",
+    "outputLevels": "出力レベル",
+    "inputBlack": "入力のシャドウ",
+    "inputWhite": "入力のハイライト",
+    "outputBlack": "出力のシャドウ",
+    "outputWhite": "出力のハイライト",
+    "exposure": "露出",
+    "contrast": "コントラスト",
+    "whites": "白レベル",
+    "blacks": "黒レベル",
+    "temperature": "色温度",
+    "tint": "色かぶり補正",
+    "dehaze": "かすみの除去",
+    "vignette": "周辺減光",
+    "grain": "粒状感",
+    "edit": "編集",
+    "histogram": "ヒストグラム",
+    "auto": "自動",
+    "bw": "白黒",
+    "blackAndWhite": "白黒",
+    "reset": "リセット",
+    "resetEdit": "編集をリセット",
+    "profile": "プロファイル",
+    "profileColor": "カラー",
+    "profileMono": "モノクローム",
+    "light": "ライト",
+    "effects": "効果",
+    "cropFrame": "切り抜き枠、{width} × {height} px",
+    "cropDone": "完了",
+    "cropCancel": "キャンセル",
+    "straighten": "傾き補正",
+    "beforeAfter": "補正前 / 補正後",
+    "before": "補正前",
+    "after": "補正後",
+    "filmstrip": "フィルムストリップ",
+    "rating": "評価",
+    "rateN": "{count, plural, =0 {星なし} one {星 #つ} other {星 #つ}}",
+    "reject": "不採用",
+    "cannotRate": "{name} には評価を付けられません。評価を保存できるのは PNG、JPEG、WebP の XMP だけです。",
+    "pick": "ピック済み",
+    "placeTitle": "このフォルダーの写真を配置",
+    "placeNone": "このフォルダーには配置できる写真がありません。画像をこのファイルの隣に置いてください。",
+    "placeName": "{name} を配置",
+    "keys": {
+      "click": "クリック",
+      "altClick": "Alt+クリック",
+      "drag": "ドラッグ"
+    },
+    "hints": {
+      "pan": "表示を移動",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "beforeAfter": "補正前と補正後",
+      "rate": "星",
+      "cropDrag": "ハンドルで切り抜き、内側で移動",
+      "cropDone": "切り抜く",
+      "cropCancel": "キャンセル"
+    },
+    "shapeLayer": "形状",
+    "texture": "テクスチャ",
+    "clarity": "明瞭度",
+    "rotateLeft": "左に回転",
+    "rotateRight": "右に回転",
+    "canvasSizeEdit": "変更…",
+    "newGradientFillLayer": "新しいグラデーション塗りつぶしレイヤー",
+    "gradientFillN": "グラデーション塗りつぶし {n}"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "調整",
+      "image": "画像",
+      "file": "ファイル",
+      "filters": "フィルター"
+    },
+    "canvasSize": {
+      "label": "キャンバスサイズ…",
+      "description": "キャンバスを新しいサイズにします。写真のピクセルは残り、アンカーの位置に配置されます。",
+      "params": {
+        "width": "幅",
+        "height": "高さ",
+        "anchor": "アンカー"
+      }
+    },
+    "addExposure": {
+      "label": "露出",
+      "description": "露出の調整レイヤーを追加します。リニアな光で、露出を段数で、またオフセットとガンマを指定します。",
+      "params": {
+        "ev": "露出",
+        "offset": "オフセット",
+        "gamma": "ガンマ"
+      }
+    },
+    "addLevels": {
+      "label": "レベル補正",
+      "description": "レベル補正の調整レイヤーを追加します。入力のシャドウとハイライト、中間調のガンマ、出力の範囲を指定します。",
+      "params": {
+        "channel": "チャンネル",
+        "inBlack": "入力のシャドウ",
+        "inWhite": "入力のハイライト",
+        "gamma": "ガンマ",
+        "outBlack": "出力のシャドウ",
+        "outWhite": "出力のハイライト"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "赤",
+          "g": "緑",
+          "b": "青"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "トーンカーブ",
+      "description": "トーンカーブの調整レイヤーを追加します。合成画像と各チャンネルのカーブを指定できます。カーブは、レイヤーを追加した後に描画されます。"
+    },
+    "addHsl": {
+      "label": "色相/彩度",
+      "description": "色相/彩度の調整レイヤーを追加します。色相を回し、彩度と明度を変更します。",
+      "params": {
+        "hue": "色相",
+        "saturation": "彩度",
+        "lightness": "明度"
+      }
+    },
+    "addVibrance": {
+      "label": "自然な彩度",
+      "description": "自然な彩度の調整レイヤーを追加します。くすんだ色を、鮮やかな色より強く持ち上げます。",
+      "params": {
+        "vibrance": "自然な彩度",
+        "saturation": "彩度"
+      }
+    },
+    "addColorBalance": {
+      "label": "カラーバランス",
+      "description": "カラーバランスの調整レイヤーを追加します。シャドウ、中間調、ハイライトを、シアン–レッド、マゼンタ–グリーン、イエロー–ブルーの方向にずらします。",
+      "params": {
+        "shadows": "シャドウ",
+        "midtones": "中間調",
+        "highlights": "ハイライト",
+        "preserveLuminosity": "輝度を保持"
+      }
+    },
+    "addBlackWhite": {
+      "label": "白黒",
+      "description": "白黒の調整レイヤーを追加します。各色相がグレーに加わる量を指定します。",
+      "params": {
+        "red": "赤",
+        "yellow": "黄",
+        "green": "緑",
+        "cyan": "シアン",
+        "blue": "青",
+        "magenta": "マゼンタ"
+      }
+    },
+    "addInvert": {
+      "label": "階調の反転",
+      "description": "階調の反転の調整レイヤーを追加します。すべてのチャンネルを反転します。"
+    },
+    "addThreshold": {
+      "label": "しきい値",
+      "description": "しきい値の調整レイヤーを追加します。レベルより暗い部分は黒、明るい部分は白になります。",
+      "params": {
+        "level": "レベル"
+      }
+    },
+    "addPosterize": {
+      "label": "階調化",
+      "description": "階調化の調整レイヤーを追加します。各チャンネルを少ない段階に分けます。",
+      "params": {
+        "levels": "レベル"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "ガウスぼかし",
+      "description": "ピクセルレイヤーにガウスぼかしのフィルターを追加します。レイヤーのピクセルは変わりません。",
+      "params": {
+        "layer": "レイヤー",
+        "radius": "半径"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "アンシャープマスク",
+      "description": "ピクセルレイヤーにアンシャープマスクのフィルターを追加します。ぼかしとの差を加えて戻します。",
+      "params": {
+        "layer": "レイヤー",
+        "radius": "半径",
+        "amount": "量",
+        "threshold": "しきい値"
+      }
+    },
+    "addSharpen": {
+      "label": "シャープ",
+      "description": "ピクセルレイヤーにシャープのフィルターを追加します。",
+      "params": {
+        "layer": "レイヤー",
+        "amount": "量"
+      }
+    },
+    "addNoise": {
+      "label": "ノイズを追加",
+      "description": "ピクセルレイヤーにノイズのフィルターを追加します。同じシードと位置では、同じ粒子になります。",
+      "params": {
+        "layer": "レイヤー",
+        "amount": "量",
+        "monochrome": "モノクローム",
+        "seed": "シード"
+      }
+    },
+    "export": {
+      "label": "書き出し…",
+      "description": "写真を1つにまとめ、PNG、JPEG、WebP のファイルとして保存します。ドキュメントは変わりません。",
+      "params": {
+        "format": "形式",
+        "quality": "品質"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "左上",
+      "top": "上",
+      "topRight": "右上",
+      "left": "左",
+      "center": "中央",
+      "right": "右",
+      "bottomLeft": "左下",
+      "bottom": "下",
+      "bottomRight": "右下"
+    }
+  }
+}

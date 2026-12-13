@@ -1,0 +1,50 @@
+{
+  "name": "@commandagi/app-draw",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The drawing app and its 2D op-graph — shapes, boolean ops, transforms, brush strokes and raster filters — that a drawing in code (.draw.tsx) declares.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./graph": "./src/graph/index.ts",
+    "./stage-graph": "./src/stage-graph.ts",
+    "./types": "./src/types.ts",
+    "./code-source": "./src/code-source.ts",
+    "./ui": "./src/ui/DrawApp.tsx",
+    "./app": "./src/app.ts",
+    "./tools": "./src/tools.ts",
+    "./operations": "./src/operations.ts",
+    "./operate": "./src/operate.ts",
+    "./sdk": "./src/sdk.ts",
+    "./graph/input-spec": "./src/graph/input-spec.ts",
+    "./scene": "./src/scene.ts",
+    "./ui/preview": "./src/ui/preview.ts",
+    "./renderable": "./src/renderable.ts",
+    "./ui/viewport": "./src/ui/viewport.ts",
+    "./ui/render": "./src/ui/render.ts",
+    "./schematic": "./src/schematic/index.ts",
+    "./ui/DrawEditor": "./src/ui/DrawEditor.tsx",
+    "./nest/ui": "./src/nest/NestEditor.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test $(find . -path ./node_modules -prune -o -path ./eval -prune -o -name \"*.test.ts\" -print)"
+  },
+  "dependencies": {
+    "@commandagi/2d-core": "workspace:*",
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/document": "workspace:*",
+    "@commandagi/fab": "workspace:*",
+    "@commandagi/polygon-core": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "@commandagi/units": "workspace:*",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@commandagi/gcs-core": "workspace:*",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.2",
+    "typescript": "^5.7.0"
+  }
+}

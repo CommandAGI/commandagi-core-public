@@ -1,0 +1,603 @@
+{
+  "editor": {
+    "loading": "{name} wird geladen",
+    "graphTitle": "Paint",
+    "exported": "{format} exportiert",
+    "lockedLayer": "Diese Ebene ist gesperrt. Heben Sie die Sperre unter Ebenen auf, um darauf zu malen.",
+    "notPixels": "Wählen Sie eine Pixelebene, um darauf zu malen.",
+    "toolOptions": "Werkzeugoptionen",
+    "error": {
+      "open": "{fileName} konnte nicht geöffnet werden: {message}",
+      "save": "Speichern nicht möglich: {message}",
+      "export": "Export fehlgeschlagen: {message}",
+      "referenceUnavailable": "Dieses Bild konnte nicht gelesen werden.",
+      "referenceFailed": "Das Bild konnte nicht platziert werden: {message}",
+      "missingPixels": "Die Bilddatei {file}, die im Code genannt wird, kann nicht gelesen werden.",
+      "notCode": "{name} ist kein Paint-Dokument im Code (.paint.tsx).",
+      "placeNeedsHost": "Dieser Host kann die Bilddatei des Bildes nicht neben dem Dokument schreiben."
+    },
+    "groups": {
+      "draw": "Zeichnen",
+      "color": "Farbe",
+      "navigate": "Navigieren",
+      "tools": "Werkzeuge",
+      "edit": "Bearbeiten",
+      "layer": "Ebene",
+      "view": "Ansicht",
+      "file": "Datei",
+      "select": "Auswahl"
+    },
+    "tools": {
+      "symmetry": "Symmetrie"
+    },
+    "hint": {
+      "brush": "Malt mit der Vordergrundfarbe",
+      "smudge": "Schiebt die Farbe entlang des Strichs",
+      "eraser": "Entfernt Farbe von der Ebene",
+      "eyedropper": "Nimmt eine Farbe aus dem Bild auf",
+      "hand": "Verschiebt die Ansicht",
+      "zoom": "Zoomt hinein und heraus"
+    },
+    "cmd": {
+      "smaller": "Kleinerer Pinsel",
+      "larger": "Größerer Pinsel",
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "fit": "Auf Bildschirm anpassen",
+      "actual": "100 %"
+    },
+    "panels": {
+      "color": "Farbe"
+    },
+    "keys": {
+      "click": "Klicken",
+      "altClick": "Alt+Klicken",
+      "drag": "Ziehen",
+      "spaceDrag": "Leertaste+Ziehen"
+    },
+    "hints": {
+      "paint": "zum Malen",
+      "erase": "zum Radieren",
+      "smudge": "zum Verwischen",
+      "size": "Pinselgröße",
+      "pan": "zum Verschieben",
+      "pickForeground": "zum Aufnehmen der Vordergrundfarbe",
+      "pickBackground": "nimmt die Hintergrundfarbe auf",
+      "zoomIn": "zum Vergrößern",
+      "zoomOut": "zum Verkleinern"
+    },
+    "library": {
+      "tab": "Bibliothek",
+      "unavailable": "Dieser Host hat keine Bibliothek.",
+      "notAPicture": "{name} ist kein Bild, das ein Gemälde platzieren kann."
+    }
+  },
+  "color": {
+    "wheel": "Farbton und Sättigung",
+    "value": "Helligkeit",
+    "hex": "Hex",
+    "rgb": "RGB",
+    "rgbValue": "R{r} G{g} B{b}",
+    "eyedropper": "Farbpipette",
+    "swatches": "Farbfelder",
+    "addSwatch": "Aktuelle Farbe speichern",
+    "useSwatch": "{hex} verwenden",
+    "recent": "Zuletzt verwendet"
+  },
+  "selectTools": {
+    "nothingToMove": "Wählen Sie eine Ebene zum Verschieben aus.",
+    "locked": "Diese Ebene ist gesperrt. Heben Sie die Sperre unter Ebenen auf, um sie zu ändern.",
+    "shapeName": "{shape} {n}",
+    "shapes": {
+      "rect": "Rechteck",
+      "ellipse": "Ellipse",
+      "polygon": "Polygon",
+      "line": "Linie"
+    },
+    "groups": {
+      "select": "Auswahl",
+      "modify": "Ändern",
+      "edit": "Bearbeiten"
+    },
+    "hint": {
+      "move": "Verschiebt die Ebene oder die ausgewählten Pixel",
+      "marquee": "Wählt ein Rechteck aus",
+      "ellipseMarquee": "Wählt eine Ellipse aus",
+      "lasso": "Wählt einen Freihandbereich aus",
+      "polygonLasso": "Wählt einen Bereich mit geraden Kanten aus",
+      "wand": "Wählt Pixel mit ähnlicher Farbe aus",
+      "crop": "Schneidet die Leinwand auf ein Rechteck zu",
+      "gradient": "Malt einen Farbverlauf",
+      "bucket": "Füllt Pixel mit ähnlicher Farbe",
+      "rect": "Zeichnet eine Rechteckebene",
+      "ellipse": "Zeichnet eine Ellipsenebene",
+      "polygon": "Zeichnet eine Polygonebene",
+      "line": "Zeichnet eine Linienebene"
+    },
+    "cmd": {
+      "all": "Alles auswählen",
+      "none": "Auswahl aufheben",
+      "inverse": "Auswahl umkehren",
+      "feather": "Weichzeichnen",
+      "expand": "Erweitern",
+      "contract": "Verkleinern",
+      "nudgeLeft": "Nach links verschieben",
+      "nudgeRight": "Nach rechts verschieben",
+      "nudgeUp": "Nach oben verschieben",
+      "nudgeDown": "Nach unten verschieben",
+      "clear": "Ausgewählte Pixel löschen",
+      "freeTransform": "Frei transformieren",
+      "transformCommit": "Transformation übernehmen",
+      "transformCancel": "Transformation verwerfen"
+    },
+    "cropDone": "Fertig",
+    "cropCancel": "Abbrechen",
+    "closeLasso": "Lasso schließen",
+    "cancel": "Abbrechen",
+    "options": {
+      "gradient": "Farbverlauf",
+      "addStop": "Klicken, um einen Farbstopp hinzuzufügen",
+      "fgToBg": "Vordergrund zu Hintergrund",
+      "width": "B",
+      "height": "H",
+      "modify": "Ändern um"
+    },
+    "keys": {
+      "click": "Klicken",
+      "drag": "Ziehen",
+      "shift": "Umschalt",
+      "alt": "Alt",
+      "doubleClick": "Doppelklicken",
+      "enter": "Eingabe",
+      "arrows": "Pfeiltasten"
+    },
+    "hints": {
+      "marquee": "zum Auswählen eines Rechtecks",
+      "ellipseMarquee": "zum Auswählen einer Ellipse",
+      "lasso": "zum Zeichnen der Auswahl",
+      "polygonLasso": "zum Hinzufügen einer Ecke",
+      "wand": "zum Auswählen einer Farbe",
+      "add": "fügt hinzu",
+      "subtract": "zieht ab",
+      "close": "schließt",
+      "move": "zum Verschieben der Ebene",
+      "moveSelection": "zum Verschieben der ausgewählten Pixel",
+      "crop": "die Ränder des Rahmens",
+      "cropDone": "schneidet zu",
+      "bucket": "zum Füllen",
+      "gradient": "vom Start- bis zur Endfarbe",
+      "shape": "zum Zeichnen der Form",
+      "square": "hält sie quadratisch",
+      "nudge": "um 1 px zu verschieben (Umschalt: 10)",
+      "transform": "Zieh einen Griff zum Skalieren, den oberen zum Drehen, innen zum Verschieben; Enter übernimmt"
+    },
+    "modifyNone": "Wählen Sie zuerst einen Bereich aus.",
+    "modifyInverted": "Eine umgekehrte Auswahl hat keine Kante zum Ändern; wählen Sie sie neu aus.",
+    "clearNeedsPixels": "Nur eine Pixelebene hat Pixel zum Löschen",
+    "transformNeedsPixels": "Nur eine Pixelebene lässt sich transformieren",
+    "transformFrame": "Rahmen für freie Transformation"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "Korrekturen",
+      "image": "Bild",
+      "file": "Datei",
+      "filters": "Filter"
+    },
+    "canvasSize": {
+      "label": "Leinwandgröße…",
+      "description": "Macht die Leinwand zu einer neuen Größe; das Bild behält seine Pixel und sitzt am Anker.",
+      "params": {
+        "width": "Breite",
+        "height": "Höhe",
+        "anchor": "Anker"
+      }
+    },
+    "addExposure": {
+      "label": "Belichtung",
+      "description": "Fügt eine Belichtungskorrektur-Ebene hinzu: Belichtung in Blendenstufen, ein Versatz und ein Gamma, im linearen Licht.",
+      "params": {
+        "ev": "Belichtung",
+        "offset": "Versatz",
+        "gamma": "Gamma"
+      }
+    },
+    "addLevels": {
+      "label": "Tonwertkorrektur",
+      "description": "Fügt eine Tonwertkorrektur-Ebene hinzu: Schwarz- und Weißpunkt für die Eingabe, ein Mitteltongamma und der Ausgabebereich.",
+      "params": {
+        "channel": "Kanal",
+        "inBlack": "Eingabe Schwarz",
+        "inWhite": "Eingabe Weiß",
+        "gamma": "Gamma",
+        "outBlack": "Ausgabe Schwarz",
+        "outWhite": "Ausgabe Weiß"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "Rot",
+          "g": "Grün",
+          "b": "Blau"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "Gradationskurven",
+      "description": "Fügt eine Gradationskurven-Ebene hinzu: Tonkurven für das Gesamtbild und jeden Kanal. Ihre Kurve wird nach dem Hinzufügen auf der Ebene gezeichnet."
+    },
+    "addHsl": {
+      "label": "Farbton/Sättigung",
+      "description": "Fügt eine Farbton/Sättigung-Ebene hinzu: Farbtöne drehen und Sättigung sowie Helligkeit ändern.",
+      "params": {
+        "hue": "Farbton",
+        "saturation": "Sättigung",
+        "lightness": "Helligkeit"
+      }
+    },
+    "addVibrance": {
+      "label": "Dynamik",
+      "description": "Fügt eine Dynamik-Ebene hinzu: Dynamik hebt die gedeckten Farben stärker an als die gesättigten.",
+      "params": {
+        "vibrance": "Dynamik",
+        "saturation": "Sättigung"
+      }
+    },
+    "addColorBalance": {
+      "label": "Farbbalance",
+      "description": "Fügt eine Farbbalance-Ebene hinzu: Verschiebungen von Cyan–Rot, Magenta–Grün und Gelb–Blau in den Tiefen, Mitteltönen und Lichtern.",
+      "params": {
+        "shadows": "Tiefen",
+        "midtones": "Mitteltöne",
+        "highlights": "Lichter",
+        "preserveLuminosity": "Luminanz erhalten"
+      }
+    },
+    "addBlackWhite": {
+      "label": "Schwarz-Weiß",
+      "description": "Fügt eine Schwarz-Weiß-Ebene hinzu: wie viel jeder Farbton zum Grau beiträgt.",
+      "params": {
+        "red": "Rottöne",
+        "yellow": "Gelbtöne",
+        "green": "Grüntöne",
+        "cyan": "Cyantöne",
+        "blue": "Blautöne",
+        "magenta": "Magentatöne"
+      }
+    },
+    "addInvert": {
+      "label": "Invertieren",
+      "description": "Fügt eine Invertieren-Ebene hinzu: jeder Kanal wird invertiert."
+    },
+    "addThreshold": {
+      "label": "Schwellenwert",
+      "description": "Fügt eine Schwellenwert-Ebene hinzu: unter dem Wert Schwarz, darüber Weiß.",
+      "params": {
+        "level": "Wert"
+      }
+    },
+    "addPosterize": {
+      "label": "Posterisieren",
+      "description": "Fügt eine Posterisieren-Ebene hinzu: jeder Kanal in wenigen Stufen.",
+      "params": {
+        "levels": "Stufen"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "Gaußscher Weichzeichner",
+      "description": "Fügt einem gemalten Layer einen Gaußschen Weichzeichner hinzu: Was darunter gemalt ist, wird weichgezeichnet; die Striche bleiben unverändert.",
+      "params": {
+        "layer": "Ebene",
+        "radius": "Radius"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "Unscharf maskieren",
+      "description": "Fügt einem gemalten Layer einen Filter „Unscharf maskieren“ hinzu: die Differenz zu einer Unschärfe wird auf das darunter Gemalte addiert.",
+      "params": {
+        "layer": "Ebene",
+        "radius": "Radius",
+        "amount": "Stärke",
+        "threshold": "Schwellenwert"
+      }
+    },
+    "addSharpen": {
+      "label": "Schärfen",
+      "description": "Fügt einem gemalten Layer einen Schärfen-Filter hinzu: Er schärft, was darunter gemalt ist.",
+      "params": {
+        "layer": "Ebene",
+        "amount": "Stärke"
+      }
+    },
+    "addNoise": {
+      "label": "Rauschen hinzufügen",
+      "description": "Fügt einem gemalten Layer einen Rauschfilter hinzu: Körnung auf dem darunter Gemalten.",
+      "params": {
+        "layer": "Ebene",
+        "amount": "Stärke",
+        "monochrome": "Monochrom",
+        "seed": "Startwert"
+      }
+    },
+    "export": {
+      "label": "Exportieren…",
+      "description": "Reduziert das Gemälde auf eine Ebene und speichert es als PNG-, JPEG- oder WebP-Datei; das Dokument bleibt unverändert.",
+      "params": {
+        "format": "Format",
+        "quality": "Qualität"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "tools": {
+    "brush": {
+      "label": "Pinsel",
+      "options": {
+        "preset": "Pinsel",
+        "size": "Größe",
+        "hardness": "Härte",
+        "opacity": "Deckkraft",
+        "flow": "Fluss",
+        "symmetry": "Symmetrie"
+      },
+      "values": {
+        "preset": {
+          "round": "Rund",
+          "soft": "Weich",
+          "flat": "Flach",
+          "dryInk": "Trockene Tinte",
+          "texture": "Textur"
+        }
+      }
+    },
+    "smudge": {
+      "label": "Verwischen",
+      "options": {
+        "size": "Größe",
+        "strength": "Stärke",
+        "symmetry": "Symmetrie"
+      }
+    },
+    "eraser": {
+      "label": "Radierer",
+      "options": {
+        "size": "Größe",
+        "hardness": "Härte",
+        "opacity": "Deckkraft",
+        "flow": "Fluss",
+        "symmetry": "Symmetrie"
+      }
+    },
+    "marquee": {
+      "label": "Rechteckauswahl",
+      "options": {
+        "mode": "Auswahlmodus",
+        "feather": "Weiche Kante"
+      },
+      "values": {
+        "mode": {
+          "new": "Neue Auswahl",
+          "add": "Zur Auswahl hinzufügen",
+          "subtract": "Von Auswahl abziehen",
+          "intersect": "Mit Auswahl schneiden"
+        }
+      }
+    },
+    "ellipse-marquee": {
+      "label": "Ellipsenauswahl",
+      "options": {
+        "mode": "Auswahlmodus",
+        "feather": "Weiche Kante"
+      },
+      "values": {
+        "mode": {
+          "new": "Neue Auswahl",
+          "add": "Zur Auswahl hinzufügen",
+          "subtract": "Von Auswahl abziehen",
+          "intersect": "Mit Auswahl schneiden"
+        }
+      }
+    },
+    "lasso": {
+      "label": "Lasso",
+      "options": {
+        "mode": "Auswahlmodus",
+        "feather": "Weiche Kante"
+      },
+      "values": {
+        "mode": {
+          "new": "Neue Auswahl",
+          "add": "Zur Auswahl hinzufügen",
+          "subtract": "Von Auswahl abziehen",
+          "intersect": "Mit Auswahl schneiden"
+        }
+      }
+    },
+    "polygon-lasso": {
+      "label": "Polygonlasso",
+      "options": {
+        "mode": "Auswahlmodus",
+        "feather": "Weiche Kante"
+      },
+      "values": {
+        "mode": {
+          "new": "Neue Auswahl",
+          "add": "Zur Auswahl hinzufügen",
+          "subtract": "Von Auswahl abziehen",
+          "intersect": "Mit Auswahl schneiden"
+        }
+      }
+    },
+    "wand": {
+      "label": "Zauberstab",
+      "options": {
+        "mode": "Auswahlmodus",
+        "tolerance": "Toleranz",
+        "contiguous": "Zusammenhängend"
+      },
+      "values": {
+        "mode": {
+          "new": "Neue Auswahl",
+          "add": "Zur Auswahl hinzufügen",
+          "subtract": "Von Auswahl abziehen",
+          "intersect": "Mit Auswahl schneiden"
+        }
+      }
+    },
+    "bucket": {
+      "label": "Füllwerkzeug",
+      "options": {
+        "tolerance": "Toleranz",
+        "contiguous": "Zusammenhängend",
+        "opacity": "Deckkraft"
+      }
+    },
+    "gradient": {
+      "label": "Farbverlauf",
+      "options": {
+        "shape": "Farbverlaufsart",
+        "opacity": "Deckkraft"
+      },
+      "values": {
+        "shape": {
+          "linear": "Linear",
+          "radial": "Radial"
+        }
+      }
+    },
+    "rect": {
+      "label": "Rechteck",
+      "options": {
+        "fill": "Füllung",
+        "stroke": "Kontur",
+        "strokeWidth": "Konturstärke",
+        "strokeStyle": "Konturstil",
+        "fillStyle": "Füllungsstil"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Durchgezogen",
+          "dashed": "Gestrichelt",
+          "dotted": "Gepunktet"
+        },
+        "fillStyle": {
+          "color": "Farbe",
+          "none": "Keine"
+        }
+      }
+    },
+    "ellipse": {
+      "label": "Ellipse",
+      "options": {
+        "fill": "Füllung",
+        "stroke": "Kontur",
+        "strokeWidth": "Konturstärke",
+        "strokeStyle": "Konturstil",
+        "fillStyle": "Füllungsstil"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Durchgezogen",
+          "dashed": "Gestrichelt",
+          "dotted": "Gepunktet"
+        },
+        "fillStyle": {
+          "color": "Farbe",
+          "none": "Keine"
+        }
+      }
+    },
+    "polygon": {
+      "label": "Polygon",
+      "options": {
+        "fill": "Füllung",
+        "stroke": "Kontur",
+        "strokeWidth": "Konturstärke",
+        "sides": "Seiten",
+        "strokeStyle": "Konturstil",
+        "fillStyle": "Füllungsstil"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Durchgezogen",
+          "dashed": "Gestrichelt",
+          "dotted": "Gepunktet"
+        },
+        "fillStyle": {
+          "color": "Farbe",
+          "none": "Keine"
+        }
+      }
+    },
+    "line": {
+      "label": "Linie",
+      "options": {
+        "color": "Farbe",
+        "weight": "Stärke",
+        "strokeStyle": "Konturstil"
+      },
+      "values": {
+        "strokeStyle": {
+          "solid": "Durchgezogen",
+          "dashed": "Gestrichelt",
+          "dotted": "Gepunktet"
+        }
+      }
+    },
+    "move": {
+      "label": "Verschieben",
+      "options": {
+        "autoSelect": "Automatisch auswählen"
+      }
+    },
+    "crop": {
+      "label": "Freistellen",
+      "options": {
+        "aspect": "Seitenverhältnis"
+      },
+      "values": {
+        "aspect": {
+          "original": "Original",
+          "free": "Frei",
+          "1:1": "1:1",
+          "4:5": "4:5",
+          "3:2": "3:2",
+          "16:9": "16:9"
+        }
+      }
+    },
+    "eyedropper": {
+      "label": "Farbpipette"
+    },
+    "hand": {
+      "label": "Hand"
+    },
+    "zoom": {
+      "label": "Zoom"
+    },
+    "type": {
+      "label": "Text"
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "Oben links",
+      "top": "Oben",
+      "topRight": "Oben rechts",
+      "left": "Links",
+      "center": "Mitte",
+      "right": "Rechts",
+      "bottomLeft": "Unten links",
+      "bottom": "Unten",
+      "bottomRight": "Unten rechts"
+    }
+  }
+}

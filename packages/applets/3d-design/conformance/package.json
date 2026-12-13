@@ -1,0 +1,16 @@
+{
+  "name": "commandagi-geometry-conformance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "The geometry conformance suite: kernel-neutral fixtures and invariants run against every kernel behind the Geometry boundary (docs/geometry-conformance.md). Outside the pnpm workspace: its kernels are large WebAssembly dependencies with their own lockfile.",
+  "scripts": {
+    "gate": "tsx src/run.ts --gate --engines occt,smlib --runs 3 --parallel 6",
+    "full": "tsx src/run.ts --runs 100 --sweeps full --parallel 8"
+  },
+  "dependencies": {
+    "@classcad/smlibwasm": "0.3.0",
+    "tsx": "^4.22.4"
+  }
+}

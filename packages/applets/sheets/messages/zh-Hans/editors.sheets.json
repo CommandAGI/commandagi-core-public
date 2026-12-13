@@ -1,0 +1,269 @@
+{
+  "editor": {
+    "loading": "正在打开…",
+    "loadFailed": "无法加载文件（{status}）。",
+    "download": "下载",
+    "close": "关闭",
+    "readOnlyDataset": "只读数据集：可以查询；保存为工作簿后可添加可编辑的工作表。",
+    "undo": "撤销（⌘Z）",
+    "redo": "重做（⌘⇧Z）",
+    "tablesRail": "表",
+    "menuSave": "保存（.sheet.tsx）",
+    "csvNeedsResult": "请先打开 {sheet} 并运行其查询：数据工作表的 CSV 包含当前显示的结果。",
+    "clearFilter": "清除筛选"
+  },
+  "tabs": {
+    "rename": "重命名工作表",
+    "moveLeft": "向左移动",
+    "moveRight": "向右移动",
+    "delete": "删除工作表",
+    "actionsFor": "{name} 的操作",
+    "add": "添加工作表",
+    "addDataSource": "添加数据源",
+    "addDataSourceTitle": "添加数据源（平台数据源或 HTTP 网址）",
+    "emptySubmenu": "这里还没有内容。"
+  },
+  "panels": {
+    "column": "{column} 列",
+    "noTables": "没有表。",
+    "toggleColumns": "展开或收起列",
+    "viewBadge": "视图",
+    "cell": "单元格",
+    "content": "内容",
+    "emptyCell": "空",
+    "numberFormatLabel": "数字格式",
+    "style": "样式",
+    "wrap": "自动换行",
+    "alignLabel": "对齐",
+    "clearCell": "清除单元格",
+    "pivot": "数据透视",
+    "chart": "图表",
+    "align": {
+      "left": "左对齐",
+      "center": "居中",
+      "right": "右对齐"
+    },
+    "numberFormat": {
+      "general": "常规",
+      "number": "数字",
+      "int": "整数",
+      "currency": "货币",
+      "percent": "百分比",
+      "date": "日期"
+    },
+    "deleteChart": "删除图表",
+    "deletePivot": "删除数据透视表",
+    "filter": "筛选 · {range}",
+    "removeCriterion": "移除 {column} 列的条件",
+    "clearFilter": "清除筛选",
+    "filterTest": {
+      "equals": "等于",
+      "notEquals": "不等于",
+      "contains": "包含",
+      "greater": "大于",
+      "less": "小于",
+      "blank": "为空",
+      "notBlank": "不为空"
+    },
+    "bold": "加粗",
+    "italic": "斜体"
+  },
+  "chartAria": {
+    "bar": "柱状图",
+    "line": "折线图",
+    "area": "面积图",
+    "scatter": "散点图",
+    "pie": "饼图"
+  },
+  "grid": {
+    "formulaError": "公式错误",
+    "formulaPlaceholder": "输入值或 =公式",
+    "filtered": "此列已筛选",
+    "openChart": "{name}：双击可在图表视图中打开"
+  },
+  "selectionPalette": {
+    "copy": "复制",
+    "bold": "加粗",
+    "italic": "斜体",
+    "formatHint": "数字格式",
+    "alignHint": "对齐",
+    "mixed": "混合",
+    "autofitColumn": "自动调整列宽",
+    "deleteRange": "清除内容"
+  },
+  "data": {
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "运行",
+    "liveSurface": "实时数据源 · <name>{engine}</name> — 只读投影。",
+    "refresh": "刷新",
+    "rowCount": "{count, plural, other {{formatted} 行}}",
+    "elapsed": "{ms} 毫秒",
+    "capped": "已截断",
+    "runToSee": "运行查询以查看结果。",
+    "noResults": "还没有结果。"
+  },
+  "pivotView": {
+    "dataSheet": "数据透视表读取网格工作表的单元格。要对数据工作表分组，请在其查询中使用 GROUP BY。",
+    "none": "{sheet} 没有数据透视表。",
+    "insert": "数据透视表",
+    "pivots": "此工作表的数据透视表",
+    "problem": "无法显示此数据透视表：{message}"
+  },
+  "chartView": {
+    "needNumeric": "图表的范围在表头下没有行。",
+    "dataSheet": "图表读取网格工作表的单元格。数据工作表没有图表。",
+    "none": "{sheet} 没有图表。",
+    "insert": "插入图表",
+    "charts": "此工作表的图表",
+    "problem": "无法绘制此图表：{message}"
+  },
+  "source": {
+    "title": "添加数据源",
+    "tabSurface": "平台数据源",
+    "tabRemote": "HTTP 网址",
+    "endpointUrl": "接口网址",
+    "urlPlaceholder": "https://example.com/data.parquet",
+    "urlHint": "返回 CSV、JSON、NDJSON 或 Parquet。由服务器端获取（无跨域限制）并载入浏览器内引擎 — 可完全使用 SQL 查询。",
+    "addSource": "添加数据源",
+    "surface": {
+      "threads": {
+        "label": "会话",
+        "hint": "你的智能体运行与世界"
+      },
+      "drive": {
+        "label": "云端硬盘文件",
+        "hint": "你的云端硬盘中的一切"
+      },
+      "snapshots": {
+        "label": "快照",
+        "hint": "已捕获的机器状态"
+      },
+      "devices": {
+        "label": "设备",
+        "hint": "摄像头、机械臂与主机"
+      },
+      "notifications": {
+        "label": "通知",
+        "hint": "你的收件流"
+      },
+      "credits": {
+        "label": "额度历史",
+        "hint": "账目记录"
+      },
+      "marketplace": {
+        "label": "我的商品",
+        "hint": "你在市场中的报价"
+      }
+    },
+    "close": "关闭"
+  },
+  "summary": {
+    "readFailed": "无法读取工作簿",
+    "loading": "正在加载工作簿…",
+    "extent": "{rows}×{cols}",
+    "cells": "{count, plural, other {{formatted} 个单元格}}",
+    "formulas": "{count, plural, other {{formatted} 个公式}}",
+    "dataSheet": "数据 · {kind}"
+  },
+  "operations": {
+    "sortRange": {
+      "label": "排序",
+      "description": "按区域中的一列对其行排序。各行整体移动；移动行中的公式仍指向其自身所在行。空白单元格排在最后。",
+      "params": {
+        "sheet": "工作表",
+        "range": "区域",
+        "by": "排序依据列",
+        "descending": "从大到小",
+        "header": "首行为标题"
+      }
+    },
+    "pivotTable": {
+      "label": "数据透视表",
+      "description": "为一个范围创建数据透视表：工作表代码中的一个 <pivot> 元素，按一个字段对行分组（可选第二个字段作为列），并汇总第三个字段。数据透视表视图在单元格每次变化时重新计算；文件中不写入任何计算结果。",
+      "params": {
+        "sheet": "工作表",
+        "range": "源区域",
+        "rows": "行",
+        "columns": "列",
+        "value": "值",
+        "aggregate": "汇总方式",
+        "name": "名称"
+      }
+    },
+    "export": {
+      "label": "导出",
+      "description": "导出工作簿：Excel 工作簿（.xlsx：每个网格工作表，公式作为 Excel 公式及其结果，数字格式和基本样式；筛选保留其范围和隐藏的行；数据透视表写为值工作表；不含图表），或一个工作表的值（CSV）。在服务器上以 base64 返回文件以及该格式未保留的内容；如果返回错误，则没有文件。",
+      "params": {
+        "format": "格式",
+        "sheet": "工作表"
+      },
+      "values": {
+        "format": {
+          "xlsx": "Excel (.xlsx)",
+          "csv": "CSV"
+        }
+      }
+    },
+    "insertChart": {
+      "label": "插入图表",
+      "description": "为工作表的一个范围插入图表：工作表代码中的一个 <chart> 元素。范围的第一行是字段名；一个字段作为各点的标签，每个系列字段都会绘制。图表视图显示并编辑它；文件中不写入任何计算结果。",
+      "params": {
+        "sheet": "工作表",
+        "range": "范围",
+        "kind": "类型",
+        "category": "类别（标签）",
+        "series": "系列（值）",
+        "title": "标题",
+        "at": "所在单元格",
+        "name": "名称"
+      }
+    },
+    "filter": {
+      "label": "筛选",
+      "description": "按一列的条件筛选工作表：工作表代码中的一个 <filter> 元素，每列一个 <criterion>。范围内表头以下不满足条件的行会被隐藏；不会删除任何内容。该列原有的条件会被替换。",
+      "params": {
+        "sheet": "工作表",
+        "range": "范围",
+        "column": "列",
+        "test": "保留满足以下条件的行",
+        "value": "值"
+      }
+    }
+  },
+  "values": {
+    "AggFn": {
+      "sum": "求和",
+      "count": "计数",
+      "avg": "平均值",
+      "min": "最小值",
+      "max": "最大值",
+      "first": "第一个"
+    },
+    "ChartKind": {
+      "bar": "柱状图",
+      "line": "折线图",
+      "area": "面积图",
+      "scatter": "散点图",
+      "pie": "饼图"
+    },
+    "FilterTest": {
+      "equals": "等于",
+      "notEquals": "不等于",
+      "contains": "包含",
+      "greater": "大于",
+      "less": "小于",
+      "blank": "为空",
+      "notBlank": "不为空"
+    }
+  },
+  "exportLosses": {
+    "title": "此格式不保留",
+    "charts": "{count, plural, other {# 个图表不在文件中。}}",
+    "pivots": "{count, plural, other {# 个数据透视表写为值工作表。}}",
+    "filterCriteria": "{count, plural, other {# 个工作表的筛选保留其范围和隐藏的行，不保留条件。}}",
+    "dataSheets": "{count, plural, other {# 个数据工作表不在文件中。}}",
+    "csvOneSheet": "{count, plural, other {另外 # 个工作表不在文件中。}}",
+    "csvValues": "{count, plural, other {# 个单元格失去公式或格式：文件只保存值。}}",
+    "csvFilter": "文件包含每一行：不应用筛选。"
+  }
+}

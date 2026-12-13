@@ -1,0 +1,19 @@
+{
+  "take": "footage/take.mp4",
+  "model": "written for the fixture: the words and times are made up, in faster-whisper's shape",
+  "language": "en",
+  "words": [
+    { "w": "Okay,", "start": 0.2, "end": 0.5, "p": 0.9 },
+    { "w": "Every", "start": 1.1, "end": 1.35, "p": 0.99 },
+    { "w": "machine", "start": 1.35, "end": 1.7, "p": 0.99 },
+    { "w": "came", "start": 1.7, "end": 1.9, "p": 0.99 },
+    { "w": "with", "start": 1.9, "end": 2.02, "p": 0.99 },
+    { "w": "its", "start": 2.02, "end": 2.15, "p": 0.99 },
+    { "w": "own", "start": 2.15, "end": 2.32, "p": 0.99 },
+    { "w": "protocol.", "start": 2.32, "end": 2.8, "p": 0.98 },
+    { "w": "None", "start": 3.3, "end": 3.5, "p": 0.99 },
+    { "w": "of", "start": 3.5, "end": 3.58, "p": 0.99 },
+    { "w": "them", "start": 3.58, "end": 3.75, "p": 0.99 },
+    { "w": "talk.", "start": 3.75, "end": 4.2, "p": 0.97 }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "editor": {
+    "loading": "Wird geöffnet…",
+    "loadFailed": "Die Datei konnte nicht geladen werden ({status}).",
+    "download": "Herunterladen",
+    "close": "Schließen",
+    "readOnlyDataset": "Schreibgeschützter Datenbestand – fragen Sie ihn ab. Speichern Sie eine Arbeitsmappe, um bearbeitbare Tabellenblätter hinzuzufügen.",
+    "undo": "Rückgängig (⌘Z)",
+    "redo": "Wiederholen (⌘⇧Z)",
+    "tablesRail": "Tabellen",
+    "menuSave": "Speichern (.sheet.tsx)",
+    "csvNeedsResult": "Öffnen Sie {sheet} und führen Sie zuerst die Abfrage aus: Eine CSV-Datei eines Datentabellenblatts enthält das angezeigte Ergebnis.",
+    "clearFilter": "Filter löschen"
+  },
+  "tabs": {
+    "rename": "Tabellenblatt umbenennen",
+    "moveLeft": "Nach links verschieben",
+    "moveRight": "Nach rechts verschieben",
+    "delete": "Tabellenblatt löschen",
+    "actionsFor": "Aktionen für {name}",
+    "add": "Tabellenblatt hinzufügen",
+    "addDataSource": "Datenquelle hinzufügen",
+    "addDataSourceTitle": "Datenquelle hinzufügen (Oberfläche / HTTP-URL)",
+    "emptySubmenu": "Noch nichts vorhanden."
+  },
+  "panels": {
+    "column": "Spalte {column}",
+    "noTables": "Keine Tabellen.",
+    "toggleColumns": "Spalten ein-/ausblenden",
+    "viewBadge": "Ansicht",
+    "cell": "Zelle",
+    "content": "Inhalt",
+    "emptyCell": "Leer",
+    "numberFormatLabel": "Zahlenformat",
+    "style": "Stil",
+    "wrap": "Umbrechen",
+    "alignLabel": "Ausrichtung",
+    "clearCell": "Zelle leeren",
+    "pivot": "Pivot",
+    "chart": "Diagramm",
+    "align": {
+      "left": "Links",
+      "center": "Zentriert",
+      "right": "Rechts"
+    },
+    "numberFormat": {
+      "general": "Allgemein",
+      "number": "Zahl",
+      "int": "Ganzzahl",
+      "currency": "Währung",
+      "percent": "Prozent",
+      "date": "Datum"
+    },
+    "deleteChart": "Diagramm löschen",
+    "deletePivot": "Pivot-Tabelle löschen",
+    "filter": "Filter · {range}",
+    "removeCriterion": "Die Prüfung der Spalte {column} entfernen",
+    "clearFilter": "Filter löschen",
+    "filterTest": {
+      "equals": "ist",
+      "notEquals": "ist nicht",
+      "contains": "Enthält",
+      "greater": "ist größer als",
+      "less": "ist kleiner als",
+      "blank": "ist leer",
+      "notBlank": "ist nicht leer"
+    },
+    "bold": "Fett",
+    "italic": "Kursiv"
+  },
+  "chartAria": {
+    "bar": "Balkendiagramm",
+    "line": "Liniendiagramm",
+    "area": "Flächendiagramm",
+    "scatter": "Streudiagramm",
+    "pie": "Kreisdiagramm"
+  },
+  "grid": {
+    "formulaError": "Formelfehler",
+    "formulaPlaceholder": "Wert oder =FORMEL eingeben",
+    "filtered": "Diese Spalte ist gefiltert",
+    "openChart": "{name} — Doppelklick, um es in der Diagrammansicht zu öffnen"
+  },
+  "selectionPalette": {
+    "copy": "Kopieren",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "formatHint": "Zahlenformat",
+    "alignHint": "Ausrichtung",
+    "mixed": "Gemischt",
+    "autofitColumn": "Spaltenbreite automatisch anpassen",
+    "deleteRange": "Inhalt löschen"
+  },
+  "data": {
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Ausführen",
+    "liveSurface": "Live-Oberfläche · <name>{engine}</name> — schreibgeschützte Projektion.",
+    "refresh": "Aktualisieren",
+    "rowCount": "{count, plural, one {{formatted} Zeile} other {{formatted} Zeilen}}",
+    "elapsed": "{ms} ms",
+    "capped": "Begrenzt",
+    "runToSee": "Führen Sie eine Abfrage aus, um Ergebnisse zu sehen.",
+    "noResults": "Noch keine Ergebnisse."
+  },
+  "pivotView": {
+    "dataSheet": "Eine Pivot-Tabelle liest die Zellen eines Rastertabellenblatts. Um ein Datentabellenblatt zu gruppieren, verwenden Sie GROUP BY in dessen Abfrage.",
+    "none": "{sheet} hat keine Pivot-Tabelle.",
+    "insert": "Pivot-Tabelle",
+    "pivots": "Pivot-Tabellen dieses Tabellenblatts",
+    "problem": "Diese Pivot-Tabelle kann nicht angezeigt werden: {message}"
+  },
+  "chartView": {
+    "needNumeric": "Der Bereich des Diagramms hat keine Zeilen unter seiner Kopfzeile.",
+    "dataSheet": "Ein Diagramm liest die Zellen eines Rastertabellenblatts. Ein Datentabellenblatt hat keine.",
+    "none": "{sheet} hat kein Diagramm.",
+    "insert": "Diagramm einfügen",
+    "charts": "Diagramme dieses Tabellenblatts",
+    "problem": "Dieses Diagramm kann nicht gezeichnet werden: {message}"
+  },
+  "source": {
+    "title": "Datenquelle hinzufügen",
+    "tabSurface": "Oberfläche",
+    "tabRemote": "HTTP-URL",
+    "endpointUrl": "Endpunkt-URL",
+    "urlPlaceholder": "https://example.com/data.parquet",
+    "urlHint": "Liefert CSV, JSON, NDJSON oder Parquet. Wird serverseitig abgerufen (ohne CORS) und in die Engine im Browser geladen – voll per SQL abfragbar.",
+    "addSource": "Quelle hinzufügen",
+    "surface": {
+      "threads": {
+        "label": "Unterhaltungen",
+        "hint": "Ihre Agent-Läufe und Welten"
+      },
+      "drive": {
+        "label": "Dateien im Laufwerk",
+        "hint": "Alles in Ihrem Laufwerk"
+      },
+      "snapshots": {
+        "label": "Snapshots",
+        "hint": "Erfasste Maschinenzustände"
+      },
+      "devices": {
+        "label": "Geräte",
+        "hint": "Kameras, Roboterarme, Hosts"
+      },
+      "notifications": {
+        "label": "Benachrichtigungen",
+        "hint": "Ihr Posteingangs-Feed"
+      },
+      "credits": {
+        "label": "Credit-Verlauf",
+        "hint": "Buchungseinträge"
+      },
+      "marketplace": {
+        "label": "Meine Angebote",
+        "hint": "Ihre Marktplatz-Angebote"
+      }
+    },
+    "close": "Schließen"
+  },
+  "summary": {
+    "readFailed": "Arbeitsmappe konnte nicht gelesen werden",
+    "loading": "Arbeitsmappe wird geladen…",
+    "extent": "{rows}×{cols}",
+    "cells": "{count, plural, one {{formatted} Zelle} other {{formatted} Zellen}}",
+    "formulas": "{count, plural, one {{formatted} Formel} other {{formatted} Formeln}}",
+    "dataSheet": "Daten · {kind}"
+  },
+  "operations": {
+    "sortRange": {
+      "label": "Sortieren",
+      "description": "Sortiert die Zeilen eines Bereichs nach einer seiner Spalten. Die Zeilen bleiben zusammen; eine Formel in einer verschobenen Zeile zeigt weiter auf ihre eigene Zeile. Leere Zellen kommen ans Ende.",
+      "params": {
+        "sheet": "Tabellenblatt",
+        "range": "Zellbereich",
+        "by": "Sortieren nach Spalte",
+        "descending": "Größte zuerst",
+        "header": "Erste Zeile ist eine Kopfzeile"
+      }
+    },
+    "pivotTable": {
+      "label": "Pivot-Tabelle",
+      "description": "Erstellt eine Pivot-Tabelle eines Bereichs: ein <pivot>-Element im Code des Tabellenblatts, das die Zeilen nach einem Feld gruppiert (optional nach einem zweiten Feld als Spalten) und ein drittes Feld aggregiert. Die Pivot-Ansicht berechnet sie bei jeder Änderung der Zellen neu; in der Datei wird nichts berechnet gespeichert.",
+      "params": {
+        "sheet": "Tabellenblatt",
+        "range": "Quell-Zellbereich",
+        "rows": "Zeilen",
+        "columns": "Spalten",
+        "value": "Wert",
+        "aggregate": "Aggregat",
+        "name": "Name"
+      }
+    },
+    "export": {
+      "label": "Exportieren",
+      "description": "Exportiert die Arbeitsmappe: eine Excel-Arbeitsmappe (.xlsx: jedes Rastertabellenblatt, Formeln als Excel-Formeln mit ihren Ergebnissen, Zahlenformate und einfache Stile; ein Filter als sein Bereich und ausgeblendete Zeilen; eine Pivot-Tabelle als Tabellenblatt mit Werten; keine Diagramme) oder die Werte eines Tabellenblatts als CSV. Auf dem Server gibt es die Datei als Base64 und an, was das Format nicht gespeichert hat; gibt es einen Fehler zurück, existiert keine Datei.",
+      "params": {
+        "format": "Format",
+        "sheet": "Tabellenblatt"
+      },
+      "values": {
+        "format": {
+          "xlsx": "Excel (.xlsx)",
+          "csv": "CSV"
+        }
+      }
+    },
+    "insertChart": {
+      "label": "Diagramm einfügen",
+      "description": "Fügt ein Diagramm eines Bereichs eines Tabellenblatts ein: ein <chart>-Element im Code des Tabellenblatts. Die erste Zeile des Bereichs benennt die Felder; ein Feld beschriftet die Punkte, und jedes Reihenfeld wird gezeichnet. Die Diagrammansicht zeigt und bearbeitet es; in der Datei wird nichts berechnet gespeichert.",
+      "params": {
+        "sheet": "Tabellenblatt",
+        "range": "Zellbereich",
+        "kind": "Typ",
+        "category": "Kategorie (Beschriftungen)",
+        "series": "Reihe (Werte)",
+        "title": "Titel",
+        "at": "An Zelle",
+        "name": "Name"
+      }
+    },
+    "filter": {
+      "label": "Filter",
+      "description": "Filtert ein Tabellenblatt nach der Prüfung einer Spalte: ein <filter>-Element im Code des Tabellenblatts, mit einem <criterion> je Spalte. Die Zeilen des Bereichs unter seiner Kopfzeile, die eine Prüfung nicht bestehen, werden ausgeblendet; nichts wird gelöscht. Die frühere Prüfung einer Spalte wird ersetzt.",
+      "params": {
+        "sheet": "Tabellenblatt",
+        "range": "Zellbereich",
+        "column": "Spalte",
+        "test": "Zeilen behalten, wenn sie",
+        "value": "Wert"
+      }
+    }
+  },
+  "values": {
+    "AggFn": {
+      "sum": "Summe",
+      "count": "Anzahl",
+      "avg": "Mittelwert",
+      "min": "Minimum",
+      "max": "Maximum",
+      "first": "Erste"
+    },
+    "ChartKind": {
+      "bar": "Balken",
+      "line": "Linie",
+      "area": "Fläche",
+      "scatter": "Streuung",
+      "pie": "Kreis"
+    },
+    "FilterTest": {
+      "equals": "ist",
+      "notEquals": "ist nicht",
+      "contains": "Enthält",
+      "greater": "ist größer als",
+      "less": "ist kleiner als",
+      "blank": "ist leer",
+      "notBlank": "ist nicht leer"
+    }
+  },
+  "exportLosses": {
+    "title": "Von diesem Format nicht gespeichert",
+    "charts": "{count, plural, one {# Diagramm ist nicht in der Datei.} other {# Diagramme sind nicht in der Datei.}}",
+    "pivots": "{count, plural, one {# Pivot-Tabelle wird als Tabellenblatt mit Werten geschrieben.} other {# Pivot-Tabellen werden als Tabellenblätter mit Werten geschrieben.}}",
+    "filterCriteria": "{count, plural, one {Der Filter von # Tabellenblatt behält seinen Bereich und seine ausgeblendeten Zeilen, nicht seine Prüfungen.} other {Die Filter von # Tabellenblättern behalten ihre Bereiche und ihre ausgeblendeten Zeilen, nicht ihre Prüfungen.}}",
+    "dataSheets": "{count, plural, one {# Datentabellenblatt ist nicht in der Datei.} other {# Datentabellenblätter sind nicht in der Datei.}}",
+    "csvOneSheet": "{count, plural, one {# anderes Tabellenblatt ist nicht in der Datei.} other {# andere Tabellenblätter sind nicht in der Datei.}}",
+    "csvValues": "{count, plural, one {# Zelle verliert ihre Formel oder ihr Format: Die Datei enthält Werte.} other {# Zellen verlieren eine Formel oder ein Format: Die Datei enthält Werte.}}",
+    "csvFilter": "Die Datei enthält jede Zeile: Der Filter ist nicht angewendet."
+  }
+}

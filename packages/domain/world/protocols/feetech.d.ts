@@ -1,0 +1,27 @@
+/** Types for feetech.js (Feetech STS / SCS framing; the one implementation, shared with old commandagi's TS). */
+export type ByteOrder = 'le' | 'be';
+export declare const INST: Readonly<{ PING: number; READ: number; WRITE: number; SYNC_WRITE: number }>;
+export declare const REG: Readonly<{ OFFSET: number; TORQUE_ENABLE: number; GOAL_POSITION: number; GOAL_SPEED: number; PRESENT_POSITION: number; LOCK: number }>;
+export declare const MAX_OFFSET: number;
+export declare function offsetWord(steps: number, order?: ByteOrder): number[];
+export declare function offsetOf(lo: number, hi: number, order?: ByteOrder): number;
+export declare const BROADCAST: number;
+export declare const BAUD: number;
+export declare const ERROR_BITS: readonly string[];
+export declare const checksum: (bytes: number[]) => number;
+export declare function packet(id: number, inst: number, params?: number[]): Uint8Array;
+export declare function word(v: number, order?: ByteOrder): number[];
+export declare function position(lo: number, hi: number, order?: ByteOrder): number;
+export declare const ping: (id: number) => Uint8Array;
+export declare const read: (id: number, addr: number, length: number) => Uint8Array;
+export declare const write: (id: number, addr: number, data: number[]) => Uint8Array;
+export declare const torque: (id: number, on: boolean) => Uint8Array;
+export declare const goalSpeed: (id: number, speed: number, order?: ByteOrder) => Uint8Array;
+export declare const readPosition: (id: number) => Uint8Array;
+export declare const readOffset: (id: number) => Uint8Array;
+export declare const lock: (id: number, on: boolean) => Uint8Array;
+export declare const offsetWrites: (id: number, steps: number, order?: ByteOrder) => Uint8Array[];
+export declare function syncWrite(addr: number, length: number, entries: { id: number; data: number[] }[]): Uint8Array;
+export declare const syncGoals: (goals: { id: number; position: number }[], order?: ByteOrder) => Uint8Array;
+export declare const errorNames: (err: number) => string[];
+export declare function parseStatus(bytes: Uint8Array, opts?: { echo?: Uint8Array | null }): unknown;

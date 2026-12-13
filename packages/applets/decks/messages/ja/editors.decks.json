@@ -1,0 +1,348 @@
+{
+  "editor": {
+    "toolbar": {
+      "present": "プレゼン開始"
+    },
+    "selectionPalette": {
+      "format": "書式",
+      "title": "タイトル",
+      "heading": "見出し",
+      "body": "本文",
+      "bold": "太字",
+      "italic": "斜体",
+      "underline": "下線",
+      "replaceWith": "置き換え",
+      "replaceUrl": "URL から…",
+      "shape": "図形"
+    },
+    "align": {
+      "left": "左揃え",
+      "hcenter": "中央揃え",
+      "right": "右揃え",
+      "top": "上揃え",
+      "vmiddle": "中央揃え（縦）",
+      "bottom": "下揃え"
+    },
+    "commands": {
+      "align": "配置",
+      "group": "グループ化",
+      "ungroup": "グループ解除",
+      "duplicate": "複製",
+      "delete": "削除",
+      "undo": "元に戻す",
+      "redo": "やり直す",
+      "lock": "ロック",
+      "unlock": "ロック解除",
+      "bringToFront": "最前面へ",
+      "sendToBack": "最背面へ",
+      "newSlide": "新しいスライド",
+      "duplicateSlide": "スライドを複製",
+      "deleteSlide": "スライドを削除",
+      "editMaster": "マスターを編集",
+      "closeMaster": "マスターを閉じる",
+      "distributeHorizontal": "左右に等間隔に配置",
+      "distributeVertical": "上下に等間隔に配置"
+    },
+    "groupName": "グループ {number}",
+    "groups": {
+      "tools": "ツール",
+      "arrange": "配置",
+      "edit": "編集",
+      "slides": "スライド",
+      "view": "表示",
+      "file": "ファイル"
+    },
+    "panels": {
+      "slides": "スライド",
+      "library": "ライブラリ",
+      "properties": "プロパティ",
+      "layers": "レイヤー",
+      "notes": "ノート",
+      "master": "マスター"
+    },
+    "notesPlaceholder": "このスライドのスピーカーノート",
+    "keys": {
+      "click": "クリック",
+      "shiftClick": "Shift+クリック",
+      "drag": "ドラッグ",
+      "doubleClick": "ダブルクリック"
+    },
+    "hints": {
+      "select": "選択",
+      "addToSelection": "選択に追加",
+      "move": "移動",
+      "editText": "テキストを編集",
+      "placeText": "テキストボックスを配置",
+      "drawBox": "ボックスを描く",
+      "draw": "描く",
+      "defaultSize": "既定のサイズで",
+      "placeImage": "画像を配置"
+    },
+    "status": {
+      "slide": "スライド",
+      "oneSlide": "スライド 1 枚",
+      "noErrors": "エラーなし",
+      "problems": "{count, plural, one {問題 # 件} other {問題 # 件}}",
+      "problemsHint": "ファイルがない画像、またはスライドの外にある要素です。クリックすると最初の問題を表示します。",
+      "layout": "レイアウト"
+    },
+    "menu": {
+      "export": "書き出す…"
+    },
+    "loading": "開いています…",
+    "download": "ダウンロード",
+    "close": "閉じる",
+    "prompts": {
+      "title": "クリックしてタイトルを追加",
+      "subtitle": "クリックしてサブタイトルを追加",
+      "body": "クリックしてテキストを追加"
+    },
+    "master": {
+      "titleSample": "タイトルのスタイル",
+      "subtitleSample": "サブタイトルのスタイル",
+      "bodySample": "本文のスタイル"
+    },
+    "slideNumber": "スライド {number}",
+    "pickImage": {
+      "title": "画像",
+      "body": "このドライブの画像ファイル、または入力したパス、アドレス、URL。"
+    },
+    "error": {
+      "pptxLosses": "プレゼンテーションの一部はスライドの要素になっていません：{parts}。",
+      "cannotWriteDeck": "このホストはプレゼンテーションの隣にデッキファイル（.deck.tsx）を書き込めないため、保存されませんでした。",
+      "loadFailed": "プレゼンテーションを読み込めませんでした（{status}）。"
+    },
+    "losses": {
+      "picture": "{count} 個の画像：スライド要素はファイルか URL を取りますが、画像はファイルとして書き出されていません",
+      "chart": "{count} 個のグラフまたは表：スライド要素にグラフや表はありません",
+      "mixedSizes": "{count} 個のテキストボックスで断片の大きさがそろっていません：テキスト要素の大きさは一つで、最初の断片の大きさを使います",
+      "group": "{count} 個の図形グループ：枠はグループ自身の座標系で指定されるため、図形はグループのオフセットに従って配置され、プレゼンテーションが描く位置とは異なります"
+    },
+    "library": {
+      "notAnImage": "{name} はスライドに表示できる画像ではありません",
+      "unavailable": "ここではライブラリを使用できません"
+    }
+  },
+  "slideList": {
+    "title": "スライド",
+    "addSlide": "スライドを追加",
+    "duplicateSlide": "スライドを複製",
+    "deleteSlide": "スライドを削除",
+    "slideAriaLabel": "スライド {number}",
+    "actionsForSlide": "スライド {number} の操作",
+    "emptySubmenu": "まだ何もありません。",
+    "master": "マスター",
+    "masterTitle": "マスターとレイアウト"
+  },
+  "inspector": {
+    "title": "プロパティ",
+    "sections": {
+      "slide": "スライド",
+      "style": "スタイル",
+      "alignSelection": "選択範囲に揃える",
+      "alignSlide": "スライドに揃える",
+      "transform": "変形",
+      "appearance": "外観",
+      "text": "テキスト",
+      "image": "画像",
+      "textFrame": "テキストフレーム",
+      "master": "マスター",
+      "layout": "レイアウト",
+      "placeholder": "プレースホルダー"
+    },
+    "rows": {
+      "layout": "レイアウト",
+      "background": "背景",
+      "present": "プレゼン",
+      "placeholder": "プレースホルダー",
+      "x": "X",
+      "y": "Y",
+      "w": "幅",
+      "h": "高さ",
+      "rotation": "回転",
+      "fill": "塗り",
+      "stroke": "線",
+      "strokeWidth": "線の太さ",
+      "corners": "角",
+      "opacity": "不透明度",
+      "fontSize": "サイズ",
+      "color": "色",
+      "style": "スタイル",
+      "align": "配置",
+      "vertical": "縦位置",
+      "columns": "列数",
+      "gutter": "段間",
+      "inset": "内側の余白",
+      "distribute": "等間隔に配置",
+      "spacing": "間隔",
+      "placeholders": "プレースホルダー",
+      "position": "位置",
+      "size": "サイズ"
+    },
+    "present": {
+      "show": "表示",
+      "skip": "スキップ"
+    },
+    "styles": {
+      "plain": "シンプル",
+      "ink": "インク",
+      "editorial": "エディトリアル",
+      "signal": "シグナル"
+    },
+    "alignEdges": {
+      "left": "左揃え",
+      "hcenter": "中央揃え",
+      "right": "右揃え",
+      "top": "上揃え",
+      "vmiddle": "中央揃え（縦）",
+      "bottom": "下揃え"
+    },
+    "placeholderOf": "{layout} の {name}",
+    "bold": "太字",
+    "italic": "斜体",
+    "underline": "下線",
+    "align": {
+      "left": "左",
+      "center": "中央",
+      "right": "右",
+      "justify": "両端揃え"
+    },
+    "valign": {
+      "top": "上",
+      "middle": "中央",
+      "bottom": "下"
+    },
+    "distribute": {
+      "horizontal": "左右に等間隔に配置",
+      "vertical": "上下に等間隔に配置"
+    },
+    "spacingAuto": "自動",
+    "roles": {
+      "title": "タイトル",
+      "subtitle": "サブタイトル",
+      "body": "本文",
+      "image": "画像",
+      "caption": "キャプション",
+      "footer": "フッター",
+      "slideNumber": "スライド番号"
+    },
+    "roleStyle": {
+      "title": "タイトルのスタイル",
+      "subtitle": "サブタイトルのスタイル",
+      "body": "本文のスタイル"
+    }
+  },
+  "layers": {
+    "title": "レイヤー",
+    "kinds": {
+      "text": "テキスト",
+      "image": "画像",
+      "rect": "長方形",
+      "ellipse": "楕円",
+      "triangle": "三角形",
+      "line": "線",
+      "shape": "図形",
+      "group": "グループ"
+    }
+  },
+  "present": {
+    "previousSlide": "前のスライド",
+    "nextSlide": "次のスライド",
+    "exitPresent": "プレゼンを終了"
+  },
+  "tools": {
+    "select": {
+      "label": "選択"
+    },
+    "text": {
+      "label": "テキスト"
+    },
+    "rect": {
+      "label": "長方形"
+    },
+    "ellipse": {
+      "label": "楕円"
+    },
+    "triangle": {
+      "label": "三角形"
+    },
+    "line": {
+      "label": "線"
+    },
+    "image": {
+      "label": "画像"
+    }
+  },
+  "operations": {
+    "export": {
+      "label": "書き出し",
+      "description": "プレゼンテーションのファイルを作成します。編集できる PowerPoint、テキストを選択できるベクター PDF、または 1 つの HTML ページから選べます。この形式で保持できない要素は、すべて示されます。",
+      "params": {
+        "format": "形式"
+      }
+    },
+    "insertImage": {
+      "label": "画像を挿入",
+      "description": "スライドに、専用のボックスで画像を配置します。",
+      "params": {
+        "src": "ソース",
+        "slide": "スライド",
+        "x": "X",
+        "y": "Y",
+        "width": "幅",
+        "height": "高さ",
+        "fit": "フィット",
+        "alt": "代替テキスト"
+      }
+    }
+  },
+  "values": {
+    "DeckExportFormat": {
+      "pptx": "PowerPoint",
+      "pdf": "PDF",
+      "html": "HTML",
+      "svg": "SVG"
+    },
+    "ObjectFit": {
+      "fill": "引き伸ばす",
+      "contain": "フィット",
+      "cover": "塗りつぶしてトリミング",
+      "none": "元のサイズ"
+    }
+  },
+  "export": {
+    "checking": "失われる要素を確認するため、ファイルを作成しています…",
+    "nothingLost": "この形式は、プレゼンテーションのすべての要素を保持します。",
+    "lost": "この形式では次が保持されません:",
+    "otherLoss": "保持されない要素 ({code})",
+    "failed": "ファイルを作成できませんでした: {message}",
+    "losses": {
+      "advances-estimated": "一部の文字幅は計測ではなく推定されました",
+      "asset-unresolved": "読み取れるファイルがない画像があるため、除外されます",
+      "codepoints-missing": "使用中のフォントにない文字があります",
+      "color-unparsed": "色を読み取れなかったため、既定の色を使います",
+      "corner-radius-dropped": "角丸は角ばった形で描かれます",
+      "embed-locator-missing": "埋め込み文書がファイル名を示していないため、除外されます",
+      "font-substituted": "フォントは標準のフォントに置き換えられます",
+      "glyph-outlines-unavailable": "テキストをアウトラインに変換できないため、テキストのまま残ります",
+      "gradient-flattened": "グラデーションは 1 色で塗りつぶされます",
+      "gradient-shape-approximated": "グラデーションの形状は近似です",
+      "group-opacity-approximated": "グループの不透明度は、各パーツに適用されます",
+      "image-decode-failed": "画像ファイルを画像として読み取れないため、除外されます",
+      "image-linked-not-embedded": "画像はリンクされ、埋め込まれていません。アドレスに接続できる場合のみ表示されます",
+      "image-referenced-not-embedded": "画像はリンクされ、埋め込まれていません。アドレスに接続できる場合のみ表示されます",
+      "image-source-missing": "画像のソースがないため、除外されます",
+      "link-annotation-dropped": "テキスト内のリンクはクリックできません",
+      "pattern-unsupported": "パターンの塗りは除外されます",
+      "picture-rasterized": "画像（SVG、WebP、GIF）はこの形式ではPNG画像になります",
+      "renderable-unresolved": "他の文書のライブビューは除外されます",
+      "shape-unsupported": "描かれた経路はこの形式で図形になれないため、除外されます",
+      "slide-hidden-skipped": "非表示のスライドは除外されます",
+      "text-lines-frozen": "改行は表示どおりに固定されます。編集してもテキストは折り返し直されません",
+      "text-overflows-box": "テキストがボックスより長くなっています",
+      "text-unencodable": "標準フォントで書けない文字があるため、除外されます",
+      "theme-role-unknown": "テーマの色が不明なため、既定の色を使います",
+      "transition-dropped": "スライドのトランジションは除外されます"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "commandagi-eda-eval",
+  "version": "0.1.0",
+  "license": "MIT",
+  "optionalEnv": [
+    "EDA_EVAL_TOKEN"
+  ],
+  "private": true,
+  "type": "module",
+  "description": "Headless EDA service. Two capabilities for the KiCad-style EDA editor: (1) native SPICE simulation (operating point / DC / transient / AC sweep) of a schematic via a REAL ngspice binary (the genuine native tail — ngspice cannot run in a Cloudflare Worker); (2) the 3D board model (OBJ + STEP) from the exact isomorphic @commandagi/app-eda generator — the rendered GLB board preview is produced by routing that STEP through the 3d-design-eval / OCC service, so the 3D board render is integrated with the ONE 3D system, not a second 3D engine.",
+  "scripts": {
+    "prepare-engine": "node scripts/prepare.mjs",
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "selfcheck": "tsx scripts/selfcheck.ts",
+    "test": "node scripts/prepare.mjs && node --import tsx --test \"src/**/*.test.ts\"",
+    "typecheck": "node scripts/prepare.mjs && tsc --noEmit"
+  },
+  "//deps": "REAL deps only — no `workspace:*`. This manifest is installed INSIDE the image, where there is no workspace root. The monorepo packages are vendored by scripts/prepare.mjs and resolved through tsconfig `paths`. `nanoid` is reachable from the vendored app-3d-design tree (model/ids.ts) even though this service never imports it directly. `fflate` is required by the vendored document/package/nodes.ts import reached during service initialization.",
+  "dependencies": {
+    "nanoid": "^5.1.11",
+    "tsx": "^4.22.4",
+    "fflate": "^0.8.3"
+  }
+}

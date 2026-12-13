@@ -1,0 +1,116 @@
+{
+  "hints": {
+    "pointText": "for a line of type",
+    "boxText": "for a text box",
+    "commit": "to commit",
+    "maskPaint": "to paint the mask: black hides, white shows"
+  },
+  "keys": {
+    "escape": "Esc",
+    "modEnter": "Ctrl+Enter"
+  },
+  "placeholder": "Lorem Ipsum",
+  "typeLayer": "Type",
+  "character": "Character",
+  "font": "Font",
+  "style": "Style",
+  "weight": {
+    "400": "Regular",
+    "700": "Bold"
+  },
+  "size": "Size",
+  "color": "Color",
+  "align": "Align",
+  "alignLeft": "Left",
+  "alignCenter": "Center",
+  "alignRight": "Right",
+  "box": "Box",
+  "commitType": "Commit type",
+  "layerStyle": "Layer style",
+  "addStyle": "Add a layer style",
+  "styles": {
+    "dropShadow": "Drop Shadow",
+    "innerShadow": "Inner Shadow",
+    "outerGlow": "Outer Glow",
+    "innerGlow": "Inner Glow",
+    "bevelEmboss": "Bevel and Emboss",
+    "satin": "Satin",
+    "stroke": "Stroke",
+    "colorOverlay": "Color Overlay",
+    "gradientOverlay": "Gradient Overlay",
+    "patternOverlay": "Pattern Overlay"
+  },
+  "removeStyle": "Remove {name}",
+  "opacity": "Opacity",
+  "angle": "Angle",
+  "distance": "Distance",
+  "spread": "Spread",
+  "choke": "Choke",
+  "styleSize": "Size",
+  "position": "Position",
+  "positions": {
+    "outside": "Outside",
+    "inside": "Inside",
+    "center": "Center"
+  },
+  "from": "From",
+  "to": "To",
+  "blend": "Blend",
+  "gradientAlign": "Alignment",
+  "alignCanvas": "Canvas",
+  "alignWithLayer": "Layer",
+  "mask": "Layer Mask",
+  "maskTitle": "{layer}, Layer Mask",
+  "addMask": "Add a layer mask",
+  "invertMask": "Invert",
+  "disableMask": "Turn off",
+  "enableMask": "Turn on",
+  "applyMask": "Apply",
+  "deleteMask": "Delete mask",
+  "applyFailed": "Couldn't apply the mask: {message}",
+  "channels": "Channels",
+  "channel": {
+    "rgb": "RGB",
+    "r": "Red",
+    "g": "Green",
+    "b": "Blue",
+    "a": "Alpha"
+  },
+  "showChannel": "Show {name}",
+  "hideChannel": "Hide {name}",
+  "tracking": "Tracking",
+  "leading": "Leading",
+  "pattern": "Pattern",
+  "patterns": {
+    "checks": "Checker",
+    "stripes": "Stripes",
+    "dots": "Dots",
+    "grid": "Grid"
+  },
+  "source": "Source",
+  "sources": {
+    "edge": "Edge",
+    "center": "Center"
+  },
+  "bevelStyle": "Style",
+  "bevelStyles": {
+    "inner": "Inner Bevel",
+    "outer": "Outer Bevel",
+    "emboss": "Emboss"
+  },
+  "depth": "Depth",
+  "direction": "Direction",
+  "directions": {
+    "up": "Up",
+    "down": "Down"
+  },
+  "soften": "Soften",
+  "altitude": "Altitude",
+  "highlight": "Highlight",
+  "shadow": "Shadow",
+  "invert": "Invert",
+  "on": "On",
+  "off": "Off",
+  "highlightBlend": "Highlight Blend Mode",
+  "shadowBlend": "Shadow Blend Mode"
+}

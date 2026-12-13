@@ -1,0 +1,348 @@
+{
+  "editor": {
+    "toolbar": {
+      "present": "Presentar"
+    },
+    "selectionPalette": {
+      "format": "Formato",
+      "title": "Título",
+      "heading": "Encabezado",
+      "body": "Cuerpo",
+      "bold": "Negrita",
+      "italic": "Cursiva",
+      "underline": "Subrayado",
+      "replaceWith": "Reemplazar con",
+      "replaceUrl": "Desde URL…",
+      "shape": "Forma"
+    },
+    "align": {
+      "left": "Alinear a la izquierda",
+      "hcenter": "Alinear centros",
+      "right": "Alinear a la derecha",
+      "top": "Alinear arriba",
+      "vmiddle": "Alinear al medio",
+      "bottom": "Alinear abajo"
+    },
+    "commands": {
+      "align": "Alinear",
+      "group": "Agrupar",
+      "ungroup": "Desagrupar",
+      "duplicate": "Duplicar",
+      "delete": "Eliminar",
+      "undo": "Deshacer",
+      "redo": "Rehacer",
+      "lock": "Bloquear",
+      "unlock": "Desbloquear",
+      "bringToFront": "Traer al frente",
+      "sendToBack": "Enviar al fondo",
+      "newSlide": "Diapositiva nueva",
+      "duplicateSlide": "Duplicar diapositiva",
+      "deleteSlide": "Eliminar diapositiva",
+      "editMaster": "Editar patrón",
+      "closeMaster": "Cerrar patrón",
+      "distributeHorizontal": "Distribuir horizontalmente",
+      "distributeVertical": "Distribuir verticalmente"
+    },
+    "groupName": "Grupo {number}",
+    "groups": {
+      "tools": "Herramientas",
+      "arrange": "Organizar",
+      "edit": "Edición",
+      "slides": "Diapositivas",
+      "view": "Ver",
+      "file": "Archivo"
+    },
+    "panels": {
+      "slides": "Diapositivas",
+      "library": "Biblioteca",
+      "properties": "Propiedades",
+      "layers": "Capas",
+      "notes": "Notas",
+      "master": "Patrón"
+    },
+    "notesPlaceholder": "Notas del orador para esta diapositiva",
+    "keys": {
+      "click": "Clic",
+      "shiftClick": "Mayús+Clic",
+      "drag": "Arrastrar",
+      "doubleClick": "Doble clic"
+    },
+    "hints": {
+      "select": "para seleccionar",
+      "addToSelection": "para añadir a la selección",
+      "move": "para mover",
+      "editText": "para editar el texto",
+      "placeText": "para colocar un cuadro de texto",
+      "drawBox": "para dibujar su cuadro",
+      "draw": "para dibujar",
+      "defaultSize": "para el tamaño por defecto",
+      "placeImage": "para colocar una imagen"
+    },
+    "status": {
+      "slide": "Diapositiva",
+      "oneSlide": "1 diapositiva",
+      "noErrors": "Sin errores",
+      "problems": "{count, plural, one {# problema} other {# problemas}}",
+      "problemsHint": "Una imagen sin archivo o un elemento fuera de su diapositiva. Haz clic para ver el primero.",
+      "layout": "Diseño"
+    },
+    "menu": {
+      "export": "Exportar…"
+    },
+    "loading": "Abriendo…",
+    "download": "Descargar",
+    "close": "Cerrar",
+    "prompts": {
+      "title": "Haz clic para añadir un título",
+      "subtitle": "Haz clic para añadir un subtítulo",
+      "body": "Haz clic para añadir texto"
+    },
+    "master": {
+      "titleSample": "Estilo del título",
+      "subtitleSample": "Estilo del subtítulo",
+      "bodySample": "Estilo del texto"
+    },
+    "slideNumber": "Diapositiva {number}",
+    "pickImage": {
+      "title": "Una imagen",
+      "body": "Un archivo de imagen de esta unidad, o una ruta, una dirección o una URL escrita."
+    },
+    "error": {
+      "pptxLosses": "Parte de la presentación no tiene elemento en una diapositiva: {parts}.",
+      "cannotWriteDeck": "Este host no puede escribir el archivo de presentación (.deck.tsx) junto a la presentación, así que no se guardó.",
+      "loadFailed": "No se pudo cargar la presentación ({status})."
+    },
+    "losses": {
+      "picture": "{count} imagen(es): un elemento de diapositiva toma un archivo o una URL, y las imágenes no se escribieron como archivos",
+      "chart": "{count} gráfico(s) o tabla(s): un elemento de diapositiva no tiene gráfico ni tabla",
+      "mixedSizes": "{count} cuadro(s) de texto cuyos fragmentos no tienen todos el mismo tamaño: un elemento de texto tiene un solo tamaño, y se usa el del primer fragmento",
+      "group": "{count} grupo(s) de formas: sus cajas se definen en el marco del grupo, así que las formas se colocan según los desplazamientos del grupo, no donde la presentación las dibuja"
+    },
+    "library": {
+      "notAnImage": "{name} no es una imagen que una diapositiva pueda mostrar",
+      "unavailable": "La biblioteca no está disponible aquí"
+    }
+  },
+  "slideList": {
+    "title": "Diapositivas",
+    "addSlide": "Añadir diapositiva",
+    "duplicateSlide": "Duplicar diapositiva",
+    "deleteSlide": "Eliminar diapositiva",
+    "slideAriaLabel": "Diapositiva {number}",
+    "actionsForSlide": "Acciones de la diapositiva {number}",
+    "emptySubmenu": "Aún no hay nada aquí.",
+    "master": "Patrón",
+    "masterTitle": "Patrón y diseños"
+  },
+  "inspector": {
+    "title": "Propiedades",
+    "sections": {
+      "slide": "Diapositiva",
+      "style": "Estilo",
+      "alignSelection": "Alinear a la selección",
+      "alignSlide": "Alinear a la diapositiva",
+      "transform": "Transformar",
+      "appearance": "Apariencia",
+      "text": "Texto",
+      "image": "Imagen",
+      "textFrame": "Marco de texto",
+      "master": "Patrón",
+      "layout": "Diseño",
+      "placeholder": "Marcador"
+    },
+    "rows": {
+      "layout": "Diseño",
+      "background": "Fondo",
+      "present": "Presentar",
+      "placeholder": "Marcador",
+      "x": "X",
+      "y": "Y",
+      "w": "An",
+      "h": "Al",
+      "rotation": "Girar",
+      "fill": "Relleno",
+      "stroke": "Trazo",
+      "strokeWidth": "Grosor del trazo",
+      "corners": "Esquinas",
+      "opacity": "Opacidad",
+      "fontSize": "Tamaño",
+      "color": "Color",
+      "style": "Estilo",
+      "align": "Alinear",
+      "vertical": "Vertical",
+      "columns": "Columnas",
+      "gutter": "Medianil",
+      "inset": "Margen interior",
+      "distribute": "Distribuir",
+      "spacing": "Espaciado",
+      "placeholders": "Marcadores",
+      "position": "Posición",
+      "size": "Tamaño"
+    },
+    "present": {
+      "show": "Mostrar",
+      "skip": "Omitir"
+    },
+    "styles": {
+      "plain": "Sencillo",
+      "ink": "Tinta",
+      "editorial": "Editorial",
+      "signal": "Señal"
+    },
+    "alignEdges": {
+      "left": "Alinear a la izquierda",
+      "hcenter": "Alinear centros",
+      "right": "Alinear a la derecha",
+      "top": "Alinear arriba",
+      "vmiddle": "Alinear al medio",
+      "bottom": "Alinear abajo"
+    },
+    "placeholderOf": "{name} de {layout}",
+    "bold": "Negrita",
+    "italic": "Cursiva",
+    "underline": "Subrayado",
+    "align": {
+      "left": "Izquierda",
+      "center": "Centro",
+      "right": "Derecha",
+      "justify": "Justificar"
+    },
+    "valign": {
+      "top": "Arriba",
+      "middle": "Medio",
+      "bottom": "Abajo"
+    },
+    "distribute": {
+      "horizontal": "Distribuir horizontalmente",
+      "vertical": "Distribuir verticalmente"
+    },
+    "spacingAuto": "Auto",
+    "roles": {
+      "title": "Título",
+      "subtitle": "Subtítulo",
+      "body": "Cuerpo",
+      "image": "Imagen",
+      "caption": "Pie",
+      "footer": "Pie de página",
+      "slideNumber": "Número de diapositiva"
+    },
+    "roleStyle": {
+      "title": "Estilo del título",
+      "subtitle": "Estilo del subtítulo",
+      "body": "Estilo del cuerpo"
+    }
+  },
+  "layers": {
+    "title": "Capas",
+    "kinds": {
+      "text": "Texto",
+      "image": "Imagen",
+      "rect": "Rectángulo",
+      "ellipse": "Elipse",
+      "triangle": "Triángulo",
+      "line": "Línea",
+      "shape": "Forma",
+      "group": "Grupo"
+    }
+  },
+  "present": {
+    "previousSlide": "Diapositiva anterior",
+    "nextSlide": "Siguiente diapositiva",
+    "exitPresent": "Salir de la presentación"
+  },
+  "tools": {
+    "select": {
+      "label": "Seleccionar"
+    },
+    "text": {
+      "label": "Texto"
+    },
+    "rect": {
+      "label": "Rectángulo"
+    },
+    "ellipse": {
+      "label": "Elipse"
+    },
+    "triangle": {
+      "label": "Triángulo"
+    },
+    "line": {
+      "label": "Línea"
+    },
+    "image": {
+      "label": "Imagen"
+    }
+  },
+  "operations": {
+    "export": {
+      "label": "Exportar",
+      "description": "Crea un archivo de la presentación: un PowerPoint editable, un PDF vectorial con texto seleccionable o una página HTML. Se nombra todo lo que el formato no puede llevar.",
+      "params": {
+        "format": "Formato"
+      }
+    },
+    "insertImage": {
+      "label": "Insertar imagen",
+      "description": "Pone una imagen en una diapositiva, en su propio cuadro.",
+      "params": {
+        "src": "Origen",
+        "slide": "Diapositiva",
+        "x": "X",
+        "y": "Y",
+        "width": "Ancho",
+        "height": "Alto",
+        "fit": "Ajuste",
+        "alt": "Texto alternativo"
+      }
+    }
+  },
+  "values": {
+    "DeckExportFormat": {
+      "pptx": "PowerPoint",
+      "pdf": "PDF",
+      "html": "HTML",
+      "svg": "SVG"
+    },
+    "ObjectFit": {
+      "fill": "Estirar",
+      "contain": "Ajustar",
+      "cover": "Rellenar y recortar",
+      "none": "Tamaño original"
+    }
+  },
+  "export": {
+    "checking": "Creando el archivo para ver qué pierde…",
+    "nothingLost": "Este formato conserva todo lo que hay en la presentación.",
+    "lost": "Este formato no conserva:",
+    "otherLoss": "No se conserva ({code})",
+    "failed": "No se pudo crear el archivo: {message}",
+    "losses": {
+      "advances-estimated": "Algunos anchos de letra se estimaron, no se midieron",
+      "asset-unresolved": "Una imagen no tiene un archivo legible; se omite",
+      "codepoints-missing": "Algunos caracteres no están en la fuente usada",
+      "color-unparsed": "No se pudo leer un color; se usa un color predeterminado",
+      "corner-radius-dropped": "Las esquinas redondeadas se dibujan rectas",
+      "embed-locator-missing": "Un documento incrustado no nombra ningún archivo; se omite",
+      "font-substituted": "Una fuente se sustituye por una estándar",
+      "glyph-outlines-unavailable": "El texto no se puede convertir en contornos; sigue siendo texto",
+      "gradient-flattened": "Un degradado se rellena con un solo color",
+      "gradient-shape-approximated": "La forma de un degradado es aproximada",
+      "group-opacity-approximated": "La opacidad de un grupo se aplica a cada una de sus partes",
+      "image-decode-failed": "El archivo de una imagen no se pudo leer como imagen; se omite",
+      "image-linked-not-embedded": "Una imagen está vinculada, no incrustada; solo se ve donde su dirección es accesible",
+      "image-referenced-not-embedded": "Una imagen está vinculada, no incrustada; solo se ve donde su dirección es accesible",
+      "image-source-missing": "Una imagen no tiene origen; se omite",
+      "link-annotation-dropped": "Un enlace del texto no se puede pulsar",
+      "pattern-unsupported": "Un relleno de patrón se omite",
+      "picture-rasterized": "Una imagen (SVG, WebP o GIF) pasa a ser una imagen PNG en este formato",
+      "renderable-unresolved": "Una vista en vivo de otro documento se omite",
+      "shape-unsupported": "Un trazado no tiene forma en este formato; se omite",
+      "slide-hidden-skipped": "Una diapositiva oculta se omite",
+      "text-lines-frozen": "Los saltos de línea quedan fijos como se muestran; el texto no se reajusta al editarlo",
+      "text-overflows-box": "El texto es más largo que su cuadro",
+      "text-unencodable": "Algunos caracteres no se pueden escribir con la fuente estándar; se omiten",
+      "theme-role-unknown": "Un color del tema no se reconoce; se usa un color predeterminado",
+      "transition-dropped": "Una transición de diapositiva se omite"
+    }
+  }
+}

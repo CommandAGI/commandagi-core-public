@@ -1,0 +1,26 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+  </queries>
+  <application>
+    <!-- The on-device control service. Enabling it is an explicit, user-driven action in system
+         Accessibility settings (BIND_ACCESSIBILITY_SERVICE guarantees only the system can bind it).
+         canPerformGestures + canRetrieveWindowContent (declared in the config below) are what let it
+         inject taps/swipes and read the UI tree. -->
+    <service
+      android:name="com.commandagi.a11y.CommandagiA11yService"
+      android:label="@string/commandagi_a11y_label"
+      android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+      android:exported="false">
+      <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService" />
+      </intent-filter>
+      <meta-data
+        android:name="android.accessibilityservice"
+        android:resource="@xml/commandagi_a11y_config" />
+    </service>
+  </application>
+</manifest>

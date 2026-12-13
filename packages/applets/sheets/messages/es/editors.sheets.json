@@ -1,0 +1,269 @@
+{
+  "editor": {
+    "loading": "Abriendo…",
+    "loadFailed": "No se pudo cargar el archivo ({status}).",
+    "download": "Descargar",
+    "close": "Cerrar",
+    "readOnlyDataset": "Conjunto de datos de solo lectura: consúltalo; guarda un libro para añadir hojas editables.",
+    "undo": "Deshacer (⌘Z)",
+    "redo": "Rehacer (⌘⇧Z)",
+    "tablesRail": "Tablas",
+    "menuSave": "Guardar (.sheet.tsx)",
+    "csvNeedsResult": "Abre {sheet} y ejecuta su consulta primero: el CSV de una hoja de datos contiene el resultado mostrado.",
+    "clearFilter": "Quitar filtro"
+  },
+  "tabs": {
+    "rename": "Cambiar el nombre de la hoja",
+    "moveLeft": "Mover a la izquierda",
+    "moveRight": "Mover a la derecha",
+    "delete": "Eliminar la hoja",
+    "actionsFor": "Acciones para {name}",
+    "add": "Añadir una hoja",
+    "addDataSource": "Añadir un origen de datos",
+    "addDataSourceTitle": "Añadir un origen de datos (superficie o URL HTTP)",
+    "emptySubmenu": "Todavía no hay nada aquí."
+  },
+  "panels": {
+    "column": "Columna {column}",
+    "noTables": "No hay tablas.",
+    "toggleColumns": "Mostrar u ocultar las columnas",
+    "viewBadge": "Vista",
+    "cell": "Celda",
+    "content": "Contenido",
+    "emptyCell": "Vacía",
+    "numberFormatLabel": "Formato de número",
+    "style": "Estilo",
+    "wrap": "Ajustar",
+    "alignLabel": "Alineación",
+    "clearCell": "Vaciar la celda",
+    "pivot": "Tabla dinámica",
+    "chart": "Gráfico",
+    "align": {
+      "left": "Izquierda",
+      "center": "Centro",
+      "right": "Derecha"
+    },
+    "numberFormat": {
+      "general": "General",
+      "number": "Número",
+      "int": "Entero",
+      "currency": "Moneda",
+      "percent": "Porcentaje",
+      "date": "Fecha"
+    },
+    "deleteChart": "Eliminar gráfico",
+    "deletePivot": "Eliminar tabla dinámica",
+    "filter": "Filtro · {range}",
+    "removeCriterion": "Quitar la condición de la columna {column}",
+    "clearFilter": "Quitar filtro",
+    "filterTest": {
+      "equals": "es",
+      "notEquals": "no es",
+      "contains": "Contiene",
+      "greater": "es mayor que",
+      "less": "es menor que",
+      "blank": "está vacía",
+      "notBlank": "no está vacía"
+    },
+    "bold": "Negrita",
+    "italic": "Cursiva"
+  },
+  "chartAria": {
+    "bar": "Gráfico de barras",
+    "line": "Gráfico de líneas",
+    "area": "Gráfico de áreas",
+    "scatter": "Gráfico de dispersión",
+    "pie": "Gráfico circular"
+  },
+  "grid": {
+    "formulaError": "Error de fórmula",
+    "formulaPlaceholder": "Escribe un valor o =FÓRMULA",
+    "filtered": "Esta columna está filtrada",
+    "openChart": "{name}: doble clic para abrirlo en la vista Gráfico"
+  },
+  "selectionPalette": {
+    "copy": "Copiar",
+    "bold": "Negrita",
+    "italic": "Cursiva",
+    "formatHint": "Formato de número",
+    "alignHint": "Alineación",
+    "mixed": "Mixto",
+    "autofitColumn": "Ajustar ancho de columna",
+    "deleteRange": "Vaciar contenido"
+  },
+  "data": {
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Ejecutar",
+    "liveSurface": "Superficie en vivo · <name>{engine}</name>: proyección de solo lectura.",
+    "refresh": "Actualizar",
+    "rowCount": "{count, plural, one {{formatted} fila} other {{formatted} filas}}",
+    "elapsed": "{ms} ms",
+    "capped": "Truncado",
+    "runToSee": "Ejecuta una consulta para ver los resultados.",
+    "noResults": "Todavía no hay resultados."
+  },
+  "pivotView": {
+    "dataSheet": "Una tabla dinámica lee las celdas de una hoja de cuadrícula. Para agrupar una hoja de datos, usa GROUP BY en su consulta.",
+    "none": "{sheet} no tiene ninguna tabla dinámica.",
+    "insert": "Tabla dinámica",
+    "pivots": "Tablas dinámicas de esta hoja",
+    "problem": "Esta tabla dinámica no se puede mostrar: {message}"
+  },
+  "chartView": {
+    "needNumeric": "El rango del gráfico no tiene filas bajo su encabezado.",
+    "dataSheet": "Un gráfico lee las celdas de una hoja de cuadrícula. Una hoja de datos no tiene ninguno.",
+    "none": "{sheet} no tiene ningún gráfico.",
+    "insert": "Insertar gráfico",
+    "charts": "Gráficos de esta hoja",
+    "problem": "Este gráfico no se puede dibujar: {message}"
+  },
+  "source": {
+    "title": "Añadir un origen de datos",
+    "tabSurface": "Superficie",
+    "tabRemote": "URL HTTP",
+    "endpointUrl": "URL del extremo",
+    "urlPlaceholder": "https://ejemplo.com/datos.parquet",
+    "urlHint": "Devuelve CSV, JSON, NDJSON o Parquet. Se descarga en el servidor (sin problemas de CORS) y se carga en el motor del navegador: totalmente consultable con SQL.",
+    "addSource": "Añadir el origen",
+    "surface": {
+      "threads": {
+        "label": "Hilos",
+        "hint": "Tus ejecuciones de agentes y mundos"
+      },
+      "drive": {
+        "label": "Archivos de Drive",
+        "hint": "Todo lo que hay en tu Drive"
+      },
+      "snapshots": {
+        "label": "Instantáneas",
+        "hint": "Estados de máquina capturados"
+      },
+      "devices": {
+        "label": "Dispositivos",
+        "hint": "Cámaras, brazos y anfitriones"
+      },
+      "notifications": {
+        "label": "Notificaciones",
+        "hint": "Tu bandeja de entrada"
+      },
+      "credits": {
+        "label": "Historial de créditos",
+        "hint": "Entradas del libro mayor"
+      },
+      "marketplace": {
+        "label": "Mis anuncios",
+        "hint": "Tus ofertas en el mercado"
+      }
+    },
+    "close": "Cerrar"
+  },
+  "summary": {
+    "readFailed": "No se pudo leer el libro",
+    "loading": "Cargando el libro…",
+    "extent": "{rows}×{cols}",
+    "cells": "{count, plural, one {{formatted} celda} other {{formatted} celdas}}",
+    "formulas": "{count, plural, one {{formatted} fórmula} other {{formatted} fórmulas}}",
+    "dataSheet": "Datos · {kind}"
+  },
+  "operations": {
+    "sortRange": {
+      "label": "Ordenar",
+      "description": "Ordena las filas de un rango por una de sus columnas. Las filas se mueven juntas; una fórmula de una fila movida sigue apuntando a su propia fila. Las celdas vacías van al final.",
+      "params": {
+        "sheet": "Hoja",
+        "range": "Rango",
+        "by": "Ordenar por columna",
+        "descending": "Mayor primero",
+        "header": "La primera fila es un encabezado"
+      }
+    },
+    "pivotTable": {
+      "label": "Tabla dinámica",
+      "description": "Crea una tabla dinámica de un rango: un elemento <pivot> en el código de la hoja que agrupa las filas por un campo (y opcionalmente por un segundo, como columnas) y agrega un tercero. La vista Tabla dinámica la calcula a partir de las celdas cada vez que cambian; no se escribe ningún resultado en el archivo.",
+      "params": {
+        "sheet": "Hoja",
+        "range": "Rango de origen",
+        "rows": "Filas",
+        "columns": "Columnas",
+        "value": "Valor",
+        "aggregate": "Agregación",
+        "name": "Nombre"
+      }
+    },
+    "export": {
+      "label": "Exportar",
+      "description": "Exporta el libro: un libro de Excel (.xlsx: cada hoja de cuadrícula, las fórmulas como fórmulas de Excel con sus resultados, los formatos de número y los estilos básicos; un filtro como su rango y sus filas ocultas; una tabla dinámica como una hoja de valores; sin gráficos) o los valores de una hoja como CSV. En el servidor devuelve el archivo en base64 y lo que el formato no conservó; si devuelve un error, no existe ningún archivo.",
+      "params": {
+        "format": "Formato",
+        "sheet": "Hoja"
+      },
+      "values": {
+        "format": {
+          "xlsx": "Excel (.xlsx)",
+          "csv": "CSV"
+        }
+      }
+    },
+    "insertChart": {
+      "label": "Insertar gráfico",
+      "description": "Inserta un gráfico de un rango de una hoja: un elemento <chart> en el código de la hoja. La primera fila del rango nombra los campos; un campo etiqueta los puntos y se dibuja cada campo de serie. La vista Gráfico lo muestra y lo edita; no se escribe ningún resultado en el archivo.",
+      "params": {
+        "sheet": "Hoja",
+        "range": "Rango",
+        "kind": "Tipo",
+        "category": "Categoría (etiquetas)",
+        "series": "Series (valores)",
+        "title": "Título",
+        "at": "En la celda",
+        "name": "Nombre"
+      }
+    },
+    "filter": {
+      "label": "Filtrar",
+      "description": "Filtra una hoja por la condición de una columna: un elemento <filter> en el código de la hoja, con un <criterion> por columna. Las filas del rango bajo su encabezado que no cumplen una condición se ocultan; no se borra nada. La condición anterior de una columna se sustituye.",
+      "params": {
+        "sheet": "Hoja",
+        "range": "Rango",
+        "column": "Columna",
+        "test": "Conservar las filas donde",
+        "value": "Valor"
+      }
+    }
+  },
+  "values": {
+    "AggFn": {
+      "sum": "Suma",
+      "count": "Recuento",
+      "avg": "Promedio",
+      "min": "Mínimo",
+      "max": "Máximo",
+      "first": "Primero"
+    },
+    "ChartKind": {
+      "bar": "Barras",
+      "line": "Líneas",
+      "area": "Área",
+      "scatter": "Dispersión",
+      "pie": "Circular"
+    },
+    "FilterTest": {
+      "equals": "es",
+      "notEquals": "no es",
+      "contains": "Contiene",
+      "greater": "es mayor que",
+      "less": "es menor que",
+      "blank": "está vacía",
+      "notBlank": "no está vacía"
+    }
+  },
+  "exportLosses": {
+    "title": "Este formato no conserva",
+    "charts": "{count, plural, one {# gráfico no está en el archivo.} other {# gráficos no están en el archivo.}}",
+    "pivots": "{count, plural, one {# tabla dinámica se escribe como una hoja de valores.} other {# tablas dinámicas se escriben como hojas de valores.}}",
+    "filterCriteria": "{count, plural, one {El filtro de # hoja conserva su rango y sus filas ocultas, no sus condiciones.} other {Los filtros de # hojas conservan sus rangos y sus filas ocultas, no sus condiciones.}}",
+    "dataSheets": "{count, plural, one {# hoja de datos no está en el archivo.} other {# hojas de datos no están en el archivo.}}",
+    "csvOneSheet": "{count, plural, one {# otra hoja no está en el archivo.} other {# otras hojas no están en el archivo.}}",
+    "csvValues": "{count, plural, one {# celda pierde su fórmula o su formato: el archivo contiene valores.} other {# celdas pierden una fórmula o un formato: el archivo contiene valores.}}",
+    "csvFilter": "El archivo contiene todas las filas: el filtro no se aplica."
+  }
+}

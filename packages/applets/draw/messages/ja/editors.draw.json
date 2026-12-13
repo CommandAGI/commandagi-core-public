@@ -1,0 +1,595 @@
+{
+  "drawEditor": {
+    "menu": {
+      "insertLinkedFile": "リンクしたファイルを挿入…"
+    },
+    "dialog": {
+      "discardTitle": "未保存の変更を破棄しますか？",
+      "discardBody": "最新の編集内容は失われます。",
+      "discardConfirm": "破棄"
+    },
+    "badge": {
+      "linked": "リンク済み"
+    },
+    "defaults": {
+      "layerName": "レイヤー {n}",
+      "imageLayerName": "画像",
+      "stickyNoteText": "メモ",
+      "groupName": "グループ"
+    },
+    "toast": {
+      "importNeedsHost": "この読み込みには、コード内で描画としてファイルを保存できるホストが必要です。",
+      "saveAsFailed": "{name} を保存できませんでした",
+      "couldntOpen": "{name} を開けませんでした",
+      "schematicRefused": "{reason}",
+      "sketchSolveFailed": "スケッチを解けませんでした: {message}",
+      "groupDifferentLayers": "グループにするには、同じレイヤーのシェイプを選択してください",
+      "pathfinderShapes": "パスファインダーには 2 つ以上のシェイプが必要です",
+      "compoundDifferentLayers": "Select shapes on the same layer to combine them",
+      "eraseCompoundRefused": "The eraser leaves a compound whole when it holds text, an image or a link. Expand it to erase it.",
+      "joinOpenPaths": "結合には、開いたパスを 2 つ、または 1 つ選択します",
+      "clipMaskShape": "最前面のオブジェクトが他のオブジェクトをクリップします。シェイプである必要があり、文字やグループは使えません"
+    }
+  },
+  "modes": {
+    "tools": {
+      "select": "選択",
+      "pen": "ペン",
+      "rectangle": "長方形",
+      "ellipse": "楕円",
+      "line": "線分",
+      "polygon": "多角形",
+      "text": "文字",
+      "eyedropper": "スポイト",
+      "connector": "コネクタ",
+      "stickyNote": "付箋",
+      "wire": "配線",
+      "symbol": "シンボル",
+      "junction": "接続点",
+      "netLabel": "ネットラベル",
+      "sketch": "拘束付きスケッチ",
+      "sketchLine": "線",
+      "sketchRect": "長方形",
+      "sketchCircle": "円",
+      "sketchArc": "円弧",
+      "sketchSpline": "スプライン",
+      "sketchPoint": "点",
+      "directSelect": "ダイレクト選択",
+      "lasso": "投げ縄",
+      "star": "星形",
+      "curvature": "曲率",
+      "pencil": "鉛筆",
+      "eraser": "消しゴム",
+      "rotate": "回転",
+      "hand": "手のひら",
+      "zoom": "ズーム",
+      "addAnchor": "アンカーポイントを追加",
+      "deleteAnchor": "アンカーポイントを削除",
+      "anchorPoint": "アンカーポイント",
+      "paintbrush": "ペイントブラシ",
+      "scissors": "はさみ",
+      "artboard": "アートボード",
+      "rotateView": "表示を回転"
+    },
+    "groups": {
+      "select": "選択",
+      "shapes": "図形",
+      "draw": "描画",
+      "modify": "変更",
+      "type": "文字",
+      "navigate": "移動",
+      "color": "カラー",
+      "schematic": "回路図"
+    }
+  },
+  "layersPanel": {
+    "blends": {
+      "normal": "通常",
+      "multiply": "乗算",
+      "screen": "スクリーン",
+      "overlay": "オーバーレイ",
+      "darken": "比較（暗）",
+      "lighten": "比較（明）",
+      "dodge": "覆い焼きカラー",
+      "burn": "焼き込みカラー",
+      "hardLight": "ハードライト",
+      "softLight": "ソフトライト",
+      "difference": "差の絶対値",
+      "exclusion": "除外",
+      "hue": "色相",
+      "saturation": "彩度",
+      "color": "カラー",
+      "luminosity": "輝度"
+    }
+  },
+  "pagesPanel": {
+    "addPage": "ページを追加",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "duplicate": "複製",
+    "delete": "削除"
+  },
+  "linkPicker": {
+    "title": "リンクしたファイルを挿入",
+    "searchPlaceholder": "描画と画像を検索",
+    "loading": "読み込み中…",
+    "noMatches": "一致するファイルはありません。",
+    "empty": "ドライブにまだ描画や画像がありません。",
+    "shared": "共有",
+    "close": "閉じる"
+  },
+  "sketch": {
+    "title": "スケッチ",
+    "edit": "スケッチを編集",
+    "done": "完了",
+    "hints": {
+      "line": "クリックして点を追加します。最初の点をクリックすると、ループが閉じます。ダブルクリック、Enter または Esc で止まります。",
+      "rect": "対角の 2 つの角をクリックします。",
+      "circle": "中心をクリックしてから、円周上の点をクリックします。",
+      "arc": "中心、始点、終点の順に、反時計回りでクリックします。",
+      "spline": "曲線が通る点をクリックします。ダブルクリックまたは Enter で完了します。",
+      "point": "クリックして点を配置します。",
+      "select": "点と線分を選択して拘束します。点をドラッグして移動すると、スケッチが再計算されます。"
+    },
+    "status": {
+      "loading": "ソルバーを読み込んでいます…",
+      "error": "ソルバーを読み込めませんでした: {message}",
+      "pending": "まだ解かれていません",
+      "ok": "完全に定義済み",
+      "under": "{count, plural, one {残り # 自由度} other {残り # 自由度}}",
+      "over": "過拘束",
+      "inconsistent": "拘束が競合しています",
+      "conflicting": "競合: {list}",
+      "redundant": "冗長: {list}",
+      "problems": "修復が必要: {list}",
+      "selectionFree": "{count, plural, =0 {選択は完全に定義済みです} one {選択はまだ # 方向に動かせます} other {選択はまだ # 方向に動かせます}}",
+      "constraintRef": "{label} #{n}"
+    },
+    "sections": {
+      "constrain": "拘束",
+      "constraints": "拘束条件",
+      "selection": "選択",
+      "placement": "配置",
+      "style": "スタイル"
+    },
+    "selection": {
+      "count": "{count, plural, one {# 件選択中} other {# 件選択中}}",
+      "none": "何も選択されていません"
+    },
+    "actions": {
+      "construction": "作図線",
+      "fix": "固定",
+      "unfix": "固定解除",
+      "delete": "削除",
+      "driven": "従動",
+      "driving": "駆動",
+      "remove": "拘束を削除"
+    },
+    "empty": "拘束はまだありません。",
+    "operands": "必要: {list}",
+    "operand": {
+      "point": "点",
+      "line": "線",
+      "circleLike": "円または円弧",
+      "curve": "曲線"
+    },
+    "constraints": {
+      "coincident": "一致",
+      "horizontal": "水平",
+      "vertical": "垂直",
+      "parallel": "平行",
+      "perpendicular": "直交",
+      "tangent": "接線",
+      "equal": "等しい",
+      "pointOnLine": "点を線上に",
+      "midpoint": "中点",
+      "pointOnCircle": "点を円上に",
+      "symmetric": "対称",
+      "distance": "距離",
+      "horizontalDistance": "水平距離",
+      "verticalDistance": "垂直距離",
+      "angle": "角度",
+      "radius": "半径"
+    },
+    "units": {
+      "mm": "mm",
+      "cm": "cm",
+      "in": "in",
+      "pt": "pt",
+      "px": "px"
+    },
+    "fields": {
+      "x": "原点 X",
+      "y": "原点 Y",
+      "unit": "単位",
+      "drawingScale": "尺度",
+      "strokeColor": "線",
+      "strokeWidth": "幅",
+      "fill": "塗り",
+      "noFill": "塗りなし",
+      "annotations": "拘束を表示"
+    },
+    "valueAria": "{label} の値"
+  },
+  "actions": {
+    "offsetPath": "パスをオフセット",
+    "simplify": "単純化",
+    "duplicate": "複製",
+    "fill": "塗り",
+    "lock": "ロック",
+    "unlock": "ロック解除",
+    "group": "グループ化",
+    "ungroup": "グループ解除",
+    "arrange": "整列順序",
+    "toFront": "最前面へ",
+    "forward": "前面へ",
+    "backward": "背面へ",
+    "toBack": "最背面へ",
+    "align": "整列",
+    "delete": "削除",
+    "convertToPath": "パスに変換",
+    "patternFill": "パターンで塗りつぶし…",
+    "embedImage": "画像を埋め込む",
+    "linkImage": "ファイルにリンク",
+    "makeClip": "クリッピングマスクを作成",
+    "releaseClip": "クリッピングマスクを解除",
+    "join": "結合",
+    "average": "平均",
+    "averageHorizontal": "水平方向に平均",
+    "averageVertical": "垂直方向に平均",
+    "toCorner": "コーナーに変換",
+    "toSmooth": "スムーズに変換",
+    "cutAtAnchor": "アンカーポイントでパスを切断",
+    "deleteAnchor": "アンカーを削除"
+  },
+  "properties": {
+    "label": "プロパティ",
+    "document": "ドキュメント",
+    "objects": "{count, plural, one {# 個のオブジェクト} other {# 個のオブジェクト}}",
+    "pattern": "パターン",
+    "none": "なし",
+    "addPaint": "{name} を追加",
+    "removePaint": "{name} なし",
+    "sections": {
+      "artboard": "アートボード",
+      "quickActions": "クイックアクション",
+      "transform": "変形",
+      "appearance": "外観",
+      "character": "文字",
+      "connector": "コネクタ",
+      "align": "整列",
+      "pathfinder": "パスファインダー",
+      "paragraph": "段落",
+      "link": "リンクした描画"
+    },
+    "fields": {
+      "size": "サイズ",
+      "w": "W",
+      "h": "H",
+      "background": "背景",
+      "position": "位置",
+      "rotate": "回転",
+      "cornerRadius": "角の丸み",
+      "fill": "塗り",
+      "stroke": "線",
+      "weight": "太さ",
+      "opacity": "不透明度",
+      "font": "フォント",
+      "fontSize": "サイズ",
+      "routing": "経路",
+      "startCap": "始点",
+      "endCap": "終点",
+      "blend": "描画モード",
+      "leading": "行送り",
+      "tracking": "字間",
+      "kerning": "カーニング",
+      "auto": "自動",
+      "align": "整列",
+      "indents": "インデント",
+      "spacing": "間隔",
+      "indentLeft": "左インデント",
+      "indentRight": "右インデント",
+      "indentFirst": "1 行目のインデント",
+      "spaceBefore": "段落前の間隔",
+      "spaceAfter": "段落後の間隔",
+      "file": "ファイル"
+    },
+    "kinds": {
+      "rect": "長方形",
+      "ellipse": "楕円",
+      "polygon": "多角形",
+      "path": "パス",
+      "text": "文字",
+      "group": "グループ",
+      "image": "画像",
+      "connector": "コネクタ",
+      "instance": "リンクした描画",
+      "raster": "ピクセル",
+      "compound": "複合シェイプ",
+      "object": "オブジェクト",
+      "layer": "レイヤー",
+      "clipGroup": "クリップグループ",
+      "clippingPath": "クリッピングパス"
+    },
+    "align": {
+      "left": "左揃え",
+      "center": "中央揃え",
+      "right": "右揃え"
+    },
+    "routing": {
+      "straight": "直線",
+      "orthogonal": "直角",
+      "curved": "曲線"
+    },
+    "cap": {
+      "none": "なし",
+      "arrow": "矢印",
+      "dot": "ドット"
+    },
+    "alignEdge": {
+      "left": "左端を揃える",
+      "centerH": "水平方向の中心を揃える",
+      "right": "右端を揃える",
+      "top": "上端を揃える",
+      "middleV": "垂直方向の中心を揃える",
+      "bottom": "下端を揃える"
+    },
+    "distributeH": "水平方向に等間隔に配置",
+    "distributeV": "垂直方向に等間隔に配置",
+    "alignTo": "揃える基準…",
+    "pathfinder": {
+      "unite": "合体",
+      "minusFront": "前面で型抜き",
+      "intersect": "交差",
+      "exclude": "除外",
+      "expand": "Expand"
+    },
+    "kerning": {
+      "auto": "自動",
+      "none": "なし"
+    },
+    "link": {
+      "missing": "このファイルは描画として読み込めませんでした。読み込めるまで、リンクには何も表示されません。",
+      "readAgain": "ファイルを再読み込み"
+    }
+  },
+  "layers": {
+    "label": "レイヤー",
+    "layerFallback": "レイヤー",
+    "newLayer": "新しいレイヤー",
+    "delete": "選択を削除",
+    "search": "レイヤーを検索",
+    "count": "{count, plural, one {# 個のレイヤー} other {# 個のレイヤー}}"
+  },
+  "options": {
+    "weight": "太さ",
+    "name": "名前",
+    "newArtboard": "新しいアートボード",
+    "deleteArtboard": "アートボードを削除"
+  },
+  "commands": {
+    "groups": {
+      "object": "オブジェクト",
+      "view": "表示",
+      "file": "ファイル"
+    },
+    "selectAll": "すべて選択",
+    "swapFillStroke": "塗りと線を入れ替え",
+    "defaultFillStroke": "塗りと線を初期設定に戻す",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "fitArtboard": "アートボードをウィンドウに合わせる",
+    "actualSize": "実寸表示",
+    "resetRotation": "表示の回転をリセット",
+    "snapToGrid": "グリッドにスナップ"
+  },
+  "hints": {
+    "tools": {
+      "select": "**クリック** でオブジェクトを選択 | **Shift+クリック** で追加 | **ドラッグ** で移動 | **Alt+ドラッグ** で複製",
+      "direct": "**クリック** で図形のアンカーを表示 | 空いたキャンバスで **ドラッグ** してアンカーを選択",
+      "directOnPath": "アンカーまたはハンドルを **ドラッグ** で移動 | **Shift+クリック** でアンカーを追加 | 空いたキャンバスで **ドラッグ** してアンカーを選択",
+      "lasso": "オブジェクトの周りを **ドラッグ** で選択 | **Shift+ドラッグ** で追加",
+      "rect": "**ドラッグ** で描画 | **Shift+ドラッグ** で正方形 | **Alt+ドラッグ** で中心から描画",
+      "ellipse": "**ドラッグ** で描画 | **Shift+ドラッグ** で正円 | **Alt+ドラッグ** で中心から描画",
+      "polygon": "中心から **ドラッグ** で描画",
+      "star": "中心から **ドラッグ** で描画",
+      "line": "**ドラッグ** で描画 | **Shift+ドラッグ** で 45° 単位",
+      "connector": "2 つのオブジェクトを **クリック** して接続",
+      "pen": "**クリック** で角を追加 | **ドラッグ** でスムーズな点を追加",
+      "penDrawing": "最初の点を **クリック** で閉じる | **Enter** で完了 | **ドラッグ** でスムーズな点を追加",
+      "curvature": "パスが通る点を **クリック** で追加",
+      "curvatureDrawing": "最初の点を **クリック** で閉じる | **Enter** で完了",
+      "pencil": "**ドラッグ** でフリーハンドのパスを描く",
+      "eraser": "塗りのある図形の上を **ドラッグ** で消去 | **[ ]** でサイズを変更",
+      "sketch": "**クリック** で点を配置 | **Enter** で完了 | **Esc** でキャンセル",
+      "rotate": "選択を **ドラッグ** で回転 | **Shift+ドラッグ** で 15° 単位",
+      "text": "**クリック** で入力 | 文字を **クリック** で編集",
+      "sticky": "**クリック** でメモを配置",
+      "hand": "**ドラッグ** でスクロール | **Space** を押すと、どのツールでもスクロール",
+      "zoom": "**クリック** で拡大 | **Alt+クリック** で縮小 | **Ctrl+ホイール** で、どのツールでもズーム",
+      "eyedropper": "色を **クリック** して、塗りまたは線に使う色として取得",
+      "wire": "2 つのピンの間を **ドラッグ** して接続",
+      "symbol": "**クリック** でシンボルを配置",
+      "junction": "配線を **クリック** して接続点を配置",
+      "netlabel": "配線を **クリック** してネット名を付ける",
+      "addAnchor": "パスの線分を **クリック** してアンカーを追加",
+      "deleteAnchor": "アンカーを **クリック** して削除",
+      "anchorPoint": "アンカーを **クリック** で角またはスムーズに切り替え | 角を **ドラッグ** でハンドルを出す | ハンドルを **ドラッグ** で単独移動",
+      "scissors": "アンカーまたは線分を **クリック** して、そこでパスを切断",
+      "paintbrush": "**ドラッグ** で線を描く | **[ ]** でサイズを変更",
+      "artboard": "右端または下端を **ドラッグ** でサイズを変更 | 角を **Shift+ドラッグ** で縦横比を維持",
+      "rotateView": "**ドラッグ** で表示を回転 | **Shift+ドラッグ** で 15° 単位 | **Esc** で表示をリセット",
+      "lassoAnchors": "アンカーの周りを **ドラッグ** で選択 | **Shift+ドラッグ** で追加"
+    }
+  },
+  "status": {
+    "artboard": "アートボード",
+    "viewRotation": "表示の回転",
+    "artboardN": "アートボード {n}"
+  },
+  "panels": {
+    "properties": "プロパティ",
+    "layers": "レイヤー",
+    "artboards": "アートボード",
+    "library": "ライブラリ",
+    "libraryUnavailable": "ここではライブラリを使用できません。"
+  },
+  "operations": {
+    "offsetPath": {
+      "label": "パスをオフセット",
+      "description": "図形の輪郭から指定の距離にある新しいパスです（負の値のときは内側）。図形の背面に、その塗りとともに配置されます。",
+      "params": {
+        "node": "図形",
+        "distance": "距離",
+        "join": "角"
+      },
+      "values": {
+        "join": {
+          "round": "丸",
+          "miter": "マイター"
+        }
+      }
+    },
+    "simplify": {
+      "label": "単純化",
+      "description": "ほぼ同じ輪郭を保ちながら、アンカーを減らしたパスです。鋭い角は角のまま残ります。",
+      "params": {
+        "node": "パス",
+        "tolerance": "許容差"
+      }
+    },
+    "distribute": {
+      "label": "等間隔に配置",
+      "description": "3 つ以上のオブジェクトを 1 つの軸に沿って並べます。最初と最後の間を等間隔にするか、最初のオブジェクトから指定の間隔で並べます。",
+      "params": {
+        "nodes": "オブジェクト",
+        "axis": "軸",
+        "gap": "間隔"
+      },
+      "values": {
+        "axis": {
+          "horizontal": "水平",
+          "vertical": "垂直"
+        }
+      }
+    },
+    "align": {
+      "label": "整列",
+      "description": "オブジェクトを、その周囲の枠またはアートボードの、1 つの端または中心線に揃えます。1 つだけのオブジェクトは、アートボードに揃えます。",
+      "params": {
+        "nodes": "オブジェクト",
+        "edge": "端",
+        "to": "基準"
+      },
+      "values": {
+        "edge": {
+          "left": "左端",
+          "centerH": "水平方向の中心",
+          "right": "右端",
+          "top": "上端",
+          "middleV": "垂直方向の中心",
+          "bottom": "下端"
+        },
+        "to": {
+          "selection": "選択",
+          "artboard": "アートボード"
+        }
+      }
+    },
+    "insertDrawing": {
+      "label": "描画を挿入",
+      "description": "別の描画の最初のアートボードを、表示中のアートボード上に、ファイル名の新しいレイヤーとして配置します。コピーは描画のシェイプを保持します（各レイヤーはグループになります）。リンクはファイル名を保持し、この描画を開くたびに、その時点のファイルを表示します。",
+      "params": {
+        "drawing": "描画",
+        "mode": "挿入方法"
+      },
+      "values": {
+        "mode": {
+          "copy": "コピー",
+          "link": "リンク"
+        }
+      }
+    },
+    "export": {
+      "label": "書き出し",
+      "description": "図面のアートボードを PNG、WebP、SVG、PDF ファイルとして図面の隣に書き出します。1 つのアートボード、または各アートボード（それぞれ 1 ファイル、PDF ではページ）。図面は変更されません。",
+      "params": {
+        "format": "形式",
+        "artboards": "アートボード",
+        "page": "アートボード",
+        "scale": "倍率"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "webp": "WebP",
+          "svg": "SVG",
+          "pdf": "PDF"
+        },
+        "artboards": {
+          "current": "この 1 つ",
+          "all": "すべて"
+        }
+      }
+    }
+  },
+  "tools": {
+    "polygon": {
+      "label": "多角形",
+      "options": {
+        "sides": "辺の数"
+      }
+    },
+    "star": {
+      "label": "星形",
+      "options": {
+        "points": "頂点数",
+        "innerRadius": "内側の半径"
+      }
+    },
+    "paintbrush": {
+      "label": "ペイントブラシ",
+      "options": {
+        "brush": "ブラシ",
+        "size": "サイズ"
+      },
+      "values": {
+        "brush": {
+          "calligraphic45": "カリグラフィ 45°",
+          "calligraphicRound": "カリグラフィーの丸",
+          "taper": "テーパー",
+          "taperEnd": "終端テーパー",
+          "ribbon": "リボン"
+        }
+      }
+    },
+    "eraser": {
+      "label": "消しゴム",
+      "options": {
+        "size": "サイズ"
+      }
+    },
+    "sketch": {
+      "label": "スケッチ",
+      "options": {
+        "shape": "描画"
+      },
+      "values": {
+        "shape": {
+          "line": "線",
+          "rect": "長方形",
+          "circle": "円",
+          "arc": "円弧",
+          "spline": "スプライン",
+          "point": "点"
+        }
+      }
+    },
+    "netlabel": {
+      "label": "ネットラベル",
+      "options": {
+        "name": "ネット"
+      }
+    }
+  }
+}

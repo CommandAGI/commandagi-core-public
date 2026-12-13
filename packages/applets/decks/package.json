@@ -1,0 +1,62 @@
+{
+  "name": "@commandagi/app-decks",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "CommandAGI Deck editor — the slide-deck core (a deck, `.deck.tsx` in code): a graph-native document over the universal op-graph (slides, masters, layouts, placeholders, themes, notes, transitions, live cross-document embeds), a scene compiler onto @commandagi/2d-core, and exports that all consume the same Scene2D and TextLayoutPlan. Pure TS, shared by the web editor and the api Worker.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./richtext": "./src/richtext.ts",
+    "./document": "./src/document.ts",
+    "./code-source": "./src/code-source.ts",
+    "./scene": "./src/scene.ts",
+    "./export": "./src/export.ts",
+    "./export-pdf": "./src/export-pdf.ts",
+    "./export-pptx": "./src/export-pptx.ts",
+    "./raster": "./src/raster.ts",
+    "./operations": "./src/operations.ts",
+    "./deck-operations": "./src/deck-operations.ts",
+    "./registry": "./src/registry.ts",
+    "./ui": "./src/ui/DeckEditor.tsx",
+    "./app": "./src/app.ts",
+    "./tools": "./src/tools.ts"
+  },
+  "imports": {
+    "#script-face-data": {
+      "workerd": "./src/fonts-data.ts",
+      "default": "./src/fonts-data-unavailable.ts"
+    },
+    "#svg-drawer": {
+      "workerd": "./src/svg-drawer-workerd.ts",
+      "default": "./src/raster-local.ts"
+    },
+    "#resvg-wasm": {
+      "workerd": "./src/resvg-wasm-workerd.ts",
+      "default": "./src/resvg-wasm-unavailable.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test $(find . -path ./node_modules -prune -o -path ./eval -prune -o -name \"*.test.ts\" -print)"
+  },
+  "dependencies": {
+    "@commandagi/2d-core": "workspace:*",
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/document": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "@expo-google-fonts/noto-sans-arabic": "^0.4.3",
+    "@resvg/resvg-wasm": "^2.6.2",
+    "fflate": "^0.8.3",
+    "nanoid": "^5.1.11",
+    "pdf-lib": "^1.17.1",
+    "pptxgenjs": "^3.12.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.2",
+    "typescript": "^5.7.0"
+  }
+}

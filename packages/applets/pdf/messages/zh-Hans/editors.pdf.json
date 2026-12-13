@@ -1,0 +1,1027 @@
+{
+  "pdfApp": {
+    "kind": "PDF",
+    "opening": "正在打开…",
+    "building": "正在生成 PDF…",
+    "password": {
+      "title": "此 PDF 受保护",
+      "prompt": "输入密码以打开它。",
+      "label": "密码",
+      "open": "打开",
+      "wrong": "密码不正确。"
+    },
+    "failed": "无法打开此 PDF：{reason}",
+    "empty": "此代码中的 PDF 还没有页面。",
+    "emptyTeach": "添加此文件夹中某个 PDF 的页面，或添加一个空白页。您添加的每一页都是代码中的一个 <page>。",
+    "notWritten": "未写入上一次更改：{reason}",
+    "pages": "{count, plural, other {# 页}}",
+    "cancel": "取消",
+    "done": "完成",
+    "apply": "应用",
+    "findTools": "查找工具和命令",
+    "tasks": {
+      "label": "任务",
+      "all": "所有工具",
+      "read": "阅读",
+      "edit": "编辑",
+      "convert": "转换",
+      "sign": "签名"
+    },
+    "hub": {
+      "title": "所有工具",
+      "fillsign": "填写和签名",
+      "edit": "编辑 PDF",
+      "combine": "合并文件",
+      "organize": "组织页面",
+      "comment": "添加注释",
+      "redact": "涂黑 PDF",
+      "prepare": "准备表单",
+      "stamp": "添加图章",
+      "certificate": "使用证书",
+      "compare": "比较文件",
+      "hidden": "删除隐藏信息",
+      "watermark": "添加水印",
+      "transitions": "页面切换"
+    },
+    "hubKeys": {
+      "export": "另存为、图像、png、jpeg、文本、打印",
+      "fillsign": "填写、表单、签名、签字、首字母",
+      "edit": "文字、图像、添加、替换、移动、字体、页眉、页脚",
+      "create": "新建、空白、图像",
+      "combine": "合并、连接、文件",
+      "organize": "页面、重新排序、旋转、删除、插入、提取",
+      "comment": "注释、便笺、高亮、标记、审阅",
+      "ocr": "识别、文本、扫描",
+      "protect": "密码、加密、权限",
+      "redact": "涂黑、删除、遮盖、隐藏",
+      "compress": "优化、减小、大小、更小",
+      "prepare": "表单、域、创建",
+      "stamp": "已批准、草稿、机密",
+      "certificate": "数字签名、ID、认证",
+      "compare": "差异、更改、不同",
+      "split": "分离、页面、文件",
+      "headerFooter": "页码、日期、页眉",
+      "bates": "法律、编号、前缀、证据",
+      "hidden": "清理、元数据、附件、脚本、JavaScript、书签、图层、私有数据",
+      "deleteLayer": "图层、可选内容、移除",
+      "mergeLayer": "图层、可选内容、合并",
+      "watermark": "水印、背景、图章、草稿、机密、后面",
+      "transitions": "演示、幻灯片、效果、动画、切换"
+    },
+    "groups": {
+      "tools": "工具",
+      "view": "视图",
+      "navigate": "导航",
+      "pages": "页面",
+      "comments": "注释",
+      "panels": "面板",
+      "edit": "编辑",
+      "pointer": "指针"
+    },
+    "tools": {
+      "select": "选择",
+      "hand": "抓手",
+      "sign": "签名",
+      "certbox": "放置签名"
+    },
+    "hint": {
+      "select": "经过文本以选中它",
+      "hand": "以移动页面",
+      "note": "以放置便笺",
+      "textbox": "以放置文本框",
+      "highlight": "经过文本以高亮它",
+      "underline": "经过文本以添加下划线",
+      "strikeout": "经过文本以添加删除线",
+      "squiggly": "经过文本以标记它",
+      "draw": "以绘制笔画",
+      "rectangle": "以绘制矩形",
+      "ellipse": "以绘制椭圆",
+      "line": "以绘制直线",
+      "arrow": "以绘制箭头",
+      "sign": "以放置您的签名",
+      "stamp": "以放置图章",
+      "redact": "经过某个区域以标记涂黑",
+      "field": "以添加表单域",
+      "certbox": "以放置签名",
+      "selectText": "经过文本以选中它",
+      "find": "以查找",
+      "commands": "以查找工具和命令",
+      "moveComment": "以移动注释",
+      "deleteComment": "以删除它",
+      "organizeClick": "页面以选中它",
+      "organizeDrag": "页面以移动它们",
+      "organizeShift": "以选择一个范围",
+      "redactDrag": "经过某个区域以标记它",
+      "redactText": "以标记文本",
+      "prepareDrag": "以绘制域",
+      "prepareClick": "以按常用大小放置",
+      "stampClick": "以放置图章",
+      "stampDrag": "以调整大小",
+      "certDrag": "以绘制签名的显示位置",
+      "editClick": "编辑文字或选择图像",
+      "editDrag": "移动它",
+      "prepareMove": "在域上拖动以移动，拖角以调整大小"
+    },
+    "keys": {
+      "click": "单击",
+      "drag": "拖动",
+      "shiftClick": "Shift+单击",
+      "selectText": "选择文本"
+    },
+    "cmd": {
+      "find": "在文档中查找",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "actualSize": "实际大小",
+      "fitPage": "适合页面",
+      "fitWidth": "适合宽度",
+      "single": "单页",
+      "two": "双页",
+      "scroll": "连续滚动",
+      "rotateViewCw": "顺时针旋转视图",
+      "rotateViewCcw": "逆时针旋转视图",
+      "darkPages": "深色页面",
+      "lightPages": "浅色页面",
+      "print": "打印",
+      "nextPage": "下一页",
+      "previousPage": "上一页",
+      "firstPage": "第一页",
+      "lastPage": "最后一页",
+      "goToPage": "转到页面",
+      "rotatePageCw": "顺时针旋转页面",
+      "rotatePageCcw": "逆时针旋转页面",
+      "deletePage": "删除页面",
+      "insertBlank": "在后面插入空白页",
+      "highlightSelection": "高亮所选文本",
+      "underlineSelection": "为所选文本添加下划线",
+      "strikeSelection": "为所选文本添加删除线",
+      "deleteComment": "删除注释",
+      "undo": "撤销",
+      "redo": "重做",
+      "show_comments": "显示注释",
+      "show_bookmarks": "显示书签",
+      "show_pages": "显示页面缩略图",
+      "show_fields": "显示表单域",
+      "show_layers": "显示图层",
+      "show_attachments": "显示附件",
+      "show_properties": "显示文档属性",
+      "nextMarkTool": "下一个文本标记工具",
+      "removeHeaderFooter": "移除页眉和页脚",
+      "removeBates": "移除贝茨编号",
+      "removeWatermark": "移除水印"
+    },
+    "panels": {
+      "comments": "注释",
+      "bookmarks": "书签",
+      "pages": "页面",
+      "fields": "表单域",
+      "layers": "图层",
+      "attachments": "附件",
+      "properties": "属性"
+    },
+    "status": {
+      "page": "页面",
+      "view": "页面视图"
+    },
+    "find": {
+      "label": "在文档中查找",
+      "placeholder": "查找",
+      "count": "第 {at} 个，共 {count} 个",
+      "none": "无匹配项",
+      "matchCase": "区分大小写",
+      "wholeWord": "全字匹配",
+      "previous": "上一个匹配项",
+      "next": "下一个匹配项",
+      "close": "关闭查找"
+    },
+    "banner": {
+      "fields": "{count, plural, other {此文档包含 # 个交互式表单域。}}",
+      "highlightFields": "高亮显示域",
+      "hideFields": "隐藏域高亮",
+      "signed": "签名者：{names}。",
+      "signatureValid": "所有签名均有效，且文档自签名后未发生更改。",
+      "signatureUntrusted": "签名完好：文档自签名后未发生更改。签名者的身份不受信任。",
+      "signatureChanged": "签名完好。文档在签名后被更改。",
+      "signatureBroken": "有一个签名已损坏：已签名的内容发生了更改。",
+      "signatureUnknown": "有一个签名无法检查。",
+      "protected": "此文档受保护。部分工具不可用。",
+      "protectedOwner": "此文档受密码保护。您使用权限密码打开了它。",
+      "permissions": "权限"
+    },
+    "sig": {
+      "verify": "验证",
+      "details": "详细信息",
+      "empty": "空签名域 {field}",
+      "intact": "有效。文档自签名后未发生更改。",
+      "intactChanged": "对已签名的内容有效。文档在签名后被更改。",
+      "broken": "已损坏：已签名的内容发生了更改。",
+      "unsupported": "未检查：{why}",
+      "selfSigned": "自签名。",
+      "issuedBy": "颁发者：{issuer}。",
+      "notTrusted": "不是受信任的身份。",
+      "timestamped": "{authority} 于 {time} 加盖时间戳。",
+      "timestampBroken": "时间戳不匹配：{why}",
+      "addValidation": "添加验证数据",
+      "validationHint": "将证书、吊销列表和 OCSP 应答存入文件，以便以后无需网络即可检查签名。",
+      "validationAdded": "已添加 {certs} 个证书、{crls} 个吊销列表和 {ocsps} 个 OCSP 应答。",
+      "validationFailed": "{count} 个地址无法读取（{url}：{why}）。",
+      "revoked": "已于 {at} 吊销：此证书不可信。",
+      "certificateExpired": "检查时签名证书已过期。",
+      "certificateNotYetValid": "检查时签名证书尚未生效。"
+    },
+    "palette": {
+      "copy": "复制",
+      "redact": "涂黑"
+    },
+    "pending": {
+      "note": "写一条便笺",
+      "textbox": "输入文本",
+      "post": "发布"
+    },
+    "comment": {
+      "tool": "注释工具",
+      "author": "作者",
+      "color": "颜色"
+    },
+    "kinds": {
+      "note": "便笺",
+      "textbox": "文本框",
+      "highlight": "高亮",
+      "underline": "下划线",
+      "strikeout": "删除线",
+      "squiggly": "波浪线",
+      "draw": "绘图",
+      "rectangle": "矩形",
+      "ellipse": "椭圆",
+      "line": "直线",
+      "polygon": "多边形",
+      "polyline": "折线",
+      "stamp": "图章",
+      "caret": "插入文本",
+      "attachment": "附件"
+    },
+    "comments": {
+      "add": "添加注释",
+      "addOn": "在第 {page} 页添加注释",
+      "search": "搜索注释",
+      "showResolved": "已解决",
+      "emptyTitle": "还没有注释",
+      "emptyText": "选择文本并选择“高亮”，或选择便笺 (N) 后单击页面。注释是真正的 PDF 注释：每个阅读器都会显示它们。",
+      "page": "第 {page} 页",
+      "reply": "回复",
+      "replyTo": "回复 {name}",
+      "replyPlaceholder": "回复",
+      "resolve": "解决",
+      "reopen": "重新打开",
+      "resolved": "已解决",
+      "resolvedBy": "由 {name} 解决",
+      "reopenedBy": "由 {name} 重新打开",
+      "stateBy": "{state}：{name}",
+      "delete": "删除",
+      "editText": "编辑文本",
+      "anonymous": "匿名",
+      "move": "移动注释"
+    },
+    "bookmarks": {
+      "add": "添加书签",
+      "delete": "删除书签",
+      "rename": "重命名书签",
+      "title": "书签标题",
+      "move": "移动书签",
+      "untitled": "第 {page} 页",
+      "emptyTitle": "没有书签",
+      "emptyText": "为您正在阅读的页面添加书签。将一个书签拖到另一个书签上即可嵌套。"
+    },
+    "thumbs": {
+      "go": "转到第 {page} 页"
+    },
+    "fields": {
+      "emptyTitle": "没有表单域",
+      "emptyText": "准备表单以添加文本域、复选框、列表和签名域。",
+      "on": "开",
+      "off": "关",
+      "signed": "已签名",
+      "unsigned": "未签名",
+      "nowhere": "不在任何页面上",
+      "remove": "移除 {name}",
+      "emptyPreparing": "在页面上单击或拖动以添加字段。",
+      "tabOrder": "Tab 键顺序",
+      "orderListed": "按列表",
+      "orderRow": "按行",
+      "orderColumn": "按列",
+      "orderStructure": "按结构",
+      "required": "必填",
+      "buttons": "{count} 个按钮",
+      "properties": "字段属性",
+      "rename": "重命名字段",
+      "tooltip": "工具提示",
+      "default": "默认值",
+      "multiline": "多行",
+      "readOnly": "只读"
+    },
+    "layers": {
+      "emptyTitle": "没有图层",
+      "emptyText": "此文档没有可选内容。",
+      "note": "显示和隐藏图层只改变视图，不改变文件。",
+      "offWhenOpened": "打开时隐藏",
+      "lock": "锁定图层",
+      "unlock": "解锁图层",
+      "rename": "重命名图层",
+      "move": "移动图层",
+      "showWhenOpened": "打开文件时显示",
+      "hideWhenOpened": "打开文件时隐藏",
+      "whenOpened": "打开时的图层状态"
+    },
+    "attachments": {
+      "add": "附加文件",
+      "save": "保存到此文件夹",
+      "remove": "移除附件",
+      "emptyTitle": "没有附件",
+      "emptyText": "此 PDF 中包含的文件显示在这里。"
+    },
+    "props": {
+      "description": "说明",
+      "title": "标题",
+      "author": "作者",
+      "subject": "主题",
+      "keywords": "关键字",
+      "creator": "应用程序",
+      "producer": "PDF 生成器",
+      "created": "创建时间",
+      "modified": "修改时间",
+      "edit": "编辑属性",
+      "file": "文件",
+      "name": "名称",
+      "size": "大小",
+      "version": "版本",
+      "pages": "页数",
+      "pageSize": "页面大小",
+      "labels": "页面标签",
+      "labelsNone": "页码",
+      "labelsEdit": "编辑",
+      "labelFrom": "起始页",
+      "labelStyle": "样式",
+      "labelPrefix": "前缀",
+      "labelStart": "起始编号",
+      "labelAdd": "添加范围",
+      "labelRemove": "移除范围",
+      "styleNone": "无",
+      "styleD": "1, 2, 3",
+      "styler": "i, ii, iii",
+      "styleR": "I, II, III",
+      "stylea": "a, b, c",
+      "styleA": "A, B, C",
+      "security": "安全性",
+      "protection": "保护",
+      "encrypted": "密码 ({cipher})",
+      "notEncrypted": "无",
+      "openedWith": "打开方式",
+      "ownerPassword": "权限密码",
+      "userPassword": "打开密码",
+      "signatures": "签名",
+      "fonts": "字体",
+      "fontsReading": "正在读取字体…",
+      "fontsNone": "没有字体。",
+      "embedded": "已嵌入",
+      "notEmbedded": "未嵌入"
+    },
+    "perms": {
+      "printing": "打印",
+      "copying": "复制文本和图像",
+      "modifying": "更改文档",
+      "annotating": "注释",
+      "fillingForms": "填写表单域",
+      "documentAssembly": "插入、删除和旋转页面",
+      "contentAccessibility": "供屏幕阅读器使用的文本"
+    },
+    "organize": {
+      "pages": "页面",
+      "selected": "{count, plural, other {已选择 # 页}}",
+      "rotateCcw": "逆时针旋转",
+      "rotateCw": "顺时针旋转",
+      "delete": "删除页面",
+      "insertBlank": "插入空白页",
+      "insertFrom": "从文件插入",
+      "extract": "提取到新文件",
+      "pagesName": "页面 {range}",
+      "move": "移动页面",
+      "size": "大小"
+    },
+    "combine": {
+      "add": "添加文件",
+      "combine": "合并",
+      "combinedName": "已合并",
+      "files": "要合并的文件",
+      "name": "文件名",
+      "remove": "移除",
+      "selected": "{count, plural, other {已选择 # 个文件}}",
+      "status": "{files, plural, other {# 个文件}} · {pages, plural, other {# 页}}",
+      "teach": "添加要与此文件合并的文件。将它们拖动到您想要的顺序。"
+    },
+    "split": {
+      "part": "第 {n} 部分"
+    },
+    "redact": {
+      "find": "查找文本",
+      "markAll": "全部标记",
+      "noMatch": "没有与“{query}”匹配的内容。",
+      "clear": "清除标记",
+      "count": "{count, plural, =0 {没有标记} other {# 个标记}}",
+      "marks": "涂黑",
+      "area": "区域",
+      "removeMark": "移除标记",
+      "teach": "拖过某个区域或选择文本以标记它。“查找文本”会标记每个匹配项。在您应用之前，不会删除任何内容。",
+      "apply": "应用涂黑",
+      "applyTitle": "应用涂黑",
+      "applyConfirm": "{count, plural, other {删除 # 个已标记区域}}",
+      "warning": "{pages, plural, other {# 页}}上{count, plural, other {# 个标记}}下的内容将从文件中删除：包括文本、图像和绘图，而不只是被遮盖。",
+      "warningUndo": "文件会立即写入。只有当此文档在这里保持打开时，“撤销”才能恢复内容；之后内容将永久消失。",
+      "warningCode": "标记以 <redact> 的形式写入代码。由代码生成的 PDF 会删除这些内容；源文件保留其原有内容。",
+      "done": "已在 {pages, plural, other {# 页}}上删除 {glyphs} 段文本和 {images} 个图像。",
+      "doneCode": "涂黑已写入代码。",
+      "whole": "{count} 项被整体删除（{what}：{why}）。",
+      "repeatsDone": "重复这些文字的 {count} 处也已删除。",
+      "repeats": "同时删除文件中重复这些文字的 {count} 处：",
+      "repeat": {
+        "metadata": "元数据",
+        "bookmarks": "书签",
+        "attachments": "附件",
+        "javascript": "脚本",
+        "formValues": "表单值",
+        "comments": "注释"
+      }
+    },
+    "prepare": {
+      "textName": "文本",
+      "checkboxName": "复选框",
+      "dropdownName": "下拉列表",
+      "listName": "列表",
+      "signatureName": "签名",
+      "name": "名称",
+      "options": "选项",
+      "optionsHint": "一, 二, 三",
+      "option": "选项 {n}",
+      "add": "添加表单域",
+      "taken": "表单中已有名为 {name} 的域。",
+      "count": "{count, plural, =0 {没有域} other {# 个域}}",
+      "radioName": "选项",
+      "choice": "选项 {n}",
+      "optionTaken": "该组已有 {option} 的按钮。",
+      "addButton": "添加单选按钮",
+      "group": "组",
+      "buttonOption": "选项",
+      "required": "必填",
+      "moveField": "移动表单域"
+    },
+    "stamp": {
+      "hint": "单击页面以放置它。"
+    },
+    "cert": {
+      "id": "数字身份证",
+      "none": "暂无",
+      "createShort": "创建 ID",
+      "create": "创建",
+      "createTitle": "创建自签名数字身份证",
+      "createText": "为您的姓名生成新密钥和证书，在此应用打开期间保存在内存中。其他人看到的是自签名签名：它证明文档未被更改，但不能证明您的身份。",
+      "name": "姓名",
+      "email": "电子邮件",
+      "organization": "组织",
+      "selfSigned": "{name}（自签名）",
+      "open": "打开 ID 文件",
+      "passwordTitle": "解锁 {name}",
+      "password": "密码",
+      "unlock": "解锁",
+      "memoryOnly": "密码仅使用一次，不会被保存。密钥只保存在内存中。",
+      "save": "保存 ID",
+      "saveTitle": "保存数字身份证",
+      "saveText": "在此文档旁写入一个 PKCS #12 文件 (.p12)，用您选择的密码锁定。请妥善保管此文件：它包含您的签名密钥。",
+      "newPassword": "文件密码",
+      "passwordShort": "请使用至少 8 个字符的密码。",
+      "where": "签名",
+      "inField": "在域 {name} 中",
+      "drawBox": "绘制方框",
+      "invisible": "不可见",
+      "reason": "原因",
+      "location": "位置",
+      "sign": "签名",
+      "timestamp": "时间戳"
+    },
+    "compress": {
+      "measuring": "正在测量…",
+      "preview": "{before} → {after}（−{saved}%）",
+      "done": "已压缩到 {size}。"
+    },
+    "protect": {
+      "remove": "移除保护",
+      "needPassword": "请输入密码。",
+      "done": "已保护。任何人打开此文件都需要密码。"
+    },
+    "ocr": {
+      "done": "已在 {pages, plural, other {# 页}}上识别 {words} 个单词。",
+      "nothing": "每一页都已有文本。"
+    },
+    "export": {
+      "pageName": "第 {n} 页",
+      "printName": "打印",
+      "wrote": "{count, plural, other {已写入 # 个文件}}"
+    },
+    "compare": {
+      "intro": "选择此文档的一个旧版本。文本中的更改会列出，并在两个文档上标记。",
+      "choose": "选择文件",
+      "another": "其他文件",
+      "compare": "比较",
+      "older": "旧版：{name}",
+      "newer": "当前：{name}",
+      "changes": "更改",
+      "count": "{count, plural, =0 {没有更改} other {# 处更改}}",
+      "teach": "选择要比较的文件。",
+      "identical": "两个文档相同。",
+      "sameText": "文本相同；页面外观不同。",
+      "inserted": "已插入",
+      "deleted": "已删除",
+      "replaced": "已替换",
+      "pageDiffers": "第 {page} 页：{share}% 的内容外观不同"
+    },
+    "create": {
+      "pickImages": "选择图像",
+      "untitled": "无标题",
+      "needImages": "请至少选择一张图片。"
+    },
+    "fill": {
+      "hint": "单击某个域以填写它。",
+      "noFields": "没有域：可在任意位置添加文本。",
+      "count": "{count, plural, other {# 个域}}",
+      "fill": "填写表单",
+      "addText": "添加文本",
+      "addSignature": "添加签名",
+      "placeSignature": "放置签名",
+      "addInitials": "添加首字母",
+      "placeInitials": "放置首字母",
+      "newSignature": "新签名",
+      "signHere": "在此签名"
+    },
+    "sign": {
+      "createSignature": "创建签名",
+      "createInitials": "创建首字母",
+      "how": "方式",
+      "type": "键入",
+      "draw": "绘制",
+      "image": "图像",
+      "yourName": "您的姓名",
+      "yourInitials": "您的首字母",
+      "style": "样式",
+      "script": "手写体",
+      "serif": "衬线",
+      "sans": "无衬线",
+      "drawHere": "在框中绘制您的签名。",
+      "clear": "清除",
+      "pickImage": "选择图片",
+      "use": "使用"
+    },
+    "edit": {
+      "addText": "添加文字",
+      "addImage": "添加图像",
+      "placeImage": "点击页面放置",
+      "format": "格式",
+      "image": "图像",
+      "font": "字体",
+      "families": {
+        "sans": "无衬线",
+        "serif": "衬线",
+        "mono": "等宽"
+      },
+      "size": "字号",
+      "style": "样式",
+      "bold": "粗体",
+      "italic": "斜体",
+      "color": "颜色",
+      "align": "对齐",
+      "aligns": {
+        "left": "左对齐",
+        "center": "居中",
+        "right": "右对齐"
+      },
+      "delete": "删除",
+      "replace": "替换",
+      "move": "移动",
+      "editText": "编辑文字",
+      "position": "位置",
+      "dimensions": "页面上的尺寸",
+      "pixels": "像素",
+      "substituted": "已用 {font} 排版：文档的字体缺少其中部分字符的字形。",
+      "underline": "下划线",
+      "charSpacing": "字符间距",
+      "hScale": "水平缩放",
+      "orientation": "方向",
+      "rotateLeft": "逆时针旋转图像",
+      "rotateRight": "顺时针旋转图像",
+      "flipX": "水平翻转图像",
+      "flipY": "垂直翻转图像"
+    },
+    "picker": {
+      "computer": "从此计算机…",
+      "filter": "筛选",
+      "reading": "正在读取文件夹…",
+      "noneTitle": "没有可选择的文件",
+      "noneText": "此文件夹中没有 {kinds} 文件。",
+      "use": "选择",
+      "useMany": "选择 {count} 个"
+    },
+    "hf": {
+      "insert": "插入",
+      "page": "页码",
+      "pages": "总页数",
+      "date": "日期",
+      "file": "文件名",
+      "remove": "移除",
+      "needText": "请至少在一个位置输入文字。"
+    },
+    "bates": {
+      "more": "继续编号到",
+      "written": "已为 {count} 个文件编号，从 {first} 到 {last}。",
+      "noFiles": "只有文件夹中的 PDF 文件才能继续为更多文件编号。"
+    },
+    "hidden": {
+      "remove": "删除",
+      "done": "已删除 {count} 项隐藏信息。",
+      "scanning": "正在检查文件…",
+      "noneTitle": "没有隐藏信息",
+      "noneText": "此文件不含元数据、附件、注释、表单、隐藏文本或图层、书签、脚本或私有数据。",
+      "metadata": "元数据",
+      "attachments": "文件附件",
+      "comments": "注释和标记",
+      "formFields": "表单字段",
+      "hiddenText": "隐藏文本",
+      "hiddenLayers": "隐藏图层",
+      "bookmarks": "书签",
+      "actions": "链接、动作和脚本",
+      "privateData": "其他应用程序的私有数据",
+      "more": "还有 {count} 项",
+      "note": "文件将整体重写，删除的内容不会留在早期版本中。表单字段会绘制到其页面中。",
+      "count": "{count, plural, =0 {未选择} other {# 项}}"
+    },
+    "missing": "无法读取 {name}。",
+    "watermark": {
+      "pick": "为水印选择图片",
+      "done": "水印已加在页面上。"
+    }
+  },
+  "operations": {
+    "split": {
+      "label": "拆分 PDF",
+      "params": {
+        "by": "拆分依据",
+        "every": "每个文件的页数",
+        "ranges": "范围"
+      },
+      "values": {
+        "by": {
+          "every": "页数",
+          "ranges": "页面范围",
+          "bookmarks": "顶级书签"
+        }
+      },
+      "description": "将页面写入此文件旁的新文件：每 N 页、按页面范围，或在每个顶级书签处。"
+    },
+    "compress": {
+      "label": "压缩 PDF",
+      "params": {
+        "jpegQuality": "JPEG 质量",
+        "maxDpi": "重新采样高于",
+        "keepImages": "保持图像原样"
+      },
+      "description": "缩小文件：对绘制分辨率高于某值的图像重新采样，合并重复项，压缩流，并只保留每种字体绘制的字形。"
+    },
+    "protect": {
+      "label": "保护 PDF",
+      "params": {
+        "openPassword": "打开密码",
+        "permissionsPassword": "权限密码",
+        "allow": "允许",
+        "printing": "打印"
+      },
+      "values": {
+        "allow": {
+          "all": "全部",
+          "comment": "注释和填写表单",
+          "fill": "仅填写表单",
+          "none": "无"
+        },
+        "printing": {
+          "highResolution": "高质量",
+          "lowResolution": "低质量",
+          "none": "不允许"
+        }
+      },
+      "description": "用 AES-256 锁定文件：打开密码、更改密码，以及持有打开密码的人可以做什么。"
+    },
+    "ocr": {
+      "label": "扫描和 OCR",
+      "params": {
+        "pages": "页面",
+        "skipPagesWithText": "跳过已有文本的页面"
+      },
+      "description": "识别扫描页面上的文字并将其添加为不可见文本，以便查找、选择和复制。"
+    },
+    "export": {
+      "label": "导出 PDF",
+      "params": {
+        "format": "格式",
+        "pages": "页面",
+        "dpi": "分辨率 (dpi)"
+      },
+      "values": {
+        "format": {
+          "png": "图像 (PNG)",
+          "jpeg": "图像 (JPEG)",
+          "text": "文本",
+          "print": "可供打印的 PDF",
+          "pdf": "PDF"
+        }
+      },
+      "description": "将页面写入此文件旁的新文件：图像、文本、可直接打印的 PDF 或 PDF 本身。"
+    },
+    "headerFooter": {
+      "label": "页眉和页脚",
+      "params": {
+        "headerLeft": "页眉，左",
+        "headerCenter": "页眉，中",
+        "headerRight": "页眉，右",
+        "footerLeft": "页脚，左",
+        "footerCenter": "页脚，中",
+        "footerRight": "页脚，右",
+        "size": "字号",
+        "margin": "边距",
+        "inset": "两侧",
+        "pages": "页面"
+      },
+      "description": "在页面上添加页眉和页脚：各有三个位置，可用 {page}、{pages}、{date} 和 {file} 表示页码、总页数、日期和文件名。它会替换文件已有的页眉和页脚。"
+    },
+    "bates": {
+      "label": "贝茨编号",
+      "params": {
+        "prefix": "前缀",
+        "suffix": "后缀",
+        "start": "起始编号",
+        "digits": "位数",
+        "position": "位置",
+        "files": "继续编号到"
+      },
+      "description": "用前缀、补零的编号和后缀为每一页编号，并继续为文件夹中的更多文件编号。它会替换文件已有的贝茨编号。"
+    },
+    "create": {
+      "label": "创建 PDF",
+      "params": {
+        "from": "来源",
+        "size": "大小",
+        "count": "页数",
+        "images": "图片",
+        "name": "文件名"
+      },
+      "values": {
+        "from": {
+          "blank": "空白页",
+          "images": "图像"
+        },
+        "size": {
+          "letter": "Letter",
+          "a4": "A4"
+        }
+      },
+      "description": "在此文件夹中新建一个 PDF 并打开：指定尺寸的空白页，或每张图片（PNG 或 JPEG）以 150 dpi 占一页。"
+    },
+    "deleteLayer": {
+      "label": "删除图层",
+      "params": {
+        "layer": "图层",
+        "content": "其内容"
+      },
+      "values": {
+        "content": {
+          "keep": "保留",
+          "remove": "移除"
+        }
+      },
+      "description": "删除文件中的一个图层。其内容留在页面上并始终显示，或从文件中移除。"
+    },
+    "mergeLayer": {
+      "label": "合并图层",
+      "params": {
+        "layer": "图层",
+        "into": "合并到"
+      },
+      "description": "把一个图层的全部内容移到另一个图层，并删除前者。"
+    },
+    "watermark": {
+      "label": "添加水印",
+      "params": {
+        "text": "文字",
+        "image": "图片",
+        "size": "大小",
+        "color": "颜色",
+        "opacity": "不透明度",
+        "rotation": "旋转",
+        "position": "位置",
+        "behind": "在页面内容后面",
+        "pages": "页面"
+      },
+      "description": "在页面上绘制文字或图片：可旋转、带不透明度，覆盖在页面内容之上，或作为背景放在其下。它会替换文件现有的水印。"
+    },
+    "transitions": {
+      "label": "页面切换",
+      "params": {
+        "effect": "效果",
+        "duration": "时长",
+        "direction": "方向",
+        "motion": "运动",
+        "pages": "页面"
+      },
+      "values": {
+        "effect": {
+          "none": "无",
+          "split": "分割",
+          "blinds": "百叶窗",
+          "box": "盒状",
+          "wipe": "擦除",
+          "dissolve": "溶解",
+          "glitter": "闪光",
+          "fly": "飞入",
+          "push": "推入",
+          "cover": "覆盖",
+          "uncover": "揭开",
+          "fade": "淡入淡出"
+        },
+        "direction": {
+          "horizontal": "水平",
+          "vertical": "垂直"
+        },
+        "motion": {
+          "inward": "向内",
+          "outward": "向外"
+        }
+      },
+      "description": "设置放映查看器从这些页面之一切换到下一页的方式：效果、时长和移动方向。"
+    }
+  },
+  "tools": {
+    "stamp": {
+      "options": {
+        "stamp": "图章",
+        "label": "自定义文本"
+      },
+      "label": "图章"
+    },
+    "redact": {
+      "options": {
+        "fill": "填充",
+        "overlay": "叠加文本"
+      },
+      "label": "标记以涂黑"
+    },
+    "field": {
+      "options": {
+        "kind": "域",
+        "required": "必填"
+      },
+      "values": {
+        "kind": {
+          "text": "文本域",
+          "checkbox": "复选框",
+          "radio": "单选按钮",
+          "dropdown": "下拉列表",
+          "list": "列表框",
+          "signature": "签名域"
+        }
+      },
+      "label": "添加表单域"
+    },
+    "note": {
+      "label": "便笺",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度"
+      }
+    },
+    "textbox": {
+      "label": "文本框",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度",
+        "size": "字号"
+      }
+    },
+    "highlight": {
+      "label": "高亮",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度"
+      }
+    },
+    "underline": {
+      "label": "下划线",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度"
+      }
+    },
+    "strikeout": {
+      "label": "删除线",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度"
+      }
+    },
+    "squiggly": {
+      "label": "波浪下划线",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度"
+      }
+    },
+    "draw": {
+      "label": "绘制",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度",
+        "width": "宽度"
+      }
+    },
+    "rectangle": {
+      "label": "矩形",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度",
+        "width": "宽度"
+      }
+    },
+    "ellipse": {
+      "label": "椭圆",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度",
+        "width": "宽度"
+      }
+    },
+    "line": {
+      "label": "直线",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度",
+        "width": "宽度"
+      }
+    },
+    "arrow": {
+      "label": "箭头",
+      "options": {
+        "color": "颜色",
+        "opacity": "不透明度",
+        "width": "宽度"
+      }
+    }
+  },
+  "values": {
+    "Swatch": {
+      "yellow": "黄色",
+      "green": "绿色",
+      "blue": "蓝色",
+      "pink": "粉色",
+      "red": "红色",
+      "black": "黑色"
+    },
+    "StampName": {
+      "Approved": "已批准",
+      "Draft": "草稿",
+      "Final": "最终版",
+      "Confidential": "机密",
+      "NotApproved": "未批准",
+      "ForComment": "供评论",
+      "AsIs": "按原样",
+      "Expired": "已过期",
+      "Experimental": "实验性",
+      "Departmental": "部门内部",
+      "ForPublicRelease": "可公开发布",
+      "NotForPublicRelease": "不可公开发布",
+      "Sold": "已售出",
+      "TopSecret": "绝密"
+    },
+    "BatesPosition": {
+      "top-left": "左上",
+      "top-center": "上方居中",
+      "top-right": "右上",
+      "bottom-left": "左下",
+      "bottom-center": "下方居中",
+      "bottom-right": "右下"
+    },
+    "WatermarkPosition": {
+      "center": "居中",
+      "top-left": "左上",
+      "top": "上",
+      "top-right": "右上",
+      "left": "左",
+      "right": "右",
+      "bottom-left": "左下",
+      "bottom": "下",
+      "bottom-right": "右下"
+    }
+  }
+}

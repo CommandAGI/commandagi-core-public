@@ -1,0 +1,1027 @@
+{
+  "pdfApp": {
+    "kind": "PDF",
+    "opening": "Abrindo…",
+    "building": "Criando o PDF…",
+    "password": {
+      "title": "Este PDF está protegido",
+      "prompt": "Digite a senha para abri-lo.",
+      "label": "Senha",
+      "open": "Abrir",
+      "wrong": "A senha não está correta."
+    },
+    "failed": "Não foi possível abrir o PDF: {reason}",
+    "empty": "Este PDF no código ainda não tem páginas.",
+    "emptyTeach": "Adicione as páginas de um PDF nesta pasta, ou uma página em branco. Cada página que você adicionar é um <page> no código.",
+    "notWritten": "A última alteração não foi gravada: {reason}",
+    "pages": "{count, plural, one {# página} other {# páginas}}",
+    "cancel": "Cancelar",
+    "done": "Concluído",
+    "apply": "Aplicar",
+    "findTools": "Encontrar ferramentas e comandos",
+    "tasks": {
+      "label": "Tarefas",
+      "all": "Todas as ferramentas",
+      "read": "Ler",
+      "edit": "Editar",
+      "convert": "Converter",
+      "sign": "Assinar"
+    },
+    "hub": {
+      "title": "Todas as ferramentas",
+      "fillsign": "Preencher e assinar",
+      "edit": "Editar um PDF",
+      "combine": "Combinar arquivos",
+      "organize": "Organizar páginas",
+      "comment": "Adicionar comentários",
+      "redact": "Redigir um PDF",
+      "prepare": "Preparar um formulário",
+      "stamp": "Adicionar um carimbo",
+      "certificate": "Usar um certificado",
+      "compare": "Comparar arquivos",
+      "hidden": "Remover informações ocultas",
+      "watermark": "Adicionar marca-d'água",
+      "transitions": "Transições de página"
+    },
+    "hubKeys": {
+      "export": "salvar como imagem png jpeg texto imprimir",
+      "fillsign": "preencher formulário assinar assinatura iniciais",
+      "edit": "texto imagem adicionar substituir mover fonte cabeçalho rodapé",
+      "create": "novo em branco imagens",
+      "combine": "mesclar juntar arquivos",
+      "organize": "páginas reordenar girar excluir inserir extrair",
+      "comment": "anotar nota destacar marcação revisar",
+      "ocr": "reconhecer texto digitalizar",
+      "protect": "senha criptografar permissões",
+      "redact": "remover tarjar ocultar",
+      "compress": "otimizar reduzir tamanho menor",
+      "prepare": "campos de formulário criar",
+      "stamp": "aprovado rascunho confidencial",
+      "certificate": "assinatura digital id certificar",
+      "compare": "diferença alterações diferenças",
+      "split": "separar páginas arquivos",
+      "headerFooter": "números de página data cabeçalho corrente",
+      "bates": "numeração jurídica prefixo anexos",
+      "hidden": "sanitizar metadados anexos scripts javascript marcadores camadas dados privados limpar",
+      "deleteLayer": "camada conteúdo opcional remover",
+      "mergeLayer": "camada conteúdo opcional combinar",
+      "watermark": "marca-d'água plano de fundo carimbo rascunho confidencial atrás",
+      "transitions": "apresentação slides efeito animação transição"
+    },
+    "groups": {
+      "tools": "Ferramentas",
+      "view": "Exibir",
+      "navigate": "Navegar",
+      "pages": "Páginas",
+      "comments": "Comentários",
+      "panels": "Painéis",
+      "edit": "Editar",
+      "pointer": "Ponteiro"
+    },
+    "tools": {
+      "select": "Selecionar",
+      "hand": "Mão",
+      "sign": "Assinar",
+      "certbox": "Posicionar a assinatura"
+    },
+    "hint": {
+      "select": "sobre o texto para selecioná-lo",
+      "hand": "para mover a página",
+      "note": "para colocar uma nota",
+      "textbox": "para colocar uma caixa de texto",
+      "highlight": "sobre o texto para destacá-lo",
+      "underline": "sobre o texto para sublinhá-lo",
+      "strikeout": "sobre o texto para riscá-lo",
+      "squiggly": "sobre o texto para marcá-lo",
+      "draw": "para desenhar um traço",
+      "rectangle": "para desenhar um retângulo",
+      "ellipse": "para desenhar uma elipse",
+      "line": "para desenhar uma linha",
+      "arrow": "para desenhar uma seta",
+      "sign": "para posicionar sua assinatura",
+      "stamp": "para posicionar o carimbo",
+      "redact": "sobre uma área para marcá-la para redação",
+      "field": "para adicionar um campo de formulário",
+      "certbox": "para posicionar a assinatura",
+      "selectText": "sobre o texto para selecioná-lo",
+      "find": "para buscar",
+      "commands": "para encontrar ferramentas e comandos",
+      "moveComment": "para mover o comentário",
+      "deleteComment": "para excluí-lo",
+      "organizeClick": "uma página para selecioná-la",
+      "organizeDrag": "páginas para movê-las",
+      "organizeShift": "para selecionar um intervalo",
+      "redactDrag": "sobre uma área para marcá-la",
+      "redactText": "para marcar o texto",
+      "prepareDrag": "para desenhar o campo",
+      "prepareClick": "para posicioná-lo no tamanho usual",
+      "stampClick": "para posicionar o carimbo",
+      "stampDrag": "para definir o tamanho",
+      "certDrag": "para desenhar onde a assinatura aparece",
+      "editClick": "para editar texto ou escolher uma imagem",
+      "editDrag": "para movê-lo",
+      "prepareMove": "um campo para movê-lo; o canto para redimensionar"
+    },
+    "keys": {
+      "click": "Clique",
+      "drag": "Arraste",
+      "shiftClick": "Shift+Clique",
+      "selectText": "Selecionar texto"
+    },
+    "cmd": {
+      "find": "Buscar no documento",
+      "zoomIn": "Aumentar zoom",
+      "zoomOut": "Diminuir zoom",
+      "actualSize": "Tamanho real",
+      "fitPage": "Ajustar à página",
+      "fitWidth": "Ajustar à largura",
+      "single": "Página única",
+      "two": "Duas páginas",
+      "scroll": "Rolagem contínua",
+      "rotateViewCw": "Girar a visualização no sentido horário",
+      "rotateViewCcw": "Girar a visualização no sentido anti-horário",
+      "darkPages": "Páginas escuras",
+      "lightPages": "Páginas claras",
+      "print": "Imprimir",
+      "nextPage": "Próxima página",
+      "previousPage": "Página anterior",
+      "firstPage": "Primeira página",
+      "lastPage": "Última página",
+      "goToPage": "Ir para a página",
+      "rotatePageCw": "Girar a página no sentido horário",
+      "rotatePageCcw": "Girar a página no sentido anti-horário",
+      "deletePage": "Excluir página",
+      "insertBlank": "Inserir página em branco depois de",
+      "highlightSelection": "Destacar o texto selecionado",
+      "underlineSelection": "Sublinhar o texto selecionado",
+      "strikeSelection": "Riscar o texto selecionado",
+      "deleteComment": "Excluir comentário",
+      "undo": "Desfazer",
+      "redo": "Refazer",
+      "show_comments": "Mostrar comentários",
+      "show_bookmarks": "Mostrar marcadores",
+      "show_pages": "Mostrar miniaturas das páginas",
+      "show_fields": "Mostrar campos de formulário",
+      "show_layers": "Mostrar camadas",
+      "show_attachments": "Mostrar anexos",
+      "show_properties": "Mostrar propriedades do documento",
+      "nextMarkTool": "Próxima ferramenta de marcação de texto",
+      "removeHeaderFooter": "Remover cabeçalho e rodapé",
+      "removeBates": "Remover numeração Bates",
+      "removeWatermark": "Remover a marca-d'água"
+    },
+    "panels": {
+      "comments": "Comentários",
+      "bookmarks": "Marcadores",
+      "pages": "Páginas",
+      "fields": "Campos de formulário",
+      "layers": "Camadas",
+      "attachments": "Anexos",
+      "properties": "Propriedades"
+    },
+    "status": {
+      "page": "Página",
+      "view": "Visualização da página"
+    },
+    "find": {
+      "label": "Buscar no documento",
+      "placeholder": "Buscar",
+      "count": "{at} de {count}",
+      "none": "Nenhuma correspondência",
+      "matchCase": "Diferenciar maiúsculas",
+      "wholeWord": "Palavras inteiras",
+      "previous": "Correspondência anterior",
+      "next": "Próxima correspondência",
+      "close": "Fechar busca"
+    },
+    "banner": {
+      "fields": "{count, plural, one {Este documento contém # campo de formulário interativo.} other {Este documento contém # campos de formulário interativos.}}",
+      "highlightFields": "Destacar campos",
+      "hideFields": "Ocultar destaques dos campos",
+      "signed": "Assinado por {names}.",
+      "signatureValid": "Todas as assinaturas são válidas, e o documento não foi alterado desde que foi assinado.",
+      "signatureUntrusted": "A assinatura está íntegra: o documento não foi alterado desde que foi assinado. A identidade do signatário não é confiável.",
+      "signatureChanged": "As assinaturas estão íntegras. O documento foi alterado depois de assinado.",
+      "signatureBroken": "Uma assinatura está quebrada: o conteúdo assinado foi alterado.",
+      "signatureUnknown": "Não foi possível verificar uma assinatura.",
+      "protected": "Este documento está protegido. Algumas ferramentas não estão disponíveis.",
+      "protectedOwner": "Este documento está protegido com senha. Você o abriu com a senha de permissões.",
+      "permissions": "Permissões"
+    },
+    "sig": {
+      "verify": "Verificar",
+      "details": "Detalhes",
+      "empty": "Campo de assinatura vazio {field}",
+      "intact": "Válida. O documento não foi alterado desde que foi assinado.",
+      "intactChanged": "Válida para o que foi assinado. O documento foi alterado depois.",
+      "broken": "Quebrada: o conteúdo assinado foi alterado.",
+      "unsupported": "Não verificada: {why}",
+      "selfSigned": "Autoassinada.",
+      "issuedBy": "Emitida por {issuer}.",
+      "notTrusted": "Não é uma identidade confiável.",
+      "timestamped": "Carimbo de tempo {time} por {authority}.",
+      "timestampBroken": "O carimbo de tempo não confere: {why}",
+      "addValidation": "Adicionar dados de validação",
+      "validationHint": "Guarde os certificados, as listas de revogação e as respostas OCSP no arquivo, para que as assinaturas possam ser verificadas depois, sem rede.",
+      "validationAdded": "Adicionados {certs} certificados, {crls} listas de revogação e {ocsps} respostas OCSP.",
+      "validationFailed": "{count, plural, one {# endereço não pôde ser lido} other {# endereços não puderam ser lidos}} ({url}: {why}).",
+      "revoked": "Revogado em {at}: este certificado não é confiável.",
+      "certificateExpired": "O certificado de assinatura havia expirado na verificação.",
+      "certificateNotYetValid": "O certificado de assinatura ainda não era válido na verificação."
+    },
+    "palette": {
+      "copy": "Copiar",
+      "redact": "Redigir"
+    },
+    "pending": {
+      "note": "Escreva uma nota",
+      "textbox": "Digite o texto",
+      "post": "Publicar"
+    },
+    "comment": {
+      "tool": "Ferramenta de comentário",
+      "author": "Autor",
+      "color": "Cor"
+    },
+    "kinds": {
+      "note": "Nota",
+      "textbox": "Caixa de texto",
+      "highlight": "Destaque",
+      "underline": "Sublinhado",
+      "strikeout": "Tachado",
+      "squiggly": "Ondulado",
+      "draw": "Desenho",
+      "rectangle": "Retângulo",
+      "ellipse": "Elipse",
+      "line": "Linha",
+      "polygon": "Polígono",
+      "polyline": "Polilinha",
+      "stamp": "Carimbo",
+      "caret": "Inserir texto",
+      "attachment": "Anexo"
+    },
+    "comments": {
+      "add": "Adicionar comentário",
+      "addOn": "Adicionar um comentário na página {page}",
+      "search": "Buscar comentários",
+      "showResolved": "Resolvidos",
+      "emptyTitle": "Nenhum comentário ainda",
+      "emptyText": "Selecione um texto e escolha Destacar, ou escolha a nota adesiva (N) e clique na página. Os comentários são anotações reais do PDF: todos os leitores as exibem.",
+      "page": "Página {page}",
+      "reply": "Responder",
+      "replyTo": "Responder a {name}",
+      "replyPlaceholder": "Responder",
+      "resolve": "Resolver",
+      "reopen": "Reabrir",
+      "resolved": "Resolvido",
+      "resolvedBy": "Resolvido por {name}",
+      "reopenedBy": "Reaberto por {name}",
+      "stateBy": "{state} por {name}",
+      "delete": "Excluir",
+      "editText": "Editar texto",
+      "anonymous": "Anônimo",
+      "move": "Mover comentário"
+    },
+    "bookmarks": {
+      "add": "Adicionar marcador",
+      "delete": "Excluir marcador",
+      "rename": "Renomear marcador",
+      "title": "Título do marcador",
+      "move": "Mover marcador",
+      "untitled": "Página {page}",
+      "emptyTitle": "Nenhum marcador",
+      "emptyText": "Adicione um marcador para a página que você está lendo. Arraste um marcador sobre outro para aninhá-lo."
+    },
+    "thumbs": {
+      "go": "Ir para a página {page}"
+    },
+    "fields": {
+      "emptyTitle": "Nenhum campo de formulário",
+      "emptyText": "Prepare um formulário para adicionar campos de texto, caixas de seleção, listas e campos de assinatura.",
+      "on": "Ativado",
+      "off": "Desativado",
+      "signed": "Assinado",
+      "unsigned": "Não assinado",
+      "nowhere": "Não está em uma página",
+      "remove": "Remover {name}",
+      "emptyPreparing": "Clique ou arraste sobre a página para adicionar um campo.",
+      "tabOrder": "Ordem de tabulação",
+      "orderListed": "Como listado",
+      "orderRow": "Por linhas",
+      "orderColumn": "Por colunas",
+      "orderStructure": "Pela estrutura",
+      "required": "Obrigatório",
+      "buttons": "{count, plural, one {# botão} other {# botões}}",
+      "properties": "Propriedades do campo",
+      "rename": "Renomear campo",
+      "tooltip": "Dica",
+      "default": "Padrão",
+      "multiline": "Várias linhas",
+      "readOnly": "Somente leitura"
+    },
+    "layers": {
+      "emptyTitle": "Nenhuma camada",
+      "emptyText": "Este documento não tem conteúdo opcional.",
+      "note": "Mostrar e ocultar camadas altera apenas a visualização, não o arquivo.",
+      "offWhenOpened": "Oculta ao abrir",
+      "lock": "Bloquear camada",
+      "unlock": "Desbloquear camada",
+      "rename": "Renomear camada",
+      "move": "Mover camada",
+      "showWhenOpened": "Mostrar quando o arquivo abrir",
+      "hideWhenOpened": "Ocultar quando o arquivo abrir",
+      "whenOpened": "Estado da camada ao abrir"
+    },
+    "attachments": {
+      "add": "Anexar um arquivo",
+      "save": "Salvar nesta pasta",
+      "remove": "Remover anexo",
+      "emptyTitle": "Nenhum anexo",
+      "emptyText": "Os arquivos guardados dentro deste PDF aparecem aqui."
+    },
+    "props": {
+      "description": "Descrição",
+      "title": "Título",
+      "author": "Autor",
+      "subject": "Assunto",
+      "keywords": "Palavras-chave",
+      "creator": "Aplicativo",
+      "producer": "Produtor do PDF",
+      "created": "Criado em",
+      "modified": "Modificado em",
+      "edit": "Editar propriedades",
+      "file": "Arquivo",
+      "name": "Nome",
+      "size": "Tamanho",
+      "version": "Versão",
+      "pages": "Páginas",
+      "pageSize": "Tamanho da página",
+      "labels": "Rótulos de página",
+      "labelsNone": "Números de página",
+      "labelsEdit": "Editar",
+      "labelFrom": "A partir da página",
+      "labelStyle": "Estilo",
+      "labelPrefix": "Prefixo",
+      "labelStart": "Começar em",
+      "labelAdd": "Adicionar intervalo",
+      "labelRemove": "Remover intervalo",
+      "styleNone": "Nenhum",
+      "styleD": "1, 2, 3",
+      "styler": "i, ii, iii",
+      "styleR": "I, II, III",
+      "stylea": "a, b, c",
+      "styleA": "A, B, C",
+      "security": "Segurança",
+      "protection": "Proteção",
+      "encrypted": "Senha ({cipher})",
+      "notEncrypted": "Nenhuma",
+      "openedWith": "Aberto com",
+      "ownerPassword": "Senha de permissões",
+      "userPassword": "Senha para abrir",
+      "signatures": "Assinaturas",
+      "fonts": "Fontes",
+      "fontsReading": "Lendo as fontes…",
+      "fontsNone": "Nenhuma fonte.",
+      "embedded": "Incorporada",
+      "notEmbedded": "Não incorporada"
+    },
+    "perms": {
+      "printing": "Impressão",
+      "copying": "Copiar texto e imagens",
+      "modifying": "Alterar o documento",
+      "annotating": "Comentar",
+      "fillingForms": "Preencher campos de formulário",
+      "documentAssembly": "Inserir, excluir e girar páginas",
+      "contentAccessibility": "Texto para leitores de tela"
+    },
+    "organize": {
+      "pages": "Páginas",
+      "selected": "{count, plural, one {# página selecionada} other {# páginas selecionadas}}",
+      "rotateCcw": "Girar no sentido anti-horário",
+      "rotateCw": "Girar no sentido horário",
+      "delete": "Excluir páginas",
+      "insertBlank": "Inserir página em branco",
+      "insertFrom": "Inserir de um arquivo",
+      "extract": "Extrair para um novo arquivo",
+      "pagesName": "páginas {range}",
+      "move": "Mover páginas",
+      "size": "Tamanho"
+    },
+    "combine": {
+      "add": "Adicionar arquivos",
+      "combine": "Combinar",
+      "combinedName": "combinado",
+      "files": "Arquivos para combinar",
+      "name": "Nome do arquivo",
+      "remove": "Remover",
+      "selected": "{count, plural, one {# arquivo selecionado} other {# arquivos selecionados}}",
+      "status": "{files, plural, one {# arquivo} other {# arquivos}} · {pages, plural, one {# página} other {# páginas}}",
+      "teach": "Adicione os arquivos para combinar com este. Arraste-os para a ordem que você quiser."
+    },
+    "split": {
+      "part": "parte {n}"
+    },
+    "redact": {
+      "find": "Buscar texto",
+      "markAll": "Marcar tudo",
+      "noMatch": "Nenhuma correspondência para “{query}”.",
+      "clear": "Limpar marcações",
+      "count": "{count, plural, =0 {Nenhuma marcação} one {# marcação} other {# marcações}}",
+      "marks": "Redações",
+      "area": "Área",
+      "removeMark": "Remover marcação",
+      "teach": "Arraste sobre uma área ou selecione um texto para marcá-lo. Buscar texto marca todas as correspondências. Nada é removido até você aplicar.",
+      "apply": "Aplicar redações",
+      "applyTitle": "Aplicar redações",
+      "applyConfirm": "{count, plural, one {Remover # área marcada} other {Remover # áreas marcadas}}",
+      "warning": "{count, plural, one {O conteúdo sob # marcação} other {O conteúdo sob # marcações}} em {pages, plural, one {# página} other {# páginas}} é removido do arquivo: texto, imagens e desenhos, não apenas coberto.",
+      "warningUndo": "O arquivo é gravado de imediato. Desfazer restaura o conteúdo só enquanto este documento continuar aberto aqui; depois disso, ele se perde.",
+      "warningCode": "As marcações entram no código como <redact>. O PDF gerado tem o conteúdo removido; os arquivos de origem mantêm o deles.",
+      "done": "Removidos {glyphs} trechos de texto e {images} imagens em {pages, plural, one {# página} other {# páginas}}.",
+      "doneCode": "As redações estão no código.",
+      "whole": "{count, plural, one {# item foi} other {# itens foram}} removido por inteiro ({what}: {why}).",
+      "repeatsDone": "{count, plural, one {# ocorrência que repetia as palavras também foi} other {# ocorrências que repetiam as palavras também foram}} removida.",
+      "repeats": "Remover também {count, plural, one {a ocorrência} other {as # ocorrências}} em que o arquivo repete estas palavras:",
+      "repeat": {
+        "metadata": "Metadados",
+        "bookmarks": "Marcador",
+        "attachments": "Anexo",
+        "javascript": "Script",
+        "formValues": "Valor de formulário",
+        "comments": "Comentário"
+      }
+    },
+    "prepare": {
+      "textName": "Texto",
+      "checkboxName": "Caixa de seleção",
+      "dropdownName": "Lista suspensa",
+      "listName": "Lista",
+      "signatureName": "Assinatura",
+      "name": "Nome",
+      "options": "Opções",
+      "optionsHint": "Um, Dois, Três",
+      "option": "Opção {n}",
+      "add": "Adicionar campo de formulário",
+      "taken": "O formulário já tem um campo chamado {name}.",
+      "count": "{count, plural, =0 {Nenhum campo} one {# campo} other {# campos}}",
+      "radioName": "Escolha",
+      "choice": "Escolha {n}",
+      "optionTaken": "O grupo já tem um botão para {option}.",
+      "addButton": "Adicionar botão de opção",
+      "group": "Grupo",
+      "buttonOption": "Opção",
+      "required": "Obrigatório",
+      "moveField": "Mover campo do formulário"
+    },
+    "stamp": {
+      "hint": "Clique na página para posicioná-lo."
+    },
+    "cert": {
+      "id": "ID digital",
+      "none": "Nenhum ainda",
+      "createShort": "Criar ID",
+      "create": "Criar",
+      "createTitle": "Criar uma identidade digital autoassinada",
+      "createText": "Uma nova chave e um certificado para o seu nome, mantidos na memória enquanto este aplicativo estiver aberto. Os outros veem uma assinatura autoassinada: ela prova que o documento não mudou, mas não quem você é.",
+      "name": "Nome",
+      "email": "E-mail",
+      "organization": "Organização",
+      "selfSigned": "{name} (autoassinado)",
+      "open": "Abrir arquivo de identidade",
+      "passwordTitle": "Desbloquear {name}",
+      "password": "Senha",
+      "unlock": "Desbloquear",
+      "memoryOnly": "A senha é usada uma vez e não é guardada. A chave fica somente na memória.",
+      "save": "Salvar identidade",
+      "saveTitle": "Salvar a identidade digital",
+      "saveText": "Grava um arquivo PKCS #12 (.p12) ao lado deste documento, bloqueado com uma senha que você escolhe. Mantenha o arquivo privado: ele contém a sua chave de assinatura.",
+      "newPassword": "Senha do arquivo",
+      "passwordShort": "Use uma senha com pelo menos 8 caracteres.",
+      "where": "Assinatura",
+      "inField": "No campo {name}",
+      "drawBox": "Desenhar uma caixa",
+      "invisible": "Invisível",
+      "reason": "Motivo",
+      "location": "Local",
+      "sign": "Assinar",
+      "timestamp": "Carimbo de data e hora"
+    },
+    "compress": {
+      "measuring": "Medindo…",
+      "preview": "{before} → {after} (−{saved}%)",
+      "done": "Compactado para {size}."
+    },
+    "protect": {
+      "remove": "Remover proteção",
+      "needPassword": "Digite uma senha.",
+      "done": "Protegido. Quem abrir o arquivo precisará da senha."
+    },
+    "ocr": {
+      "done": "Reconhecidas {words} palavras em {pages, plural, one {# página} other {# páginas}}.",
+      "nothing": "Todas as páginas já tinham texto."
+    },
+    "export": {
+      "pageName": "página {n}",
+      "printName": "impressão",
+      "wrote": "{count, plural, one {Gravado # arquivo} other {Gravados # arquivos}}"
+    },
+    "compare": {
+      "intro": "Escolha uma versão anterior deste documento. As alterações no texto são listadas e marcadas nas duas versões.",
+      "choose": "Escolher um arquivo",
+      "another": "Outro arquivo",
+      "compare": "Comparar",
+      "older": "Anterior: {name}",
+      "newer": "Este: {name}",
+      "changes": "Alterações",
+      "count": "{count, plural, =0 {Nenhuma alteração} one {# alteração} other {# alterações}}",
+      "teach": "Escolha um arquivo para comparar.",
+      "identical": "Os documentos são iguais.",
+      "sameText": "O texto é igual; as páginas parecem diferentes.",
+      "inserted": "Inserido",
+      "deleted": "Excluído",
+      "replaced": "Substituído",
+      "pageDiffers": "Página {page}: {share}% dela parece diferente"
+    },
+    "create": {
+      "pickImages": "Escolher imagens",
+      "untitled": "Sem título",
+      "needImages": "Escolha pelo menos uma imagem."
+    },
+    "fill": {
+      "hint": "Clique em um campo para preenchê-lo.",
+      "noFields": "Sem campos: adicione texto em qualquer lugar.",
+      "count": "{count, plural, one {# campo} other {# campos}}",
+      "fill": "Preencher formulário",
+      "addText": "Adicionar texto",
+      "addSignature": "Adicionar assinatura",
+      "placeSignature": "Posicionar assinatura",
+      "addInitials": "Adicionar iniciais",
+      "placeInitials": "Posicionar iniciais",
+      "newSignature": "Nova assinatura",
+      "signHere": "Assine aqui"
+    },
+    "sign": {
+      "createSignature": "Criar assinatura",
+      "createInitials": "Criar iniciais",
+      "how": "Como",
+      "type": "Digitar",
+      "draw": "Desenhar",
+      "image": "Imagem",
+      "yourName": "Seu nome",
+      "yourInitials": "Suas iniciais",
+      "style": "Estilo",
+      "script": "Cursiva",
+      "serif": "Serifada",
+      "sans": "Sem serifa",
+      "drawHere": "Desenhe sua assinatura na caixa.",
+      "clear": "Limpar",
+      "pickImage": "Escolher uma imagem",
+      "use": "Usar"
+    },
+    "edit": {
+      "addText": "Adicionar texto",
+      "addImage": "Adicionar imagem",
+      "placeImage": "Clique na página para posicioná-la",
+      "format": "Formato",
+      "image": "Imagem",
+      "font": "Fonte",
+      "families": {
+        "sans": "Sem serifa",
+        "serif": "Serifada",
+        "mono": "Monoespaçada"
+      },
+      "size": "Tamanho",
+      "style": "Estilo",
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "color": "Cor",
+      "align": "Alinhamento",
+      "aligns": {
+        "left": "Esquerda",
+        "center": "Centro",
+        "right": "Direita"
+      },
+      "delete": "Excluir",
+      "replace": "Substituir",
+      "move": "Mover",
+      "editText": "Editar texto",
+      "position": "Posição",
+      "dimensions": "Tamanho na página",
+      "pixels": "Pixels",
+      "substituted": "Composto em {font}: a fonte do documento não tem glifos para alguns destes caracteres.",
+      "underline": "Sublinhado",
+      "charSpacing": "Espaçamento entre caracteres",
+      "hScale": "Escala horizontal",
+      "orientation": "Orientação",
+      "rotateLeft": "Girar imagem no sentido anti-horário",
+      "rotateRight": "Girar imagem no sentido horário",
+      "flipX": "Inverter imagem horizontalmente",
+      "flipY": "Inverter imagem verticalmente"
+    },
+    "picker": {
+      "computer": "Deste computador…",
+      "filter": "Filtrar",
+      "reading": "Lendo a pasta…",
+      "noneTitle": "Nenhum arquivo para escolher",
+      "noneText": "Esta pasta não tem arquivos {kinds}.",
+      "use": "Escolher",
+      "useMany": "Escolher {count}"
+    },
+    "hf": {
+      "insert": "Inserir",
+      "page": "Número da página",
+      "pages": "Total de páginas",
+      "date": "Data",
+      "file": "Nome do arquivo",
+      "remove": "Remover",
+      "needText": "Digite texto em pelo menos um espaço."
+    },
+    "bates": {
+      "more": "Numerar a partir de",
+      "written": "Numerados {count} arquivos, de {first} a {last}.",
+      "noFiles": "Mais arquivos só podem ser numerados a partir de um arquivo PDF em uma pasta."
+    },
+    "hidden": {
+      "remove": "Remover",
+      "done": "Removidos {count, plural, one {# item} other {# itens}} de informações ocultas.",
+      "scanning": "Examinando o arquivo…",
+      "noneTitle": "Nada oculto",
+      "noneText": "Este arquivo não contém metadados, anexos, comentários, formulário, texto oculto ou camadas, marcadores, scripts nem dados privados.",
+      "metadata": "Metadados",
+      "attachments": "Anexos de arquivo",
+      "comments": "Comentários e marcações",
+      "formFields": "Campos de formulário",
+      "hiddenText": "Texto oculto",
+      "hiddenLayers": "Camadas ocultas",
+      "bookmarks": "Marcadores",
+      "actions": "Links, ações e scripts",
+      "privateData": "Dados privados de outros aplicativos",
+      "more": "e mais {count}",
+      "note": "O arquivo é gravado de novo por inteiro, então nada removido permanece em uma versão anterior dele. Os campos de um formulário são desenhados nas suas páginas.",
+      "count": "{count, plural, =0 {Nada escolhido} one {# item} other {# itens}}"
+    },
+    "missing": "Não foi possível ler {name}.",
+    "watermark": {
+      "pick": "Escolher uma imagem para a marca-d'água",
+      "done": "A marca-d'água está nas páginas."
+    }
+  },
+  "operations": {
+    "split": {
+      "label": "Dividir um PDF",
+      "params": {
+        "by": "Dividir por",
+        "every": "Páginas por arquivo",
+        "ranges": "Intervalos"
+      },
+      "values": {
+        "by": {
+          "every": "Número de páginas",
+          "ranges": "Intervalos de páginas",
+          "bookmarks": "Marcadores de nível superior"
+        }
+      },
+      "description": "Grava as páginas em novos arquivos ao lado deste: a cada N páginas, por intervalos de páginas ou em cada marcador de nível superior."
+    },
+    "compress": {
+      "label": "Compactar um PDF",
+      "params": {
+        "jpegQuality": "Qualidade JPEG",
+        "maxDpi": "Reamostrar acima de",
+        "keepImages": "Manter as imagens como estão"
+      },
+      "description": "Reduz o arquivo: reamostra as imagens desenhadas acima de uma resolução, une duplicatas, compacta os fluxos e mantém apenas os glifos que cada fonte desenha."
+    },
+    "protect": {
+      "label": "Proteger um PDF",
+      "params": {
+        "openPassword": "Senha para abrir",
+        "permissionsPassword": "Senha de permissões",
+        "allow": "Permitir",
+        "printing": "Impressão"
+      },
+      "values": {
+        "allow": {
+          "all": "Tudo",
+          "comment": "Comentários e preenchimento de formulários",
+          "fill": "Somente preenchimento de formulários",
+          "none": "Nada"
+        },
+        "printing": {
+          "highResolution": "Alta qualidade",
+          "lowResolution": "Baixa qualidade",
+          "none": "Nenhuma"
+        }
+      },
+      "description": "Bloqueia o arquivo com AES-256: uma senha para abri-lo, uma senha para alterá-lo e o que uma pessoa com a senha de abertura pode fazer."
+    },
+    "ocr": {
+      "label": "Digitalizar e OCR",
+      "params": {
+        "pages": "Páginas",
+        "skipPagesWithText": "Pular páginas que têm texto"
+      },
+      "description": "Reconhece as palavras em páginas digitalizadas e as adiciona como texto invisível, para que possam ser encontradas, selecionadas e copiadas."
+    },
+    "export": {
+      "label": "Exportar um PDF",
+      "params": {
+        "format": "Formato",
+        "pages": "Páginas",
+        "dpi": "Resolução (dpi)"
+      },
+      "values": {
+        "format": {
+          "png": "Imagens (PNG)",
+          "jpeg": "Imagens (JPEG)",
+          "text": "Texto",
+          "print": "PDF pronto para impressão",
+          "pdf": "PDF"
+        }
+      },
+      "description": "Grava as páginas em novos arquivos ao lado deste: imagens, o texto, um PDF pronto para impressão ou o próprio PDF."
+    },
+    "headerFooter": {
+      "label": "Cabeçalho e rodapé",
+      "params": {
+        "headerLeft": "Cabeçalho, à esquerda",
+        "headerCenter": "Cabeçalho, no centro",
+        "headerRight": "Cabeçalho, à direita",
+        "footerLeft": "Rodapé, à esquerda",
+        "footerCenter": "Rodapé, no centro",
+        "footerRight": "Rodapé, à direita",
+        "size": "Tamanho da fonte",
+        "margin": "Margem",
+        "inset": "Laterais",
+        "pages": "Páginas"
+      },
+      "description": "Coloca um cabeçalho e um rodapé nas páginas: três espaços em cada um, com {page}, {pages}, {date} e {file} onde entram o número da página, o total de páginas, a data e o nome do arquivo. Substitui o cabeçalho e o rodapé que o arquivo tem."
+    },
+    "bates": {
+      "label": "Numeração Bates",
+      "params": {
+        "prefix": "Prefixo",
+        "suffix": "Sufixo",
+        "start": "Começar em",
+        "digits": "Dígitos",
+        "position": "Posição",
+        "files": "Numerar a partir de"
+      },
+      "description": "Numera cada página com um prefixo, um número com zeros à esquerda e um sufixo, e continua a numeração em mais arquivos da pasta. Substitui os números Bates que o arquivo tem."
+    },
+    "create": {
+      "label": "Criar um PDF",
+      "params": {
+        "from": "A partir de",
+        "size": "Tamanho",
+        "count": "Páginas",
+        "images": "Imagens",
+        "name": "Nome do arquivo"
+      },
+      "values": {
+        "from": {
+          "blank": "Páginas em branco",
+          "images": "Imagens"
+        },
+        "size": {
+          "letter": "Carta",
+          "a4": "A4"
+        }
+      },
+      "description": "Cria um novo PDF nesta pasta e o abre: páginas em branco de um tamanho, ou uma página por imagem (PNG ou JPEG) a 150 dpi."
+    },
+    "deleteLayer": {
+      "label": "Excluir camada",
+      "params": {
+        "layer": "Camada",
+        "content": "Seu conteúdo"
+      },
+      "values": {
+        "content": {
+          "keep": "Manter",
+          "remove": "Remover"
+        }
+      },
+      "description": "Exclui uma camada do arquivo. O que ela contém continua nas páginas e sempre visível, ou é removido do arquivo."
+    },
+    "mergeLayer": {
+      "label": "Unir camadas",
+      "params": {
+        "layer": "Camada",
+        "into": "Em"
+      },
+      "description": "Move tudo o que uma camada contém para outra camada e exclui a primeira."
+    },
+    "watermark": {
+      "label": "Adicionar marca-d'água",
+      "params": {
+        "text": "Palavras",
+        "image": "Imagem",
+        "size": "Tamanho",
+        "color": "Cor",
+        "opacity": "Opacidade",
+        "rotation": "Rotação",
+        "position": "Posição",
+        "behind": "Atrás do conteúdo da página",
+        "pages": "Páginas"
+      },
+      "description": "Desenha palavras ou uma imagem sobre as páginas: giradas, com uma opacidade, sobre o conteúdo da página ou por baixo como plano de fundo. Substitui a marca-d'água que o arquivo tem."
+    },
+    "transitions": {
+      "label": "Transições de página",
+      "params": {
+        "effect": "Efeito",
+        "duration": "Duração",
+        "direction": "Direção",
+        "motion": "Movimento",
+        "pages": "Páginas"
+      },
+      "values": {
+        "effect": {
+          "none": "Nenhum",
+          "split": "Divisão",
+          "blinds": "Persiana",
+          "box": "Caixa",
+          "wipe": "Varredura",
+          "dissolve": "Dissolver",
+          "glitter": "Brilho",
+          "fly": "Voar",
+          "push": "Empurrar",
+          "cover": "Cobrir",
+          "uncover": "Descobrir",
+          "fade": "Esmaecer"
+        },
+        "direction": {
+          "horizontal": "Horizontal",
+          "vertical": "Vertical"
+        },
+        "motion": {
+          "inward": "Para dentro",
+          "outward": "Para fora"
+        }
+      },
+      "description": "Define como um visualizador de apresentação passa de uma destas páginas para a seguinte: o efeito, quanto tempo dura e para onde se move."
+    }
+  },
+  "tools": {
+    "stamp": {
+      "options": {
+        "stamp": "Carimbo",
+        "label": "Texto personalizado"
+      },
+      "label": "Carimbo"
+    },
+    "redact": {
+      "options": {
+        "fill": "Preenchimento",
+        "overlay": "Texto sobreposto"
+      },
+      "label": "Marcar para ocultação"
+    },
+    "field": {
+      "options": {
+        "kind": "Campo",
+        "required": "Obrigatório"
+      },
+      "values": {
+        "kind": {
+          "text": "Campo de texto",
+          "checkbox": "Caixa de seleção",
+          "radio": "Botões de opção",
+          "dropdown": "Lista suspensa",
+          "list": "Caixa de lista",
+          "signature": "Campo de assinatura"
+        }
+      },
+      "label": "Adicionar um campo de formulário"
+    },
+    "note": {
+      "label": "Nota adesiva",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade"
+      }
+    },
+    "textbox": {
+      "label": "Caixa de texto",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade",
+        "size": "Tamanho"
+      }
+    },
+    "highlight": {
+      "label": "Realce",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade"
+      }
+    },
+    "underline": {
+      "label": "Sublinhado",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade"
+      }
+    },
+    "strikeout": {
+      "label": "Riscado",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade"
+      }
+    },
+    "squiggly": {
+      "label": "Sublinhado ondulado",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade"
+      }
+    },
+    "draw": {
+      "label": "Desenhar",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade",
+        "width": "Espessura"
+      }
+    },
+    "rectangle": {
+      "label": "Retângulo",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade",
+        "width": "Espessura"
+      }
+    },
+    "ellipse": {
+      "label": "Elipse",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade",
+        "width": "Espessura"
+      }
+    },
+    "line": {
+      "label": "Linha",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade",
+        "width": "Espessura"
+      }
+    },
+    "arrow": {
+      "label": "Seta",
+      "options": {
+        "color": "Cor",
+        "opacity": "Opacidade",
+        "width": "Espessura"
+      }
+    }
+  },
+  "values": {
+    "Swatch": {
+      "yellow": "Amarelo",
+      "green": "Verde",
+      "blue": "Azul",
+      "pink": "Rosa",
+      "red": "Vermelho",
+      "black": "Preto"
+    },
+    "StampName": {
+      "Approved": "Aprovado",
+      "Draft": "Rascunho",
+      "Final": "Final",
+      "Confidential": "Confidencial",
+      "NotApproved": "Não aprovado",
+      "ForComment": "Para comentário",
+      "AsIs": "Como está",
+      "Expired": "Expirado",
+      "Experimental": "Experimental",
+      "Departmental": "Departamental",
+      "ForPublicRelease": "Para divulgação pública",
+      "NotForPublicRelease": "Não para divulgação pública",
+      "Sold": "Vendido",
+      "TopSecret": "Ultrassecreto"
+    },
+    "BatesPosition": {
+      "top-left": "Superior esquerdo",
+      "top-center": "Superior central",
+      "top-right": "Superior direito",
+      "bottom-left": "Inferior esquerdo",
+      "bottom-center": "Inferior central",
+      "bottom-right": "Inferior direito"
+    },
+    "WatermarkPosition": {
+      "center": "Centro",
+      "top-left": "Acima à esquerda",
+      "top": "Acima",
+      "top-right": "Acima à direita",
+      "left": "Esquerda",
+      "right": "Direita",
+      "bottom-left": "Abaixo à esquerda",
+      "bottom": "Abaixo",
+      "bottom-right": "Abaixo à direita"
+    }
+  }
+}

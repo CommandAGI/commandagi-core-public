@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+models/
+tools/_renders/
+
+# turbo task cache (machine-local)
+.turbo/
+.DS_Store

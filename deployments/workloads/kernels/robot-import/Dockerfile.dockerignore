@@ -1,0 +1,4 @@
+*
+!scripts/workbench/cad/
+!deployments/workloads/kernels/fea/jobs.py
+scripts/workbench/cad/__pycache__

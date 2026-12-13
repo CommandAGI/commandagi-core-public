@@ -1,0 +1,24 @@
+{
+  "name": "commandagi-data-eval",
+  "version": "0.1.0",
+  "license": "MIT",
+  "optionalEnv": [
+    "DATA_EVAL_TOKEN"
+  ],
+  "private": true,
+  "type": "module",
+  "description": "Headless data-query service (DuckDB). Runs SQL over data files/sources (csv/parquet/json/ndjson/arrow) server-side — the Node/backend equivalent of the browser Data workbench editor (deployments/platform/cloudflare/web-app-worker/src/editors/data). POST /query { sql, sources } → { columns, rows, rowCount, truncated }.",
+  "scripts": {
+    "prepare-engine": "node scripts/prepare.mjs",
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "typecheck": "node scripts/prepare.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "duckdb": "^1.1.3",
+    "tsx": "^4.22.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

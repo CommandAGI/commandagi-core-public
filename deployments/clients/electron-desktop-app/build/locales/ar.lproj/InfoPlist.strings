@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "CommandAGI";
+"NSCameraUsageDescription" = "يبث CommandAGI الكاميرا في وضع العامل عندما تجعل هذا الكمبيوتر متاحًا.";
+"NSMicrophoneUsageDescription" = "يبث CommandAGI الميكروفون في وضع العامل عندما تجعل هذا الكمبيوتر متاحًا.";

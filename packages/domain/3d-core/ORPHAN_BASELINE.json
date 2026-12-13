@@ -1,0 +1,770 @@
+{
+  "generatedAt": "2026-11-18T18:03:11.030Z",
+  "subject": "packages/domain/3d-core/**",
+  "why": "REMEDIATION.md §0: a well-tested pure function that nothing calls, recorded as 'enforced'. These are the value exports that already have no production consumer. The list is a debt ledger and is meant to shrink — see scripts/checks/check-orphan-exports.mjs.",
+  "consumers": [
+    {
+      "pkg": "deployments/platform/cloudflare/api-worker"
+    },
+    {
+      "pkg": "deployments/platform/cloudflare/web-app-worker"
+    },
+    {
+      "pkg": "packages/appkit/studio"
+    },
+    {
+      "pkg": "packages/applets/3d-design"
+    },
+    {
+      "pkg": "packages/applets/eda"
+    },
+    {
+      "pkg": "packages/applets/geoeconomics"
+    }
+  ],
+  "entries": [
+    {
+      "file": "packages/domain/3d-core/animation.ts",
+      "symbol": "hasAnimation",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/animation.ts",
+      "symbol": "hasBoneAnimation",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/annotations.ts",
+      "symbol": "ANNOTATION_TYPES",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/annotations.ts",
+      "symbol": "characteristicNeedsDatum",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/annotations.ts",
+      "symbol": "datumRefString",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/choreography.ts",
+      "symbol": "closestApproach",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "The closest the fleet gets on a show. The choreography report does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/derived-annotations.ts",
+      "symbol": "derivedAnchor",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/derived-annotations.ts",
+      "symbol": "isDerivedAnnotation",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/derived-annotations.ts",
+      "symbol": "requirePointAnchor",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/environment.ts",
+      "symbol": "environmentFromAmbientInputs",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Map display units into the SI environment schema. The applet path does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/exposure.ts",
+      "symbol": "averageMeterScale",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Waits for its caller in the viewer's studio and capture (docs/next/realtime-renders.md)."
+    },
+    {
+      "file": "packages/domain/3d-core/exposure.ts",
+      "symbol": "whiteBalanceMatrix",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Waits for its caller in the viewer's studio and capture (docs/next/realtime-renders.md)."
+    },
+    {
+      "file": "packages/domain/3d-core/fabrication.ts",
+      "symbol": "fabricationLinksForPart",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/feature-graph.ts",
+      "symbol": "danglingReferences",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/feature-graph.ts",
+      "symbol": "evaluationSequence",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/feature-graph.ts",
+      "symbol": "findFeatureCycle",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/field-overlay.ts",
+      "symbol": "volumePatchOnPlane",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "The patch a solved volume casts on a plane. The field overlay does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/ansur2-reference.ts",
+      "symbol": "ANSUR2_PERCENTILE_LEVELS",
+      "kind": "const",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/ansur2-reference.ts",
+      "symbol": "ANSUR2_SOURCE_SHA256",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/ansur2-reference.ts",
+      "symbol": "ANSUR2_VARIABLES",
+      "kind": "const",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/ansur2.ts",
+      "symbol": "ANSUR2_COVERAGE_GAP",
+      "kind": "const",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/ansur2.ts",
+      "symbol": "formatGirthScores",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/ansur2.ts",
+      "symbol": "scoreGirths",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/corpus.ts",
+      "symbol": "hasMakeHumanCorpus",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/feature.ts",
+      "symbol": "makeHumanThoraxSpine",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/format.ts",
+      "symbol": "skinWeightRows",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/format.ts",
+      "symbol": "targetDeltas",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/human.ts",
+      "symbol": "bodyJointMap",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/landmarks.ts",
+      "symbol": "bodyGirths",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/landmarks.ts",
+      "symbol": "landmarkMap",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/landmarks.ts",
+      "symbol": "landmarks",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Resolve every landmark for a rig, under a pose. The CAD fit does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/loader.ts",
+      "symbol": "resolveStack",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "Found 2026-10-27 when this check stopped reading packages/appkit/workbench/dist-apps (task grp-1a2b7a9eef92): the shell's built bundle named it, no source does. No production caller today; delete or wire it in the next batch."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/morph.ts",
+      "symbol": "sliceBody",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/provenance.ts",
+      "symbol": "rigObjectKey",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/provenance.ts",
+      "symbol": "skinWeightsObjectKey",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/provenance.ts",
+      "symbol": "THORAX_ANATOMY_SOURCE",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/provenance.ts",
+      "symbol": "THORAX_RIBS_OBJECT_NAME",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/ribs.ts",
+      "symbol": "RIB_LABELS",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "The rib labels the bake reads in order. The rib bake reads them through its own list. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/skeleton.ts",
+      "symbol": "houseBone",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Look up a bone by house name. The landmark frames do not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/subdivision.ts",
+      "symbol": "bodyCagePositions",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/subdivision.ts",
+      "symbol": "bodyCageQuads",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/subdivision.ts",
+      "symbol": "refineCage",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/subdivision.ts",
+      "symbol": "refinedCageQuads",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/targets.ts",
+      "symbol": "enumerateMacroTargets",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/test-support.ts",
+      "symbol": "asciiTarget",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/test-support.ts",
+      "symbol": "fixturePaths",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/test-support.ts",
+      "symbol": "macroJson",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/test-support.ts",
+      "symbol": "macroTargetIndex",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/test-support.ts",
+      "symbol": "mirrorBoneName",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/test-support.ts",
+      "symbol": "mirrorPairs",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/test-support.ts",
+      "symbol": "packedTarget",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/test-support.ts",
+      "symbol": "skeletonBoneNames",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/test-support.ts",
+      "symbol": "sourceSkinWeights",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/tools/ct-volume.ts",
+      "symbol": "readNifti",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/tools/ct-volume.ts",
+      "symbol": "skinCloud",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/tools/ct-volume.ts",
+      "symbol": "torsoMask",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/weights.ts",
+      "symbol": "deformingBoneNames",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/makehuman/weights.ts",
+      "symbol": "influenceCount",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/mesh-transfer.ts",
+      "symbol": "transferredTriangles",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/night-sky.ts",
+      "symbol": "paintMoon",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "Waits for its caller in the viewer's studio and capture (docs/next/realtime-renders.md)."
+    },
+    {
+      "file": "packages/domain/3d-core/night-sky.ts",
+      "symbol": "paintPoints",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "Waits for its caller in the viewer's studio and capture (docs/next/realtime-renders.md)."
+    },
+    {
+      "file": "packages/domain/3d-core/night-sky.ts",
+      "symbol": "planetsAt",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "Waits for its caller in the viewer's studio and capture (docs/next/realtime-renders.md)."
+    },
+    {
+      "file": "packages/domain/3d-core/night-sky.ts",
+      "symbol": "starsAt",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "Waits for its caller in the viewer's studio and capture (docs/next/realtime-renders.md)."
+    },
+    {
+      "file": "packages/domain/3d-core/observation.ts",
+      "symbol": "estimateObservationBytes",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/observation.ts",
+      "symbol": "overallBounds",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/optical.ts",
+      "symbol": "abbeNumber",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "A glass’s Abbe number. Nothing reads it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/optical.ts",
+      "symbol": "beerLambertTransmittance",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Beer–Lambert transmittance through a path. The optics path does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/optical.ts",
+      "symbol": "brewsterAngle",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Brewster’s angle. The optics path does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/optical.ts",
+      "symbol": "criticalAngle",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "The critical angle for total internal reflection. The optics path does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/optical.ts",
+      "symbol": "DISPERSION",
+      "kind": "const",
+      "code": "TEST_ONLY",
+      "note": "Sellmeier fits for real glasses. The optics path does not read them yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/optical.ts",
+      "symbol": "fresnelDielectric",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Fresnel reflectance at a dielectric interface. The optics path does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/optical.ts",
+      "symbol": "metalReflectance",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "A named metal’s reflectance at a frequency. The optics path does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/optical.ts",
+      "symbol": "refractAngle",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Snell’s law. The optics path does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/optical.ts",
+      "symbol": "requireOptical",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "The optical block, or a throw naming the material. Nothing calls it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/optical.ts",
+      "symbol": "withOptical",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Attach an optical block to a material. Nothing calls it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/phase.ts",
+      "symbol": "anySolverAuthored",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "Whether any family is authored to a real activation. The solver-node list does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/phase.ts",
+      "symbol": "hasAlwaysOn",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Whether a family is always on. The live loop does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/planar-mate.ts",
+      "symbol": "assertComponentsHeld",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "W7/W8. THROWS on any unheld component, naming every one. It has ZERO callers anywhere in the\nrepository — only `src/model/pcb-mode.test.ts` (3 sites) and this module's own comment at :593.\nMEASURED 2026-09-03 by grepping `packages/*/src` and `apps/*/src` minus tests.\n\nTHIS ENTRY CORRECTS A REPORT. W7/W8's first repair pass dispositioned finding 3 as NOT_A_DEFECT\nciting only its `applyPlanarMates`-in-`rebuild.ts` half; the finding's other sentence —\n'`assertComponentsHeld` has zero callers anywhere' — was neither fixed nor recorded, in either\nbaseline. It is recorded here rather than answered, because the answer would be a caller invented\nto satisfy the rule.\n\nWHY IT IS NOT DELETED: `unheldComponents` is the door every production reader uses (rebuild.ts\nreports per component; Board3D shows the list) and it must NOT throw, because a rebuild that\nthrows takes the other forty features down with it. The throwing form is what a WRITER wants —\nan importer or a codec that would rather refuse a document than persist one whose copper and\nmodel disagree.\nWHO WILL CALL IT: the 3D document's write path, when it gains a document precondition. Nothing today."
+    },
+    {
+      "file": "packages/domain/3d-core/rig.ts",
+      "symbol": "docArmatures",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/rig.ts",
+      "symbol": "findBone",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/rig.ts",
+      "symbol": "skinForFeature",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/solar.ts",
+      "symbol": "absoluteAirMass",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/solar.ts",
+      "symbol": "ASTRONOMICAL_UNIT_M",
+      "kind": "const",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/solar.ts",
+      "symbol": "dateFromJulianDay",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/solar.ts",
+      "symbol": "directNormalSpectrum",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/solar.ts",
+      "symbol": "skyRadianceSpectrum",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/solar.ts",
+      "symbol": "SUN_RADIUS_M",
+      "kind": "const",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/solar.ts",
+      "symbol": "sunriseSunset",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/spectrum.ts",
+      "symbol": "attenuateSpectrum",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Attenuate each component by a frequency-dependent factor. The optics path does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/spectrum.ts",
+      "symbol": "stefanBoltzmannPowerW",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Blackbody exitance σT⁴ × area. The spectrum tests reproduce it; no renderer calls it. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/spectrum.ts",
+      "symbol": "wienPeakWavelengthM",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Wien’s displacement in wavelength. The other peak, for display only; nothing calls it. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/standard-parts.ts",
+      "symbol": "mergeStandardPartIdentities",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "TEST_ONLY: standard-parts.test.ts is its only caller (recorded 2026-10-28). The 3D design applet part-insert path must call it when it carries a standard part identity into the host document; today the identity is written and never merged."
+    },
+    {
+      "file": "packages/domain/3d-core/subdiv.ts",
+      "symbol": "cubeCage",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/trace-rule.ts",
+      "symbol": "setTraceRule",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Change a run’s routing rule. The run editor does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/domain/3d-core/types.ts",
+      "symbol": "EXTRA_FEATURE_TYPES",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/unwrap/fixtures.ts",
+      "symbol": "barrelAtlas",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/unwrap/fixtures.ts",
+      "symbol": "channelAtlas",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/unwrap/fixtures.ts",
+      "symbol": "coneAtlas",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/unwrap/fixtures.ts",
+      "symbol": "conformalDomeAtlas",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/unwrap/fixtures.ts",
+      "symbol": "domeAtlas",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/unwrap/fixtures.ts",
+      "symbol": "fittedCylinderChart",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/unwrap/fixtures.ts",
+      "symbol": "stretchedPlaneSpec",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/unwrap/fixtures.ts",
+      "symbol": "tubeAtlas",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/visibility-groups.ts",
+      "symbol": "assignBodyToGroup",
+      "kind": "const",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/visibility-groups.ts",
+      "symbol": "semanticGroupIdsFromExtras",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/domain/3d-core/visibility-groups.ts",
+      "symbol": "unassignBodyFromGroup",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    }
+  ],
+  "seededOrphans": 76
+}

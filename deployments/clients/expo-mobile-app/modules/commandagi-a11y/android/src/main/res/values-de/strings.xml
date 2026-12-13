@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="commandagi_a11y_label">CommandAGI-Steuerung</string>
+  <string name="commandagi_a11y_description">Erlaubt CommandAGI, während einer zeitlich begrenzten Steuersitzung nur die von Ihnen ausgewählten Apps zu lesen und zu steuern. Die Android-Berechtigung allein startet keine Sitzung. Eine dauerhafte Mitteilung enthält Stoppen, und Sie können die dauerhafte Berechtigung hier jederzeit widerrufen.</string>
+  <string name="commandagi_a11y_channel">CommandAGI-Gerätesteuerung</string>
+  <string name="commandagi_a11y_channel_description">Wird angezeigt, solange CommandAGI ausgewählte Apps lesen oder steuern kann</string>
+  <string name="commandagi_a11y_active">CommandAGI-Steuerung ist aktiv</string>
+  <string name="commandagi_a11y_active_text">Ausgewählte Apps können gelesen oder gesteuert werden. Tippen Sie auf Stoppen, um die Sitzung zu beenden.</string>
+  <string name="commandagi_a11y_stop">Stoppen</string>
+</resources>

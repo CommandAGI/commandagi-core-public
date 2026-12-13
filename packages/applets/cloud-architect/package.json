@@ -1,0 +1,42 @@
+{
+  "name": "@commandagi/app-cloud-architect",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The Cloud Architect applet's server-safe half: a deployable-system schema (model.ts), a Terraform/HCL importer, a Mermaid classDiagram (UML) importer, a schema-level diff/apply, the layout solver, the plan/diagnostics pass, the provider registry and the sample corpus. No React, no browser — so the api worker's agent tools read a project the same way the applet's canvas does. Its page is also a workbench app (src/ui, React), mounted in a pane through packages/appkit/workbench/apps.json; the engine files stay React-free.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./hcl": "./src/hcl.ts",
+    "./uml": "./src/uml.ts",
+    "./diff": "./src/diff.ts",
+    "./model": "./src/model.ts",
+    "./arrange": "./src/arrange.ts",
+    "./plan": "./src/plan.ts",
+    "./providers": "./src/providers.ts",
+    "./sample": "./src/sample.ts",
+    "./app": "./src/app.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test $(find src -name \"*.test.ts\" -print)",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/primitives": "workspace:*",
+    "@commandagi/node-kinds": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@types/three": "^0.184.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

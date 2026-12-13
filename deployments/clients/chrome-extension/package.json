@@ -1,0 +1,24 @@
+{
+  "name": "@commandagi/chrome-extension",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "CommandAGI browser extension — puts THIS browser on the platform as its own machine: trusted input into tabs over the DevTools protocol, tab frames as its screen, and a persistent serial port for a wired robot. Defers to the background-service when one is installed.",
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "dev": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@commandagi/primitives": "workspace:*",
+    "@commandagi/host-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

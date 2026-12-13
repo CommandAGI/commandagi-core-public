@@ -1,0 +1,1635 @@
+{
+  "edaEditor": {
+    "source": {
+      "kicadSchematic": "KiCad 原理图",
+      "kicadPcb": "KiCad PCB",
+      "kicadProject": "KiCad 工程",
+      "kicad": "KiCad"
+    },
+    "loading": {
+      "file": "正在加载 {name}",
+      "editor": "正在加载编辑器"
+    },
+    "error": {
+      "openFailed": "打开失败：{message}",
+      "saveFailed": "无法保存此电路。",
+      "notCircuit": "{file} 不是电路：电路是代码形式的原理图（.sch.tsx）或代码形式的电路板（.pcb.tsx），KiCad 文件以导入方式打开。",
+      "closedOrReadOnly": "此电路已关闭或为只读。",
+      "importNeedsFiles": "此导入保存为其旁边的文件，但无法写入此文件夹。",
+      "notCode": "此导入无法写成代码：{reason}"
+    },
+    "dismiss": "关闭",
+    "menu": {
+      "import": "导入…",
+      "downloadCircuitFiles": "下载为电路文件",
+      "exportBoard": "导出电路板为 .kicad_pcb",
+      "exportSchematic": "导出原理图为 .kicad_sch"
+    },
+    "info": {
+      "file": "文件",
+      "parts": "元件",
+      "nets": "网络",
+      "board": "电路板",
+      "schematic": "原理图",
+      "project": "工程",
+      "libraries": "库",
+      "editable": "可编辑",
+      "yes": "是",
+      "readOnly": "只读",
+      "importedFromKicad": "从 KiCad 导入",
+      "connectivityFrom": "连接关系读取自",
+      "disagreementsLabel": "电路板与原理图不一致之处",
+      "disagreements": "{count, plural, other {# 个引脚}}",
+      "carriedVerbatim": "原样保留",
+      "droppedDerived": "打开时重新计算",
+      "droppedSummary": "{count, plural, other {# 项填充结果}}，由轮廓推导得出",
+      "carriedSummary": "{count, plural, other {# 项}}，共 {kinds, plural, other {# 种类型}}",
+      "attached": "已附加"
+    },
+    "fab": {
+      "title": "制造与绘图",
+      "description": "制造输出文件（Gerber RS-274X、Excellon 钻孔文件、BOM、贴片坐标、IPC-2581、ODB++、3D）以及矢量绘图，均在客户端根据电路板生成并保存到你的 Drive。"
+    },
+    "export3d": {
+      "step": "Save the 3D model as STEP",
+      "obj": "Save the 3D model as OBJ",
+      "building": "正在生成 {format}…",
+      "opened": "已打开 {name}",
+      "saved": "已将 {name} 保存到你的 Drive",
+      "failed": "导出失败：{message}"
+    },
+    "code": {
+      "declared": "{file} 声明了此处显示的部件、网络和电路板。对它们的编辑会写入该文件。",
+      "source": "{file} 是此原理图的来源。每次编辑都会写入其中。",
+      "boardSource": "{file} 是此电路板的来源。每次编辑都会写入其中。",
+      "notWritable": "此处无法写入 {file}。",
+      "openTheCode": "打开代码"
+    },
+    "rightTabs": {
+      "details": "详情",
+      "changes": "更改",
+      "bom": "BOM"
+    },
+    "leftPanels": {
+      "library": "库",
+      "libraryUnavailable": "此处无法使用库。"
+    }
+  },
+  "projectMeta": {
+    "circuit": "电路",
+    "parts": "元件",
+    "placed": "已布局",
+    "placedOf": "{total} 个中的 {placed} 个",
+    "nets": "网络",
+    "libraries": "库",
+    "designRules": "设计规则",
+    "noMetadata": "无设计规则 — 此电路不含 .kicad_pro。",
+    "minClearance": "最小间距",
+    "minTrackWidth": "最小走线宽度",
+    "minViaDiameter": "最小过孔直径",
+    "minThroughHole": "最小通孔",
+    "netClasses": "{count, plural, other {网络类 (#)}}",
+    "colName": "名称",
+    "colClearance": "间距",
+    "colTrack": "走线",
+    "colViaDiameter": "过孔直径",
+    "colViaDrill": "过孔钻孔",
+    "colNets": "网络",
+    "textVariables": "文本变量"
+  },
+  "componentLibrary": {
+    "title": "元器件库",
+    "searchPlaceholder": "搜索元件、封装、关键词…",
+    "categories": {
+      "resistor": "电阻",
+      "capacitor": "电容",
+      "inductor": "电感",
+      "diode": "二极管",
+      "led": "LED",
+      "transistor": "晶体管",
+      "ic": "IC",
+      "connector": "连接器",
+      "crystal": "晶振",
+      "mechanical": "机械件"
+    },
+    "categoryFilterTitle": "筛选：{category}",
+    "allTech": "全部",
+    "padTechnologyLabel": "焊盘工艺",
+    "packageFamilyTitle": "封装系列",
+    "allFamilies": "所有系列",
+    "pinsLabel": "引脚数",
+    "clear": "清除",
+    "clearFiltersTitle": "清除所有筛选条件",
+    "resultCount": "{count, plural, other {# 个元件}} · 拖到电路板上，或先点击此项再点击放置位置",
+    "noResults": "没有符合这些筛选条件的元件。",
+    "itemTooltip": "{id}\n{category} · {tech} · {pinCount, plural, other {# 个引脚}} · {family}",
+    "moreResults": "还有 {count} 个 — 请缩小筛选范围。"
+  },
+  "boardSetupPanel": {
+    "error": {
+      "invalidFiles": "电路板设置文件无效。",
+      "needsNets": "网络类 {name} 未指定任何网络。请指定其网络，或将其命名为 Default 以包含所有其他网络。",
+      "unavailableTitle": "电路板设置不可用"
+    },
+    "title": "电路板设置",
+    "thickness": {
+      "label": "板厚 (mm)"
+    },
+    "copperLayers": "铜层数：{count}",
+    "fab": {
+      "title": "制造",
+      "notStated": "未填写",
+      "house": "板厂",
+      "housePlaceholder": "JLCPCB",
+      "currency": "货币",
+      "source": "报价来源",
+      "sourcePlaceholder": "报价页面及读取日期",
+      "date": "报价日期",
+      "leadTimeDays": "交货时间（天）",
+      "prices": {
+        "title": "价格阶梯",
+        "quantity": "数量",
+        "unitPrice": "单价",
+        "unitPriceHigh": "单价上限",
+        "add": "+ 添加价格阶梯",
+        "remove": "删除价格阶梯"
+      },
+      "finish": "表面处理",
+      "mask": "阻焊",
+      "maskPlaceholder": "绿色",
+      "silk": "丝印",
+      "silkPlaceholder": "白色",
+      "minTrack": "最小线宽（mm）",
+      "minSpace": "最小间距（mm）",
+      "minDrill": "最小钻孔（mm）",
+      "minAnnularRing": "最小环宽（mm）",
+      "maxLayers": "最大层数",
+      "thicknesses": "板厚（mm）",
+      "assembly": {
+        "title": "组装",
+        "house": "组装厂",
+        "sides": "面",
+        "top": "正面",
+        "bottom": "背面"
+      },
+      "inspection": {
+        "title": "检验",
+        "electrical": "电气测试",
+        "flyingProbe": "飞针测试",
+        "fixture": "测试治具",
+        "none": "无",
+        "procedure": "流程",
+        "acceptance": "验收标准"
+      },
+      "compliance": {
+        "title": "合规",
+        "rohs": "RoHS",
+        "reach": "REACH",
+        "eccn": "ECCN",
+        "compliant": "符合",
+        "exempt": "豁免",
+        "nonCompliant": "不符合",
+        "svhc": "SVHC",
+        "unknown": "未知"
+      },
+      "shipping": {
+        "title": "运输",
+        "hsCode": "HS 编码",
+        "origin": "原产国",
+        "hazmat": "危险品",
+        "hazmatPlaceholder": "无"
+      },
+      "error": {
+        "number": "{field} 必须是大于零的数字。",
+        "thicknesses": "板厚是以毫米为单位的长度，用逗号分隔。",
+        "price": "价格阶梯 {row} 需要大于零的数量和不小于零的单价。",
+        "house": "填写价格需要板厂名称。"
+      }
+    },
+    "netClasses": {
+      "title": "网络类",
+      "columns": {
+        "nets": "网络",
+        "name": "名称",
+        "clearance": "间距",
+        "trackWidth": "走线宽度",
+        "viaDiameter": "过孔直径",
+        "viaDrill": "过孔钻孔",
+        "netsHint": "网络名称，以逗号分隔；NAME* 按前缀匹配"
+      },
+      "empty": "暂无网络类。添加一个以开始。",
+      "deleteRow": "删除网络类",
+      "addClass": "+ 添加类"
+    },
+    "save": {
+      "saving": "保存中…",
+      "save": "保存",
+      "success": "电路板设置已保存"
+    }
+  },
+  "importSheet": {
+    "title": "导入为原理图",
+    "description": "选择一个 Drive 文件，将其转换为 KiCad 原理图。tscircuit 的 <code>.tsx</code> 源码会在浏览器中编译为原理图；列表中只显示有导入器支持的文件。",
+    "listError": "无法列出文件：{error}",
+    "loading": "正在加载你的文件…",
+    "empty": "未找到可导入的文件。在 Drive 中创建一个 tscircuit <code>.tsx</code> 文件，然后在此导入。",
+    "convertWith": "使用以下方式转换“{name}”",
+    "importing": "正在导入…",
+    "importFailed": "导入失败：{error}",
+    "errors": {
+      "cannotReadFile": "无法读取所选文件。"
+    },
+    "importer": {
+      "tscircuit": "tscircuit（.tsx）→ 原理图"
+    },
+    "close": "关闭"
+  },
+  "plotPanel": {
+    "title": "绘制 {kind}",
+    "plotButton": "绘制为 SVG",
+    "plotting": "绘制中…",
+    "description": "将矢量 SVG 保存到你的 Drive。你可以从浏览器将该 SVG 打印为 PDF。"
+  },
+  "fabPanel": {
+    "title": "制造输出",
+    "source": "来源：<code>{stem}.kicad_pcb</code> — 每个产物都会保存到你的 Drive。",
+    "generating": "生成中…",
+    "validating": "校验中…",
+    "formats": {
+      "pdf": "PDF（板）",
+      "obj": "OBJ（3D）",
+      "step": "STEP（3D）",
+      "validate": "校验输出"
+    },
+    "validation": {
+      "label": "校验：",
+      "gerbersCount": "{count, plural, other {# 个 Gerber 文件}}",
+      "drillsCount": "{count, plural, other {# 个钻孔文件}}",
+      "errorsCount": "{count, plural, other {# 个错误}}",
+      "warningsCount": "{count, plural, other {# 个警告}}",
+      "severity": {
+        "error": "错误",
+        "warning": "警告"
+      }
+    },
+    "error": {
+      "prefix": "错误：{message}"
+    },
+    "saved": {
+      "summary": "{count, plural, other {已将 # 个文件保存到 Drive：}}"
+    },
+    "table": {
+      "file": "文件",
+      "size": "大小"
+    }
+  },
+  "simPanel": {
+    "title": "SPICE 仿真",
+    "close": "关闭",
+    "run": {
+      "button": "运行仿真",
+      "running": "运行中…",
+      "simulating": "仿真中…"
+    },
+    "plot": {
+      "noData": "没有可绘制的有限数据点。"
+    },
+    "unavailable": {
+      "title": "仿真不可用",
+      "deckLabel": "SPICE 网表："
+    },
+    "result": {
+      "noVectors": "仿真成功，但未生成可绘制的信号向量。",
+      "opPointLabel": "工作点（节点值）",
+      "noData": "仿真成功，但未返回数据。"
+    },
+    "log": {
+      "show": "显示 ngspice 日志",
+      "hide": "隐藏 ngspice 日志",
+      "empty": "（无日志输出）"
+    },
+    "error": {
+      "unexpected": "意外错误：{message}"
+    }
+  },
+  "board3d": {
+    "theme": {
+      "label": "电路板",
+      "title": "阻焊层和表面处理",
+      "ariaLabel": "电路板阻焊层和表面处理"
+    },
+    "themes": {
+      "green-hasl": "绿色 · HASL",
+      "green-enig": "绿色 · ENIG",
+      "red-enig": "红色 · ENIG",
+      "blue-hasl": "蓝色 · HASL",
+      "black-enig": "黑色 · ENIG",
+      "purple-enig": "紫色 · ENIG",
+      "white-hasl": "白色 · HASL"
+    },
+    "status": {
+      "linked": "{count, plural, other {# 个已链接}}",
+      "generated": "{count, plural, other {# 个已生成}}",
+      "unsupported": "{count, plural, other {# 个不支持}}"
+    },
+    "ghost": {
+      "label": "元件半透明",
+      "title": "将已放置的元件绘制为半透明，以便看清其下方的铜层。这是视图偏好——不会修改电路板。"
+    },
+    "pcbMode": {
+      "title": "PCB 模式",
+      "counts": "{held} 个已约束 · {bodies} 个实体随动 · {mechanical} 个机械件",
+      "unmovable": "{count, plural, other {# 个生成的实体无法随其元件移动}}",
+      "placement": {
+        "title": "布局",
+        "componentAriaLabel": "约束在层平面上的元件",
+        "u": "u (mm)",
+        "v": "v (mm)",
+        "rotation": "旋转 (°)"
+      },
+      "autoplace": {
+        "label": "自动布局本层",
+        "title": "优化约束在该层平面上的所有元件，将结果写为装配约束参数并保存电路板"
+      },
+      "status": {
+        "moved": "{name} 已移动 — 电路板已保存并重新投影",
+        "autoplaced": "已重新布置 {count} 个元件，改善 {percent}%",
+        "dragged": "{name} 已拖动至 u {u} · v {v} — {points, plural, other {# 个钉住的走线点跟随移动}}"
+      },
+      "drag": {
+        "hint": "在 3D 视图中拖动已放置的元件，即可在其层平面上移动（{count} 个可拖动）。"
+      }
+    },
+    "thermal": {
+      "part": "热分析",
+      "off": "关闭",
+      "supply": "Vin",
+      "output": "Vout",
+      "load": "mA"
+    }
+  },
+  "ratsnest": {
+    "refused": "无法推导飞线：",
+    "noPads": "{footprint} 未提供任何焊盘：",
+    "unheld": "{component} 未固定在任何层平面上：",
+    "toRoute": "{count, plural, other {还有 # 处连接待布线}}",
+    "short": "铜层把 {pads} 个焊盘连成了原理图上的 {nets} 等多个网络——而原理图并未把它们连在一起。",
+    "unrealised": "{net} 上的 {ref}.{pin} 没有对应的铜层：",
+    "undeclared": "{count, plural, other {# 个放置未声明所对应的原理图元件}}（{ids}）。",
+    "unbound": "{count, plural, other {# 段铜层未声明任何绑定}}，因此它们都没有实现这里的网络。导入的电路板携带的是网络编号，而不是绑定。",
+    "unclaimed": "{count, plural, other {# 个焊盘不属于原理图中的任何网络}}。",
+    "routed": "{count, plural, other {# 个网络已完全布通}}。",
+    "clean": "原理图声明的每个网络都已在铜层上实现。"
+  },
+  "bomPanel": {
+    "search": {
+      "placeholder": "筛选 BOM…"
+    },
+    "exportCsv": {
+      "title": "将简化版 BOM 导出为 CSV 到你的 Drive"
+    },
+    "count": "{lines, plural, other {# 行}} · {parts, plural, other {# 个元件}}",
+    "sources": {
+      "aria": "目录来源",
+      "includeTitle": "包含 {name}",
+      "unconfiguredTitle": "{name} 尚未配置",
+      "status": {
+        "on": "已启用",
+        "off": "已禁用",
+        "setup": "设置"
+      }
+    },
+    "sourceStatus": {
+      "ok": "正常",
+      "unconfigured": "未配置",
+      "unknown": "未知",
+      "error": "错误"
+    },
+    "catalogs": {
+      "disclosure": "私有目录",
+      "loading": "正在加载文件…",
+      "empty": "在此 Drive 文件夹中添加一个 CSV、TSV、JSON 或 JSONL 目录文件。",
+      "preview": "预览",
+      "listError": "无法列出此项目文件夹中的目录文件。",
+      "previewError": "无法将 {name} 作为元件目录读取。",
+      "importSuccess": "{name} 已可用于报价。",
+      "importError": "无法规范化此目录。"
+    },
+    "import": {
+      "rowSummary": "{rows, plural, other {# 行}} · {mpns, plural, other {# 个 MPN}} · {offers, plural, other {# 个报价}}",
+      "mappingKept": "保留为属性",
+      "cancel": "取消",
+      "importButton": "导入目录",
+      "importing": "正在导入…"
+    },
+    "policy": {
+      "disclosure": "报价策略",
+      "builds": "数量",
+      "preferred": "首选",
+      "lowestCost": "总成本最低",
+      "maxLeadDays": "最长交货天数",
+      "anyPlaceholder": "不限",
+      "authorizedOnly": "仅授权报价",
+      "bindingOnly": "仅显示有人担保的报价",
+      "note": "USD · 首选供应商的价格可能高出最多 5%。"
+    },
+    "quote": {
+      "button": "{count, plural, other {报价 # 件}}",
+      "quoting": "报价中…",
+      "resolved": "{resolved}/{total} 已解决",
+      "noTotal": "无总计",
+      "noOffers": "未找到可购买的报价。请检查来源访问权限和元件身份信息。",
+      "failed": "无法为此 BOM 生成报价。请尝试减少来源数量或检查目录访问权限。"
+    },
+    "list": {
+      "empty": "尚未放置任何元件。",
+      "noMatch": "没有匹配的行。",
+      "identityButton": "身份信息",
+      "addIdentityButton": "添加身份信息",
+      "suppliersButton": "供应商",
+      "addSuppliersButton": "添加供应商",
+      "ipnValue": "IPN {ipn}",
+      "orderSummary": "{currency} {price} · 订购 {qty}",
+      "offerAria": "{refs} 的报价",
+      "unresolvedPrefix": "未解决 · {reason}"
+    },
+    "identityForm": {
+      "ipnLabel": "IPN",
+      "ipnPlaceholder": "稳定的团队内部编号",
+      "manufacturerLabel": "制造商",
+      "mpnLabel": "MPN",
+      "cancel": "取消",
+      "save": "保存身份信息"
+    },
+    "save": {
+      "bom": "保存 BOM",
+      "lock": "保存锁定文件",
+      "success": "{name} 已保存到你的 Drive。"
+    }
+  },
+  "pcbPreview": {
+    "error": "无法渲染电路板",
+    "loading": "正在加载电路板…"
+  },
+  "schPreview": {
+    "error": "无法渲染原理图",
+    "loading": "正在加载原理图…"
+  },
+  "schEditor": {
+    "loading": "正在加载原理图…",
+    "loadError": "加载原理图失败：{message}",
+    "empty": {
+      "title": "没有原理图文件",
+      "body": "<strong>{name}</strong> 还没有原理图。你可以新建一个空白原理图并开始绘制。",
+      "create": "新建原理图"
+    },
+    "toolbar": {
+      "groups": {
+        "tools": "工具",
+        "view": "视图",
+        "checks": "检查"
+      },
+      "placeSymbolPlaceholder": "— 选择符号 —",
+      "fit": {
+        "title": "适应视图"
+      },
+      "undo": "撤销",
+      "redo": "重做",
+      "annotate": {
+        "title": "为未标注的元件分配位号",
+        "label": "标注"
+      },
+      "erc": {
+        "title": "电气规则检查",
+        "label": "ERC"
+      },
+      "spice": {
+        "title": "从原理图网表导出 ngspice .cir 文件",
+        "label": "SPICE"
+      },
+      "sim": {
+        "title": "在浏览器中运行 ngspice 仿真",
+        "label": "仿真"
+      }
+    },
+    "hints": {
+      "select": "点击 = 选择 · 拖动元件 = 移动 · R = 旋转 · Del = 删除 · 滚轮 = 缩放",
+      "wire": "点击 = 添加点 · 双击/Esc = 完成",
+      "junction": "点击 = 放置节点",
+      "label": "点击 = 放置标签",
+      "power": "选择一个网络 · 点击 = 放置电源符号",
+      "delete": "点击元素 = 删除",
+      "symbol": "选择一个符号 · 点击 = 放置"
+    },
+    "sheet": {
+      "unnamed": "（未命名）",
+      "placeholder": "（图页）",
+      "noFile": "（无文件）",
+      "toast": "图页 \"{name}\" → {file}"
+    },
+    "toast": {
+      "readOnly": "只读 — 无法保存。",
+      "saved": "已保存。",
+      "saveError": "保存错误：{message}",
+      "annotated": "{count, plural, other {已标注 # 个元件。}}",
+      "resolveFailed": "无法解析 {ref}",
+      "placed": "已添加 {name} — 点击以放置",
+      "addFailed": "添加失败：{message}",
+      "readSymbolFailed": "无法读取符号 {name}",
+      "labelEmpty": "请先在选项栏中输入标签。"
+    },
+    "panel": {
+      "symbolLibrary": "符号库",
+      "properties": "属性",
+      "nothingSelected": "未选中任何内容。",
+      "selected": "已选中：{kind}",
+      "kinds": {
+        "wire": "导线",
+        "label": "标签",
+        "junction": "节点"
+      },
+      "delete": "删除",
+      "netlist": {
+        "title": "网表",
+        "nets": "网络数：{count}",
+        "components": "元件数：{count}"
+      },
+      "spice": {
+        "title": "SPICE 网表 (.cir)",
+        "warnings": "{count, plural, other {# 条警告：}} {list}",
+        "note": "已作为 .cir 保存到你的 Drive — 可使用 ngspice（原生）或下方的浏览器内 wasm 引擎运行。"
+      },
+      "erc": {
+        "title": "ERC（{count}）",
+        "filter": {
+          "all": "全部 {count}",
+          "error": "错误 {count}",
+          "warning": "警告 {count}"
+        },
+        "none": "没有违规项。",
+        "severity": {
+          "error": "错误",
+          "warning": "警告"
+        }
+      }
+    },
+    "properties": {
+      "reference": "位号",
+      "value": "数值",
+      "bomIdentity": "BOM 身份信息",
+      "ipnLabel": "内部件号 (IPN)",
+      "ipnPlaceholder": "稳定的团队内部件号",
+      "manufacturerLabel": "制造商",
+      "mpnLabel": "制造商件号 (MPN)",
+      "drawLabel": "Draw",
+      "rotate": "旋转 90°",
+      "suppliers": "供应商",
+      "supplier": "供应商",
+      "supplierSku": "对方件号",
+      "supplierCurrency": "货币",
+      "supplierMoq": "最小起订量",
+      "supplierMultiple": "订购倍数",
+      "supplierLeadTime": "交货期（天）",
+      "supplierStock": "库存",
+      "supplierPreorder": "Can pre-order now",
+      "supplierPool": "Shares stock with (pool)",
+      "supplierVia": "Bought through (supplier file)",
+      "supplierSource": "价格来源",
+      "supplierDate": "取价日期",
+      "supplierLink": "链接",
+      "supplierPriceBreaks": "价格档",
+      "price_quantity": "起始数量",
+      "price_unitPrice": "单价",
+      "price_unitPriceHigh": "单价上限",
+      "priceBreakAdd": "添加价格档",
+      "priceBreakRemove": "删除价格档",
+      "supplierAdd": "添加供应商",
+      "supplierRemove": "删除供应商",
+      "supplierNone": "尚无供应商：采购检查会指出此元件。",
+      "supplierUnreadable": "此元件的供应商条件不是 JSON。请在代码中修改。",
+      "supplierSameName": "两个供应商同名。",
+      "supplierBadCurrency": "货币为三个大写字母：USD。",
+      "supplierBadDate": "日期格式为 YYYY-MM-DD。",
+      "supplierBadNumber": "价格档的数量为不小于 1 的整数，价格不小于 0；上限不低于下限。",
+      "supplierLeadTimeHigh": "Lead time, high (days)",
+      "supplierSamplesDays": "Samples (days)",
+      "supplierTooling": "Tooling (a cost, or unknown)",
+      "supplierFile": "Supplier file",
+      "supplierService": "Bought through (service)",
+      "supplierKind": "Offer",
+      "kind_stock": "Stock",
+      "kind_quote": "Quote",
+      "kind_listing": "Listing",
+      "kind_broker": "Broker lot",
+      "supplierConfidence": "Can be bought at",
+      "confidence_default": "As its kind says",
+      "confidence_firm": "Firm",
+      "confidence_indication": "An indication",
+      "supplierBadTooling": "Tooling is a cost from 0, or the word unknown.",
+      "alternates": "Alternates",
+      "need": "Need per order",
+      "need_spares": "Spares per order",
+      "need_attrition": "Attrition (rate)",
+      "need_attritionMin": "Attrition, at least",
+      "need_multiple": "Round up to a multiple of",
+      "alternate": "Alternate",
+      "alternateAdd": "Add alternate",
+      "alternateRemove": "Remove alternate",
+      "alternate_manufacturer": "Manufacturer",
+      "alternate_mpn": "Manufacturer part (MPN)",
+      "alternate_note": "Note",
+      "alternate_datasheet": "Datasheet",
+      "alternate_approved": "Approved",
+      "alternate_differences": "Differences, one a line",
+      "alternate_differencesHint": "rated stroke 1.5 mm, not 2.0 mm",
+      "alternateOffers": "{count, plural, one {# offer} other {# offers}} in the code"
+    }
+  },
+  "schSymbolLibrary": {
+    "searchPlaceholder": "搜索符号…",
+    "categories": {
+      "passive": "无源器件",
+      "semiconductor": "半导体",
+      "ic": "IC",
+      "power": "电源",
+      "connector": "连接器",
+      "other": "其他"
+    },
+    "count": "文档中 {count} 个 · 点击放置",
+    "countWithLibraries": "文档中 {count} 个 · 库中 {libCount} 个 · 点击放置",
+    "libGroup": "库（放置时添加）",
+    "powerBadge": "电源",
+    "pinBadge": "{count}脚",
+    "noMatch": "没有符号匹配。"
+  },
+  "pcbEditor": {
+    "loading": "正在解析 PCB…",
+    "loadError": "加载 PCB 失败：{message}",
+    "toolbar": {
+      "groups": {
+        "tools": "工具",
+        "view": "视图",
+        "board": "电路板",
+        "edit": "编辑",
+        "checks": "检查",
+        "output": "输出"
+      },
+      "fit": {
+        "title": "适应视图"
+      },
+      "zoomIn": {
+        "title": "放大"
+      },
+      "zoomOut": {
+        "title": "缩小"
+      },
+      "undo": {
+        "label": "撤销",
+        "withLabel": "撤销：{label}"
+      },
+      "redo": {
+        "label": "重做"
+      },
+      "updateFromSch": {
+        "title": "用库封装放置原理图中尚未放置的元件"
+      },
+      "findPlaceholder": "查找位号…",
+      "ruleWidth": "{rule} 类：{width} mm",
+      "ruleWidthTitle": "网络类 {rule} 以 {width} mm 绘制 {net}，比所选宽度更宽"
+    },
+    "panel": {
+      "layers": "层",
+      "stackup": {
+        "title": "板层叠中铜层的数量",
+        "label": "铜层数"
+      },
+      "objectRows": {
+        "footprints": "封装 / 焊盘",
+        "zoneFills": "区域填充",
+        "text": "文字",
+        "ratsnest": "飞线（未布线连接）"
+      },
+      "placingHint": "正在放置 <accent>{id}</accent> — 点击电路板放置（或从库中拖拽）",
+      "placementOptimizer": {
+        "title": "布局约束",
+        "convictionLabel": "{ref} 确信度",
+        "convictionTitle": "你对这个封装位置的确信程度：0 = 自由，1 = 已固定",
+        "netClass": {
+          "normal": "普通",
+          "noisy": "噪声",
+          "sensitive": "敏感"
+        },
+        "criticalityLabel": "关键度",
+        "criticalityTitle": "网络关键度——越高，布局器和布线器越先缩短它",
+        "currentLabel": "电流（A）",
+        "currentTitle": "信号电流（A）——EMI 项的场源强度",
+        "counts": "已分类网络 {nets} · 已固定元件 {pinned}",
+        "countsTitle": "标为噪声或敏感的网络，以及有确信度的元件。每一项都是板文件中的一条约束。",
+        "netEdit": "{net} 的网络类",
+        "convictionEdit": "{ref} 的确定度"
+      },
+      "bom": {
+        "title": "物料清单"
+      },
+      "drc": {
+        "title": "DRC（{count}）",
+        "filter": {
+          "all": "全部 {count}",
+          "error": "错误 {count}",
+          "warning": "警告 {count}"
+        },
+        "none": "没有违规项。",
+        "noneAtSeverity": "该级别没有结果。",
+        "accepted": "已由 {id} 接受",
+        "severity": {
+          "error": "错误",
+          "warning": "警告"
+        }
+      },
+      "selection": {
+        "title": "选择",
+        "nothingSelected": "未选择任何对象",
+        "rotate90": "旋转 90",
+        "flip": "翻转",
+        "delete": "删除",
+        "pad": {
+          "number": "焊盘 {number}",
+          "netLabel": "网络",
+          "noNet": "（无网络）",
+          "netAria": "焊盘网络"
+        },
+        "track": {
+          "title": "走线",
+          "rule": "Routing rule",
+          "rules": {
+            "45": "Route at 45°",
+            "90": "Route at 90°",
+            "any": "Route at any angle"
+          }
+        },
+        "via": {
+          "title": "过孔"
+        },
+        "fields": {
+          "library": "库",
+          "layer": "层",
+          "rotation": "旋转",
+          "position": "位置",
+          "shape": "焊盘",
+          "layers": "层",
+          "netLength": "网络长度"
+        }
+      },
+      "board": {
+        "title": "电路板",
+        "stats": {
+          "footprints": "封装数",
+          "pads": "焊盘数",
+          "tracks": "走线数",
+          "arcs": "圆弧数",
+          "vias": "过孔数",
+          "zones": "区域数",
+          "nets": "网络数",
+          "trackLength": "走线总长",
+          "thickness": "板厚",
+          "size": "尺寸"
+        }
+      },
+      "nets": {
+        "title": "网络（{count}）",
+        "filterPlaceholder": "筛选网络…"
+      }
+    },
+    "hints": {
+      "select": "点击 = 选择 · 空白处拖动 = 框选 · shift+点击 = 多选 · 拖动封装 = 移动 · 中键拖动 = 平移 · 滚轮 = 缩放",
+      "track": "点击 = 确认线段 · / = 角度 · 空格 = 翻转拐角 · 退格 = 撤销线段 · Esc / 右键 / 双击 = 结束",
+      "via": "点击 = 放置过孔",
+      "line": "点击两个点在 {layer} 上绘制线条 · Esc = 结束",
+      "text": "点击在 {layer} 上放置文字",
+      "delete": "点击 = 删除元素",
+      "footprint": "从库中选择一个封装 → 点击电路板放置",
+      "zone": "单击 = {layer} 上铺铜区的一个顶点 · 一个顶点落在其网络的焊盘上 · 回车 / 双击 / 第一个顶点 = 闭合 · 退格 = 撤销顶点 · esc = 取消"
+    },
+    "measure": {
+      "info": "距离 {d} mm · dx {dx} · dy {dy} mm",
+      "clickEndPoint": " · 点击终点"
+    },
+    "routeTooltip": {
+      "main": "长度 {len} mm · {ang}° · {angleMode} · {width} mm",
+      "angleMode": {
+        "45": "45°",
+        "90": "90°",
+        "free": "任意角度",
+        "arc": "圆弧拐角"
+      },
+      "snap": " · 吸附"
+    },
+    "toast": {
+      "shoveConflict": "推挤：布线存在未解决的冲突",
+      "shoveFailed": "推挤失败：{message}",
+      "footprintLoading": "封装仍在加载 — 请重试",
+      "placeFailed": "放置失败：{message}",
+      "routeIncomplete": "已布线 {routed, plural, other {# 个网络}}。未布线（{count} 条）：{connections}",
+      "diffPairRouted": "已布线差分对 {net1} / {net2}",
+      "tuned": "长度 {oldLen} → {newLen} mm",
+      "footprintNotFound": "没有匹配 \"{query}\" 的封装",
+      "updateFromSchSummary": "已放置 {added} 个",
+      "updateFromSchUnresolved": "，{count} 项未解决",
+      "updateFromSch": "从原理图更新：{summary}",
+      "updateFromSchFailed": "从原理图更新失败：{message}",
+      "readOnly": "只读 — 无法保存",
+      "saved": "已保存",
+      "saveFailed": "保存失败：{message}",
+      "drcResult": "DRC：{count, plural, other {# 处违规}}",
+      "zonesFilled": "已填充 {count, plural, other {# 个铺铜区}}：{area} mm² 铜",
+      "laidOut": "布局完成：所有网络已布线，{drc, plural, other {# 个 DRC 错误}}，评分 {score}",
+      "layoutIncomplete": "布局完成，但有 {count, plural, other {# 个连接}}未布线",
+      "layoutScored": "布局评分 {total} · {failing, plural, =0 {所有检查通过} other {# 项检查未通过}}",
+      "layoutChecked": "{failing, plural, =0 {所有布局检查通过} other {# 项布局检查未通过}}",
+      "netsRouted": "已布线 {routed, plural, other {# 个网络}}，剩余 {left, plural, other {# 个连接}}",
+      "groupPlaced": "已放置 {count, plural, other {# 个元件}}",
+      "rippedUp": "已删除 {count, plural, other {# 段铜}}",
+      "constrained": "约束已写入电路板",
+      "bomCsvSaved": "BOM CSV 已保存到你的 Drive",
+      "bomIdentityUpdated": "已更新 {refs} 的 BOM 身份信息",
+      "bomOffersUpdated": "已更新 {refs} 的 BOM 报价",
+      "trackTouchesNothing": "请让走线从焊盘、过孔或走线开始或结束。在网络由原理图决定的电路板上，不接触任何东西的铜没有网络。",
+      "textEmpty": "请先在选项栏中输入文字。",
+      "filesWritten": "{count, plural, one {已写入 {name}。} other {已写入 # 个文件。}}",
+      "writeFailed": "无法写入文件：{message}",
+      "zoneAdded": "{layer} 上的铺铜区，网络 {net}。“填充铺铜区”生成其铜。",
+      "zoneTouchesNothing": "铺铜区没有顶点落在 {net} 的焊盘、过孔或走线上。在由原理图定义网络的电路板上，铺铜区的网络来自其顶点所落之处。",
+      "libraryDropOnPart": "将 {name} 拖放到电路板上的元件上，或先选择一个元件。",
+      "libraryUnread": "无法读取 {ref}。"
+    },
+    "statusBar": {
+      "x": "X {value}",
+      "y": "Y {value} mm",
+      "grid": "网格 {value} mm",
+      "tool": "工具：{tool}",
+      "selectedCount": "{count, plural, other {已选中 # 个}}"
+    }
+  },
+  "pcbLayerList": {
+    "title": "层",
+    "noStack": "该电路板未声明剖面结构，因此没有层平面。请在“电路板设置 → 物理叠层”中填写，平面与层标签将由此派生。",
+    "offset": "{mm} 毫米",
+    "noOffset": "未声明高度",
+    "members": "{count, plural, one {# 个实体} other {# 个实体}}",
+    "show": "显示 {layer}",
+    "hide": "隐藏 {layer}"
+  },
+  "sheetView": {
+    "aria": "原理图图纸，{nets} 个网络",
+    "nets": "{count, plural, other {# 个网络}}",
+    "dangling": "{node} 绑定到了已不存在的对象：",
+    "fit": "适合视图",
+    "undo": "撤销",
+    "redo": "重做",
+    "remove": "删除",
+    "save": "保存",
+    "saving": "正在保存…",
+    "readOnly": "只读：可选择、平移和缩放。",
+    "unsaved": "有未保存的更改",
+    "saved": "没有未保存的更改",
+    "wireStart": "点击一个引脚或节点开始。",
+    "wireEnd": "点击终点引脚或节点。Esc 取消。",
+    "choosePart": "选择元件…",
+    "selected": "已选择：{node}",
+    "placeholder": "虚线框是由引脚推出的占位符，不是库中的图形。",
+    "component": "元件",
+    "addComponent": "添加元件",
+    "idealHint": "用于仿真的理想元件。放到电路板之前请先指定封装。",
+    "ideal": {
+      "R": "电阻",
+      "C": "电容",
+      "L": "电感",
+      "V": "直流电压源",
+      "I": "直流电流源",
+      "GND": "接地"
+    },
+    "value": "数值",
+    "applyValue": "应用数值",
+    "rotate": "旋转 90°",
+    "mirrorX": "左右镜像",
+    "mirrorY": "上下镜像",
+    "ercPass": "ERC：没有电气规则违规。",
+    "accepted": "已接受（{id}）：{message}",
+    "skipped": "未运行（{id}）：{reason}",
+    "refused": "接受 {id} 被拒绝：{reason}",
+    "logisticsCost": "数量 {quantity} 时的单位成本：{total}{unpriced, plural, =0 {} other {（# 个零件没有价格）}}",
+    "logisticsLead": "最长交货期：{days} 天（{line}）",
+    "logisticsLeadUnknown": "没有已知的交货期",
+    "boardPlacement": "放置到电路板",
+    "backToSheet": "返回原理图",
+    "placementHint": "选择元件和封装，然后点击电路板。再次点击可移动元件。所有元件放置完成后，打开 PCB 进行布线和 DRC 检查。",
+    "footprintHint": "这些是通用焊盘图案。请根据所选元件和制造工艺验证焊盘尺寸。",
+    "groups": {
+      "board": "电路板",
+      "tools": "工具",
+      "edit": "编辑"
+    },
+    "parts": "元件",
+    "check": "检查",
+    "place": "放置元件",
+    "placementHintShort": "点击电路板放置元件。然后在 PCB 中布线。",
+    "codePart": "代码部件：驱动器中声明元件的文件（从此电路出发的路径）",
+    "codePartShort": "代码部件",
+    "codePartTitle": "代码部件运行一个声明元件的文件；对其声明内容的编辑会写入该文件",
+    "addCodePart": "添加代码部件",
+    "createBoardHint": "请先创建电路板：工具行中的“创建电路板”。",
+    "noFootprint": "尚无封装",
+    "libraryNoSymbol": "{name} 不含符号。",
+    "libraryCodeElsewhere": "{ref} 在另一个驱动器上。代码部件是此电路所在文件夹或其子文件夹中的文件。",
+    "libraryNotTaken": "原理图不接受 {name}。",
+    "pinoutVerified": "Pinout verified",
+    "footprintVerified": "Footprint verified",
+    "verifiedHint": "memory, datasheet <url> p. <page>, <YYYY-MM-DD>, or measured <YYYY-MM-DD>",
+    "applyVerified": "Apply verification",
+    "partNumber": "Part number",
+    "manufacturer": "Manufacturer",
+    "mpn": "MPN",
+    "rating": "Rating",
+    "attrs": "Attributes",
+    "applyField": "Set field",
+    "removeAttr": "Remove attribute",
+    "attrName": "Attribute name",
+    "attrValue": "Value",
+    "addAttr": "Add attribute"
+  },
+  "thermal": {
+    "refused": "无法生成热成像叠加层：",
+    "range": "{min} – {max} K",
+    "applied": "已施加 {watts} W",
+    "unplaced": "{ref} 耗散 {watts} W，但未放置在此板上，因此场缺少这部分功率。",
+    "trust": {
+      "trusted": "可信",
+      "degraded": "降级",
+      "unreliable": "不可信"
+    },
+    "clause": "前置条件子句：{clause}",
+    "method": {
+      "planar-extraction": "平面提取（闭式解）",
+      "field": "三维场求解",
+      "refused": "已拒绝"
+    }
+  },
+  "sheetLibrary": {
+    "title": "元件库",
+    "file": "符号库文件",
+    "symbol": "库符号",
+    "style": "符号样式",
+    "add": "添加库元件",
+    "footprintFile": "封装库文件",
+    "footprintExists": "此电路旁已有一个不同的 {path}；请重命名其中一个。",
+    "deleteComponent": "删除元件及连接的铜线",
+    "fileShort": "符号库",
+    "footprintFileShort": "封装库",
+    "drive": "驱动器中的符号库（从此电路出发的路径）",
+    "driveShort": "库路径",
+    "driveTitle": "驱动器中的库：从中添加的元件按路径命名该库，因此代码中的电路按引用命名符号",
+    "open": "打开",
+    "notFound": "此电路旁没有 {path}"
+  },
+  "sheetAnalysis": {
+    "title": "仿真",
+    "stale": "已过期。请重新运行仿真。",
+    "dcResult": "直流节点电压",
+    "probe": "探测网络",
+    "magnitude": "幅值 (V)",
+    "voltage": "电压 (V)",
+    "frequency": "频率 (Hz)",
+    "time": "时间 (s)",
+    "phase": "相位（度）",
+    "samples": "{count} 个采样点",
+    "sampleTable": "仿真采样点",
+    "samplePages": "仿真采样分页",
+    "previous": "上一页采样",
+    "next": "下一页采样",
+    "hint": "从工具行运行“分析”，即可在此查看网络电压。"
+  },
+  "surfaceBoard": {
+    "missingCad": "找不到 CAD 文件。",
+    "loadHint": "加载 CAD 零件以选择其平面。",
+    "atlas": "展开的 CAD 面",
+    "cadRef": "CAD 文件 (.3d.tsx)",
+    "load": "加载 CAD 零件",
+    "faceHint": "在三维视图中点击平面。再次点击已选面可将其移除。放置元件前请完成面的选择。",
+    "placeHint": "选择元件和封装，然后点击展开视图中的面。",
+    "routeHint": "点击焊盘，点击所需的拐点，然后点击同一网络上的另一个焊盘。",
+    "cancelRoute": "取消布线",
+    "clear": "未发现表面违规。",
+    "removePart": "移除放置",
+    "removeTrace": "移除走线",
+    "stackHint": "声明铜层和现有 CAD 基材。这不会添加基材板。",
+    "undo": "撤销",
+    "redo": "重做",
+    "groups": {
+      "tools": "工具",
+      "edit": "编辑"
+    }
+  },
+  "assembly": {
+    "title": "PCB 装配",
+    "filename": "装配文件名",
+    "new": "新建装配",
+    "open": "打开装配",
+    "save": "保存装配",
+    "unsaved": "未保存的更改",
+    "sameFolder": "输入此文件夹中的 .3d.tsx 文件名。电路板路径相对于此文件夹。",
+    "missing": "装配文件不存在。",
+    "notAssembly": "此文件不是三维装配。",
+    "opened": "装配已打开。",
+    "saved": "装配已保存。",
+    "description": "在三维空间中放置链接的电路板并连接引脚。装配保存相对引用和线缆连接；每块板保留自己的原理图和布局。",
+    "boardPath": "电路板路径",
+    "addBoard": "添加电路板",
+    "board": "电路板",
+    "chooseBoard": "选择电路板",
+    "placement": "放置",
+    "position": "位置",
+    "removeBoard": "移除电路板",
+    "connections": "线缆连接",
+    "from": "起点引脚",
+    "to": "终点引脚",
+    "choosePin": "选择引脚",
+    "connect": "连接引脚",
+    "removeConnection": "移除连接",
+    "check": "检查装配",
+    "simulate": "运行装配直流分析",
+    "checksPass": "装配检查通过。",
+    "voltages": "装配直流电压",
+    "net": "网络",
+    "readOnly": "此主机无法保存装配。",
+    "rotationAxis": "{axis} 轴旋转（度）",
+    "undo": "撤销",
+    "redo": "重做"
+  },
+  "operations": {
+    "drc": {
+      "label": "设计规则检查",
+      "description": "按设计规则检查电路板并列出每处违规。",
+      "params": {
+        "clearance": "间距",
+        "trackWidth": "走线宽度",
+        "viaDiameter": "过孔直径",
+        "viaDrill": "过孔钻孔",
+        "annularRing": "孔环",
+        "holeClearance": "孔间距",
+        "edgeClearance": "板边间距"
+      }
+    },
+    "fillZones": {
+      "label": "填充铺铜",
+      "description": "填充铺铜区域。填充由电路板推导而来，只显示和出图，不保存。",
+      "params": {
+        "connect": "焊盘连接",
+        "thermalSpokeWidth": "辐条宽度",
+        "thermalGap": "热隔离间隙",
+        "clearance": "间距",
+        "minThickness": "最小宽度"
+      },
+      "values": {
+        "connect": {
+          "thermal": "热隔离",
+          "solid": "实心"
+        }
+      }
+    },
+    "diffPair": {
+      "label": "差分对",
+      "description": "将两个网络作为差分对布线，以固定间隙并排。",
+      "params": {
+        "net": "网络",
+        "pairNet": "配对网络",
+        "layer": "层",
+        "width": "宽度",
+        "gap": "间隙"
+      }
+    },
+    "tuneLength": {
+      "label": "调整长度",
+      "description": "用蛇形线将走线加长到目标长度。",
+      "params": {
+        "track": "走线",
+        "length": "目标长度",
+        "amplitude": "振幅"
+      }
+    },
+    "fabricate": {
+      "label": "生成制造文件",
+      "description": "在电路板旁写入其制造文件（Gerber、钻孔、物料清单、贴片坐标等），所有覆铜均已填充。",
+      "params": {
+        "gerber": "Gerber 层",
+        "drill": "钻孔文件",
+        "bom": "物料清单 (CSV)",
+        "pickplace": "贴片坐标 (CSV)",
+        "fabNotes": "制造说明（订购内容）",
+        "gerberJob": "Gerber 作业文件",
+        "drillMap": "钻孔图 (SVG)",
+        "ipc2581": "IPC-2581",
+        "odbpp": "ODB++",
+        "jlcpcb": "JLCPCB BOM + CPL",
+        "pcbway": "PCBWay BOM"
+      }
+    },
+    "plot": {
+      "label": "绘图",
+      "description": "将电路板写为以毫米为单位的 SVG 图，所有覆铜均已填充。",
+      "params": {
+        "layers": "层",
+        "dark": "深色背景"
+      }
+    },
+    "model3d": {
+      "label": "3D 模型",
+      "description": "将电路板写为其旁边的 3D 文件。STEP 是装配体：带孔的电路板，以及每个元件——封装指定了可读取的 3D 模型时用该模型，否则用注明为包围体的方块。",
+      "params": {
+        "format": "格式"
+      },
+      "values": {
+        "format": {
+          "step": "STEP（实体）",
+          "obj": "OBJ（网格）"
+        }
+      }
+    },
+    "exportKicad": {
+      "label": "导出 KiCad",
+      "description": "将电路板写为其旁边的 KiCad 工程：电路板（.kicad_pcb，含全部工艺层，KiCad 可绘制阻焊和锡膏）、KiCad 一致性检查用来与电路板比对的原理图、网络类（.kicad_pro）以及元件所用的封装库（fp-lib-table）。在 KiCad 中打开 .kicad_pro。",
+      "params": {
+        "schematic": "原理图"
+      }
+    },
+    "layoutScore": {
+      "label": "布局评分",
+      "description": "按约束衡量电路板：目标函数的每一项（未布线、DRC 错误、重叠、禁布区、区域、线长、过孔……）及其权重、加权总和，以及每项布局检查的结论。",
+      "params": {
+        "checks": "包含检查"
+      }
+    },
+    "checkLayout": {
+      "label": "检查布局",
+      "description": "运行布局检查（已放置、已布线、按网络类的 DRC、元件占位区、禁布区、区域、邻近、线宽、长度、过孔、长度差、热、八方向、绕行、回流路径），并说明每项检查发现了什么、在哪里。",
+      "params": {
+        "only": "仅这些检查",
+        "limit": "每项检查的发现数"
+      }
+    },
+    "constrain": {
+      "label": "设置约束",
+      "description": "设置或删除电路板的一条约束（网络类、差分对、分组、禁布区、热规则、目标函数）。它作为相应元素写入电路板文件。",
+      "params": {
+        "constraint": "元素",
+        "name": "名称",
+        "attributes": "属性",
+        "remove": "删除"
+      },
+      "values": {
+        "constraint": {
+          "netclass": "网络类",
+          "diffpair": "差分对",
+          "group": "分组",
+          "keepout": "禁布区",
+          "thermal": "热",
+          "objective": "目标函数",
+          "bus": "总线"
+        }
+      }
+    },
+    "placeGroup": {
+      "label": "放置分组",
+      "description": "按约束模型放置一个分组的元件（或指定的元件），其余元件不动。其网络的铜被拆除，以便重新布线。",
+      "params": {
+        "group": "分组",
+        "parts": "元件",
+        "seed": "随机种子",
+        "channel": "布线通道"
+      }
+    },
+    "routeNets": {
+      "label": "布线网络",
+      "description": "按网络类的线宽、间距和过孔，从已有的铜开始，在给定的铜层上（层间用过孔）布通所指网络（未指定时为全部网络）仍未连通的部分。“先拆除”会先移除这些网络的铜，再整体重新布线；其他铜始终保留。敏感网络会远离噪声网络的场。会说明未能布通的连接。",
+      "params": {
+        "nets": "网络",
+        "ripUp": "先拆除",
+        "layers": "层",
+        "grid": "网格",
+        "rounds": "协商轮数"
+      }
+    },
+    "ripUp": {
+      "label": "拆线",
+      "description": "删除指定网络的走线和过孔。",
+      "params": {
+        "nets": "网络"
+      }
+    },
+    "layout": {
+      "label": "自动布局",
+      "description": "按约束放置并布线电路板，检查它，修复 DRC 发现的问题并评分；再用其他种子、更宽的通道或更细的网格重试，直到无错误或预算用完。说明每次尝试。",
+      "params": {
+        "place": "要放置的元件",
+        "attempts": "尝试次数",
+        "budgetMinutes": "预算（分钟）",
+        "seed": "随机种子",
+        "channel": "布线通道",
+        "grid": "网格",
+        "improve": "继续改进",
+        "layers": "铜层",
+        "pour": "接地平面",
+        "pourNets": "要覆铜的网络"
+      },
+      "values": {
+        "place": {
+          "unplaced": "尚未放置的元件",
+          "all": "所有未固定的元件",
+          "none": "不放置"
+        },
+        "pour": {
+          "ground": "为接地网络",
+          "none": "无"
+        }
+      }
+    },
+    "groups": {
+      "simulation": "仿真",
+      "board": "电路板",
+      "surface": "表面",
+      "bom": "物料清单",
+      "checks": "检查"
+    },
+    "pins": {
+      "label": "Pins",
+      "description": "Lists the pins of a part with the net on each and the GPIO its name says: the table a firmware takes its pins from.",
+      "params": {
+        "part": "Part"
+      }
+    },
+    "analyze": {
+      "label": "分析",
+      "description": "用内置求解器求解图纸声明的电路：直流工作点、交流扫描或瞬态运行。返回每个网络的数值。",
+      "params": {
+        "kind": "分析",
+        "start": "起始频率",
+        "stop": "终止频率",
+        "points": "点数",
+        "duration": "时长",
+        "step": "最大步长"
+      },
+      "values": {
+        "kind": {
+          "dc": "直流",
+          "ac": "交流扫描",
+          "transient": "瞬态"
+        }
+      }
+    },
+    "excitation": {
+      "label": "激励",
+      "description": "设置独立源如何驱动电路：交流幅值与相位，以及瞬态运行中的波形。电压源的电平单位为伏，电流源为安。",
+      "params": {
+        "source": "源",
+        "acMagnitude": "交流幅值",
+        "acPhase": "交流相位",
+        "waveform": "瞬态波形",
+        "offset": "偏置",
+        "amplitude": "幅值",
+        "frequency": "频率",
+        "phase": "相位",
+        "low": "低电平",
+        "high": "高电平",
+        "delay": "延迟",
+        "rise": "上升时间",
+        "fall": "下降时间",
+        "width": "脉冲宽度",
+        "period": "周期"
+      },
+      "values": {
+        "waveform": {
+          "constant": "恒定",
+          "sin": "正弦",
+          "pulse": "脉冲"
+        }
+      }
+    },
+    "createBoard": {
+      "label": "创建电路板",
+      "description": "为电路创建电路板：矩形外形和给定厚度的双层叠层。",
+      "params": {
+        "width": "宽度",
+        "height": "高度",
+        "coreThickness": "芯板厚度",
+        "copperThickness": "每面铜厚"
+      }
+    },
+    "assignFootprint": {
+      "label": "分配封装",
+      "description": "为两引脚元件分配内置焊盘图形。请对照元件和制造工艺核对焊盘尺寸。",
+      "params": {
+        "part": "元件",
+        "footprint": "封装"
+      },
+      "values": {
+        "footprint": {
+          "smd-0805": "0805 贴片",
+          "axial-7": {
+            "62": "轴向，7.62 mm"
+          },
+          "header-2": {
+            "54": "排针，2.54 mm"
+          }
+        }
+      }
+    },
+    "libraryFootprint": {
+      "label": "库封装",
+      "description": "为元件分配云盘中 KiCad 库的封装：.pretty 文件夹中的 .kicad_mod 文件，按其相对电路文件的路径。",
+      "params": {
+        "part": "元件",
+        "file": "封装文件"
+      }
+    },
+    "surfaceStack": {
+      "label": "表面叠层",
+      "description": "声明所选 CAD 面上的铜及其下方的实体。不会添加基板层。",
+      "params": {
+        "copperMaterial": "铜材料",
+        "copperThicknessMm": "铜厚",
+        "copperConductivity": "铜电导率",
+        "substrateThicknessMm": "基材厚度",
+        "substrateMaterial": "基材材料"
+      }
+    },
+    "surfaceCheck": {
+      "label": "检查表面",
+      "description": "检查 CAD 面上的铜：网络间的间距、超出所在面的铜，以及未连接的网络。",
+      "params": {
+        "clearance": "最小间距"
+      }
+    },
+    "overrideOffer": {
+      "label": "更换报价",
+      "description": "为已报价物料清单的一行选择另一个报价并重新报价。原因保存在物料清单锁定文件中，供审阅者和后续生产使用。",
+      "params": {
+        "line": "行",
+        "offer": "报价",
+        "reason": "原因"
+      }
+    },
+    "erc": {
+      "label": "电气规则检查",
+      "description": "无需打开编辑器，按电气规则检查电路：未连接的引脚、同一网络上类型冲突的引脚、没有电源输出驱动的电源输入，以及未放置到图纸上的元件。它读取电路声明的网表，并列出每条违规及其引脚和声明它们的代码元素。规则是 CommandAGI 自己的规则，不是 KiCad 的 ERC。"
+    },
+    "logistics": {
+      "label": "物流检查",
+      "description": "对元件和电路板 <fab> 中声明的内容，运行电路声明的物流检查（采购、工艺、装配、检验、合规、运输、生命周期、成本），并按产品数量汇总成本和最长交货期。每条发现都指明元件。价格取自代码中的声明，不在线获取。"
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "选择",
+      "options": {
+        "grid": "网格"
+      }
+    },
+    "move": {
+      "label": "移动",
+      "options": {
+        "grid": "网格"
+      }
+    },
+    "track": {
+      "label": "走线",
+      "options": {
+        "layer": "层",
+        "net": "网络",
+        "angle": "走线角度",
+        "shove": "推挤",
+        "grid": "网格",
+        "width": "宽度"
+      },
+      "values": {
+        "angle": {
+          "45": "45°",
+          "90": "90°",
+          "free": "任意角度",
+          "arc": "圆弧拐角"
+        }
+      }
+    },
+    "via": {
+      "label": "过孔",
+      "options": {
+        "net": "网络",
+        "grid": "网格"
+      }
+    },
+    "footprint": {
+      "label": "封装",
+      "options": {
+        "grid": "网格"
+      }
+    },
+    "line": {
+      "label": "线条",
+      "options": {
+        "layer": "层",
+        "width": "宽度",
+        "grid": "网格"
+      }
+    },
+    "text": {
+      "label": "文字",
+      "options": {
+        "layer": "层",
+        "text": "文字",
+        "size": "大小",
+        "grid": "网格"
+      }
+    },
+    "dimension": {
+      "label": "尺寸标注",
+      "options": {
+        "grid": "网格"
+      }
+    },
+    "measure": {
+      "label": "测量"
+    },
+    "delete": {
+      "label": "删除"
+    },
+    "sch-select": {
+      "label": "选择",
+      "options": {
+        "grid": "网格"
+      }
+    },
+    "sch-wire": {
+      "label": "导线",
+      "options": {
+        "grid": "网格"
+      }
+    },
+    "sch-label": {
+      "label": "标签",
+      "options": {
+        "name": "标签",
+        "grid": "网格"
+      }
+    },
+    "sch-junction": {
+      "label": "节点",
+      "options": {
+        "grid": "网格"
+      }
+    },
+    "sch-symbol": {
+      "label": "符号",
+      "options": {
+        "symbol": "符号",
+        "grid": "网格"
+      }
+    },
+    "sch-power": {
+      "label": "电源",
+      "options": {
+        "net": "网络",
+        "grid": "网格"
+      },
+      "values": {
+        "net": {
+          "GND": "GND",
+          "+3V3": "+3V3",
+          "+5V": "+5V",
+          "VCC": "VCC",
+          "+12V": "+12V"
+        }
+      }
+    },
+    "sch-delete": {
+      "label": "删除"
+    },
+    "sheet-select": {
+      "label": "选择"
+    },
+    "sheet-wire": {
+      "label": "导线"
+    },
+    "sheet-junction": {
+      "label": "结点"
+    },
+    "sheet-symbol": {
+      "label": "符号",
+      "options": {
+        "part": "元件",
+        "unit": "单元"
+      }
+    },
+    "sheet-netlabel": {
+      "label": "网络标签",
+      "options": {
+        "name": "网络名"
+      }
+    },
+    "sheet-pan": {
+      "label": "平移"
+    },
+    "board-place": {
+      "label": "放置元件",
+      "options": {
+        "part": "电路板元件",
+        "rotation": "旋转",
+        "side": "面"
+      },
+      "values": {
+        "side": {
+          "top": "F.Cu",
+          "bottom": "B.Cu"
+        }
+      }
+    },
+    "surface-faces": {
+      "label": "选择面"
+    },
+    "surface-place": {
+      "label": "放置元件",
+      "options": {
+        "part": "元件",
+        "rotation": "旋转"
+      }
+    },
+    "surface-route": {
+      "label": "布线",
+      "options": {
+        "width": "走线宽度"
+      }
+    },
+    "zone": {
+      "label": "铺铜区",
+      "options": {
+        "layer": "层",
+        "net": "网络",
+        "clearance": "间距",
+        "priority": "优先级",
+        "grid": "网格"
+      }
+    }
+  },
+  "changesPanel": {
+    "title": "更改",
+    "noHost": "此文件所在的驱动器没有可比较其版本的主机。请从这台计算机的文件夹打开该文件。",
+    "since": "自文件上次提交以来编辑所做的更改。",
+    "comparing": "正在比较两个版本…",
+    "notCompared": "未比较：{reason}",
+    "same": "自上次提交以来没有更改。",
+    "partAdded": "已添加元件 {ref} {value}",
+    "partRemoved": "已移除元件 {ref} {value}",
+    "partChanged": "元件 {ref}：{fields}",
+    "partMoved": "元件 {ref} 在电路板上移动了 {distance} mm",
+    "partPlaced": "元件 {ref} 已放置到电路板上",
+    "partUnplaced": "元件 {ref} 已从电路板上取下",
+    "netAdded": "已添加网络 {name}：{pins}",
+    "netRemoved": "已移除网络 {name}",
+    "netRenamed": "网络 {from} 重命名为 {to}",
+    "netChanged": "网络 {name}：{pins}",
+    "pinMoved": "引脚 {pin} 从 {from} 移到 {to}",
+    "noNet": "无网络",
+    "copper": "{net} 上的铜：{from} → {to} mm（{delta} mm）",
+    "legend": "在原理图和电路板上：添加的元件和网络为绿色，更改的为青色，移动的为蓝色（在电路板上移动的元件，或其引脚移到另一个网络）。"
+  },
+  "sheetPins": {
+    "title": "Pins",
+    "hint": "Run Pins on a part to list its pins with their nets.",
+    "stale": "Out of date. Run Pins again.",
+    "number": "Pin",
+    "name": "Name",
+    "net": "Net",
+    "gpio": "GPIO",
+    "open": "Open",
+    "table": "Pins of {ref}"
+  },
+  "bodiesPanel": {
+    "title": "3D bodies",
+    "modelLabel": "The 3D document, by its path from the board's folder",
+    "modelPlaceholder": "../cad/Assembly.3d.tsx",
+    "join": "Join the board's parts to this 3D document",
+    "notThreeD": "Name a 3D document in code (.3d.tsx, .3d.py or .3d.rs)",
+    "reading": "Reading the 3D document and the files it places…",
+    "empty": "Name a 3D document to join each part to its body by designator and part number.",
+    "counts": "{mapped} mapped, {mismatch} part number differs, {missing} with no body",
+    "status": {
+      "mapped": "Mapped",
+      "pn_mismatch": "Part number differs",
+      "missing": "No body"
+    },
+    "noBody": "No body",
+    "unclaimed": "{count} bodies with a part number that no part claims"
+  },
+  "bomTab": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the circuit declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "notRun": "The roll-up did not run: {reason}"
+  }
+}

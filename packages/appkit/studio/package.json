@@ -1,0 +1,38 @@
+{
+  "name": "@commandagi/studio",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The experiment-studio surface the geoeconomics studio mounts on: StudioShell (parameters, data, trial grid, trial/entity panes, compare and graph), the document surface over a plain file in a workbench pane, and the in-memory trial recorder. The physics, chemistry, biology, brain and human-body studios went with their packages in wave G.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./intl": "./src/intl.ts",
+    "./scene": "./src/scene/index.ts",
+    "./color": "./src/color.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test $(find . -path ./node_modules -prune -o -name \"*.test.ts\" -print)"
+  },
+  "dependencies": {
+    "@commandagi/2d-core": "workspace:*",
+    "@commandagi/3d-core": "workspace:*",
+    "@commandagi/app-3d-design": "workspace:*",
+    "@commandagi/app-node-graph": "workspace:*",
+    "@commandagi/appkit-ui": "workspace:*",
+    "@commandagi/primitives": "workspace:*",
+    "@commandagi/document": "workspace:*",
+    "@commandagi/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@types/three": "^0.184.1",
+    "typescript": "^5.7.2"
+  }
+}

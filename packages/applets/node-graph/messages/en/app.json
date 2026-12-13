@@ -1,0 +1,150 @@
+{
+  "app": {
+    "nodegraph": {
+      "adapters": {
+        "drawFallbackTitle": "Draw",
+        "musicFallbackTitle": "Music"
+      },
+      "addMenu": {
+        "dialogLabel": "Add node",
+        "searchPlaceholder": "Add node…",
+        "searchLabel": "Search node types",
+        "noMatches": "No matches"
+      },
+      "breadcrumb": {
+        "navLabel": "Graph path"
+      },
+      "document": {
+        "appName": "Node Graph",
+        "demoPipeline": "Demo pipeline",
+        "generateFailed": "Generate failed ({status}).",
+        "openErrorTitle": "This graph couldn’t be opened",
+        "openFailed": "Couldn’t open this graph.",
+        "opening": "Opening node graph…",
+        "portAudio": "Audio",
+        "portImage": "Image",
+        "portIn": "In",
+        "portLayers": "Layers",
+        "portMidi": "MIDI",
+        "portOut": "Out",
+        "portValue": "Value",
+        "save": "Save",
+        "saveFailedDetail": "Couldn’t save this graph.",
+        "saveStateLabel": "Save state",
+        "selectionLabel": "Selection",
+        "statusReadOnly": "Read only",
+        "statusSaveFailed": "Save failed",
+        "statusSaved": "Saved",
+        "statusSaving": "Saving…",
+        "statusUnsaved": "Unsaved",
+        "tryAgain": "Try again"
+      },
+      "graphNodeButton": {
+        "openInGraph": "Open {node} in the graph"
+      },
+      "nodeBox": {
+        "moveUp": "Move {name} {ordinal} up",
+        "moveUpShort": "Move up",
+        "moveDown": "Move {name} {ordinal} down",
+        "moveDownShort": "Move down",
+        "remove": "Remove {name} {ordinal}",
+        "removeWithNote": "Remove {name} {ordinal} (the ones below move up)",
+        "nodesInside": "{nodes}{arg2} inside",
+        "node": "Node",
+        "nodes": "Nodes",
+        "generating": "Generating…",
+        "run": "Run",
+        "addChannel": "Channel",
+        "addChannelLabel": "Add a {lowerCase} channel"
+      },
+      "previewCard": {
+        "dismissPreview": "Dismiss preview",
+        "reading": "Reading…"
+      },
+      "previewRender": {
+        "noValue": "No value",
+        "evaluating": "Evaluating…",
+        "emptyMidi": "Empty midi",
+        "previewAlt": "Preview",
+        "frameAlt": "Frame {index}"
+      },
+      "socket": {
+        "inputSocket": "{type} input socket",
+        "outputSocket": "{type} output socket"
+      },
+      "tools": {
+        "addNode": "Add node",
+        "addNodeShortcut": "Add node (Shift+A)",
+        "tidyLayout": "Tidy layout",
+        "tidyDesc": "Tidy (auto-layout)",
+        "wrapSelection": "Wrap selection",
+        "wrapDesc": "Wrap selection into one node (Ctrl/Cmd+G)",
+        "zoomToFit": "Zoom to fit",
+        "zoom": "Zoom",
+        "resetZoom": "Reset zoom to 100%",
+        "colourWires": "Colour wires by type",
+        "overviewMap": "Overview map",
+        "ports": {
+          "resizeTitle": "{count, plural, one {Disconnect one input?} other {Disconnect # inputs?}}",
+          "resizeBody": "Going from {from} to {to} {portName} ports removes the highest-numbered ones, and {count, plural, one {one of them is} other {# of them are}} wired up.",
+          "wireRemoved": "{port} — its wire is removed",
+          "resizeFooter": "Unplugging or restacking those inputs first keeps the change reversible.",
+          "resizeConfirm": "{count, plural, one {Disconnect and remove} other {Disconnect and remove them}}",
+          "resizeCancel": "Keep the ports",
+          "removeTitle": "Disconnect one input?",
+          "removeBody": "{port} is wired up. Removing it takes that wire with it, and every {portName} below moves up a number.",
+          "removeFooter": "Unplugging it first keeps the change reversible.",
+          "removeConfirm": "Disconnect and remove",
+          "removeCancel": "Keep it",
+          "countError": "{name} ports must be a whole number from {min} to {max}."
+        },
+        "projection": {
+          "title": "Edit the graph directly?",
+          "body": "This graph is built from {of}. {summary}",
+          "footer": "You can carry on editing after this — you will not be asked again while this document is open.",
+          "confirm": "Edit the graph",
+          "cancel": "Leave it as it is"
+        },
+        "graphFallbackTitle": "Graph",
+        "readOnlyFallback": "This graph is open for reading only, so it cannot be edited here.",
+        "wiresColouredByType": "Wires coloured by type",
+        "hideOverviewMap": "Hide the overview map",
+        "showOverviewMap": "Show the overview map"
+      },
+      "widgets": {
+        "noAlternativesYet": "No alternatives yet. Wire the nodes to choose between into",
+        "eachBecomesCase": "— each one becomes a case you can name.",
+        "caseNameLabel": "Case name for {branch}",
+        "loading": "Loading…",
+        "replaceFile": "Replace file",
+        "clear": "Clear",
+        "dragToScrub": "Drag to scrub · click to type",
+        "pickColor": "Pick color",
+        "selectPlaceholder": "Select…"
+      },
+      "wirePreview": {
+        "connection": "Connection",
+        "connectionGone": "This connection no longer exists.",
+        "port": "Port",
+        "portGone": "This port no longer exists.",
+        "carries": "Carries",
+        "moreKinds": "+{count} more kinds",
+        "tookCase": "Took case",
+        "switchedOn": "Switched on",
+        "switchedOff": "Switched off",
+        "nothing": "Nothing",
+        "value": "Value",
+        "list": "List",
+        "items": "{count, plural, one {# item} other {# items}}",
+        "fields": "Fields",
+        "of": "of",
+        "keys": "Keys",
+        "emptyObject": "Empty object",
+        "shapeOnlyNote": "No preview for this type — showing its shape.",
+        "nothingYet": "Nothing on this connection yet.",
+        "noPreviewFor": "Nothing to show for this {type} — this editor has no preview for it.",
+        "close": "Close"
+      }
+    }
+  }
+}

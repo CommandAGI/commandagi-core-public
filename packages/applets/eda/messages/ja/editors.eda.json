@@ -1,0 +1,1635 @@
+{
+  "edaEditor": {
+    "source": {
+      "kicadSchematic": "KiCad 回路図",
+      "kicadPcb": "KiCad 基板",
+      "kicadProject": "KiCad プロジェクト",
+      "kicad": "KiCad"
+    },
+    "loading": {
+      "file": "{name} を読み込んでいます",
+      "editor": "エディターを読み込んでいます"
+    },
+    "error": {
+      "openFailed": "開けませんでした: {message}",
+      "saveFailed": "この回路を保存できませんでした。",
+      "notCircuit": "{file} は回路ではありません。回路は、コードの回路図（.sch.tsx）またはコードの基板（.pcb.tsx）です。KiCad ファイルは取り込みとして開きます。",
+      "closedOrReadOnly": "この回路は閉じられているか、読み取り専用です。",
+      "importNeedsFiles": "この取り込みは、隣にあるファイルとして保存されています。このフォルダーには書き込めません。",
+      "notCode": "この取り込みはコードとして書き出せません: {reason}"
+    },
+    "dismiss": "閉じる",
+    "menu": {
+      "import": "取り込み…",
+      "downloadCircuitFiles": "回路ファイルとしてダウンロード",
+      "exportBoard": "基板を .kicad_pcb として書き出す",
+      "exportSchematic": "回路図を .kicad_sch として書き出す"
+    },
+    "info": {
+      "file": "ファイル",
+      "parts": "パーツ",
+      "nets": "ネット",
+      "board": "基板",
+      "schematic": "回路図",
+      "project": "プロジェクト",
+      "libraries": "ライブラリ",
+      "editable": "編集可能",
+      "yes": "はい",
+      "readOnly": "読み取り専用",
+      "importedFromKicad": "KiCad から取り込み",
+      "connectivityFrom": "接続情報の読み取り元",
+      "disagreementsLabel": "基板と回路図が一致しない箇所",
+      "disagreements": "{count, plural, one {# ピン} other {# ピン}}",
+      "carriedVerbatim": "そのまま引き継ぎ",
+      "droppedDerived": "開くときに再計算",
+      "droppedSummary": "{count, plural, one {# 件の塗りつぶし結果} other {# 件の塗りつぶし結果}}（外形から算出）",
+      "carriedSummary": "{kinds, plural, one {# 種類} other {# 種類}}にわたる {count, plural, one {# 件の形状} other {# 件の形状}}",
+      "attached": "添付済み"
+    },
+    "fab": {
+      "title": "製造データとプロット",
+      "description": "製造用の出力（Gerber RS-274X、Excellon ドリル、BOM、部品配置、IPC-2581、ODB++、3D）と、ベクターのプロットを生成します。基板から、ブラウザー上で作成され、ドライブに保存されます。"
+    },
+    "export3d": {
+      "step": "Save the 3D model as STEP",
+      "obj": "Save the 3D model as OBJ",
+      "building": "{format} を作成しています…",
+      "opened": "{name} を開きました",
+      "saved": "{name} をドライブに保存しました",
+      "failed": "書き出しに失敗しました: {message}"
+    },
+    "code": {
+      "declared": "{file} で、ここに表示されているパーツ、ネット、基板を宣言しています。これらを編集すると、ファイルに書き込まれます。",
+      "source": "{file} は、この回路図のソースです。編集するたびに、ファイルに書き込まれます。",
+      "boardSource": "{file} は、この基板のソースです。編集するたびに、ファイルに書き込まれます。",
+      "notWritable": "{file} は、ここには書き込めません。",
+      "openTheCode": "コードを開く"
+    },
+    "rightTabs": {
+      "details": "詳細",
+      "changes": "変更",
+      "bom": "BOM"
+    },
+    "leftPanels": {
+      "library": "ライブラリ",
+      "libraryUnavailable": "ここではライブラリを使用できません。"
+    }
+  },
+  "projectMeta": {
+    "circuit": "回路",
+    "parts": "パーツ",
+    "placed": "配置済み",
+    "placedOf": "{total} 件中 {placed} 件",
+    "nets": "ネット",
+    "libraries": "ライブラリ",
+    "designRules": "設計ルール",
+    "noMetadata": "設計ルールはありません。この回路には .kicad_pro が含まれていません。",
+    "minClearance": "最小クリアランス",
+    "minTrackWidth": "最小配線幅",
+    "minViaDiameter": "最小ビア径",
+    "minThroughHole": "最小スルーホール",
+    "netClasses": "{count, plural, one {ネットクラス（#）} other {ネットクラス（#）}}",
+    "colName": "名前",
+    "colClearance": "クリアランス",
+    "colTrack": "配線",
+    "colViaDiameter": "ビア Ø",
+    "colViaDrill": "ビアのドリル径",
+    "colNets": "ネット",
+    "textVariables": "テキスト変数"
+  },
+  "componentLibrary": {
+    "title": "部品ライブラリ",
+    "searchPlaceholder": "パーツ、パッケージ、キーワードを検索…",
+    "categories": {
+      "resistor": "抵抗",
+      "capacitor": "コンデンサ",
+      "inductor": "インダクタ",
+      "diode": "ダイオード",
+      "led": "LED",
+      "transistor": "トランジスタ",
+      "ic": "IC",
+      "connector": "コネクタ",
+      "crystal": "水晶発振子",
+      "mechanical": "機構部品"
+    },
+    "categoryFilterTitle": "絞り込み: {category}",
+    "allTech": "すべて",
+    "padTechnologyLabel": "パッドの方式",
+    "packageFamilyTitle": "パッケージ系列",
+    "allFamilies": "すべての系列",
+    "pinsLabel": "ピン",
+    "clear": "クリア",
+    "clearFiltersTitle": "すべての絞り込みを解除",
+    "resultCount": "{count, plural, one {# 件のパーツ} other {# 件のパーツ}} · 基板にドラッグするか、クリックしてから配置先をクリックします",
+    "noResults": "この絞り込みに一致するパーツはありません。",
+    "itemTooltip": "{id}\n{category} · {tech} · {pinCount, plural, one {# ピン} other {# ピン}} · {family}",
+    "moreResults": "さらに {count} 件。絞り込みを増やしてください。"
+  },
+  "boardSetupPanel": {
+    "error": {
+      "invalidFiles": "基板設定のファイルが正しくありません。",
+      "needsNets": "ネットクラス {name} にはネットがありません。ネットを指定するか、名前を Default にして他のすべてのネットを含めてください。",
+      "unavailableTitle": "基板設定を利用できません"
+    },
+    "title": "基板設定",
+    "thickness": {
+      "label": "基板の厚さ（mm）"
+    },
+    "copperLayers": "銅層: {count}",
+    "fab": {
+      "title": "製造",
+      "notStated": "未記入",
+      "house": "基板工場",
+      "housePlaceholder": "JLCPCB",
+      "currency": "通貨",
+      "source": "見積もりの出所",
+      "sourcePlaceholder": "見積もりのページと読んだ日",
+      "date": "見積もり日",
+      "leadTimeDays": "納期（日）",
+      "prices": {
+        "title": "数量別価格",
+        "quantity": "数量",
+        "unitPrice": "単価",
+        "unitPriceHigh": "単価の上限",
+        "add": "+ 数量別価格を追加",
+        "remove": "数量別価格を削除"
+      },
+      "finish": "表面処理",
+      "mask": "ソルダーマスク",
+      "maskPlaceholder": "緑",
+      "silk": "シルク",
+      "silkPlaceholder": "白",
+      "minTrack": "最小配線幅（mm）",
+      "minSpace": "最小間隔（mm）",
+      "minDrill": "最小ドリル径（mm）",
+      "minAnnularRing": "最小アニュラリング（mm）",
+      "maxLayers": "最大層数",
+      "thicknesses": "板厚（mm）",
+      "assembly": {
+        "title": "実装",
+        "house": "実装工場",
+        "sides": "面",
+        "top": "表面",
+        "bottom": "裏面"
+      },
+      "inspection": {
+        "title": "検査",
+        "electrical": "電気検査",
+        "flyingProbe": "フライングプローブ",
+        "fixture": "治具",
+        "none": "なし",
+        "procedure": "手順",
+        "acceptance": "合格基準"
+      },
+      "compliance": {
+        "title": "適合",
+        "rohs": "RoHS",
+        "reach": "REACH",
+        "eccn": "ECCN",
+        "compliant": "適合",
+        "exempt": "免除",
+        "nonCompliant": "不適合",
+        "svhc": "SVHC",
+        "unknown": "不明"
+      },
+      "shipping": {
+        "title": "出荷",
+        "hsCode": "HS コード",
+        "origin": "原産国",
+        "hazmat": "危険物",
+        "hazmatPlaceholder": "なし"
+      },
+      "error": {
+        "number": "{field} は 0 より大きい数値にしてください。",
+        "thicknesses": "板厚はカンマ区切りの mm の長さです。",
+        "price": "数量別価格 {row} には 0 より大きい数量と 0 以上の単価が必要です。",
+        "house": "価格には基板工場の名前が必要です。"
+      }
+    },
+    "netClasses": {
+      "title": "ネットクラス",
+      "columns": {
+        "nets": "ネット",
+        "name": "名前",
+        "clearance": "クリアランス",
+        "trackWidth": "配線幅",
+        "viaDiameter": "ビア Ø",
+        "viaDrill": "ビアのドリル径",
+        "netsHint": "ネット名をカンマで区切って入力"
+      },
+      "empty": "ネットクラスはありません。追加して始めてください。",
+      "deleteRow": "ネットクラスを削除",
+      "addClass": "+ クラスを追加"
+    },
+    "save": {
+      "saving": "保存しています…",
+      "save": "保存",
+      "success": "基板設定を保存しました"
+    }
+  },
+  "importSheet": {
+    "title": "回路図に取り込む",
+    "description": "ドライブのファイルを選び、KiCad の回路図に変換します。tscircuit の <code>.tsx</code> ソースは、ブラウザー内で回路図にコンパイルされます。一覧には、取り込みに対応したファイルだけが表示されます。",
+    "listError": "ファイルを一覧にできませんでした: {error}",
+    "loading": "ファイルを読み込んでいます…",
+    "empty": "取り込めるファイルはありません。ドライブで tscircuit の <code>.tsx</code> を作成してから、ここで取り込んでください。",
+    "convertWith": "「{name}」を次で変換:",
+    "importing": "取り込んでいます…",
+    "importFailed": "取り込みに失敗しました: {error}",
+    "errors": {
+      "cannotReadFile": "選んだファイルを読み込めませんでした。"
+    },
+    "importer": {
+      "tscircuit": "tscircuit（.tsx）→ 回路図"
+    },
+    "close": "閉じる"
+  },
+  "plotPanel": {
+    "title": "{kind} をプロット",
+    "plotButton": "SVG にプロット",
+    "plotting": "プロットしています…",
+    "description": "ベクターの SVG をドライブに保存します。ブラウザーから SVG を PDF に印刷できます。"
+  },
+  "fabPanel": {
+    "title": "製造データ",
+    "source": "ソース: <code>{stem}.kicad_pcb</code> — すべての成果物がドライブに保存されます。",
+    "generating": "生成しています…",
+    "validating": "検証しています…",
+    "formats": {
+      "pdf": "PDF（基板）",
+      "obj": "OBJ（3D）",
+      "step": "STEP（3D）",
+      "validate": "出力を検証"
+    },
+    "validation": {
+      "label": "検証:",
+      "gerbersCount": "{count, plural, one {# 件の Gerber} other {# 件の Gerber}}",
+      "drillsCount": "{count, plural, one {# 件のドリル} other {# 件のドリル}}",
+      "errorsCount": "{count, plural, one {# 件のエラー} other {# 件のエラー}}",
+      "warningsCount": "{count, plural, one {# 件の警告} other {# 件の警告}}",
+      "severity": {
+        "error": "エラー",
+        "warning": "警告"
+      }
+    },
+    "error": {
+      "prefix": "エラー: {message}"
+    },
+    "saved": {
+      "summary": "{count, plural, one {# 件のファイルをドライブに保存しました:} other {# 件のファイルをドライブに保存しました:}}"
+    },
+    "table": {
+      "file": "ファイル",
+      "size": "サイズ"
+    }
+  },
+  "simPanel": {
+    "title": "SPICE シミュレーション",
+    "close": "閉じる",
+    "run": {
+      "button": "シミュレーションを実行",
+      "running": "実行中…",
+      "simulating": "シミュレーションしています…"
+    },
+    "plot": {
+      "noData": "プロットできる有限のデータ点がありません。"
+    },
+    "unavailable": {
+      "title": "シミュレーションを利用できません",
+      "deckLabel": "SPICE デッキ:"
+    },
+    "result": {
+      "noVectors": "シミュレーションは成功しましたが、プロットできる信号ベクターがありません。",
+      "opPointLabel": "動作点（ノードの値）",
+      "noData": "シミュレーションは成功しましたが、データが返されませんでした。"
+    },
+    "log": {
+      "show": "ngspice のログを表示",
+      "hide": "ngspice のログを隠す",
+      "empty": "（ログの出力はありません）"
+    },
+    "error": {
+      "unexpected": "予期しないエラー: {message}"
+    }
+  },
+  "board3d": {
+    "theme": {
+      "label": "基板",
+      "title": "ソルダーマスクと表面仕上げ",
+      "ariaLabel": "基板のソルダーマスクと表面仕上げ"
+    },
+    "themes": {
+      "green-hasl": "緑 · HASL",
+      "green-enig": "緑 · ENIG",
+      "red-enig": "赤 · ENIG",
+      "blue-hasl": "青 · HASL",
+      "black-enig": "黒 · ENIG",
+      "purple-enig": "紫 · ENIG",
+      "white-hasl": "白 · HASL"
+    },
+    "status": {
+      "linked": "{count, plural, one {# 件をリンク済み} other {# 件をリンク済み}}",
+      "generated": "{count, plural, one {# 件を生成済み} other {# 件を生成済み}}",
+      "unsupported": "{count, plural, one {# 件は非対応} other {# 件は非対応}}"
+    },
+    "ghost": {
+      "label": "部品を半透明に",
+      "title": "配置された部品を半透明で描き、その下の銅箔を読み取れるようにします。表示の設定のみで、基板は変わりません。"
+    },
+    "pcbMode": {
+      "title": "PCB モード",
+      "counts": "{held} 件を保持 · {bodies} 件のボディが追従 · {mechanical} 件の機構部品",
+      "unmovable": "{count, plural, one {# 件の生成ボディは、部品に追従できません} other {# 件の生成ボディは、部品に追従できません}}",
+      "placement": {
+        "title": "配置",
+        "componentAriaLabel": "レイヤー平面に保持された部品",
+        "u": "u（mm）",
+        "v": "v（mm）",
+        "rotation": "回転（°）"
+      },
+      "autoplace": {
+        "label": "このレイヤーを自動配置",
+        "title": "このレイヤー平面に保持されたすべての部品を最適化し、結果を組み付けパラメーターとして書き込んで基板を保存します"
+      },
+      "status": {
+        "moved": "{name} を移動しました。基板を保存し、投影し直しました",
+        "autoplaced": "{count, plural, one {# 件の部品を再配置しました} other {# 件の部品を再配置しました}}（{percent}% 改善）",
+        "dragged": "{name} を u {u} · v {v} にドラッグしました。{points, plural, =0 {固定された配線の点は追従していません} one {固定された配線の点 # 件が追従しました} other {固定された配線の点 # 件が追従しました}}"
+      },
+      "drag": {
+        "hint": "3D 表示で配置済みのパーツをドラッグすると、そのレイヤー平面上で移動できます（{count} 件をドラッグできます）。"
+      }
+    },
+    "thermal": {
+      "part": "熱",
+      "off": "オフ",
+      "supply": "Vin",
+      "output": "Vout",
+      "load": "mA"
+    }
+  },
+  "ratsnest": {
+    "refused": "ラットネストを導出できませんでした:",
+    "noPads": "{footprint} はパッドを提供していません:",
+    "unheld": "{component} はどのレイヤー平面にも保持されていません:",
+    "toRoute": "{count, plural, one {# 件の接続がまだ配線されていません} other {# 件の接続がまだ配線されていません}}",
+    "short": "銅箔が、回路図のネット {nets} にまたがる {pads} 個のパッドを接続しています。回路図では、どれも接続されていません。",
+    "unrealised": "{net} 上の {ref}.{pin} に銅箔がありません:",
+    "undeclared": "{count, plural, one {# 件の配置が回路図のパーツを宣言していません} other {# 件の配置が回路図のパーツを宣言していません}}（{ids}）。",
+    "unbound": "{count, plural, one {# 件の銅箔がバインディングを宣言していないため、ここではどのネットにも対応していません} other {# 件の銅箔がバインディングを宣言していないため、ここではどのネットにも対応していません}}。取り込んだ基板は、バインディングではなくネット番号を持ちます。",
+    "unclaimed": "{count, plural, one {# 個のパッドが、どの回路図のネットにも属していません} other {# 個のパッドが、どの回路図のネットにも属していません}}。",
+    "routed": "{count, plural, one {# 件のネットの配線が完了しています} other {# 件のネットの配線が完了しています}}。",
+    "clean": "回路図で宣言されたすべてのネットが、銅箔で実現されています。"
+  },
+  "bomPanel": {
+    "search": {
+      "placeholder": "BOM を絞り込む…"
+    },
+    "exportCsv": {
+      "title": "簡易 BOM を CSV としてドライブに書き出す"
+    },
+    "count": "{lines, plural, one {# 行} other {# 行}} · {parts, plural, one {# 件のパーツ} other {# 件のパーツ}}",
+    "sources": {
+      "aria": "カタログのソース",
+      "includeTitle": "{name} を含める",
+      "unconfiguredTitle": "{name} は設定されていません",
+      "status": {
+        "on": "オン",
+        "off": "オフ",
+        "setup": "設定"
+      }
+    },
+    "sourceStatus": {
+      "ok": "正常",
+      "unconfigured": "未設定",
+      "unknown": "不明",
+      "error": "エラー"
+    },
+    "catalogs": {
+      "disclosure": "非公開のカタログ",
+      "loading": "ファイルを読み込んでいます…",
+      "empty": "このドライブのフォルダーに、CSV、TSV、JSON、JSONL のカタログを追加してください。",
+      "preview": "プレビュー",
+      "listError": "このプロジェクトのフォルダーにあるカタログファイルを一覧にできませんでした。",
+      "previewError": "{name} を部品カタログとして読み込めませんでした。",
+      "importSuccess": "{name} で見積もりができるようになりました。",
+      "importError": "このカタログを正規化できませんでした。"
+    },
+    "import": {
+      "rowSummary": "{rows, plural, one {# 行} other {# 行}} · {mpns, plural, one {# 件の MPN} other {# 件の MPN}} · {offers, plural, one {# 件の見積もり} other {# 件の見積もり}}",
+      "mappingKept": "属性として保持",
+      "cancel": "キャンセル",
+      "importButton": "カタログを取り込む",
+      "importing": "取り込んでいます…"
+    },
+    "policy": {
+      "disclosure": "見積もりの方針",
+      "builds": "製作数",
+      "preferred": "優先",
+      "lowestCost": "最低の着荷コスト",
+      "maxLeadDays": "最大リードタイム（日）",
+      "anyPlaceholder": "指定なし",
+      "authorizedOnly": "許可された見積もりのみ",
+      "bindingOnly": "確約された見積もりのみ",
+      "note": "USD · 優先サプライヤーは、最大 5% 高くなる場合があります。"
+    },
+    "quote": {
+      "button": "{count, plural, one {# 件の製作を見積もる} other {# 件の製作を見積もる}}",
+      "quoting": "見積もっています…",
+      "resolved": "{total} 件中 {resolved} 件が確定",
+      "noTotal": "合計なし",
+      "noOffers": "購入できる見積もりが見つかりませんでした。ソースへのアクセスとパーツの識別情報を確認してください。",
+      "failed": "この BOM の見積もりができませんでした。ソースを減らすか、カタログへのアクセスを確認してください。"
+    },
+    "list": {
+      "empty": "配置されたパーツはありません。",
+      "noMatch": "一致する行はありません。",
+      "identityButton": "識別情報",
+      "addIdentityButton": "識別情報を追加",
+      "suppliersButton": "サプライヤー",
+      "addSuppliersButton": "サプライヤーを追加",
+      "ipnValue": "IPN {ipn}",
+      "orderSummary": "{currency} {price} · 注文数 {qty}",
+      "offerAria": "{refs} の見積もり",
+      "unresolvedPrefix": "未確定 · {reason}"
+    },
+    "identityForm": {
+      "ipnLabel": "IPN",
+      "ipnPlaceholder": "チームの安定したパーツ番号",
+      "manufacturerLabel": "メーカー",
+      "mpnLabel": "MPN",
+      "cancel": "キャンセル",
+      "save": "識別情報を保存"
+    },
+    "save": {
+      "bom": "BOM を保存",
+      "lock": "ロックを保存",
+      "success": "{name} をドライブに保存しました。"
+    }
+  },
+  "pcbPreview": {
+    "error": "基板を描画できませんでした",
+    "loading": "基板を読み込んでいます…"
+  },
+  "schPreview": {
+    "error": "回路図を描画できませんでした",
+    "loading": "回路図を読み込んでいます…"
+  },
+  "schEditor": {
+    "loading": "回路図を読み込んでいます…",
+    "loadError": "回路図を読み込めませんでした: {message}",
+    "empty": {
+      "title": "回路図ファイルがありません",
+      "body": "<strong>{name}</strong> の回路図はまだありません。空の回路図を作成して、描き始めることができます。",
+      "create": "新しい回路図を作成"
+    },
+    "toolbar": {
+      "groups": {
+        "tools": "ツール",
+        "view": "表示",
+        "checks": "チェック"
+      },
+      "placeSymbolPlaceholder": "— シンボルを選択 —",
+      "fit": {
+        "title": "表示に合わせる"
+      },
+      "undo": "元に戻す",
+      "redo": "やり直す",
+      "annotate": {
+        "title": "番号のないシンボルに参照番号を割り当てる",
+        "label": "番号付け"
+      },
+      "erc": {
+        "title": "電気ルールチェック",
+        "label": "ERC"
+      },
+      "spice": {
+        "title": "回路図のネットリストから ngspice の .cir デッキを書き出す",
+        "label": "SPICE"
+      },
+      "sim": {
+        "title": "ブラウザー内で ngspice シミュレーションを実行する",
+        "label": "シミュレーション"
+      }
+    },
+    "hints": {
+      "select": "クリック = 選択 · シンボルをドラッグ = 移動 · R = 回転 · Del = 削除 · スクロール = ズーム",
+      "wire": "クリック = 点を追加 · ダブルクリック/Esc = 終了",
+      "junction": "クリック = 接続点を配置",
+      "label": "クリック = ラベルを配置",
+      "power": "ネットを選ぶ · クリック = 電源シンボルを配置",
+      "delete": "要素をクリック = 削除",
+      "symbol": "シンボルを選ぶ · クリック = 配置"
+    },
+    "sheet": {
+      "unnamed": "（名前なし）",
+      "placeholder": "（シート）",
+      "noFile": "（ファイルなし）",
+      "toast": "シート「{name}」→ {file}"
+    },
+    "toast": {
+      "readOnly": "読み取り専用です。保存できません。",
+      "saved": "保存しました。",
+      "saveError": "保存エラー: {message}",
+      "annotated": "{count, plural, one {# 件のシンボルに番号を付けました。} other {# 件のシンボルに番号を付けました。}}",
+      "resolveFailed": "{ref} を解決できませんでした",
+      "placed": "{name} を追加しました。クリックして配置してください",
+      "addFailed": "追加に失敗しました: {message}",
+      "readSymbolFailed": "シンボル {name} を読み取れませんでした",
+      "labelEmpty": "先にオプションバーでラベルを入力してください。"
+    },
+    "panel": {
+      "symbolLibrary": "シンボルライブラリ",
+      "properties": "プロパティ",
+      "nothingSelected": "何も選択されていません。",
+      "selected": "{kind} を選択しました。",
+      "kinds": {
+        "wire": "配線",
+        "label": "ラベル",
+        "junction": "接続点"
+      },
+      "delete": "削除",
+      "netlist": {
+        "title": "ネットリスト",
+        "nets": "ネット: {count}",
+        "components": "部品: {count}"
+      },
+      "spice": {
+        "title": "SPICE デッキ（.cir）",
+        "warnings": "{count, plural, one {# 件の警告:} other {# 件の警告:}} {list}",
+        "note": ".cir としてドライブに保存しました。ネイティブの ngspice、または下のブラウザー内 wasm エンジンで実行できます。"
+      },
+      "erc": {
+        "title": "ERC（{count}）",
+        "filter": {
+          "all": "すべて {count}",
+          "error": "エラー {count}",
+          "warning": "警告 {count}"
+        },
+        "none": "違反はありません。",
+        "severity": {
+          "error": "エラー",
+          "warning": "警告"
+        }
+      }
+    },
+    "properties": {
+      "reference": "リファレンス",
+      "value": "値",
+      "bomIdentity": "BOM の識別情報",
+      "ipnLabel": "社内パーツ番号（IPN）",
+      "ipnPlaceholder": "チームで固定のパーツ番号",
+      "manufacturerLabel": "メーカー",
+      "mpnLabel": "メーカーのパーツ番号（MPN）",
+      "drawLabel": "Draw",
+      "rotate": "90° 回転",
+      "suppliers": "サプライヤー",
+      "supplier": "サプライヤー",
+      "supplierSku": "相手先の品番",
+      "supplierCurrency": "通貨",
+      "supplierMoq": "最小発注数",
+      "supplierMultiple": "発注倍数",
+      "supplierLeadTime": "リードタイム（日）",
+      "supplierStock": "在庫",
+      "supplierPreorder": "Can pre-order now",
+      "supplierPool": "Shares stock with (pool)",
+      "supplierVia": "Bought through (supplier file)",
+      "supplierSource": "価格の出所",
+      "supplierDate": "価格の取得日",
+      "supplierLink": "リンク",
+      "supplierPriceBreaks": "価格段階",
+      "price_quantity": "開始数量",
+      "price_unitPrice": "単価",
+      "price_unitPriceHigh": "単価の上限",
+      "priceBreakAdd": "価格段階を追加",
+      "priceBreakRemove": "価格段階を削除",
+      "supplierAdd": "サプライヤーを追加",
+      "supplierRemove": "サプライヤーを削除",
+      "supplierNone": "まだサプライヤーがありません。調達チェックがこの部品を指摘します。",
+      "supplierUnreadable": "この部品のサプライヤー条件が JSON ではありません。コードで設定してください。",
+      "supplierSameName": "同じ名前のサプライヤーが 2 つあります。",
+      "supplierBadCurrency": "通貨は大文字 3 文字です: USD。",
+      "supplierBadDate": "日付は YYYY-MM-DD です。",
+      "supplierBadNumber": "価格段階の数量は 1 以上の整数、価格は 0 以上で、上限は下限を下回りません。",
+      "supplierLeadTimeHigh": "Lead time, high (days)",
+      "supplierSamplesDays": "Samples (days)",
+      "supplierTooling": "Tooling (a cost, or unknown)",
+      "supplierFile": "Supplier file",
+      "supplierService": "Bought through (service)",
+      "supplierKind": "Offer",
+      "kind_stock": "Stock",
+      "kind_quote": "Quote",
+      "kind_listing": "Listing",
+      "kind_broker": "Broker lot",
+      "supplierConfidence": "Can be bought at",
+      "confidence_default": "As its kind says",
+      "confidence_firm": "Firm",
+      "confidence_indication": "An indication",
+      "supplierBadTooling": "Tooling is a cost from 0, or the word unknown.",
+      "alternates": "Alternates",
+      "need": "Need per order",
+      "need_spares": "Spares per order",
+      "need_attrition": "Attrition (rate)",
+      "need_attritionMin": "Attrition, at least",
+      "need_multiple": "Round up to a multiple of",
+      "alternate": "Alternate",
+      "alternateAdd": "Add alternate",
+      "alternateRemove": "Remove alternate",
+      "alternate_manufacturer": "Manufacturer",
+      "alternate_mpn": "Manufacturer part (MPN)",
+      "alternate_note": "Note",
+      "alternate_datasheet": "Datasheet",
+      "alternate_approved": "Approved",
+      "alternate_differences": "Differences, one a line",
+      "alternate_differencesHint": "rated stroke 1.5 mm, not 2.0 mm",
+      "alternateOffers": "{count, plural, one {# offer} other {# offers}} in the code"
+    }
+  },
+  "schSymbolLibrary": {
+    "searchPlaceholder": "シンボルを検索…",
+    "categories": {
+      "passive": "パッシブ",
+      "semiconductor": "半導体",
+      "ic": "IC",
+      "power": "電源",
+      "connector": "コネクター",
+      "other": "その他"
+    },
+    "count": "ドキュメント内 {count} 件 · クリックで配置",
+    "countWithLibraries": "ドキュメント内 {count} 件 · ライブラリ内 {libCount} 件 · クリックで配置",
+    "libGroup": "ライブラリ（配置時に追加）",
+    "powerBadge": "電源",
+    "pinBadge": "{count}p",
+    "noMatch": "一致するシンボルはありません。"
+  },
+  "pcbEditor": {
+    "loading": "PCB を解析しています…",
+    "loadError": "PCB を読み込めませんでした: {message}",
+    "toolbar": {
+      "groups": {
+        "tools": "ツール",
+        "view": "表示",
+        "board": "基板",
+        "edit": "編集",
+        "checks": "チェック",
+        "output": "出力"
+      },
+      "fit": {
+        "title": "表示に合わせる"
+      },
+      "zoomIn": {
+        "title": "拡大"
+      },
+      "zoomOut": {
+        "title": "縮小"
+      },
+      "undo": {
+        "label": "元に戻す",
+        "withLabel": "元に戻す: {label}"
+      },
+      "redo": {
+        "label": "やり直し"
+      },
+      "updateFromSch": {
+        "title": "未配置の回路図パーツを、ライブラリのフットプリントで配置します"
+      },
+      "findPlaceholder": "リファレンスを検索…",
+      "ruleWidth": "{rule} クラス: {width} mm",
+      "ruleWidthTitle": "ネットクラス {rule} は {net} を {width} mm で引きます。選んだ幅より太い幅です"
+    },
+    "panel": {
+      "layers": "レイヤー",
+      "stackup": {
+        "title": "基板の積層構成の銅箔レイヤー数",
+        "label": "銅箔レイヤー"
+      },
+      "objectRows": {
+        "footprints": "フットプリント / パッド",
+        "zoneFills": "ゾーンの塗りつぶし",
+        "text": "テキスト",
+        "ratsnest": "ラッツネスト（エアワイヤ）"
+      },
+      "placingHint": "<accent>{id}</accent> を配置中 — 基板をクリックするか、ライブラリからドラッグしてください",
+      "placementOptimizer": {
+        "title": "レイアウトの制約",
+        "convictionLabel": "{ref} の確信度",
+        "convictionTitle": "このフットプリントの位置をどれだけ固定したいか。0 = 自由、1 = 固定",
+        "netClass": {
+          "normal": "通常",
+          "noisy": "ノイズ大",
+          "sensitive": "敏感"
+        },
+        "criticalityLabel": "重要度",
+        "criticalityTitle": "ネットの重要度。値が大きいほど、配置と配線で先に短くします",
+        "currentLabel": "電流（A）",
+        "currentTitle": "信号電流（A）。EMI 項の磁界の強さに使います",
+        "counts": "分類したネット {nets} · 固定したパーツ {pinned}",
+        "countsTitle": "ノイズ大または敏感に分類したネットと、確信度のあるパーツ。それぞれが基板ファイル内の制約になります。",
+        "netEdit": "{net} のネットクラス",
+        "convictionEdit": "{ref} の確信度"
+      },
+      "bom": {
+        "title": "部品表"
+      },
+      "drc": {
+        "title": "DRC（{count}）",
+        "filter": {
+          "all": "すべて {count}",
+          "error": "エラー {count}",
+          "warning": "警告 {count}"
+        },
+        "none": "違反はありません。",
+        "noneAtSeverity": "この重大度の違反はありません。",
+        "accepted": "{id} により承認済み",
+        "severity": {
+          "error": "エラー",
+          "warning": "警告"
+        }
+      },
+      "selection": {
+        "title": "選択",
+        "nothingSelected": "何も選択されていません",
+        "rotate90": "90 回転",
+        "flip": "反転",
+        "delete": "削除",
+        "pad": {
+          "number": "パッド {number}",
+          "netLabel": "ネット",
+          "noNet": "（ネットなし）",
+          "netAria": "パッドのネット"
+        },
+        "track": {
+          "title": "配線",
+          "rule": "Routing rule",
+          "rules": {
+            "45": "Route at 45°",
+            "90": "Route at 90°",
+            "any": "Route at any angle"
+          }
+        },
+        "via": {
+          "title": "ビア"
+        },
+        "fields": {
+          "library": "ライブラリ",
+          "layer": "レイヤー",
+          "rotation": "回転",
+          "position": "位置",
+          "shape": "パッド",
+          "layers": "レイヤー",
+          "netLength": "ネットの長さ"
+        }
+      },
+      "board": {
+        "title": "基板",
+        "stats": {
+          "footprints": "フットプリント",
+          "pads": "パッド",
+          "tracks": "配線",
+          "arcs": "円弧",
+          "vias": "ビア",
+          "zones": "ゾーン",
+          "nets": "ネット",
+          "trackLength": "配線の長さ",
+          "thickness": "厚さ",
+          "size": "サイズ"
+        }
+      },
+      "nets": {
+        "title": "ネット（{count}）",
+        "filterPlaceholder": "ネットを絞り込み…"
+      }
+    },
+    "hints": {
+      "select": "クリック = 選択 · 空白をドラッグ = 範囲選択 · Shift+クリック = 複数選択 · フットプリントをドラッグ = 移動 · 中ボタンでドラッグ = パン · スクロール = ズーム",
+      "track": "クリック = 区間を確定 · / = 角度 · スペース = 角の反転 · Backspace = 区間を取り消し · Esc / 右クリック / ダブルクリック = 終了",
+      "via": "クリック = ビアを配置",
+      "line": "{layer} 上で 2 点をクリックして線を引きます · Esc = 終了",
+      "text": "クリックして {layer} にテキストを配置",
+      "delete": "クリック = 要素を削除",
+      "footprint": "ライブラリからフットプリントを選び → 基板をクリックして配置",
+      "zone": "クリック = {layer} のゾーンの角 · 同じネットのパッド上の角 · Enter / ダブルクリック / 最初の角 = 閉じる · Backspace = 角を取り消し · Esc = キャンセル"
+    },
+    "measure": {
+      "info": "距離 {d} mm · dx {dx} · dy {dy} mm",
+      "clickEndPoint": " · 終点をクリック"
+    },
+    "routeTooltip": {
+      "main": "長さ {len} mm · {ang}° · {angleMode} · {width} mm",
+      "angleMode": {
+        "45": "45°",
+        "90": "90°",
+        "free": "任意の角度",
+        "arc": "円弧の角"
+      },
+      "snap": " · スナップ"
+    },
+    "toast": {
+      "shoveConflict": "押し出し: 配線に未解決の衝突があります",
+      "shoveFailed": "押し出しに失敗しました: {message}",
+      "footprintLoading": "フットプリントを読み込み中です。もう一度お試しください",
+      "placeFailed": "配置に失敗しました: {message}",
+      "routeIncomplete": "{routed, plural, one {# 本} other {# 本}}のネットを配線しました。未配線（{count}）: {connections}",
+      "diffPairRouted": "差動ペア {net1} / {net2} を配線しました",
+      "tuned": "長さ {oldLen} → {newLen} mm",
+      "footprintNotFound": "「{query}」に一致するフットプリントはありません",
+      "updateFromSchSummary": "{added} 件を配置",
+      "updateFromSchUnresolved": "、未解決 {count} 件",
+      "updateFromSch": "回路図から更新: {summary}",
+      "updateFromSchFailed": "回路図からの更新に失敗しました: {message}",
+      "readOnly": "読み取り専用です。保存できません",
+      "saved": "保存しました",
+      "saveFailed": "保存に失敗しました: {message}",
+      "drcResult": "DRC: {count, plural, one {違反 #件} other {違反 #件}}",
+      "zonesFilled": "{count, plural, one {# 個のゾーン} other {# 個のゾーン}}を塗りつぶしました: 銅箔 {area} mm²",
+      "laidOut": "レイアウト完了: すべてのネットを配線済み、{drc, plural, one {DRC エラー #件} other {DRC エラー #件}}、スコア {score}",
+      "layoutIncomplete": "{count, plural, one {# 件の接続} other {# 件の接続}}が未配線のままレイアウトしました",
+      "layoutScored": "レイアウトスコア {total} · {failing, plural, =0 {すべてのチェックに合格} one {# 件のチェックに失敗} other {# 件のチェックに失敗}}",
+      "layoutChecked": "{failing, plural, =0 {すべてのレイアウトチェックに合格しました} one {# 件のレイアウトチェックに失敗} other {# 件のレイアウトチェックに失敗}}",
+      "netsRouted": "{routed, plural, one {# 本} other {# 本}}のネットを配線しました。残り {left, plural, one {# 件の接続} other {# 件の接続}}",
+      "groupPlaced": "{count, plural, one {# 個のパーツ} other {# 個のパーツ}}を配置しました",
+      "rippedUp": "{count, plural, one {# 片} other {# 片}}の銅箔を削除しました",
+      "constrained": "制約を基板に書き込みました",
+      "bomCsvSaved": "BOM の CSV をドライブに保存しました",
+      "bomIdentityUpdated": "{refs} の BOM の識別情報を更新しました",
+      "bomOffersUpdated": "{refs} の BOM の見積を更新しました",
+      "trackTouchesNothing": "配線の始点または終点は、パッド、ビア、または別の配線の上にしてください。回路図がネットを管理する基板では、何にも接していない銅箔にはネットがありません。",
+      "textEmpty": "先にオプションバーでテキストを入力してください。",
+      "filesWritten": "{count, plural, one {{name} を書き込みました。} other {# 個のファイルを書き込みました。}}",
+      "writeFailed": "ファイルを書き込めませんでした: {message}",
+      "zoneAdded": "{layer} のゾーン、ネット {net}。ゾーンを塗りつぶすと銅箔が作られます。",
+      "zoneTouchesNothing": "ゾーンのどの角も {net} のパッド、ビア、配線の上にありません。回路図がネットを管理する基板では、ゾーンは角が接する先からネットを得ます。",
+      "libraryDropOnPart": "{name} を基板上の部品にドロップするか、先に部品を選択してください。",
+      "libraryUnread": "{ref} を読み取れません。"
+    },
+    "statusBar": {
+      "x": "X {value}",
+      "y": "Y {value} mm",
+      "grid": "グリッド {value} mm",
+      "tool": "ツール: {tool}",
+      "selectedCount": "{count, plural, one {# 件を選択中} other {# 件を選択中}}"
+    }
+  },
+  "pcbLayerList": {
+    "title": "レイヤー",
+    "noStack": "この基板には断面が定義されていないため、レイヤー面がありません。基板設定 → 物理積層構成に入力すると、面とレイヤーのタグが決まります。",
+    "offset": "{mm} mm",
+    "noOffset": "高さは未定義",
+    "members": "{count, plural, one {# 個のボディ} other {# 個のボディ}}",
+    "show": "{layer} を表示",
+    "hide": "{layer} を非表示"
+  },
+  "sheetView": {
+    "aria": "回路図シート、ネット {nets} 本",
+    "nets": "{count, plural, one {# 本のネット} other {# 本のネット}}",
+    "dangling": "{node} は、もう存在しないものに紐づいています:",
+    "fit": "表示に合わせる",
+    "undo": "元に戻す",
+    "redo": "やり直し",
+    "remove": "削除",
+    "save": "保存",
+    "saving": "保存中…",
+    "readOnly": "読み取り専用: 選択、パン、ズームのみできます。",
+    "unsaved": "未保存の変更があります",
+    "saved": "未保存の変更はありません",
+    "wireStart": "ピンまたは接続点をクリックして開始します。",
+    "wireEnd": "終点のピンまたは接続点をクリックします。Esc でキャンセルします。",
+    "choosePart": "パーツを選択…",
+    "selected": "選択中: {node}",
+    "placeholder": "破線の枠はピンから作られたプレースホルダーです。ライブラリの図形ではありません。",
+    "component": "コンポーネント",
+    "addComponent": "コンポーネントを追加",
+    "idealHint": "理想的なシミュレーション用パーツです。基板に配置する前にフットプリントを割り当ててください。",
+    "ideal": {
+      "R": "抵抗",
+      "C": "コンデンサー",
+      "L": "インダクター",
+      "V": "直流電圧源",
+      "I": "直流電流源",
+      "GND": "グランド"
+    },
+    "value": "値",
+    "applyValue": "値を適用",
+    "rotate": "90° 回転",
+    "mirrorX": "左右反転",
+    "mirrorY": "上下反転",
+    "ercPass": "ERC: 電気的なルール違反はありません。",
+    "accepted": "承認済み（{id}）: {message}",
+    "skipped": "未実行（{id}）: {reason}",
+    "refused": "{id} の承認を拒否しました: {reason}",
+    "logisticsCost": "{quantity} 個時の単価: {total}{unpriced, plural, =0 {} one {（価格のないパーツが # 件あります）} other {（価格のないパーツが # 件あります）}}",
+    "logisticsLead": "最長のリードタイム: {days} 日（{line}）",
+    "logisticsLeadUnknown": "リードタイムは不明です",
+    "boardPlacement": "基板に配置",
+    "backToSheet": "回路図に戻る",
+    "placementHint": "パーツとフットプリントを選び、基板をクリックします。繰り返すと移動します。すべてのパーツを配置したら、PCB を開いて銅箔を配線し、DRC を実行してください。",
+    "footprintHint": "これらは汎用の作成済みパッドパターンです。選んだパーツと製造工程に合わせて、パッドの寸法を確認してください。",
+    "groups": {
+      "board": "基板",
+      "tools": "ツール",
+      "edit": "編集"
+    },
+    "parts": "パーツ",
+    "check": "チェック",
+    "place": "パーツを配置",
+    "placementHintShort": "基板をクリックしてパーツを配置します。その後、PCB で配線してください。",
+    "codePart": "コードパーツ: この回路からのパスで、パーツを宣言するドライブ内のファイル",
+    "codePartShort": "コードパーツ",
+    "codePartTitle": "コードパーツは、パーツを宣言するファイルを実行します。宣言内容への編集は、そのファイルに書き込まれます",
+    "addCodePart": "コードパーツを追加",
+    "createBoardHint": "先に基板を作成してください。ツール行の「基板を作成」を使います。",
+    "noFootprint": "フットプリントはまだありません",
+    "libraryNoSymbol": "{name} にシンボルがありません。",
+    "libraryCodeElsewhere": "{ref} は別のドライブにあります。コード部品はこの回路のフォルダーかその下のファイルです。",
+    "libraryNotTaken": "シートは {name} を受け付けません。",
+    "pinoutVerified": "Pinout verified",
+    "footprintVerified": "Footprint verified",
+    "verifiedHint": "memory, datasheet <url> p. <page>, <YYYY-MM-DD>, or measured <YYYY-MM-DD>",
+    "applyVerified": "Apply verification",
+    "partNumber": "Part number",
+    "manufacturer": "Manufacturer",
+    "mpn": "MPN",
+    "rating": "Rating",
+    "attrs": "Attributes",
+    "applyField": "Set field",
+    "removeAttr": "Remove attribute",
+    "attrName": "Attribute name",
+    "attrValue": "Value",
+    "addAttr": "Add attribute"
+  },
+  "thermal": {
+    "refused": "熱のオーバーレイを作成できませんでした:",
+    "range": "{min} – {max} K",
+    "applied": "{watts} W を適用しました",
+    "unplaced": "{ref} は {watts} W を消費しますが、この基板には配置されていないため、その分だけ磁界が不足しています。",
+    "trust": {
+      "trusted": "信頼できる",
+      "degraded": "低下",
+      "unreliable": "信頼できない"
+    },
+    "clause": "前提条件: {clause}",
+    "method": {
+      "planar-extraction": "平面抽出（閉じた式）",
+      "field": "3D 場の求解",
+      "refused": "拒否"
+    }
+  },
+  "sheetLibrary": {
+    "title": "コンポーネントライブラリ",
+    "file": "シンボルライブラリファイル",
+    "symbol": "ライブラリのシンボル",
+    "style": "シンボル本体のスタイル",
+    "add": "ライブラリのコンポーネントを追加",
+    "footprintFile": "フットプリントライブラリファイル",
+    "footprintExists": "この回路の隣に別の {path} が既にあります。どちらかの名前を変えてください。",
+    "deleteComponent": "コンポーネントと付属の銅箔を削除",
+    "fileShort": "シンボルライブラリ",
+    "footprintFileShort": "フットプリントライブラリ",
+    "drive": "ドライブ内のシンボルライブラリ。この回路からのパスで指定します",
+    "driveShort": "ライブラリのパス",
+    "driveTitle": "ドライブ内のライブラリ: ここから追加したパーツはライブラリをパスで指定するため、コードの回路はシンボルをリファレンスで指定します",
+    "open": "開く",
+    "notFound": "この回路の隣に {path} はありません"
+  },
+  "sheetAnalysis": {
+    "title": "シミュレーション",
+    "stale": "古くなっています。シミュレーションを再実行してください。",
+    "dcResult": "直流のノード電圧",
+    "probe": "プローブするネット",
+    "magnitude": "振幅（V）",
+    "voltage": "電圧（V）",
+    "frequency": "周波数（Hz）",
+    "time": "時間（s）",
+    "phase": "位相（度）",
+    "samples": "{count} 点のサンプル",
+    "sampleTable": "シミュレーションのサンプル",
+    "samplePages": "シミュレーションのサンプルページ",
+    "previous": "前のサンプル",
+    "next": "次のサンプル",
+    "hint": "ツール行の「解析を実行」を使うと、ここにネットの電圧が表示されます。"
+  },
+  "surfaceBoard": {
+    "missingCad": "CAD ファイルが見つかりませんでした。",
+    "loadHint": "CAD パーツを読み込むと、平面の面を選択できます。",
+    "atlas": "展開した CAD の面",
+    "cadRef": "CAD ファイル（.3d.tsx）",
+    "load": "CAD パーツを読み込む",
+    "faceHint": "3D ビューで平面の面をクリックします。選択済みの面をもう一度クリックすると、選択を外せます。パーツを配置する前に面の選択を終えてください。",
+    "placeHint": "コンポーネントとフットプリントを選び、展開したビューで面をクリックします。",
+    "routeHint": "パッドをクリックし、必要に応じて曲がり点をクリックしてから、同じネットの別のパッドをクリックします。",
+    "cancelRoute": "配線をキャンセル",
+    "clear": "面の違反はありません。",
+    "removePart": "配置を削除",
+    "removeTrace": "配線を削除",
+    "stackHint": "銅箔と既存の CAD 基材を宣言してください。基材の板は追加されません。",
+    "undo": "元に戻す",
+    "redo": "やり直し",
+    "groups": {
+      "tools": "ツール",
+      "edit": "編集"
+    }
+  },
+  "assembly": {
+    "title": "PCB アセンブリ",
+    "filename": "アセンブリのファイル名",
+    "new": "新しいアセンブリ",
+    "open": "アセンブリを開く",
+    "save": "アセンブリを保存",
+    "unsaved": "未保存の変更があります",
+    "sameFolder": "このフォルダー内の .3d.tsx ファイル名を入力してください。基板のパスは、このフォルダーからの相対パスです。",
+    "missing": "アセンブリファイルがありません。",
+    "notAssembly": "このファイルは 3D アセンブリではありません。",
+    "opened": "アセンブリを開きました。",
+    "saved": "アセンブリを保存しました。",
+    "description": "リンクした基板を 3D で配置し、ピンを接続します。アセンブリには相対参照とケーブル接続が保存されます。各基板は、それぞれの回路図とレイアウトを保持します。",
+    "boardPath": "基板のパス",
+    "addBoard": "基板を追加",
+    "board": "基板",
+    "chooseBoard": "基板を選択",
+    "placement": "配置",
+    "position": "位置",
+    "removeBoard": "基板を削除",
+    "connections": "ケーブル接続",
+    "from": "始点のピン",
+    "to": "終点のピン",
+    "choosePin": "ピンを選択",
+    "connect": "ピンを接続",
+    "removeConnection": "接続を削除",
+    "check": "アセンブリをチェック",
+    "simulate": "アセンブリの直流解析を実行",
+    "checksPass": "アセンブリのチェックに合格しました。",
+    "voltages": "アセンブリの直流電圧",
+    "net": "ネット",
+    "readOnly": "このホストではアセンブリを保存できません。",
+    "rotationAxis": "{axis} 軸の回転（°）",
+    "undo": "元に戻す",
+    "redo": "やり直し"
+  },
+  "operations": {
+    "drc": {
+      "label": "設計ルールチェック",
+      "description": "基板を設計ルールと照合し、すべての違反を一覧にします。",
+      "params": {
+        "clearance": "クリアランス",
+        "trackWidth": "配線幅",
+        "viaDiameter": "ビアの直径",
+        "viaDrill": "ビアのドリル径",
+        "annularRing": "アニュラーリング",
+        "holeClearance": "穴のクリアランス",
+        "edgeClearance": "縁のクリアランス"
+      }
+    },
+    "fillZones": {
+      "label": "ゾーンを塗りつぶす",
+      "description": "銅箔のゾーンを塗りつぶします。塗りつぶしは基板から導出されるため、保存ではなく表示と出力の対象になります。",
+      "params": {
+        "connect": "パッドの接続",
+        "thermalSpokeWidth": "スポークの幅",
+        "thermalGap": "リリーフの隙間",
+        "clearance": "クリアランス",
+        "minThickness": "最小幅"
+      },
+      "values": {
+        "connect": {
+          "thermal": "サーマルリリーフ",
+          "solid": "ソリッド"
+        }
+      }
+    },
+    "diffPair": {
+      "label": "差動ペア",
+      "description": "2 本のネットを、一定の間隔で並べた差動ペアとして配線します。",
+      "params": {
+        "net": "ネット",
+        "pairNet": "ペアのネット",
+        "layer": "レイヤー",
+        "width": "幅",
+        "gap": "間隔"
+      }
+    },
+    "tuneLength": {
+      "label": "長さを調整",
+      "description": "トラックにミアンダを追加して、目標の長さまで伸ばします。",
+      "params": {
+        "track": "トラック",
+        "length": "目標の長さ",
+        "amplitude": "振幅"
+      }
+    },
+    "fabricate": {
+      "label": "製造データを出力",
+      "description": "基板の製造ファイル（Gerber、ドリル、BOM、ピックアンドプレースなど）を基板のそばに書き出します。すべての銅箔ゾーンを充填します。",
+      "params": {
+        "gerber": "Gerber レイヤー",
+        "drill": "ドリルファイル",
+        "bom": "BOM（CSV）",
+        "pickplace": "ピックアンドプレース（CSV）",
+        "fabNotes": "製造メモ（発注内容）",
+        "gerberJob": "Gerber ジョブ",
+        "drillMap": "ドリルマップ（SVG）",
+        "ipc2581": "IPC-2581",
+        "odbpp": "ODB++",
+        "jlcpcb": "JLCPCB BOM + CPL",
+        "pcbway": "PCBWay BOM"
+      }
+    },
+    "plot": {
+      "label": "プロット",
+      "description": "基板を mm 単位の SVG プロットとして書き出します。すべての銅箔ゾーンを充填します。",
+      "params": {
+        "layers": "レイヤー",
+        "dark": "暗い背景"
+      }
+    },
+    "model3d": {
+      "label": "3D モデル",
+      "description": "基板を 3D ファイルとして、そのそばに書き出します。STEP はアセンブリです。穴のある基板と、部品ごとの 3D モデルを含みます。フットプリントが読み取り可能なモデルを指定している部品はそのモデルを使い、それ以外は、その旨を示すバウンディングボディとして書き出します。",
+      "params": {
+        "format": "形式"
+      },
+      "values": {
+        "format": {
+          "step": "STEP（ソリッド）",
+          "obj": "OBJ（メッシュ）"
+        }
+      }
+    },
+    "exportKicad": {
+      "label": "KiCad に書き出し",
+      "description": "基板を KiCad プロジェクトとして、そのそばに書き出します。基板（.kicad_pcb）には、KiCad がマスクとペーストをプロットできるように、すべてのテクニカルレイヤーを含めます。回路図も書き出します。KiCad のパリティチェックは、この回路図と基板を比較します。ネットクラス（.kicad_pro）と、部品が指定するフットプリントライブラリ（fp-lib-table）も書き出します。.kicad_pro を KiCad で開いてください。",
+      "params": {
+        "schematic": "回路図"
+      }
+    },
+    "layoutScore": {
+      "label": "レイアウトスコア",
+      "description": "基板を制約に照らして測定します。目的関数の各項（未配線、DRC エラー、重なり、キープアウト、領域、配線長、ビアなど）を、その重みとともに示します。加重和と、各レイアウトチェックの判定も示します。",
+      "params": {
+        "checks": "チェックを含める"
+      }
+    },
+    "checkLayout": {
+      "label": "レイアウトをチェック",
+      "description": "レイアウトチェックを実行します（配置、配線、ネットクラスを使った DRC、コートヤード、キープアウト、領域、近接、幅、長さ、ビア、スキュー、熱、オクトリニア、迂回、リターンパス）。各チェックが何を見つけ、どこにあるかを示します。",
+      "params": {
+        "only": "次のチェックのみ",
+        "limit": "チェックごとの指摘数"
+      }
+    },
+    "constrain": {
+      "label": "制約を設定",
+      "description": "基板の制約を 1 つ設定または削除します（ネットクラス、差動ペア、グループ、キープアウト、熱ルール、目的関数）。制約は、その要素として基板ファイルに書き込まれます。",
+      "params": {
+        "constraint": "要素",
+        "name": "名前",
+        "attributes": "属性",
+        "remove": "削除する"
+      },
+      "values": {
+        "constraint": {
+          "netclass": "ネットクラス",
+          "diffpair": "差動ペア",
+          "group": "グループ",
+          "keepout": "キープアウト",
+          "thermal": "熱",
+          "objective": "目的関数",
+          "bus": "バス"
+        }
+      }
+    },
+    "placeGroup": {
+      "label": "グループを配置",
+      "description": "1 つのグループの部品（または指定した部品）を、制約モデルに従って配置します。ほかの部品はそのままです。その部品のネットの銅箔は剥がされ、再配線の対象になります。",
+      "params": {
+        "group": "グループ",
+        "parts": "部品",
+        "seed": "シード",
+        "channel": "配線チャンネル"
+      }
+    },
+    "routeNets": {
+      "label": "ネットを配線",
+      "description": "指定したネットのうち、まだ未接続のものを配線します（指定がなければすべて）。ネットクラスの幅、クリアランス、ビアを使い、既存の銅箔から、指定した銅箔レイヤーに配線します（レイヤー間はビアで接続）。Rip up を指定すると、先にネットの銅箔を削除し、各ネットを最初から配線し直します。ほかの銅箔は必ず残ります。センシティブなネットは、ノイズの多いネットの電界から離して配線します。配線できなかったネットを示します。",
+      "params": {
+        "nets": "ネット",
+        "ripUp": "先に配線を剥がす",
+        "layers": "レイヤー",
+        "grid": "グリッド",
+        "rounds": "ネゴシエーションの回数"
+      }
+    },
+    "ripUp": {
+      "label": "配線を剥がす",
+      "description": "指定したネットのトラックとビアを削除します。",
+      "params": {
+        "nets": "ネット"
+      }
+    },
+    "layout": {
+      "label": "レイアウト",
+      "description": "制約に従って基板を配置・配線し、チェックし、DRC が見つけた問題を修正して、スコアを付けます。結果がクリーンになるか、予算が尽きるまで、別のシード、より広いチャンネル、またはより細かいグリッドで繰り返します。各試行の結果を示します。",
+      "params": {
+        "place": "配置する部品",
+        "attempts": "試行回数",
+        "budgetMinutes": "予算（分）",
+        "seed": "シード",
+        "channel": "配線チャンネル",
+        "grid": "グリッド",
+        "improve": "改善を続ける",
+        "layers": "銅箔レイヤー",
+        "pour": "グランドプレーン",
+        "pourNets": "ベタ塗りするネット"
+      },
+      "values": {
+        "place": {
+          "unplaced": "配置先がない部品",
+          "all": "固定されていないすべての部品",
+          "none": "なし"
+        },
+        "pour": {
+          "ground": "グランドネット用",
+          "none": "なし"
+        }
+      }
+    },
+    "groups": {
+      "simulation": "シミュレーション",
+      "board": "基板",
+      "surface": "サーフェス",
+      "bom": "BOM",
+      "checks": "チェック"
+    },
+    "pins": {
+      "label": "Pins",
+      "description": "Lists the pins of a part with the net on each and the GPIO its name says: the table a firmware takes its pins from.",
+      "params": {
+        "part": "Part"
+      }
+    },
+    "analyze": {
+      "label": "解析",
+      "description": "シートに宣言された回路を、内蔵のソルバーで解きます。DC 動作点、AC スイープ、または過渡解析を行います。各ネットの値を返します。",
+      "params": {
+        "kind": "解析",
+        "start": "開始周波数",
+        "stop": "終了周波数",
+        "points": "点数",
+        "duration": "継続時間",
+        "step": "最大ステップ"
+      },
+      "values": {
+        "kind": {
+          "dc": "DC",
+          "ac": "AC スイープ",
+          "transient": "過渡解析"
+        }
+      }
+    },
+    "excitation": {
+      "label": "励振",
+      "description": "独立電源が回路をどのように駆動するかを設定します。AC の振幅と位相、および過渡解析での波形を設定します。レベルは、電圧源の場合は V（ボルト）、電流源の場合は A（アンペア）で指定します。",
+      "params": {
+        "source": "電源",
+        "acMagnitude": "AC 振幅",
+        "acPhase": "AC 位相",
+        "waveform": "過渡解析の波形",
+        "offset": "オフセット",
+        "amplitude": "振幅",
+        "frequency": "周波数",
+        "phase": "位相",
+        "low": "Low レベル",
+        "high": "High レベル",
+        "delay": "遅延",
+        "rise": "立ち上がり時間",
+        "fall": "立ち下がり時間",
+        "width": "パルス幅",
+        "period": "周期"
+      },
+      "values": {
+        "waveform": {
+          "constant": "定数",
+          "sin": "正弦波",
+          "pulse": "パルス"
+        }
+      }
+    },
+    "createBoard": {
+      "label": "基板を作成",
+      "description": "回路に基板を与えます。長方形の外形と、指定した厚さの 2 層のスタックアップを作成します。",
+      "params": {
+        "width": "幅",
+        "height": "高さ",
+        "coreThickness": "コア厚さ",
+        "copperThickness": "面ごとの銅箔の厚さ"
+      }
+    },
+    "assignFootprint": {
+      "label": "フットプリントを割り当て",
+      "description": "2 端子の部品に、内蔵のパッドパターンを割り当てます。パッドの寸法は、部品と製造プロセスに照らして確認してください。",
+      "params": {
+        "part": "部品",
+        "footprint": "フットプリント"
+      },
+      "values": {
+        "footprint": {
+          "smd-0805": "0805 チップ",
+          "axial-7": {
+            "62": "アキシャル、7.62 mm"
+          },
+          "header-2": {
+            "54": "ヘッダー、2.54 mm"
+          }
+        }
+      }
+    },
+    "libraryFootprint": {
+      "label": "ライブラリのフットプリント",
+      "description": "ドライブ内の KiCad ライブラリのフットプリントを部品に割り当てます。.pretty フォルダ内の .kicad_mod ファイルで、回路のファイルからのパスで指定します。",
+      "params": {
+        "part": "部品",
+        "file": "フットプリントファイル"
+      }
+    },
+    "surfaceStack": {
+      "label": "サーフェススタック",
+      "description": "選択した CAD 面上の銅箔と、その下のボディを宣言します。基板の下地（サブストレート）の板は追加しません。",
+      "params": {
+        "copperMaterial": "銅箔の材料",
+        "copperThicknessMm": "銅箔の厚さ",
+        "copperConductivity": "銅箔の導電率",
+        "substrateThicknessMm": "下地の厚さ",
+        "substrateMaterial": "下地の材料"
+      }
+    },
+    "surfaceCheck": {
+      "label": "サーフェスをチェック",
+      "description": "CAD 面上の銅箔をチェックします。ネット間のクリアランス、面の外にある銅箔、接続されていないネットを確認します。",
+      "params": {
+        "clearance": "最小クリアランス"
+      }
+    },
+    "overrideOffer": {
+      "label": "オファーを変更",
+      "description": "見積もりした BOM の 1 行について、別のオファーを選び、再度見積もりします。理由は BOM ロックに保存され、レビュアーと以降のビルドで参照されます。",
+      "params": {
+        "line": "行",
+        "offer": "オファー",
+        "reason": "理由"
+      }
+    },
+    "erc": {
+      "label": "電気ルールチェック",
+      "description": "エディターを開かずに、回路を電気ルールに照らしてチェックします。未接続のピン、ネット上で衝突するピンタイプ、電源出力に駆動されていない電源入力、シートに配置されていない部品を確認します。回路が宣言するネットリストを読み取り、違反ごとに、そのピンと、それらを宣言するコード要素を示します。ルールは CommandAGI 独自のものです。KiCad の ERC ではありません。"
+    },
+    "logistics": {
+      "label": "物流チェック",
+      "description": "回路が宣言する物流チェック（調達、工程、組立、検査、適合、出荷、ライフサイクル、コスト）を、部品と基板の <fab> の状態に対して実行します。製品数量と最長リードタイムでコストを集計します。各指摘は部品名を示します。価格はコードに記載された値を使います。何も取得しません。"
+    }
+  },
+  "tools": {
+    "select": {
+      "label": "選択",
+      "options": {
+        "grid": "グリッド"
+      }
+    },
+    "move": {
+      "label": "移動",
+      "options": {
+        "grid": "グリッド"
+      }
+    },
+    "track": {
+      "label": "トラック",
+      "options": {
+        "layer": "レイヤー",
+        "net": "ネット",
+        "angle": "トラックの角度",
+        "shove": "押しのけ",
+        "grid": "グリッド",
+        "width": "幅"
+      },
+      "values": {
+        "angle": {
+          "45": "45°",
+          "90": "90°",
+          "free": "任意の角度",
+          "arc": "円弧の角"
+        }
+      }
+    },
+    "via": {
+      "label": "ビア",
+      "options": {
+        "net": "ネット",
+        "grid": "グリッド"
+      }
+    },
+    "footprint": {
+      "label": "フットプリント",
+      "options": {
+        "grid": "グリッド"
+      }
+    },
+    "line": {
+      "label": "線",
+      "options": {
+        "layer": "レイヤー",
+        "width": "幅",
+        "grid": "グリッド"
+      }
+    },
+    "text": {
+      "label": "テキスト",
+      "options": {
+        "layer": "レイヤー",
+        "text": "テキスト",
+        "size": "サイズ",
+        "grid": "グリッド"
+      }
+    },
+    "dimension": {
+      "label": "寸法",
+      "options": {
+        "grid": "グリッド"
+      }
+    },
+    "measure": {
+      "label": "測定"
+    },
+    "delete": {
+      "label": "削除"
+    },
+    "sch-select": {
+      "label": "選択",
+      "options": {
+        "grid": "グリッド"
+      }
+    },
+    "sch-wire": {
+      "label": "ワイヤー",
+      "options": {
+        "grid": "グリッド"
+      }
+    },
+    "sch-label": {
+      "label": "ラベル",
+      "options": {
+        "name": "ラベル",
+        "grid": "グリッド"
+      }
+    },
+    "sch-junction": {
+      "label": "接続点",
+      "options": {
+        "grid": "グリッド"
+      }
+    },
+    "sch-symbol": {
+      "label": "シンボル",
+      "options": {
+        "symbol": "シンボル",
+        "grid": "グリッド"
+      }
+    },
+    "sch-power": {
+      "label": "電源",
+      "options": {
+        "net": "ネット",
+        "grid": "グリッド"
+      },
+      "values": {
+        "net": {
+          "GND": "GND",
+          "+3V3": "+3V3",
+          "+5V": "+5V",
+          "VCC": "VCC",
+          "+12V": "+12V"
+        }
+      }
+    },
+    "sch-delete": {
+      "label": "削除"
+    },
+    "sheet-select": {
+      "label": "選択"
+    },
+    "sheet-wire": {
+      "label": "ワイヤー"
+    },
+    "sheet-junction": {
+      "label": "接続点"
+    },
+    "sheet-symbol": {
+      "label": "シンボル",
+      "options": {
+        "part": "部品",
+        "unit": "ユニット"
+      }
+    },
+    "sheet-netlabel": {
+      "label": "ネットラベル",
+      "options": {
+        "name": "ネット名"
+      }
+    },
+    "sheet-pan": {
+      "label": "パン"
+    },
+    "board-place": {
+      "label": "部品を配置",
+      "options": {
+        "part": "基板部品",
+        "rotation": "回転",
+        "side": "面"
+      },
+      "values": {
+        "side": {
+          "top": "F.Cu",
+          "bottom": "B.Cu"
+        }
+      }
+    },
+    "surface-faces": {
+      "label": "面を選択"
+    },
+    "surface-place": {
+      "label": "部品を配置",
+      "options": {
+        "part": "部品",
+        "rotation": "回転"
+      }
+    },
+    "surface-route": {
+      "label": "配線をルーティング",
+      "options": {
+        "width": "配線幅"
+      }
+    },
+    "zone": {
+      "label": "ゾーン",
+      "options": {
+        "layer": "レイヤー",
+        "net": "ネット",
+        "clearance": "クリアランス",
+        "priority": "優先度",
+        "grid": "グリッド"
+      }
+    }
+  },
+  "changesPanel": {
+    "title": "変更",
+    "noHost": "このファイルのドライブには、バージョンを比較するホストがありません。このコンピューターのフォルダーからファイルを開いてください。",
+    "since": "ファイルの最後のコミット以降に編集が行ったこと。",
+    "comparing": "2 つのバージョンを比較しています…",
+    "notCompared": "比較されていません: {reason}",
+    "same": "最後のコミット以降、変更はありません。",
+    "partAdded": "部品 {ref} を追加 {value}",
+    "partRemoved": "部品 {ref} を削除 {value}",
+    "partChanged": "部品 {ref}: {fields}",
+    "partMoved": "部品 {ref} を基板上で {distance} mm 移動",
+    "partPlaced": "部品 {ref} を基板に配置",
+    "partUnplaced": "部品 {ref} を基板から外しました",
+    "netAdded": "ネット {name} を追加: {pins}",
+    "netRemoved": "ネット {name} を削除",
+    "netRenamed": "ネット {from} を {to} に名前変更",
+    "netChanged": "ネット {name}: {pins}",
+    "pinMoved": "ピン {pin} を {from} から {to} へ移動",
+    "noNet": "ネットなし",
+    "copper": "{net} の銅: {from} → {to} mm ({delta} mm)",
+    "legend": "回路図と基板では、追加された部品とネットは緑、変更されたものはティール、移動したものは青です (基板上で移動した部品、または別のネットに移ったそのピン)。"
+  },
+  "sheetPins": {
+    "title": "Pins",
+    "hint": "Run Pins on a part to list its pins with their nets.",
+    "stale": "Out of date. Run Pins again.",
+    "number": "Pin",
+    "name": "Name",
+    "net": "Net",
+    "gpio": "GPIO",
+    "open": "Open",
+    "table": "Pins of {ref}"
+  },
+  "bodiesPanel": {
+    "title": "3D bodies",
+    "modelLabel": "The 3D document, by its path from the board's folder",
+    "modelPlaceholder": "../cad/Assembly.3d.tsx",
+    "join": "Join the board's parts to this 3D document",
+    "notThreeD": "Name a 3D document in code (.3d.tsx, .3d.py or .3d.rs)",
+    "reading": "Reading the 3D document and the files it places…",
+    "empty": "Name a 3D document to join each part to its body by designator and part number.",
+    "counts": "{mapped} mapped, {mismatch} part number differs, {missing} with no body",
+    "status": {
+      "mapped": "Mapped",
+      "pn_mismatch": "Part number differs",
+      "missing": "No body"
+    },
+    "noBody": "No body",
+    "unclaimed": "{count} bodies with a part number that no part claims"
+  },
+  "bomTab": {
+    "title": "Bill of materials",
+    "noCost": "No bill of materials: the circuit declares no cost check. Add <check kind=\"cost\" /> and its lines appear here, priced as commandagi check prices them.",
+    "notRun": "The roll-up did not run: {reason}"
+  }
+}

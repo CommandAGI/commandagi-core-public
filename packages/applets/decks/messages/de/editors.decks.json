@@ -1,0 +1,348 @@
+{
+  "editor": {
+    "toolbar": {
+      "present": "Präsentieren"
+    },
+    "selectionPalette": {
+      "format": "Format",
+      "title": "Titel",
+      "heading": "Überschrift",
+      "body": "Text",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "underline": "Unterstrichen",
+      "replaceWith": "Ersetzen durch",
+      "replaceUrl": "Aus URL…",
+      "shape": "Form"
+    },
+    "align": {
+      "left": "Links ausrichten",
+      "hcenter": "Mittig ausrichten",
+      "right": "Rechts ausrichten",
+      "top": "Oben ausrichten",
+      "vmiddle": "Mitte ausrichten",
+      "bottom": "Unten ausrichten"
+    },
+    "commands": {
+      "align": "Ausrichten",
+      "group": "Gruppieren",
+      "ungroup": "Gruppierung aufheben",
+      "duplicate": "Duplizieren",
+      "delete": "Löschen",
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "lock": "Sperren",
+      "unlock": "Entsperren",
+      "bringToFront": "Nach vorne bringen",
+      "sendToBack": "Nach hinten senden",
+      "newSlide": "Neue Folie",
+      "duplicateSlide": "Folie duplizieren",
+      "deleteSlide": "Folie löschen",
+      "editMaster": "Master bearbeiten",
+      "closeMaster": "Master schließen",
+      "distributeHorizontal": "Horizontal verteilen",
+      "distributeVertical": "Vertikal verteilen"
+    },
+    "groupName": "Gruppe {number}",
+    "groups": {
+      "tools": "Werkzeuge",
+      "arrange": "Anordnen",
+      "edit": "Bearbeiten",
+      "slides": "Folien",
+      "view": "Ansicht",
+      "file": "Datei"
+    },
+    "panels": {
+      "slides": "Folien",
+      "library": "Bibliothek",
+      "properties": "Eigenschaften",
+      "layers": "Ebenen",
+      "notes": "Notizen",
+      "master": "Master"
+    },
+    "notesPlaceholder": "Sprechernotizen für diese Folie",
+    "keys": {
+      "click": "Klicken",
+      "shiftClick": "Umschalt+Klicken",
+      "drag": "Ziehen",
+      "doubleClick": "Doppelklicken"
+    },
+    "hints": {
+      "select": "zum Auswählen",
+      "addToSelection": "zur Auswahl hinzufügen",
+      "move": "zum Verschieben",
+      "editText": "zum Bearbeiten des Textes",
+      "placeText": "zum Platzieren eines Textfelds",
+      "drawBox": "zum Zeichnen des Feldes",
+      "draw": "zum Zeichnen",
+      "defaultSize": "für die Standardgröße",
+      "placeImage": "zum Platzieren eines Bildes"
+    },
+    "status": {
+      "slide": "Folie",
+      "oneSlide": "1 Folie",
+      "noErrors": "Keine Fehler",
+      "problems": "{count, plural, one {# Problem} other {# Probleme}}",
+      "problemsHint": "Ein Bild ohne Datei oder ein Element außerhalb seiner Folie. Klicken, um das erste anzuzeigen.",
+      "layout": "Layout"
+    },
+    "menu": {
+      "export": "Exportieren…"
+    },
+    "loading": "Wird geöffnet…",
+    "download": "Herunterladen",
+    "close": "Schließen",
+    "prompts": {
+      "title": "Klicken, um einen Titel hinzuzufügen",
+      "subtitle": "Klicken, um einen Untertitel hinzuzufügen",
+      "body": "Klicken, um Text hinzuzufügen"
+    },
+    "master": {
+      "titleSample": "Titelformat",
+      "subtitleSample": "Untertitelformat",
+      "bodySample": "Format des Fließtexts"
+    },
+    "slideNumber": "Folie {number}",
+    "pickImage": {
+      "title": "Ein Bild",
+      "body": "Eine Bilddatei dieses Laufwerks oder ein Pfad, eine Adresse oder eine eingegebene URL."
+    },
+    "error": {
+      "pptxLosses": "Ein Teil der Präsentation hat kein Element in einer Folie: {parts}.",
+      "cannotWriteDeck": "Dieser Host kann die Präsentationsdatei (.deck.tsx) neben der Präsentation nicht schreiben. Sie wurde daher nicht gespeichert.",
+      "loadFailed": "Die Präsentation konnte nicht geladen werden ({status})."
+    },
+    "losses": {
+      "picture": "{count} Bild(er): ein Folienelement nimmt eine Datei oder eine URL, und die Bilder wurden nicht als Dateien geschrieben",
+      "chart": "{count} Diagramm(e) oder Tabelle(n): ein Folienelement hat kein Diagramm und keine Tabelle",
+      "mixedSizes": "{count} Textfeld(er), deren Abschnitte nicht alle eine Größe haben: ein Textelement hat eine Größe, und die des ersten Abschnitts gilt",
+      "group": "{count} Gruppe(n) von Formen: ihre Rahmen liegen im eigenen Bezugssystem der Gruppe, daher stehen die Formen nach den Verschiebungen ihrer Gruppe, nicht dort, wo die Präsentation sie zeichnet"
+    },
+    "library": {
+      "notAnImage": "{name} ist kein Bild, das eine Folie zeigen kann",
+      "unavailable": "Die Bibliothek ist hier nicht verfügbar"
+    }
+  },
+  "slideList": {
+    "title": "Folien",
+    "addSlide": "Folie hinzufügen",
+    "duplicateSlide": "Folie duplizieren",
+    "deleteSlide": "Folie löschen",
+    "slideAriaLabel": "Folie {number}",
+    "actionsForSlide": "Aktionen für Folie {number}",
+    "emptySubmenu": "Noch nichts hier.",
+    "master": "Master",
+    "masterTitle": "Master und Layouts"
+  },
+  "inspector": {
+    "title": "Eigenschaften",
+    "sections": {
+      "slide": "Folie",
+      "style": "Stil",
+      "alignSelection": "An der Auswahl ausrichten",
+      "alignSlide": "An der Folie ausrichten",
+      "transform": "Transformieren",
+      "appearance": "Aussehen",
+      "text": "Text",
+      "image": "Bild",
+      "textFrame": "Textrahmen",
+      "master": "Master",
+      "layout": "Layout",
+      "placeholder": "Platzhalter"
+    },
+    "rows": {
+      "layout": "Layout",
+      "background": "Hintergrund",
+      "present": "Präsentieren",
+      "placeholder": "Platzhalter",
+      "x": "X",
+      "y": "Y",
+      "w": "B",
+      "h": "H",
+      "rotation": "Drehen",
+      "fill": "Füllung",
+      "stroke": "Kontur",
+      "strokeWidth": "Konturstärke",
+      "corners": "Ecken",
+      "opacity": "Deckkraft",
+      "fontSize": "Größe",
+      "color": "Farbe",
+      "style": "Stil",
+      "align": "Ausrichtung",
+      "vertical": "Vertikal",
+      "columns": "Spalten",
+      "gutter": "Spaltenabstand",
+      "inset": "Innenabstand",
+      "distribute": "Verteilen",
+      "spacing": "Abstand",
+      "placeholders": "Platzhalter",
+      "position": "Position",
+      "size": "Größe"
+    },
+    "present": {
+      "show": "Anzeigen",
+      "skip": "Überspringen"
+    },
+    "styles": {
+      "plain": "Schlicht",
+      "ink": "Tinte",
+      "editorial": "Redaktionell",
+      "signal": "Signal"
+    },
+    "alignEdges": {
+      "left": "Links ausrichten",
+      "hcenter": "Mittig ausrichten",
+      "right": "Rechts ausrichten",
+      "top": "Oben ausrichten",
+      "vmiddle": "Mitte ausrichten",
+      "bottom": "Unten ausrichten"
+    },
+    "placeholderOf": "{name} von {layout}",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "underline": "Unterstrichen",
+    "align": {
+      "left": "Links",
+      "center": "Zentriert",
+      "right": "Rechts",
+      "justify": "Blocksatz"
+    },
+    "valign": {
+      "top": "Oben",
+      "middle": "Mitte",
+      "bottom": "Unten"
+    },
+    "distribute": {
+      "horizontal": "Horizontal verteilen",
+      "vertical": "Vertikal verteilen"
+    },
+    "spacingAuto": "Automatisch",
+    "roles": {
+      "title": "Titel",
+      "subtitle": "Untertitel",
+      "body": "Text",
+      "image": "Bild",
+      "caption": "Bildunterschrift",
+      "footer": "Fußzeile",
+      "slideNumber": "Foliennummer"
+    },
+    "roleStyle": {
+      "title": "Titelformat",
+      "subtitle": "Untertitelformat",
+      "body": "Textformat"
+    }
+  },
+  "layers": {
+    "title": "Ebenen",
+    "kinds": {
+      "text": "Text",
+      "image": "Bild",
+      "rect": "Rechteck",
+      "ellipse": "Ellipse",
+      "triangle": "Dreieck",
+      "line": "Linie",
+      "shape": "Form",
+      "group": "Gruppe"
+    }
+  },
+  "present": {
+    "previousSlide": "Vorherige Folie",
+    "nextSlide": "Nächste Folie",
+    "exitPresent": "Präsentation beenden"
+  },
+  "tools": {
+    "select": {
+      "label": "Auswählen"
+    },
+    "text": {
+      "label": "Text"
+    },
+    "rect": {
+      "label": "Rechteck"
+    },
+    "ellipse": {
+      "label": "Ellipse"
+    },
+    "triangle": {
+      "label": "Dreieck"
+    },
+    "line": {
+      "label": "Linie"
+    },
+    "image": {
+      "label": "Bild"
+    }
+  },
+  "operations": {
+    "export": {
+      "label": "Exportieren",
+      "description": "Erstellt eine Datei der Präsentation: eine bearbeitbare PowerPoint-Datei, ein Vektor-PDF mit auswählbarem Text oder eine HTML-Seite. Jedes Element, das das Format nicht übernehmen kann, wird genannt.",
+      "params": {
+        "format": "Format"
+      }
+    },
+    "insertImage": {
+      "label": "Bild einfügen",
+      "description": "Setzt ein Bild in einem eigenen Feld auf eine Folie.",
+      "params": {
+        "src": "Quelle",
+        "slide": "Folie",
+        "x": "X",
+        "y": "Y",
+        "width": "Breite",
+        "height": "Höhe",
+        "fit": "Anpassung",
+        "alt": "Alternativtext"
+      }
+    }
+  },
+  "values": {
+    "DeckExportFormat": {
+      "pptx": "PowerPoint",
+      "pdf": "PDF",
+      "html": "HTML",
+      "svg": "SVG"
+    },
+    "ObjectFit": {
+      "fill": "Strecken",
+      "contain": "Einpassen",
+      "cover": "Füllen und zuschneiden",
+      "none": "Originalgröße"
+    }
+  },
+  "export": {
+    "checking": "Datei wird erstellt, um zu sehen, was verloren geht…",
+    "nothingLost": "Dieses Format übernimmt alles aus der Präsentation.",
+    "lost": "Dieses Format übernimmt nicht:",
+    "otherLoss": "Nicht übernommen ({code})",
+    "failed": "Die Datei konnte nicht erstellt werden: {message}",
+    "losses": {
+      "advances-estimated": "Einige Zeichenbreiten wurden geschätzt, nicht gemessen",
+      "asset-unresolved": "Ein Bild hat keine lesbare Datei; es wird weggelassen",
+      "codepoints-missing": "Einige Zeichen sind in der verwendeten Schrift nicht enthalten",
+      "color-unparsed": "Eine Farbe konnte nicht gelesen werden; es wird eine Standardfarbe verwendet",
+      "corner-radius-dropped": "Abgerundete Ecken werden eckig gezeichnet",
+      "embed-locator-missing": "Ein eingebettetes Dokument nennt keine Datei; es wird weggelassen",
+      "font-substituted": "Eine Schrift wird durch eine Standardschrift ersetzt",
+      "glyph-outlines-unavailable": "Text kann nicht in Umrisse umgewandelt werden; er bleibt Text",
+      "gradient-flattened": "Ein Verlauf wird mit einer Farbe gefüllt",
+      "gradient-shape-approximated": "Die Form eines Verlaufs ist annähernd",
+      "group-opacity-approximated": "Die Deckkraft einer Gruppe wird auf jeden ihrer Teile angewendet",
+      "image-decode-failed": "Die Datei eines Bildes konnte nicht als Bild gelesen werden; es wird weggelassen",
+      "image-linked-not-embedded": "Ein Bild ist verknüpft, nicht eingebettet; es wird nur angezeigt, wenn seine Adresse erreichbar ist",
+      "image-referenced-not-embedded": "Ein Bild ist verknüpft, nicht eingebettet; es wird nur angezeigt, wenn seine Adresse erreichbar ist",
+      "image-source-missing": "Ein Bild hat keine Quelle; es wird weggelassen",
+      "link-annotation-dropped": "Ein Link im Text ist nicht anklickbar",
+      "pattern-unsupported": "Eine Musterfüllung wird weggelassen",
+      "picture-rasterized": "Ein Bild (SVG, WebP oder GIF) wird in diesem Format zu einem PNG-Bild",
+      "renderable-unresolved": "Eine Live-Ansicht eines anderen Dokuments wird weggelassen",
+      "shape-unsupported": "Ein gezeichneter Pfad hat in diesem Format keine Form; er wird weggelassen",
+      "slide-hidden-skipped": "Eine ausgeblendete Folie wird weggelassen",
+      "text-lines-frozen": "Zeilenumbrüche bleiben wie angezeigt fest; der Text fließt beim Bearbeiten nicht neu um",
+      "text-overflows-box": "Der Text ist länger als sein Feld",
+      "text-unencodable": "Einige Zeichen können nicht in der Standardschrift geschrieben werden; sie werden weggelassen",
+      "theme-role-unknown": "Eine Designfarbe ist nicht bekannt; es wird eine Standardfarbe verwendet",
+      "transition-dropped": "Ein Folienübergang wird weggelassen"
+    }
+  }
+}

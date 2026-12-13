@@ -1,0 +1,29 @@
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+group = 'com.commandagi.hid'
+version = '1.0.0'
+
+android {
+  namespace "com.commandagi.hid"
+  compileSdk 35
+  defaultConfig {
+    // BluetoothHidDevice — the whole point of this module — is API 28+, and `isSupported` (Build.VERSION.SDK_INT >= P) is what
+    // the app asks before it offers anything. The app itself supports API 24+ (app.json expo-build-properties), and a library
+    // that declares a higher minSdk stops the manifest merge for the whole app ("minSdkVersion 24 cannot be smaller than version
+    // 28 declared in library"; found by the first local APK build, wave F), so this module declares the app's floor and
+    // guards at run time instead.
+    minSdk 24
+    targetSdk 35
+  }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+  implementation project(':expo-modules-core')
+  implementation "org.jetbrains.kotlin:kotlin-stdlib:${kotlinVersion}"
+}

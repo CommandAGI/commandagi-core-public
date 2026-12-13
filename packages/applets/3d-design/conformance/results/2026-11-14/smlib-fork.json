@@ -1,0 +1,1635 @@
+{
+ "engine": "smlib-fork",
+ "build": "smlibwasm 0.3.0 API on wasm 729a2676be40 (packages/kernels/smlib-fork/build/fork)",
+ "date": "2026-11-14T04:31:50.771Z",
+ "runs": 100,
+ "sweeps": "full",
+ "fixtures": {
+  "F01": {
+   "status": "pass",
+   "values": {
+    "result.volume": 7931.3274122871835,
+    "result.faces": 7,
+    "result.edges": 15,
+    "result.vertices": 10
+   },
+   "failing": [],
+   "digests": {
+    "d5a7ea0e1bf9a2fd": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 117
+  },
+  "F02": {
+   "status": "pass",
+   "values": {
+    "result.volume": 7261.6399415739925,
+    "result.faces": 26,
+    "result.edges": 48,
+    "result.vertices": 24
+   },
+   "failing": [],
+   "digests": {
+    "f9da2ff82ea01d31": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 316
+  },
+  "F03": {
+   "status": "pass",
+   "values": {
+    "result.volume": 13071.858902714499,
+    "result.faces": 6,
+    "result.edges": 5,
+    "result.vertices": 5
+   },
+   "failing": [],
+   "digests": {
+    "2d32537ddb2cba22": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 245
+  },
+  "F04": {
+   "status": "pass",
+   "values": {
+    "G2.volume": 7956.694454558084,
+    "G2.faces": 7,
+    "G2.edges": 15,
+    "G2.vertices": 10,
+    "G3.volume": 7966.082148387894,
+    "G3.faces": 7,
+    "G3.edges": 15,
+    "G3.vertices": 10
+   },
+   "failing": [],
+   "digests": {
+    "b1db08bff185d24d": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 42
+  },
+  "F05": {
+   "status": "pass",
+   "values": {
+    "G2.volume": 13068.48525851909,
+    "G2.faces": 6,
+    "G2.edges": 5,
+    "G2.vertices": 5,
+    "G3.volume": 13067.190051008343,
+    "G3.faces": 6,
+    "G3.edges": 5,
+    "G3.vertices": 5
+   },
+   "failing": [],
+   "digests": {
+    "f0bc0cc19f380cf9": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 777
+  },
+  "F06": {
+   "status": "pass",
+   "values": {
+    "hole-first.volume": 20245.188168139404,
+    "hole-first.faces": 37,
+    "hole-first.edges": 104,
+    "hole-first.vertices": 70,
+    "fillet-first.volume": 20245.188168139404,
+    "fillet-first.faces": 37,
+    "fillet-first.edges": 104,
+    "fillet-first.vertices": 70
+   },
+   "failing": [],
+   "digests": {
+    "a6721f1a9a6d8b1a": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 406
+  },
+  "F07": {
+   "status": "pass",
+   "values": {
+    "answer": "refused:radius_too_large"
+   },
+   "failing": [],
+   "digests": {
+    "6fd775ce9257770b": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 261
+  },
+  "F08": {
+   "status": "pass",
+   "values": {
+    "fillet-first.volume": 20245.173244691872,
+    "fillet-first.faces": 37,
+    "fillet-first.edges": 107,
+    "fillet-first.vertices": 72,
+    "hole-first.volume": 20245.17322970546,
+    "hole-first.faces": 37,
+    "hole-first.edges": 107,
+    "hole-first.vertices": 72
+   },
+   "failing": [],
+   "digests": {
+    "0e74c2d3aa538e2c": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 467
+  },
+  "F09": {
+   "status": "refuse",
+   "refusal": {
+    "code": "kernel_error",
+    "message": "shell: the kernel could not build a valid result; try a smaller value",
+    "op": "shell"
+   },
+   "values": {
+    "refused": "shell:kernel_error"
+   },
+   "failing": [],
+   "digests": {
+    "4fe473bbbf46bd1b": 100
+   },
+   "statuses": {
+    "refuse": 100
+   },
+   "ms": 479
+  },
+  "F10": {
+   "status": "pass",
+   "values": {
+    "result.volume": 19647.174495329728,
+    "result.faces": 20,
+    "result.edges": 40,
+    "result.vertices": 24
+   },
+   "failing": [],
+   "digests": {
+    "c596310c1947e729": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 111
+  },
+  "F11": {
+   "status": "pass",
+   "values": {
+    "A.volume": 3858.6283305884594,
+    "A.faces": 9,
+    "A.edges": 21,
+    "A.vertices": 14,
+    "union.volume": 7717.256661176922,
+    "union.faces": 8,
+    "union.edges": 18,
+    "union.vertices": 12
+   },
+   "failing": [],
+   "digests": {
+    "b9be68d3b604cd99": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 78
+  },
+  "F12": {
+   "status": "pass",
+   "values": {
+    "A.volume": 1000.0000000000001,
+    "A.faces": 6,
+    "A.edges": 12,
+    "A.vertices": 8,
+    "B.volume": 1000.0000000000001,
+    "B.faces": 6,
+    "B.edges": 12,
+    "B.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "ac039890b1702288": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 3
+  },
+  "F13": {
+   "status": "pass",
+   "values": {
+    "result.volume": 1414.213562373095,
+    "result.faces": 6,
+    "result.edges": 12,
+    "result.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "6f8a819b074f50fe": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 9
+  },
+  "F14": {
+   "status": "pass",
+   "values": {
+    "home.volume": 10965.559510546034,
+    "home.faces": 9,
+    "home.edges": 15,
+    "home.vertices": 11,
+    "moved.volume": 10965.559510546036,
+    "moved.faces": 9,
+    "moved.edges": 15,
+    "moved.vertices": 11
+   },
+   "failing": [],
+   "digests": {
+    "64adf41580f46ce5": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 356
+  },
+  "F15": {
+   "status": "fail",
+   "values": {
+    "theta=0.volume": 8887.756483076271,
+    "theta=0.faces": 32,
+    "theta=0.edges": 90,
+    "theta=0.vertices": 60,
+    "theta=3.volume": 8887.756483076408,
+    "theta=3.faces": 32,
+    "theta=3.edges": 90,
+    "theta=3.vertices": 60,
+    "theta=6": "refused:radius_too_large",
+    "theta=9": "refused:radius_too_large",
+    "theta=12.volume": 8887.756483076493,
+    "theta=12.faces": 33,
+    "theta=12.edges": 93,
+    "theta=12.vertices": 62,
+    "theta=15.volume": 8887.7564830765,
+    "theta=15.faces": 33,
+    "theta=15.edges": 93,
+    "theta=15.vertices": 62,
+    "theta=18.volume": 8887.756483076286,
+    "theta=18.faces": 33,
+    "theta=18.edges": 93,
+    "theta=18.vertices": 62,
+    "theta=21.volume": 8887.756483076366,
+    "theta=21.faces": 33,
+    "theta=21.edges": 93,
+    "theta=21.vertices": 62,
+    "theta=24.volume": 8887.756483076466,
+    "theta=24.faces": 33,
+    "theta=24.edges": 93,
+    "theta=24.vertices": 62,
+    "theta=27.volume": 8887.756483076191,
+    "theta=27.faces": 33,
+    "theta=27.edges": 93,
+    "theta=27.vertices": 62,
+    "theta=30.volume": 8887.75648307597,
+    "theta=30.faces": 33,
+    "theta=30.edges": 93,
+    "theta=30.vertices": 62,
+    "theta=33.volume": 8887.756483076126,
+    "theta=33.faces": 33,
+    "theta=33.edges": 93,
+    "theta=33.vertices": 62,
+    "theta=36.volume": 8887.75648307604,
+    "theta=36.faces": 33,
+    "theta=36.edges": 93,
+    "theta=36.vertices": 62,
+    "theta=39.volume": 8887.75648307601,
+    "theta=39.faces": 33,
+    "theta=39.edges": 93,
+    "theta=39.vertices": 62,
+    "theta=42.volume": 8887.756483076051,
+    "theta=42.faces": 33,
+    "theta=42.edges": 93,
+    "theta=42.vertices": 62,
+    "theta=45.volume": 8887.756483075915,
+    "theta=45.faces": 33,
+    "theta=45.edges": 93,
+    "theta=45.vertices": 62,
+    "theta=48.volume": 8887.75648307597,
+    "theta=48.faces": 33,
+    "theta=48.edges": 93,
+    "theta=48.vertices": 62,
+    "theta=51.volume": 8887.756483075995,
+    "theta=51.faces": 33,
+    "theta=51.edges": 93,
+    "theta=51.vertices": 62,
+    "theta=54.volume": 8887.75648307604,
+    "theta=54.faces": 33,
+    "theta=54.edges": 93,
+    "theta=54.vertices": 62,
+    "theta=57.volume": 8887.75648307615,
+    "theta=57.faces": 33,
+    "theta=57.edges": 93,
+    "theta=57.vertices": 62,
+    "theta=60.volume": 8887.75648307607,
+    "theta=60.faces": 33,
+    "theta=60.edges": 93,
+    "theta=60.vertices": 62,
+    "theta=63": "refused:radius_too_large",
+    "theta=66": "refused:radius_too_large",
+    "theta=69.volume": 8887.756483076357,
+    "theta=69.faces": 32,
+    "theta=69.edges": 90,
+    "theta=69.vertices": 60,
+    "theta=72.volume": 8887.756483076293,
+    "theta=72.faces": 32,
+    "theta=72.edges": 90,
+    "theta=72.vertices": 60,
+    "built": "21/25",
+    "failed thetas": "6,9,63,66",
+    "volume spread (rel)": 6.590128668095781e-14
+   },
+   "failing": [
+    {
+     "name": "every seam position builds",
+     "ok": false,
+     "detail": "failed at 6, 9, 63, 66"
+    }
+   ],
+   "digests": {
+    "776a697309b20541": 100
+   },
+   "statuses": {
+    "fail": 100
+   },
+   "ms": 7387
+  },
+  "F16": {
+   "status": "fail",
+   "values": {
+    "theta=0": "refused:radius_too_large",
+    "theta=3": "refused:radius_too_large",
+    "theta=6": "refused:radius_too_large",
+    "theta=9.volume": 8114.253600998574,
+    "theta=9.faces": 88,
+    "theta=9.edges": 202,
+    "theta=9.vertices": 122,
+    "theta=12": "refused:radius_too_large",
+    "theta=15": "refused:radius_too_large",
+    "theta=18.volume": 8114.25360099857,
+    "theta=18.faces": 88,
+    "theta=18.edges": 202,
+    "theta=18.vertices": 122,
+    "theta=21.volume": 8114.253589251735,
+    "theta=21.faces": 88,
+    "theta=21.edges": 202,
+    "theta=21.vertices": 122,
+    "theta=24": "refused:radius_too_large",
+    "theta=27.volume": 8114.25360099857,
+    "theta=27.faces": 88,
+    "theta=27.edges": 202,
+    "theta=27.vertices": 122,
+    "theta=30": "refused:radius_too_large",
+    "theta=33.volume": 8114.253589251734,
+    "theta=33.faces": 88,
+    "theta=33.edges": 202,
+    "theta=33.vertices": 122,
+    "theta=36.volume": 8114.253600998569,
+    "theta=36.faces": 88,
+    "theta=36.edges": 202,
+    "theta=36.vertices": 122,
+    "theta=39.volume": 8114.253589251732,
+    "theta=39.faces": 88,
+    "theta=39.edges": 202,
+    "theta=39.vertices": 122,
+    "theta=42.volume": 8114.253600998576,
+    "theta=42.faces": 88,
+    "theta=42.edges": 202,
+    "theta=42.vertices": 122,
+    "theta=45.volume": 8114.253600998567,
+    "theta=45.faces": 88,
+    "theta=45.edges": 202,
+    "theta=45.vertices": 122,
+    "theta=48.volume": 8114.253600998572,
+    "theta=48.faces": 88,
+    "theta=48.edges": 202,
+    "theta=48.vertices": 122,
+    "theta=51.volume": 8114.253589251739,
+    "theta=51.faces": 88,
+    "theta=51.edges": 202,
+    "theta=51.vertices": 122,
+    "theta=54.volume": 8114.25360099857,
+    "theta=54.faces": 88,
+    "theta=54.edges": 202,
+    "theta=54.vertices": 122,
+    "theta=57.volume": 8114.253589251736,
+    "theta=57.faces": 88,
+    "theta=57.edges": 202,
+    "theta=57.vertices": 122,
+    "theta=60.volume": 8114.253600998572,
+    "theta=60.faces": 88,
+    "theta=60.edges": 202,
+    "theta=60.vertices": 122,
+    "theta=63.volume": 8114.253600998573,
+    "theta=63.faces": 88,
+    "theta=63.edges": 202,
+    "theta=63.vertices": 122,
+    "theta=66.volume": 8114.253634820734,
+    "theta=66.faces": 90,
+    "theta=66.edges": 208,
+    "theta=66.vertices": 126,
+    "theta=69": "refused:radius_too_large",
+    "theta=72": "refused:radius_too_large",
+    "built": "16/25",
+    "failed thetas": "0,3,6,12,15,24,30,69,72",
+    "volume spread (rel)": 5.615920384833092e-9
+   },
+   "failing": [
+    {
+     "name": "every seam position builds",
+     "ok": false,
+     "detail": "failed at 0, 3, 6, 12, 15, 24, 30, 69, 72"
+    }
+   ],
+   "digests": {
+    "d991c6fd725589d6": 100
+   },
+   "statuses": {
+    "fail": 100
+   },
+   "ms": 41242
+  },
+  "F17": {
+   "status": "pass",
+   "values": {
+    "result.volume": 6000,
+    "result.faces": 6,
+    "result.edges": 12,
+    "result.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "0fd6eeb364729e37": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 444
+  },
+  "F18": {
+   "status": "pass",
+   "values": {
+    "result.volume": 9.077049926967522e-10,
+    "result.faces": 26,
+    "result.edges": 48,
+    "result.vertices": 24
+   },
+   "failing": [],
+   "digests": {
+    "aaa29b61d295b0dd": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 527
+  },
+  "F19": {
+   "status": "fail",
+   "values": {
+    "pair 1": "207.3592688|6.269031625|144.5274157",
+    "pair 2": "320.7429057|64.84998059|236.7429099",
+    "pair 3": "226.0000000|9.000000000|166.0000000",
+    "pair 5": "303.4247780|9.424777961|9.424777961",
+    "pair 6": "45.13274123|0.000000000|20.00000000",
+    "pair 7": "141.2370044|9.559442975|103.5378926",
+    "pair 8": "190.3957118|0.9759575654|140.3957118",
+    "pair 9": "205.4786352|133.8133714|35.83263191",
+    "pair 10": "163.3628180|0.000000000|62.83185307",
+    "pair 11": "310.0286366|81.29877568|170.0286366",
+    "pair 12": "31.41592654|0.000000000|6.283185307",
+    "pair 13": "209.0619298|0.000000000|8.000000000",
+    "pair 14": "100.0000000|0.000000000|72.00000000",
+    "pair 15": "165.0000000|35.00000000|109.0000000",
+    "pair 16": "72.00000000|16.00000000|48.00000000",
+    "pair 18": "320.0000000|0.000000000|245.0000000",
+    "pair 19": "213.0334643|3.736428821|197.3255010",
+    "pair 20": "91.50000000|37.50000000|46.50000000",
+    "pair 21": "332.0000000|84.00000000|236.0000000",
+    "pair 22": "175.0000000|15.00000000|145.0000000",
+    "pair 23": "66.28318531|0.000000000|60.00000000",
+    "pair 24": "48.30629532|6.826445910|23.17355409",
+    "pair 25": "53.65496869|1.477772540|23.65496869",
+    "pair 26": "308.0000000|70.00000000|210.0000000",
+    "pair 27": "159.0000000|4.000000000|59.00000000",
+    "pair 28": "477.0906749|8.608436900|29.09067494",
+    "pair 30": "213.2779769|7.252988064|112.7470119",
+    "pair 31": "172.0000000|28.00000000|4.000000000",
+    "pair 32": "154.4270435|12.07736715|129.2943023",
+    "pair 33": "222.0000000|30.00000000|75.00000000",
+    "pair 34": "90.82852278|4.304218450|65.69578155",
+    "pair 35": "305.4798494|20.21924320|17.47985422",
+    "pair 36": "306.5663706|12.56637061|281.4336294",
+    "pair 37": "135.4247780|9.424777961|9.424777961",
+    "pair 38": "258.7539034|2.308022986|198.7538966",
+    "pair 40": "100.5309649|0.000000000|87.96459430",
+    "pair 41": "367.8166123|84.57272979|166.7546825",
+    "pair 42": "183.7079633|0.000000000|15.70796327",
+    "pair 43": "140.0000000|0.000000000|28.00000000",
+    "pair 44": "149.7472141|16.75719652|124.6144729",
+    "pair 45": "246.0270994|5.034830422|44.96516958",
+    "pair 46": "47.12388980|0.000000000|9.424777961",
+    "pair 48": "130.0000000|0.000000000|70.00000000",
+    "pair 49": "216.3557838|0.01588560576|74.98411439",
+    "pair 50": "96.00000000|0.000000000|48.00000000",
+    "pair 51": "141.0000000|0.000000000|45.00000000",
+    "pair 52": "376.3097016|66.65486258|74.71680683",
+    "pair 53": "232.4778564|9.424777961|6.283185307",
+    "pair 54": "280.0000000|32.00000000|88.00000000",
+    "pair 55": "105.4247780|0.000000000|9.424777961",
+    "pair 56": "282.5000000|17.50000000|222.5000000",
+    "pair 57": "191.9320849|3.466119280|71.93210441",
+    "pair 58": "253.1893777|31.63362674|168.3663775",
+    "pair 59": "186.0000000|18.00000000|18.00000000",
+    "pair 60": "216.7698931|0.000000000|197.9203372",
+    "pair 61": "301.5928947|9.424777961|0.000000000",
+    "pair 62": "79.69911184|0.000000000|42.00000000",
+    "pair 63": "116.0000000|0.000000000|84.00000000",
+    "pair 64": "508.0924400|40.43852487|407.5614751",
+    "pair 65": "229.6991118|0.000000000|37.69911184",
+    "pair 66": "234.1946711|24.00000000|202.1946711",
+    "pair 68": "72.25663103|0.000000000|15.70796327",
+    "pair 69": "307.5999302|195.0548943|56.27251795",
+    "pair 71": "268.2743339|9.424777961|28.27433388",
+    "pair 72": "62.28318531|0.000000000|56.00000000",
+    "pair 73": "142.0000000|6.000000000|42.00000000",
+    "pair 74": "339.2920066|0.000000000|113.0973355",
+    "pair 75": "402.0000000|0.000000000|192.0000000",
+    "pair 76": "265.1327412|0.000000000|240.0000000",
+    "pair 77": "244.0792232|9.292446240|102.7075538",
+    "pair 78": "402.9388630|24.31773790|377.8061218",
+    "pair 79": "93.00000000|0.000000000|48.00000000",
+    "pair 80": "348.5663706|6.283185307|329.7168147",
+    "pair 81": "45.42477796|0.000000000|9.424777961",
+    "pair 82": "194.5094145|19.11888595|93.97844958",
+    "pair 83": "270.1380922|40.87958047|72.21775506",
+    "pair 84": "416.8861044|75.64486050|24.88610441",
+    "pair 85": "272.7145868|21.20575041|74.79424959",
+    "pair 86": "32.63404088|1.923478308|23.20926292",
+    "pair 87": "106.9955743|7.853981634|10.99557429",
+    "pair 88": "212.5000000|7.500000000|52.50000000",
+    "pair 89": "111.2831853|0.000000000|6.283185307",
+    "pair 90": "431.0000000|35.00000000|175.0000000",
+    "pair 92": "448.0000000|21.99114858|0.000000000",
+    "pair 93": "217.3760080|31.99565345|109.3760140",
+    "pair 94": "437.0141480|34.84422618|317.0141487",
+    "pair 95": "252.9574189|48.63547580|51.89548912",
+    "pair 96": "413.9475715|7.910805750|343.9475715",
+    "pair 97": "348.2836970|50.54815609|12.28369699",
+    "pair 98": "66.89737016|2.527407804|57.47259220",
+    "pair 99": "47.12388980|0.000000000|21.99114858",
+    "pair 100": "234.6007169|19.86828801|149.7777153",
+    "pair 102": "438.5511346|143.0417498|158.5511429",
+    "pair 103": "49.69911184|0.000000000|37.69911184",
+    "pair 104": "277.9203372|0.000000000|80.00000000",
+    "pair 105": "307.8159269|5.281408668|107.8159269",
+    "pair 107": "281.0619298|0.000000000|201.0619298",
+    "pair 108": "244.1109870|66.90668569|17.91631595",
+    "pair 109": "124.0000000|0.000000000|100.0000000",
+    "pair 110": "37.69911184|0.000000000|12.56637061",
+    "pair 111": "279.7011887|7.130664360|216.8693356",
+    "pair 112": "109.5000000|22.50000000|49.50000000",
+    "pair 113": "189.9031154|29.74288787|20.25711213",
+    "pair 114": "236.6546569|26.17719615|36.65465692",
+    "pair 115": "206.5821922|35.06381111|36.93618889",
+    "pair 116": "295.6209187|56.23745850|44.29350642",
+    "pair 117": "728.1242453|57.99961436|326.0003856",
+    "pair 118": "65.42477796|0.000000000|9.424777961",
+    "pair 119": "139.3753287|8.589261337|79.37533296",
+    "pair 120": "155.3982237|0.000000000|80.00000000",
+    "pair 121": "108.0000000|0.000000000|24.00000000",
+    "pair 122": "219.2041580|19.89317755|93.20415798",
+    "pair 123": "336.6632754|38.13317194|185.8668281",
+    "pair 124": "137.0973355|0.000000000|113.0973355",
+    "pair 125": "184.6163705|46.21548254|121.7845175",
+    "pair 127": "366.1323829|26.56669881|224.7607135",
+    "pair 128": "157.0000000|0.000000000|45.00000000",
+    "pair 129": "178.9253597|9.570199473|78.39439483",
+    "pair 130": "109.1327412|0.000000000|84.00000000",
+    "pair 131": "216.0000000|0.000000000|48.00000000",
+    "pair 132": "316.3675223|79.47315204|146.7215190",
+    "pair 133": "330.8047548|28.52265744|222.8047548",
+    "pair 134": "189.9911486|0.000000000|21.99114858",
+    "pair 135": "153.0000000|0.000000000|48.00000000",
+    "pair 136": "499.7280112|20.13036596|147.8696340",
+    "pair 137": "148.6481559|41.88280900|48.11719100",
+    "pair 138": "307.8760801|0.000000000|301.5928947",
+    "pair 139": "277.0000000|5.000000000|247.0000000",
+    "pair 140": "301.5928947|50.26548246|50.26548246",
+    "pair 141": "188.7475281|18.59758707|132.1988603",
+    "pair 142": "452.3893421|100.5309649|50.26548246",
+    "pair 143": "334.2425874|8.589265636|54.24258744",
+    "pair 144": "148.8230016|28.27433388|35.72566612",
+    "pair 145": "429.6991118|62.83185307|37.69911184",
+    "pair 146": "325.8170802|88.87315011|212.7197446",
+    "pair 147": "262.0076851|27.63831822|92.36168178",
+    "pair 148": "122.0000000|0.000000000|80.00000000",
+    "pair 149": "149.3969664|1.399480940|99.13148397",
+    "pair 150": "92.26548246|0.000000000|50.26548246",
+    "pair 151": "190.0000000|21.00000000|154.0000000",
+    "pair 152": "132.5663706|0.000000000|120.0000000",
+    "pair 154": "114.0000000|0.000000000|64.00000000",
+    "pair 155": "129.4247780|0.000000000|9.424777961",
+    "pair 156": "15.70796327|9.424777961|6.283185307",
+    "pair 157": "74.26548246|0.000000000|50.26548246",
+    "pair 158": "264.6247569|6.171690497|144.6247569",
+    "pair 159": "334.8346738|67.28918582|133.7727440",
+    "pair 160": "318.9313845|16.39602778|234.9313845",
+    "pair 161": "237.5057142|8.414620306|189.5057103",
+    "pair 162": "232.0000000|0.000000000|64.00000000",
+    "pair 163": "132.5663706|0.000000000|12.56637061",
+    "pair 164": "262.1946711|0.000000000|226.1946711",
+    "pair 165": "241.9026343|0.000000000|226.1946711",
+    "pair 168": "379.6747966|22.44906303|78.08190188",
+    "pair 169": "106.0000000|0.000000000|70.00000000",
+    "pair 170": "361.4784257|220.1144690|81.47842570",
+    "pair 171": "267.0353756|6.283185307|245.0442270",
+    "pair 172": "174.0000000|54.00000000|6.000000000",
+    "pair 173": "210.4867078|12.56637061|9.424777961",
+    "pair 175": "198.0000000|0.000000000|30.00000000",
+    "pair 176": "192.0000000|0.000000000|150.0000000",
+    "pair 177": "495.2143161|92.11309621|159.2143161",
+    "pair 179": "112.6991118|0.000000000|37.69911184",
+    "pair 180": "199.4161266|13.95554278|127.4161266",
+    "pair 181": "251.3274123|12.56637061|0.000000000",
+    "pair 182": "233.0536224|13.74282158|137.0536241",
+    "pair 183": "560.3641299|42.82165963|158.2402702",
+    "pair 184": "224.0000000|32.00000000|64.00000000",
+    "pair 185": "169.4247780|12.56637061|9.424777961",
+    "pair 186": "311.7717297|3.626494032|236.3735060",
+    "pair 187": "236.9418960|6.456327675|161.5436723",
+    "pair 188": "360.0000000|56.00000000|40.00000000",
+    "pair 189": "400.0000000|50.00000000|190.0000000",
+    "pair 190": "365.0000000|45.00000000|45.00000000",
+    "pair 191": "143.0973355|0.000000000|113.0973355",
+    "pair 192": "305.0842590|9.075006395|292.5178883",
+    "pair 193": "97.38937226|0.000000000|87.96459430",
+    "pair 194": "43.98229715|0.000000000|18.84955592",
+    "pair 195": "250.7812343|2.041762868|82.78122978",
+    "pair 196": "50.26548246|0.000000000|25.13274123",
+    "pair 197": "187.9991475|34.79729983|115.9991475",
+    "pair 198": "96.28318531|0.000000000|90.00000000",
+    "pair 199": "381.0000000|35.00000000|285.0000000",
+    "pair 200": "655.6439623|43.68345002|207.6439623",
+    "pairs checked": 184
+   },
+   "failing": [
+    {
+     "name": "pair 4: every boolean answers",
+     "ok": false,
+     "detail": "union 117.96459430051425, intersection null, difference 30.000000000000007"
+    },
+    {
+     "name": "pair 17: every boolean answers",
+     "ok": false,
+     "detail": "union 60.849555921538766, intersection 18.84955592153876, difference null"
+    },
+    {
+     "name": "pair 29: every boolean answers",
+     "ok": false,
+     "detail": "union 70.2831853071796, intersection 12.566370614359172, difference null"
+    },
+    {
+     "name": "pair 39: every boolean answers",
+     "ok": false,
+     "detail": "union 401.3349241183277, intersection 34.52342910881085, difference null"
+    },
+    {
+     "name": "pair 47: every boolean answers",
+     "ok": false,
+     "detail": "union null, intersection 0, difference 169.64600329384876"
+    },
+    {
+     "name": "pair 67: every boolean answers",
+     "ok": false,
+     "detail": "union null, intersection 0, difference 139.99999999999997"
+    },
+    {
+     "name": "pair 70: every boolean answers",
+     "ok": false,
+     "detail": "union 262.7964473723102, intersection null, difference 112"
+    },
+    {
+     "name": "pair 91: every boolean answers",
+     "ok": false,
+     "detail": "union null, intersection 0, difference 139.99999999999994"
+    },
+    {
+     "name": "pair 101: every boolean answers",
+     "ok": false,
+     "detail": "union null, intersection 0, difference 75.39822368615506"
+    },
+    {
+     "name": "pair 106: every boolean answers",
+     "ok": false,
+     "detail": "union null, intersection 0, difference 15.707963267948976"
+    },
+    {
+     "name": "pair 126: every boolean answers",
+     "ok": false,
+     "detail": "union null, intersection 0, difference 168"
+    },
+    {
+     "name": "pair 153: every boolean answers",
+     "ok": false,
+     "detail": "union 352.00000000000006, intersection null, difference 288"
+    },
+    {
+     "name": "pair 166: every boolean answers",
+     "ok": false,
+     "detail": "union 275.8452257797659, intersection 87.48217298418645, difference null"
+    },
+    {
+     "name": "pair 167: every boolean answers",
+     "ok": false,
+     "detail": "union 265.42477796076935, intersection null, difference 9.424777960769388"
+    },
+    {
+     "name": "pair 174: every boolean answers",
+     "ok": false,
+     "detail": "union 124.98414720150289, intersection 7.582200498015619, difference null"
+    },
+    {
+     "name": "pair 178: every boolean answers",
+     "ok": false,
+     "detail": "union null, intersection 0, difference 84.8230016469244"
+    }
+   ],
+   "digests": {
+    "e0cb5133ff86bc39": 100
+   },
+   "statuses": {
+    "fail": 100
+   },
+   "ms": 27197
+  },
+  "F20": {
+   "status": "pass",
+   "values": {
+    "folded.volume": 6942.477796076945,
+    "folded.faces": 22,
+    "folded.edges": 44,
+    "folded.vertices": 24,
+    "flat.volume": 6904.778684233861,
+    "flat.faces": 22,
+    "flat.edges": 44,
+    "flat.vertices": 24,
+    "one flange.volume": 3282.743338822508,
+    "one flange.faces": 14,
+    "one flange.edges": 28,
+    "one flange.vertices": 16,
+    "two flanges.volume": 4165.486677645187,
+    "two flanges.faces": 22,
+    "two flanges.edges": 44,
+    "two flanges.vertices": 24,
+    "end flat.volume": 4165.486677646163,
+    "end flat.faces": 22,
+    "end flat.edges": 44,
+    "end flat.vertices": 24
+   },
+   "failing": [],
+   "digests": {
+    "6b1b4f67df7017d2": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 330
+  },
+  "F21": {
+   "status": "pass",
+   "values": {
+    "home.volume": 20245.188168139404,
+    "home.faces": 37,
+    "home.edges": 104,
+    "home.vertices": 70,
+    "moved.volume": 20245.18816813939,
+    "moved.faces": 37,
+    "moved.edges": 104,
+    "moved.vertices": 70
+   },
+   "failing": [],
+   "digests": {
+    "197546b350293756": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 789
+  },
+  "F22": {
+   "status": "pass",
+   "values": {
+    "order 0.volume": 19999.999999999996,
+    "order 0.faces": 26,
+    "order 0.edges": 72,
+    "order 0.vertices": 48,
+    "order 1.volume": 19999.999999999993,
+    "order 1.faces": 26,
+    "order 1.edges": 72,
+    "order 1.vertices": 48,
+    "order 2.volume": 19999.999999999993,
+    "order 2.faces": 26,
+    "order 2.edges": 72,
+    "order 2.vertices": 48
+   },
+   "failing": [],
+   "digests": {
+    "2e1406f119a14e29": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 48
+  },
+  "F23": {
+   "status": "pass",
+   "values": {},
+   "failing": [],
+   "digests": {
+    "e3b0c44298fc1c14": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 2
+  },
+  "F24": {
+   "status": "pass",
+   "values": {},
+   "failing": [],
+   "digests": {
+    "e3b0c44298fc1c14": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 2
+  },
+  "F25": {
+   "status": "pass",
+   "values": {
+    "result.volume": 7960,
+    "result.faces": 7,
+    "result.edges": 15,
+    "result.vertices": 10
+   },
+   "failing": [],
+   "digests": {
+    "3f95505e91d4f3b2": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 5
+  },
+  "F26": {
+   "status": "pass",
+   "values": {
+    "cylinder.volume": 2001.1945203366977,
+    "cylinder.faces": 3,
+    "cylinder.edges": 2,
+    "cylinder.vertices": 2,
+    "sphere.volume": 3053.6280592892795,
+    "sphere.faces": 1,
+    "sphere.edges": 0,
+    "sphere.vertices": 2,
+    "frustum.volume": 1117.3597871267698,
+    "frustum.faces": 3,
+    "frustum.edges": 2,
+    "frustum.vertices": 2
+   },
+   "failing": [],
+   "digests": {
+    "004658be42a4dbd2": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 421
+  },
+  "F27": {
+   "status": "pass",
+   "values": {
+    "prism.volume": 3500.0000000000005,
+    "prism.faces": 10,
+    "prism.edges": 24,
+    "prism.vertices": 16,
+    "revolved.volume": 1206.3715789784803,
+    "revolved.faces": 4,
+    "revolved.edges": 4,
+    "revolved.vertices": 4
+   },
+   "failing": [],
+   "digests": {
+    "8cc4a038743142c4": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 72
+  },
+  "F28": {
+   "status": "pass",
+   "values": {
+    "mirrored.volume": 7261.639941574044,
+    "mirrored.faces": 26,
+    "mirrored.edges": 48,
+    "mirrored.vertices": 24,
+    "scaled.volume": 58093.11953259193,
+    "scaled.faces": 26,
+    "scaled.edges": 48,
+    "scaled.vertices": 24
+   },
+   "failing": [],
+   "digests": {
+    "828aa71871fddf52": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 880
+  },
+  "F29": {
+   "status": "pass",
+   "values": {
+    "union.volume": 3000.0000000000005,
+    "union.faces": 10,
+    "union.edges": 24,
+    "union.vertices": 16
+   },
+   "failing": [],
+   "digests": {
+    "19dbdde9dca56917": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 26
+  },
+  "F30": {
+   "status": "pass",
+   "values": {},
+   "failing": [],
+   "digests": {
+    "e3b0c44298fc1c14": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 4
+  },
+  "F31": {
+   "status": "pass",
+   "values": {
+    "line.volume": 376.99111843077526,
+    "line.faces": 3,
+    "line.edges": 2,
+    "line.vertices": 2,
+    "arc.volume": 394.784175173724,
+    "arc.faces": 3,
+    "arc.edges": 2,
+    "arc.vertices": 2
+   },
+   "failing": [],
+   "digests": {
+    "f73b30b4ed6b43cf": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 221
+  },
+  "F32": {
+   "status": "pass",
+   "values": {
+    "loft.volume": 520.0000000000002,
+    "loft.faces": 6,
+    "loft.edges": 12,
+    "loft.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "eec505eb32d69668": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 6
+  },
+  "F33": {
+   "status": "pass",
+   "values": {
+    "drafted.volume": 3660.2510342237083,
+    "drafted.faces": 6,
+    "drafted.edges": 12,
+    "drafted.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "0fd2f553deb74b02": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 9
+  },
+  "F34": {
+   "status": "pass",
+   "values": {
+    "written.volume": 7261.6399415739925,
+    "written.faces": 26,
+    "written.edges": 48,
+    "written.vertices": 24,
+    "read.volume": 7261.639941574054,
+    "read.faces": 26,
+    "read.edges": 48,
+    "read.vertices": 48
+   },
+   "failing": [],
+   "digests": {
+    "e396b7e2dbed84c0": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 684
+  },
+  "F35": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "smlib-fork: smlibwasm keeps no face history",
+    "op": "history:fillet"
+   },
+   "values": {
+    "refused": "history:fillet:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "3fb3e6cfcfc035e9": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 5
+  },
+  "F36": {
+   "status": "pass",
+   "values": {
+    "flange.volume": 3282.743338822508,
+    "flange.faces": 14,
+    "flange.edges": 28,
+    "flange.vertices": 16
+   },
+   "failing": [],
+   "digests": {
+    "49cc11489cca3f39": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 24
+  },
+  "F37": {
+   "status": "pass",
+   "values": {
+    "inside.volume": 346.81414662618,
+    "inside.faces": 10,
+    "inside.edges": 24,
+    "inside.vertices": 16,
+    "outside.volume": 384.5132578466623,
+    "outside.faces": 10,
+    "outside.edges": 24,
+    "outside.vertices": 16
+   },
+   "failing": [],
+   "digests": {
+    "303d75cadf50e614": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 360
+  },
+  "F38": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "smlib-fork: smlibwasm's offset gives sharp edges, not the exact offset",
+    "op": "offset"
+   },
+   "values": {
+    "refused": "offset:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "767b43e7958edeb6": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 2
+  },
+  "F39": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "smlib-fork: a sweep along a curve in space in the minimal frame only, with no twist",
+    "op": "sweep:space"
+   },
+   "values": {
+    "minimal.volume": 248.73156398608222,
+    "minimal.faces": 3,
+    "minimal.edges": 2,
+    "minimal.vertices": 2,
+    "refused": "sweep:space:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "49f826e6ca806dda": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 1396
+  },
+  "F40": {
+   "status": "pass",
+   "values": {
+    "hose.volume": 710.2062391837413,
+    "hose.faces": 4,
+    "hose.edges": 4,
+    "hose.vertices": 4,
+    "scaled.volume": 710.2062391837425,
+    "scaled.faces": 4,
+    "scaled.edges": 4,
+    "scaled.vertices": 4
+   },
+   "failing": [],
+   "digests": {
+    "70a72e8f8ad174ca": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 3319
+  },
+  "F41": {
+   "status": "refuse",
+   "refusal": {
+    "code": "kernel_error",
+    "message": "sweep: the kernel returned a body that is without volume; the profile may be too large for the path's curvature",
+    "op": "sweep:space"
+   },
+   "values": {
+    "refused": "sweep:space:kernel_error"
+   },
+   "failing": [],
+   "digests": {
+    "3336a9d9210c2e75": 100
+   },
+   "statuses": {
+    "refuse": 100
+   },
+   "ms": 74
+  },
+  "F42": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "smlib-fork: a sweep along a curve in space in the minimal frame only, with no twist",
+    "op": "sweep:space"
+   },
+   "values": {
+    "refused": "sweep:space:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "45b85b0579f69a56": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 0
+  },
+  "F43": {
+   "status": "pass",
+   "values": {},
+   "failing": [],
+   "digests": {
+    "e3b0c44298fc1c14": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 19
+  },
+  "F44": {
+   "status": "pass",
+   "values": {
+    "ring.volume": 4994.690350851266,
+    "ring.faces": 7,
+    "ring.edges": 14,
+    "ring.vertices": 10,
+    "disc.volume": 1005.309649148734,
+    "disc.faces": 3,
+    "disc.edges": 2,
+    "disc.vertices": 2,
+    "both.volume": 5999.999999999998,
+    "both.faces": 6,
+    "both.edges": 12,
+    "both.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "71071a79c50b8ec0": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 79
+  },
+  "F45": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "smlib-fork has no screw",
+    "op": "screw"
+   },
+   "values": {
+    "refused": "screw:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "78d1276b4b6161dd": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 0
+  },
+  "F46": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "smlib-fork has no screwCut",
+    "op": "screwCut"
+   },
+   "values": {
+    "tube.volume": 97866.89434462921,
+    "tube.faces": 5,
+    "tube.edges": 4,
+    "tube.vertices": 4,
+    "refused": "screwCut:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "1df40aa51f6f8203": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 85
+  },
+  "F47": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "smlib-fork has no screwCut",
+    "op": "screwCut"
+   },
+   "values": {
+    "shaft stock.volume": 339.2920065876976,
+    "shaft stock.faces": 3,
+    "shaft stock.edges": 2,
+    "shaft stock.vertices": 2,
+    "refused": "screwCut:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "73a4b62f79771a7f": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 25
+  },
+  "F48": {
+   "status": "pass",
+   "values": {
+    "ring.volume": 418.4955287377119,
+    "ring.faces": 2,
+    "ring.edges": 4,
+    "ring.vertices": 4
+   },
+   "failing": [],
+   "digests": {
+    "d5149c2198d65111": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 1187
+  },
+  "F49": {
+   "status": "pass",
+   "values": {
+    "rod.volume": 62.83185307179587,
+    "rod.faces": 3,
+    "rod.edges": 2,
+    "rod.vertices": 2,
+    "bent.volume": 65.09534761433837,
+    "bent.faces": 3,
+    "bent.edges": 2,
+    "bent.vertices": 2,
+    "arch at speed 1.volume": 68.29758871973017,
+    "arch at speed 1.faces": 3,
+    "arch at speed 1.edges": 2,
+    "arch at speed 1.vertices": 2,
+    "arch at speed 2.volume": 78.58323533112356,
+    "arch at speed 2.faces": 3,
+    "arch at speed 2.edges": 2,
+    "arch at speed 2.vertices": 2,
+    "lopsided arch.volume": 73.45262934237921,
+    "lopsided arch.faces": 3,
+    "lopsided arch.edges": 2,
+    "lopsided arch.vertices": 2
+   },
+   "failing": [],
+   "digests": {
+    "6e5f16cc7b57ede4": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 1030
+  },
+  "F50": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "smlib-fork: a sweep along a curve in space in the minimal frame only, with no twist",
+    "op": "sweep:space"
+   },
+   "values": {
+    "refused": "sweep:space:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "45b85b0579f69a56": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 0
+  },
+  "F51": {
+   "status": "pass",
+   "values": {
+    "copy 0.volume": 5.999999999999998,
+    "copy 0.faces": 6,
+    "copy 0.edges": 12,
+    "copy 0.vertices": 8,
+    "copy 1.volume": 5.999999999999999,
+    "copy 1.faces": 6,
+    "copy 1.edges": 12,
+    "copy 1.vertices": 8,
+    "copy 2.volume": 6.000000000000013,
+    "copy 2.faces": 6,
+    "copy 2.edges": 12,
+    "copy 2.vertices": 8,
+    "copy 3.volume": 5.999999999999999,
+    "copy 3.faces": 6,
+    "copy 3.edges": 12,
+    "copy 3.vertices": 8,
+    "copy 4.volume": 6.000000000000005,
+    "copy 4.faces": 6,
+    "copy 4.edges": 12,
+    "copy 4.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "bbb5905f7a953922": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 74
+  },
+  "F52": {
+   "status": "unsupported",
+   "refusal": {
+    "code": "not_supported",
+    "message": "smlib-fork: its sweep moves the profile's centre onto the path's start; this profile is centred 4.00 from it",
+    "op": "sweep:space"
+   },
+   "values": {
+    "refused": "sweep:space:not_supported"
+   },
+   "failing": [],
+   "digests": {
+    "45b85b0579f69a56": 100
+   },
+   "statuses": {
+    "unsupported": 100
+   },
+   "ms": 15
+  },
+  "F53": {
+   "status": "pass",
+   "values": {
+    "bar.volume": 120.00000000000003,
+    "bar.faces": 6,
+    "bar.edges": 12,
+    "bar.vertices": 8,
+    "tube.volume": 90.00000000000006,
+    "tube.faces": 10,
+    "tube.edges": 24,
+    "tube.vertices": 16,
+    "bent.volume": 208.43836523155449,
+    "bent.faces": 6,
+    "bent.edges": 12,
+    "bent.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "a80a875867fa86fc": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 92
+  },
+  "F54": {
+   "status": "pass",
+   "values": {
+    "consumes lid.volume": 15315.76112004814,
+    "consumes lid.faces": 8,
+    "consumes lid.edges": 16,
+    "consumes lid.vertices": 12,
+    "consumes tower.volume": 16000.000000000002,
+    "consumes tower.faces": 6,
+    "consumes tower.edges": 12,
+    "consumes tower.vertices": 8,
+    "consumes base.volume": 15646.57082647116,
+    "consumes base.faces": 10,
+    "consumes base.edges": 16,
+    "consumes base.vertices": 12,
+    "no consumes lid.volume": 15315.76112004814,
+    "no consumes lid.faces": 8,
+    "no consumes lid.edges": 16,
+    "no consumes lid.vertices": 12,
+    "no consumes tower.volume": 16000.000000000002,
+    "no consumes tower.faces": 6,
+    "no consumes tower.edges": 12,
+    "no consumes tower.vertices": 8,
+    "no consumes base.volume": 16000.000000000002,
+    "no consumes base.faces": 6,
+    "no consumes base.edges": 12,
+    "no consumes base.vertices": 8
+   },
+   "failing": [],
+   "digests": {
+    "32dae9448d7b36ae": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 1068
+  },
+  "F55": {
+   "status": "pass",
+   "values": {
+    "the cut's consumes a.volume": 15497.345175425635,
+    "the cut's consumes a.faces": 10,
+    "the cut's consumes a.edges": 20,
+    "the cut's consumes a.vertices": 16,
+    "the cut's consumes b.volume": 16000.000000000002,
+    "the cut's consumes b.faces": 6,
+    "the cut's consumes b.edges": 12,
+    "the cut's consumes b.vertices": 8,
+    "the pattern's own consumes a.volume": 15497.345175425635,
+    "the pattern's own consumes a.faces": 10,
+    "the pattern's own consumes a.edges": 20,
+    "the pattern's own consumes a.vertices": 16,
+    "the pattern's own consumes b.volume": 16000.000000000002,
+    "the pattern's own consumes b.faces": 6,
+    "the pattern's own consumes b.edges": 12,
+    "the pattern's own consumes b.vertices": 8,
+    "operation cut a.volume": 15497.345175425635,
+    "operation cut a.faces": 10,
+    "operation cut a.edges": 20,
+    "operation cut a.vertices": 16,
+    "operation cut b.volume": 16000.000000000002,
+    "operation cut b.faces": 6,
+    "operation cut b.edges": 12,
+    "operation cut b.vertices": 8,
+    "no consumes anywhere a.volume": 15497.345175425635,
+    "no consumes anywhere a.faces": 10,
+    "no consumes anywhere a.edges": 20,
+    "no consumes anywhere a.vertices": 16,
+    "no consumes anywhere b.volume": 15497.345175425635,
+    "no consumes anywhere b.faces": 10,
+    "no consumes anywhere b.edges": 20,
+    "no consumes anywhere b.vertices": 16
+   },
+   "failing": [],
+   "digests": {
+    "6bf459a1ac0a9dd5": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 1301
+  },
+  "F56": {
+   "status": "pass",
+   "values": {
+    "the cut's consumes a.volume": 15623.008881569229,
+    "the cut's consumes a.faces": 9,
+    "the cut's consumes a.edges": 18,
+    "the cut's consumes a.vertices": 14,
+    "the cut's consumes b.volume": 16000.000000000002,
+    "the cut's consumes b.faces": 6,
+    "the cut's consumes b.edges": 12,
+    "the cut's consumes b.vertices": 8,
+    "the pattern's own consumes a.volume": 15623.008881569229,
+    "the pattern's own consumes a.faces": 9,
+    "the pattern's own consumes a.edges": 18,
+    "the pattern's own consumes a.vertices": 14,
+    "the pattern's own consumes b.volume": 16000.000000000002,
+    "the pattern's own consumes b.faces": 6,
+    "the pattern's own consumes b.edges": 12,
+    "the pattern's own consumes b.vertices": 8,
+    "operation cut a.volume": 15623.008881569229,
+    "operation cut a.faces": 9,
+    "operation cut a.edges": 18,
+    "operation cut a.vertices": 14,
+    "operation cut b.volume": 16000.000000000002,
+    "operation cut b.faces": 6,
+    "operation cut b.edges": 12,
+    "operation cut b.vertices": 8,
+    "no consumes anywhere a.volume": 15623.008881569229,
+    "no consumes anywhere a.faces": 9,
+    "no consumes anywhere a.edges": 18,
+    "no consumes anywhere a.vertices": 14,
+    "no consumes anywhere b.volume": 15623.008881569229,
+    "no consumes anywhere b.faces": 9,
+    "no consumes anywhere b.edges": 18,
+    "no consumes anywhere b.vertices": 14
+   },
+   "failing": [],
+   "digests": {
+    "e957fa5a82459d8e": 100
+   },
+   "statuses": {
+    "pass": 100
+   },
+   "ms": 962
+  },
+  "F57": {
+   "status": "fail",
+   "values": {},
+   "failing": [
+    {
+     "name": "the export's PMI graph is the file's",
+     "ok": false,
+     "detail": "12 only in the file, 12 only in the export: DATUM_FEATURE(on=[face(cylinder -340.36 -183.39 -100.00 .. -307.50 -157.50 0.00),face(cylinder -342.50 -192.50 -100.00 .. -309.64 -166.61 0.00)]){SHAPE_ASPECT_RELATIONSHIP(relating_shape_aspect=^DATUM"
+    }
+   ],
+   "digests": {
+    "e3b0c44298fc1c14": 100
+   },
+   "statuses": {
+    "fail": 100
+   },
+   "ms": 1903
+  }
+ }
+}

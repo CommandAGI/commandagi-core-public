@@ -1,0 +1,411 @@
+{
+  "generatedAt": "2026-10-30T10:34:02.615Z",
+  "subject": "packages/applets/eda/src/**",
+  "why": "REMEDIATION.md §0: a well-tested pure function that nothing calls, recorded as 'enforced'. These are the value exports that already have no production consumer. The list is a debt ledger and is meant to shrink — see scripts/checks/check-orphan-exports.mjs.",
+  "consumers": [
+    {
+      "pkg": "deployments/platform/cloudflare/api-worker"
+    },
+    {
+      "pkg": "deployments/platform/cloudflare/web-app-worker"
+    },
+    {
+      "pkg": "packages/appkit/apps-registry"
+    }
+  ],
+  "entries": [
+    {
+      "file": "packages/applets/eda/src/lib/core/geometry.ts",
+      "symbol": "distPointPoly",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/core/geometry.ts",
+      "symbol": "mirrorY",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "Found 2026-10-27 when this check stopped reading packages/appkit/workbench/dist-apps (task grp-1a2b7a9eef92): the shell's built bundle named it, no source does. No production caller today; delete or wire it in the next batch."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/edit/sch-commands.ts",
+      "symbol": "addNoConnectCmd",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/edit/sch-commands.ts",
+      "symbol": "moveSchNodeCmd",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/ac.ts",
+      "symbol": "AcCpe",
+      "kind": "class",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/ac.ts",
+      "symbol": "AcDiode",
+      "kind": "class",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/ac.ts",
+      "symbol": "complexAdd",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/ac.ts",
+      "symbol": "complexInv",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/ac.ts",
+      "symbol": "complexMul",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/ac.ts",
+      "symbol": "groupDelay",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/ac.ts",
+      "symbol": "noiseAnalysis",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/ac.ts",
+      "symbol": "solveAcAt",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/ac.ts",
+      "symbol": "transferFunction",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Found 2026-10-27 when this check stopped reading packages/appkit/workbench/dist-apps (task grp-1a2b7a9eef92): the shell's built bundle named it, no source does. No production caller today; delete or wire it in the next batch."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/board-simulation.ts",
+      "symbol": "boardOperatingPoint",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/board-simulation.ts",
+      "symbol": "boardTransient",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/connectivity.ts",
+      "symbol": "netForPoint",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/cross-section.ts",
+      "symbol": "cellField",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "Found 2026-10-30 when this check stopped reading packages/appkit/workbench/dist-apps: the built bundle was its only reference outside its own tests. The eda applet must call it, or it is deleted."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/cross-section.ts",
+      "symbol": "potentialAt",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Found 2026-10-30 when this check stopped reading packages/appkit/workbench/dist-apps: the built bundle was its only reference outside its own tests. The eda applet must call it, or it is deleted."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/devices.ts",
+      "symbol": "IdealOpamp",
+      "kind": "class",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/devices.ts",
+      "symbol": "IdealTransformer",
+      "kind": "class",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/hierarchy.ts",
+      "symbol": "crossSheetConnections",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/hierarchy.ts",
+      "symbol": "sheetBBoxes",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/model-library.ts",
+      "symbol": "isFullyDatasheetBacked",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/model-library.ts",
+      "symbol": "knownPartKeys",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/model-library.ts",
+      "symbol": "lookupBjt",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/model-library.ts",
+      "symbol": "lookupMosfet",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/model-library.ts",
+      "symbol": "lookupOpamp",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/near-field.ts",
+      "symbol": "fluxDensity",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "Found 2026-10-30 when this check stopped reading packages/appkit/workbench/dist-apps: the built bundle was its only reference outside its own tests. The eda applet must call it, or it is deleted."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/parasitic-netlist.ts",
+      "symbol": "splicedNets",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/parasitics.ts",
+      "symbol": "mutualInductance",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/parasitics.ts",
+      "symbol": "partialSelfInductance",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/parasitics.ts",
+      "symbol": "trackCapacitancePerM",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/ratsnest.ts",
+      "symbol": "ratsnestStats",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/engine/zone-fill.ts",
+      "symbol": "zoneFillsRun",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "A count of this process’s zone fills. Nothing in the EDA app reads it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/model/board-3d-bridge.ts",
+      "symbol": "pcbToThreeDDocument",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/model/board3d-render.ts",
+      "symbol": "deriveBoardBounds",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/lib/model/footprint-lib.ts",
+      "symbol": "footprintPadNumbers",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/model/board-graphics.ts",
+      "symbol": "footprintReferenceAt",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "Found 2026-10-28 when this check stopped reading packages/appkit/workbench/dist-apps: the built bundle was its only reference. Wire it to a production path, delete it, or replace this note with one naming who will call it."
+    },
+    {
+      "file": "packages/applets/eda/src/model/board-graphics.ts",
+      "symbol": "withFootprintReferenceAt",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "Found 2026-10-28 when this check stopped reading packages/appkit/workbench/dist-apps: the built bundle was its only reference. Wire it to a production path, delete it, or replace this note with one naming who will call it."
+    },
+    {
+      "file": "packages/applets/eda/src/model/board-graphics.ts",
+      "symbol": "withFootprintReferenceRotation",
+      "kind": "const",
+      "code": "TEST_ONLY",
+      "note": "Found 2026-10-28 when this check stopped reading packages/appkit/workbench/dist-apps: the built bundle was its only reference. Wire it to a production path, delete it, or replace this note with one naming who will call it."
+    },
+    {
+      "file": "packages/applets/eda/src/model/circuit.ts",
+      "symbol": "EDA_KIND",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "Found 2026-10-30 when this check stopped reading packages/appkit/workbench/dist-apps: the built bundle was its only reference outside its own tests. The eda applet must call it, or it is deleted."
+    },
+    {
+      "file": "packages/applets/eda/src/model/circuit.ts",
+      "symbol": "wiredNets",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/model/files.ts",
+      "symbol": "joinCircuit",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Join the board and schematic halves into one engine document. No package path calls it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/eda/src/model/kicad-export.ts",
+      "symbol": "exportKicadLibs",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/model/kicad-export.ts",
+      "symbol": "schematicIsStale",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/model/schematic/authoring.ts",
+      "symbol": "simulateSheet",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Simulate a schematic sheet. The editor’s simulation is not wired. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/eda/src/model/schematic/bind.ts",
+      "symbol": "bindWireEnd",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "REBIND ONE END of a wire that already exists — dragging an endpoint off one pin and onto another.\n`connectPins` creates a wire with both ends bound and is what the `wire` tool performs; this is\nthe edit that has no tool yet, because `SchematicHost` has no drag-an-endpoint gesture.\nWHO WILL CALL IT: `SchematicHost` gains that gesture when the mount does — it is the same seam\n`remove` came through on 2026-09-03, and for the same reason (a contract that can only create).\nIt is load-bearing NOW as the one write path that proves a malformed wire is refused rather than\npadded (`wire-is-malformed`), which the read path in sheet.ts mirrors."
+    },
+    {
+      "file": "packages/applets/eda/src/model/stage-graph.ts",
+      "symbol": "edaStage",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/model/stage-graph.ts",
+      "symbol": "edaStageGraph",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/model/stage-graph.ts",
+      "symbol": "unstackedLayers",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/ui/lib/engine/bus.ts",
+      "symbol": "expandBusLabel",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/ui/lib/engine/bus.ts",
+      "symbol": "getBuses",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/ui/lib/libs/lib-table.ts",
+      "symbol": "parseLibTable",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/ui/lib/libs/lib-table.ts",
+      "symbol": "substEnv",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/ui/lib/libs/sym-index.ts",
+      "symbol": "symbolLibCandidatePaths",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/eda/src/ui/lib/libs/sym-lib.ts",
+      "symbol": "parseSymbolLib",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    }
+  ],
+  "seededOrphans": 43
+}

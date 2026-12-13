@@ -1,0 +1,379 @@
+{
+  "editor": {
+    "loading": "{name} wird geladen",
+    "graphTitle": "Foto",
+    "exported": "{format} exportiert",
+    "groups": {
+      "tools": "Werkzeuge",
+      "edit": "Bearbeiten",
+      "develop": "Entwickeln",
+      "layer": "Ebene",
+      "view": "Ansicht",
+      "file": "Datei",
+      "navigate": "Navigieren"
+    },
+    "hint": {
+      "crop": "Schneidet das Foto zu und richtet es gerade aus",
+      "hand": "Verschiebt die Ansicht",
+      "zoom": "Zoomt hinein und heraus"
+    },
+    "cmd": {
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "fit": "Auf Bildschirm anpassen",
+      "actual": "100 %"
+    },
+    "error": {
+      "fetch": "Die Datei konnte nicht geladen werden (HTTP {status})",
+      "open": "{fileName} konnte nicht geöffnet werden: {message}",
+      "save": "Speichern fehlgeschlagen: {message}",
+      "export": "Export fehlgeschlagen: {message}",
+      "importNeedsHost": "Dieser Host kann kein Foto im Code neben dem Bild schreiben.",
+      "saveAsFailed": "{name} konnte nicht erstellt werden.",
+      "missingPixels": "Die Bilddatei {file}, die im Code genannt wird, kann nicht gelesen werden.",
+      "notCode": "{name} ist kein Foto im Code (.img.tsx) und kein Bild."
+    }
+  },
+  "layers": {
+    "blend": {
+      "normal": "Normal",
+      "multiply": "Multiplizieren",
+      "screen": "Negativ multiplizieren",
+      "overlay": "Ineinanderkopieren",
+      "darken": "Abdunkeln",
+      "lighten": "Aufhellen",
+      "color-dodge": "Farbaufhellung",
+      "color-burn": "Farbig nachbelichten",
+      "hard-light": "Hartes Licht",
+      "soft-light": "Weiches Licht",
+      "difference": "Differenz",
+      "exclusion": "Ausschluss",
+      "hue": "Farbton",
+      "saturation": "Sättigung",
+      "color": "Farbe",
+      "luminosity": "Luminanz"
+    }
+  },
+  "studio": {
+    "adjust": {
+      "exposure": "Belichtung",
+      "levels": "Tonwertkorrektur",
+      "curves": "Gradationskurven",
+      "hsl": "Farbton/Sättigung",
+      "vibrance": "Dynamik",
+      "colorBalance": "Farbbalance",
+      "blackWhite": "Schwarz-Weiß",
+      "invert": "Invertieren",
+      "threshold": "Schwellenwert",
+      "posterize": "Posterisieren",
+      "develop": "Entwickeln"
+    },
+    "filter": {
+      "gaussianBlur": "Gauß-Weichzeichner",
+      "unsharpMask": "Unscharf maskieren",
+      "sharpen": "Schärfen",
+      "noise": "Rauschen"
+    },
+    "properties": "Eigenschaften",
+    "layers": "Ebenen",
+    "addFilter": "Filter hinzufügen",
+    "document": "Dokument",
+    "canvasSize": "Arbeitsfläche",
+    "pixelLayer": "Pixel",
+    "solidColor": "Volltonfarbe",
+    "gradient": "Verlauf",
+    "group": "Gruppe",
+    "strokes": "{count, plural, one {# Strich} other {# Striche}}",
+    "layerCount": "{count, plural, one {# Ebene} other {# Ebenen}}",
+    "layerN": "Ebene {n}",
+    "colorFillN": "Farbfläche {n}",
+    "newLayer": "Neue Ebene",
+    "newFillLayer": "Neue Füllebene",
+    "newAdjustmentLayer": "Neue Korrekturebene",
+    "deleteLayer": "Ebene löschen",
+    "addMask": "Verlaufsmaske hinzufügen",
+    "removeMask": "Maske entfernen",
+    "mask": "Maske",
+    "maskStart": "Start",
+    "maskEnd": "Ende",
+    "invertMask": "Invertieren",
+    "shape": "Form",
+    "linear": "Linear",
+    "radial": "Radial",
+    "color": "Farbe",
+    "position": "Position",
+    "clipToBelow": "Auf die Ebene darunter beschneiden",
+    "kindPixels": "Pixelebenen",
+    "kindAdjustments": "Korrekturebenen",
+    "kindFills": "Füllebenen",
+    "removeFilter": "{name} entfernen",
+    "radius": "Radius",
+    "amount": "Stärke",
+    "threshold": "Schwellenwert",
+    "channel": "Kanal",
+    "rgb": "RGB",
+    "red": "Rot",
+    "green": "Grün",
+    "blue": "Blau",
+    "yellow": "Gelb",
+    "cyan": "Cyan",
+    "magenta": "Magenta",
+    "offset": "Versatz",
+    "gamma": "Gamma",
+    "hue": "Farbton",
+    "saturation": "Sättigung",
+    "lightness": "Helligkeit",
+    "vibrance": "Dynamik",
+    "tone": "Ton",
+    "shadows": "Tiefen",
+    "midtones": "Mitteltöne",
+    "highlights": "Lichter",
+    "cyanRed": "Cyan–Rot",
+    "magentaGreen": "Magenta–Grün",
+    "yellowBlue": "Gelb–Blau",
+    "preserveLuminosity": "Luminanz erhalten",
+    "thresholdLevel": "Stufe",
+    "levels": "Tonwertkorrektur",
+    "curve": "Gradationskurve",
+    "curvePoint": "Punkt {n}: Eingabe {input}, Ausgabe {output}",
+    "inputLevels": "Eingabe-Tonwerte",
+    "outputLevels": "Ausgabe-Tonwerte",
+    "inputBlack": "Eingabe Schwarz",
+    "inputWhite": "Eingabe Weiß",
+    "outputBlack": "Ausgabe Schwarz",
+    "outputWhite": "Ausgabe Weiß",
+    "exposure": "Belichtung",
+    "contrast": "Kontrast",
+    "whites": "Weiß",
+    "blacks": "Schwarz",
+    "temperature": "Temperatur",
+    "tint": "Tönung",
+    "dehaze": "Dunst entfernen",
+    "vignette": "Vignettierung",
+    "grain": "Korn",
+    "edit": "Bearbeiten",
+    "histogram": "Histogramm",
+    "auto": "Automatisch",
+    "bw": "S/W",
+    "blackAndWhite": "Schwarz-Weiß",
+    "reset": "Zurücksetzen",
+    "resetEdit": "Bearbeitung zurücksetzen",
+    "profile": "Profil",
+    "profileColor": "Farbe",
+    "profileMono": "Monochrom",
+    "light": "Licht",
+    "effects": "Effekte",
+    "cropFrame": "Zuschneiderahmen, {width} × {height} px",
+    "cropDone": "Fertig",
+    "cropCancel": "Abbrechen",
+    "straighten": "Begradigen",
+    "beforeAfter": "Vorher / Nachher",
+    "before": "Vorher",
+    "after": "Nachher",
+    "filmstrip": "Filmstreifen",
+    "rating": "Bewertung",
+    "rateN": "{count, plural, =0 {Keine Sterne} one {# Stern} other {# Sterne}}",
+    "reject": "Abgelehnt",
+    "cannotRate": "{name} kann keine Bewertung tragen: Nur eine PNG-, JPEG- oder WebP-Datei speichert sie in ihrem eigenen XMP.",
+    "pick": "Markiert",
+    "placeTitle": "Ein Foto aus diesem Ordner platzieren",
+    "placeNone": "Dieser Ordner hat kein Foto zum Platzieren. Legen Sie ein Bild neben diese Datei.",
+    "placeName": "{name} platzieren",
+    "keys": {
+      "click": "Klicken",
+      "altClick": "Alt+Klick",
+      "drag": "Ziehen"
+    },
+    "hints": {
+      "pan": "zum Verschieben",
+      "zoomIn": "zum Hineinzoomen",
+      "zoomOut": "zum Herauszoomen",
+      "beforeAfter": "vorher und nachher",
+      "rate": "Sterne",
+      "cropDrag": "einen Griff zum Zuschneiden, innen zum Verschieben",
+      "cropDone": "zum Zuschneiden",
+      "cropCancel": "zum Abbrechen"
+    },
+    "shapeLayer": "Form",
+    "texture": "Textur",
+    "clarity": "Klarheit",
+    "rotateLeft": "Nach links drehen",
+    "rotateRight": "Nach rechts drehen",
+    "canvasSizeEdit": "Ändern…",
+    "newGradientFillLayer": "Neue Verlaufsfüllungsebene",
+    "gradientFillN": "Verlaufsfüllung {n}"
+  },
+  "operations": {
+    "groups": {
+      "adjustments": "Korrekturen",
+      "image": "Bild",
+      "file": "Datei",
+      "filters": "Filter"
+    },
+    "canvasSize": {
+      "label": "Arbeitsfläche…",
+      "description": "Ändert die Größe der Arbeitsfläche; das Bild behält seine Pixel und sitzt am Anker.",
+      "params": {
+        "width": "Breite",
+        "height": "Höhe",
+        "anchor": "Anker"
+      }
+    },
+    "addExposure": {
+      "label": "Belichtung",
+      "description": "Fügt eine Korrekturebene Belichtung hinzu: Belichtung in Blenden, ein Versatz und ein Gamma, im linearen Licht.",
+      "params": {
+        "ev": "Belichtung",
+        "offset": "Versatz",
+        "gamma": "Gamma"
+      }
+    },
+    "addLevels": {
+      "label": "Tonwertkorrektur",
+      "description": "Fügt eine Korrekturebene Tonwertkorrektur hinzu: Schwarz- und Weißpunkt der Eingabe, ein Gamma für die Mitteltöne und der Ausgabebereich.",
+      "params": {
+        "channel": "Kanal",
+        "inBlack": "Eingabe Schwarz",
+        "inWhite": "Eingabe Weiß",
+        "gamma": "Gamma",
+        "outBlack": "Ausgabe Schwarz",
+        "outWhite": "Ausgabe Weiß"
+      },
+      "values": {
+        "channel": {
+          "rgb": "RGB",
+          "r": "Rot",
+          "g": "Grün",
+          "b": "Blau"
+        }
+      }
+    },
+    "addCurves": {
+      "label": "Gradationskurven",
+      "description": "Fügt eine Korrekturebene Gradationskurven hinzu: Tonkurven für das Gesamtbild und jeden Kanal. Ihre Kurve wird nach dem Hinzufügen auf der Ebene gezeichnet."
+    },
+    "addHsl": {
+      "label": "Farbton/Sättigung",
+      "description": "Fügt eine Korrekturebene Farbton/Sättigung hinzu: Farbtöne drehen sowie Sättigung und Helligkeit ändern.",
+      "params": {
+        "hue": "Farbton",
+        "saturation": "Sättigung",
+        "lightness": "Helligkeit"
+      }
+    },
+    "addVibrance": {
+      "label": "Dynamik",
+      "description": "Fügt eine Korrekturebene Dynamik hinzu: Dynamik hebt gedämpfte Farben stärker an als gesättigte.",
+      "params": {
+        "vibrance": "Dynamik",
+        "saturation": "Sättigung"
+      }
+    },
+    "addColorBalance": {
+      "label": "Farbbalance",
+      "description": "Fügt eine Korrekturebene Farbbalance hinzu: Verschiebungen von Cyan–Rot, Magenta–Grün und Gelb–Blau in Tiefen, Mitteltönen und Lichtern.",
+      "params": {
+        "shadows": "Tiefen",
+        "midtones": "Mitteltöne",
+        "highlights": "Lichter",
+        "preserveLuminosity": "Luminanz erhalten"
+      }
+    },
+    "addBlackWhite": {
+      "label": "Schwarz-Weiß",
+      "description": "Fügt eine Korrekturebene Schwarz-Weiß hinzu: wie stark jeder Farbton zum Grau beiträgt.",
+      "params": {
+        "red": "Rottöne",
+        "yellow": "Gelbtöne",
+        "green": "Grüntöne",
+        "cyan": "Cyantöne",
+        "blue": "Blautöne",
+        "magenta": "Magentatöne"
+      }
+    },
+    "addInvert": {
+      "label": "Invertieren",
+      "description": "Fügt eine Korrekturebene Invertieren hinzu: jeder Kanal wird invertiert."
+    },
+    "addThreshold": {
+      "label": "Schwellenwert",
+      "description": "Fügt eine Korrekturebene Schwellenwert hinzu: Schwarz unter der Stufe, Weiß darüber.",
+      "params": {
+        "level": "Stufe"
+      }
+    },
+    "addPosterize": {
+      "label": "Posterisieren",
+      "description": "Fügt eine Korrekturebene Posterisieren hinzu: jeder Kanal in wenigen Stufen.",
+      "params": {
+        "levels": "Stufen"
+      }
+    },
+    "addGaussianBlur": {
+      "label": "Gauß-Weichzeichner",
+      "description": "Fügt einer Pixelebene einen Gauß-Weichzeichner hinzu; die Pixel der Ebene bleiben unverändert.",
+      "params": {
+        "layer": "Ebene",
+        "radius": "Radius"
+      }
+    },
+    "addUnsharpMask": {
+      "label": "Unscharf maskieren",
+      "description": "Fügt einer Pixelebene einen Filter Unscharf maskieren hinzu: die Differenz zu einer Weichzeichnung wird wieder addiert.",
+      "params": {
+        "layer": "Ebene",
+        "radius": "Radius",
+        "amount": "Stärke",
+        "threshold": "Schwellenwert"
+      }
+    },
+    "addSharpen": {
+      "label": "Schärfen",
+      "description": "Fügt einer Pixelebene einen Schärfefilter hinzu.",
+      "params": {
+        "layer": "Ebene",
+        "amount": "Stärke"
+      }
+    },
+    "addNoise": {
+      "label": "Rauschen hinzufügen",
+      "description": "Fügt einer Pixelebene einen Rauschfilter hinzu: Körnung, die bei gleichem Startwert und gleicher Position gleich bleibt.",
+      "params": {
+        "layer": "Ebene",
+        "amount": "Stärke",
+        "monochrome": "Monochrom",
+        "seed": "Startwert"
+      }
+    },
+    "export": {
+      "label": "Exportieren…",
+      "description": "Reduziert das Foto auf eine Ebene und speichert es als PNG-, JPEG- oder WebP-Datei; das Dokument bleibt unverändert.",
+      "params": {
+        "format": "Format",
+        "quality": "Qualität"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "webp": "WebP"
+        }
+      }
+    }
+  },
+  "values": {
+    "Anchor": {
+      "topLeft": "Oben links",
+      "top": "Oben",
+      "topRight": "Oben rechts",
+      "left": "Links",
+      "center": "Mitte",
+      "right": "Rechts",
+      "bottomLeft": "Unten links",
+      "bottom": "Unten",
+      "bottomRight": "Unten rechts"
+    }
+  }
+}

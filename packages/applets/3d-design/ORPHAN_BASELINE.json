@@ -1,0 +1,304 @@
+{
+  "generatedAt": "2026-11-18T18:03:10.843Z",
+  "subject": "packages/applets/3d-design/src/**",
+  "why": "REMEDIATION.md §0: a well-tested pure function that nothing calls, recorded as 'enforced'. These are the value exports that already have no production consumer. The list is a debt ledger and is meant to shrink — see scripts/checks/check-orphan-exports.mjs.",
+  "consumers": [
+    {
+      "pkg": "deployments/platform/cloudflare/api-worker"
+    },
+    {
+      "pkg": "deployments/platform/cloudflare/web-app-worker"
+    },
+    {
+      "pkg": "packages/appkit/apps-registry"
+    },
+    {
+      "pkg": "packages/appkit/studio"
+    },
+    {
+      "pkg": "packages/applets/eda"
+    },
+    {
+      "pkg": "packages/applets/geoeconomics"
+    },
+    {
+      "pkg": "packages/applets/node-graph"
+    }
+  ],
+  "entries": [
+    {
+      "file": "packages/applets/3d-design/src/chem/bonds.ts",
+      "symbol": "inferBondsByDistance",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "Infer a bond table from coordinates. The chem stage graph does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/chem-stage-graph.ts",
+      "symbol": "chemStageCtx",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "The evaluation context a chemistry stage graph needs. The stage compiler does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/chem-stage-graph.ts",
+      "symbol": "moleculeFeatures",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/chem-stage-graph.ts",
+      "symbol": "particleGraphOf",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/chem-stage-graph.ts",
+      "symbol": "SMILES_NOTATION",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/coverage.ts",
+      "symbol": "chemCapabilities",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/coverage.ts",
+      "symbol": "chemClaim",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "The label a stage carries, so a claim travels into the compiled plan. Not passed yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/electron-density.ts",
+      "symbol": "promoleculeDensity",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Promolecule electron density at a point. The density renderer is not built. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/forcefield.ts",
+      "symbol": "elementLJ",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "A Lennard-Jones pair parameter for an element. The force field uses the typed provider instead. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/forcefield.ts",
+      "symbol": "rcovOf",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "The covalent radius of an element. Nothing reads it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/notations.ts",
+      "symbol": "notationForExtension",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "The notation a file extension is written in. The open path does not consult it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/notations.ts",
+      "symbol": "readStructureText",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Read a named notation into a molecule with its provenance. The studio’s open path does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/notations.ts",
+      "symbol": "sourceFormatFor",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/notations.ts",
+      "symbol": "STRUCTURE_NOTATION_KEYS",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/smiles.ts",
+      "symbol": "smilesToMoleculeFeature",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "A deterministic local 3D preview while provider coordinates load. Nothing calls it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/smiles.ts",
+      "symbol": "symbolForZ",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "The element symbol for an atomic number. Nothing calls it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/topology.ts",
+      "symbol": "bondClassification",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/topology.ts",
+      "symbol": "moleculeTopology",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "A molecule feature’s whole structure from its bond table. Nothing calls it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/chem/topology.ts",
+      "symbol": "partsAt",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "The parts a rung contributes. The rung generator does not call it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/demoProject.ts",
+      "symbol": "DEMO_EXPECTED",
+      "kind": "const",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/editor-operations.ts",
+      "symbol": "threeDEditorOperation",
+      "kind": "const",
+      "code": "TEST_ONLY",
+      "note": "The 3D editor’s operation descriptor. The operations registry does not name it yet. No production caller (recorded 2026-10-26, the first completed run of check-orphan-exports)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/io/gdsii.ts",
+      "symbol": "writeReal8",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/io/splatCompressed.ts",
+      "symbol": "parseSpz",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/io/usdBinary.ts",
+      "symbol": "importUsdBinaryFile",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Found 2026-10-27 when this check stopped reading packages/appkit/workbench/dist-apps (task grp-1a2b7a9eef92): the shell's built bundle named it, no source does. No production caller today; delete or wire it in the next batch."
+    },
+    {
+      "file": "packages/applets/3d-design/src/millRace.ts",
+      "symbol": "millRaceGeoms",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/kernel/occ/payload.ts",
+      "symbol": "payloadOcc",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/model/finding-marks.ts",
+      "symbol": "paintedFaces",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Waits for its caller in the viewer's studio and capture (docs/next/realtime-renders.md)."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/model/io/stl.ts",
+      "symbol": "meshToStlSolid",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/model/meshAsset.ts",
+      "symbol": "colladaImageUris",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/model/meshAsset.ts",
+      "symbol": "fbxImageUris",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/model/meshAsset.ts",
+      "symbol": "threeMfUnitScaleMm",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/model/sketch/projections.ts",
+      "symbol": "sketchProjectionDependencies",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/model/topology.ts",
+      "symbol": "bodyOfFaceRef",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/model/topology.ts",
+      "symbol": "pointOnFaceRef",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/ui/decodeGlb.ts",
+      "symbol": "decodeGlb",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/ui/launchSim.ts",
+      "symbol": "compileWorldManifest",
+      "kind": "function",
+      "code": "UNREFERENCED",
+      "note": "SEEDED 2026-09-03, when this package first became a subject of check-orphan-exports — the check was structurally blind to it until then, so this export has never been examined by it. NOT individually triaged (501 across five packages). This is a backlog with a number and it is meant to shrink: wire it to a production path, delete it, or replace this note with one naming who will call it. A NEW deferral may not use this sentence."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/ui/localImportFiles.ts",
+      "symbol": "localFilesFromDrop",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Found 2026-10-28 when this check stopped reading packages/appkit/workbench/dist-apps: the built bundle was its only reference. Wire it to a production path, delete it, or replace this note with one naming who will call it."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/model/mesh-boolean-thread.ts",
+      "symbol": "booleansIdle",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "Resolves when the mesh booleans' chains in flight have landed: the store's tests wait on it to read what an off-thread preview drew. The page never waits on it (a draw lands when it lands). Recorded 2026-11-23."
+    },
+    {
+      "file": "packages/applets/3d-design/src/ui/model/walk-file.ts",
+      "symbol": "walkFileMovedCode",
+      "kind": "function",
+      "code": "TEST_ONLY",
+      "note": "The walk file with its walker moved, the smallest change (docs/fpv-walker.md § decisions 4). Walk mode in the 3D editor writes it when a person enters the mode again; that mode is not built yet (docs/next/fpv-walker.md). Recorded 2026-11-25."
+    }
+  ],
+  "seededOrphans": 21
+}

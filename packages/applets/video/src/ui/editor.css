@@ -1,0 +1,2254 @@
+/* ============================================================================
+ * The video editor surface — faithful port of vid-x's flat/brutalist NLE chrome,
+ * recolored to the CommandAGI design system.
+ *
+ * This is vid-x's ACTUAL styles.css (its spacing, density, sizes, timeline
+ * design, panel chrome, and the brutalist/flat pass) ported verbatim in
+ * structure — every selector scoped under `.vedit-root`, every editor CSS
+ * variable redefined in terms of our design tokens (packages/appkit/ui tokens.css).
+ *
+ * The ONE allowed deviation from vid-x: color. vid-x's indigo `--accent` and
+ * hardcoded dark hex ramp are remapped onto our single configurable `--accent`
+ * + bg/panel/line/text tokens, so the editor is monochrome-on-our-palette and
+ * re-themes instantly. Clip-kind coding is neutral gray; only good/warn/bad
+ * stay semantic. Layout, density, control design and the flat 0-radius identity
+ * are kept exactly as vid-x. Functional black canvases (preview/scopes/spectro)
+ * keep their renderer backgrounds.
+ *
+ * Nothing leaks to the rest of the app: every rule requires `.vedit-root`.
+ * ========================================================================== */
+.vedit-root {
+  /* surfaces — map vid-x's 0..4 dark ramp onto our bg/panel scale */
+  --bg-0: var(--bg);
+  --bg-1: var(--panel);
+  --bg-2: var(--panel-2);
+  --bg-3: var(--panel-3);
+  --bg-4: var(--panel-3);
+  --text-0: var(--text-strong);
+  --text-1: var(--text-soft);
+  --text-2: var(--muted);
+  --text-3: var(--muted);
+
+  /* accent — the single configurable var drives the whole editor */
+  /* --line, --line-strong, --accent, --accent-2 and --warn are the shell's own (appkit.css maps them onto the
+     jterm tokens at .cagi-app); redefining them as var(themselves) is a cycle, which is an invalid value. */
+
+  /* status — the only colorful tokens */
+  --danger: var(--bad);
+  --ok: var(--good);
+
+  /* clip-kind coding — neutral grays (subtle differentiation only) */
+  --video: var(--accent-2);
+  --image: var(--accent-3);
+  --audio: var(--muted);
+  --text-clip: var(--accent-4);
+
+  /* vid-x is flat/brutalist: 0px radius, dense 46px toolbar, 13px base */
+  --radius: 0px;
+  --h-toolbar: 46px;
+  --font: inherit;
+  --mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", Menlo, monospace;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  font-family: var(--font);
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+.vedit-root * {
+  box-sizing: border-box;
+}
+.vedit-root ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.vedit-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.vedit-root ::-webkit-scrollbar-thumb {
+  background: var(--bg-4);
+  border-radius: 6px;
+  border: 2px solid var(--bg-1);
+}
+.vedit-root ::-webkit-scrollbar-thumb:hover {
+  background: var(--line-strong);
+}
+
+.vedit-root button {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-1);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 5px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+.vedit-root button:hover {
+  background: var(--bg-3);
+  color: var(--text-0);
+}
+.vedit-root button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.vedit-root button.primary {
+  background: var(--btn-primary-bg, var(--accent));
+  border-color: var(--btn-primary-bg, var(--accent));
+  color: var(--btn-primary-fg, var(--accent-on));
+}
+.vedit-root button.primary:hover {
+  filter: brightness(1.06);
+}
+.vedit-root button.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.vedit-root button.ghost:hover {
+  background: var(--bg-3);
+}
+.vedit-root button.icon {
+  padding: 6px;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+}
+.vedit-root button.active {
+  background: var(--accent-soft, var(--bg-3));
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.vedit-root input,
+.vedit-root select,
+.vedit-root textarea {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-0);
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  width: 100%;
+}
+.vedit-root input:focus,
+.vedit-root select:focus,
+.vedit-root textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.vedit-root input[type="range"] {
+  padding: 0;
+  background: transparent;
+  border: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.vedit-root input[type="color"] {
+  padding: 2px;
+  height: 30px;
+  cursor: pointer;
+}
+.vedit-root label {
+  color: var(--text-1);
+  font-size: 11px;
+}
+
+/* ---- App layout ---- */
+.vedit-root .app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.vedit-root .toolbar {
+  height: var(--h-toolbar);
+  min-height: var(--h-toolbar);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
+}
+.vedit-root .toolbar .sep {
+  width: 1px;
+  height: 24px;
+  background: var(--line);
+}
+.vedit-root .toolbar .spacer {
+  flex: 1;
+}
+.vedit-root .center-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-0);
+}
+
+/* ---- Preview ---- */
+.vedit-root .preview-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+.vedit-root .preview-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  background: #000;
+  outline: 1px solid var(--line-strong);
+}
+/* ---- Inspector ---- */
+.vedit-root .inspector {
+  padding-bottom: 24px;
+}
+.vedit-root .inspector .empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.vedit-root .section {
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0 12px;
+}
+.vedit-root .section h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-1);
+  font-weight: 700;
+  padding: 10px 14px 8px;
+}
+.vedit-root .field {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+}
+.vedit-root .field.col {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+.vedit-root .field .val {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-2);
+  text-align: end;
+  min-width: 36px;
+}
+
+/* ---- Timeline ---- */
+/* Time runs left to right in every language: the tracks, the scrub bar, the transport, the piano roll and the
+   curves stay ltr when the page is rtl (their clips are placed by an inline `left` in time; media controls do not
+   mirror). The toolbars around them mirror. */
+.vedit-root :is(.timeline-body, .monitor-scrub, .monitor-row, .pr-body, .curve-tracks) {
+  direction: ltr;
+}
+.vedit-root .timeline {
+  height: 100%;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  /* the shell's world timeline is also `.timeline` (a centred padded row); this one is a column */
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  width: 100%;
+  background: var(--bg-1);
+  border-top: 1px solid var(--line);
+}
+.vedit-root .timeline-toolbar {
+  height: 34px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.vedit-root .timeline-toolbar button {
+  height: 24px;
+  min-width: 24px;
+  width: auto;
+  padding: 0 5px;
+  border-color: transparent;
+  color: var(--text-1);
+  font-size: 11px;
+}
+.vedit-root .timeline-toolbar button.icon {
+  width: 24px;
+  padding: 0;
+}
+.vedit-root .timeline-toolbar .mono,
+.vedit-root .tl-timecode,
+.vedit-root .monitor-tc {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.vedit-root .tl-timecode {
+  min-width: 104px;
+  margin-inline-end: 8px;
+  font-size: 15px;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.vedit-root .tl-actions,
+.vedit-root .tl-clip-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+.vedit-root .tl-clip-actions {
+  margin-inline-start: 8px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--line);
+}
+.vedit-root .tl-zoom {
+  width: 120px;
+  flex: none;
+}
+.vedit-root .tl-menu-host,
+.vedit-root .tl-add-track {
+  position: relative;
+}
+.vedit-root .tl-menu {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  inset-inline-start: 0;
+  min-width: 168px;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 3px 0;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-pop, 0 8px 24px #0008);
+}
+.vedit-root .tl-menu button {
+  justify-content: flex-start;
+  height: 26px;
+  width: 100%;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  font-size: 11.5px;
+}
+.vedit-root .tl-add-track {
+  border-top: 1px solid var(--line);
+  padding: 2px 4px;
+}
+.vedit-root .tl-add-track button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-color: transparent;
+}
+.vedit-root .tl-add-track .tl-menu {
+  top: auto;
+  bottom: 100%;
+}
+.vedit-root .timeline.tool-razor .clip,
+.vedit-root .timeline.tool-razor .clip .trim {
+  cursor: crosshair;
+}
+.vedit-root .timeline.tool-hand .scroll-area,
+.vedit-root .timeline.tool-hand .clip {
+  cursor: grab;
+}
+.vedit-root .timeline.tool-ripple .clip .trim {
+  cursor: col-resize;
+}
+.vedit-root .timeline-toolbar .spacer {
+  flex: 1;
+}
+.vedit-root .timeline-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+.vedit-root .track-headers {
+  width: 118px;
+  min-width: 118px;
+  background: var(--bg-2);
+  border-inline-end: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.vedit-root .ruler-corner {
+  height: 28px;
+  min-height: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.vedit-root .track-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 5px 6px 0 4px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.vedit-root .track-head.selected {
+  background: var(--bg-3);
+}
+.vedit-root .track-head .label {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 11px;
+  flex: 1;
+  padding: 3px 0 0 4px;
+  color: var(--text-1);
+}
+.vedit-root .track-head .tbtn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  /* A track's lock and eye glyphs sit in the middle of their tile (the base button is a row that starts at the left). */
+  justify-content: center;
+  font-size: 10px;
+  font-family: var(--mono);
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--text-2);
+}
+.vedit-root .track-head .tbtn.letter {
+  border-color: var(--line);
+}
+.vedit-root .track-head .tbtn:hover {
+  color: var(--text-0);
+  background: var(--bg-3);
+}
+.vedit-root .track-head .tbtn.lock.on {
+  color: var(--text-0);
+}
+.vedit-root .track-head .tbtn.eye:not(.on) {
+  color: var(--text-3);
+}
+.vedit-root .track-head .tbtn.eye.on {
+  color: var(--text-1);
+}
+.vedit-root .track-head .tbtn.letter.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-on, #000);
+}
+/* Source patching: the cell of the targeted track is lit with the source's channel (V1, A1). */
+.vedit-root .track-head .tbtn.patch {
+  width: 22px;
+  border-color: var(--line);
+  font-size: 9.5px;
+}
+.vedit-root .track-head .tbtn.patch.on {
+  background: var(--accent-soft, var(--bg-3));
+  border-color: var(--accent);
+  color: var(--text-0);
+}
+.vedit-root .track-head.locked + .track-head,
+.vedit-root .track-head.locked .label {
+  color: var(--text-2);
+}
+
+.vedit-root .scroll-area {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: auto;
+  position: relative;
+}
+.vedit-root .timeline-content {
+  position: relative;
+}
+
+@media (max-width: 640px) {
+  .vedit-root .timeline-toolbar {
+    gap: 4px;
+    padding-inline: 6px;
+    overflow-x: auto;
+  }
+  .vedit-root .track-headers {
+    width: 104px;
+    min-width: 104px;
+  }
+}
+.vedit-root .ruler {
+  height: 28px;
+  min-height: 28px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.vedit-root .ruler canvas {
+  display: block;
+}
+.vedit-root .tracks-lane {
+  position: relative;
+}
+.vedit-root .track-row {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+}
+/* vid-x tints the video/audio/midi lanes; recolored to subtle neutral panels */
+.vedit-root .track-row.video {
+  background: var(--bg-1);
+}
+.vedit-root .track-row.audio {
+  background: var(--bg-2);
+}
+.vedit-root .track-row.midi {
+  background: var(--bg-2);
+}
+.vedit-root .track-row.drop-target {
+  background: var(--accent-soft, var(--bg-3));
+}
+
+.vedit-root .clip {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: default;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+.vedit-root .clip.selected {
+  outline: 1.5px solid var(--text-0);
+  outline-offset: -1px;
+  z-index: 3;
+}
+.vedit-root .clip.dragging {
+  opacity: 0.85;
+  cursor: grabbing;
+  z-index: 10;
+}
+.vedit-root .clip .clip-label {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 2;
+}
+.vedit-root .clip .clip-body {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+.vedit-root .clip .waveform {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vedit-root .clip .picture-body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.vedit-root .clip .thumbstrip {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.55;
+}
+.vedit-root .clip .trim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+  z-index: 4;
+}
+.vedit-root .clip .trim.left {
+  inset-inline-start: 0;
+}
+.vedit-root .clip .trim.right {
+  inset-inline-end: 0;
+}
+.vedit-root .clip .trim:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+.vedit-root .clip .fx-count {
+  font-size: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 3px;
+  padding: 0 3px;
+  margin-inline-start: 4px;
+}
+.vedit-root .clip.fx-hover {
+  box-shadow: 0 0 0 2px var(--ok);
+}
+
+.vedit-root .playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--accent);
+  z-index: 8;
+  pointer-events: none;
+}
+.vedit-root .playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: -6px;
+  border-inline-start: 6px solid transparent;
+  border-inline-end: 6px solid transparent;
+  border-top: 8px solid var(--accent);
+}
+
+.vedit-root .shape-glyph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  opacity: 0.85;
+}
+.vedit-root .midi-blips {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+}
+.vedit-root .midi-blip {
+  position: absolute;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 1px;
+}
+
+/* filmstrip + transition widget */
+.vedit-root .filmstrip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.vedit-root .film-frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  border-inline-end: 1px solid rgba(0, 0, 0, 0.3);
+  opacity: 0.7;
+}
+.vedit-root .transition-widget {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--accent) 26%, transparent),
+    color-mix(in srgb, var(--accent) 26%, transparent) 5px,
+    color-mix(in srgb, var(--accent) 12%, transparent) 5px,
+    color-mix(in srgb, var(--accent) 12%, transparent) 10px
+  );
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.vedit-root .transition-widget:hover {
+  filter: brightness(1.15);
+}
+.vedit-root .transition-widget.sel {
+  box-shadow:
+    0 0 0 1.5px var(--accent),
+    0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.vedit-root .transition-widget .tw-label {
+  font-size: 8.5px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-on, #fff);
+  white-space: nowrap;
+  padding: 0 3px;
+  font-weight: 600;
+}
+.vedit-root .transition-widget .tw-x {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---- Export progress (the Export op panel) ---- */
+.vedit-root .progress-track {
+  height: 8px;
+  background: var(--bg-0);
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 4px 0 2px;
+}
+.vedit-root .progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.15s;
+}
+
+.vedit-root .badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-3);
+  color: var(--text-1);
+}
+.vedit-root .hint {
+  font-size: 11px;
+  color: var(--text-2);
+}
+.vedit-root .toast {
+  background: var(--bg-3);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  animation: vedit-rise 0.2s ease;
+}
+.vedit-root .toast.error {
+  border-color: var(--danger);
+}
+.vedit-root .toast.ok {
+  border-color: var(--ok);
+}
+@keyframes vedit-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.vedit-root .tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 8px 11px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.vedit-root .tab:hover {
+  color: var(--text-0);
+  background: var(--bg-2);
+}
+.vedit-root .tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  background: var(--bg-2);
+}
+
+.vedit-root .library {
+  padding: 8px 10px 20px;
+  overflow-y: auto;
+}
+.vedit-root .lib-item {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  cursor: grab;
+  text-align: center;
+  padding-bottom: 5px;
+  transition: 0.12s;
+}
+.vedit-root .lib-item:hover {
+  border-color: var(--accent);
+}
+.vedit-root .lib-item span {
+  font-size: 10px;
+  color: var(--text-1);
+  display: block;
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vedit-root .dot-tag {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* main viewer editor overlay */
+.vedit-root .editor-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-0);
+  display: flex;
+  flex-direction: column;
+  z-index: 30;
+}
+.vedit-root .editor-header {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
+}
+.vedit-root .editor-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+.vedit-root .editor-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.vedit-root .editor-empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--text-2);
+}
+
+/* clip editor */
+.vedit-root .clip-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.vedit-root .clip-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  min-height: 0;
+}
+.vedit-root .clip-canvas-wrap {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+}
+.vedit-root .clip-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  background: #000;
+}
+.vedit-root .clip-canvas.placing {
+  cursor: crosshair;
+}
+.vedit-root .tracker-marker {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+.vedit-root .tracker-marker::before,
+.vedit-root .tracker-marker::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.vedit-root .tracker-marker::before {
+  left: 50%;
+  top: -5px;
+  width: 1px;
+  height: 28px;
+  margin-left: -0.5px;
+}
+.vedit-root .tracker-marker::after {
+  top: 50%;
+  inset-inline-start: -5px;
+  height: 1px;
+  width: 28px;
+  margin-top: -0.5px;
+}
+.vedit-root .tracker-marker.sel {
+  box-shadow: 0 0 0 2px #fff;
+}
+.vedit-root .tracker-label {
+  position: absolute;
+  top: -18px;
+  inset-inline-start: 12px;
+  font-size: 9px;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.vedit-root .clip-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.vedit-root .clip-scrubber input {
+  flex: 1;
+}
+.vedit-root .clip-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+/* audio editor */
+.vedit-root .audio-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.vedit-root .audio-wave-wrap {
+  flex: 1;
+  padding: 16px;
+  min-height: 0;
+}
+.vedit-root .audio-wave {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: text;
+}
+.vedit-root .audio-transport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+}
+
+/* piano roll */
+.vedit-root .piano-roll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.vedit-root .pr-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.vedit-root .pr-toolbar select {
+  width: auto;
+}
+.vedit-root .pr-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+.vedit-root .pr-keys-clip {
+  width: 56px;
+  min-width: 56px;
+  overflow: hidden;
+  border-inline-end: 1px solid var(--line);
+}
+.vedit-root .pr-keys {
+  width: 56px;
+  min-width: 56px;
+  background: var(--bg-2);
+  /* translated vertically (via JS) to mirror the note grid's scroll so keys + rows stay aligned */
+  will-change: transform;
+}
+.vedit-root .pr-key {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline-end: 4px;
+  font-size: 8px;
+  color: var(--text-2);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+.vedit-root .pr-key.white {
+  background: #e8e8ee;
+  color: #555;
+}
+.vedit-root .pr-key.black {
+  background: #2a2a33;
+  color: #aaa;
+}
+.vedit-root .pr-key:hover {
+  background: var(--accent);
+  color: var(--accent-on, #fff);
+}
+.vedit-root .pr-grid-scroll {
+  flex: 1;
+  overflow: auto;
+}
+.vedit-root .pr-grid {
+  position: relative;
+  background: var(--bg-1);
+}
+.vedit-root .pr-row {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.08);
+}
+.vedit-root .pr-row.black {
+  background: rgba(0, 0, 0, 0.18);
+}
+.vedit-root .pr-beat {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(127, 127, 127, 0.16);
+}
+.vedit-root .pr-note {
+  position: absolute;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.vedit-root .pr-note.sel {
+  border-color: var(--text-0);
+  box-shadow: 0 0 0 1px var(--text-0);
+}
+.vedit-root .pr-note.ghost {
+  opacity: 0.6;
+}
+.vedit-root .pr-note-resize {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: ew-resize;
+}
+.vedit-root .pr-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--danger);
+  pointer-events: none;
+}
+
+/* MIDI editor — piano / sheet / tab toggle */
+.vedit-root .midi-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.vedit-root .midi-view-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.vedit-root .midi-view-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: 0.12s;
+}
+.vedit-root .midi-view-btn:hover {
+  color: var(--text-1);
+}
+.vedit-root .midi-view-btn.active {
+  color: var(--accent-on, #fff);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.vedit-root .midi-view-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* notation */
+.vedit-root .notation-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.vedit-root .notation-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 14px;
+  min-height: 0;
+}
+.vedit-root .notation-scroll canvas {
+  border-radius: 8px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+}
+.vedit-root .kf-dots {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  bottom: 1px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 3;
+}
+.vedit-root .kf-dot {
+  position: absolute;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: -3px;
+  background: var(--warn);
+  transform: rotate(45deg);
+  border: 1px solid rgba(0, 0, 0, 0.55);
+}
+
+/* ===== motion-path overlay ===== */
+.vedit-root .mp-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+.vedit-root .mp-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.vedit-root .mp-bg {
+  fill: transparent;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+.vedit-root .mp-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 3;
+  opacity: 0.9;
+}
+.vedit-root .mp-handle {
+  fill: var(--warn);
+  stroke: #000;
+  stroke-width: 1;
+  cursor: grab;
+  pointer-events: auto;
+}
+.vedit-root .mp-handle:hover {
+  fill: #fff;
+}
+.vedit-root .mp-handle.now {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.vedit-root .mp-head {
+  fill: #fff;
+  stroke: var(--danger);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.vedit-root .mp-hint {
+  position: absolute;
+  inset-inline-start: 10px;
+  bottom: 10px;
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 3px 7px;
+  pointer-events: none;
+}
+
+/* ===== transform gizmo ===== */
+.vedit-root .tf-gizmo {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+}
+.vedit-root .tf-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.vedit-root .tf-body {
+  fill: transparent;
+  pointer-events: auto;
+  cursor: move;
+}
+.vedit-root .tf-outline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.vedit-root .tf-handle {
+  fill: #fff;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  pointer-events: auto;
+  cursor: nwse-resize;
+}
+.vedit-root .tf-handle:hover {
+  fill: var(--accent);
+}
+.vedit-root .tf-rot-stem {
+  stroke: var(--accent);
+  stroke-width: 1;
+  pointer-events: none;
+}
+.vedit-root .tf-rot {
+  fill: var(--warn);
+  stroke: #000;
+  stroke-width: 1;
+  pointer-events: auto;
+  cursor: grab;
+}
+.vedit-root .tf-rot:hover {
+  fill: #fff;
+}
+
+/* audio fade triangles */
+.vedit-root .fade-tri polygon {
+  fill: rgba(0, 0, 0, 0.45);
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1;
+}
+
+/* ===== timeline markers ===== */
+.vedit-root .marker-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+}
+.vedit-root .marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.vedit-root .marker-line {
+  position: absolute;
+  top: 28px;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  opacity: 0.55;
+}
+.vedit-root .marker-flag {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  height: 13px;
+  max-width: 120px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 3px;
+  pointer-events: auto;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+}
+.vedit-root .timeline.is-annotating .scroll-area {
+  cursor: crosshair;
+  box-shadow: inset 0 0 0 1px rgba(255, 59, 48, 0.55);
+}
+.vedit-root .timeline.is-annotating .clip {
+  cursor: crosshair;
+}
+.vedit-root .marker-annotation.selected .marker-line {
+  width: 2px;
+  opacity: 0.95;
+}
+.vedit-root .marker-ann-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 59, 48, 0.14);
+  border-top: 3px solid #ff3b30;
+  border-inline-start: 1px solid rgba(255, 59, 48, 0.7);
+  border-inline-end: 1px solid rgba(255, 59, 48, 0.7);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.vedit-root .marker-ann-range:hover,
+.vedit-root .marker-ann-range.selected {
+  background: rgba(255, 59, 48, 0.24);
+  border-top-color: #ff5b52;
+}
+.vedit-root .ann-drag-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 59, 48, 0.22);
+  border-top: 3px solid #ff3b30;
+  border-inline: 1px dashed #ff3b30;
+  pointer-events: none;
+  z-index: 9;
+}
+.vedit-root .marker-flag span {
+  font-size: 8px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-on, #fff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+.vedit-root .marker-flag:hover {
+  filter: brightness(1.15);
+}
+
+/* Crash-recovery bar — flat notice strip offering to restore a local snapshot. */
+/* ===== artboard crop handle: the page, small, with the part shown boxed ===== */
+.vedit-root .artboard-crop {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 10px;
+  z-index: 22;
+  width: min(34%, 220px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+}
+.vedit-root .artboard-crop-hint {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.vedit-root .artboard-crop-page {
+  position: relative;
+  width: 100%;
+  background: color-mix(in srgb, #fff 14%, transparent);
+  outline: 1px solid color-mix(in srgb, #fff 40%, transparent);
+  touch-action: none;
+}
+.vedit-root .artboard-crop-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1.5px dashed var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  cursor: move;
+}
+.vedit-root .artboard-crop-grip {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  background: #fff;
+  border: 1.5px solid var(--accent);
+  cursor: pointer;
+}
+.vedit-root .artboard-crop-grip.n,
+.vedit-root .artboard-crop-grip.s { cursor: ns-resize; }
+.vedit-root .artboard-crop-grip.e,
+.vedit-root .artboard-crop-grip.w { cursor: ew-resize; }
+.vedit-root .artboard-crop-grip.nw,
+.vedit-root .artboard-crop-grip.se { cursor: nwse-resize; }
+.vedit-root .artboard-crop-grip.ne,
+.vedit-root .artboard-crop-grip.sw { cursor: nesw-resize; }
+.vedit-root .artboard-crop-reset {
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: #fff;
+  border-radius: 3px;
+}
+.vedit-root .artboard-crop-reset:hover:not(:disabled) { background: var(--accent); }
+.vedit-root .artboard-crop-reset:disabled { opacity: 0.35; }
+
+/* ===== mask on-canvas editor ===== */
+.vedit-root .mask-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 21;
+}
+.vedit-root .mask-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.vedit-root .mask-shape {
+  fill: color-mix(in srgb, var(--accent) 8%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 3;
+  pointer-events: none;
+}
+.vedit-root .mask-handle {
+  fill: #fff;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.vedit-root .mask-handle:hover {
+  fill: var(--accent);
+}
+.vedit-root .mask-handle.move {
+  fill: var(--warn);
+  cursor: move;
+}
+.vedit-root .mask-handle.corner {
+  cursor: nwse-resize;
+}
+.vedit-root .mask-hint {
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 10px;
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 3px 7px;
+  pointer-events: none;
+}
+
+/* ===== curve editor ===== */
+.vedit-root .curve-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.vedit-root .curve-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.vedit-root .curve-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.vedit-root .curve-tracks {
+  width: 168px;
+  min-width: 168px;
+  border-inline-end: 1px solid var(--line);
+  background: var(--bg-2);
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.vedit-root .curve-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  color: var(--text-1);
+  font-size: 11px;
+  text-align: start;
+  cursor: pointer;
+}
+.vedit-root .curve-track .ct-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vedit-root .curve-track .dot-tag {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.vedit-root .curve-track.active {
+  border-color: var(--accent);
+  color: var(--text-0);
+}
+.vedit-root .curve-graph-scroll {
+  flex: 1;
+  overflow: auto;
+  background: var(--bg-0);
+  min-height: 0;
+}
+.vedit-root .curve-svg {
+  display: block;
+  background: var(--bg-0);
+}
+.vedit-root .curve-bg {
+  fill: transparent;
+  cursor: crosshair;
+}
+.vedit-root .curve-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.vedit-root .curve-line {
+  fill: none;
+  stroke-width: 2;
+}
+.vedit-root .curve-line.faint {
+  opacity: 0.25;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.vedit-root .curve-playhead {
+  stroke: var(--danger);
+  stroke-width: 1;
+  pointer-events: none;
+}
+.vedit-root .curve-point {
+  fill: #fff;
+  stroke: var(--bg-0);
+  stroke-width: 1.5;
+  cursor: grab;
+}
+.vedit-root .curve-point:hover {
+  fill: var(--accent);
+}
+.vedit-root .curve-point.sel {
+  fill: var(--warn);
+  stroke: #fff;
+}
+.vedit-root .curve-label {
+  fill: var(--text-2);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+/* ===== work area (in/out range) ===== */
+.vedit-root .work-area {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.vedit-root .wa-region {
+  position: absolute;
+  top: 28px;
+  bottom: 0;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-inline-start: 1px solid var(--accent);
+  border-inline-end: 1px solid var(--accent);
+}
+.vedit-root .wa-handle {
+  position: absolute;
+  top: 0;
+  height: 28px;
+  width: 9px;
+  pointer-events: auto;
+  cursor: ew-resize;
+  background: var(--accent);
+}
+.vedit-root .wa-handle.in {
+  transform: translateX(-9px);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 70%);
+}
+.vedit-root .wa-handle.out {
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+}
+.vedit-root .wa-handle:hover {
+  filter: brightness(1.2);
+}
+
+/* ===== animated transition previews ===== */
+.vedit-root .tr-preview {
+  position: relative;
+  width: 100%;
+  height: 88px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #000;
+}
+.vedit-root .lib-item .tr-preview {
+  height: 50px;
+}
+/* the two layers stay distinct via accent vs neutral hatch (recolored) */
+.vedit-root .tr-a {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--accent) 70%, #000),
+    color-mix(in srgb, var(--accent) 70%, #000) 7px,
+    var(--accent) 7px,
+    var(--accent) 14px
+  );
+}
+.vedit-root .tr-b {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, #6e6e6e, #6e6e6e 7px, #9a9a9a 7px, #9a9a9a 14px);
+  opacity: 0;
+  animation: vedit-trFade 1.8s infinite ease-in-out;
+  animation-play-state: paused;
+}
+.vedit-root .tr-preview-label {
+  position: absolute;
+  bottom: 2px;
+  inset-inline-end: 4px;
+  font-family: var(--mono);
+  font-size: 8px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+.vedit-root .tr-preview.playing .tr-b,
+.vedit-root .lib-item:hover .tr-preview .tr-b {
+  animation-play-state: running;
+}
+@keyframes vedit-trFade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes vedit-trWipeL {
+  0%,
+  100% {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+  50% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes vedit-trWipeR {
+  0%,
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 100%);
+  }
+  50% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes vedit-trWipeU {
+  0%,
+  100% {
+    opacity: 1;
+    clip-path: inset(100% 0 0 0);
+  }
+  50% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes vedit-trWipeD {
+  0%,
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0);
+  }
+  50% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes vedit-trIris {
+  0%,
+  100% {
+    opacity: 1;
+    clip-path: circle(0% at 50% 50%);
+  }
+  50% {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+@keyframes vedit-trDiamond {
+  0%,
+  100% {
+    opacity: 1;
+    clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);
+  }
+  50% {
+    clip-path: polygon(50% -10%, 110% 50%, 50% 110%, -10% 50%);
+  }
+}
+@keyframes vedit-trPushL {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+  50% {
+    transform: translateX(0);
+  }
+}
+@keyframes vedit-trPushR {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0);
+  }
+}
+@keyframes vedit-trZoom {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes vedit-trPix {
+  0%,
+  100% {
+    opacity: 0;
+    filter: contrast(3);
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+    filter: contrast(1);
+  }
+  75% {
+    opacity: 1;
+  }
+}
+
+/* ===== video scopes ===== */
+.vedit-root .scopes {
+  padding: 8px 0 16px;
+}
+
+/* ===========================================================================
+ * FocusFrame re-slot — when the vid-x chrome is hosted inside FocusFrame's
+ * left/canvas/right/bottom slots (instead of one fullscreen `.vedit-root`), each
+ * slot wraps its verbatim panel in a `.vedit-root.vedit-embed` host. The base
+ * `.vedit-root` rule positions itself `absolute; inset:0` to own the whole screen
+ * — `.vedit-embed` neutralizes that so it simply fills the (already sized + bordered)
+ * FocusFrame slot. The vid-x panels keep their exact internals/density; only their
+ * own outer fixed widths + borders are dropped (the slot supplies those).
+ * ======================================================================== */
+.vedit-root.vedit-embed {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Slots whose single child panel should fill the host completely. */
+.vedit-root.vedit-slot-fill {
+  position: relative;
+}
+.vedit-root.vedit-slot-fill > .center-col {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  flex: 1 1 auto;
+  border-inline-start: 0;
+  border-inline-end: 0;
+}
+
+/* Centered load-error placeholder inside the canvas slot. */
+.vedit-root .vedit-canvas-error {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+}
+
+/* ===========================================================================
+ * STAINED GLASS — the same rule as every other editor: a panel hosted in one of
+ * the shell's frosted docks (`.cagi-glass`) must not repaint it opaque.
+ *
+ * vid-x's columns carry their own `--bg-1` fill, which is right for the
+ * standalone NLE (it owns the screen) and wrong in a dock. It is why the RHS
+ * "Project" and "Sequence" tabs read as solid white while the universal "Agent"
+ * tab beside them — a plain app component with no fill of its own — was correctly
+ * translucent. Same for the timeline in the bottom pane.
+ *
+ * `.vedit-embed` already marks "this instance is a FocusFrame slot, not the
+ * fullscreen editor", so the fills are dropped under it and nowhere else. Inner
+ * strata that genuinely need to separate (the tab strip, the timeline toolbar,
+ * the track-header column) keep a plane — the pane-safe `--glass-raise` from
+ * tokens.css rather than an opaque `--bg-2`.
+ * ======================================================================== */
+.vedit-root.vedit-embed .timeline {
+  background: transparent;
+}
+.vedit-root.vedit-embed .timeline-toolbar,
+.vedit-root.vedit-embed .track-headers {
+  background: var(--glass-raise);
+}
+
+/* The timeline dock: the pane's own foot, resized by its top hairline. */
+.vedit-dock {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg, #0b0b0c);
+  border-top: 1px solid var(--line-strong, var(--line));
+}
+.vedit-dock-grip {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  top: -3px;
+  height: 7px;
+  cursor: row-resize;
+  z-index: 5;
+  touch-action: none;
+}
+.vedit-dock-grip:hover,
+.vedit-dock-grip:focus-visible,
+.vedit-dock-grip:active {
+  background: var(--accent);
+  opacity: 0.55;
+  outline: none;
+}
+
+.vedit-root:focus,
+.vedit-dock:focus {
+  outline: none;
+}
+
+/* A video in code: the code banners (`CodeSourceBanners`) above the program monitor. */
+.vedit-root.vedit-slot-fill:has(> .vedit-code-notices) > :not(.vedit-code-notices) {
+  height: auto;
+  min-height: 0;
+}
+.vedit-root .vedit-code-notices {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- The program monitor's foot: timecode, fit, transport, duration; a scrub bar above ---- */
+.vedit-root .preview-wrap.typing {
+  cursor: text;
+}
+.vedit-root .preview-wrap.zoomed {
+  justify-content: center;
+  align-items: center;
+}
+.vedit-root .monitor-bar {
+  flex: none;
+  border-top: 1px solid var(--line);
+}
+.vedit-root .monitor-scrub {
+  position: relative;
+  height: 10px;
+  margin: 0 12px;
+  cursor: pointer;
+  touch-action: none;
+}
+.vedit-root .monitor-scrub::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  top: 6px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.vedit-root .monitor-range {
+  position: absolute;
+  top: 5px;
+  height: 3px;
+  background: var(--text-2);
+}
+.vedit-root .monitor-marker {
+  position: absolute;
+  top: 1px;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: -3px;
+  border-radius: 1px;
+}
+.vedit-root .monitor-head {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 10px;
+  margin-inline-start: -1px;
+  background: var(--accent);
+}
+.vedit-root .monitor-row {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+.vedit-root .monitor-row button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.vedit-root .monitor-row select {
+  padding: 0 18px 0 6px;
+  background: transparent;
+  border: 0;
+  width: 100%;
+}
+.vedit-root .monitor-tc {
+  font-size: 13px;
+  color: var(--accent);
+  min-width: 96px;
+}
+.vedit-root .monitor-duration {
+  color: var(--text-1);
+  text-align: end;
+}
+.vedit-root .monitor-rate {
+  margin-inline-start: 6px;
+  font-size: 10px;
+  color: var(--text-1);
+}
+
+/* ---- The timeline dock: tool column, timeline, meters ---- */
+.vedit-dock-row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.vedit-dock-row > .vedit-root {
+  flex: 1;
+  min-width: 0;
+}
+.vedit-dock-meters {
+  flex: none;
+  padding: 8px 6px 8px 8px;
+  border-inline-start: 1px solid var(--line);
+}
+
+/* ---- A panel in the shell's right dock ---- */
+.vedit-dock-panel {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+/* The shell underlines a pressed button; here a pressed tool or toggle shows its own state. */
+.vedit-root button[aria-pressed="true"],
+.vedit-dock-panel button[aria-pressed="true"],
+.vedit-dock button[aria-pressed="true"] {
+  box-shadow: none;
+}
+.vedit-root .tl-zoom {
+  accent-color: var(--text-2);
+}
+
+/* ---- The monitor area: Source and Program share it; their names show only while a source is open ---- */
+.vedit-root .monitor-pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.vedit-root .monitor-pane[hidden] {
+  display: none;
+}
+.vedit-root .monitor-tabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+}
+.vedit-root .monitor-tab {
+  border: 0;
+  background: transparent;
+  padding: 0 6px;
+  height: 100%;
+  color: var(--text-2);
+  border-bottom: 1px solid transparent;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vedit-root .monitor-tab.on {
+  color: var(--text-0);
+  border-bottom-color: var(--accent);
+}
+.vedit-root .monitor-tab-close {
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 10px;
+}
+.vedit-root .monitor-tab-close:hover {
+  color: var(--text-0);
+}
+.vedit-root .source-media {
+  object-fit: contain;
+}
+.vedit-root .source-wave {
+  width: 100%;
+  height: 50%;
+}
+/* An effect dragged by its grip: a line where it will land. */
+[data-effect-slot][data-drop-before="true"],
+[data-afx-slot][data-drop-before="true"] {
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+/* The strip panel (ui/StripGraphPanel.tsx): one strip's graph, floating beside the strip on a deep soft shadow. The
+   shell's tokens theme it light or dark. */
+.vedit-root .vedit-strip-panel {
+  position: fixed;
+  z-index: 60;
+  max-height: 70vh;
+  overflow: auto;
+  background: var(--bg-1);
+  color: var(--text-0);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 28px 64px -16px rgb(0 0 0 / 0.38), 0 10px 24px -10px rgb(0 0 0 / 0.24);
+  font-size: 12px;
+}
+.vedit-root .vedit-strip-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 6px 12px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
+}
+.vedit-root .vedit-strip-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.vedit-root .vedit-strip-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+}
+.vedit-root .vedit-strip-icon:hover,
+.vedit-root .vedit-strip-icon[aria-pressed="true"] {
+  color: var(--text-0);
+  background: var(--bg-2);
+}
+.vedit-root .vedit-strip-chain {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px 10px;
+}
+/* The chain: each node a card, joined to the next by a line down its left side. */
+.vedit-root .vedit-strip-node {
+  position: relative;
+  padding: 7px 9px;
+  margin-inline-start: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg-0);
+}
+.vedit-root .vedit-strip-node + .vedit-strip-node {
+  margin-top: 10px;
+}
+.vedit-root .vedit-strip-node + .vedit-strip-node::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -6px;
+  top: -11px;
+  width: 1px;
+  height: 22px;
+  background: var(--line-strong, var(--line));
+}
+.vedit-root .vedit-strip-node[data-enabled="false"] {
+  opacity: 0.55;
+}
+.vedit-root .vedit-strip-node-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+}
+.vedit-root .vedit-strip-op {
+  font-weight: 600;
+}
+.vedit-root .vedit-strip-subject {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.vedit-root .vedit-strip-badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.vedit-root .vedit-strip-engine {
+  margin-top: 3px;
+  color: var(--text-2);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.vedit-root .vedit-strip-engine code {
+  font-family: var(--mono);
+  color: var(--text-1);
+}
+.vedit-root .vedit-strip-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 10px;
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+.vedit-root .vedit-strip-facts dt {
+  color: var(--text-2);
+}
+.vedit-root .vedit-strip-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.vedit-root .vedit-strip-params {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  margin-top: 6px;
+}
+.vedit-root .vedit-strip-param {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-2);
+}
+.vedit-root .vedit-strip-param input {
+  width: 0;
+  flex: 1;
+  min-width: 52px;
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-1);
+  color: var(--text-0);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.vedit-root .vedit-strip-unit {
+  color: var(--text-3);
+}

@@ -1,0 +1,375 @@
+--- a/source/SMLib/inc/SmMapPtrToPtr.h
++++ b/source/SMLib/inc/SmMapPtrToPtr.h
+@@ -1,9 +1,23 @@
+ // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ // SPDX-License-Identifier: Apache-2.0
++//
++// CommandAGI fork of SMLib — provenance
++//   upstream:  NVIDIA-Omniverse/usd-brep 3fd5b95, source/SMLib/inc/SmMapPtrToPtr.h
++//   licence:   Apache-2.0 (NVIDIA's notice above kept; this file was modified, section 4(b))
++//   change:    SmMapPtrToPtr and SmMapPtrToPtrs iterate in insertion order (GetAllKeys,
++//              GetAllValues, GetAllKeyValuePairs, Get1stKeyFor, Dump), and the value sets of
++//              SmMapPtrToPtrs keep insertion order too. Lookups still go through the hash map.
++//              Every change is marked "CommandAGI fork".
++//   why:       the maps are keyed by pointers and iterated, so their order followed allocation
++//              addresses (26 call sites in SMLib/src; docs/research/cad-kernels.md). Insertion
++//              order depends only on what the kernel did, not on where memory was.
++//   agent run: 2026-10-15, geometry-kernel worktree agent-a8b4ec106ac021de8
++//   fixtures:  geometry conformance: determinism family (also run after an unrelated build, to move
++//              allocation); F09 open shell (issue #10)
+ 
+ /*******************************************************************//**
+ * FILE NAME --- SmMapPtrToPtr.h
+-* PURPOSE: Header file for SmMapPtrToPtr object.  
++* PURPOSE: Header file for SmMapPtrToPtr object.
+ **********************************************************************/
+ 
+ /* Array Object definitions */
+@@ -20,6 +34,39 @@
+ 
+ #include <unordered_map>
+ #include <unordered_set>
++#include <vector>    // CommandAGI fork
++#include <algorithm> // CommandAGI fork
++#include <cstdint>   // CommandAGI fork
++
++// CommandAGI fork: a set of pointers that iterates in insertion order. It offers what the
++// kernel uses of std::unordered_set (insert, erase, count, size, empty, begin, end).
++template<class PtrTYPE>
++class SmInsertionOrderedPtrSet
++{
++  std::vector<PtrTYPE>          m_vOrder;
++  std::unordered_set<PtrTYPE>   m_vMembers;
++
++public:
++  using const_iterator = typename std::vector<PtrTYPE>::const_iterator;
++
++  bool insert(PtrTYPE p)
++  {
++    if (!m_vMembers.insert(p).second) { return false; }
++    m_vOrder.push_back(p);
++    return true;
++  }
++  std::size_t erase(PtrTYPE p)
++  {
++    if (m_vMembers.erase(p) == 0) { return 0; }
++    m_vOrder.erase(std::find(m_vOrder.begin(), m_vOrder.end(), p));
++    return 1;
++  }
++  std::size_t count(PtrTYPE p) const { return m_vMembers.count(p); }
++  std::size_t size() const           { return m_vOrder.size(); }
++  bool empty() const                 { return m_vOrder.empty(); }
++  const_iterator begin() const       { return m_vOrder.begin(); }
++  const_iterator end() const         { return m_vOrder.end(); }
++};
+ 
+ /*******************************************************************/ /**
+  PURPOSE: A templated class for maps between pointers of KeyTYPE and ValTYPE.
+@@ -39,9 +86,23 @@
+   using CRKeyType   = const KeyType&;
+   using RValueType  = ValueType&;
+   using CRValueType = const ValueType&; // below uses SmAllocator to force memory allocation for maps through same allocators as the rest of the library.
+-  using MapType = std::unordered_map<KeyType, ValueType, std::hash<KeyType>, std::equal_to<KeyType>, SmAllocator<std::pair<const KeyType, ValueType>>> ;
++  // CommandAGI fork: each entry keeps the sequence number of its first insertion
++  struct Entry { ValueType m_pValue; std::uint64_t m_lSeq; };
++  using MapType = std::unordered_map<KeyType, Entry, std::hash<KeyType>, std::equal_to<KeyType>, SmAllocator<std::pair<const KeyType, Entry>>> ;
+ 
+   MapType* m_pMap; // not a value to avoid warning C4251
++  std::uint64_t m_lNextSeq = 0; // CommandAGI fork
++
++  // CommandAGI fork: the entries in insertion order, for every iteration
++  std::vector<const typename MapType::value_type*> Ordered() const
++  {
++    std::vector<const typename MapType::value_type*> sOrder;
++    sOrder.reserve(m_pMap->size());
++    for (const auto& rPair : *m_pMap) { sOrder.push_back(&rPair); }
++    std::sort(sOrder.begin(), sOrder.end(),
++              [](const typename MapType::value_type* a, const typename MapType::value_type* b) { return a->second.m_lSeq < b->second.m_lSeq; });
++    return sOrder;
++  }
+ 
+  public:
+   SmMapPtrToPtr(const SmContext* cpContext = nullptr);
+@@ -49,18 +110,35 @@
+   virtual ~SmMapPtrToPtr();
+   SmMapPtrToPtr& operator=(const SmMapPtrToPtr&);
+ 
+-  void Insert(CRKeyType rKey, CRValueType rValue) { (*m_pMap)[rKey] = rValue; }
+-  void Insert(const SmMapPtrToPtr& rOther)        { m_pMap->insert(rOther.m_pMap->begin(), rOther.m_pMap->end()); }
++  // CommandAGI fork: Insert, Insert(other) and operator[] number new keys in insertion order
++  void Insert(CRKeyType rKey, CRValueType rValue)
++  {
++    auto sResult = m_pMap->try_emplace(rKey, Entry{rValue, m_lNextSeq});
++    if (sResult.second) { ++m_lNextSeq; }
++    else                { sResult.first->second.m_pValue = rValue; }
++  }
++  void Insert(const SmMapPtrToPtr& rOther)
++  {
++    for (const auto* pPair : rOther.Ordered())
++    {
++      if (m_pMap->try_emplace(pPair->first, Entry{pPair->second.m_pValue, m_lNextSeq}).second) { ++m_lNextSeq; }
++    }
++  }
+   void Remove(CRKeyType rKey)                     { m_pMap->erase(rKey); }
+ 
+   ValueType At(CRKeyType rKey) const
+   {
+     auto it = m_pMap->find(rKey);
+-    if (it != m_pMap->end()) { return it->second; }
++    if (it != m_pMap->end()) { return it->second.m_pValue; }
+     else                     { return nullptr; }
+   }
+   // inserts new element if rKey is not contained
+-  RValueType operator[](CRKeyType rKey)       { return (*m_pMap)[rKey]; }
++  RValueType operator[](CRKeyType rKey)
++  {
++    auto sResult = m_pMap->try_emplace(rKey, Entry{nullptr, m_lNextSeq});
++    if (sResult.second) { ++m_lNextSeq; }
++    return sResult.first->second.m_pValue;
++  }
+   ValueType  operator[](CRKeyType rKey) const { return At(rKey); }
+   SmBoolean Contains(CRKeyType rKey) const { return m_pMap->find(rKey) != m_pMap->end(); }
+ 
+@@ -71,9 +149,9 @@
+ 
+   KeyType Get1stKeyFor(CRValueType rVal) const
+   {
+-      for (const std::pair<KeyType, ValueType>& sPair : *m_pMap)
++      for (const auto* pPair : Ordered()) // CommandAGI fork: the first in insertion order
+       {
+-          if (sPair.second == rVal) { return sPair.first; }
++          if (pPair->second.m_pValue == rVal) { return pPair->first; }
+       }
+       return nullptr;
+   };
+@@ -109,12 +187,34 @@
+   using CRKeyType = const KeyType&;
+   using RValueType = ValueType&;
+   using CRValueType = const ValueType&;
+-  using ValueSetType = std::unordered_set<ValueType>;
++  using ValueSetType = SmInsertionOrderedPtrSet<ValueType>; // CommandAGI fork: was std::unordered_set<ValueType>
+   using RValueSetType = ValueSetType&;
+   using CRValueSetType = const ValueSetType&; // below uses SmAllocator to force memory allocation for maps through same allocators as the rest of the library.
+-  using MapType = std::unordered_map<KeyType, ValueSetType, std::hash<KeyType>, std::equal_to<KeyType>, SmAllocator<std::pair<const KeyType, ValueSetType>>> ;
++  // CommandAGI fork: each entry keeps the sequence number of its first insertion
++  struct Entry { ValueSetType m_vValues; std::uint64_t m_lSeq; };
++  using MapType = std::unordered_map<KeyType, Entry, std::hash<KeyType>, std::equal_to<KeyType>, SmAllocator<std::pair<const KeyType, Entry>>> ;
+ 
+   MapType* m_pMap; // not a value to avoid warning C4251
++  std::uint64_t m_lNextSeq = 0; // CommandAGI fork
++
++  // CommandAGI fork: the entries in insertion order, for every iteration
++  std::vector<const typename MapType::value_type*> Ordered() const
++  {
++    std::vector<const typename MapType::value_type*> sOrder;
++    sOrder.reserve(m_pMap->size());
++    for (const auto& rPair : *m_pMap) { sOrder.push_back(&rPair); }
++    std::sort(sOrder.begin(), sOrder.end(),
++              [](const typename MapType::value_type* a, const typename MapType::value_type* b) { return a->second.m_lSeq < b->second.m_lSeq; });
++    return sOrder;
++  }
++
++  // CommandAGI fork: the entry of rKey, made (and numbered) when it is new
++  Entry& Slot(CRKeyType rKey)
++  {
++    auto sResult = m_pMap->try_emplace(rKey, Entry{ValueSetType{}, m_lNextSeq});
++    if (sResult.second) { ++m_lNextSeq; }
++    return sResult.first->second;
++  }
+ 
+  public:
+   SmMapPtrToPtrs(const SmContext* cpContext = nullptr);
+@@ -122,16 +222,23 @@
+   virtual ~SmMapPtrToPtrs();
+   SmMapPtrToPtrs& operator=(const SmMapPtrToPtrs&);
+ 
+-  void Insert(CRKeyType rKey, CRValueType rValue) { (*m_pMap)[rKey].insert(rValue); }
+-  void Insert(const SmMapPtrToPtrs& rOther)       { m_pMap->insert(rOther.m_pMap->begin(), rOther.m_pMap->end()); };
++  void Insert(CRKeyType rKey, CRValueType rValue) { Slot(rKey).m_vValues.insert(rValue); }
++  // CommandAGI fork: as std::unordered_map::insert, a key already present keeps its own set
++  void Insert(const SmMapPtrToPtrs& rOther)
++  {
++    for (const auto* pPair : rOther.Ordered())
++    {
++      if (m_pMap->try_emplace(pPair->first, Entry{pPair->second.m_vValues, m_lNextSeq}).second) { ++m_lNextSeq; }
++    }
++  };
+   void Remove(CRKeyType rKey)                     { m_pMap->erase(rKey); }
+   void Remove(CRKeyType rKey, CRValueType rValue)
+   {
+     auto it = m_pMap->find(rKey);
+     if (it != m_pMap->end())
+     {
+-      it->second.erase(rValue);
+-      if (it->second.empty())
++      it->second.m_vValues.erase(rValue);
++      if (it->second.m_vValues.empty())
+       {
+         m_pMap->erase(rKey);
+       }
+@@ -142,11 +249,11 @@
+   {
+     static const ValueSetType emptyValueSet{};
+     auto it = m_pMap->find(rKey);
+-    if (it != m_pMap->end()) { return it->second; }
++    if (it != m_pMap->end()) { return it->second.m_vValues; }
+     else                     { return emptyValueSet; }
+   }
+   // inserts new element if rKey is not contained
+-  RValueSetType operator[](CRKeyType rKey) { return (*m_pMap)[rKey]; }
++  RValueSetType operator[](CRKeyType rKey) { return Slot(rKey).m_vValues; }
+   CRValueSetType  operator[](CRKeyType rKey) const { return At(rKey); }
+   SmBoolean Contains(CRKeyType rKey) const { return m_pMap->find(rKey) != m_pMap->end(); }
+ 
+@@ -178,6 +285,7 @@
+ {
+     m_cpContext = other.m_cpContext;
+     m_pMap = new MapType(*other.m_pMap);
++    m_lNextSeq = other.m_lNextSeq; // CommandAGI fork
+ }
+ 
+ template<class KeyTYPE, class ValTYPE>
+@@ -194,6 +302,7 @@
+     m_cpContext = rOther.m_cpContext;
+     delete m_pMap;
+     m_pMap = new MapType(*rOther.m_pMap);
++    m_lNextSeq = rOther.m_lNextSeq; // CommandAGI fork
+     return *this;
+ }
+ 
+@@ -208,8 +317,10 @@
+ {
+     rKeys.ReSet();
+     rKeys.SetDataSize(Count());
+-    for (const auto& [rKey, rValue] : *m_pMap)
++    for (const auto* pPair : Ordered()) // CommandAGI fork: insertion order
+     {
++        const auto& rKey = pPair->first;
++        const auto& rValue = pPair->second.m_pValue;
+         SM_REF1(rValue);
+         rKeys.Add(rKey);
+     }
+@@ -220,8 +331,10 @@
+ {
+     rValues.ReSet();
+     rValues.SetDataSize(Count());
+-    for (const auto& [rKey, rValue] : *m_pMap)
++    for (const auto* pPair : Ordered()) // CommandAGI fork: insertion order
+     {
++        const auto& rKey = pPair->first;
++        const auto& rValue = pPair->second.m_pValue;
+         SM_REF1(rKey);
+         rValues.Add(rValue);
+     }
+@@ -234,8 +347,10 @@
+     rKeys.SetDataSize(Count());
+     rValues.ReSet();
+     rValues.SetDataSize(Count());
+-    for (const auto& [rKey, rValue] : *m_pMap)
++    for (const auto* pPair : Ordered()) // CommandAGI fork: insertion order
+     {
++        const auto& rKey = pPair->first;
++        const auto& rValue = pPair->second.m_pValue;
+         rKeys.Add(rKey);
+         rValues.Add(rValue);
+     }
+@@ -270,8 +385,10 @@
+         return;
+     }
+ 
+-    for (const auto& [rKey, rValue] : *m_pMap)
++    for (const auto* pPair : Ordered()) // CommandAGI fork: insertion order
+     {
++        const auto& rKey = pPair->first;
++        const auto& rValue = pPair->second.m_pValue;
+         smos_sprintf(sBuff, _T("\t [%p] = %p\n"), rKey, rValue);
+         smos_WriteBuffer(sBuff);
+     }
+@@ -288,8 +405,10 @@
+     smos_WriteBuffer(sBuff);
+     SmObject::Dump();
+ 
+-    for (const auto& [rKey, rValue] : *m_pMap)
++    for (const auto* pPair : Ordered()) // CommandAGI fork: insertion order
+     {
++        const auto& rKey = pPair->first;
++        const auto& rValue = pPair->second.m_pValue;
+         SmObject* pKey = (SmObject*)rKey;
+         SmObject* pValue = (SmObject*)rValue;
+ 
+@@ -321,6 +440,7 @@
+ {
+     m_cpContext = other.m_cpContext;
+     m_pMap = new MapType(*other.m_pMap);
++    m_lNextSeq = other.m_lNextSeq; // CommandAGI fork
+ }
+ 
+ template<class KeyTYPE, class ValTYPE>
+@@ -337,6 +457,7 @@
+     m_cpContext = rOther.m_cpContext;
+     delete m_pMap;
+     m_pMap = new MapType(*rOther.m_pMap);
++    m_lNextSeq = rOther.m_lNextSeq; // CommandAGI fork
+     return *this;
+ }
+ 
+@@ -351,8 +472,10 @@
+ {
+     rKeys.ReSet();
+     rKeys.SetDataSize(Count());
+-    for (const auto& [rKey, rValueSet] : *m_pMap)
++    for (const auto* pPair : Ordered()) // CommandAGI fork: insertion order
+     {
++        const auto& rKey = pPair->first;
++        const auto& rValueSet = pPair->second.m_vValues;
+         SM_REF1(rValueSet);
+         rKeys.Add(rKey);
+     }
+@@ -363,8 +486,10 @@
+ {
+     rValues.ReSet();
+     rValues.SetDataSize(Count());
+-    for (const auto& [rKey, rValueSet] : *m_pMap)
++    for (const auto* pPair : Ordered()) // CommandAGI fork: insertion order
+     {
++        const auto& rKey = pPair->first;
++        const auto& rValueSet = pPair->second.m_vValues;
+         SM_REF1(rKey);
+         for (const auto& rValue : rValueSet)
+         {
+@@ -380,8 +505,10 @@
+     rKeys.SetDataSize(Count());
+     rValues.ReSet();
+     rValues.SetDataSize(Count());
+-    for (const auto& [rKey, rValueSet] : *m_pMap)
++    for (const auto* pPair : Ordered()) // CommandAGI fork: insertion order
+     {
++        const auto& rKey = pPair->first;
++        const auto& rValueSet = pPair->second.m_vValues;
+         rKeys.Add(rKey);
+         for (const auto& rValue : rValueSet)
+         {
+@@ -419,8 +546,10 @@
+         return;
+     }
+ 
+-    for (const auto& [rKey, rValueSet] : *m_pMap)
++    for (const auto* pPair : Ordered()) // CommandAGI fork: insertion order
+     {
++        const auto& rKey = pPair->first;
++        const auto& rValueSet = pPair->second.m_vValues;
+         smos_sprintf(sBuff, _T("\t [%p] = {"), rKey);
+         for (const auto& rValue : rValueSet)
+         {
+@@ -443,8 +572,10 @@
+     smos_WriteBuffer(sBuff);
+     SmObject::Dump();
+ 
+-    for (const auto& [rKey, rValueSet] : *m_pMap)
++    for (const auto* pPair : Ordered()) // CommandAGI fork: insertion order
+     {
++        const auto& rKey = pPair->first;
++        const auto& rValueSet = pPair->second.m_vValues;
+         SmObject* pKey = (SmObject*)rKey;
+         ULONG lKeyType = (ULONG)pKey->GetType();
+ 

@@ -1,0 +1,269 @@
+{
+  "editor": {
+    "loading": "Abrindo…",
+    "loadFailed": "Não foi possível carregar o arquivo ({status}).",
+    "download": "Baixar",
+    "close": "Fechar",
+    "readOnlyDataset": "Conjunto de dados somente leitura — consulte-o; salve uma pasta de trabalho para adicionar planilhas editáveis.",
+    "undo": "Desfazer (⌘Z)",
+    "redo": "Refazer (⌘⇧Z)",
+    "tablesRail": "Tabelas",
+    "menuSave": "Salvar (.sheet.tsx)",
+    "csvNeedsResult": "Abra {sheet} e execute a consulta dela primeiro: um CSV de uma planilha de dados contém o resultado mostrado.",
+    "clearFilter": "Limpar filtro"
+  },
+  "tabs": {
+    "rename": "Renomear planilha",
+    "moveLeft": "Mover para a esquerda",
+    "moveRight": "Mover para a direita",
+    "delete": "Excluir planilha",
+    "actionsFor": "Ações para {name}",
+    "add": "Adicionar planilha",
+    "addDataSource": "Adicionar fonte de dados",
+    "addDataSourceTitle": "Adicionar fonte de dados (superfície / URL HTTP)",
+    "emptySubmenu": "Nada aqui ainda."
+  },
+  "panels": {
+    "column": "Coluna {column}",
+    "noTables": "Sem tabelas.",
+    "toggleColumns": "Alternar colunas",
+    "viewBadge": "Visualização",
+    "cell": "Célula",
+    "content": "Conteúdo",
+    "emptyCell": "Vazia",
+    "numberFormatLabel": "Formato numérico",
+    "style": "Estilo",
+    "wrap": "Quebrar texto",
+    "alignLabel": "Alinhar",
+    "clearCell": "Limpar célula",
+    "pivot": "Tabela dinâmica",
+    "chart": "Gráfico",
+    "align": {
+      "left": "Esquerda",
+      "center": "Centro",
+      "right": "Direita"
+    },
+    "numberFormat": {
+      "general": "Geral",
+      "number": "Número",
+      "int": "Inteiro",
+      "currency": "Moeda",
+      "percent": "Porcentagem",
+      "date": "Data"
+    },
+    "deleteChart": "Excluir gráfico",
+    "deletePivot": "Excluir tabela dinâmica",
+    "filter": "Filtro · {range}",
+    "removeCriterion": "Remover o teste da coluna {column}",
+    "clearFilter": "Limpar filtro",
+    "filterTest": {
+      "equals": "é",
+      "notEquals": "não é",
+      "contains": "Contém",
+      "greater": "é maior que",
+      "less": "é menor que",
+      "blank": "está em branco",
+      "notBlank": "não está em branco"
+    },
+    "bold": "Negrito",
+    "italic": "Itálico"
+  },
+  "chartAria": {
+    "bar": "Gráfico de barras",
+    "line": "Gráfico de linhas",
+    "area": "Gráfico de área",
+    "scatter": "Gráfico de dispersão",
+    "pie": "Gráfico de pizza"
+  },
+  "grid": {
+    "formulaError": "Erro de fórmula",
+    "formulaPlaceholder": "Digite um valor ou =FÓRMULA",
+    "filtered": "Esta coluna está filtrada",
+    "openChart": "{name} — clique duas vezes para abri-lo na visualização de gráfico"
+  },
+  "selectionPalette": {
+    "copy": "Copiar",
+    "bold": "Negrito",
+    "italic": "Itálico",
+    "formatHint": "Formato numérico",
+    "alignHint": "Alinhar",
+    "mixed": "Misto",
+    "autofitColumn": "Ajustar largura da coluna automaticamente",
+    "deleteRange": "Limpar conteúdo"
+  },
+  "data": {
+    "sqlPlaceholder": "SELECT * FROM …",
+    "run": "Executar",
+    "liveSurface": "Superfície ao vivo · <name>{engine}</name> — projeção somente leitura.",
+    "refresh": "Atualizar",
+    "rowCount": "{count, plural, one {{formatted} linha} other {{formatted} linhas}}",
+    "elapsed": "{ms} ms",
+    "capped": "Limitado",
+    "runToSee": "Execute uma consulta para ver os resultados.",
+    "noResults": "Nenhum resultado ainda."
+  },
+  "pivotView": {
+    "dataSheet": "Uma tabela dinâmica lê as células de uma planilha de grade. Para agrupar uma planilha de dados, use GROUP BY na consulta dela.",
+    "none": "{sheet} não tem tabela dinâmica.",
+    "insert": "Tabela dinâmica",
+    "pivots": "Tabelas dinâmicas desta planilha",
+    "problem": "Esta tabela dinâmica não pode ser mostrada: {message}"
+  },
+  "chartView": {
+    "needNumeric": "O intervalo do gráfico não tem linhas abaixo do cabeçalho.",
+    "dataSheet": "Um gráfico lê as células de uma planilha de grade. Uma planilha de dados não tem células.",
+    "none": "{sheet} não tem gráfico.",
+    "insert": "Inserir gráfico",
+    "charts": "Gráficos desta planilha",
+    "problem": "Este gráfico não pode ser desenhado: {message}"
+  },
+  "source": {
+    "title": "Adicionar uma fonte de dados",
+    "tabSurface": "Superfície",
+    "tabRemote": "URL HTTP",
+    "endpointUrl": "URL do endpoint",
+    "urlPlaceholder": "https://example.com/data.parquet",
+    "urlHint": "Retorna CSV, JSON, NDJSON ou Parquet. Buscado no servidor (sem CORS) e carregado no mecanismo do navegador — totalmente consultável com SQL.",
+    "addSource": "Adicionar fonte",
+    "surface": {
+      "threads": {
+        "label": "Conversas",
+        "hint": "Suas execuções de agentes e mundos"
+      },
+      "drive": {
+        "label": "Arquivos do Drive",
+        "hint": "Tudo no seu Drive"
+      },
+      "snapshots": {
+        "label": "Instantâneos",
+        "hint": "Estados de máquina capturados"
+      },
+      "devices": {
+        "label": "Dispositivos",
+        "hint": "Câmeras, braços, hosts"
+      },
+      "notifications": {
+        "label": "Notificações",
+        "hint": "Seu feed de caixa de entrada"
+      },
+      "credits": {
+        "label": "Histórico de créditos",
+        "hint": "Lançamentos do razão"
+      },
+      "marketplace": {
+        "label": "Meus anúncios",
+        "hint": "Suas ofertas no marketplace"
+      }
+    },
+    "close": "Fechar"
+  },
+  "summary": {
+    "readFailed": "Não foi possível ler a pasta de trabalho",
+    "loading": "Carregando pasta de trabalho…",
+    "extent": "{rows}×{cols}",
+    "cells": "{count, plural, one {{formatted} célula} other {{formatted} células}}",
+    "formulas": "{count, plural, one {{formatted} fórmula} other {{formatted} fórmulas}}",
+    "dataSheet": "Dados · {kind}"
+  },
+  "operations": {
+    "sortRange": {
+      "label": "Ordenar",
+      "description": "Ordena as linhas de um intervalo por uma das colunas dele. As linhas se movem juntas; uma fórmula em uma linha movida continua apontando para a própria linha. Os vazios vão para o fim.",
+      "params": {
+        "sheet": "Planilha",
+        "range": "Intervalo",
+        "by": "Ordenar pela coluna",
+        "descending": "Maiores primeiro",
+        "header": "A primeira linha é um cabeçalho"
+      }
+    },
+    "pivotTable": {
+      "label": "Tabela dinâmica",
+      "description": "Cria uma tabela dinâmica de um intervalo: um elemento <pivot> no código da planilha que agrupa as linhas por um campo (e, opcionalmente, por um segundo, como colunas) e agrega um terceiro. A visualização Dinâmica a calcula a partir das células sempre que elas mudam; nada é calculado no arquivo.",
+      "params": {
+        "sheet": "Planilha",
+        "range": "Intervalo de origem",
+        "rows": "Linhas",
+        "columns": "Colunas",
+        "value": "Valor",
+        "aggregate": "Agregação",
+        "name": "Nome"
+      }
+    },
+    "export": {
+      "label": "Exportar",
+      "description": "Exporta a pasta de trabalho: uma pasta do Excel (.xlsx: cada planilha de grade, fórmulas como fórmulas do Excel com seus resultados, formatos numéricos e estilos básicos; um filtro como seu intervalo e suas linhas ocultas; uma tabela dinâmica como uma planilha de valores; sem gráficos) ou os valores de uma planilha como CSV. No servidor, retorna o arquivo em base64 e o que o formato não manteve; se retornar um erro, nenhum arquivo existe.",
+      "params": {
+        "format": "Formato",
+        "sheet": "Planilha"
+      },
+      "values": {
+        "format": {
+          "xlsx": "Excel (.xlsx)",
+          "csv": "CSV"
+        }
+      }
+    },
+    "insertChart": {
+      "label": "Inserir gráfico",
+      "description": "Insere um gráfico de um intervalo de uma planilha: um elemento <chart> no código da planilha. A primeira linha do intervalo nomeia os campos; um campo rotula os pontos e cada campo de série é desenhado. A visualização de gráfico o mostra e o edita; nada é calculado no arquivo.",
+      "params": {
+        "sheet": "Planilha",
+        "range": "Intervalo",
+        "kind": "Tipo",
+        "category": "Categoria (rótulos)",
+        "series": "Série (valores)",
+        "title": "Título",
+        "at": "Na célula",
+        "name": "Nome"
+      }
+    },
+    "filter": {
+      "label": "Filtro",
+      "description": "Filtra uma planilha pelo teste de uma coluna: um elemento <filter> no código da planilha, com um <criterion> por coluna. As linhas do intervalo, abaixo do cabeçalho, que falham em um teste são ocultadas; nada é excluído. O teste anterior de uma coluna é substituído.",
+      "params": {
+        "sheet": "Planilha",
+        "range": "Intervalo",
+        "column": "Coluna",
+        "test": "Manter linhas em que o valor",
+        "value": "Valor"
+      }
+    }
+  },
+  "values": {
+    "AggFn": {
+      "sum": "Soma",
+      "count": "Contagem",
+      "avg": "Média",
+      "min": "Mínimo",
+      "max": "Máximo",
+      "first": "Primeiro"
+    },
+    "ChartKind": {
+      "bar": "Barras",
+      "line": "Linha",
+      "area": "Área",
+      "scatter": "Dispersão",
+      "pie": "Pizza"
+    },
+    "FilterTest": {
+      "equals": "é",
+      "notEquals": "não é",
+      "contains": "Contém",
+      "greater": "é maior que",
+      "less": "é menor que",
+      "blank": "está em branco",
+      "notBlank": "não está em branco"
+    }
+  },
+  "exportLosses": {
+    "title": "Não mantido por este formato",
+    "charts": "{count, plural, one {# gráfico não está no arquivo.} other {# gráficos não estão no arquivo.}}",
+    "pivots": "{count, plural, one {# tabela dinâmica é gravada como uma planilha de valores.} other {# tabelas dinâmicas são gravadas como planilhas de valores.}}",
+    "filterCriteria": "{count, plural, one {O filtro de # planilha mantém o intervalo e as linhas ocultas, não os testes.} other {Os filtros de # planilhas mantêm os intervalos e as linhas ocultas, não os testes.}}",
+    "dataSheets": "{count, plural, one {# planilha de dados não está no arquivo.} other {# planilhas de dados não estão no arquivo.}}",
+    "csvOneSheet": "{count, plural, one {# outra planilha não está no arquivo.} other {# outras planilhas não estão no arquivo.}}",
+    "csvValues": "{count, plural, one {# célula perde sua fórmula ou seu formato: o arquivo contém valores.} other {# células perdem uma fórmula ou um formato: o arquivo contém valores.}}",
+    "csvFilter": "O arquivo contém todas as linhas: o filtro não é aplicado."
+  }
+}

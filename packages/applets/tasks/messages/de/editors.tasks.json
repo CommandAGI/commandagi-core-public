@@ -1,0 +1,77 @@
+{
+  "operations": {
+    "create": {
+      "label": "Neue Aufgabe",
+      "description": "Eine Aufgabe ist ein `.task.tsx`-Dokument im Code (Standardordner `Tasks/`). Dieser Code ist die maßgebliche Quelle; der Index, den Abfragen lesen, wird daraus abgeleitet. `assignees` sind `user:<id>` oder `agent:<id>`: Eine Aufgabe, die einem Agenten zugewiesen ist, ist Arbeit, die laufen kann. `parentId` ordnet sie als Teilaufgabe unter (eine Teilaufgabe ist eine Aufgabe: dieselben Felder, eine eigene Datei). `projects` sind Projekt-Dokument-IDs; eine Aufgabe kann in mehreren Projekten sein.",
+      "params": {
+        "title": "Titel",
+        "glyph": "Symbol",
+        "status": "Status",
+        "priority": "Priorität",
+        "assignees": "Zuständige",
+        "projects": "Projekte",
+        "blockedBy": "Blockiert durch",
+        "labels": "Labels",
+        "startAt": "Beginn",
+        "dueAt": "Fällig",
+        "body": "Details",
+        "threadId": "Unterhaltung",
+        "parentId": "Teilaufgabe von",
+        "dir": "Ordner",
+        "taskKey": "Schlüssel"
+      },
+      "values": {
+        "status": {
+          "todo": "Zu erledigen",
+          "doing": "In Arbeit",
+          "blocked": "Blockiert",
+          "done": "Erledigt",
+          "cancelled": "Abgebrochen"
+        },
+        "priority": {
+          "none": "Keine Priorität",
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch",
+          "urgent": "Dringend"
+        }
+      }
+    },
+    "update": {
+      "label": "Aufgabe aktualisieren",
+      "description": "Ändert eine Aufgabe (oder eine Teilaufgabe: beides ist dasselbe) anhand ihrer ID. Es ändern sich nur die Felder, die Sie übergeben; eine Liste ersetzt die bisherige Liste. Der Status `done` oder `cancelled` schließt die Aufgabe und setzt `closedAt`; ein erneutes Öffnen löscht diesen Wert. Ein Schreibvorgang, der gegen eine andere Änderung verliert, wird abgelehnt (409 oder 412) und nie zusammengeführt: Lesen Sie die Aufgabe mit task_get erneut und versuchen Sie es dann noch einmal."
+    },
+    "assign": {
+      "label": "Zuständige",
+      "description": "Legt fest, wer für die offene Aufgabe verantwortlich ist. Die Liste ersetzt die bisherige Liste der Aufgabe.",
+      "params": {
+        "assignees": "Zuständige"
+      }
+    },
+    "setProjects": {
+      "label": "Projekte",
+      "description": "Legt die Projekte fest, in denen die offene Aufgabe liegt. Die Liste ersetzt die bisherige Liste der Aufgabe.",
+      "params": {
+        "projects": "Projekte"
+      }
+    },
+    "setBlockedBy": {
+      "label": "Blockiert durch",
+      "description": "Legt die Aufgaben fest, die vor der offenen Aufgabe abgeschlossen sein müssen. Die Liste ersetzt die bisherige Liste der Aufgabe.",
+      "params": {
+        "blockedBy": "Blockiert durch"
+      }
+    }
+  },
+  "errors": {
+    "changed": "Die Aufgabe hat sich geändert, seit diese Seite sie gelesen hat. Daher wurde nichts geschrieben. Laden Sie die Seite neu und versuchen Sie es erneut.",
+    "unversioned": "Diese Aufgabe wurde ohne Version geladen und kann daher nicht sicher geändert werden. Laden Sie zuerst die Seite neu.",
+    "notCreated": "Die Aufgabe wurde nicht erstellt.",
+    "notSaved": "Die Änderung wurde nicht gespeichert.",
+    "offline": "Es wurde nichts geschrieben: Sie sind möglicherweise offline."
+  },
+  "picks": {
+    "agent": "Agent",
+    "notResolved": "Nicht aufgelöst"
+  }
+}

@@ -1,0 +1,595 @@
+{
+  "drawEditor": {
+    "menu": {
+      "insertLinkedFile": "插入链接文件…"
+    },
+    "dialog": {
+      "discardTitle": "放弃未保存的更改？",
+      "discardBody": "你最新的更改将丢失。",
+      "discardConfirm": "放弃"
+    },
+    "badge": {
+      "linked": "已链接"
+    },
+    "defaults": {
+      "layerName": "图层 {n}",
+      "imageLayerName": "图片",
+      "stickyNoteText": "备注",
+      "groupName": "组"
+    },
+    "toast": {
+      "importNeedsHost": "此导入需要能创建文件的宿主，才能保存为代码中的绘图。",
+      "saveAsFailed": "无法保存 {name}",
+      "couldntOpen": "无法打开 {name}",
+      "schematicRefused": "{reason}",
+      "sketchSolveFailed": "无法求解草图：{message}",
+      "groupDifferentLayers": "选择同一图层上的形状以将其编组",
+      "pathfinderShapes": "路径查找器需要两个或更多形状",
+      "compoundDifferentLayers": "Select shapes on the same layer to combine them",
+      "eraseCompoundRefused": "The eraser leaves a compound whole when it holds text, an image or a link. Expand it to erase it.",
+      "joinOpenPaths": "连接需要两条开放路径，或一条",
+      "clipMaskShape": "最上层的对象剪切其他对象：它必须是形状，不能是文字或编组"
+    }
+  },
+  "modes": {
+    "tools": {
+      "select": "选择",
+      "pen": "钢笔",
+      "rectangle": "矩形",
+      "ellipse": "椭圆",
+      "line": "直线段",
+      "polygon": "多边形",
+      "text": "文字",
+      "eyedropper": "吸管",
+      "connector": "连接线",
+      "stickyNote": "便签",
+      "wire": "导线",
+      "symbol": "符号",
+      "junction": "节点",
+      "netLabel": "网络标签",
+      "sketch": "约束草图",
+      "sketchLine": "直线",
+      "sketchRect": "矩形",
+      "sketchCircle": "圆",
+      "sketchArc": "圆弧",
+      "sketchSpline": "样条",
+      "sketchPoint": "点",
+      "directSelect": "直接选择",
+      "lasso": "套索",
+      "star": "星形",
+      "curvature": "曲率",
+      "pencil": "铅笔",
+      "eraser": "橡皮擦",
+      "rotate": "旋转",
+      "hand": "抓手",
+      "zoom": "缩放",
+      "addAnchor": "添加锚点",
+      "deleteAnchor": "删除锚点",
+      "anchorPoint": "锚点",
+      "paintbrush": "画笔",
+      "scissors": "剪刀",
+      "artboard": "画板",
+      "rotateView": "旋转视图"
+    },
+    "groups": {
+      "select": "选择",
+      "shapes": "形状",
+      "draw": "绘制",
+      "modify": "修改",
+      "type": "文字",
+      "navigate": "导航",
+      "color": "颜色",
+      "schematic": "原理图"
+    }
+  },
+  "layersPanel": {
+    "blends": {
+      "normal": "正常",
+      "multiply": "正片叠底",
+      "screen": "滤色",
+      "overlay": "叠加",
+      "darken": "变暗",
+      "lighten": "变亮",
+      "dodge": "减淡",
+      "burn": "加深",
+      "hardLight": "强光",
+      "softLight": "柔光",
+      "difference": "差值",
+      "exclusion": "排除",
+      "hue": "色相",
+      "saturation": "饱和度",
+      "color": "颜色",
+      "luminosity": "明度"
+    }
+  },
+  "pagesPanel": {
+    "addPage": "添加页面",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "duplicate": "复制",
+    "delete": "删除"
+  },
+  "linkPicker": {
+    "title": "插入链接文件",
+    "searchPlaceholder": "搜索绘图和图片",
+    "loading": "正在加载…",
+    "noMatches": "没有匹配的文件。",
+    "empty": "你的 Drive 中还没有绘图或图片。",
+    "shared": "已共享",
+    "close": "关闭"
+  },
+  "sketch": {
+    "title": "草图",
+    "edit": "编辑草图",
+    "done": "完成",
+    "hints": {
+      "line": "点击添加点；点击第一个点可闭合轮廓。双击、按 Enter 或 Esc 结束。",
+      "rect": "点击两个对角。",
+      "circle": "先点击圆心，再点击圆上一点。",
+      "arc": "依次点击圆心、起点和终点（逆时针）。",
+      "spline": "点击曲线经过的点；双击或按 Enter 完成。",
+      "point": "点击放置一个点。",
+      "select": "选择点和线段以添加约束。拖动一个点即可移动它，草图会重新求解。"
+    },
+    "status": {
+      "loading": "正在加载求解器…",
+      "error": "无法加载求解器：{message}",
+      "pending": "尚未求解",
+      "ok": "完全约束",
+      "under": "{count, plural, other {剩余 # 个自由度}}",
+      "over": "过约束",
+      "inconsistent": "约束冲突",
+      "conflicting": "冲突：{list}",
+      "redundant": "冗余：{list}",
+      "problems": "需要修复：{list}",
+      "selectionFree": "{count, plural, =0 {所选对象已完全约束} other {所选对象仍可沿 # 个方向移动}}",
+      "constraintRef": "{label} #{n}"
+    },
+    "sections": {
+      "constrain": "添加约束",
+      "constraints": "约束",
+      "selection": "选择",
+      "placement": "位置",
+      "style": "样式"
+    },
+    "selection": {
+      "count": "{count, plural, other {已选 # 个}}",
+      "none": "未选择任何对象"
+    },
+    "actions": {
+      "construction": "构造线",
+      "fix": "固定",
+      "unfix": "取消固定",
+      "delete": "删除",
+      "driven": "从动",
+      "driving": "驱动",
+      "remove": "移除约束"
+    },
+    "empty": "尚无约束。",
+    "operands": "需要：{list}",
+    "operand": {
+      "point": "点",
+      "line": "直线",
+      "circleLike": "圆或圆弧",
+      "curve": "曲线"
+    },
+    "constraints": {
+      "coincident": "重合",
+      "horizontal": "水平",
+      "vertical": "竖直",
+      "parallel": "平行",
+      "perpendicular": "垂直",
+      "tangent": "相切",
+      "equal": "相等",
+      "pointOnLine": "点在线上",
+      "midpoint": "中点",
+      "pointOnCircle": "点在圆上",
+      "symmetric": "对称",
+      "distance": "距离",
+      "horizontalDistance": "水平距离",
+      "verticalDistance": "竖直距离",
+      "angle": "角度",
+      "radius": "半径"
+    },
+    "units": {
+      "mm": "毫米",
+      "cm": "厘米",
+      "in": "英寸",
+      "pt": "磅",
+      "px": "像素"
+    },
+    "fields": {
+      "x": "原点 X",
+      "y": "原点 Y",
+      "unit": "单位",
+      "drawingScale": "比例",
+      "strokeColor": "线条",
+      "strokeWidth": "线宽",
+      "fill": "填充",
+      "noFill": "无填充",
+      "annotations": "显示约束"
+    },
+    "valueAria": "{label}的数值"
+  },
+  "actions": {
+    "offsetPath": "偏移路径",
+    "simplify": "简化",
+    "duplicate": "复制",
+    "fill": "填充",
+    "lock": "锁定",
+    "unlock": "解锁",
+    "group": "编组",
+    "ungroup": "取消编组",
+    "arrange": "排列",
+    "toFront": "置于顶层",
+    "forward": "前移一层",
+    "backward": "后移一层",
+    "toBack": "置于底层",
+    "align": "对齐",
+    "delete": "删除",
+    "convertToPath": "转换为路径",
+    "patternFill": "图案填充…",
+    "embedImage": "嵌入图像",
+    "linkImage": "链接到文件",
+    "makeClip": "建立剪切蒙版",
+    "releaseClip": "释放剪切蒙版",
+    "join": "连接",
+    "average": "平均",
+    "averageHorizontal": "水平平均",
+    "averageVertical": "垂直平均",
+    "toCorner": "转换为角点",
+    "toSmooth": "转换为平滑点",
+    "cutAtAnchor": "在锚点处剪断路径",
+    "deleteAnchor": "删除锚点"
+  },
+  "properties": {
+    "label": "属性",
+    "document": "文档",
+    "objects": "{count, plural, other {# 个对象}}",
+    "pattern": "图案",
+    "none": "无",
+    "addPaint": "添加{name}",
+    "removePaint": "无{name}",
+    "sections": {
+      "artboard": "画板",
+      "quickActions": "快速操作",
+      "transform": "变换",
+      "appearance": "外观",
+      "character": "字符",
+      "connector": "连接线",
+      "align": "对齐",
+      "pathfinder": "路径查找器",
+      "paragraph": "段落",
+      "link": "链接的绘图"
+    },
+    "fields": {
+      "size": "尺寸",
+      "w": "宽",
+      "h": "高",
+      "background": "背景",
+      "position": "位置",
+      "rotate": "旋转",
+      "cornerRadius": "圆角半径",
+      "fill": "填充",
+      "stroke": "描边",
+      "weight": "粗细",
+      "opacity": "不透明度",
+      "font": "字体",
+      "fontSize": "大小",
+      "routing": "走线",
+      "startCap": "起点",
+      "endCap": "终点",
+      "blend": "混合",
+      "leading": "行距",
+      "tracking": "字距",
+      "kerning": "字偶距",
+      "auto": "自动",
+      "align": "对齐",
+      "indents": "缩进",
+      "spacing": "间距",
+      "indentLeft": "左缩进",
+      "indentRight": "右缩进",
+      "indentFirst": "首行缩进",
+      "spaceBefore": "段前间距",
+      "spaceAfter": "段后间距",
+      "file": "文件"
+    },
+    "kinds": {
+      "rect": "矩形",
+      "ellipse": "椭圆",
+      "polygon": "多边形",
+      "path": "路径",
+      "text": "文字",
+      "group": "编组",
+      "image": "图像",
+      "connector": "连接线",
+      "instance": "链接的绘图",
+      "raster": "像素",
+      "compound": "复合形状",
+      "object": "对象",
+      "layer": "图层",
+      "clipGroup": "剪切组",
+      "clippingPath": "剪切路径"
+    },
+    "align": {
+      "left": "左对齐",
+      "center": "居中对齐",
+      "right": "右对齐"
+    },
+    "routing": {
+      "straight": "直线",
+      "orthogonal": "直角",
+      "curved": "曲线"
+    },
+    "cap": {
+      "none": "无",
+      "arrow": "箭头",
+      "dot": "圆点"
+    },
+    "alignEdge": {
+      "left": "左边缘对齐",
+      "centerH": "水平居中对齐",
+      "right": "右边缘对齐",
+      "top": "顶边缘对齐",
+      "middleV": "垂直居中对齐",
+      "bottom": "底边缘对齐"
+    },
+    "distributeH": "水平分布",
+    "distributeV": "垂直分布",
+    "alignTo": "对齐到…",
+    "pathfinder": {
+      "unite": "联集",
+      "minusFront": "减去顶层",
+      "intersect": "交集",
+      "exclude": "差集",
+      "expand": "Expand"
+    },
+    "kerning": {
+      "auto": "自动",
+      "none": "无"
+    },
+    "link": {
+      "missing": "无法将此文件读取为绘图。在能读取之前，链接不显示任何内容。",
+      "readAgain": "重新读取文件"
+    }
+  },
+  "layers": {
+    "label": "图层",
+    "layerFallback": "图层",
+    "newLayer": "新建图层",
+    "delete": "删除所选",
+    "search": "搜索图层",
+    "count": "{count, plural, other {# 个图层}}"
+  },
+  "options": {
+    "weight": "粗细",
+    "name": "名称",
+    "newArtboard": "新建画板",
+    "deleteArtboard": "删除画板"
+  },
+  "commands": {
+    "groups": {
+      "object": "对象",
+      "view": "视图",
+      "file": "文件"
+    },
+    "selectAll": "全选",
+    "swapFillStroke": "互换填充和描边",
+    "defaultFillStroke": "默认填充和描边",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "fitArtboard": "画板适合窗口",
+    "actualSize": "实际大小",
+    "resetRotation": "重置视图旋转",
+    "snapToGrid": "对齐网格"
+  },
+  "hints": {
+    "tools": {
+      "select": "**单击**对象以选择 | **Shift+单击**添加 | **拖动**移动 | **Alt+拖动**复制",
+      "direct": "**单击**形状显示其锚点 | 在空白画布上**拖动**选择锚点",
+      "directOnPath": "**拖动**锚点或手柄移动它 | **Shift+单击**添加锚点 | 在空白画布上**拖动**选择锚点",
+      "lasso": "**拖动**圈住对象以选择 | **Shift+拖动**添加",
+      "rect": "**拖动**绘制 | **Shift+拖动**绘制正方形 | **Alt+拖动**从中心绘制",
+      "ellipse": "**拖动**绘制 | **Shift+拖动**绘制圆 | **Alt+拖动**从中心绘制",
+      "polygon": "**拖动**：从中心绘制",
+      "star": "**拖动**：从中心绘制",
+      "line": "**拖动**绘制 | **Shift+拖动**按 45° 步进",
+      "connector": "**单击**两个对象以连接",
+      "pen": "**单击**添加角点 | **拖动**添加平滑点",
+      "penDrawing": "**单击**第一个点以闭合 | **Enter** 完成 | **拖动**添加平滑点",
+      "curvature": "**单击**添加路径经过的点",
+      "curvatureDrawing": "**单击**第一个点以闭合 | **Enter** 完成",
+      "pencil": "**拖动**绘制手绘路径",
+      "eraser": "**拖动**划过有填充的形状以擦除 | **[ ]** 调整大小",
+      "sketch": "**单击**放置点 | **Enter** 完成 | **Esc** 取消",
+      "rotate": "**拖动**旋转所选对象 | **Shift+拖动**按 15° 步进",
+      "text": "**单击**输入文字 | **单击**文字以编辑",
+      "sticky": "**单击**放置便签",
+      "hand": "**拖动**滚动 | **空格**：任何工具下滚动",
+      "zoom": "**单击**放大 | **Alt+单击**缩小 | **Ctrl+滚轮**：任何工具下缩放",
+      "eyedropper": "**单击**颜色以用作当前填充或描边",
+      "wire": "**拖动**：在两个引脚之间连接",
+      "symbol": "**单击**放置符号",
+      "junction": "**单击**导线以放置节点",
+      "netlabel": "**单击**导线以命名其网络",
+      "addAnchor": "**单击**路径的线段以添加锚点",
+      "deleteAnchor": "**单击**锚点将其删除",
+      "anchorPoint": "**单击**锚点使其成为角点或平滑点 | **拖动**角点拉出手柄 | **拖动**手柄单独移动它",
+      "scissors": "**单击**锚点或线段在该处剪断路径",
+      "paintbrush": "**拖动**绘制描边 | **[ ]** 更改大小",
+      "artboard": "**拖动**右边缘或下边缘调整画板大小 | **Shift+拖动**角保持比例",
+      "rotateView": "**拖动**旋转视图 | **Shift+拖动**以 15° 为步长 | **Esc** 复位",
+      "lassoAnchors": "**拖动**圈选锚点 | **Shift+拖动**添加"
+    }
+  },
+  "status": {
+    "artboard": "画板",
+    "viewRotation": "视图旋转",
+    "artboardN": "画板 {n}"
+  },
+  "panels": {
+    "properties": "属性",
+    "layers": "图层",
+    "artboards": "画板",
+    "library": "库",
+    "libraryUnavailable": "此处无法使用库。"
+  },
+  "operations": {
+    "offsetPath": {
+      "label": "偏移路径",
+      "description": "在形状轮廓外指定距离处新建路径（为负时在内侧），放在该形状后面并沿用其颜色。",
+      "params": {
+        "node": "形状",
+        "distance": "距离",
+        "join": "拐角"
+      },
+      "values": {
+        "join": {
+          "round": "圆角",
+          "miter": "尖角"
+        }
+      }
+    },
+    "simplify": {
+      "label": "简化",
+      "description": "用更少的锚点得到几乎相同的轮廓；尖锐的拐角保持为拐角。",
+      "params": {
+        "node": "路径",
+        "tolerance": "容差"
+      }
+    },
+    "distribute": {
+      "label": "分布",
+      "description": "沿一个轴排列三个或更多对象：首尾之间间距相等，或从第一个起使用给定间距。",
+      "params": {
+        "nodes": "对象",
+        "axis": "轴",
+        "gap": "间距"
+      },
+      "values": {
+        "axis": {
+          "horizontal": "水平",
+          "vertical": "垂直"
+        }
+      }
+    },
+    "align": {
+      "label": "对齐",
+      "description": "将对象移到其外框或画板的某条边或中线。单个对象与其画板对齐。",
+      "params": {
+        "nodes": "对象",
+        "edge": "边",
+        "to": "对齐到"
+      },
+      "values": {
+        "edge": {
+          "left": "左边缘",
+          "centerH": "水平中心",
+          "right": "右边缘",
+          "top": "上边缘",
+          "middleV": "垂直中心",
+          "bottom": "下边缘"
+        },
+        "to": {
+          "selection": "所选对象",
+          "artboard": "画板"
+        }
+      }
+    },
+    "insertDrawing": {
+      "label": "插入绘图",
+      "description": "将另一个绘图的第一个画板放到当前画板上，置于以该文件命名的新图层中。副本包含该绘图的形状（它的每个图层是一个组）；链接只记录文件，每次打开本绘图时按文件当时的内容显示。",
+      "params": {
+        "drawing": "绘图",
+        "mode": "插入方式"
+      },
+      "values": {
+        "mode": {
+          "copy": "副本",
+          "link": "链接"
+        }
+      }
+    },
+    "export": {
+      "label": "导出",
+      "description": "将绘图的画板导出为 PNG、WebP、SVG 或 PDF 文件，写在绘图旁边：一个画板，或每个画板（各一个文件；PDF 则为各页）。绘图不会改变。",
+      "params": {
+        "format": "格式",
+        "artboards": "画板",
+        "page": "画板编号",
+        "scale": "缩放"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "webp": "WebP",
+          "svg": "SVG",
+          "pdf": "PDF"
+        },
+        "artboards": {
+          "current": "当前",
+          "all": "全部"
+        }
+      }
+    }
+  },
+  "tools": {
+    "polygon": {
+      "label": "多边形",
+      "options": {
+        "sides": "边数"
+      }
+    },
+    "star": {
+      "label": "星形",
+      "options": {
+        "points": "角数",
+        "innerRadius": "内半径"
+      }
+    },
+    "paintbrush": {
+      "label": "画笔",
+      "options": {
+        "brush": "笔刷",
+        "size": "大小"
+      },
+      "values": {
+        "brush": {
+          "calligraphic45": "书法 45°",
+          "calligraphicRound": "书法圆形",
+          "taper": "渐细",
+          "taperEnd": "末端渐细",
+          "ribbon": "丝带"
+        }
+      }
+    },
+    "eraser": {
+      "label": "橡皮擦",
+      "options": {
+        "size": "大小"
+      }
+    },
+    "sketch": {
+      "label": "草图",
+      "options": {
+        "shape": "绘制"
+      },
+      "values": {
+        "shape": {
+          "line": "直线",
+          "rect": "矩形",
+          "circle": "圆",
+          "arc": "圆弧",
+          "spline": "样条",
+          "point": "点"
+        }
+      }
+    },
+    "netlabel": {
+      "label": "网络标签",
+      "options": {
+        "name": "网络"
+      }
+    }
+  }
+}

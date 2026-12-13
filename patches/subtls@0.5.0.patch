@@ -1,0 +1,29 @@
+diff --git a/index.js b/index.js
+index 460460b21bb9328aa284f1a0ee28b062e49c64c4..1e7df4c3aba3423b73f03324062da7f9c2a53fde 100644
+--- a/index.js
++++ b/index.js
+@@ -2360,8 +2360,23 @@ async function ecdsaVerify(sb, publicKey, signedData, namedCurve, hash) {
+ }
+ 
+ // src/tls/verifyCerts.ts
++// The server's certificates in the order that verifies: the end-entity first, then each certificate that signed the
++// one before it. A server may send its chain in any order and may send its root; a certificate that does not continue
++// the path authenticates nothing, so it is dropped rather than failed on.
++function certPath(certs) {
++  const path = [certs[0]];
++  const rest = certs.slice(1);
++  for (;;) {
++    const last = path[path.length - 1];
++    const issuer = Cert.stringFromDistinguishedName(last.issuer);
++    const aki = last.authorityKeyIdentifier;
++    const at = rest.findIndex((c) => Cert.stringFromDistinguishedName(c.subject) === issuer && (aki === void 0 || c.subjectKeyIdentifier === void 0 || hexFromU8(c.subjectKeyIdentifier) === hexFromU8(aki)));
++    if (at < 0) return path;
++    path.push(...rest.splice(at, 1));
++  }
++}
+ async function verifyCerts(host, certs, rootCertsDatabase, requireServerTlsExtKeyUsage = true, requireDigitalSigKeyUsage = true) {
+-  for (const cert of certs) ;
++  certs = certPath(certs);
+   const userCert = certs[0];
+   const matchingSubjectAltName = userCert.subjectAltNameMatchingHost(host);
+   if (matchingSubjectAltName === void 0) throw new Error(`No matching subjectAltName for ${host}`);

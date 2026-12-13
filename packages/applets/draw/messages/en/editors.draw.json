@@ -1,0 +1,595 @@
+{
+  "drawEditor": {
+    "menu": {
+      "insertLinkedFile": "Insert linked file…"
+    },
+    "dialog": {
+      "discardTitle": "Discard unsaved changes?",
+      "discardBody": "Your latest edits will be lost.",
+      "discardConfirm": "Discard"
+    },
+    "badge": {
+      "linked": "Linked"
+    },
+    "defaults": {
+      "layerName": "Layer {n}",
+      "imageLayerName": "Image",
+      "stickyNoteText": "Note",
+      "groupName": "Group"
+    },
+    "toast": {
+      "importNeedsHost": "This import needs a host that can create files to save as a drawing in code.",
+      "saveAsFailed": "Couldn't save {name}",
+      "couldntOpen": "Couldn't open {name}",
+      "schematicRefused": "{reason}",
+      "sketchSolveFailed": "The sketch could not be solved: {message}",
+      "groupDifferentLayers": "Select shapes on the same layer to group them",
+      "pathfinderShapes": "Pathfinder needs two or more shapes",
+      "compoundDifferentLayers": "Select shapes on the same layer to combine them",
+      "eraseCompoundRefused": "The eraser leaves a compound whole when it holds text, an image or a link. Expand it to erase it.",
+      "joinOpenPaths": "Join takes two open paths, or one",
+      "clipMaskShape": "The top object clips the others: it must be a shape, not text or a group"
+    }
+  },
+  "modes": {
+    "tools": {
+      "select": "Selection",
+      "pen": "Pen",
+      "rectangle": "Rectangle",
+      "ellipse": "Ellipse",
+      "line": "Line Segment",
+      "polygon": "Polygon",
+      "text": "Type",
+      "eyedropper": "Eyedropper",
+      "connector": "Connector",
+      "stickyNote": "Sticky note",
+      "wire": "Wire",
+      "symbol": "Symbol",
+      "junction": "Junction",
+      "netLabel": "Net label",
+      "sketch": "Constrained sketch",
+      "sketchLine": "Line",
+      "sketchRect": "Rectangle",
+      "sketchCircle": "Circle",
+      "sketchArc": "Arc",
+      "sketchSpline": "Spline",
+      "sketchPoint": "Point",
+      "directSelect": "Direct Selection",
+      "lasso": "Lasso",
+      "star": "Star",
+      "curvature": "Curvature",
+      "pencil": "Pencil",
+      "eraser": "Eraser",
+      "rotate": "Rotate",
+      "hand": "Hand",
+      "zoom": "Zoom",
+      "addAnchor": "Add Anchor Point",
+      "deleteAnchor": "Delete Anchor Point",
+      "anchorPoint": "Anchor Point",
+      "paintbrush": "Paintbrush",
+      "scissors": "Scissors",
+      "artboard": "Artboard",
+      "rotateView": "Rotate View"
+    },
+    "groups": {
+      "select": "Select",
+      "shapes": "Shapes",
+      "draw": "Draw",
+      "modify": "Modify",
+      "type": "Type",
+      "navigate": "Navigate",
+      "color": "Color",
+      "schematic": "Schematic"
+    }
+  },
+  "layersPanel": {
+    "blends": {
+      "normal": "Normal",
+      "multiply": "Multiply",
+      "screen": "Screen",
+      "overlay": "Overlay",
+      "darken": "Darken",
+      "lighten": "Lighten",
+      "dodge": "Dodge",
+      "burn": "Burn",
+      "hardLight": "Hard light",
+      "softLight": "Soft light",
+      "difference": "Difference",
+      "exclusion": "Exclusion",
+      "hue": "Hue",
+      "saturation": "Saturation",
+      "color": "Color",
+      "luminosity": "Luminosity"
+    }
+  },
+  "pagesPanel": {
+    "addPage": "Add page",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "duplicate": "Duplicate",
+    "delete": "Delete"
+  },
+  "linkPicker": {
+    "title": "Insert linked file",
+    "searchPlaceholder": "Search drawings & images",
+    "loading": "Loading…",
+    "noMatches": "No matching files.",
+    "empty": "No drawings or images in your Drive yet.",
+    "shared": "Shared",
+    "close": "Close"
+  },
+  "sketch": {
+    "title": "Sketch",
+    "edit": "Edit sketch",
+    "done": "Done",
+    "hints": {
+      "line": "Click to add points; click the first point to close the loop. Double-click, Enter or Esc stops.",
+      "rect": "Click two opposite corners.",
+      "circle": "Click the centre, then a point on the circle.",
+      "arc": "Click the centre, the start, then the end, counter-clockwise.",
+      "spline": "Click the points the curve passes through; double-click or Enter to finish.",
+      "point": "Click to place a point.",
+      "select": "Select points and segments to constrain them. Drag a point to move it; the sketch re-solves."
+    },
+    "status": {
+      "loading": "Loading the solver…",
+      "error": "The solver could not load: {message}",
+      "pending": "Not solved yet",
+      "ok": "Fully defined",
+      "under": "{count, plural, one {# degree of freedom left} other {# degrees of freedom left}}",
+      "over": "Over-constrained",
+      "inconsistent": "Conflicting constraints",
+      "conflicting": "Conflicting: {list}",
+      "redundant": "Redundant: {list}",
+      "problems": "Needs repair: {list}",
+      "selectionFree": "{count, plural, =0 {selection fully defined} one {selection can still move # way} other {selection can still move # ways}}",
+      "constraintRef": "{label} #{n}"
+    },
+    "sections": {
+      "constrain": "Constrain",
+      "constraints": "Constraints",
+      "selection": "Selection",
+      "placement": "Placement",
+      "style": "Style"
+    },
+    "selection": {
+      "count": "{count, plural, one {# selected} other {# selected}}",
+      "none": "Nothing selected"
+    },
+    "actions": {
+      "construction": "Construction",
+      "fix": "Fix",
+      "unfix": "Unfix",
+      "delete": "Delete",
+      "driven": "Driven",
+      "driving": "Driving",
+      "remove": "Remove constraint"
+    },
+    "empty": "No constraints yet.",
+    "operands": "Needs: {list}",
+    "operand": {
+      "point": "Point",
+      "line": "Line",
+      "circleLike": "Circle or arc",
+      "curve": "Curve"
+    },
+    "constraints": {
+      "coincident": "Coincident",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "parallel": "Parallel",
+      "perpendicular": "Perpendicular",
+      "tangent": "Tangent",
+      "equal": "Equal",
+      "pointOnLine": "Point on line",
+      "midpoint": "Midpoint",
+      "pointOnCircle": "Point on circle",
+      "symmetric": "Symmetric",
+      "distance": "Distance",
+      "horizontalDistance": "Horizontal distance",
+      "verticalDistance": "Vertical distance",
+      "angle": "Angle",
+      "radius": "Radius"
+    },
+    "units": {
+      "mm": "mm",
+      "cm": "cm",
+      "in": "in",
+      "pt": "pt",
+      "px": "px"
+    },
+    "fields": {
+      "x": "Origin X",
+      "y": "Origin Y",
+      "unit": "Unit",
+      "drawingScale": "Scale",
+      "strokeColor": "Line",
+      "strokeWidth": "Width",
+      "fill": "Fill",
+      "noFill": "No fill",
+      "annotations": "Show constraints"
+    },
+    "valueAria": "Value of {label}"
+  },
+  "actions": {
+    "offsetPath": "Offset Path",
+    "simplify": "Simplify",
+    "duplicate": "Duplicate",
+    "fill": "Fill",
+    "lock": "Lock",
+    "unlock": "Unlock",
+    "group": "Group",
+    "ungroup": "Ungroup",
+    "arrange": "Arrange",
+    "toFront": "Bring to Front",
+    "forward": "Bring Forward",
+    "backward": "Send Backward",
+    "toBack": "Send to Back",
+    "align": "Align",
+    "delete": "Delete",
+    "convertToPath": "Convert to Path",
+    "patternFill": "Pattern fill…",
+    "embedImage": "Embed image",
+    "linkImage": "Link to file",
+    "makeClip": "Make Clipping Mask",
+    "releaseClip": "Release Clipping Mask",
+    "join": "Join",
+    "average": "Average",
+    "averageHorizontal": "Average horizontally",
+    "averageVertical": "Average vertically",
+    "toCorner": "Convert to corner",
+    "toSmooth": "Convert to smooth",
+    "cutAtAnchor": "Cut path at anchor",
+    "deleteAnchor": "Delete anchor"
+  },
+  "properties": {
+    "label": "Properties",
+    "document": "Document",
+    "objects": "{count, plural, one {# object} other {# objects}}",
+    "pattern": "Pattern",
+    "none": "None",
+    "addPaint": "Add {name}",
+    "removePaint": "No {name}",
+    "sections": {
+      "artboard": "Artboard",
+      "quickActions": "Quick actions",
+      "transform": "Transform",
+      "appearance": "Appearance",
+      "character": "Character",
+      "connector": "Connector",
+      "align": "Align",
+      "pathfinder": "Pathfinder",
+      "paragraph": "Paragraph",
+      "link": "Linked drawing"
+    },
+    "fields": {
+      "size": "Size",
+      "w": "W",
+      "h": "H",
+      "background": "Background",
+      "position": "Position",
+      "rotate": "Rotate",
+      "cornerRadius": "Corner radius",
+      "fill": "Fill",
+      "stroke": "Stroke",
+      "weight": "Weight",
+      "opacity": "Opacity",
+      "font": "Font",
+      "fontSize": "Size",
+      "routing": "Routing",
+      "startCap": "Start",
+      "endCap": "End",
+      "blend": "Blend",
+      "leading": "Leading",
+      "tracking": "Tracking",
+      "kerning": "Kerning",
+      "auto": "Auto",
+      "align": "Align",
+      "indents": "Indents",
+      "spacing": "Spacing",
+      "indentLeft": "Left indent",
+      "indentRight": "Right indent",
+      "indentFirst": "First-line indent",
+      "spaceBefore": "Space before paragraph",
+      "spaceAfter": "Space after paragraph",
+      "file": "File"
+    },
+    "kinds": {
+      "rect": "Rectangle",
+      "ellipse": "Ellipse",
+      "polygon": "Polygon",
+      "path": "Path",
+      "text": "Text",
+      "group": "Group",
+      "image": "Image",
+      "connector": "Connector",
+      "instance": "Linked drawing",
+      "raster": "Pixels",
+      "compound": "Compound shape",
+      "object": "Object",
+      "layer": "Layer",
+      "clipGroup": "Clip group",
+      "clippingPath": "Clipping path"
+    },
+    "align": {
+      "left": "Align left",
+      "center": "Align centre",
+      "right": "Align right"
+    },
+    "routing": {
+      "straight": "Straight",
+      "orthogonal": "Right angles",
+      "curved": "Curved"
+    },
+    "cap": {
+      "none": "None",
+      "arrow": "Arrow",
+      "dot": "Dot"
+    },
+    "alignEdge": {
+      "left": "Align left edges",
+      "centerH": "Align horizontal centres",
+      "right": "Align right edges",
+      "top": "Align top edges",
+      "middleV": "Align vertical centres",
+      "bottom": "Align bottom edges"
+    },
+    "distributeH": "Distribute horizontally",
+    "distributeV": "Distribute vertically",
+    "alignTo": "Align to…",
+    "pathfinder": {
+      "unite": "Unite",
+      "minusFront": "Minus Front",
+      "intersect": "Intersect",
+      "exclude": "Exclude",
+      "expand": "Expand"
+    },
+    "kerning": {
+      "auto": "Auto",
+      "none": "None"
+    },
+    "link": {
+      "missing": "This file could not be read as a drawing. The link shows nothing until it can.",
+      "readAgain": "Read the file again"
+    }
+  },
+  "layers": {
+    "label": "Layers",
+    "layerFallback": "Layer",
+    "newLayer": "New layer",
+    "delete": "Delete selection",
+    "search": "Search layers",
+    "count": "{count, plural, one {# layer} other {# layers}}"
+  },
+  "options": {
+    "weight": "Weight",
+    "name": "Name",
+    "newArtboard": "New artboard",
+    "deleteArtboard": "Delete artboard"
+  },
+  "commands": {
+    "groups": {
+      "object": "Object",
+      "view": "View",
+      "file": "File"
+    },
+    "selectAll": "Select all",
+    "swapFillStroke": "Swap fill and stroke",
+    "defaultFillStroke": "Default fill and stroke",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fitArtboard": "Fit artboard in window",
+    "actualSize": "Actual size",
+    "resetRotation": "Reset view rotation",
+    "snapToGrid": "Snap to grid"
+  },
+  "hints": {
+    "tools": {
+      "select": "**Click** an object to select it | **Shift+Click** to add | **Drag** to move | **Alt+Drag** to copy",
+      "direct": "**Click** a shape to show its anchors | **Drag** on empty canvas to select anchors",
+      "directOnPath": "**Drag** an anchor or handle to move it | **Shift+Click** to add anchors | **Drag** on empty canvas to select anchors",
+      "lasso": "**Drag** around objects to select them | **Shift+Drag** to add",
+      "rect": "**Drag** to draw | **Shift+Drag** for a square | **Alt+Drag** from the centre",
+      "ellipse": "**Drag** to draw | **Shift+Drag** for a circle | **Alt+Drag** from the centre",
+      "polygon": "**Drag** from the centre to draw",
+      "star": "**Drag** from the centre to draw",
+      "line": "**Drag** to draw | **Shift+Drag** in 45° steps",
+      "connector": "**Click** two objects to connect them",
+      "pen": "**Click** to add a corner | **Drag** to add a smooth point",
+      "penDrawing": "**Click** the first point to close | **Enter** to finish | **Drag** for a smooth point",
+      "curvature": "**Click** to add a point the path runs through",
+      "curvatureDrawing": "**Click** the first point to close | **Enter** to finish",
+      "pencil": "**Drag** to draw a freehand path",
+      "eraser": "**Drag** across filled shapes to erase | **[ ]** to change the size",
+      "sketch": "**Click** to place points | **Enter** to finish | **Esc** to cancel",
+      "rotate": "**Drag** to rotate the selection | **Shift+Drag** in 15° steps",
+      "text": "**Click** to type | **Click** text to edit it",
+      "sticky": "**Click** to place a note",
+      "hand": "**Drag** to scroll | **Space** scrolls with any tool",
+      "zoom": "**Click** to zoom in | **Alt+Click** to zoom out | **Ctrl+Wheel** zooms with any tool",
+      "eyedropper": "**Click** a colour to take it for the active fill or stroke",
+      "wire": "**Drag** between two pins to connect them",
+      "symbol": "**Click** to place the symbol",
+      "junction": "**Click** on a wire to place a junction",
+      "netlabel": "**Click** a wire to name its net",
+      "addAnchor": "**Click** a path's segment to add an anchor",
+      "deleteAnchor": "**Click** an anchor to delete it",
+      "anchorPoint": "**Click** an anchor to make it a corner or smooth | **Drag** a corner to pull out handles | **Drag** a handle to move it alone",
+      "scissors": "**Click** an anchor or a segment to cut the path there",
+      "paintbrush": "**Drag** to paint a stroke | **[ ]** to change the size",
+      "artboard": "**Drag** the right or bottom edge to resize the artboard | **Shift+Drag** the corner to keep its proportions",
+      "rotateView": "**Drag** to turn the view | **Shift+Drag** in 15° steps | **Esc** to reset",
+      "lassoAnchors": "**Drag** around anchors to select them | **Shift+Drag** to add"
+    }
+  },
+  "status": {
+    "artboard": "Artboard",
+    "viewRotation": "View rotation",
+    "artboardN": "Artboard {n}"
+  },
+  "panels": {
+    "properties": "Properties",
+    "layers": "Layers",
+    "artboards": "Artboards",
+    "library": "Library",
+    "libraryUnavailable": "The library is not available here."
+  },
+  "operations": {
+    "offsetPath": {
+      "label": "Offset Path",
+      "description": "A new path the distance out from a shape's outline (inside it when negative), placed behind the shape with its paint.",
+      "params": {
+        "node": "Shape",
+        "distance": "Distance",
+        "join": "Corners"
+      },
+      "values": {
+        "join": {
+          "round": "Round",
+          "miter": "Miter"
+        }
+      }
+    },
+    "simplify": {
+      "label": "Simplify",
+      "description": "The path with fewer anchors on nearly the same outline; sharp corners stay corners.",
+      "params": {
+        "node": "Path",
+        "tolerance": "Tolerance"
+      }
+    },
+    "distribute": {
+      "label": "Distribute",
+      "description": "Space three or more objects along one axis: equal gaps between the first and the last, or a given gap from the first on.",
+      "params": {
+        "nodes": "Objects",
+        "axis": "Axis",
+        "gap": "Gap"
+      },
+      "values": {
+        "axis": {
+          "horizontal": "Horizontal",
+          "vertical": "Vertical"
+        }
+      }
+    },
+    "align": {
+      "label": "Align",
+      "description": "Bring objects to one edge or centre line of the box around them, or of the artboard. One object alone aligns to its artboard.",
+      "params": {
+        "nodes": "Objects",
+        "edge": "Edge",
+        "to": "Align to"
+      },
+      "values": {
+        "edge": {
+          "left": "Left edges",
+          "centerH": "Horizontal centres",
+          "right": "Right edges",
+          "top": "Top edges",
+          "middleV": "Vertical centres",
+          "bottom": "Bottom edges"
+        },
+        "to": {
+          "selection": "Selection",
+          "artboard": "Artboard"
+        }
+      }
+    },
+    "insertDrawing": {
+      "label": "Insert drawing",
+      "description": "Another drawing's first artboard, placed on the artboard shown in a new layer named after the file. A copy holds the drawing's shapes (each of its layers is a group); a link names the file and shows it as the file is each time this drawing is opened.",
+      "params": {
+        "drawing": "Drawing",
+        "mode": "Insert as"
+      },
+      "values": {
+        "mode": {
+          "copy": "Copy",
+          "link": "Link"
+        }
+      }
+    },
+    "export": {
+      "label": "Export",
+      "description": "The drawing's artboards as PNG, WebP, SVG or PDF files, written beside the drawing: one artboard, or each one (a file each; a PDF's pages). The drawing is not changed.",
+      "params": {
+        "format": "Format",
+        "artboards": "Artboards",
+        "page": "Artboard",
+        "scale": "Scale"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "webp": "WebP",
+          "svg": "SVG",
+          "pdf": "PDF"
+        },
+        "artboards": {
+          "current": "This one",
+          "all": "All"
+        }
+      }
+    }
+  },
+  "tools": {
+    "polygon": {
+      "label": "Polygon",
+      "options": {
+        "sides": "Sides"
+      }
+    },
+    "star": {
+      "label": "Star",
+      "options": {
+        "points": "Points",
+        "innerRadius": "Inner radius"
+      }
+    },
+    "paintbrush": {
+      "label": "Paintbrush",
+      "options": {
+        "brush": "Brush",
+        "size": "Size"
+      },
+      "values": {
+        "brush": {
+          "calligraphic45": "Calligraphic 45°",
+          "calligraphicRound": "Calligraphic round",
+          "taper": "Taper",
+          "taperEnd": "Taper end",
+          "ribbon": "Ribbon"
+        }
+      }
+    },
+    "eraser": {
+      "label": "Eraser",
+      "options": {
+        "size": "Size"
+      }
+    },
+    "sketch": {
+      "label": "Sketch",
+      "options": {
+        "shape": "Draw"
+      },
+      "values": {
+        "shape": {
+          "line": "Line",
+          "rect": "Rectangle",
+          "circle": "Circle",
+          "arc": "Arc",
+          "spline": "Spline",
+          "point": "Point"
+        }
+      }
+    },
+    "netlabel": {
+      "label": "Net label",
+      "options": {
+        "name": "Net"
+      }
+    }
+  }
+}

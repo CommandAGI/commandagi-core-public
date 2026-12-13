@@ -1,0 +1,12 @@
+{
+  "name": "@commandagi/opcua-client",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The local host's OPC UA client driver (IEC 62541) over node-opcua: browse, read, subscribe, and write and call under a grant (docs/devices.md § OPC UA). Not a core package: node-opcua is its dependency",
+  "main": "./driver.mjs",
+  "dependencies": {
+    "node-opcua": "2.187.23"
+  }
+}

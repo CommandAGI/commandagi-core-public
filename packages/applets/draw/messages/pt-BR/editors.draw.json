@@ -1,0 +1,595 @@
+{
+  "drawEditor": {
+    "menu": {
+      "insertLinkedFile": "Inserir arquivo vinculado…"
+    },
+    "dialog": {
+      "discardTitle": "Descartar alterações não salvas?",
+      "discardBody": "Suas últimas edições serão perdidas.",
+      "discardConfirm": "Descartar"
+    },
+    "badge": {
+      "linked": "Vinculado"
+    },
+    "defaults": {
+      "layerName": "Camada {n}",
+      "imageLayerName": "Imagem",
+      "stickyNoteText": "Nota",
+      "groupName": "Grupo"
+    },
+    "toast": {
+      "importNeedsHost": "Esta importação precisa de um host que possa criar arquivos para salvar como desenho em código.",
+      "saveAsFailed": "Não foi possível salvar {name}",
+      "couldntOpen": "Não foi possível abrir {name}",
+      "schematicRefused": "{reason}",
+      "sketchSolveFailed": "Não foi possível resolver o esboço: {message}",
+      "groupDifferentLayers": "Selecione formas na mesma camada para agrupá-las",
+      "pathfinderShapes": "O Pathfinder precisa de duas ou mais formas",
+      "compoundDifferentLayers": "Select shapes on the same layer to combine them",
+      "eraseCompoundRefused": "The eraser leaves a compound whole when it holds text, an image or a link. Expand it to erase it.",
+      "joinOpenPaths": "Unir precisa de dois caminhos abertos, ou de um",
+      "clipMaskShape": "O objeto de cima recorta os outros: ele precisa ser uma forma, não um texto nem um grupo"
+    }
+  },
+  "modes": {
+    "tools": {
+      "select": "Seleção",
+      "pen": "Caneta",
+      "rectangle": "Retângulo",
+      "ellipse": "Elipse",
+      "line": "Segmento de linha",
+      "polygon": "Polígono",
+      "text": "Texto",
+      "eyedropper": "Conta-gotas",
+      "connector": "Conector",
+      "stickyNote": "Nota adesiva",
+      "wire": "Fio",
+      "symbol": "Símbolo",
+      "junction": "Junção",
+      "netLabel": "Rótulo de rede",
+      "sketch": "Esboço com restrições",
+      "sketchLine": "Linha",
+      "sketchRect": "Retângulo",
+      "sketchCircle": "Círculo",
+      "sketchArc": "Arco",
+      "sketchSpline": "Spline",
+      "sketchPoint": "Ponto",
+      "directSelect": "Seleção direta",
+      "lasso": "Laço",
+      "star": "Estrela",
+      "curvature": "Curvatura",
+      "pencil": "Lápis",
+      "eraser": "Borracha",
+      "rotate": "Girar",
+      "hand": "Mão",
+      "zoom": "Zoom",
+      "addAnchor": "Adicionar ponto de ancoragem",
+      "deleteAnchor": "Excluir ponto de ancoragem",
+      "anchorPoint": "Ponto de ancoragem",
+      "paintbrush": "Pincel",
+      "scissors": "Tesoura",
+      "artboard": "Prancheta",
+      "rotateView": "Girar visualização"
+    },
+    "groups": {
+      "select": "Selecionar",
+      "shapes": "Formas",
+      "draw": "Desenhar",
+      "modify": "Modificar",
+      "type": "Texto",
+      "navigate": "Navegar",
+      "color": "Cor",
+      "schematic": "Esquemático"
+    }
+  },
+  "layersPanel": {
+    "blends": {
+      "normal": "Normal",
+      "multiply": "Multiplicar",
+      "screen": "Tela",
+      "overlay": "Sobreposição",
+      "darken": "Escurecer",
+      "lighten": "Clarear",
+      "dodge": "Dodge",
+      "burn": "Burn",
+      "hardLight": "Luz forte",
+      "softLight": "Luz suave",
+      "difference": "Diferença",
+      "exclusion": "Exclusão",
+      "hue": "Matiz",
+      "saturation": "Saturação",
+      "color": "Cor",
+      "luminosity": "Luminosidade"
+    }
+  },
+  "pagesPanel": {
+    "addPage": "Adicionar página",
+    "moveUp": "Mover para cima",
+    "moveDown": "Mover para baixo",
+    "duplicate": "Duplicar",
+    "delete": "Excluir"
+  },
+  "linkPicker": {
+    "title": "Inserir arquivo vinculado",
+    "searchPlaceholder": "Pesquisar desenhos e imagens",
+    "loading": "Carregando…",
+    "noMatches": "Nenhum arquivo correspondente.",
+    "empty": "Ainda não há desenhos nem imagens no seu Drive.",
+    "shared": "Compartilhado",
+    "close": "Fechar"
+  },
+  "sketch": {
+    "title": "Esboço",
+    "edit": "Editar esboço",
+    "done": "Concluído",
+    "hints": {
+      "line": "Clique para adicionar pontos; clique no primeiro ponto para fechar o laço. Clique duplo, Enter ou Esc para parar.",
+      "rect": "Clique em dois cantos opostos.",
+      "circle": "Clique no centro e depois em um ponto do círculo.",
+      "arc": "Clique no centro, depois no início e depois no fim, no sentido anti-horário.",
+      "spline": "Clique nos pontos por onde a curva passa; clique duplo ou Enter para terminar.",
+      "point": "Clique para posicionar um ponto.",
+      "select": "Selecione pontos e segmentos para restringi-los. Arraste um ponto para movê-lo; o esboço é recalculado."
+    },
+    "status": {
+      "loading": "Carregando o solucionador…",
+      "error": "Não foi possível carregar o solucionador: {message}",
+      "pending": "Ainda não resolvido",
+      "ok": "Totalmente definido",
+      "under": "{count, plural, one {# grau de liberdade restante} other {# graus de liberdade restantes}}",
+      "over": "Superdeterminado",
+      "inconsistent": "Restrições em conflito",
+      "conflicting": "Em conflito: {list}",
+      "redundant": "Redundante: {list}",
+      "problems": "Precisa de reparo: {list}",
+      "selectionFree": "{count, plural, =0 {seleção totalmente definida} one {a seleção ainda pode se mover em # direção} other {a seleção ainda pode se mover em # direções}}",
+      "constraintRef": "{label} #{n}"
+    },
+    "sections": {
+      "constrain": "Restringir",
+      "constraints": "Restrições",
+      "selection": "Seleção",
+      "placement": "Posicionamento",
+      "style": "Estilo"
+    },
+    "selection": {
+      "count": "{count, plural, one {# selecionado} other {# selecionados}}",
+      "none": "Nada selecionado"
+    },
+    "actions": {
+      "construction": "Construção",
+      "fix": "Fixar",
+      "unfix": "Desfixar",
+      "delete": "Excluir",
+      "driven": "Dirigido",
+      "driving": "Dirigente",
+      "remove": "Remover restrição"
+    },
+    "empty": "Ainda não há restrições.",
+    "operands": "Precisa de: {list}",
+    "operand": {
+      "point": "Ponto",
+      "line": "Linha",
+      "circleLike": "Círculo ou arco",
+      "curve": "Curva"
+    },
+    "constraints": {
+      "coincident": "Coincidente",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "parallel": "Paralela",
+      "perpendicular": "Perpendicular",
+      "tangent": "Tangente",
+      "equal": "Igual",
+      "pointOnLine": "Ponto na linha",
+      "midpoint": "Ponto médio",
+      "pointOnCircle": "Ponto no círculo",
+      "symmetric": "Simétrica",
+      "distance": "Distância",
+      "horizontalDistance": "Distância horizontal",
+      "verticalDistance": "Distância vertical",
+      "angle": "Ângulo",
+      "radius": "Raio"
+    },
+    "units": {
+      "mm": "mm",
+      "cm": "cm",
+      "in": "in",
+      "pt": "pt",
+      "px": "px"
+    },
+    "fields": {
+      "x": "Origem X",
+      "y": "Origem Y",
+      "unit": "Unidade",
+      "drawingScale": "Escala",
+      "strokeColor": "Linha",
+      "strokeWidth": "Largura",
+      "fill": "Preenchimento",
+      "noFill": "Sem preenchimento",
+      "annotations": "Mostrar restrições"
+    },
+    "valueAria": "Valor de {label}"
+  },
+  "actions": {
+    "offsetPath": "Deslocar caminho",
+    "simplify": "Simplificar",
+    "duplicate": "Duplicar",
+    "fill": "Preencher",
+    "lock": "Bloquear",
+    "unlock": "Desbloquear",
+    "group": "Agrupar",
+    "ungroup": "Desagrupar",
+    "arrange": "Organizar",
+    "toFront": "Trazer para frente",
+    "forward": "Avançar",
+    "backward": "Recuar",
+    "toBack": "Enviar para trás",
+    "align": "Alinhar",
+    "delete": "Excluir",
+    "convertToPath": "Converter em caminho",
+    "patternFill": "Preenchimento de padrão…",
+    "embedImage": "Incorporar imagem",
+    "linkImage": "Vincular a arquivo",
+    "makeClip": "Criar máscara de recorte",
+    "releaseClip": "Liberar máscara de recorte",
+    "join": "Unir",
+    "average": "Média",
+    "averageHorizontal": "Média horizontal",
+    "averageVertical": "Média vertical",
+    "toCorner": "Converter em canto",
+    "toSmooth": "Converter em suave",
+    "cutAtAnchor": "Cortar caminho no ponto de ancoragem",
+    "deleteAnchor": "Excluir ponto de ancoragem"
+  },
+  "properties": {
+    "label": "Propriedades",
+    "document": "Documento",
+    "objects": "{count, plural, one {# objeto} other {# objetos}}",
+    "pattern": "Padrão",
+    "none": "Nenhum",
+    "addPaint": "Adicionar {name}",
+    "removePaint": "Sem {name}",
+    "sections": {
+      "artboard": "Prancheta",
+      "quickActions": "Ações rápidas",
+      "transform": "Transformar",
+      "appearance": "Aparência",
+      "character": "Caractere",
+      "connector": "Conector",
+      "align": "Alinhar",
+      "pathfinder": "Pathfinder",
+      "paragraph": "Parágrafo",
+      "link": "Desenho vinculado"
+    },
+    "fields": {
+      "size": "Tamanho",
+      "w": "L",
+      "h": "A",
+      "background": "Fundo",
+      "position": "Posição",
+      "rotate": "Girar",
+      "cornerRadius": "Raio do canto",
+      "fill": "Preenchimento",
+      "stroke": "Contorno",
+      "weight": "Espessura",
+      "opacity": "Opacidade",
+      "font": "Fonte",
+      "fontSize": "Tamanho",
+      "routing": "Roteamento",
+      "startCap": "Início",
+      "endCap": "Fim",
+      "blend": "Mesclagem",
+      "leading": "Entrelinha",
+      "tracking": "Espaçamento entre letras",
+      "kerning": "Kerning",
+      "auto": "Automático",
+      "align": "Alinhar",
+      "indents": "Recuos",
+      "spacing": "Espaçamento",
+      "indentLeft": "Recuo à esquerda",
+      "indentRight": "Recuo à direita",
+      "indentFirst": "Recuo da primeira linha",
+      "spaceBefore": "Espaço antes do parágrafo",
+      "spaceAfter": "Espaço depois do parágrafo",
+      "file": "Arquivo"
+    },
+    "kinds": {
+      "rect": "Retângulo",
+      "ellipse": "Elipse",
+      "polygon": "Polígono",
+      "path": "Caminho",
+      "text": "Texto",
+      "group": "Grupo",
+      "image": "Imagem",
+      "connector": "Conector",
+      "instance": "Desenho vinculado",
+      "raster": "Pixels",
+      "compound": "Forma composta",
+      "object": "Objeto",
+      "layer": "Camada",
+      "clipGroup": "Grupo de recorte",
+      "clippingPath": "Caminho de recorte"
+    },
+    "align": {
+      "left": "Alinhar à esquerda",
+      "center": "Alinhar ao centro",
+      "right": "Alinhar à direita"
+    },
+    "routing": {
+      "straight": "Reta",
+      "orthogonal": "Ângulos retos",
+      "curved": "Curva"
+    },
+    "cap": {
+      "none": "Nenhum",
+      "arrow": "Seta",
+      "dot": "Ponto"
+    },
+    "alignEdge": {
+      "left": "Alinhar bordas esquerdas",
+      "centerH": "Alinhar centros horizontais",
+      "right": "Alinhar bordas direitas",
+      "top": "Alinhar bordas superiores",
+      "middleV": "Alinhar centros verticais",
+      "bottom": "Alinhar bordas inferiores"
+    },
+    "distributeH": "Distribuir horizontalmente",
+    "distributeV": "Distribuir verticalmente",
+    "alignTo": "Alinhar a…",
+    "pathfinder": {
+      "unite": "Unir",
+      "minusFront": "Subtrair à frente",
+      "intersect": "Interseção",
+      "exclude": "Excluir",
+      "expand": "Expand"
+    },
+    "kerning": {
+      "auto": "Automático",
+      "none": "Nenhum"
+    },
+    "link": {
+      "missing": "Este arquivo não pôde ser lido como desenho. O vínculo não mostra nada até que possa ser lido.",
+      "readAgain": "Ler o arquivo novamente"
+    }
+  },
+  "layers": {
+    "label": "Camadas",
+    "layerFallback": "Camada",
+    "newLayer": "Nova camada",
+    "delete": "Excluir seleção",
+    "search": "Pesquisar camadas",
+    "count": "{count, plural, one {# camada} other {# camadas}}"
+  },
+  "options": {
+    "weight": "Espessura",
+    "name": "Nome",
+    "newArtboard": "Nova prancheta",
+    "deleteArtboard": "Excluir prancheta"
+  },
+  "commands": {
+    "groups": {
+      "object": "Objeto",
+      "view": "Exibir",
+      "file": "Arquivo"
+    },
+    "selectAll": "Selecionar tudo",
+    "swapFillStroke": "Trocar preenchimento e contorno",
+    "defaultFillStroke": "Preenchimento e contorno padrão",
+    "zoomIn": "Aumentar zoom",
+    "zoomOut": "Diminuir zoom",
+    "fitArtboard": "Ajustar prancheta à janela",
+    "actualSize": "Tamanho real",
+    "resetRotation": "Redefinir rotação da visualização",
+    "snapToGrid": "Ajustar à grade"
+  },
+  "hints": {
+    "tools": {
+      "select": "**Clique** em um objeto para selecioná-lo | **Shift+Clique** para adicionar | **Arraste** para mover | **Alt+Arraste** para copiar",
+      "direct": "**Clique** em uma forma para mostrar seus pontos de ancoragem | **Arraste** em área vazia para selecionar pontos de ancoragem",
+      "directOnPath": "**Arraste** um ponto de ancoragem ou alça para movê-lo | **Shift+Clique** para adicionar pontos de ancoragem | **Arraste** em área vazia para selecionar pontos de ancoragem",
+      "lasso": "**Arraste** ao redor dos objetos para selecioná-los | **Shift+Arraste** para adicionar",
+      "rect": "**Arraste** para desenhar | **Shift+Arraste** para um quadrado | **Alt+Arraste** a partir do centro",
+      "ellipse": "**Arraste** para desenhar | **Shift+Arraste** para um círculo | **Alt+Arraste** a partir do centro",
+      "polygon": "**Arraste** a partir do centro para desenhar",
+      "star": "**Arraste** a partir do centro para desenhar",
+      "line": "**Arraste** para desenhar | **Shift+Arraste** em passos de 45°",
+      "connector": "**Clique** em dois objetos para conectá-los",
+      "pen": "**Clique** para adicionar um canto | **Arraste** para adicionar um ponto suave",
+      "penDrawing": "**Clique** no primeiro ponto para fechar | **Enter** para terminar | **Arraste** para um ponto suave",
+      "curvature": "**Clique** para adicionar um ponto por onde o caminho passa",
+      "curvatureDrawing": "**Clique** no primeiro ponto para fechar | **Enter** para terminar",
+      "pencil": "**Arraste** para desenhar um caminho à mão livre",
+      "eraser": "**Arraste** sobre formas preenchidas para apagar | **[ ]** para mudar o tamanho",
+      "sketch": "**Clique** para posicionar pontos | **Enter** para terminar | **Esc** para cancelar",
+      "rotate": "**Arraste** para girar a seleção | **Shift+Arraste** em passos de 15°",
+      "text": "**Clique** para digitar | **Clique** em um texto para editá-lo",
+      "sticky": "**Clique** para posicionar uma nota",
+      "hand": "**Arraste** para rolar | **Espaço** rola com qualquer ferramenta",
+      "zoom": "**Clique** para aumentar o zoom | **Alt+Clique** para diminuir | **Ctrl+Roda** aplica zoom com qualquer ferramenta",
+      "eyedropper": "**Clique** em uma cor para usá-la no preenchimento ou contorno ativo",
+      "wire": "**Arraste** entre dois pinos para conectá-los",
+      "symbol": "**Clique** para posicionar o símbolo",
+      "junction": "**Clique** em um fio para posicionar uma junção",
+      "netlabel": "**Clique** em um fio para nomear a rede",
+      "addAnchor": "**Clique** em um segmento do caminho para adicionar um ponto de ancoragem",
+      "deleteAnchor": "**Clique** em um ponto de ancoragem para excluí-lo",
+      "anchorPoint": "**Clique** em um ponto de ancoragem para torná-lo canto ou suave | **Arraste** um canto para puxar alças | **Arraste** uma alça para movê-la sozinha",
+      "scissors": "**Clique** em um ponto de ancoragem ou segmento para cortar o caminho ali",
+      "paintbrush": "**Arraste** para pintar um traço | **[ ]** para mudar o tamanho",
+      "artboard": "**Arraste** a borda direita ou inferior para redimensionar a prancheta | **Shift+Arraste** o canto para manter as proporções",
+      "rotateView": "**Arraste** para girar a visualização | **Shift+Arraste** em passos de 15° | **Esc** para redefinir",
+      "lassoAnchors": "**Arraste** ao redor dos pontos de ancoragem para selecioná-los | **Shift+Arraste** para adicionar"
+    }
+  },
+  "status": {
+    "artboard": "Prancheta",
+    "viewRotation": "Rotação da visualização",
+    "artboardN": "Prancheta {n}"
+  },
+  "panels": {
+    "properties": "Propriedades",
+    "layers": "Camadas",
+    "artboards": "Pranchetas",
+    "library": "Biblioteca",
+    "libraryUnavailable": "A biblioteca não está disponível aqui."
+  },
+  "operations": {
+    "offsetPath": {
+      "label": "Deslocar caminho",
+      "description": "Um novo caminho à distância da borda de uma forma (para dentro, quando negativa), posto atrás da forma com o seu preenchimento.",
+      "params": {
+        "node": "Forma",
+        "distance": "Distância",
+        "join": "Cantos"
+      },
+      "values": {
+        "join": {
+          "round": "Arredondado",
+          "miter": "Bisel"
+        }
+      }
+    },
+    "simplify": {
+      "label": "Simplificar",
+      "description": "O caminho com menos pontos de ancoragem e quase o mesmo contorno; cantos vivos continuam cantos.",
+      "params": {
+        "node": "Caminho",
+        "tolerance": "Tolerância"
+      }
+    },
+    "distribute": {
+      "label": "Distribuir",
+      "description": "Espaça três ou mais objetos ao longo de um eixo: intervalos iguais entre o primeiro e o último, ou um intervalo dado a partir do primeiro.",
+      "params": {
+        "nodes": "Objetos",
+        "axis": "Eixo",
+        "gap": "Intervalo"
+      },
+      "values": {
+        "axis": {
+          "horizontal": "Horizontal",
+          "vertical": "Vertical"
+        }
+      }
+    },
+    "align": {
+      "label": "Alinhar",
+      "description": "Leva objetos a uma borda ou linha central da caixa que os envolve, ou da prancheta. Um objeto sozinho se alinha à sua prancheta.",
+      "params": {
+        "nodes": "Objetos",
+        "edge": "Borda",
+        "to": "Alinhar a"
+      },
+      "values": {
+        "edge": {
+          "left": "Bordas esquerdas",
+          "centerH": "Centros horizontais",
+          "right": "Bordas direitas",
+          "top": "Bordas superiores",
+          "middleV": "Centros verticais",
+          "bottom": "Bordas inferiores"
+        },
+        "to": {
+          "selection": "Seleção",
+          "artboard": "Prancheta"
+        }
+      }
+    },
+    "insertDrawing": {
+      "label": "Inserir desenho",
+      "description": "A primeira prancheta de outro desenho, posta na prancheta exibida, em uma nova camada com o nome do arquivo. Uma cópia tem as formas do desenho (cada uma de suas camadas vira um grupo); um vínculo guarda o nome do arquivo e o mostra como o arquivo está cada vez que este desenho é aberto.",
+      "params": {
+        "drawing": "Desenho",
+        "mode": "Inserir como"
+      },
+      "values": {
+        "mode": {
+          "copy": "Cópia",
+          "link": "Vínculo"
+        }
+      }
+    },
+    "export": {
+      "label": "Exportar",
+      "description": "As pranchetas do desenho como arquivos PNG, WebP, SVG ou PDF, gravados ao lado do desenho: uma prancheta, ou cada uma (um arquivo cada; as páginas de um PDF). O desenho não é alterado.",
+      "params": {
+        "format": "Formato",
+        "artboards": "Pranchetas",
+        "page": "Prancheta",
+        "scale": "Escala"
+      },
+      "values": {
+        "format": {
+          "png": "PNG",
+          "webp": "WebP",
+          "svg": "SVG",
+          "pdf": "PDF"
+        },
+        "artboards": {
+          "current": "Esta",
+          "all": "Todas"
+        }
+      }
+    }
+  },
+  "tools": {
+    "polygon": {
+      "label": "Polígono",
+      "options": {
+        "sides": "Lados"
+      }
+    },
+    "star": {
+      "label": "Estrela",
+      "options": {
+        "points": "Pontas",
+        "innerRadius": "Raio interno"
+      }
+    },
+    "paintbrush": {
+      "label": "Pincel",
+      "options": {
+        "brush": "Pincel",
+        "size": "Tamanho"
+      },
+      "values": {
+        "brush": {
+          "calligraphic45": "Caligráfico 45°",
+          "calligraphicRound": "Caligráfico redondo",
+          "taper": "Afunilado",
+          "taperEnd": "Fim afunilado",
+          "ribbon": "Fita"
+        }
+      }
+    },
+    "eraser": {
+      "label": "Borracha",
+      "options": {
+        "size": "Tamanho"
+      }
+    },
+    "sketch": {
+      "label": "Esboço",
+      "options": {
+        "shape": "Desenhar"
+      },
+      "values": {
+        "shape": {
+          "line": "Linha",
+          "rect": "Retângulo",
+          "circle": "Círculo",
+          "arc": "Arco",
+          "spline": "Spline",
+          "point": "Ponto"
+        }
+      }
+    },
+    "netlabel": {
+      "label": "Rótulo de rede",
+      "options": {
+        "name": "Rede"
+      }
+    }
+  }
+}

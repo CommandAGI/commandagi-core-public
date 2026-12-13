@@ -1,0 +1,77 @@
+{
+  "operations": {
+    "create": {
+      "label": "Nueva tarea",
+      "description": "Una tarea es un documento `.task.tsx` en código (carpeta por defecto `Tasks/`), que es la fuente de verdad; el índice que leen las consultas se deriva de él. `assignees` son `user:<id>` o `agent:<id>`: una tarea asignada a un agente es trabajo que puede ejecutarse. `parentId` la anida como subtarea (una subtarea es una tarea: los mismos campos, su propio archivo). `projects` son ids de documentos de proyecto; una tarea puede estar en varios.",
+      "params": {
+        "title": "Título",
+        "glyph": "Símbolo",
+        "status": "Estado",
+        "priority": "Prioridad",
+        "assignees": "Responsables",
+        "projects": "Proyectos",
+        "blockedBy": "Bloqueado por",
+        "labels": "Etiquetas",
+        "startAt": "Comienza",
+        "dueAt": "Vence",
+        "body": "Detalle",
+        "threadId": "Hilo",
+        "parentId": "Subtarea de",
+        "dir": "Carpeta",
+        "taskKey": "Clave"
+      },
+      "values": {
+        "status": {
+          "todo": "Por hacer",
+          "doing": "En curso",
+          "blocked": "Bloqueado",
+          "done": "Hecho",
+          "cancelled": "Cancelado"
+        },
+        "priority": {
+          "none": "Sin prioridad",
+          "low": "Baja",
+          "medium": "Media",
+          "high": "Alta",
+          "urgent": "Urgente"
+        }
+      }
+    },
+    "update": {
+      "label": "Actualizar tarea",
+      "description": "Cambia una tarea (o una subtarea: son lo mismo) por su id. Solo cambian los campos que indicas; una lista sustituye a la lista. Un estado hecho o cancelado cierra la tarea y fija `closedAt`; reabrirla lo borra. Una escritura que pierde una carrera contra otra edición se rechaza (409 o 412) y nunca se fusiona: vuelve a leer la tarea con task_get y reintenta."
+    },
+    "assign": {
+      "label": "Responsables",
+      "description": "Define quién es responsable de la tarea abierta. La lista sustituye a la lista de la tarea.",
+      "params": {
+        "assignees": "Responsables"
+      }
+    },
+    "setProjects": {
+      "label": "Proyectos",
+      "description": "Define los proyectos en los que está la tarea abierta. La lista sustituye a la lista de la tarea.",
+      "params": {
+        "projects": "Proyectos"
+      }
+    },
+    "setBlockedBy": {
+      "label": "Bloqueado por",
+      "description": "Define las tareas que deben terminar antes que la tarea abierta. La lista sustituye a la lista de la tarea.",
+      "params": {
+        "blockedBy": "Bloqueado por"
+      }
+    }
+  },
+  "errors": {
+    "changed": "La tarea cambió desde que esta página la leyó, así que no se escribió nada. Recarga e inténtalo de nuevo.",
+    "unversioned": "Esta tarea se cargó sin versión, así que no se puede cambiar de forma segura. Recarga la página primero.",
+    "notCreated": "No se creó la tarea.",
+    "notSaved": "No se guardó el cambio.",
+    "offline": "No se escribió nada: es posible que estés sin conexión."
+  },
+  "picks": {
+    "agent": "Agente",
+    "notResolved": "No resuelto"
+  }
+}

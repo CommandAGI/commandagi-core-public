@@ -1,0 +1,26 @@
+{
+  "name": "@commandagi/app-music-eval",
+  "version": "0.1.0",
+  "license": "MIT",
+  "optionalEnv": [
+    "MUSIC_EVAL_TOKEN"
+  ],
+  "private": true,
+  "type": "module",
+  "description": "The canvas of the music app's picture where there is none: draws the op graph a song's code (.mus.tsx) declares (tracks, clips, notes) as a PNG with the app's own drawSongPicture on @napi-rs/canvas. The same graph the browser Music Studio edits.",
+  "scripts": {
+    "prepare-engine": "node scripts/prepare.mjs",
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "typecheck": "node scripts/prepare.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "fflate": "^0.8.3",
+    "nanoid": "^5.1.11",
+    "tsx": "^4.22.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

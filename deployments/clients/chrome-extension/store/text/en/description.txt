@@ -1,0 +1,27 @@
+CommandAGI puts this browser on your account as a machine of its own, so your agents can see and use your tabs.
+
+SIGN IN
+Click Sign in in the toolbar popup. A Chrome window opens on commandagi.com, where you sign in and approve "CommandAGI for Chrome". That is all: no desktop app is needed. The extension keeps only what renews this browser's connection, never a key to your account. You can end it at any time under Connected apps, or with Unpair.
+
+YOUR TABS
+An agent you give a grant can list your tabs and see which one you are looking at, watch or read any of them, and click, type and open pages in them. A click and a keystroke go through Chrome's DevTools protocol, so a page receives them as real input, in your own signed-in sessions. Chrome shows a bar while a tab is driven; cancel it and the agent stops on that tab at once.
+
+YOU DECIDE
+Signing in gives no agent any control. What an agent may do with this browser is what your standing grants on CommandAGI say, and every action is recorded before it is sent.
+
+A WIRED ROBOT
+The robot window holds a serial port open for a robot on USB, so the port outlives the tab. You pick the port once.
+
+WHAT IT CANNOT DO
+It cannot touch your computer: no files, no programs, no input outside the browser. It injects no scripts into pages. If you want your whole computer on CommandAGI, install the desktop app; when it runs, this extension hands it the tabs instead.
+
+THE PERMISSIONS IT ASKS FOR
+- debugger: trusted mouse and key events, tab screenshots, and a page read as text.
+- tabs: tab titles and addresses, so an agent can list them and you can pin one.
+- identity: the sign-in window.
+- native messaging: to detect the CommandAGI desktop app and defer to it.
+- storage: this browser's connection and your pinned tab.
+- api.commandagi.com, 127.0.0.1 and localhost: to put this browser on your account, or pair with the CommandAGI app on this computer.
+
+Support: https://commandagi.com/support
+Privacy: https://commandagi.com/legal/privacy
