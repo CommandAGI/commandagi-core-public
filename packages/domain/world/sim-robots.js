@@ -498,6 +498,7 @@ export function stepRobot(model, state, place, dt, gravity, held = null, substep
                 servo = j.maxTorque;
             else if (servo < -j.maxTorque)
                 servo = -j.maxTorque;
+            if (state.servoEffort) state.servoEffort[i] = servo;
             // What the links touch (ext) slows the joint, and a load beyond its torque limit stalls it or drives it back.
             const own = servo - j.damping * qd[i] + tg[i], e = ext ? ext[i] : 0, t0 = own + e;
             // What presses a finger on the body it grips: the torque its stop takes, less what the joint's friction holds.

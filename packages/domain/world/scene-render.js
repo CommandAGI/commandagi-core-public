@@ -250,9 +250,13 @@ export function renderScene(meshes, camera, {
         return [s, spec];
     };
 
-    for (const mesh of meshes) {
+    // Opaque depth first, then blend translucent surfaces. Depth continues
+    // to represent the nearest pane for subsequent overlays and sensors.
+    const solid = mesh => !(mesh.material?.opacity < 1);
+    for (const mesh of [...meshes.filter(solid), ...meshes.filter(m => !solid(m))]) {
         const p = mesh.positions, nm = smooth ? mesh.normals : null, c = mesh.color ?? [.7, .7, .7], mat = mesh.material ?? null;
         for (let t = 0; t + 8 < p.length; t += 9) {
+            const tint = mesh.colors?.length===p.length ? mesh.colors.subarray(t,t+3) : c;
             const P0 = [p[t], p[t + 1], p[t + 2]], P1 = [p[t + 3], p[t + 4], p[t + 5]], P2 = [p[t + 6], p[t + 7], p[t + 8]];
             const fn = unit(cross(sub(P1, P0), sub(P2, P0)));
             const N0 = nm ? [nm[t], nm[t + 1], nm[t + 2]] : fn;
@@ -260,7 +264,7 @@ export function renderScene(meshes, camera, {
             const N2 = nm ? [nm[t + 6], nm[t + 7], nm[t + 8]] : fn;
             const d = [P0, P1, P2].map(view.depthOf);
             if (d.every(z => z >= NEAR)) {
-                drawTriangle(view.project(P0), view.project(P1), view.project(P2), N0, N1, N2, c, mat);
+                drawTriangle(view.project(P0), view.project(P1), view.project(P2), N0, N1, N2, tint, mat);
                 continue;
             }
             if (d.every(z => z < NEAR) || !clip)
@@ -276,7 +280,7 @@ export function renderScene(meshes, camera, {
                 }
             }
             for (let i = 1; i + 1 < poly.length; i++)
-                drawTriangle(view.project(poly[0]), view.project(poly[i]), view.project(poly[i + 1]), polyN[0], polyN[i], polyN[i + 1], c, mat);
+                drawTriangle(view.project(poly[0]), view.project(poly[i]), view.project(poly[i + 1]), polyN[0], polyN[i], polyN[i + 1], tint, mat);
         }
     }
 
@@ -310,9 +314,10 @@ export function renderScene(meshes, camera, {
                 const r = c[0] * shade * 255 + spec;
                 const g = c[1] * shade * 255 + spec;
                 const b = c[2] * shade * 255 + spec;
-                data[i * 4] = r > 255 ? 255 : r;
-                data[i * 4 + 1] = g > 255 ? 255 : g;
-                data[i * 4 + 2] = b > 255 ? 255 : b;
+                const a = mat?.opacity ?? 1;
+                data[i*4] = a*Math.min(255,r)+(1-a)*data[i*4];
+                data[i*4+1] = a*Math.min(255,g)+(1-a)*data[i*4+1];
+                data[i*4+2] = a*Math.min(255,b)+(1-a)*data[i*4+2];
             }
     }
 

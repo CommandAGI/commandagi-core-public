@@ -2994,10 +2994,13 @@ export function humanoid(spec, { layout, scene, grounds = null }) {
                     Object.assign(want, looking ?? {});
                     want.neck_nod = (want.neck_nod ?? 0) + 0.06 * Math.sin(u * 2 * Math.PI / 3.3);
                     want.neck_lean = 0.05 * Math.sin(u * 2 * Math.PI / 5.1);
-                    want.elbow_r = (want.elbow_r ?? 0.18) + 0.5 + 0.25 * Math.max(0, Math.sin(u * 2 * Math.PI / 2.7));
-                    want.shoulder_r = (want.shoulder_r ?? 0) + 0.25 + 0.1 * Math.sin(u * 2 * Math.PI / 2.7);
-                    want.wrist_r = 0.2 * Math.sin(u * 2 * Math.PI / 1.9);
-                    want.elbow_l = (want.elbow_l ?? 0.18) + 0.2 * Math.max(0, Math.sin(u * 2 * Math.PI / 4.3 + 1));
+                    const gesture = Math.max(0,Math.sin(u*2*Math.PI/3.7))**2;
+                    want.elbow_r = .25 + .50*gesture;
+                    want.shoulder_r = .07 + .19*gesture;
+                    want.shoulder_r_twist = -.10*gesture;
+                    want.wrist_r = -.06 + .09*gesture;
+                    want.elbow_l = .21 + .055*Math.sin(u*2*Math.PI/4.3+1);
+                    want.wrist_l = -.04;
                 }
                 else if (act === 'look') {
                     if (looking)

@@ -1033,6 +1033,45 @@ export function buildArchitecturalRoomCad({ preset = 'modern_office' } = {}) {
         ));
     }
 
+    // Suspended ceiling, service drops and recessed socket plates.
+    const trim = [], panels = [], services = [];
+    const slab = (x,y,z,w,d,h) => extrudeSketch({
+        outer:sketchRect(x,y,w,d),depth:h,z0:z,
+    });
+    for (let i=-5;i<4;i++) for (let j=-6;j<2;j++) {
+        panels.push(slab(i*.6,j*.6+.1,3.06,.59,.59,.018));
+    }
+    for (let i=-5;i<=4;i++) trim.push(slab(i*.6-.30,-1.40,3.05,.016,4.8,.018));
+    for (let j=-6;j<=2;j++) trim.push(slab(-.6,j*.6-.20,3.05,5.4,.016,.018));
+    for (const x of [-1.66,-.45,.88,1.75]) {
+        trim.push(slab(x,1.591,.27,.13,.018,.085));
+        for (const dx of [-.03,.03]) for (const pin of [-.008,.008])
+            services.push(slab(x+dx+pin,1.581,.305,.004,.003,.014));
+        services.push(sweepTube({points:[[x,1.59,.355],[x,1.59,3.05]],radius:.007,sides:8}));
+    }
+    if (isIndustrial) {
+        for (const y of [-1.8,0,1.42]) {
+            for (let i=0;i<10;i++) {
+                const x=-3.2+i*.54;
+                services.push(sweepTube({points:[[x,y,2.76],[x+.27,y,3.04],[x+.54,y,2.76]],radius:.014,sides:6}));
+            }
+            trim.push(slab(-.5,y,2.72,5.4,.062,.045));
+        }
+    }
+    if (isDatacenter) {
+        for (let i=0;i<18;i++) {
+            const x=-1.7+.20*i;
+            services.push(sweepTube({points:[[x,.67,2.41],[x,.67,2.32],[x,.90,2.32],[x,.90,2.41]],radius:.004,sides:6}));
+        }
+        for (let i=0;i<7;i++) services.push(sweepTube({
+            points:[[-1.7,.67+i*.038,2.32],[1.7,.67+i*.038,2.32]],radius:.004,sides:6}));
+        for (let i=-2;i<=2;i++) trim.push(slab(i*.52,.13,2.05,.024,1.84,.04));
+        parts.push(P(slab(0,.13,2.09,2.10,1.84,.012),[.76,.86,.93],{opacity:.27,roughness:.22}));
+    }
+    parts.push(P(mergeMeshes(panels),[.77,.77,.74],{roughness:.96}));
+    parts.push(P(mergeMeshes(trim),[.62,.64,.65],{roughness:.34,metalness:.58}));
+    parts.push(P(mergeMeshes(services),[.28,.30,.32],{roughness:.48,metalness:.6}));
+
     return parts;
 }
 
@@ -1185,7 +1224,7 @@ function regularPolygon2D(cx, cy, r, sides, fillet = 0, rotOffset = 0) {
  *       curved brass bridge, wound copper bass strings, bright steel treble strings, & felt hammers!
  *     - 3 lathe-turned brass foot pedals (una corda, sostenuto, damper/sustain) in beveled pedal box!
  */
-export function buildAcousticPianoCad({ nWhiteKeys = 22 } = {}) {
+export function buildAcousticPianoCad({ nWhiteKeys = 22, liveSustain = false } = {}) {
     const parts = [];
     const nW = Math.max(7, Math.round(nWhiteKeys));
     const keyPitch = 0.0235;
@@ -1477,7 +1516,7 @@ export function buildAcousticPianoCad({ nWhiteKeys = 22 } = {}) {
         bevel: 0.003,
         frame: FRAME_XZ_FRONT([0, yCaseFront + 0.008, 0]),
     }));
-    for (const px of [-0.078, 0.0, 0.078]) {
+    for (const px of (liveSustain ? [-.078,0] : [-.078,0,.078])) {
         // Curved brass pedal arm protruding toward player (-Y)
         brassParts.push(sweepTube({
             points: [
@@ -1682,14 +1721,14 @@ export function buildRubberEraserCad({ length = 0.054, width = 0.022, height = 0
  *      Beveled linen covers, layered ivory paper block signatures, front title label plate,
  *      and continuous helical spiral wire binding (`sweepTube` 3D helix!).
  */
-export function buildExamNotebookCad({ width = 0.185, height = 0.245, thickness = 0.016 } = {}) {
+export function buildExamNotebookCad({ width = 0.185, height = 0.245, thickness = 0.016, open = false } = {}) {
     const coverT = 0.0022;
     const coverOuter = sketchRect(0, 0, width, height, [0.002, 0.010, 0.010, 0.002], 4);
     const backCover = extrudeSketch({ outer: coverOuter, depth: coverT, z0: 0, bevel: 0.0006 });
     const frontCover = extrudeSketch({ outer: coverOuter, depth: coverT, z0: thickness - coverT, bevel: 0.0006 });
 
     // Layered ivory paper block (4 distinct slightly beveled signatures catching crisp edge light!)
-    const pageH = thickness - coverT * 2;
+    const pageH = thickness - coverT * (open ? 1 : 2);
     const nLayers = 4;
     const layerH = pageH / nLayers;
     const pageOuter = sketchRect(0.0015, 0, width - 0.007, height - 0.008, [0.0015, 0.008, 0.008, 0.0015], 3);
@@ -1733,9 +1772,9 @@ export function buildExamNotebookCad({ width = 0.185, height = 0.245, thickness 
     const spiralWire = sweepTube({ points: helixPts, radius: 0.00085, sides: 7 });
 
     return [
-        P(mergeMeshes([backCover, frontCover]), [0.16, 0.24, 0.36], { roughness: 0.84, metalness: 0.02 }),
+        P(open ? backCover : mergeMeshes([backCover, frontCover]), [0.16, 0.24, 0.36], { roughness: 0.84, metalness: 0.02 }),
         P(mergeMeshes(pageMeshes), [0.95, 0.93, 0.88], { roughness: 0.82, metalness: 0.0 }),
-        P(label, [0.94, 0.92, 0.86], { roughness: 0.74, metalness: 0.0 }),
+        ...open ? [] : [P(label, [0.94, 0.92, 0.86], { roughness: 0.74, metalness: 0.0 })],
         P(spiralWire, [0.22, 0.24, 0.28], { roughness: 0.22, metalness: 0.90 }),
     ];
 }
@@ -1978,7 +2017,7 @@ export function buildBreadboardAndCircuitCad() {
             clearcoat: 0.92,
             opacity: 0.74,
             emissive: l.color,
-            emissiveIntensity: 0.85,
+            emissiveIntensity: 0,
         }));
         for (const dx of [-0.00127, 0.00127]) {
             leads.push(sweepTube({
@@ -2026,7 +2065,7 @@ export function buildMechanicalToolKitCad() {
  *      digital LCD bezel & tactile membrane keys, holed anodized aluminum draft-shield glass chamber
  *      w/ sliding door pulls, and lathe-turned brushed stainless-steel weighing pan (`revolveProfile`)!
  */
-export function buildAnalyticalBalanceCad() {
+export function buildAnalyticalBalanceCad({ openTop = false } = {}) {
     const parts = [];
     const W = 0.215, D = 0.210;
     const zBase = 0.012, zDeck = 0.088;
@@ -2175,6 +2214,7 @@ export function buildAnalyticalBalanceCad() {
         extrudeSketch({ outer: sketchRect(chY, chZMid, chD - 0.036, chH - 0.022, 0.002, 2), depth: 0.003, z0: chW * 0.5 - 0.0065, frame: FRAME_YZ() }),
         extrudeSketch({ outer: sketchRect(0, chY, chW - 0.022, chD - 0.022, 0.002, 2), depth: 0.003, z0: chZ0 + chH - 0.0065 }),
     ];
+    if (openTop) glassPanels.pop();
     parts.push(P(mergeMeshes(glassPanels), [0.78, 0.90, 0.96], { roughness: 0.06, metalness: 0.05, clearcoat: 0.95, opacity: 0.24 }));
 
     // 5. Lathe-turned brushed stainless-steel weighing pan + dark circular draft ring inside chamber!
@@ -2516,7 +2556,7 @@ export function buildCabinetBodyCad({ width = 0.60, depth = 0.48, height = 0.76,
  * 21b. Beveled Shaker Cabinet Door with Swept Brushed-Steel Pull Handle & Concealed Hinges
  *      (centered at origin, front face toward -Y).
  */
-export function buildCabinetDoorCad({ width = 0.552, height = 0.454, thickness = 0.020, hingeSide = 'left' } = {}) {
+export function buildCabinetDoorCad({ width = 0.552, height = 0.454, thickness = 0.020, hingeSide = 'left', pullProjection = 0.028 } = {}) {
     const ht = thickness * 0.5;
     // Holed beveled outer Shaker stile-and-rail frame
     const frame = extrudeSketch({
@@ -2543,8 +2583,8 @@ export function buildCabinetDoorCad({ width = 0.552, height = 0.454, thickness =
         sweepTube({
             points: [
                 [hx, -ht + 0.001, -0.068],
-                [hx, -ht - 0.028, -0.068],
-                [hx, -ht - 0.028, 0.068],
+                [hx, -ht - pullProjection, -0.068],
+                [hx, -ht - pullProjection, 0.068],
                 [hx, -ht + 0.001, 0.068],
             ],
             radius: 0.0058,
@@ -2589,6 +2629,7 @@ export function buildSlidingDrawerCad({
     fasciaWidth = 0.552,
     fasciaHeight = 0.168,
     wall = 0.014,
+    pullProjection = 0.028,
 } = {}) {
     const hw = width * 0.5, hd = depth * 0.5;
     const floorT = 0.010;
@@ -2622,8 +2663,8 @@ export function buildSlidingDrawerCad({
         sweepTube({
             points: [
                 [-0.072, yFront + 0.001, fasciaZ],
-                [-0.072, yFront - 0.028, fasciaZ],
-                [0.072, yFront - 0.028, fasciaZ],
+                [-0.072, yFront - pullProjection, fasciaZ],
+                [0.072, yFront - pullProjection, fasciaZ],
                 [0.072, yFront + 0.001, fasciaZ],
             ],
             radius: 0.0058,

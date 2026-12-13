@@ -23,6 +23,7 @@
  *   - createDomainMechanisms
  */
 
+import { DrumKit, NvmeBay, OilPainting } from './workplace-extensions.js';
 import {
     MATERIALS,
     StribeckFrictionModel,
@@ -428,7 +429,7 @@ export class AcousticPianoMechanism {
             if (!audioEngine.bodies || !audioEngine.bodies.has('piano-soundboard')) {
                 audioEngine.registerBody('piano-soundboard', {
                     position: this.position,
-                    source: this.acousticModel,
+                    source: { renderBlock: n => this.renderAudio(n) },
                     radiationGain: 1.0,
                 });
             }
@@ -745,11 +746,14 @@ export class WrittenExamMechanism {
         tiltRad = 0,
         azimuthRad = 0,
         dt = 1 / 120,
+        advanceClock = true,
         zClearanceM = undefined,
     } = {}) {
         const safeDt = Math.max(1e-6, finiteOr(dt, 1 / 120));
-        this.timeS += safeDt;
-        this.writingEngine.step(safeDt);
+        if (advanceClock) {
+            this.timeS += safeDt;
+            this.writingEngine.step(safeDt);
+        }
 
         const { key, mediumId, media, toolState } = this._resolveTool(toolKind);
         if (!tipWorldPos) {
@@ -933,8 +937,8 @@ export class WrittenExamMechanism {
      */
     updateFromBodies(bodyMap, contactForces = null, dt = 1 / 120) {
         const tools = [
-            { toolKind: 'hex-pencil', ids: ['hex-pencil', 'hex_pencil', 'pencil', 'pencil-hb'], defaultTipOffset: [0, 0, -0.085] },
-            { toolKind: 'rubber-eraser', ids: ['rubber-eraser', 'rubber_eraser', 'eraser'], defaultTipOffset: [0, 0, -0.010] },
+            { toolKind: 'hex-pencil', ids: ['hex-pencil', 'hex_pencil', 'pencil', 'pencil-hb'], defaultTipOffset: [.088,0,0] },
+            { toolKind: 'rubber-eraser', ids: ['rubber-eraser', 'rubber_eraser', 'eraser'], defaultTipOffset: [0,0,-.0055] },
             { toolKind: 'ballpoint-pen', ids: ['ballpoint-pen', 'ballpoint_pen', 'pen'], defaultTipOffset: [0, 0, -0.072] },
         ];
 
@@ -945,6 +949,7 @@ export class WrittenExamMechanism {
             const spec = tools[i];
             const found = getBodyEntry(bodyMap, spec.ids);
             if (!found) continue;
+            const advanceClock = !anyFound;
             anyFound = true;
             const b = found.body;
             const tipExplicit = extractVec3(b, ['tipWorldPos', 'tipPos']);
@@ -961,7 +966,7 @@ export class WrittenExamMechanism {
                     tipWorldPos = [pos[0] + worldOffset[0], pos[1] + worldOffset[1], pos[2] + worldOffset[2]];
                     if (q) {
                         // Body local +Z axis in world frame -> tilt away from vertical
-                        const axis = rotateVecByQuat([0, 0, 1], q);
+                        const axis = rotateVecByQuat(offset.map(x=>x/Math.max(1e-9,Math.hypot(...offset))), q);
                         tiltRad = Math.acos(clamp(Math.abs(axis[2]), 0, 1));
                         azimuthRad = Math.atan2(axis[1], axis[0]);
                     }
@@ -973,7 +978,7 @@ export class WrittenExamMechanism {
             const normalForceN = forceFromMap > 0 ? forceFromMap : Math.max(0, finiteOr(b.normalForceN, 0));
 
             results[spec.toolKind] = this.updateFromContact({
-                toolKind: spec.toolKind,
+                advanceClock, toolKind: spec.toolKind,
                 tipWorldPos,
                 tipVelWorld: vel,
                 normalForceN,
@@ -989,6 +994,11 @@ export class WrittenExamMechanism {
             this.writingEngine.step(safeDt);
         }
 
+        // The guide can keep the pencil resting on the sheet while the
+        // gripped rubber is moving. Play the tool doing the most work.
+        const contacts = Object.values(results).filter(r => r.contacted);
+        if (contacts.length) this.lastContactResult = contacts.reduce((a, b) =>
+            b.acousticExcitation > a.acousticExcitation ? b : a);
         return results;
     }
 
@@ -1121,7 +1131,7 @@ export class ElectronicsWorkbenchMechanism {
         this.screwAngularVel = 0;
         this.screwEngaged = false;
         this.fastenerSeated = false;
-        this._prevDriverYaw = null;
+        this._prevScrewYaw = null;
         this._frictionModel = new StribeckFrictionModel();
 
         // Soldering iron 2-node implicit ThermalNodeModel
@@ -1386,22 +1396,28 @@ export class ElectronicsWorkbenchMechanism {
             if (dPos && sPos) {
                 const xyDist = Math.hypot(dPos[0] - sPos[0], dPos[1] - sPos[1]);
                 const zDist = Math.abs(dPos[2] - sPos[2]);
-                screwEngaged = xyDist < 0.012 && zDist < 0.025;
+                screwEngaged = driver.body.slotContact === true && xyDist < .003 && zDist <= .004;
+                if (!screwEngaged) this._prevScrewYaw = null;
             }
-            if (typeof driver.body.torqueNm === 'number') {
+            // A vertical tool's yaw is singular. Measure the threaded body's
+            // actual axial displacement, including backlash and bit slippage.
+            if (screwEngaged && Number.isFinite(screw.body.restZ)) {
+                const turns = (screw.body.restZ - sPos[2]) / this.threadPitchM;
+                screwAngleDeltaRad = (turns - this.rotations) * TAU;
+            } else if (typeof driver.body.torqueNm === 'number') {
                 screwTorqueNm = driver.body.torqueNm;
             } else if (screwEngaged) {
-                const q = extractQuat(driver.body);
+                const q = extractQuat(screw.body);
                 if (q) {
                     const yaw = quatToYawZ(q);
-                    if (this._prevDriverYaw !== null) {
-                        let dYaw = yaw - this._prevDriverYaw;
+                    if (this._prevScrewYaw !== null) {
+                        let dYaw = yaw - this._prevScrewYaw;
                         while (dYaw > Math.PI) dYaw -= TAU;
                         while (dYaw < -Math.PI) dYaw += TAU;
                         // Clockwise rotation (-yaw around +Z) drives right-hand M3 screw inward
                         screwAngleDeltaRad = -dYaw;
                     }
-                    this._prevDriverYaw = yaw;
+                    this._prevScrewYaw = yaw;
                 }
             }
         }
@@ -1439,6 +1455,7 @@ export class ElectronicsWorkbenchMechanism {
             circuitConverged: this.circuitSolution.converged,
             screwDepthM: this.screwDepthM,
             rotations: this.rotations,
+            screwTurns: this.rotations,
             screwEngaged: this.screwEngaged,
             fastenerSeated: this.fastenerSeated,
             seated: this.fastenerSeated,
@@ -1749,7 +1766,7 @@ export class ScientificLabMechanism {
         let panNormalForceN;
         let focusAngleRad;
 
-        const pan = getBodyEntry(bodyMap, ['balance-pan', 'balance_pan', 'microbalance-pan', 'weighing-pan']);
+        const pan = getBodyEntry(bodyMap, ['lab-balance-pan', 'balance-pan', 'balance_pan', 'microbalance-pan', 'weighing-pan']);
         if (pan) {
             const fContact = lookupContactForceN(contactForces, pan.id);
             panNormalForceN = fContact > 0 ? fContact : Math.max(0, finiteOr(pan.body.normalForceN, 0));
@@ -1765,6 +1782,17 @@ export class ScientificLabMechanism {
             }
         }
 
+        const pipette = getBodyEntry(bodyMap, ['micropipette'])?.body;
+        if (pipette?.tipPos && Number.isFinite(pipette.stroke)) {
+            const [x,y,z] = pipette.tipPos;
+            const inside = (id,r,h) => {
+                const p = getBodyEntry(bodyMap,[id])?.body.pos;
+                return p && Math.hypot(x-p[0],y-p[1]) < r && Math.abs(z-p[2]) <= h;
+            };
+            const submerged = inside('lab-vial',.010,.024);
+            const vesselId = submerged ? 'source_vial' : inside('lab-plate-1',.04,.009) ? 'dest_well' : null;
+            this.fluidModel.movePlunger(pipette.stroke-this.fluidModel.plungerPosM,{vesselId,submerged});
+        }
         return this.step({ panNormalForceN, focusAngleRad, dt });
     }
 
@@ -2085,7 +2113,7 @@ export class EverydayArticulatedMechanism {
             }
         }
 
-        const sw = getBodyEntry(bodyMap, ['wall-light-switch', 'wall_light_switch', 'light-switch', 'toggle-switch']);
+        const sw = getBodyEntry(bodyMap, ['light-switch-toggle', 'wall-light-switch', 'wall_light_switch', 'light-switch', 'toggle-switch']);
         if (sw) {
             if (typeof sw.body.toggleAngleRad === 'number') {
                 toggleAngleRad = sw.body.toggleAngleRad;
@@ -2148,9 +2176,10 @@ export class EverydayArticulatedMechanism {
 // ---------------------------------------------------------------------------
 
 const PRESET_MECHANISM_MAP = Object.freeze({
-    piano_conservatory: ['piano'],
+    piano_conservatory: ['piano', 'drum'],
     piano: ['piano'],
-    creative_studio: ['piano'],
+    creative_studio: ['piano', 'painting'],
+    datacenter_noc: ['nvme'],
     written_exam_hall: ['exam'],
     written_exam: ['exam'],
     exam_hall: ['exam'],
@@ -2163,8 +2192,8 @@ const PRESET_MECHANISM_MAP = Object.freeze({
     everyday_manipulation: ['everyday'],
     everyday_room: ['everyday'],
     modern_office: ['everyday'],
-    all: ['piano', 'exam', 'electronics', 'lab', 'everyday'],
-    full_suite: ['piano', 'exam', 'electronics', 'lab', 'everyday'],
+    all: ['piano', 'exam', 'electronics', 'lab', 'everyday', 'drum', 'painting', 'nvme'],
+    full_suite: ['piano', 'exam', 'electronics', 'lab', 'everyday', 'drum', 'painting', 'nvme'],
 });
 
 /**
@@ -2206,6 +2235,10 @@ export class DomainMechanismSuite {
             this.mechanisms.everyday = this.everyday;
         }
 
+        if (include.has('painting')) this.mechanisms.painting = this.painting = new OilPainting(this.spec.canvas);
+        if (include.has('drum')) this.mechanisms.drum = this.drum = new DrumKit();
+        if (include.has('nvme')) this.mechanisms.nvme = this.nvme = new NvmeBay();
+
         // Optional shared ModalAcousticEngine if requested in spec
         this.audioEngine = this.spec.audioEngine
             ?? (this.spec.enableAudioEngine ? new ModalAcousticEngine(this.spec.audio ?? {}) : null);
@@ -2223,7 +2256,7 @@ export class DomainMechanismSuite {
      * @param {object} [engineState={}] - `{ bodies, bodyMap, contactForces, audioEngine, piano, exam, electronics, lab, everyday }`
      * @param {number} [dt=1/120]       - Timestep in seconds
      */
-    step(engineState = {}, dt = 1 / 120) {
+    step(engineState = {}, dt = 1 / 120, telemetry = true) {
         const safeDt = Math.max(1e-6, finiteOr(dt, 1 / 120));
         this.timeS += safeDt;
         this.stepCount += 1;
@@ -2289,7 +2322,20 @@ export class DomainMechanismSuite {
             }
         }
 
-        return this.getTelemetry();
+        if (bodyMap && (this.painting || this.drum || this.nvme)) {
+            const pose = id => {
+                const body = getBodyEntry(bodyMap, [id])?.body;
+                const pos = extractVec3(body, ['pos', 'at', 'position']);
+                const q = extractQuat(body) ?? [0,0,0,1];
+                return pos && {pos, axis: rotateVecByQuat([0,1,0], q), up: rotateVecByQuat([0,0,1], q)};
+            };
+            const force = id => lookupContactForceN(contactForces, id);
+            this.painting?.step(pose('oil-brush'), force, safeDt);
+            this.drum?.step(force, safeDt);
+            this.nvme?.step(pose, force);
+        }
+
+        return telemetry ? this.getTelemetry() : undefined;
     }
 
     renderAudio(nSamples = 1024, headEars = null) {
@@ -2334,6 +2380,11 @@ export class DomainMechanismSuite {
                 sympatheticEnergy: this.piano.sympatheticEnergy,
                 lastAudioRms: this.piano.lastAudioRms,
             };
+        }
+
+        if (this.painting) {
+            const {resX, resY} = this.painting.writingEngine;
+            visual.painting = {widthPx: resX, heightPx: resY, canvasRgb: this.painting.renderPageRgb()};
         }
 
         if (this.exam) {

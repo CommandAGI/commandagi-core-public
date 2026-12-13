@@ -887,6 +887,11 @@ export class SimEngine {
                                 const p = { x: q[0] + ct.x, y: q[1] + ct.y, z: q[2] + ct.z }, va = A.velocityAtPoint(p), vb = B.velocityAtPoint(p);
                                 const rx = va.x - vb.x, ry = va.y - vb.y, rz = va.z - vb.z, along = rx * nv.x + ry * nv.y + rz * nv.z;
                                 count++;
+                                // Optional instrumentation before a multi-body report loses the pair IDs.
+                                if (this.onContactPoint) {
+                                    const id = this.bodyByHandle.get(B.handle)?.id;
+                                    this.onContactPoint(s.id, id, impulse * perSecond, Math.hypot(rx-along*nv.x, ry-along*nv.y, rz-along*nv.z), [p.x,p.y,p.z]);
+                                }
                                 normal += impulse;
                                 slip += impulse * Math.hypot(rx - along * nv.x, ry - along * nv.y, rz - along * nv.z);
                                 wx += impulse * p.x;
@@ -1950,6 +1955,8 @@ export class SimEngine {
                 const vb = rb.velocityAtPoint({ x: c.p[0], y: c.p[1], z: c.p[2] }), other = c.robot ? c.link.rb : c.other;
                 const vo = other ? other.velocityAtPoint({ x: c.p[0], y: c.p[1], z: c.p[2] }) : { x: 0, y: 0, z: 0 };
                 const d = [vb.x - vo.x, vb.y - vo.y, vb.z - vo.z], dn = d[0] * c.n[0] + d[1] * c.n[1] + d[2] * c.n[2], t = d.map((x, i) => x - dn * c.n[i]), st = Math.hypot(...t);
+                if (c.robot && this.onContactPoint && c.N > 0)
+                    this.onContactPoint(c.robot.id, B.id, c.N*c.share/dt, st, c.p);
                 if (st > SLIP)
                     for (let i = 0; i < 3; i++)
                         c.J[i] -= c.mu * c.N * c.share * t[i] / st;
@@ -2061,6 +2068,8 @@ export class SimEngine {
                 rb.raw.applyImpulseAtPoint({ x: J[0], y: J[1], z: J[2] }, { x: pb[0] * this.k, y: pb[1] * this.k, z: pb[2] * this.k }, true);
                 for (let i = 0; i < 3; i++)
                     h.impulse[i] += F[i] * dt;
+                if (this.onContactPoint && mag > 0)
+                    this.onContactPoint(r.id, h.body.id, press / arm * grip.share, Math.hypot(...vr), pb);
                 h.reaction.push({ joint: grip.joint, p: pb, F: F.map(x => -x) });
             }
         }

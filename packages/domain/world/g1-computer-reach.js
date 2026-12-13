@@ -76,10 +76,27 @@ function gainsOf(jointName) {
 /**
  * Create a closed-loop computer-use upper-body controller for a real floating Unitree G1 / G1-Dex3 in `SimEngine`.
  */
-export function createG1ComputerReach({ scene, definition, unit = 'g1' }) {
+export function createG1ComputerReach({ scene, definition, unit = 'g1', calibrateTip = true }) {
     const g1 = g1Model(definition, unit);
     const bmodel = bodyModel(scene, definition, unit);
     const hasHands = Boolean(g1.hands.left && g1.hands.right);
+
+    // The collider mesh is in the drawn frame. Average its distal cap relative
+    // to the centre of mass, along the direction away from the last hinge.
+    const pads = {};
+    if (hasHands && calibrateTip) for (const side of ['left','right']) {
+        const node = `${side}_hand_index_1_link`;
+        const joint = definition.links.find(l => l.node === node)?.joint;
+        const dynamics = definition.channels.find(c => c.id === 'joints')?.dynamics;
+        const body = dynamics?.bodies.find(b => b.node === node);
+        if (!joint?.origin_mm || !body?.hulls_mm?.length) continue;
+        const axis = body.com_mm.map((x,i) => x - joint.origin_mm[i]);
+        const vertices = body.hulls_mm.flat().map(v => v.map((x,i) => x - body.com_mm[i]));
+        const distance = v => v.reduce((s,x,i) => s + axis[i]*x,0)/Math.hypot(...axis);
+        const end = Math.max(...vertices.map(distance));
+        const pad = vertices.filter(v => distance(v) >= end - 2);
+        pads[side] = axis.map((_,i) => pad.reduce((s,v) => s+v[i],0) / pad.length / 1000);
+    }
 
     const limits = {};
     const rest = {};
@@ -116,7 +133,7 @@ export function createG1ComputerReach({ scene, definition, unit = 'g1' }) {
         const pose = bodyPose(engine.layout, frame, fingerBody);
         if (!pose) return [0, 0.35, 0.80];
         // Small forward offset to tip pad of index_1_link (or rubber hand fingertip)
-        const off = hasHands ? [0.024, 0.0, 0.0] : [0.155, 0.0, 0.0];
+        const off = hasHands ? pads[side] ?? [0.024, 0.0, 0.0] : [0.155, 0.0, 0.0];
         const [x, y, z, w] = pose.q;
         const tx = 2 * (y * off[2] - z * off[1]);
         const ty = 2 * (z * off[0] - x * off[2]);
@@ -145,11 +162,14 @@ export function createG1ComputerReach({ scene, definition, unit = 'g1' }) {
         const tx = 2 * (y * dz - z * dy);
         const ty = 2 * (z * dx - x * dz);
         const tz = 2 * (x * dy - y * dx);
-        return [
+        const drawn = [
             (dx + w * tx + y * tz - z * ty) * 1000,
             (dy + w * ty + z * tx - x * tz) * 1000,
             (dz + w * tz + x * ty - y * tx) * 1000,
         ];
+        if (!calibrateTip) return drawn;
+        const {origin,cols} = bmodel.hand[side];
+        return cols.map(col => col.reduce((s,x,i) => s+x*(drawn[i]-1000*origin[i]),0));
     }
 
     /**

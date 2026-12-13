@@ -1,3 +1,5 @@
+import { installExtensions } from './workplace-extensions.js';
+import { CABINET_PULL_PROJECTION, installHardware } from './workplace-hardware.js';
 /**
  * Comprehensive Suite of 13 Genuinely Distinct, 100% Grounded Parametric B-Rep CAD Environments
  * for CommandAGI SimEngine:
@@ -328,8 +330,8 @@ function buildRetroCrtTerminalCad({ width = 0.42, height = 0.32, depth = 0.28 } 
     parts.push(P(
         extrudeSketch({
             outer: sketchRect(0, 0, width - 0.020, height - 0.020, 0.022, 4),
-            depth: depth - 0.055,
-            z0: -hd + 0.052,
+            depth: depth - 0.044,
+            z0: -hd + 0.041,
             bevel: 0.008,
             draft: 0.036,
             frame: FRAME_XZ_BACK(),
@@ -1222,6 +1224,33 @@ function buildBenchPsuCad() {
     ];
 }
 
+// Segmented joinery within the plinth and switch pier collision envelopes.
+// Each rail has its own bevel so the reveals catch light at grazing angles.
+function buildCabinetSupportsCad(width, depth, height, pier = false) {
+    const layer = (z0, z1, inset, bevel) => extrudeSketch({
+        outer: sketchRect(0, 0, width - 2 * inset, depth - 2 * inset, 0.004, 3),
+        depth: z1 - z0, z0, bevel,
+    });
+    const base = pier ? 0.084 : 0.026;
+    const crown = height - 0.016;
+    const oak = [0.39, 0.26, 0.17];
+    const parts = [
+        P(layer(0, base, 0, 0.002), oak, { roughness: 0.46, clearcoat: 0.18 }),
+        P(layer(base, crown, pier ? 0 : 0.006, 0.002), pier ? [0.84, 0.81, 0.74] : oak,
+            { roughness: pier ? 0.74 : 0.49 }),
+        P(layer(crown, height, 0, 0.002), oak, { roughness: 0.39, clearcoat: 0.23 }),
+    ];
+    if (!pier) {
+        const ribs = [];
+        for (let i = -16; i <= 16; i++) ribs.push(extrudeSketch({
+            outer: sketchRect(i * 0.016, -depth / 2 + 0.003, 0.011, 0.006, 0.001, 2),
+            depth: crown - base, z0: base, bevel: 0.0007,
+        }));
+        parts.push(P(mergeMeshes(ribs), [0.47, 0.33, 0.21], { roughness: 0.42 }));
+    }
+    return parts;
+}
+
 /** Residential beveled wall light switch plate + recessed toggle bezel (centered at origin). */
 function buildLightSwitchPlateCad() {
     const plate = extrudeSketch({
@@ -1232,15 +1261,22 @@ function buildLightSwitchPlateCad() {
         bevel: 0.002,
         frame: FRAME_XZ_BACK(),
     });
-    return [P(plate, [0.94, 0.93, 0.90], { roughness: 0.28, metalness: 0.02, clearcoat: 0.35 })];
+    const screws = [-0.041, 0.041].map(z => revolveProfile({
+        profile: [[0, 0], [0.0035, 0], [0.003, 0.0008], [0, 0.0008]],
+        origin: [0, -0.005, z], axis: [0, -1, 0], segments: 12,
+    }));
+    return [
+        P(plate, [0.94, 0.93, 0.90], { roughness: 0.28, metalness: 0.02, clearcoat: 0.35 }),
+        P(mergeMeshes(screws), [0.64, 0.62, 0.58], { roughness: 0.34, metalness: 0.83 }),
+    ];
 }
 
 /** Bistable wall toggle switch lever (centered at origin, protruding toward -Y). */
 function buildLightSwitchToggleCad() {
     const toggle = extrudeSketch({
         outer: sketchRect(0, 0, 0.011, 0.022, 0.0025, 2),
-        depth: 0.026,
-        z0: -0.013,
+        depth: 0.040,
+        z0: -0.020,
         bevel: 0.0018,
         draft: 0.0015,
         frame: FRAME_XZ_BACK(),
@@ -1514,7 +1550,7 @@ function buildComputerPeripheralCluster({
             anchor_b: [0, 0, 0],
             axis: [0, 0, 1],
             limits: [-OFFICE_KEYBOARD.keyTravel, 0.0],
-            motor: { target: 0.0, stiffness: k.stiffness, damping: k.damping },
+            motor: { target: (0.0045 * Math.sqrt(k.widthU) * 9.81 + 0.10) / k.stiffness, stiffness: k.stiffness, damping: k.damping },
         });
     }
 
@@ -1653,6 +1689,7 @@ export function buildWorkplaceEnvironment({
     frictionVariance = 1.0,
     dustParticleCount = 130,
     includeHumans = true,
+    draftingGuide = false,
 } = {}) {
     const key = WORKPLACE_PRESETS.includes(preset) ? preset : 'modern_office';
     const meta = WORKPLACE_METADATA[key];
@@ -1720,7 +1757,7 @@ export function buildWorkplaceEnvironment({
             { id: 'studio-puck', type: 'fixed', shape: { type: 'box', hx: 0.098, hy: 0.098, hz: 0.048 }, at: [0.96, 0.68, topZ + 0.048], color: [0.76, 0.78, 0.82] },
             { id: 'wing-notebook', type: 'fixed', shape: { type: 'box', hx: 0.092, hy: 0.122, hz: 0.008 }, at: [1.02, 0.18, topZ + 0.008], rot: rotZ(-12), color: [0.18, 0.26, 0.38] },
             { id: 'plant-l', type: 'fixed', shape: { type: 'cylinder', r: 0.19, half: 0.18 }, at: [-1.28, 1.25, 0.18], color: [0.84, 0.80, 0.74] },
-            { id: 'chair-1', type: 'fixed', shape: { type: 'cylinder', r: 0.26, half: 0.23 }, at: [1.22, 1.18, 0.23], rot: rotZ(-45), color: [0.18, 0.20, 0.25] },
+            { id: 'chair-1', type: 'fixed', shape: { type: 'cylinder', r: 0.26, half: 0.23 }, at: [1.92, .58, .23], rot: rotZ(90), color: [0.18, 0.20, 0.25] },
         );
 
         const pc = buildComputerPeripheralCluster({
@@ -1747,11 +1784,15 @@ export function buildWorkplaceEnvironment({
         if (includeHumans) {
             humans = [
                 { id: 'maya', at: [-0.95, 1.05, 0.0], yaw: -0.45, look: HUMAN_LOOKS.maya },
-                { id: 'marcus', at: [1.62, 0.58, 0.0], yaw: 2.85, look: HUMAN_LOOKS.marcus },
+                { id: 'marcus', at: [1.58, .58, 0], yaw: Math.PI, look: HUMAN_LOOKS.marcus },
             ];
             humanPolicies = [
                 { id: 'maya-act', kind: 'humanoid', unit: 'maya', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'marcus', seconds: 10 }] },
-                { id: 'marcus-act', kind: 'humanoid', unit: 'marcus', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'maya', seconds: 10 }] },
+                { id: 'marcus-act', kind: 'humanoid', unit: 'marcus', repeat: true, routine: [
+                    {do:'sit',seat:[1.92,.58,.46],facing:Math.PI},
+                    {do:'idle',activity:'talk',with:'maya',seconds:8},
+                    {do:'stand'},
+                ] },
             ];
         }
         cameraPresets = {
@@ -1999,13 +2040,9 @@ export function buildWorkplaceEnvironment({
             { id: 'tr-base-l', type: 'fixed', shape: { type: 'box', hx: 0.08, hy: 0.06, hz: 0.008 }, at: [-0.54, monY - 0.07, topZ + 0.008], color: [0.74, 0.77, 0.81] },
             { id: 'tr-neck-l', type: 'fixed', shape: { type: 'box', hx: 0.022, hy: 0.016, hz: 0.125 }, at: [-0.54, monY - 0.07, topZ + 0.133], color: [0.74, 0.77, 0.81] },
             { id: 'tr-mon-l', type: 'fixed', shape: { type: 'box', hx: 0.23, hy: 0.012, hz: 0.145 }, at: [-0.55, monY - 0.09, monZ], rot: rotZ(-24), color: [0.10, 0.12, 0.16] },
-            { id: 'led-tr-l1', type: 'fixed', shape: { type: 'box', hx: 0.16, hy: 0.004, hz: 0.018 }, at: [-0.54, monY - 0.105, monZ + 0.048], rot: rotZ(-24), color: [0.10, 0.92, 0.50] },
-            { id: 'led-tr-l2', type: 'fixed', shape: { type: 'box', hx: 0.14, hy: 0.004, hz: 0.016 }, at: [-0.54, monY - 0.105, monZ - 0.024], rot: rotZ(-24), color: [0.96, 0.32, 0.32] },
             { id: 'tr-base-r', type: 'fixed', shape: { type: 'box', hx: 0.08, hy: 0.06, hz: 0.008 }, at: [0.54, monY - 0.07, topZ + 0.008], color: [0.74, 0.77, 0.81] },
             { id: 'tr-neck-r', type: 'fixed', shape: { type: 'box', hx: 0.022, hy: 0.016, hz: 0.125 }, at: [0.54, monY - 0.07, topZ + 0.133], color: [0.74, 0.77, 0.81] },
             { id: 'tr-mon-r', type: 'fixed', shape: { type: 'box', hx: 0.23, hy: 0.012, hz: 0.145 }, at: [0.55, monY - 0.09, monZ], rot: rotZ(24), color: [0.10, 0.12, 0.16] },
-            { id: 'led-tr-r1', type: 'fixed', shape: { type: 'box', hx: 0.16, hy: 0.004, hz: 0.018 }, at: [0.54, monY - 0.105, monZ + 0.044], rot: rotZ(24), color: [0.20, 0.76, 0.98] },
-            { id: 'led-tr-r2', type: 'fixed', shape: { type: 'box', hx: 0.13, hy: 0.004, hz: 0.016 }, at: [0.54, monY - 0.105, monZ - 0.028], rot: rotZ(24), color: [0.98, 0.78, 0.18] },
             // LED market ticker wall
             { id: 'led-ticker-1', type: 'fixed', shape: { type: 'box', hx: 1.65, hy: 0.015, hz: 0.036 }, at: [0, 1.61, 1.60], color: [0.10, 0.90, 0.56] },
             { id: 'led-ticker-2', type: 'fixed', shape: { type: 'box', hx: 1.65, hy: 0.015, hz: 0.024 }, at: [0, 1.61, 1.49], color: [0.20, 0.68, 0.98] },
@@ -2106,7 +2143,7 @@ export function buildWorkplaceEnvironment({
             computer: pc.computerSpec,
             lab: {
                 benchTopZ: labBenchTopZ,
-                balancePanPos: [-0.56, 0.592, labBenchTopZ + 0.115],
+                balancePanPos: [-0.56, 0.592, labBenchTopZ + 0.111],
                 microscopePos: [-0.10, 0.56, labBenchTopZ],
                 vialPos: [-0.46, 0.34, labBenchTopZ + 0.024],
                 platePos: [-0.34, 0.34, labBenchTopZ + 0.009],
@@ -2371,7 +2408,7 @@ export function buildWorkplaceEnvironment({
             // Full B-rep Acoustic Studio Piano grounded flush at z = 0 (`at: [0, 0.46, 0.58]`, `hz: 0.58` -> bottom at 0.0!)
             { id: 'piano-body', type: 'fixed', shape: { type: 'box', hx: 0.42, hy: 0.20, hz: 0.58 }, at: [pianoX, pianoY, 0.58], color: [0.07, 0.075, 0.09] },
             // Wooden piano bench tucked behind standing robot space, flush on z = 0
-            { id: 'piano-bench', type: 'fixed', shape: { type: 'box', hx: 0.34, hy: 0.17, hz: 0.24 }, at: [0.0, -0.58, 0.24], color: [0.07, 0.075, 0.09] },
+            { id: 'piano-bench', type: 'fixed', shape: { type: 'box', hx: 0.34, hy: 0.17, hz: 0.24 }, at: [0.0, -0.85, 0.24], color: [0.07, 0.075, 0.09] },
             // Potted conservatory olive tree in corner
             { id: 'plant-cons', type: 'fixed', shape: { type: 'cylinder', r: 0.19, half: 0.18 }, at: [-1.32, 1.24, 0.18], color: [0.82, 0.76, 0.68] },
         );
@@ -2433,7 +2470,7 @@ export function buildWorkplaceEnvironment({
                 anchor_b: [0, 0, 0],
                 axis: [0, 0, 1],
                 limits: [-0.010, 0.0],
-                motor: { target: 0.0, stiffness: isSharp ? 42 : 36, damping: 1.5 },
+                motor: { target: .006, stiffness: isSharp ? 60 : 80, damping: 2.2 },
             });
             cadBodyLooks.set(bodyId, buildPianoKeyCad({ hx, hy, hz, isSharp }));
             pianoKeyBodyIds.push(bodyId);
@@ -2574,7 +2611,7 @@ export function buildWorkplaceEnvironment({
             anchor_b: [0, 0, 0],
             axis: [0, 0, 1],
             limits: [-0.0022, 0.0],
-            motor: { target: 0.0, stiffness: 52, damping: 1.8 },
+            motor: { target: .0005, stiffness: 120, damping: 1.4 },
         });
         contacts.push(
             { id: 'bb-switch-board', a: ['bb-tact-switch'], b: ['breadboard-circuit', 'esd-mat'], collide: false },
@@ -2587,12 +2624,12 @@ export function buildWorkplaceEnvironment({
             switchBodyId: 'bb-tact-switch',
             switchJointId: 'j-bb-switch',
             ledPositions: [
-                [0.012, 0.391, 0.761],
-                [0.036, 0.391, 0.761],
-                [0.060, 0.391, 0.761],
+                [0.012, 0.391, bbTopZ + .007],
+                [0.036, 0.391, bbTopZ + .007],
+                [0.060, 0.391, bbTopZ + .007],
             ],
             screwdriverBodyId: 'phillips-screwdriver',
-            fastenerPos: [-0.20, 0.38, matTopZ + 0.032],
+            fastenerPos: [-0.20, 0.38, matTopZ + 0.038],
         };
 
         if (includeHumans) {
@@ -2619,27 +2656,29 @@ export function buildWorkplaceEnvironment({
             baseboardColor: [0.84, 0.82, 0.78],
         }));
 
-        const cabX = 0.0, cabY = 0.56, cabW = 0.60, cabD = 0.48, cabH = 0.76;
+        const cabX = 0.0, cabY = 0.59, cabW = 0.60, cabD = 0.48, cabH = 0.76;
+        const standH = 0.30;
         const doorW = 0.552, doorH = 0.454, doorT = 0.020;
-        const doorZ = 0.082 + doorH * 0.5 + 0.002; // 0.311 m
-        const doorY = cabY - cabD * 0.5 - doorT * 0.5; // 0.310 m
+        const doorZ = standH + 0.082 + doorH * 0.5 + 0.002;
+        const doorY = cabY - cabD * 0.5 - doorT * 0.5;
         const drawerD = 0.415, drawerH = 0.136;
-        const drawerZ = 0.576 + drawerH * 0.5; // 0.644 m
-        const drawerY = cabY - cabD * 0.5 + drawerD * 0.5; // 0.5275 m
+        const drawerZ = standH + 0.576 + drawerH * 0.5;
+        const drawerY = cabY - cabD * 0.5 + drawerD * 0.5;
         const sideTableH = 0.56;
 
-        furnitureSpec = { kind: 'articulated_wood_steel_cabinet', widthM: cabW, depthM: cabD, heightM: cabH };
+        furnitureSpec = { kind: 'articulated_wood_steel_cabinet', widthM: cabW, depthM: cabD, heightM: cabH + standH };
         bodies.push(
-            // Articulated Cabinet Carcass grounded flush at z = 0 at [0.0, 0.56, 0.0]
-            { id: 'cabinet-body', type: 'fixed', shape: { type: 'box', hx: cabW / 2, hy: cabD / 2, hz: cabH / 2 }, at: [cabX, cabY, cabH / 2], color: [0.58, 0.42, 0.27] },
+            // Raised storage unit with recessed plinth.
+            { id: 'cabinet-plinth', type: 'fixed', shape: { type: 'box', hx: 0.278, hy: 0.21, hz: standH / 2 }, at: [cabX, cabY, standH / 2], color: [0.26, 0.19, 0.16] },
+            { id: 'cabinet-body', type: 'fixed', shape: { type: 'box', hx: cabW / 2, hy: cabD / 2, hz: cabH / 2 }, at: [cabX, cabY, standH + cabH / 2], color: [0.58, 0.42, 0.27] },
             // Separate physics-articulated Hinged Shaker Door (real revolute Z hinge!)
             { id: 'cabinet-door', type: 'dynamic', shape: { type: 'box', hx: doorW / 2, hy: doorT / 2, hz: doorH / 2 }, at: [cabX, doorY, doorZ], mass: 2.2, friction: 0.5, linear_damping: 1.5, angular_damping: 2.5, color: [0.58, 0.42, 0.27] },
             // Separate physics-articulated Sliding Drawer (real prismatic Y rail!)
             { id: 'cabinet-drawer', type: 'dynamic', shape: { type: 'box', hx: 0.26, hy: drawerD / 2, hz: drawerH / 2 }, at: [cabX, drawerY, drawerZ], mass: 1.8, friction: 0.45, linear_damping: 2.5, angular_damping: 4.0, color: [0.80, 0.68, 0.48] },
             // Architectural right-side switch pier/panel grounded flush at z = 0 + wall plate + bistable toggle lever!
-            { id: 'switch-panel', type: 'fixed', shape: { type: 'box', hx: 0.14, hy: 0.08, hz: 0.72 }, at: [0.56, 0.48, 0.72], color: [0.89, 0.87, 0.82] },
-            { id: 'light-switch-plate', type: 'fixed', shape: { type: 'box', hx: 0.038, hy: 0.005, hz: 0.059 }, at: [0.56, 0.396, 1.04], color: [0.94, 0.93, 0.90] },
-            { id: 'light-switch-toggle', type: 'dynamic', shape: { type: 'box', hx: 0.006, hy: 0.013, hz: 0.011 }, at: [0.56, 0.382, 1.04], mass: 0.015, friction: 0.55, linear_damping: 2.0, angular_damping: 1.2, color: [0.95, 0.94, 0.91] },
+            { id: 'switch-panel', type: 'fixed', shape: { type: 'box', hx: 0.075, hy: 0.08, hz: 0.72 }, at: [0.38, 0.40, 0.72], color: [0.89, 0.87, 0.82] },
+            { id: 'light-switch-plate', type: 'fixed', shape: { type: 'box', hx: 0.038, hy: 0.005, hz: 0.059 }, at: [0.38, 0.315, 0.94], color: [0.94, 0.93, 0.90] },
+            { id: 'light-switch-toggle', type: 'dynamic', shape: { type: 'box', hx: 0.006, hy: 0.020, hz: 0.011 }, at: [0.38, 0.294, 0.94], mass: 0.015, friction: 0.55, linear_damping: 2.0, angular_damping: 1.2, color: [0.95, 0.94, 0.91] },
             // Low residential oak side table (z = 0.56 m) with ceramic mug & notebook + potted olive tree!
             { id: 'side-table', type: 'fixed', shape: { type: 'box', hx: 0.25, hy: 0.23, hz: sideTableH / 2 }, at: [-0.68, 0.54, sideTableH / 2], color: [0.64, 0.48, 0.32] },
             { id: 'side-table-mug', type: 'dynamic', shape: { type: 'cylinder', r: 0.038, half: 0.048 }, at: [-0.58, 0.46, sideTableH + 0.048], mass: 0.32, friction: 0.6, color: [0.92, 0.90, 0.86] },
@@ -2654,7 +2693,7 @@ export function buildWorkplaceEnvironment({
                 type: 'revolute',
                 a: 'cabinet-body',
                 b: 'cabinet-door',
-                anchor_a: [-doorW * 0.5, (cabY - cabD * 0.5 - 0.004) - cabY, doorZ - cabH * 0.5],
+                anchor_a: [-doorW * 0.5, (cabY - cabD * 0.5 - 0.004) - cabY, doorZ - standH - cabH * 0.5],
                 anchor_b: [-doorW * 0.5, 0.006, 0.0],
                 axis: [0, 0, 1],
                 limits: [-1.85, 0.0],
@@ -2666,7 +2705,7 @@ export function buildWorkplaceEnvironment({
                 type: 'prismatic',
                 a: 'cabinet-body',
                 b: 'cabinet-drawer',
-                anchor_a: [0.0, drawerY - cabY, drawerZ - cabH * 0.5],
+                anchor_a: [0.0, drawerY - cabY, drawerZ - standH - cabH * 0.5],
                 anchor_b: [0, 0, 0],
                 axis: [0, -1, 0],
                 limits: [0.0, 0.30],
@@ -2679,10 +2718,18 @@ export function buildWorkplaceEnvironment({
                 a: 'light-switch-plate',
                 b: 'light-switch-toggle',
                 anchor_a: [0, -0.004, 0],
-                anchor_b: [0, 0.010, 0],
+                anchor_b: [0, 0.017, 0],
                 axis: [1, 0, 0],
-                limits: [-0.45, 0.45],
-                motor: { target: 0.30, stiffness: 1.2, damping: 0.12 },
+                limits: [-0.35, 0.35],
+                motor: { target: 0, stiffness: 0, damping: 0.0004 },
+            },
+            // Compressed spring between a fixed seat and the lever. The
+            // line of force crosses the pivot when the lever is horizontal.
+            {
+                id: 'j-switch-detent', type: 'spring',
+                a: 'light-switch-plate', b: 'light-switch-toggle',
+                anchor_a: [0, -0.012, 0], anchor_b: [0, -0.001, 0],
+                spring: { rest: 0.016, stiffness: 1200, damping: 0.8 },
             },
         );
 
@@ -2692,21 +2739,24 @@ export function buildWorkplaceEnvironment({
             { id: 'switch-toggle-plate', a: ['light-switch-toggle'], b: ['light-switch-plate', 'switch-panel'], collide: false },
         );
 
-        cadBodyLooks.set('cabinet-door', buildCabinetDoorCad({ width: doorW, height: doorH, thickness: doorT, hingeSide: 'left' }));
+        cadBodyLooks.set('cabinet-door', buildCabinetDoorCad({ width: doorW, height: doorH, thickness: doorT, hingeSide: 'left', pullProjection: CABINET_PULL_PROJECTION }));
         cadBodyLooks.set('light-switch-plate', buildLightSwitchPlateCad());
         cadBodyLooks.set('light-switch-toggle', buildLightSwitchToggleCad());
         cadBodyLooks.set('side-table-mug', buildCeramicEspressoMugCad());
 
         interactiveSpec = {
+            // The dynamic bodies supply the hinge and rail dynamics.
+            // There is no magnetic catch in this cabinet.
+            everyday: { drawerMaxExtensionM: 0.30, drawerMassKg: 1.8, doorLatchPeakTorqueNm: 0 },
             cabinetDoorBodyId: 'cabinet-door',
             cabinetDoorJointId: 'j-cabinet-door',
-            cabinetDoorHandlePos: [doorW * 0.5 - 0.036, doorY - doorT * 0.5 - 0.028, doorZ],
+            cabinetDoorHandlePos: [doorW * 0.5 - 0.036, doorY - doorT * 0.5 - CABINET_PULL_PROJECTION, doorZ],
             drawerBodyId: 'cabinet-drawer',
             drawerJointId: 'j-cabinet-drawer',
-            drawerHandlePos: [0.0, drawerY - drawerD * 0.5 - 0.048, 0.648],
+            drawerHandlePos: [0.0, drawerY - drawerD * 0.5 - 0.020 - CABINET_PULL_PROJECTION, drawerZ + 0.004],
             lightSwitchBodyId: 'light-switch-toggle',
             lightSwitchJointId: 'j-light-switch',
-            lightSwitchPos: [0.56, 0.382, 1.04],
+            lightSwitchPos: [0.38, 0.294, 0.94],
         };
 
         if (includeHumans) {
@@ -2720,9 +2770,9 @@ export function buildWorkplaceEnvironment({
             ];
         }
         cameraPresets = {
-            hero_cam: { eye: [-0.94, -0.78, 1.24], target: [0.08, 0.44, 0.64] },
+            hero_cam: { eye: [0.86, -0.65, 1.60], target: [0.08, 0.25, 0.83] },
             overview_cam: { eye: [-1.78, -1.42, 1.88], target: [0.0, 0.58, 0.66] },
-            detail_cam: { eye: [0.36, -0.22, 0.94], target: [0.16, 0.36, 0.68] },
+            detail_cam: { eye: [0.61, -0.28, 1.05], target: [0.23, 0.33, 0.80] },
         };
     }
 
@@ -2779,7 +2829,10 @@ export function buildWorkplaceEnvironment({
         placeBase('tr-frame', buildTradingTurretFrameCad({ width: 1.92, depth: 0.80, topZ }));
     } else if (key === 'wet_lab_clinic') {
         placeBase('lab-bench-main', buildLabIslandBenchCad({ width: 1.20, depth: 0.78, height: 0.800 }));
-        placeBase('lab-balance', buildAnalyticalBalanceCad());
+        const balance = buildAnalyticalBalanceCad({ openTop: true });
+        const pan = balance.pop();
+        cadBodyLooks.set('lab-balance-pan', [{ ...pan, local: transformMesh(pan.local, { at: [0,-.012,-.108] }) }]);
+        cadBodyLooks.set('lab-balance', shiftPartsZ(balance, -.044));
         placeBase('lab-microscope', buildOpticalMicroscopeCad());
         placeBase('lab-bottle-1', buildReagentBottleCad({ liquidColor: [0.18, 0.62, 0.84], capColor: [0.12, 0.36, 0.78] }));
         placeBase('lab-bottle-2', buildReagentBottleCad({ liquidColor: [0.84, 0.54, 0.16], capColor: [0.76, 0.22, 0.16] }));
@@ -2800,13 +2853,13 @@ export function buildWorkplaceEnvironment({
         placeBase('cw-notebook', buildExamNotebookCad());
     } else if (key === 'piano_conservatory') {
         // Strip baked static white/black key meshes (indices 1 & 2) so our 22 live articulated keys move cleanly!
-        const fullPianoParts = buildAcousticPianoCad({ nWhiteKeys: 13 });
+        const fullPianoParts = buildAcousticPianoCad({ nWhiteKeys: 13, liveSustain: true });
         const livePianoCabinetParts = fullPianoParts.filter((_, idx) => idx !== 1 && idx !== 2);
         placeBase('piano-body', livePianoCabinetParts);
         placeBase('piano-bench', buildPianoBenchCad());
     } else if (key === 'written_exam_hall') {
         placeBase('exam-table', buildMapleExamTableCad({ width: 1.12, depth: 0.68, topZ }));
-        placeBase('exam-notebook', buildExamNotebookCad({ width: 0.185, height: 0.245, thickness: 0.012 }));
+        placeBase('exam-notebook', buildExamNotebookCad({ width: 0.185, height: 0.245, thickness: 0.012, open: true }));
         placeBase('exam-chair', buildWoodenExamChairCad());
     } else if (key === 'electronics_workbench') {
         placeBase('esd-bench', buildEsdWorkbenchCad({ width: 1.50, depth: 0.76, topZ }));
@@ -2815,12 +2868,25 @@ export function buildWorkplaceEnvironment({
         placeBase('bench-scope', buildOscilloscopeCad());
         placeBase('bench-psu', buildBenchPsuCad());
     } else if (key === 'everyday_manipulation') {
+        for (const id of ['cabinet-plinth', 'switch-panel']) {
+            const { hx, hy, hz } = byId.get(id).shape;
+            placeBase(id, buildCabinetSupportsCad(2 * hx, 2 * hy, 2 * hz, id === 'switch-panel'));
+        }
         placeBase('cabinet-body', buildCabinetBodyCad({ width: 0.60, depth: 0.48, height: 0.76 }));
-        placeBase('cabinet-drawer', buildSlidingDrawerCad({ width: 0.520, depth: 0.415, height: 0.136, fasciaWidth: 0.552, fasciaHeight: 0.168 }));
+        placeBase('cabinet-drawer', buildSlidingDrawerCad({ width: 0.520, depth: 0.415, height: 0.136, fasciaWidth: 0.552, fasciaHeight: 0.168, pullProjection: CABINET_PULL_PROJECTION }));
         placeBase('side-table', buildLowSideTableCad({ width: 0.50, depth: 0.46, height: 0.56 }));
         placeBase('side-table-notebook', buildExamNotebookCad());
     }
 
+    installHardware(bodies, constraints, contacts, draftingGuide);
+    installExtensions(key, {bodies, constraints, contacts, cadBodyLooks, interactiveSpec});
+    if (draftingGuide && key==='written_exam_hall') {
+        interactiveSpec.draftingGuide = true;
+        const rot = [0, Math.SQRT1_2, 0, Math.SQRT1_2];
+        cadBodyLooks.set('hex-pencil',cadBodyLooks.get('hex-pencil').map(p=>({
+            ...p,local:transformMesh(p.local,{rot})
+        })));
+    }
     const grounding = auditWorkstationGrounding(bodies);
 
     return {
