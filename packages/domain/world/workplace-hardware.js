@@ -143,3 +143,35 @@ export function installHardware(bodies, constraints, contacts, draftingGuide) {
         }
     }
 }
+
+// Two opposing nylon key probes on the Franka finger pads. Each probe moves
+// with its own jaw and contributes its mass and inertia to that joint.
+export function typingProbes(device) {
+    const definition = structuredClone(device);
+    const channel = definition.channels.find(c => c.id === 'joints');
+    const parts = [];
+    const half = [3.5,1.8,8], center = [0,1.8,62.5]; // mm in each jaw
+    const volume = 8*half[0]*half[1]*half[2];
+    const mass = volume*1e-9*1150;
+    for (const name of ['fr3_finger_joint1','fr3_finger_joint2']) {
+        const link = channel.dynamics.links.find(l => l.after === name);
+        if (!link) throw Error('The paired typing probes fit the FR3 hand only');
+        const total = link.mass_kg+mass;
+        const delta = center.map((v,i)=>(v-link.com_mm[i])/1000);
+        const reduced = link.mass_kg*mass/total;
+        for (let i=0;i<3;i++) {
+            const j=(i+1)%3, k=(i+2)%3;
+            link.inertia_kg_m2[i] += reduced*(delta[j]**2+delta[k]**2)
+                + mass*(half[j]**2+half[k]**2)*1e-6/3;
+            link.com_mm[i] += delta[i]*1000*mass/total;
+        }
+        for (const [index,i,j] of [[3,0,1],[4,0,2],[5,1,2]])
+            link.inertia_kg_m2[index] -= reduced*delta[i]*delta[j];
+        link.mass_kg = total;
+        link.cad_volume_mm3 += volume;
+        link.hulls_mm.push(corners(...center,...half));
+        parts.push({name,center:center.map(v=>v/1000),half:half.map(v=>v/1000)});
+    }
+    channel.kinematics.tip_mm[2]=channel.dynamics.gripper.origin_mm[2]+center[2]+half[2];
+    return {definition,parts};
+}
