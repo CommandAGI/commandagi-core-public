@@ -5,7 +5,7 @@
 // map @commandagi/* onto the vendored tree + stubs.
 import { cp, rm, mkdir, access } from "node:fs/promises";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join, dirname, relative } from "node:path";
+import { join, dirname, relative, basename } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -13,6 +13,7 @@ const root = join(here, "..");
 // The repo root is the directory holding pnpm-workspace.yaml, found by walking up rather than by a
 // fixed parent count — the 2026-09-22 restructure deepened every path and silently broke the count.
 const repo = process.env.REPO_ROOT || findRepoRoot(root);
+const superRepo = basename(repo) === "core" && existsSync(join(dirname(repo), "pnpm-workspace.yaml")) ? dirname(repo) : repo;
 function findRepoRoot(from) {
   for (let dir = from; dir !== dirname(dir); dir = dirname(dir))
     if (existsSync(join(dir, "pnpm-workspace.yaml"))) return dir;
@@ -86,14 +87,14 @@ const copies = [
   // The Rust SDK crate a `.rs` file compiles against (its manifest and sources: no dependencies, src/rust.ts names
   // it), and the document scripts/rust-seed.mjs compiles to build it into the image's seed.
   // The TypeScript SDK's sources `@commandagi/document` imports as `commandagi/src/*` (the SDK's own subpath).
-  [join(repo, "sdk/typescript/src"), join(root, "vendor/sdk/typescript/src")],
-  [join(repo, "sdk/rust/Cargo.toml"), join(root, "vendor/sdk/rust/Cargo.toml")],
-  [join(repo, "sdk/rust/src"), join(root, "vendor/sdk/rust/src")],
-  [join(repo, "working/home+user-commandagi+examples/mechanical/code/Mounting plate.3d.rs"), join(root, "vendor/examples/Mounting plate.3d.rs")],
+  [join(superRepo, "sdk/typescript/src"), join(root, "vendor/sdk/typescript/src")],
+  [join(superRepo, "sdk/rust/Cargo.toml"), join(root, "vendor/sdk/rust/Cargo.toml")],
+  [join(superRepo, "sdk/rust/src"), join(root, "vendor/sdk/rust/src")],
+  [join(superRepo, "working/home+user-commandagi+examples/mechanical/code/Mounting plate.3d.rs"), join(root, "vendor/examples/Mounting plate.3d.rs")],
   // The same plate as a `.3d.tsx`: its through cut is the image's check of the kernel's shape moves (scripts/feature-moves.test.ts).
-  [join(repo, "working/home+user-commandagi+examples/mechanical/code/Mounting plate.3d.tsx"), join(root, "vendor/examples/Mounting plate.3d.tsx")],
+  [join(superRepo, "working/home+user-commandagi+examples/mechanical/code/Mounting plate.3d.tsx"), join(root, "vendor/examples/Mounting plate.3d.tsx")],
   // The seeded open-loft shell scripts/shell-validity.test.ts rebuilds: a test reads the vendored copy, since the image has no /repo.
-  [join(repo, "tests/workbench/fixtures/drives/user-mock-linus/hardware/Camera cowl.3d.tsx"), join(root, "vendor/examples/Camera cowl.3d.tsx")],
+  [join(superRepo, "tests/workbench/fixtures/drives/user-mock-linus/hardware/Camera cowl.3d.tsx"), join(root, "vendor/examples/Camera cowl.3d.tsx")],
 ];
 // The source build this vendor/ was made from is recorded by `commandagi threed install` after this step
 // (local-host/threed-build.mjs); a vendor/ made again here is from no recorded source until then.
@@ -103,7 +104,7 @@ await rm(join(root, "vendor/SOURCE"), { force: true });
 {
   const { staleBuild } = await import(pathToFileURL(join(repo, "packages", "runtime", "local-host", "built-from.mjs")).href);
   const sandbox = join(repo, "packages", "appkit", "workbench", "dist-apps", "code");
-  const stale = existsSync(sandbox) ? staleBuild(sandbox, repo, { what: "the code sandbox (packages/appkit/workbench/dist-apps/code)" }) : null;
+  const stale = existsSync(sandbox) ? staleBuild(sandbox, superRepo, { what: "the code sandbox (packages/appkit/workbench/dist-apps/code)" }) : null;
   if (stale) {
     console.error(`prepare: ${stale}`);
     process.exit(1);

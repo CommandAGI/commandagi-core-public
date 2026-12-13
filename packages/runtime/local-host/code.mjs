@@ -30,6 +30,7 @@ import path from 'node:path';
 import { compileRust, RUST_FILE } from './rust.mjs';
 import { readableWithin, resolveWithin } from './paths.mjs';
 import { staleBuild } from './built-from.mjs';
+import { repoRoot } from './paths.mjs';
 import { probeMedia } from './media-probe.mjs';
 /** The bounds of one headless run. */
 export const HEADLESS_LIMITS = Object.freeze({
@@ -66,7 +67,7 @@ const CHILD = fileURLToPath(new URL('./code-child.mjs', import.meta.url));
  * one (the desktop app's Electron, Node 20). A check of the desktop app's host asks this (code-sandbox.test.mjs).
  */
 export const permissionFlag = () => (process.allowedNodeEnvironmentFlags.has('--permission') ? '--permission' : '--experimental-permission');
-const CHECKOUT = fileURLToPath(new URL('../../../', import.meta.url));
+const CHECKOUT = repoRoot;
 const BUNDLED = fileURLToPath(new URL('../../appkit/workbench/dist-apps/code/', import.meta.url));
 /**
  * Why the checkout's bundled sandbox is not what the checkout builds now (another SDK commit, a changed compiler), or
