@@ -4,3 +4,6 @@
 [submodule "packages/domain/kicad-library"]
 	path = packages/domain/kicad-library
 	url = https://github.com/CommandAGI/commandagi-kicad-library.git
+[submodule "sdk/typescript"]
+	path = sdk/typescript
+	url = https://github.com/CommandAGI/commandagi-sdk-typescript.git

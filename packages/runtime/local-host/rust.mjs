@@ -33,6 +33,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import os from 'node:os';
 import path from 'node:path';
+import { repoRoot } from './paths.mjs';
 
 export const RUST_LIMITS = Object.freeze({
     /** Wall-clock time for one compile (a first one builds the SDK crate too). */
@@ -48,7 +49,7 @@ export const RUST_LIMITS = Object.freeze({
 });
 export const RUST_FILE = /\.rs$/i;
 export const RUST_TARGET = 'wasm32-unknown-unknown';
-export const rustSdkDir = () => process.env.COMMANDAGI_RUST_SDK || fileURLToPath(new URL('../../../sdk/rust/', import.meta.url));
+export const rustSdkDir = () => process.env.COMMANDAGI_RUST_SDK || path.join(repoRoot, 'sdk/rust/');
 export const rustCacheDir = () => process.env.COMMANDAGI_RUST_CACHE || path.join(os.tmpdir(), `commandagi-rust-${typeof process.getuid === 'function' ? process.getuid() : 'user'}`);
 const MAP_CRATE = () => path.join(rustSdkDir(), 'map');
 

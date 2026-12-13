@@ -3,3 +3,7 @@ dist/
 .turbo/
 *.tsbuildinfo
 .DS_Store
+packages/appkit/workbench/dist-apps/
+packages/runtime/speech/models/
+packages/applets/data/duckdb-extensions/
+packages/applets/docs/eval/layout

@@ -1,3 +1,11 @@
 packages:
   - "packages/*/*"
   - "deployments/clients/*"
+  - "sdk/typescript"
+
+overrides:
+  semver: "^7.6.3"
+
+patchedDependencies:
+  manifold-3d@3.5.1: patches/manifold-3d@3.5.1.patch
+  subtls@0.5.0: patches/subtls@0.5.0.patch

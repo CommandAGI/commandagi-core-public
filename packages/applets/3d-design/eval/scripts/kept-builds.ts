@@ -24,13 +24,14 @@ import { gatherImports } from "../../../../domain/document/code/imports";
 import { createEngine } from "../src/engine.js";
 import { loadOcct } from "../src/occ.js";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
+const CORE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
+const ROOT = path.basename(CORE_ROOT) === "core" ? path.dirname(CORE_ROOT) : CORE_ROOT;
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
-const OUT = path.resolve(arg("--out") ?? path.join(ROOT, "packages/appkit/workbench/dist-apps/kept-builds"));
+const OUT = path.resolve(arg("--out") ?? path.join(CORE_ROOT, "packages/appkit/workbench/dist-apps/kept-builds"));
 const CACHE = arg("--cache") ? path.resolve(arg("--cache")!) : null;
-const { runCodeHeadless } = await import(path.join(ROOT, "packages/runtime/local-host/code.mjs"));
+const { runCodeHeadless } = await import(path.join(CORE_ROOT, "packages/runtime/local-host/code.mjs"));
 const { ensureCodeSandbox } = await import(path.join(ROOT, "scripts/workbench/code-sandbox.mjs"));
-const { readOntology, importTextAt } = await import(path.join(ROOT, "packages/runtime/local-host/ontology.mjs"));
+const { readOntology, importTextAt } = await import(path.join(CORE_ROOT, "packages/runtime/local-host/ontology.mjs"));
 const { facilityUnits } = await import(path.join(ROOT, "tests/workbench/ontology-files.mjs"));
 await ensureCodeSandbox();
 
