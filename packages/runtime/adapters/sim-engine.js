@@ -587,6 +587,7 @@ export class SimEngine {
                 y.bridge = createOpsBridge(this, y);
         this.frameSize = this.layout.fields.length;
         this.tmpFrame = new Float64Array(this.frameSize);
+        this._frameLayout = null;
         this.buildReach();
     }
     /** The collider descriptions of a body's shape (Rapier's units), before its mass, friction and groups are set. */
@@ -808,15 +809,18 @@ export class SimEngine {
             return;
         // Rapier calls a step's hooks only in a step that is given an event queue; no collider asks for events, so it stays empty.
         this.events = new R.EventQueue(false);
-        // A collider's handle -> its body and the contact it is a copy for (-1: the body's own).
-        const owner = new Map(), pairOf = new Map(), key = (x, y) => (x < y ? `${x} ${y}` : `${y} ${x}`);
+        // A collider's handle -> its body index and the contact it is a copy for (-1: the body's own).
+        const owner = new Map(), pairOf = new Map();
+        const key = (a, b) => (a < b ? a * 65536 + b : b * 65536 + a);
         const AVERAGE = R.CoefficientCombineRule?.Average ?? 0, FILTER = R.ActiveHooks?.FILTER_CONTACT_PAIRS ?? 1, IMPULSES = R.SolverFlags?.COMPUTE_IMPULSE ?? 1;
         const own = new Set();
         list.forEach((c, ci) => {
             const sides = [contactSide(c.a), contactSide(c.b)], copies = c.collide !== false && (c.friction !== undefined || c.restitution !== undefined);
-            for (const x of sides[0])
+            for (const x of sides[0]) {
+                const xi = this.bodies.get(x).index;
                 for (const y of sides[1])
-                    pairOf.set(key(x, y), ci);
+                    pairOf.set(key(xi, this.bodies.get(y).index), ci);
+            }
             const side = ids => ids.map(id => {
                 const e = this.bodies.get(id), base = Array.from({ length: e.rb.numColliders() }, (_, i) => e.rb.collider(i));
                 for (const col of base) {
@@ -824,34 +828,34 @@ export class SimEngine {
                     own.add(col.handle);
                 }
                 if (!copies)
-                    return { id, colliders: base };
+                    return { id, rb: e.rb, colliders: base };
                 // A copy is made from the body's own collider descriptions, so it has its shape, its place and its groups.
                 const made = e.descs.map(cd => {
                     cd.setDensity(0).setFriction(c.friction ?? e.spec.friction ?? 0.5).setFrictionCombineRule(AVERAGE).setRestitution(c.restitution ?? e.spec.restitution ?? 0).setRestitutionCombineRule(AVERAGE).setActiveHooks(FILTER);
                     const raw = this.world.createCollider(cd, e.rb.raw);
-                    owner.set(raw.handle, { body: id, copy: ci });
+                    owner.set(raw.handle, { bodyIdx: e.index, copy: ci });
                     return new MetreCollider(raw, this.k);
                 });
-                return { id, colliders: made };
+                return { id, rb: e.rb, colliders: made };
             });
             const [a, b] = sides.map(side);
             // apart: the two sides' own colliders do not touch (the pair touches through its copies, or never).
-            this.contacts.push({ spec: c, a, b, apart: copies || c.collide === false, bBodies: new Map(b.flatMap(s => s.colliders.map(x => [x.handle, this.bodies.get(s.id).rb]))), state: new Float64Array([0, 0, 0, NaN, NaN, NaN]) });
+            this.contacts.push({ spec: c, a, b, apart: copies || c.collide === false, noCollide: c.collide === false, slot: undefined, bBodies: new Map(b.flatMap(s => s.colliders.map(x => [x.handle, this.bodies.get(s.id).rb]))), state: new Float64Array([0, 0, 0, NaN, NaN, NaN]) });
         });
         for (const e of this.bodyList)
             for (let i = 0; i < e.rb.numColliders(); i++) {
                 const h = e.rb.collider(i).handle;
                 if (own.has(h))
-                    owner.set(h, { body: e.id, copy: -1 });
+                    owner.set(h, { bodyIdx: e.index, copy: -1 });
             }
         this.hooks = {
             filterContactPair: (h1, h2) => {
                 const p = owner.get(h1), q = owner.get(h2);
                 // A copy touches only the other side's copy for the same contact.
                 if (p?.copy >= 0 || q?.copy >= 0)
-                    return p && q && p.copy === q.copy && pairOf.get(key(p.body, q.body)) === p.copy ? IMPULSES : null;
+                    return p && q && p.copy === q.copy && pairOf.get(key(p.bodyIdx, q.bodyIdx)) === p.copy ? IMPULSES : null;
                 // Two bodies' own colliders: a declared pair touches through its copies, or not at all.
-                const ci = p && q ? pairOf.get(key(p.body, q.body)) : undefined;
+                const ci = p && q ? pairOf.get(key(p.bodyIdx, q.bodyIdx)) : undefined;
                 return ci !== undefined && this.contacts[ci].apart ? null : IMPULSES;
             },
             filterIntersectionPair: () => true,
@@ -869,31 +873,48 @@ export class SimEngine {
         // reports (N + 1)/N of its weight × dt.
         const N = this.world.numSolverIterations, perSecond = N / (N + 1) / this.dt, k = this.k;
         for (const c of this.contacts) {
+            if (c.noCollide) {
+                const st = c.state;
+                const slot = c.slot;
+                if (slot !== undefined) {
+                    this.vars[slot] = st[0];
+                    this.vars[slot + 1] = st[1];
+                    this.vars[slot + 2] = st[2];
+                    this.vars[slot + 3] = st[3];
+                    this.vars[slot + 4] = st[4];
+                    this.vars[slot + 5] = st[5];
+                }
+                continue;
+            }
             let count = 0, normal = 0, slip = 0, wx = 0, wy = 0, wz = 0, w = 0;
             for (const s of c.a) {
-                const A = this.bodies.get(s.id).rb;
+                const A = s.rb;
                 for (const col of s.colliders)
                     this.world.contactPairsWith(col.raw, other => {
                         const B = c.bBodies.get(other.handle);
                         if (!B)
                             return;
                         this.world.contactPair(col.raw, other, (m, flipped) => {
+                            const nPts = m.numContacts();
+                            if (!nPts)
+                                return;
                             const ct = col.translation(), cq = col.rotation(), nv = m.normal();
-                            for (let i = 0; i < m.numContacts(); i++) {
+                            for (let i = 0; i < nPts; i++) {
                                 const impulse = m.contactImpulse(i) / k;
                                 if (!(impulse > 0))
                                     continue;
                                 const lp = flipped ? m.localContactPoint2(i) : m.localContactPoint1(i), q = rotate(cq, [lp.x / k, lp.y / k, lp.z / k]);
                                 const p = { x: q[0] + ct.x, y: q[1] + ct.y, z: q[2] + ct.z }, va = A.velocityAtPoint(p), vb = B.velocityAtPoint(p);
                                 const rx = va.x - vb.x, ry = va.y - vb.y, rz = va.z - vb.z, along = rx * nv.x + ry * nv.y + rz * nv.z;
+                                const tang = Math.hypot(rx - along * nv.x, ry - along * nv.y, rz - along * nv.z);
                                 count++;
                                 // Optional instrumentation before a multi-body report loses the pair IDs.
                                 if (this.onContactPoint) {
                                     const id = this.bodyByHandle.get(B.handle)?.id;
-                                    this.onContactPoint(s.id, id, impulse * perSecond, Math.hypot(rx-along*nv.x, ry-along*nv.y, rz-along*nv.z), [p.x,p.y,p.z]);
+                                    this.onContactPoint(s.id, id, impulse * perSecond, tang, [p.x, p.y, p.z]);
                                 }
                                 normal += impulse;
-                                slip += impulse * Math.hypot(rx - along * nv.x, ry - along * nv.y, rz - along * nv.z);
+                                slip += impulse * tang;
                                 wx += impulse * p.x;
                                 wy += impulse * p.y;
                                 wz += impulse * p.z;
@@ -909,9 +930,15 @@ export class SimEngine {
             st[3] = w > 0 ? wx / w : NaN;
             st[4] = w > 0 ? wy / w : NaN;
             st[5] = w > 0 ? wz / w : NaN;
-            const slot = this.contactSlots.get(c.spec.id);
-            for (let i = 0; i < 6; i++)
-                this.vars[slot + i] = st[i];
+            const slot = c.slot;
+            if (slot !== undefined) {
+                this.vars[slot] = st[0];
+                this.vars[slot + 1] = st[1];
+                this.vars[slot + 2] = st[2];
+                this.vars[slot + 3] = st[3];
+                this.vars[slot + 4] = st[4];
+                this.vars[slot + 5] = st[5];
+            }
         }
     }
     /**
@@ -2254,8 +2281,11 @@ export class SimEngine {
         }
         // A contact pair's values (`<contact>.normal` …): what the last step measured (SimEngine.measureContacts).
         this.contactSlots = new Map();
-        for (const c of scene.contacts ?? []) {
+        for (let ci = 0; ci < (scene.contacts ?? []).length; ci++) {
+            const c = scene.contacts[ci];
             this.contactSlots.set(c.id, n);
+            if (this.contacts[ci])
+                this.contacts[ci].slot = n;
             for (const k of CONTACT_VALUES)
                 slot(`${c.id}.${k}`);
         }
@@ -2351,13 +2381,35 @@ export class SimEngine {
         this.usesTime = refs.has('t');
         // The bodies each particle set collides with, posed every step from the engine; a rod's also the bodies its ends
         // are held on (anchors); a cloth's and a rod's also the cloth and rod sets it names.
-        const posedBody = id => ({ id, entry: this.bodies.get(id), shape: this.bodies.get(id).spec.shape, p: [0, 0, 0], q: [0, 0, 0, 1] });
+        const shapeBoundR = sh => {
+            if (sh.type === 'box') return Math.hypot(sh.hx, sh.hy, sh.hz);
+            if (sh.type === 'sphere') return sh.r;
+            if (sh.type === 'capsule') return sh.half + sh.r;
+            if (sh.type === 'cylinder') return Math.hypot(sh.r, sh.half);
+            if (sh.type === 'hull') {
+                let r2 = 0;
+                for (const pt of sh.points) { const d2 = pt[0] * pt[0] + pt[1] * pt[1] + pt[2] * pt[2]; if (d2 > r2) r2 = d2; }
+                return Math.sqrt(r2);
+            }
+            if (sh.type === 'hulls') {
+                let r2 = 0;
+                for (const piece of sh.pieces)
+                    for (const pt of piece) { const d2 = pt[0] * pt[0] + pt[1] * pt[1] + pt[2] * pt[2]; if (d2 > r2) r2 = d2; }
+                return Math.sqrt(r2);
+            }
+            return Infinity;
+        };
+        const posedBody = id => {
+            const entry = this.bodies.get(id), shape = entry.spec.shape;
+            return { id, entry, shape, fixed: entry.spec.type === 'fixed', posed: false, boundR: shapeBoundR(shape), p: [0, 0, 0], q: [0, 0, 0, 1], sp: [0, 0, 0], sq: [0, 0, 0, 1] };
+        };
         this.colliders = (scene.particles ?? []).map(p => (p.collide ?? []).filter(id => this.bodies.has(id)).map(posedBody));
         this.anchors = (scene.particles ?? []).map((p, i) => {
             const held = [...new Set([...(p.rod?.attach ?? []).map(a => a.body), ...(p.cloth?.hold ?? []).map(h => h.body)].filter(b => b !== undefined))];
             return held.map(id => this.colliders[i].find(c => c.id === id) ?? posedBody(id));
         });
         this.deformables = (scene.particles ?? []).map(p => (p.collide ?? []).filter(id => !this.bodies.has(id)));
+        this.hasRodAttach = this.particles.some(p => p.set.rod?.attach.length);
         this.linkWires();
         // Each rod set's sockets (`rod.sockets`), in a grid per body: what `connectors` and `seat { socket }` read.
         this.socketGrids = (scene.particles ?? []).map(p => p.rod?.sockets?.length ? socketGrid(p.rod.sockets) : null);
@@ -2684,35 +2736,166 @@ export class SimEngine {
             this.stepMuscles(dt);
         if (this.faces.size)
             this.stepFaces();
-        this.grids.forEach((gr, gi) => stepGrid(gr.grid, dt, this.sourceFns[gi].map(f => f(vars)), this.electrodeFns[gi].map(f => f(vars))));
-        this.particles.forEach((p, i) => {
-            const fns = this.particleFns[i];
+        if (this.grids.length)
+            this.grids.forEach((gr, gi) => stepGrid(gr.grid, dt, this.sourceFns[gi].map(f => f(vars)), this.electrodeFns[gi].map(f => f(vars))));
+        for (let i = 0; i < this.particles.length; i++) {
+            const p = this.particles[i], fns = this.particleFns[i];
             if (fns.thermostat)
                 p.set.thermostatT = fns.thermostat(vars);
             const bodies = this.colliders[i], anchors = this.anchors[i];
             const cloth = p.set.kind === 'cloth';
             const nedoSoft = !cloth && !!p.set.nedo;
-            for (const b of [...bodies, ...anchors]) {
-                const t = b.entry.rb.translation(), q = b.entry.rb.rotation();
-                b.p[0] = t.x;
-                b.p[1] = t.y;
-                b.p[2] = t.z;
-                b.q[0] = q.x;
-                b.q[1] = q.y;
-                b.q[2] = q.z;
-                b.q[3] = q.w;
-                if ((cloth || nedoSoft) && b.entry.spec.type !== 'fixed')
+            const canSleep = p.set.kind === 'granular' && !p.spec.sources?.length && !fns.thermostat && !this.deformables[i].length;
+            if (canSleep && p.asleep) {
+                const set = p.set, n = set.count, g = this.gravity;
+                let awake = n !== p.sleepCount || set.t !== p.sleepT || g[0] !== p.sleepG[0] || g[1] !== p.sleepG[1] || g[2] !== p.sleepG[2];
+                if (!awake && n > 0) {
+                    const v = set.v;
+                    for (let k = 0; k < 3 * n; k++) {
+                        if (v[k] * v[k] > 1e-12) { awake = true; break; }
+                    }
+                }
+                if (!awake && n > 0) {
+                    const box = p.sleepBox, x = set.x, rad = (p.spec.radius ?? 0.002) + 0.002, k = this.k;
+                    for (let bi = 0; bi < bodies.length; bi++) {
+                        const b = bodies[bi];
+                        if (b.fixed)
+                            continue;
+                        const t = b.entry.rb.raw.translation(), q = b.entry.rb.raw.rotation();
+                        const px = t.x / k, py = t.y / k, pz = t.z / k;
+                        const moved = Math.abs(px - b.sp[0]) > 1e-4 || Math.abs(py - b.sp[1]) > 1e-4 || Math.abs(pz - b.sp[2]) > 1e-4
+                            || Math.abs(q.x - b.sq[0]) > 2e-3 || Math.abs(q.y - b.sq[1]) > 2e-3 || Math.abs(q.z - b.sq[2]) > 2e-3 || Math.abs(q.w - b.sq[3]) > 2e-3;
+                        if (moved) {
+                            const r = b.boundR + rad;
+                            const nearOld = b.sp[0] + r >= box[0] && b.sp[0] - r <= box[3] && b.sp[1] + r >= box[1] && b.sp[1] - r <= box[4] && b.sp[2] + r >= box[2] && b.sp[2] - r <= box[5];
+                            const nearNew = px + r >= box[0] && px - r <= box[3] && py + r >= box[1] && py - r <= box[4] && pz + r >= box[2] && pz - r <= box[5];
+                            if (nearOld || nearNew) {
+                                const r2 = r * r;
+                                let hitsParticle = !Number.isFinite(r2);
+                                if (!hitsParticle) {
+                                    for (let k = 0; k < n; k++) {
+                                        const o = 3 * k, vx = x[o], vy = x[o + 1], vz = x[o + 2];
+                                        const dx1 = px - vx, dy1 = py - vy, dz1 = pz - vz;
+                                        if (dx1 * dx1 + dy1 * dy1 + dz1 * dz1 <= r2) { hitsParticle = true; break; }
+                                        const dx0 = b.sp[0] - vx, dy0 = b.sp[1] - vy, dz0 = b.sp[2] - vz;
+                                        if (dx0 * dx0 + dy0 * dy0 + dz0 * dz0 <= r2) { hitsParticle = true; break; }
+                                    }
+                                }
+                                if (hitsParticle) {
+                                    awake = true;
+                                    break;
+                                }
+                            }
+                            b.p[0] = px; b.p[1] = py; b.p[2] = pz;
+                            b.q[0] = q.x; b.q[1] = q.y; b.q[2] = q.z; b.q[3] = q.w;
+                            b.sp[0] = px; b.sp[1] = py; b.sp[2] = pz;
+                            b.sq[0] = q.x; b.sq[1] = q.y; b.sq[2] = q.z; b.sq[3] = q.w;
+                        }
+                    }
+                }
+                if (!awake) {
+                    const h = dt * (p.spec.time_scale ?? 1);
+                    set.t += h;
+                    p.sleepT = set.t;
+                    for (let k = 0; k < n; k++)
+                        set.age[k] += h;
+                    continue;
+                }
+                p.asleep = false;
+                p.stillSteps = 0;
+            }
+            const k = this.k;
+            for (let bi = 0; bi < bodies.length; bi++) {
+                const b = bodies[bi];
+                if (!b.fixed || !b.posed) {
+                    const t = b.entry.rb.raw.translation(), q = b.entry.rb.raw.rotation();
+                    b.p[0] = t.x / k;
+                    b.p[1] = t.y / k;
+                    b.p[2] = t.z / k;
+                    b.q[0] = q.x;
+                    b.q[1] = q.y;
+                    b.q[2] = q.z;
+                    b.q[3] = q.w;
+                    b.posed = true;
+                }
+                if ((cloth || nedoSoft) && !b.fixed)
+                    this.bodyMotion(b, dt);
+            }
+            for (let ai = 0; ai < anchors.length; ai++) {
+                const b = anchors[ai];
+                if (!b.fixed || !b.posed) {
+                    const t = b.entry.rb.raw.translation(), q = b.entry.rb.raw.rotation();
+                    b.p[0] = t.x / k;
+                    b.p[1] = t.y / k;
+                    b.p[2] = t.z / k;
+                    b.q[0] = q.x;
+                    b.q[1] = q.y;
+                    b.q[2] = q.z;
+                    b.q[3] = q.w;
+                    b.posed = true;
+                }
+                if ((cloth || nedoSoft) && !b.fixed)
                     this.bodyMotion(b, dt);
             }
             if (cloth && p.spec.cloth.hold)
                 this.holdCloth(p, anchors);
-            const sets = this.deformables[i].map(id => ({ id, set: this.particles.find(x => x.spec.id === id).set }));
-            stepParticles(p.set, dt, { gravity: this.gravity, bodies, anchors, sets, rates: fns.rates.map(f => f(vars)), ...(this.nedoWeights ? { nedoWeights: this.nedoWeights } : {}) });
+            let prevX = null;
+            if (canSleep && p.set.count > 0) {
+                const n3 = 3 * p.set.count;
+                if (!p.prevX || p.prevX.length < n3) p.prevX = new Float64Array(3 * p.set.max);
+                prevX = p.prevX;
+                prevX.set(p.set.x.subarray(0, n3));
+            }
+            const defs = this.deformables[i];
+            const sets = defs.length ? defs.map(id => ({ id, set: this.particles.find(x => x.spec.id === id).set })) : [];
+            const rates = fns.rates.length ? fns.rates.map(f => f(vars)) : [];
+            stepParticles(p.set, dt, { gravity: this.gravity, bodies, anchors, sets, rates, ...(this.nedoWeights ? { nedoWeights: this.nedoWeights } : {}) });
+            if (canSleep) {
+                const set = p.set, n = set.count;
+                let still = n > 0;
+                if (still && prevX) {
+                    const x = set.x, s = set.s;
+                    for (let k = 0; k < n; k++) {
+                        if (s[k] > 1e-6) { still = false; break; }
+                        const o = 3 * k;
+                        if (Math.abs(x[o] - prevX[o]) > 1e-8 || Math.abs(x[o + 1] - prevX[o + 1]) > 1e-8 || Math.abs(x[o + 2] - prevX[o + 2]) > 1e-8) {
+                            still = false;
+                            break;
+                        }
+                    }
+                }
+                if (still) {
+                    p.stillSteps = (p.stillSteps ?? 0) + 1;
+                    if (p.stillSteps >= 2) {
+                        p.asleep = true;
+                        p.sleepCount = n;
+                        p.sleepT = set.t;
+                        p.sleepG = [this.gravity[0], this.gravity[1], this.gravity[2]];
+                        const x = set.x, pad = (p.spec.radius ?? 0.002) + 0.004;
+                        let loX = Infinity, loY = Infinity, loZ = Infinity, hiX = -Infinity, hiY = -Infinity, hiZ = -Infinity;
+                        for (let k = 0; k < n; k++) {
+                            const o = 3 * k, vx = x[o], vy = x[o + 1], vz = x[o + 2];
+                            if (vx < loX) loX = vx; if (vx > hiX) hiX = vx;
+                            if (vy < loY) loY = vy; if (vy > hiY) hiY = vy;
+                            if (vz < loZ) loZ = vz; if (vz > hiZ) hiZ = vz;
+                        }
+                        p.sleepBox = [loX - pad, loY - pad, loZ - pad, hiX + pad, hiY + pad, hiZ + pad];
+                        for (let bi = 0; bi < bodies.length; bi++) {
+                            const b = bodies[bi];
+                            if (b.fixed) continue;
+                            b.sp[0] = b.p[0]; b.sp[1] = b.p[1]; b.sp[2] = b.p[2];
+                            b.sq[0] = b.q[0]; b.sq[1] = b.q[1]; b.sq[2] = b.q[2]; b.sq[3] = b.q[3];
+                        }
+                    }
+                } else {
+                    p.stillSteps = 0;
+                }
+            }
             if (cloth || nedoSoft)
                 this.pushBodies(p.set, bodies);
             else if (p.set.rod)
                 this.pushRodBodies(p.set, bodies, anchors, dt);
-        });
+        }
         if (this.motions.length) {
             // A kinematic body with a motion is where its equations put it at the end of this step.
             vars[0] = this.t + dt;
@@ -2722,7 +2905,7 @@ export class SimEngine {
         }
         this.stepRobots();
         this.stepAircraft();
-        if (this.seats?.size || this.particles.some(p => p.set.rod?.attach.length)) {
+        if (this.seats?.size || this.hasRodAttach) {
             this.seatParts();
             if (this.world)
                 this.leadTips();
@@ -2762,14 +2945,18 @@ export class SimEngine {
         if (this.interlocks.length)
             this.stepInterlocks();
         // A held body never moves faster than the grab's max_speed (a pull through other bodies would otherwise launch it).
-        for (const gr of [this.grab, ...this.tracks.values()]) {
-            if (!gr?.body)
-                continue;
-            const v = gr.body.rb.linvel(), w = gr.body.rb.angvel(), sv = Math.hypot(v.x, v.y, v.z), sw = Math.hypot(w.x, w.y, w.z), wmax = gr.max_speed * 4;
-            if (sv > gr.max_speed)
-                gr.body.rb.setLinvel({ x: v.x * gr.max_speed / sv, y: v.y * gr.max_speed / sv, z: v.z * gr.max_speed / sv }, true);
-            if (sw > wmax)
-                gr.body.rb.setAngvel({ x: w.x * wmax / sw, y: w.y * wmax / sw, z: w.z * wmax / sw }, true);
+        if (this.grab || this.tracks.size) {
+            const clampGrab = gr => {
+                if (!gr?.body)
+                    return;
+                const v = gr.body.rb.linvel(), w = gr.body.rb.angvel(), sv = Math.hypot(v.x, v.y, v.z), sw = Math.hypot(w.x, w.y, w.z), wmax = gr.max_speed * 4;
+                if (sv > gr.max_speed)
+                    gr.body.rb.setLinvel({ x: v.x * gr.max_speed / sv, y: v.y * gr.max_speed / sv, z: v.z * gr.max_speed / sv }, true);
+                if (sw > wmax)
+                    gr.body.rb.setAngvel({ x: w.x * wmax / sw, y: w.y * wmax / sw, z: w.z * wmax / sw }, true);
+            };
+            if (this.grab) clampGrab(this.grab);
+            for (const gr of this.tracks.values()) clampGrab(gr);
         }
         this.step_++;
         // a joint's turn is unwrapped on the record clock, never by reading a frame: a run that records and one that
@@ -4767,15 +4954,57 @@ export class SimEngine {
             this.world.contactPairsWith(rb.raw.collider(i), other => other.parent()?.wakeUp());
     }
     /** Each recorded joint's turn carried to now (at every record step): the state frame() reads its turns from. */
+    /** Fast joint turn-only readout (radians) without computing unused translations/slides. */
+    _jointTurn(v) {
+        const qa = v.A.rb.raw.rotation(), qb = v.B.rb.raw.rotation(), ax = v.ax;
+        const kx = qa.w * qb.x - qa.x * qb.w - qa.y * qb.z + qa.z * qb.y;
+        const ky = qa.w * qb.y + qa.x * qb.z - qa.y * qb.w - qa.z * qb.x;
+        const kz = qa.w * qb.z - qa.x * qb.y + qa.y * qb.x - qa.z * qb.w;
+        const kw = qa.w * qb.w + qa.x * qb.x + qa.y * qb.y + qa.z * qb.z;
+        const k0 = v.k0;
+        const dx = k0.w * kx - k0.x * kw - k0.y * kz + k0.z * ky;
+        const dy = k0.w * ky + k0.x * kz - k0.y * kw - k0.z * kx;
+        const dz = k0.w * kz - k0.x * ky + k0.y * kx - k0.z * kw;
+        const dw = k0.w * kw + k0.x * kx + k0.y * ky + k0.z * kz;
+        let th = v.c.dofs ? 2 * Math.asin(Math.max(-1, Math.min(1, Math.sign(dw || 1) * (dx * ax[0] + dy * ax[1] + dz * ax[2])))) : 2 * Math.atan2(dx * ax[0] + dy * ax[1] + dz * ax[2], dw);
+        if (th > Math.PI) th -= 2 * Math.PI;
+        else if (th < -Math.PI) th += 2 * Math.PI;
+        return th;
+    }
+    /** Fast prismatic slide-only readout (metres) without computing unused rotations/offsets. */
+    _jointSlide(v) {
+        const k = this.k;
+        const qa = v.A.rb.raw.rotation(), qb = v.B.rb.raw.rotation();
+        const pa = v.A.rb.raw.translation(), pb = v.B.rb.raw.translation();
+        const wa = rotate(qa, v.c.anchor_a), wb = rotate(qb, v.c.anchor_b), u = rotate(qa, v.ax);
+        return (pb.x / k + wb[0] - pa.x / k - wa[0]) * u[0] + (pb.y / k + wb[1] - pa.y / k - wa[1]) * u[1] + (pb.z / k + wb[2] - pa.z / k - wa[2]) * u[2];
+    }
     unwrapJoints() {
         for (const lj of this.layout.joints) {
             const v = this.jointValues.get(lj.id);
-            if (!v)
+            if (!v || !v.k0)
                 continue;
-            const th = this.jointState(v).th;
+            const th = this._jointTurn(v);
             v.turn += wrapTurn(th - v.prev);
             v.prev = th;
         }
+    }
+    _buildFrameCache() {
+        const L = this.layout;
+        this._frameLayout = L;
+        this._frameBodies = L.bodies.map(b => ({ raw: this.bodies.get(b.id).rb.raw, o: b.at }));
+        this._frameRobots = (L.robots ?? []).map(lr => ({ lr, r: this.robots.find(x => x.id === lr.id) }));
+        this._frameAircraft = (L.aircraft ?? []).map(la => ({ la, a: this.aircraft.find(x => x.id === la.id) }));
+        this._frameGrids = L.grids.map(g => ({ g, e: this.grids.find(x => x.spec.id === g.id) }));
+        this._frameParticles = L.particles.map(p => ({ p, set: this.particles.find(x => x.spec.id === p.id).set }));
+        this._frameCloths = L.cloths.map(c => ({ c, set: this.particles.find(x => x.spec.id === c.id).set }));
+        this._frameRods = (L.rods ?? []).map(r => ({ r, set: this.particles.find(x => x.spec.id === r.id).set }));
+        this._frameSystems = L.systems.map(y => ({ y, sys: this.systems.find(s => s.spec.id === y.id) }));
+        this._frameOptics = L.optics.map(o => ({ o, bench: this.benches.find(b => b.spec.id === o.id) }));
+        this._frameJoints = L.joints.map(lj => ({ lj, v: this.jointValues.get(lj.id) ?? null }));
+        this._frameFaces = (L.faces ?? []).map(lf => ({ lf, f: this.faces.get(lf.unit) ?? null }));
+        this._frameContacts = (L.contacts ?? []).map(lc => ({ lc, c: this.contacts.find(x => x.spec.id === lc.id), idx: lc.values.map(name => CONTACT_VALUES.indexOf(name)) }));
+        this._frameBatteries = (L.batteries ?? []).map(lb => ({ lb, b: this.batteries.find(x => x.spec.id === lb.id) }));
     }
     /**
      * The complete recorded state now, into `out` (a Float64Array of the layout's size) or a new one.
@@ -4783,25 +5012,29 @@ export class SimEngine {
      */
     frame(out = new Float64Array(this.frameSize)) {
         const L = this.layout;
+        if (this._frameLayout !== L)
+            this._buildFrameCache();
+        const k = this.k;
         out[0] = this.t;
-        for (const b of L.bodies) {
-            const e = this.bodies.get(b.id), p = e.rb.translation(), q = e.rb.rotation(), v = e.rb.linvel(), w = e.rb.angvel(), o = b.at;
-            out[o] = p.x;
-            out[o + 1] = p.y;
-            out[o + 2] = p.z;
+        const fb = this._frameBodies;
+        for (let i = 0; i < fb.length; i++) {
+            const { raw, o } = fb[i], p = raw.translation(), q = raw.rotation(), v = raw.linvel(), w = raw.angvel();
+            out[o] = p.x / k;
+            out[o + 1] = p.y / k;
+            out[o + 2] = p.z / k;
             out[o + 3] = q.x;
             out[o + 4] = q.y;
             out[o + 5] = q.z;
             out[o + 6] = q.w;
-            out[o + 7] = v.x;
-            out[o + 8] = v.y;
-            out[o + 9] = v.z;
+            out[o + 7] = v.x / k;
+            out[o + 8] = v.y / k;
+            out[o + 9] = v.z / k;
             out[o + 10] = w.x;
             out[o + 11] = w.y;
             out[o + 12] = w.z;
         }
-        for (const lr of L.robots ?? []) {
-            const r = this.robots.find(x => x.id === lr.id), st = r.state;
+        for (let ri = 0; ri < this._frameRobots.length; ri++) {
+            const { lr, r } = this._frameRobots[ri], st = r.state;
             let o = lr.at;
             for (const i of r.order) {
                 out[o++] = st.q[i];
@@ -4818,12 +5051,12 @@ export class SimEngine {
             out[o++] = tq[3];
             out[o] = r.held ? this.heldIndex.get(r.held.body.id) ?? -1 : -1;
         }
-        for (const la of L.aircraft ?? []) {
-            const a = this.aircraft.find(x => x.id === la.id);
+        for (let ai = 0; ai < this._frameAircraft.length; ai++) {
+            const { la, a } = this._frameAircraft[ai];
             out.set(flightValues(a.model, a.state, this.air.at(this.t), this.gravityNed), la.at);
         }
-        for (const g of L.grids) {
-            const e = this.grids.find(x => x.spec.id === g.id), fields = gridRecorded(e.grid);
+        for (let gi = 0; gi < this._frameGrids.length; gi++) {
+            const { g, e } = this._frameGrids[gi], fields = gridRecorded(e.grid);
             if (g.every === 1)
                 fields.forEach((f, i) => out.set(f, g.at + i * g.cells));
             else {
@@ -4837,25 +5070,43 @@ export class SimEngine {
                 });
             }
         }
-        for (const p of L.particles)
-            writeParticles(this.particles.find(x => x.spec.id === p.id).set, out, p.at, p.every, p.slots ?? null);
-        for (const c of L.cloths)
-            writeClothForces(this.particles.find(x => x.spec.id === c.id).set, out, c);
-        for (const r of L.rods ?? [])
-            writeRodForces(this.particles.find(x => x.spec.id === r.id).set, out, r);
-        for (const y of L.systems) {
-            const sys = this.systems.find(s => s.spec.id === y.id);
+        for (let pi = 0; pi < this._frameParticles.length; pi++) {
+            const { p, set } = this._frameParticles[pi];
+            writeParticles(set, out, p.at, p.every, p.slots ?? null);
+        }
+        for (let ci = 0; ci < this._frameCloths.length; ci++) {
+            const { c, set } = this._frameCloths[ci];
+            writeClothForces(set, out, c);
+        }
+        for (let ri = 0; ri < this._frameRods.length; ri++) {
+            const { r, set } = this._frameRods[ri];
+            writeRodForces(set, out, r);
+        }
+        for (let si = 0; si < this._frameSystems.length; si++) {
+            const { y, sys } = this._frameSystems[si];
             sys.slots.forEach((s, i) => { out[y.at + i] = this.vars[s]; });
             if (y.neurons)
                 sys.kernel.record(out, y.neurons.at);
         }
-        for (const o of L.optics)
-            this.benches.find(b => b.spec.id === o.id).record(out, o);
+        for (let oi = 0; oi < this._frameOptics.length; oi++) {
+            const { o, bench } = this._frameOptics[oi];
+            bench.record(out, o);
+        }
         // Each joint's value, the turn unwrapped from the last record step (unwrapJoints: a few steps, far less than half a turn).
-        for (const lj of L.joints) {
-            const v = this.jointValues.get(lj.id);
+        const fj = this._frameJoints;
+        for (let ji = 0; ji < fj.length; ji++) {
+            const item = fj[ji], lj = item.lj;
+            const v = item.v ?? (item.v = this.jointValues.get(lj.id) ?? null);
             if (!v) {
-                lj.values.forEach((_, i) => { out[lj.at + i] = NaN; });
+                for (let i = 0; i < lj.values.length; i++) out[lj.at + i] = NaN;
+                continue;
+            }
+            if (lj.type === 'prismatic') {
+                out[lj.at] = this._jointSlide(v) - v.s0;
+                continue;
+            }
+            if (lj.type === 'revolute') {
+                out[lj.at] = v.k0 ? v.turn + wrapTurn(this._jointTurn(v) - v.prev) : v.turn;
                 continue;
             }
             const { k, th, slide, off } = this.jointState(v), turn = v.turn + wrapTurn(th - v.prev);
@@ -4875,25 +5126,28 @@ export class SimEngine {
                 out[lj.at + 3] = turn;
                 continue;
             }
-            out[lj.at] = lj.type === 'prismatic' ? slide - v.s0 : turn;
+            out[lj.at] = turn;
             if (lj.type === 'cylindrical')
                 out[lj.at + 1] = slide - v.s0;
         }
-        for (const lf of L.faces ?? []) {
-            const f = this.faces.get(lf.unit);
-            lf.names.forEach((_, i) => { out[lf.at + i] = f ? f.w[i] : 0; });
+        for (let fi = 0; fi < this._frameFaces.length; fi++) {
+            const { lf, f } = this._frameFaces[fi];
+            for (let i = 0; i < lf.names.length; i++) out[lf.at + i] = f ? f.w[i] : 0;
         }
-        for (const lc of L.contacts ?? []) {
-            const c = this.contacts.find(x => x.spec.id === lc.id);
-            lc.values.forEach((name, i) => { out[lc.at + i] = c.state[CONTACT_VALUES.indexOf(name)]; });
+        const fc = this._frameContacts;
+        for (let ci = 0; ci < fc.length; ci++) {
+            const { lc, c, idx } = fc[ci], st = c.state, at = lc.at;
+            for (let i = 0; i < idx.length; i++) out[at + i] = st[idx[i]];
         }
-        L.entities.forEach((le, i) => {
-            const E = this.entityList[i];
-            E.slots.forEach((s, k) => { out[le.at + k] = this.vars[s]; });
-            le.predictions.forEach((lp, k) => { out[lp.at] = E.preds[k].pred; out[lp.at + 1] = E.preds[k].err; });
-        });
-        for (const lb of L.batteries ?? []) {
-            const b = this.batteries.find(x => x.spec.id === lb.id);
+        if (L.entities.length) {
+            L.entities.forEach((le, i) => {
+                const E = this.entityList[i];
+                E.slots.forEach((s, k) => { out[le.at + k] = this.vars[s]; });
+                le.predictions.forEach((lp, k) => { out[lp.at] = E.preds[k].pred; out[lp.at + 1] = E.preds[k].err; });
+            });
+        }
+        for (let bi = 0; bi < this._frameBatteries.length; bi++) {
+            const { lb, b } = this._frameBatteries[bi];
             out[lb.at] = 100 * b.wh / b.spec.capacity_wh;
             out[lb.at + 1] = b.voltage;
             out[lb.at + 2] = b.current;

@@ -14,21 +14,25 @@ import { bodyModel, fk, reachArm, gravityTorques, armJoints } from './g1-body.js
 import { bodyId } from './sim-bodies.js';
 import { bodyPose } from './sim.js';
 
-/** Dex3-1 typing posture: index finger bent DOWN below the palm to poke a single keycap; middle finger held straight & clear! */
+/**
+ * Dex3-1 single-finger typing posture: index finger gently extended/angled as the sole lowest distal contact pad
+ * (~10 x 9 mm tip footprint), while middle finger curls tightly into the palm and thumb tucks cleanly UP/away
+ * (> 36 mm vertical clearance above index tip in palm-down typing pose, and clear of neighboring keys in piano/cabinet).
+ */
 const TYPING_HAND_RIGHT = Object.freeze({
-    thumb_0: 0.0,
-    thumb_1: 0.52,
-    thumb_2: -0.25,
-    middle_0: 0.02,
-    middle_1: 0.04,
-    index_0: 0.78,
-    index_1: 0.58,
+    thumb_0: -1.00,
+    thumb_1: -1.00,
+    thumb_2: -1.70,
+    middle_0: 1.54,
+    middle_1: 1.72,
+    index_0: 0.55,
+    index_1: 0.72,
 });
 
 /** Point on the wrist_yaw link (mm) corresponding to the downward-angled Dex3-1 index fingertip (or rubber hand tip on 29-DoF G1). */
 export const INDEX_TIP_MM = Object.freeze({
-    dex3_right: [148, 38, -62],
-    dex3_left: [148, -38, -62],
+    dex3_right: [158, 34, -56],
+    dex3_left: [158, -34, -56],
     g1_right: [155, 8, 0],
     g1_left: [155, -8, 0],
 });
@@ -58,13 +62,13 @@ const UPPER_GAINS = Object.freeze({
     waist_yaw_joint: [200, 3.0],
     waist_roll_joint: [200, 3.0],
     waist_pitch_joint: [200, 3.0],
-    shoulder_pitch: [90, 2.5],
-    shoulder_roll: [90, 2.5],
-    shoulder_yaw: [50, 2.0],
-    elbow: [55, 2.0],
-    wrist_roll: [22, 1.2],
-    wrist_pitch: [22, 1.2],
-    wrist_yaw: [20, 1.0],
+    shoulder_pitch: [95, 2.6],
+    shoulder_roll: [95, 2.6],
+    shoulder_yaw: [55, 2.2],
+    elbow: [65, 2.3],
+    wrist_roll: [30, 1.6],
+    wrist_pitch: [30, 1.6],
+    wrist_yaw: [28, 1.4],
 });
 
 function gainsOf(jointName) {
@@ -109,6 +113,10 @@ export function createG1ComputerReach({ scene, definition, unit = 'g1', calibrat
 
     // Current commanded joint targets (absolute Unitree SDK2 rad, NOT home-relative)
     const cmdQ = Object.fromEntries(UPPER_MOTORS.map(m => [m, READY_UPPER[m] ?? g1.joints.get(m).home]));
+
+    // Proprioceptive closed-loop fingertip-position trim state (per arm, metres, anti-windup bounded)
+    const tipIntegral = { left: [0, 0, 0], right: [0, 0, 0] };
+    const lastTarget = { left: null, right: null };
 
     /** Read current engine-relative joint angles { <constraintId>: rad } directly from SimEngine. */
     function readAngles(engine) {
@@ -186,19 +194,69 @@ export function createG1ComputerReach({ scene, definition, unit = 'g1', calibrat
 
         if (targetPos) {
             const ptMm = liveTipOffsetMm(engine, frame, side);
-            // Desired hand orientation: palm level & clear above keys so the downward-bent index tip strikes cleanly!
+
+            // Honest proprioceptive closed-loop fingertip-position feedback: compare live FK tip
+            // (`tipWorldPos` from the robot's own encoders + pelvis pose) against `targetPos` to
+            // eliminate PD droop and DLS bias without any privileged external state.
+            const prevT = lastTarget[side];
+            const integ = tipIntegral[side];
+            if (prevT) {
+                const jump = Math.hypot(targetPos[0] - prevT[0], targetPos[1] - prevT[1], targetPos[2] - prevT[2]);
+                if (jump > 0.015) {
+                    const bleed = Math.max(0.2, 1.0 - jump * 8.0);
+                    integ[0] *= bleed;
+                    integ[1] *= bleed;
+                    integ[2] *= bleed;
+                }
+            }
+            lastTarget[side] = [targetPos[0], targetPos[1], targetPos[2]];
+
+            const curTip = tipWorldPos(engine, frame, side);
+            const tipErr = [
+                targetPos[0] - curTip[0],
+                targetPos[1] - curTip[1],
+                targetPos[2] - curTip[2],
+            ];
+            const errNorm = Math.hypot(tipErr[0], tipErr[1], tipErr[2]);
+
+            // Critically damped proprioceptive P+I fingertip trim (active only near target to prevent
+            // slew windup or oscillation) rejects PD droop and standing pelvis micro-sway using only
+            // the robot's own FK (`tipWorldPos`) — zero privileged external state.
+            const maxInt = [0.024, 0.024, 0.020];
+            if (errNorm < 0.045) {
+                for (let i = 0; i < 3; i++) {
+                    const clampedErr = Math.max(-0.012, Math.min(0.012, tipErr[i]));
+                    integ[i] = Math.max(-maxInt[i], Math.min(maxInt[i], integ[i] * 0.99 + 0.09 * clampedErr));
+                }
+            } else {
+                for (let i = 0; i < 3; i++) integ[i] *= 0.88;
+            }
+            const kpTrim = errNorm < 0.045 ? 0.18 : 0.0;
+            const correctedTarget = [
+                targetPos[0] + integ[0] + kpTrim * Math.max(-0.012, Math.min(0.012, tipErr[0])),
+                targetPos[1] + integ[1] + kpTrim * Math.max(-0.012, Math.min(0.012, tipErr[1])),
+                targetPos[2] + integ[2] + kpTrim * Math.max(-0.012, Math.min(0.012, tipErr[2])),
+            ];
+
+            // Refined palm pitch clearance (~16 deg downward pitch): keeps the arm in its smooth,
+            // singularity-free workspace while the curled middle finger, tucked thumb, and palm stay
+            // cleanly clear above the key plane. Left-hand palm faces -y_hand so mirror axes.y.
+            const ySign = side === 'right' ? 1 : -1;
             const goal = {
-                p: targetPos,
+                p: correctedTarget,
                 point_mm: ptMm,
-                axes: { x: [0.0, 0.96, -0.28], y: [0.0, -0.28, -0.96] },
+                axes: {
+                    x: [0.0, 0.96, -0.28],
+                    y: [0.0, -0.28 * ySign, -0.96 * ySign],
+                },
             };
             const solved = reachArm(bmodel, poses, angles, side, goal, {
                 limits,
-                iterations: 28,
-                lambda: 0.055,
-                w_rot: 0.14,
+                iterations: 36,
+                lambda: 0.038,
+                w_rot: 0.10,
                 rest,
-                w_rest: 0.12,
+                w_rest: 0.08,
             });
             for (const jName of armJoints(side)) {
                 const info = g1.joints.get(jName);
@@ -211,10 +269,19 @@ export function createG1ComputerReach({ scene, definition, unit = 'g1', calibrat
             }
             // Gently return idle arm toward comfortable ready posture
             const other = side === 'right' ? 'left' : 'right';
+            tipIntegral[other][0] *= 0.8;
+            tipIntegral[other][1] *= 0.8;
+            tipIntegral[other][2] *= 0.8;
             for (const jName of armJoints(other)) {
                 const goal0 = READY_UPPER[jName] ?? g1.joints.get(jName).home;
                 const diff = goal0 - cmdQ[jName];
                 nextQ[jName] = cmdQ[jName] + Math.max(-0.04, Math.min(0.04, diff));
+            }
+        } else {
+            for (const s of ['left', 'right']) {
+                tipIntegral[s][0] *= 0.8;
+                tipIntegral[s][1] *= 0.8;
+                tipIntegral[s][2] *= 0.8;
             }
         }
 
@@ -251,7 +318,7 @@ export function createG1ComputerReach({ scene, definition, unit = 'g1', calibrat
                     if (info && Number.isFinite(info.min) && Number.isFinite(info.max)) {
                         q = Math.max(info.min, Math.min(info.max, q));
                     }
-                    return { mode: 1, q, dq: 0, tau: 0, kp: 6.0, kd: 0.4 };
+                    return { mode: 1, q, dq: 0, tau: 0, kp: 7.5, kd: 0.45 };
                 });
                 cmds.push({ verb: 'handcmd', unit, side: hSide, msg: { motor_cmd: cmdsHand } });
             }
