@@ -793,3 +793,530 @@ export function generateParametricTree({
         leafMeshes: leafBuckets.map(b => mergeMeshes(b)),
     };
 }
+
+/**
+ * Exact closed-surface divergence-theorem (signed tetrahedron) mass & inertia integration over `mesh.positions`.
+ *
+ * Computes mutually consistent volume (m³), mass (kg), centre of mass (m), symmetric 3×3 inertia tensor
+ * `[Ixx, Iyy, Izz, Ixy, Ixz, Iyz]` about `com` (kg·m²), and axis-aligned bounding box.
+ * Uses a bounding-box-centered reference shift to prevent catastrophic cancellation on translated meshes.
+ */
+export function computeMeshMassProperties(mesh, density = 1000) {
+    const pos = mesh?.positions;
+    if (!pos || pos.length < 9) {
+        return {
+            volume: 0,
+            mass: 0,
+            com: [0, 0, 0],
+            inertia: [0, 0, 0, 0, 0, 0],
+            bbox: { min: [0, 0, 0], max: [0, 0, 0], size: [0, 0, 0] },
+        };
+    }
+
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (let i = 0; i < pos.length; i += 3) {
+        const x = pos[i], y = pos[i + 1], z = pos[i + 2];
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+        if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+    }
+    const bbox = {
+        min: [minX, minY, minZ],
+        max: [maxX, maxY, maxZ],
+        size: [maxX - minX, maxY - minY, maxZ - minZ],
+    };
+    const rx = (minX + maxX) * 0.5;
+    const ry = (minY + maxY) * 0.5;
+    const rz = (minZ + maxZ) * 0.5;
+
+    let vol6 = 0;
+    let mx24 = 0, my24 = 0, mz24 = 0;
+    let mxx60 = 0, myy60 = 0, mzz60 = 0;
+    let mxy120 = 0, mxz120 = 0, myz120 = 0;
+
+    for (let i = 0; i + 8 < pos.length; i += 9) {
+        const x0 = pos[i] - rx,     y0 = pos[i + 1] - ry, z0 = pos[i + 2] - rz;
+        const x1 = pos[i + 3] - rx, y1 = pos[i + 4] - ry, z1 = pos[i + 5] - rz;
+        const x2 = pos[i + 6] - rx, y2 = pos[i + 7] - ry, z2 = pos[i + 8] - rz;
+
+        const det = x0 * (y1 * z2 - z1 * y2)
+                  + y0 * (z1 * x2 - x1 * z2)
+                  + z0 * (x1 * y2 - y1 * x2);
+
+        vol6 += det;
+        mx24 += det * (x0 + x1 + x2);
+        my24 += det * (y0 + y1 + y2);
+        mz24 += det * (z0 + z1 + z2);
+
+        mxx60 += det * (x0 * x0 + x1 * x1 + x2 * x2 + x0 * x1 + x1 * x2 + x2 * x0);
+        myy60 += det * (y0 * y0 + y1 * y1 + y2 * y2 + y0 * y1 + y1 * y2 + y2 * y0);
+        mzz60 += det * (z0 * z0 + z1 * z1 + z2 * z2 + z0 * z1 + z1 * z2 + z2 * z0);
+
+        mxy120 += det * (2 * (x0 * y0 + x1 * y1 + x2 * y2) + x0 * y1 + x1 * y0 + x0 * y2 + x2 * y0 + x1 * y2 + x2 * y1);
+        mxz120 += det * (2 * (x0 * z0 + x1 * z1 + x2 * z2) + x0 * z1 + x1 * z0 + x0 * z2 + x2 * z0 + x1 * z2 + x2 * z1);
+        myz120 += det * (2 * (y0 * z0 + y1 * z1 + y2 * z2) + y0 * z1 + z0 * y1 + y0 * z2 + z0 * y2 + y1 * z2 + z1 * y2);
+    }
+
+    if (Math.abs(vol6) < 1e-18) {
+        return {
+            volume: 0,
+            mass: 0,
+            com: [rx, ry, rz],
+            inertia: [0, 0, 0, 0, 0, 0],
+            bbox,
+        };
+    }
+
+    const sign = vol6 < 0 ? -1 : 1;
+    const volume = (vol6 * sign) / 6;
+    const cxLocal = mx24 / (4 * vol6);
+    const cyLocal = my24 / (4 * vol6);
+    const czLocal = mz24 / (4 * vol6);
+    const com = [rx + cxLocal, ry + cyLocal, rz + czLocal];
+
+    // Central second moments about centre of mass via parallel-axis theorem
+    const cxx = (mxx60 * sign) / 60 - volume * cxLocal * cxLocal;
+    const cyy = (myy60 * sign) / 60 - volume * cyLocal * cyLocal;
+    const czz = (mzz60 * sign) / 60 - volume * czLocal * czLocal;
+    const cxy = (mxy120 * sign) / 120 - volume * cxLocal * cyLocal;
+    const cxz = (mxz120 * sign) / 120 - volume * cxLocal * czLocal;
+    const cyz = (myz120 * sign) / 120 - volume * cyLocal * czLocal;
+
+    const mass = volume * density;
+    const Ixx = Math.max(0, density * (cyy + czz));
+    const Iyy = Math.max(0, density * (cxx + czz));
+    const Izz = Math.max(0, density * (cxx + cyy));
+    const Ixy = -density * cxy;
+    const Ixz = -density * cxz;
+    const Iyz = -density * cyz;
+
+    return {
+        volume,
+        mass,
+        com,
+        inertia: [Ixx, Iyy, Izz, Ixy, Ixz, Iyz],
+        bbox,
+    };
+}
+
+function bernstein3(t) {
+    const u = 1 - t;
+    return [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+}
+
+function dBernstein3(t) {
+    const u = 1 - t;
+    return [-3 * u * u, 3 * u * (1 - 3 * t), 3 * t * (2 - 3 * t), 3 * t * t];
+}
+
+/**
+ * Smooth parametric bicubic Bezier / tensor-product NURBS surface patch generator with exact analytical
+ * tangent-cross surface normals and optional watertight solid shell thickening (`thickness > 0`).
+ *
+ * `controlGrid4x4` is a 4×4 array of 3D control points `controlGrid4x4[i][j] = [x, y, z]`.
+ */
+export function bicubicPatchMesh(controlGrid4x4, { segsU = 14, segsV = 14, thickness = 0 } = {}) {
+    if (!Array.isArray(controlGrid4x4) || controlGrid4x4.length !== 4) {
+        return { positions: new Float32Array(0), normals: new Float32Array(0) };
+    }
+    const nu = Math.max(1, Math.round(segsU));
+    const nv = Math.max(1, Math.round(segsV));
+
+    const evalPatch = (u, v) => {
+        const bu = bernstein3(u), dbu = dBernstein3(u);
+        const bv = bernstein3(v), dbv = dBernstein3(v);
+        let px = 0, py = 0, pz = 0;
+        let dux = 0, duy = 0, duz = 0;
+        let dvx = 0, dvy = 0, dvz = 0;
+        for (let i = 0; i < 4; i++) {
+            const row = controlGrid4x4[i];
+            for (let j = 0; j < 4; j++) {
+                const p = row[j];
+                const w = bu[i] * bv[j];
+                const wu = dbu[i] * bv[j];
+                const wv = bu[i] * dbv[j];
+                px += w * p[0]; py += w * p[1]; pz += w * p[2];
+                dux += wu * p[0]; duy += wu * p[1]; duz += wu * p[2];
+                dvx += wv * p[0]; dvy += wv * p[1]; dvz += wv * p[2];
+            }
+        }
+        const cr = cross3([dux, duy, duz], [dvx, dvy, dvz]);
+        const len = Math.hypot(cr[0], cr[1], cr[2]);
+        return { p: [px, py, pz], n: len > 1e-10 ? [cr[0] / len, cr[1] / len, cr[2] / len] : null };
+    };
+
+    const gridP = Array.from({ length: nu + 1 }, () => new Array(nv + 1));
+    const gridN = Array.from({ length: nu + 1 }, () => new Array(nv + 1));
+
+    for (let iu = 0; iu <= nu; iu++) {
+        const u = iu / nu;
+        for (let iv = 0; iv <= nv; iv++) {
+            const v = iv / nv;
+            const res = evalPatch(u, v);
+            gridP[iu][iv] = res.p;
+            if (res.n) {
+                gridN[iu][iv] = res.n;
+            } else {
+                // Degenerate/pinched corner tangent: nudge slightly inward to recover smooth analytical normal
+                const u2 = Math.min(1 - 1e-3, Math.max(1e-3, u));
+                const v2 = Math.min(1 - 1e-3, Math.max(1e-3, v));
+                gridN[iu][iv] = evalPatch(u2, v2).n ?? [0, 0, 1];
+            }
+        }
+    }
+
+    const pos = [], nrm = [];
+    if (!(thickness > 1e-9)) {
+        for (let iu = 0; iu < nu; iu++) {
+            for (let iv = 0; iv < nv; iv++) {
+                const p00 = gridP[iu][iv], p10 = gridP[iu + 1][iv];
+                const p11 = gridP[iu + 1][iv + 1], p01 = gridP[iu][iv + 1];
+                const n00 = gridN[iu][iv], n10 = gridN[iu + 1][iv];
+                const n11 = gridN[iu + 1][iv + 1], n01 = gridN[iu][iv + 1];
+                pushTri(pos, nrm, p00, p10, p11, n00, n10, n11);
+                pushTri(pos, nrm, p00, p11, p01, n00, n11, n01);
+            }
+        }
+        return { positions: new Float32Array(pos), normals: new Float32Array(nrm) };
+    }
+
+    // Thickened watertight solid shell: top surface (+half*N), bottom surface (-half*N), and 4 perimeter skirt walls
+    const half = thickness * 0.5;
+    const topP = Array.from({ length: nu + 1 }, (_, iu) =>
+        Array.from({ length: nv + 1 }, (_, iv) => add3(gridP[iu][iv], scale3(gridN[iu][iv], half))),
+    );
+    const botP = Array.from({ length: nu + 1 }, (_, iu) =>
+        Array.from({ length: nv + 1 }, (_, iv) => add3(gridP[iu][iv], scale3(gridN[iu][iv], -half))),
+    );
+
+    for (let iu = 0; iu < nu; iu++) {
+        for (let iv = 0; iv < nv; iv++) {
+            const n00 = gridN[iu][iv], n10 = gridN[iu + 1][iv];
+            const n11 = gridN[iu + 1][iv + 1], n01 = gridN[iu][iv + 1];
+            // Top (+N)
+            pushTri(pos, nrm, topP[iu][iv], topP[iu + 1][iv], topP[iu + 1][iv + 1], n00, n10, n11);
+            pushTri(pos, nrm, topP[iu][iv], topP[iu + 1][iv + 1], topP[iu][iv + 1], n00, n11, n01);
+            // Bottom (-N, reversed winding)
+            const bn00 = scale3(n00, -1), bn10 = scale3(n10, -1);
+            const bn11 = scale3(n11, -1), bn01 = scale3(n01, -1);
+            pushTri(pos, nrm, botP[iu][iv], botP[iu + 1][iv + 1], botP[iu + 1][iv], bn00, bn11, bn10);
+            pushTri(pos, nrm, botP[iu][iv], botP[iu][iv + 1], botP[iu + 1][iv + 1], bn00, bn01, bn11);
+        }
+    }
+
+    // 4 boundary skirt walls with strictly outward winding
+    for (let iu = 0; iu < nu; iu++) {
+        // iv = 0 edge (outward -v)
+        pushTri(pos, nrm, botP[iu][0], botP[iu + 1][0], topP[iu + 1][0]);
+        pushTri(pos, nrm, botP[iu][0], topP[iu + 1][0], topP[iu][0]);
+        // iv = nv edge (outward +v)
+        pushTri(pos, nrm, botP[iu + 1][nv], botP[iu][nv], topP[iu][nv]);
+        pushTri(pos, nrm, botP[iu + 1][nv], topP[iu][nv], topP[iu + 1][nv]);
+    }
+    for (let iv = 0; iv < nv; iv++) {
+        // iu = 0 edge (outward -u)
+        pushTri(pos, nrm, botP[0][iv + 1], botP[0][iv], topP[0][iv]);
+        pushTri(pos, nrm, botP[0][iv + 1], topP[0][iv], topP[0][iv + 1]);
+        // iu = nu edge (outward +u)
+        pushTri(pos, nrm, botP[nu][iv], botP[nu][iv + 1], topP[nu][iv + 1]);
+        pushTri(pos, nrm, botP[nu][iv], topP[nu][iv + 1], topP[nu][iv]);
+    }
+
+    return { positions: new Float32Array(pos), normals: new Float32Array(nrm) };
+}
+
+/**
+ * Clean Loop triangle midpoint subdivision with Loop vertex smoothing for organic/sculpted shells.
+ * Welds triangle-soup vertices automatically, preserves watertight manifold topology and smooth boundaries,
+ * and recomputes smooth area-weighted vertex normals.
+ */
+export function subdivideLoop(mesh, iterations = 1) {
+    const srcP = mesh?.positions;
+    if (!srcP || srcP.length < 9) {
+        return { positions: new Float32Array(0), normals: new Float32Array(0) };
+    }
+    const iters = Math.max(0, Math.round(iterations));
+    if (iters === 0) {
+        return {
+            positions: new Float32Array(srcP),
+            normals: new Float32Array(mesh.normals ?? srcP.length),
+        };
+    }
+
+    // Compute bounding diagonal for scale-invariant spatial vertex welding
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (let i = 0; i < srcP.length; i += 3) {
+        const x = srcP[i], y = srcP[i + 1], z = srcP[i + 2];
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+        if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+    }
+    const diag = Math.hypot(maxX - minX, maxY - minY, maxZ - minZ) || 1;
+    const invTol = 1 / Math.max(1e-7, diag * 1e-5);
+
+    let verts = [];
+    const weldMap = new Map();
+    const getVert = (x, y, z) => {
+        const key = `${Math.round(x * invTol)},${Math.round(y * invTol)},${Math.round(z * invTol)}`;
+        let idx = weldMap.get(key);
+        if (idx === undefined) {
+            idx = verts.length;
+            verts.push([x, y, z]);
+            weldMap.set(key, idx);
+        }
+        return idx;
+    };
+
+    let faces = [];
+    for (let i = 0; i + 8 < srcP.length; i += 9) {
+        const a = getVert(srcP[i], srcP[i + 1], srcP[i + 2]);
+        const b = getVert(srcP[i + 3], srcP[i + 4], srcP[i + 5]);
+        const c = getVert(srcP[i + 6], srcP[i + 7], srcP[i + 8]);
+        if (a !== b && b !== c && c !== a) faces.push([a, b, c]);
+    }
+
+    for (let iter = 0; iter < iters; iter++) {
+        const nV = verts.length;
+        const edges = new Map(); // "lo_hi" -> { a, b, opp: [], midIdx }
+        const neighbors = Array.from({ length: nV }, () => new Set());
+        const bNeighbors = Array.from({ length: nV }, () => new Set());
+
+        const addEdge = (u, v, opp) => {
+            const lo = u < v ? u : v;
+            const hi = u < v ? v : u;
+            const key = `${lo}_${hi}`;
+            let e = edges.get(key);
+            if (!e) {
+                e = { a: lo, b: hi, opp: [], midIdx: -1 };
+                edges.set(key, e);
+            }
+            e.opp.push(opp);
+            neighbors[u].add(v);
+            neighbors[v].add(u);
+        };
+
+        for (const [a, b, c] of faces) {
+            addEdge(a, b, c);
+            addEdge(b, c, a);
+            addEdge(c, a, b);
+        }
+
+        // Identify boundary edges (only 1 incident face)
+        for (const e of edges.values()) {
+            if (e.opp.length === 1) {
+                bNeighbors[e.a].add(e.b);
+                bNeighbors[e.b].add(e.a);
+            }
+        }
+
+        // 1. Even (original) vertex smoothing via Loop weights
+        const nextVerts = new Array(nV);
+        for (let i = 0; i < nV; i++) {
+            const p = verts[i];
+            const bn = bNeighbors[i];
+            if (bn.size === 2) {
+                const it = bn.values();
+                const q0 = verts[it.next().value];
+                const q1 = verts[it.next().value];
+                nextVerts[i] = [
+                    0.75 * p[0] + 0.125 * (q0[0] + q1[0]),
+                    0.75 * p[1] + 0.125 * (q0[1] + q1[1]),
+                    0.75 * p[2] + 0.125 * (q0[2] + q1[2]),
+                ];
+            } else if (bn.size > 0 || neighbors[i].size < 3) {
+                nextVerts[i] = [p[0], p[1], p[2]];
+            } else {
+                const k = neighbors[i].size;
+                const beta = k === 3
+                    ? 3 / 16
+                    : (1 / k) * (5 / 8 - Math.pow(3 / 8 + 0.25 * Math.cos(TAU / k), 2));
+                const selfW = 1 - k * beta;
+                let sx = selfW * p[0], sy = selfW * p[1], sz = selfW * p[2];
+                for (const nb of neighbors[i]) {
+                    const q = verts[nb];
+                    sx += beta * q[0];
+                    sy += beta * q[1];
+                    sz += beta * q[2];
+                }
+                nextVerts[i] = [sx, sy, sz];
+            }
+        }
+
+        // 2. Odd (edge midpoint) vertices via Loop stencil
+        for (const e of edges.values()) {
+            const pa = verts[e.a], pb = verts[e.b];
+            e.midIdx = nextVerts.length;
+            if (e.opp.length === 2) {
+                const pc = verts[e.opp[0]], pd = verts[e.opp[1]];
+                nextVerts.push([
+                    0.375 * (pa[0] + pb[0]) + 0.125 * (pc[0] + pd[0]),
+                    0.375 * (pa[1] + pb[1]) + 0.125 * (pc[1] + pd[1]),
+                    0.375 * (pa[2] + pb[2]) + 0.125 * (pc[2] + pd[2]),
+                ]);
+            } else {
+                nextVerts.push([
+                    0.5 * (pa[0] + pb[0]),
+                    0.5 * (pa[1] + pb[1]),
+                    0.5 * (pa[2] + pb[2]),
+                ]);
+            }
+        }
+
+        // 3. 1-to-4 triangle refinement preserving CCW orientation
+        const edgeMid = (u, v) => edges.get(u < v ? `${u}_${v}` : `${v}_${u}`).midIdx;
+        const nextFaces = [];
+        for (const [a, b, c] of faces) {
+            const ab = edgeMid(a, b);
+            const bc = edgeMid(b, c);
+            const ca = edgeMid(c, a);
+            nextFaces.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]);
+        }
+        verts = nextVerts;
+        faces = nextFaces;
+    }
+
+    // Recompute smooth area-weighted vertex normals
+    const vNorms = Array.from({ length: verts.length }, () => [0, 0, 0]);
+    for (const [a, b, c] of faces) {
+        const cr = cross3(sub3(verts[b], verts[a]), sub3(verts[c], verts[a]));
+        for (const idx of [a, b, c]) {
+            vNorms[idx][0] += cr[0];
+            vNorms[idx][1] += cr[1];
+            vNorms[idx][2] += cr[2];
+        }
+    }
+    for (let i = 0; i < vNorms.length; i++) {
+        const l = Math.hypot(vNorms[i][0], vNorms[i][1], vNorms[i][2]);
+        vNorms[i] = l > 1e-12 ? [vNorms[i][0] / l, vNorms[i][1] / l, vNorms[i][2] / l] : [0, 0, 1];
+    }
+
+    const pos = [], nrm = [];
+    for (const [a, b, c] of faces) {
+        pushTri(pos, nrm, verts[a], verts[b], verts[c], vNorms[a], vNorms[b], vNorms[c]);
+    }
+    return { positions: new Float32Array(pos), normals: new Float32Array(nrm) };
+}
+
+/**
+ * Extracts well-distributed extreme boundary support points (`[[x, y, z], ...]`) from any B-rep mesh
+ * (or array of `{ local: { positions } }` CAD parts) for valid non-degenerate Rapier convex-hull colliders
+ * matching the visual geometry.
+ */
+export function convexHullPoints(mesh, maxPoints = 48) {
+    const buffers = [];
+    if (Array.isArray(mesh)) {
+        for (const item of mesh) {
+            const p = item?.local?.positions ?? item?.positions;
+            if (p?.length) buffers.push(p);
+        }
+    } else if (mesh instanceof Float32Array) {
+        if (mesh.length) buffers.push(mesh);
+    } else if (mesh?.positions?.length) {
+        buffers.push(mesh.positions);
+    }
+    if (!buffers.length) return [];
+
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (const buf of buffers) {
+        for (let i = 0; i + 2 < buf.length; i += 3) {
+            const x = buf[i], y = buf[i + 1], z = buf[i + 2];
+            if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) continue;
+            if (x < minX) minX = x; if (x > maxX) maxX = x;
+            if (y < minY) minY = y; if (y > maxY) maxY = y;
+            if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+        }
+    }
+    if (!Number.isFinite(minX)) return [];
+    const diag = Math.hypot(maxX - minX, maxY - minY, maxZ - minZ) || 1;
+    const cap = Math.max(4, Math.round(maxPoints));
+
+    // Deterministic support probe directions: 6 cardinal + 8 octant diagonals + Fibonacci sphere
+    const dirs = [
+        [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1],
+    ];
+    const invSqrt3 = 1 / Math.sqrt(3);
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+        dirs.push([sx * invSqrt3, sy * invSqrt3, sz * invSqrt3]);
+    }
+    const nFib = Math.max(cap * 3, 96);
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < nFib; i++) {
+        const y = 1 - (i / (nFib - 1)) * 2;
+        const r = Math.sqrt(Math.max(0, 1 - y * y));
+        const th = golden * i;
+        dirs.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+    }
+
+    const epsSq = Math.pow(Math.max(1e-6, diag * 1e-4), 2);
+    const candidates = [];
+    for (const [dx, dy, dz] of dirs) {
+        let bestDot = -Infinity;
+        let bx = 0, by = 0, bz = 0;
+        let found = false;
+        for (const buf of buffers) {
+            for (let i = 0; i + 2 < buf.length; i += 3) {
+                const x = buf[i], y = buf[i + 1], z = buf[i + 2];
+                const d = x * dx + y * dy + z * dz;
+                if (d > bestDot) {
+                    bestDot = d;
+                    bx = x; by = y; bz = z;
+                    found = true;
+                }
+            }
+        }
+        if (!found) continue;
+        let dup = false;
+        for (let k = 0; k < candidates.length; k++) {
+            const c = candidates[k];
+            const d2 = (bx - c[0]) ** 2 + (by - c[1]) ** 2 + (bz - c[2]) ** 2;
+            if (d2 <= epsSq) { dup = true; break; }
+        }
+        if (!dup) candidates.push([bx, by, bz]);
+    }
+
+    if (candidates.length <= cap) return candidates;
+
+    // Farthest-point sampling from diameter pair for maximal spatial coverage of the convex boundary
+    let bestI = 0, bestJ = 1, bestPairD2 = -1;
+    for (let i = 0; i < candidates.length; i++) {
+        const a = candidates[i];
+        for (let j = i + 1; j < candidates.length; j++) {
+            const b = candidates[j];
+            const d2 = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+            if (d2 > bestPairD2) { bestPairD2 = d2; bestI = i; bestJ = j; }
+        }
+    }
+
+    const chosen = [candidates[bestI], candidates[bestJ]];
+    const used = new Uint8Array(candidates.length);
+    used[bestI] = 1; used[bestJ] = 1;
+    const minD2 = new Float64Array(candidates.length);
+    for (let i = 0; i < candidates.length; i++) {
+        const c = candidates[i];
+        const a = candidates[bestI], b = candidates[bestJ];
+        const da = (c[0] - a[0]) ** 2 + (c[1] - a[1]) ** 2 + (c[2] - a[2]) ** 2;
+        const db = (c[0] - b[0]) ** 2 + (c[1] - b[1]) ** 2 + (c[2] - b[2]) ** 2;
+        minD2[i] = Math.min(da, db);
+    }
+
+    while (chosen.length < cap) {
+        let farIdx = -1, farD2 = -1;
+        for (let i = 0; i < candidates.length; i++) {
+            if (!used[i] && minD2[i] > farD2) { farD2 = minD2[i]; farIdx = i; }
+        }
+        if (farIdx < 0) break;
+        used[farIdx] = 1;
+        const p = candidates[farIdx];
+        chosen.push(p);
+        for (let i = 0; i < candidates.length; i++) {
+            if (used[i]) continue;
+            const c = candidates[i];
+            const d2 = (c[0] - p[0]) ** 2 + (c[1] - p[1]) ** 2 + (c[2] - p[2]) ** 2;
+            if (d2 < minD2[i]) minD2[i] = d2;
+        }
+    }
+    return chosen;
+}

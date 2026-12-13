@@ -10,9 +10,10 @@
  */
 
 import {
-    FRAME_XY, FRAME_YZ, FRAME_ZX,
+    FRAME_XY, FRAME_YZ, FRAME_ZX, makeFrame,
     sketchRect, sketchPolygon, sketchCircle,
     extrudeSketch, revolveProfile, sweepTube, loftSections,
+    bicubicPatchMesh, subdivideLoop,
     generateParametricTree, mergeMeshes, transformMesh,
 } from './parametric-cad.js';
 
@@ -1142,4 +1143,1560 @@ export function buildWorkplaceCadBodyLooks({ preset = 'modern_office', keys = []
     }
 
     return looks;
+}
+
+// ============================================================================
+// Multi-Domain Parametric B-Rep Asset Builders (Acoustic, Study, Electronics,
+// Scientific Lab Instruments, Articulated Cabinetry) — ZERO primitive slop!
+// ============================================================================
+
+/** Right-handed XZ frame: u = +X, v = +Z, n = -Y (extrusion depth advances toward front -Y). */
+const FRAME_XZ_FRONT = (o = [0, 0, 0]) => ({ o, u: [1, 0, 0], v: [0, 0, 1], n: [0, -1, 0] });
+
+const rotX = deg => {
+    const a = (deg * Math.PI) / 360;
+    return [Math.sin(a), 0, 0, Math.cos(a)];
+};
+
+const rotY = deg => {
+    const a = (deg * Math.PI) / 360;
+    return [0, Math.sin(a), 0, Math.cos(a)];
+};
+
+function transformParts(parts, opts) {
+    return parts.map(p => ({ ...p, local: transformMesh(p.local, opts) }));
+}
+
+function regularPolygon2D(cx, cy, r, sides, fillet = 0, rotOffset = 0) {
+    const pts = [];
+    for (let i = 0; i < sides; i++) {
+        const a = rotOffset + (i / sides) * Math.PI * 2;
+        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, fillet]);
+    }
+    return sketchPolygon(pts, 3);
+}
+
+/**
+ * 17. Acoustic Studio Piano B-Rep Assembly (base flush at z = 0, front facing -Y):
+ *     - Beveled satin-ebony cabinet with contoured side gables, bicubic arched top lid, & turned console legs
+ *     - Angled music rest + open sheet-music folio
+ *     - Individually beveled ivory white keys & drafted raised ebony black sharps (true 7-note octave layout!)
+ *     - Exposed holed upper cutaway revealing Sitka spruce soundboard w/ ribs, gilded cast-iron harp,
+ *       curved brass bridge, wound copper bass strings, bright steel treble strings, & felt hammers!
+ *     - 3 lathe-turned brass foot pedals (una corda, sostenuto, damper/sustain) in beveled pedal box!
+ */
+export function buildAcousticPianoCad({ nWhiteKeys = 22 } = {}) {
+    const parts = [];
+    const nW = Math.max(7, Math.round(nWhiteKeys));
+    const keyPitch = 0.0235;
+    const keysSpan = nW * keyPitch;
+    const W = Math.max(0.84, keysSpan + 0.22);
+    const hw = W * 0.5;
+    const yBack = 0.24;
+    const yCaseFront = -0.10;
+    const yKeyFront = -0.32;
+    const H = 1.16;
+
+    const ebonyParts = [];
+    const brassParts = [];
+    const spruceParts = [];
+    const chromeParts = [];
+
+    // 1. Satin-ebony base plinth + lower kneeboard + rear structural backplate
+    ebonyParts.push(extrudeSketch({
+        outer: sketchRect(0, (yBack + yCaseFront) * 0.5, W, yBack - yCaseFront, 0.010, 4),
+        depth: 0.068,
+        z0: 0,
+        bevel: 0.004,
+    }));
+    // Rear cabinet backplate
+    ebonyParts.push(extrudeSketch({
+        outer: sketchRect(0, (0.068 + H - 0.025) * 0.5, W - 0.02, H - 0.093, 0.006, 3),
+        depth: 0.036,
+        z0: 0,
+        bevel: 0.003,
+        frame: FRAME_XZ_FRONT([0, yBack, 0]),
+    }));
+    // Lower kneeboard front panel (above pedal box to under keybed)
+    ebonyParts.push(extrudeSketch({
+        outer: sketchRect(0, 0.395, W - 0.056, 0.56, 0.006, 3),
+        depth: 0.026,
+        z0: 0,
+        bevel: 0.003,
+        frame: FRAME_XZ_FRONT([0, yCaseFront + 0.026, 0]),
+    }));
+
+    // Contoured side gable cheeks (FRAME_YZ: u=+Y, v=+Z, n=+X) with curved shoulder transition
+    const gableProfile = sketchPolygon([
+        [yCaseFront, 0.068, 0.004],
+        [yBack, 0.068, 0.006],
+        [yBack, H - 0.024, 0.008],
+        [yCaseFront, H - 0.024, 0.012],
+        [yCaseFront, 0.785, 0.016],
+        [yKeyFront, 0.765, 0.018],
+        [yKeyFront, 0.665, 0.012],
+        [yCaseFront, 0.665, 0.008],
+    ], 5);
+    ebonyParts.push(extrudeSketch({ outer: gableProfile, depth: 0.034, z0: -hw, bevel: 0.003, frame: FRAME_YZ() }));
+    ebonyParts.push(extrudeSketch({ outer: gableProfile, depth: 0.034, z0: hw - 0.034, bevel: 0.003, frame: FRAME_YZ() }));
+
+    // Protruding beveled keybed shelf + cheek blocks flanking the keyboard
+    ebonyParts.push(extrudeSketch({
+        outer: sketchRect(0, (yBack + yKeyFront) * 0.5, W - 0.01, yBack - yKeyFront, 0.008, 4),
+        depth: 0.048,
+        z0: 0.667,
+        bevel: 0.004,
+    }));
+    const cheekW = Math.max(0.032, (W - keysSpan - 0.072) * 0.5);
+    for (const side of [-1, 1]) {
+        const cx = side * (keysSpan * 0.5 + cheekW * 0.5 + 0.004);
+        ebonyParts.push(extrudeSketch({
+            outer: sketchRect(cx, -0.232, cheekW, 0.168, 0.006, 3),
+            depth: 0.044,
+            z0: 0.715,
+            bevel: 0.003,
+        }));
+    }
+
+    // Twin lathe-turned tapered front console legs supporting the keybed + brass toe ferrules
+    for (const lx of [-hw + 0.062, hw - 0.062]) {
+        ebonyParts.push(revolveProfile({
+            profile: [
+                [0, 0.028], [0.017, 0.028], [0.019, 0.09], [0.026, 0.56],
+                [0.032, 0.61], [0.026, 0.64], [0.030, 0.668], [0, 0.668],
+            ],
+            origin: [lx, yKeyFront + 0.052, 0],
+            segments: 18,
+        }));
+        brassParts.push(revolveProfile({
+            profile: [[0, 0], [0.019, 0], [0.019, 0.010], [0.018, 0.029], [0, 0.029]],
+            origin: [lx, yKeyFront + 0.052, 0],
+            segments: 16,
+        }));
+    }
+
+    // Holed upper cutaway front frame exposing the spruce soundboard, gilded harp, strings & hammers!
+    const cutW = W - 0.14;
+    const cutH = 0.275;
+    const cutCenterZ = 0.975;
+    ebonyParts.push(extrudeSketch({
+        outer: sketchRect(0, 0.952, W - 0.048, 0.372, 0.008, 3),
+        holes: [sketchRect(0, cutCenterZ, cutW, cutH, 0.018, 4)],
+        depth: 0.028,
+        z0: 0,
+        bevel: 0.0035,
+        frame: FRAME_XZ_FRONT([0, yCaseFront + 0.028, 0]),
+    }));
+
+    // Gently arched satin-ebony top lid via bicubicPatchMesh (solid thickened NURBS shell!)
+    const lidW = W + 0.016, lidD = yBack - yCaseFront + 0.024;
+    const lidY0 = yCaseFront - 0.014;
+    const lidGrid = [0, 1, 2, 3].map(i => {
+        const u = i / 3;
+        const x = (u - 0.5) * lidW;
+        const archX = Math.sin(u * Math.PI) * 0.011;
+        return [0, 1, 2, 3].map(j => {
+            const v = j / 3;
+            const y = lidY0 + v * lidD;
+            const archY = Math.sin(v * Math.PI) * 0.007;
+            return [x, y, H - 0.011 + archX + archY];
+        });
+    });
+    ebonyParts.push(bicubicPatchMesh(lidGrid, { segsU: 12, segsV: 10, thickness: 0.024 }));
+
+    // 2. Angled music rest ledge + reclined music rack + sheet music folio
+    ebonyParts.push(extrudeSketch({
+        outer: sketchRect(0, yCaseFront - 0.026, Math.min(0.56, W * 0.66), 0.052, 0.006, 3),
+        depth: 0.014,
+        z0: 0.790,
+        bevel: 0.002,
+    }));
+    const rackPanel = extrudeSketch({
+        outer: sketchRect(0, 0, Math.min(0.52, W * 0.62), 0.014, 0.004, 3),
+        depth: 0.145,
+        z0: 0,
+        bevel: 0.002,
+    });
+    ebonyParts.push(transformMesh(rackPanel, { at: [0, yCaseFront - 0.036, 0.802], rot: rotX(-16) }));
+    // Sheet music pages resting on the angled desk
+    const sheetL = extrudeSketch({ outer: sketchRect(-0.088, 0, 0.168, 0.004, 0.002, 2), depth: 0.215, z0: 0.002 });
+    const sheetR = extrudeSketch({ outer: sketchRect(0.088, 0, 0.168, 0.004, 0.002, 2), depth: 0.215, z0: 0.002 });
+    const sheetMesh = transformMesh(mergeMeshes([sheetL, sheetR]), { at: [0, yCaseFront - 0.044, 0.804], rot: rotX(-16) });
+
+    // 3. Individually beveled ivory white keys & drafted raised ebony black sharps!
+    const whiteKeyMeshes = [];
+    const blackKeyMeshes = [];
+    const xStart = -((nW - 1) * keyPitch) * 0.5;
+    const hasSharp = [1, 1, 0, 1, 1, 1, 0]; // C, D, (no E#), F, G, A, (no B#)
+    for (let i = 0; i < nW; i++) {
+        const kx = xStart + i * keyPitch;
+        whiteKeyMeshes.push(extrudeSketch({
+            outer: sketchRect(kx, -0.231, keyPitch - 0.0018, 0.148, 0.0016, 2),
+            depth: 0.020,
+            z0: 0.715,
+            bevel: 0.0018,
+        }));
+        if (i < nW - 1 && hasSharp[i % 7]) {
+            const bx = kx + keyPitch * 0.5;
+            blackKeyMeshes.push(extrudeSketch({
+                outer: sketchRect(bx, -0.203, 0.0128, 0.092, 0.0012, 2),
+                depth: 0.015,
+                z0: 0.734,
+                bevel: 0.0014,
+                draft: 0.0012,
+            }));
+        }
+    }
+    // Red wool key-bed felt rail behind the keys
+    const feltStrip = extrudeSketch({
+        outer: sketchRect(0, -0.155, keysSpan + 0.012, 0.012, 0.002, 2),
+        depth: 0.008,
+        z0: 0.733,
+    });
+
+    // 4. Exposed interior: Sitka spruce soundboard + diagonal ribs + gilded cast-iron harp + brass bridge
+    spruceParts.push(extrudeSketch({
+        outer: sketchRect(0, 0.62, W - 0.08, 0.98, 0.006, 2),
+        depth: 0.016,
+        z0: 0,
+        frame: FRAME_XZ_FRONT([0, yBack - 0.042, 0]),
+    }));
+    for (let r = 0; r < 5; r++) {
+        const rx = -cutW * 0.42 + (r / 4) * cutW * 0.84;
+        spruceParts.push(sweepTube({
+            points: [[rx - 0.06, yBack - 0.062, 0.80], [rx + 0.06, yBack - 0.062, 1.12]],
+            radius: 0.008,
+            sides: 6,
+        }));
+    }
+    // Gilded cast-iron harp tension struts & curved S-shaped brass bridge
+    const harpStruts = [];
+    for (const sx of [-cutW * 0.44, -cutW * 0.12, cutW * 0.22, cutW * 0.44]) {
+        harpStruts.push(sweepTube({
+            points: [[sx, yBack - 0.072, 0.81], [sx * 0.94, yBack - 0.072, 1.11]],
+            radius: 0.011,
+            sides: 8,
+        }));
+    }
+    // Upper gilded wrestplank bar
+    harpStruts.push(extrudeSketch({
+        outer: sketchRect(0, 1.092, cutW + 0.02, 0.044, 0.006, 2),
+        depth: 0.022,
+        z0: 0,
+        bevel: 0.002,
+        frame: FRAME_XZ_FRONT([0, yBack - 0.060, 0]),
+    }));
+    // Curved S-shaped brass soundboard bridge
+    const bridgePts = [];
+    for (let k = 0; k <= 12; k++) {
+        const t = k / 12;
+        const bx = -cutW * 0.45 + t * cutW * 0.90;
+        const bz = 0.875 + Math.sin(t * Math.PI * 1.15 - 0.25) * 0.048 + t * 0.085;
+        bridgePts.push([bx, yBack - 0.076, bz]);
+    }
+    brassParts.push(sweepTube({ points: bridgePts, radius: 0.0085, sides: 8 }));
+
+    // Wound copper bass strings (overstrung left->lower-mid) + bright steel treble strings + chrome tuning pins!
+    const copperStrings = [];
+    const steelStrings = [];
+    const nBass = 10;
+    for (let i = 0; i < nBass; i++) {
+        const t = i / (nBass - 1);
+        const xTop = -cutW * 0.44 + t * (cutW * 0.34);
+        const xBot = xTop + 0.085;
+        copperStrings.push(sweepTube({
+            points: [[xTop, yBack - 0.086, 1.095], [xBot, yBack - 0.086, 0.815]],
+            radius: 0.0020,
+            sides: 6,
+        }));
+        chromeParts.push(revolveProfile({
+            profile: [[0, 0], [0.0032, 0], [0.0032, 0.022], [0, 0.022]],
+            origin: [xTop, yBack - 0.076, 1.095],
+            axis: [0, -1, 0],
+            segments: 8,
+        }));
+    }
+    const nTreble = 18;
+    for (let i = 0; i < nTreble; i++) {
+        const t = i / (nTreble - 1);
+        const xTop = -cutW * 0.06 + t * (cutW * 0.50);
+        const xBot = xTop - 0.012 * (1 - t);
+        steelStrings.push(sweepTube({
+            points: [[xTop, yBack - 0.080, 1.095], [xBot, yBack - 0.080, 0.815]],
+            radius: 0.0012,
+            sides: 6,
+        }));
+        if (i % 2 === 0) {
+            chromeParts.push(revolveProfile({
+                profile: [[0, 0], [0.0028, 0], [0.0028, 0.020], [0, 0.020]],
+                origin: [xTop, yBack - 0.076, 1.095],
+                axis: [0, -1, 0],
+                segments: 8,
+            }));
+        }
+    }
+
+    // Action rail + maple hammer shanks + compressed wool felt hammer heads!
+    const hammerWood = [];
+    const hammerFelt = [];
+    hammerWood.push(extrudeSketch({
+        outer: sketchRect(0, yBack - 0.122, cutW, 0.018, 0.003, 2),
+        depth: 0.018,
+        z0: 0.842,
+    }));
+    const nHammers = 16;
+    const feltProfile = sketchPolygon([
+        [-0.008, -0.011, 0.003],
+        [0.012, -0.008, 0.004],
+        [0.014, 0.005, 0.005],
+        [-0.006, 0.011, 0.004],
+    ], 3);
+    for (let i = 0; i < nHammers; i++) {
+        const t = i / (nHammers - 1);
+        const hx = -cutW * 0.43 + t * cutW * 0.86;
+        const hzTop = 0.945 + t * 0.025;
+        hammerWood.push(sweepTube({
+            points: [[hx, yBack - 0.122, 0.852], [hx, yBack - 0.106, hzTop]],
+            radius: 0.0024,
+            sides: 6,
+        }));
+        hammerFelt.push(extrudeSketch({
+            outer: feltProfile,
+            depth: 0.011,
+            z0: hx - 0.0055,
+            bevel: 0.0015,
+            frame: FRAME_YZ([0, yBack - 0.102, hzTop]),
+        }));
+    }
+
+    // 5. 3 Lathe-turned brass foot pedals (una corda, sostenuto, damper/sustain) in beveled pedal box
+    ebonyParts.push(extrudeSketch({
+        outer: sketchRect(0, 0.062, 0.275, 0.088, 0.008, 3),
+        depth: 0.032,
+        z0: 0,
+        bevel: 0.003,
+        frame: FRAME_XZ_FRONT([0, yCaseFront + 0.008, 0]),
+    }));
+    for (const px of [-0.078, 0.0, 0.078]) {
+        // Curved brass pedal arm protruding toward player (-Y)
+        brassParts.push(sweepTube({
+            points: [
+                [px, yCaseFront + 0.010, 0.056],
+                [px, yCaseFront - 0.050, 0.054],
+                [px, yCaseFront - 0.095, 0.044],
+            ],
+            radius: 0.0072,
+            bendRadius: 0.024,
+            sides: 10,
+        }));
+        // Lathe-turned flared brass foot-pedal tip & bezel collar!
+        brassParts.push(revolveProfile({
+            profile: [
+                [0, 0], [0.015, 0], [0.016, 0.008], [0.013, 0.028], [0.009, 0.040], [0, 0.040],
+            ],
+            origin: [px, yCaseFront - 0.088, 0.044],
+            axis: [0, -1, 0],
+            segments: 16,
+        }));
+        brassParts.push(revolveProfile({
+            profile: [[0, 0], [0.014, 0], [0.014, 0.012], [0, 0.012]],
+            origin: [px, yCaseFront - 0.018, 0.056],
+            axis: [0, -1, 0],
+            segments: 14,
+        }));
+    }
+
+    parts.push(P(mergeMeshes(ebonyParts), [0.07, 0.075, 0.09], { roughness: 0.14, metalness: 0.06, clearcoat: 0.88 }));
+    parts.push(P(mergeMeshes(whiteKeyMeshes), [0.95, 0.93, 0.87], { roughness: 0.22, metalness: 0.02, clearcoat: 0.45 }));
+    parts.push(P(mergeMeshes(blackKeyMeshes), [0.06, 0.06, 0.08], { roughness: 0.26, metalness: 0.04, clearcoat: 0.35 }));
+    parts.push(P(feltStrip, [0.58, 0.09, 0.11], { roughness: 0.94, metalness: 0.0 }));
+    parts.push(P(mergeMeshes(spruceParts), [0.82, 0.65, 0.38], { roughness: 0.46, metalness: 0.02, clearcoat: 0.28 }));
+    parts.push(P(mergeMeshes(harpStruts), [0.78, 0.62, 0.24], { roughness: 0.28, metalness: 0.86 }));
+    parts.push(P(mergeMeshes(brassParts), [0.86, 0.70, 0.28], { roughness: 0.22, metalness: 0.92 }));
+    parts.push(P(mergeMeshes(copperStrings), [0.78, 0.42, 0.20], { roughness: 0.26, metalness: 0.90 }));
+    parts.push(P(mergeMeshes(steelStrings), [0.80, 0.83, 0.88], { roughness: 0.18, metalness: 0.94 }));
+    parts.push(P(mergeMeshes(chromeParts), [0.82, 0.85, 0.90], { roughness: 0.16, metalness: 0.94 }));
+    parts.push(P(mergeMeshes(hammerWood), [0.74, 0.58, 0.38], { roughness: 0.68, metalness: 0.0 }));
+    parts.push(P(mergeMeshes(hammerFelt), [0.94, 0.92, 0.86], { roughness: 0.92, metalness: 0.0 }));
+    parts.push(P(sheetMesh, [0.96, 0.94, 0.89], { roughness: 0.82, metalness: 0.0 }));
+    return parts;
+}
+
+/**
+ * 18a. Hexagonal #2 Cedar Pencil (oriented along +X, centered at origin):
+ *      6-sided yellow-lacquered cedar barrel (`sketchPolygon`), lathe-turned conical raw wood taper,
+ *      dark graphite lead tip, fluted/crimped brass ferrule, and cylindrical domed pink rubber eraser!
+ */
+export function buildHexPencilCad({ length = 0.176, radius = 0.0038 } = {}) {
+    const scaleL = length / 0.176;
+    const xEraserTip = -0.088 * scaleL;
+    const xFerrule0 = -0.079 * scaleL;
+    const xBarrel0 = -0.066 * scaleL;
+    const xBarrel1 = 0.062 * scaleL;
+    const xWoodEnd = 0.080 * scaleL;
+    const xLeadTip = 0.088 * scaleL;
+
+    // 6-sided hexagonal barrel via sketchPolygon (with subtle corner fillet!)
+    const hexRing = regularPolygon2D(0, 0, radius, 6, radius * 0.08, Math.PI / 6);
+    const barrel = extrudeSketch({
+        outer: hexRing,
+        depth: xBarrel1 - xBarrel0,
+        z0: xBarrel0,
+        frame: FRAME_YZ(),
+    });
+
+    // Lathe-turned conical raw cedar wood taper (closed watertight!)
+    const rWoodBase = radius * 0.91;
+    const rLeadBase = radius * 0.28;
+    const woodCone = revolveProfile({
+        profile: [
+            [0, xBarrel1],
+            [rWoodBase, xBarrel1],
+            [rLeadBase, xWoodEnd],
+            [0, xWoodEnd],
+        ],
+        axis: [1, 0, 0],
+        segments: 20,
+    });
+
+    // Dark graphite conical lead tip (closed watertight!)
+    const graphiteTip = revolveProfile({
+        profile: [
+            [0, xWoodEnd],
+            [rLeadBase, xWoodEnd],
+            [radius * 0.045, xLeadTip],
+            [0, xLeadTip],
+        ],
+        axis: [1, 0, 0],
+        segments: 18,
+    });
+
+    // Fluted / crimped brass ferrule with raised crimp beads
+    const rf = radius * 0.96;
+    const fLen = xBarrel0 - xFerrule0;
+    const ferrule = revolveProfile({
+        profile: [
+            [0, xFerrule0],
+            [rf, xFerrule0],
+            [rf * 1.04, xFerrule0 + fLen * 0.14],
+            [rf * 0.97, xFerrule0 + fLen * 0.26],
+            [rf * 1.05, xFerrule0 + fLen * 0.42],
+            [rf * 0.97, xFerrule0 + fLen * 0.56],
+            [rf * 1.05, xFerrule0 + fLen * 0.72],
+            [rf * 0.98, xFerrule0 + fLen * 0.86],
+            [rf, xBarrel0],
+            [0, xBarrel0],
+        ],
+        axis: [1, 0, 0],
+        segments: 22,
+    });
+
+    // Cylindrical domed pink rubber eraser
+    const re = radius * 0.90;
+    const eraser = revolveProfile({
+        profile: [
+            [0, xEraserTip],
+            [re * 0.65, xEraserTip + 0.0005 * scaleL],
+            [re, xEraserTip + 0.0020 * scaleL],
+            [re, xFerrule0 + 0.0004 * scaleL],
+            [0, xFerrule0 + 0.0004 * scaleL],
+        ],
+        axis: [1, 0, 0],
+        segments: 20,
+    });
+
+    return [
+        P(barrel, [0.96, 0.74, 0.10], { roughness: 0.26, metalness: 0.04, clearcoat: 0.48 }),
+        P(woodCone, [0.84, 0.68, 0.48], { roughness: 0.78, metalness: 0.0 }),
+        P(graphiteTip, [0.16, 0.17, 0.19], { roughness: 0.34, metalness: 0.42 }),
+        P(ferrule, [0.86, 0.70, 0.28], { roughness: 0.24, metalness: 0.90 }),
+        P(eraser, [0.92, 0.56, 0.60], { roughness: 0.88, metalness: 0.0 }),
+    ];
+}
+
+/**
+ * 18b. Beveled Dual-Tone Drafting Rubber Eraser in Holed Cardstock Paper Sleeve (centered at origin).
+ */
+export function buildRubberEraserCad({ length = 0.054, width = 0.022, height = 0.011 } = {}) {
+    const hl = length * 0.5, hw = width * 0.5, hh = height * 0.5;
+    const xSplit = length * 0.15;
+
+    // Pink graphite-eraser end with angled drafting bevel nose (XZ side profile extruded across Y)
+    const pinkPoly = sketchPolygon([
+        [-hl, -hh, 0.0012],
+        [xSplit, -hh, 0.0005],
+        [xSplit, hh, 0.0005],
+        [-hl + 0.004, hh, 0.0014],
+    ], 3);
+    const pinkMesh = extrudeSketch({
+        outer: pinkPoly,
+        depth: width,
+        z0: 0,
+        bevel: 0.0012,
+        frame: FRAME_XZ_FRONT([0, hw, 0]),
+    });
+
+    // Blue abrasive ink-eraser end with opposite angled drafting bevel nose
+    const bluePoly = sketchPolygon([
+        [xSplit, -hh, 0.0005],
+        [hl - 0.004, -hh, 0.0014],
+        [hl, hh, 0.0012],
+        [xSplit, hh, 0.0005],
+    ], 3);
+    const blueMesh = extrudeSketch({
+        outer: bluePoly,
+        depth: width,
+        z0: 0,
+        bevel: 0.0012,
+        frame: FRAME_XZ_FRONT([0, hw, 0]),
+    });
+
+    // Real holed cardstock paper sleeve wrapping the midsection of the eraser!
+    const sleeveLen = length * 0.52;
+    const sleeve = extrudeSketch({
+        outer: sketchRect(0, 0, width + 0.0024, height + 0.0024, 0.0015, 3),
+        holes: [sketchRect(0, 0, width + 0.0004, height + 0.0004, 0.0008, 2)],
+        depth: sleeveLen,
+        z0: -sleeveLen * 0.5,
+        bevel: 0.0003,
+        frame: FRAME_YZ(),
+    });
+    const band = extrudeSketch({
+        outer: sketchRect(0, 0, width + 0.0028, height + 0.0028, 0.0015, 3),
+        holes: [sketchRect(0, 0, width + 0.0022, height + 0.0022, 0.0014, 3)],
+        depth: 0.006,
+        z0: -0.003,
+        frame: FRAME_YZ(),
+    });
+
+    return [
+        P(pinkMesh, [0.91, 0.54, 0.58], { roughness: 0.88, metalness: 0.0 }),
+        P(blueMesh, [0.24, 0.44, 0.68], { roughness: 0.90, metalness: 0.0 }),
+        P(sleeve, [0.95, 0.94, 0.91], { roughness: 0.72, metalness: 0.0 }),
+        P(band, [0.16, 0.28, 0.48], { roughness: 0.58, metalness: 0.04 }),
+    ];
+}
+
+/**
+ * 18c. Spiral-Bound Exam Notebook (base flush at z = 0, spine along -X):
+ *      Beveled linen covers, layered ivory paper block signatures, front title label plate,
+ *      and continuous helical spiral wire binding (`sweepTube` 3D helix!).
+ */
+export function buildExamNotebookCad({ width = 0.185, height = 0.245, thickness = 0.016 } = {}) {
+    const coverT = 0.0022;
+    const coverOuter = sketchRect(0, 0, width, height, [0.002, 0.010, 0.010, 0.002], 4);
+    const backCover = extrudeSketch({ outer: coverOuter, depth: coverT, z0: 0, bevel: 0.0006 });
+    const frontCover = extrudeSketch({ outer: coverOuter, depth: coverT, z0: thickness - coverT, bevel: 0.0006 });
+
+    // Layered ivory paper block (4 distinct slightly beveled signatures catching crisp edge light!)
+    const pageH = thickness - coverT * 2;
+    const nLayers = 4;
+    const layerH = pageH / nLayers;
+    const pageOuter = sketchRect(0.0015, 0, width - 0.007, height - 0.008, [0.0015, 0.008, 0.008, 0.0015], 3);
+    const pageMeshes = [];
+    for (let i = 0; i < nLayers; i++) {
+        pageMeshes.push(extrudeSketch({
+            outer: pageOuter,
+            depth: layerH,
+            z0: coverT + i * layerH,
+            bevel: 0.00035,
+        }));
+    }
+
+    // Front cover cream exam-title label plate
+    const label = extrudeSketch({
+        outer: sketchRect(0.006, 0.038, 0.096, 0.056, 0.004, 3),
+        depth: 0.0009,
+        z0: thickness - 0.0002,
+        bevel: 0.0002,
+    });
+
+    // Continuous 3D helical spiral wire binding along the left spine (-X) via sweepTube!
+    const nTurns = 22;
+    const ptsPerTurn = 10;
+    const helixPts = [];
+    const spineX = -width * 0.5 - 0.0015;
+    const yMin = -height * 0.5 + 0.012;
+    const ySpan = height - 0.024;
+    const spiralR = thickness * 0.56 + 0.0015;
+    const zMid = thickness * 0.5;
+    const totalSteps = nTurns * ptsPerTurn;
+    for (let i = 0; i <= totalSteps; i++) {
+        const u = i / totalSteps;
+        const ang = u * nTurns * Math.PI * 2;
+        helixPts.push([
+            spineX + Math.cos(ang) * spiralR,
+            yMin + u * ySpan,
+            zMid + Math.sin(ang) * spiralR,
+        ]);
+    }
+    const spiralWire = sweepTube({ points: helixPts, radius: 0.00085, sides: 7 });
+
+    return [
+        P(mergeMeshes([backCover, frontCover]), [0.16, 0.24, 0.36], { roughness: 0.84, metalness: 0.02 }),
+        P(mergeMeshes(pageMeshes), [0.95, 0.93, 0.88], { roughness: 0.82, metalness: 0.0 }),
+        P(label, [0.94, 0.92, 0.86], { roughness: 0.74, metalness: 0.0 }),
+        P(spiralWire, [0.22, 0.24, 0.28], { roughness: 0.22, metalness: 0.90 }),
+    ];
+}
+
+/**
+ * 18. Desk-Ready Writing Tool & Exam Notebook Assembly (base flush at z = 0):
+ *     Combines `buildExamNotebookCad()`, `buildHexPencilCad()`, and `buildRubberEraserCad()`.
+ */
+export function buildWritingToolAndNotebookCad() {
+    const notebook = transformParts(buildExamNotebookCad(), { at: [-0.032, 0, 0] });
+    const pencil = transformParts(buildHexPencilCad(), { at: [0.098, 0.012, 0.0038], rot: rotZ(84) });
+    const eraser = transformParts(buildRubberEraserCad(), { at: [0.128, -0.072, 0.0055], rot: rotZ(-16) });
+    return [...notebook, ...pencil, ...eraser];
+}
+
+/**
+ * 19a. Precision Phillips #2 Screwdriver (oriented along +X, centered along Y/Z at 0):
+ *      Fluted ergonomic cellulose-acetate handle (`revolveProfile` + 6 radial grip flutes),
+ *      chrome-vanadium steel shaft, and lofted tapered cruciform Phillips drive tip!
+ */
+export function buildPhillipsScrewdriverCad({ totalLength = 0.216 } = {}) {
+    const s = totalLength / 0.216;
+    const xButt = -0.108 * s;
+    const xHandleEnd = -0.008 * s;
+    const xShaftEnd = 0.092 * s;
+    const xTipEnd = 0.108 * s;
+
+    // Contoured ergonomic cellulose-acetate handle core (closed watertight revolveProfile along +X)
+    const handleCore = revolveProfile({
+        profile: [
+            [0, xButt],
+            [0.0085, xButt + 0.002 * s],
+            [0.0135, xButt + 0.010 * s],
+            [0.0148, xButt + 0.028 * s],
+            [0.0142, xButt + 0.056 * s],
+            [0.0102, xButt + 0.074 * s], // ergonomic thumb waist
+            [0.0128, xButt + 0.088 * s], // front bolster flare
+            [0.0115, xHandleEnd - 0.004 * s],
+            [0.0068, xHandleEnd],
+            [0, xHandleEnd],
+        ],
+        axis: [1, 0, 0],
+        segments: 24,
+    });
+
+    // 6 longitudinal ergonomic grip flutes sculpted along the handle swell
+    const flutes = [];
+    for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const pts = [
+            [xButt + 0.014 * s, ca * 0.0128, sa * 0.0128],
+            [xButt + 0.032 * s, ca * 0.0142, sa * 0.0142],
+            [xButt + 0.056 * s, ca * 0.0136, sa * 0.0136],
+            [xButt + 0.068 * s, ca * 0.0110, sa * 0.0110],
+        ];
+        flutes.push(sweepTube({ points: pts, radii: [0.0018, 0.0030, 0.0028, 0.0016], sides: 8 }));
+    }
+
+    // Matte-black rubberized bolster grip collar
+    const bolster = revolveProfile({
+        profile: [
+            [0, xButt + 0.070 * s],
+            [0.0106, xButt + 0.070 * s],
+            [0.0134, xButt + 0.086 * s],
+            [0.0120, xHandleEnd - 0.002 * s],
+            [0, xHandleEnd - 0.002 * s],
+        ],
+        axis: [1, 0, 0],
+        segments: 22,
+    });
+
+    // Chrome-vanadium steel shaft (closed watertight!)
+    const rShaft = 0.0028;
+    const shaft = revolveProfile({
+        profile: [
+            [0, xHandleEnd - 0.004 * s],
+            [0.0045, xHandleEnd - 0.004 * s],
+            [0.0045, xHandleEnd + 0.004 * s],
+            [rShaft, xHandleEnd + 0.006 * s],
+            [rShaft, xShaftEnd],
+            [0, xShaftEnd],
+        ],
+        axis: [1, 0, 0],
+        segments: 18,
+    });
+
+    // Tapered cruciform Phillips #2 drive tip (12-vertex '+' cross-section lofted to a sharp tip!)
+    const makeCruciform = (x, rOut, rIn, w) => [
+        [x, -w, -rOut], [x, w, -rOut], [x, w, -rIn],
+        [x, rOut, -w],  [x, rOut, w],  [x, rIn, w],
+        [x, w, rOut],   [x, -w, rOut], [x, -w, rIn],
+        [x, -rOut, w],  [x, -rOut, -w],[x, -rIn, -w],
+    ];
+    const tipMesh = loftSections({
+        sections: [
+            makeCruciform(xShaftEnd - 0.001 * s, rShaft * 1.02, rShaft * 0.42, rShaft * 0.32),
+            makeCruciform(xShaftEnd + 0.008 * s, rShaft * 0.88, rShaft * 0.28, rShaft * 0.22),
+            makeCruciform(xTipEnd,               rShaft * 0.26, rShaft * 0.12, rShaft * 0.10),
+        ],
+        capStart: true,
+        capEnd: true,
+        smooth: false,
+    });
+
+    return [
+        P(mergeMeshes([handleCore, ...flutes]), [0.82, 0.16, 0.12], { roughness: 0.20, metalness: 0.04, clearcoat: 0.85 }),
+        P(bolster, [0.12, 0.13, 0.15], { roughness: 0.78, metalness: 0.05 }),
+        P(shaft, [0.82, 0.85, 0.90], { roughness: 0.14, metalness: 0.95 }),
+        P(tipMesh, [0.18, 0.20, 0.24], { roughness: 0.34, metalness: 0.82 }),
+    ];
+}
+
+/**
+ * 19b. 830-Tie-Point Solderless Breadboard & Live Prototype Circuit (base flush at z = 0):
+ *      Chamfered ABS breadboard w/ DIP center trough & red/blue power rail stripes, DIP-8 IC,
+ *      lathe-turned dog-bone axial resistors w/ color-code bands, domed translucent LEDs,
+ *      and bent solid-core 22AWG jumper wires (`sweepTube`)!
+ */
+export function buildBreadboardAndCircuitCad() {
+    const parts = [];
+    const W = 0.165, D = 0.055, H = 0.0095;
+    const zTop = H;
+
+    // 1. Chamfered ABS breadboard base + split upper decks forming real central DIP trench
+    const absParts = [
+        extrudeSketch({ outer: sketchRect(0, 0, W, D, 0.0025, 3), depth: 0.0065, z0: 0, bevel: 0.0008 }),
+        extrudeSketch({ outer: sketchRect(0, -0.0150, W - 0.001, 0.0246, 0.0018, 2), depth: 0.0030, z0: 0.0065, bevel: 0.0007 }),
+        extrudeSketch({ outer: sketchRect(0, 0.0150, W - 0.001, 0.0246, 0.0018, 2), depth: 0.0030, z0: 0.0065, bevel: 0.0007 }),
+    ];
+    parts.push(P(mergeMeshes(absParts), [0.93, 0.92, 0.88], { roughness: 0.38, metalness: 0.02 }));
+
+    // Red (+) and Blue (-) power rail stripes along top & bottom edges
+    const redRails = [
+        extrudeSketch({ outer: sketchRect(0, -0.0252, W - 0.012, 0.0012, 0.0002, 2), depth: 0.0004, z0: zTop - 0.0001 }),
+        extrudeSketch({ outer: sketchRect(0, 0.0196, W - 0.012, 0.0012, 0.0002, 2), depth: 0.0004, z0: zTop - 0.0001 }),
+    ];
+    const blueRails = [
+        extrudeSketch({ outer: sketchRect(0, -0.0196, W - 0.012, 0.0012, 0.0002, 2), depth: 0.0004, z0: zTop - 0.0001 }),
+        extrudeSketch({ outer: sketchRect(0, 0.0252, W - 0.012, 0.0012, 0.0002, 2), depth: 0.0004, z0: zTop - 0.0001 }),
+    ];
+    parts.push(P(mergeMeshes(redRails), [0.84, 0.14, 0.14], { roughness: 0.42, metalness: 0.02 }));
+    parts.push(P(mergeMeshes(blueRails), [0.14, 0.34, 0.82], { roughness: 0.42, metalness: 0.02 }));
+
+    // Dark recessed tie-point socket row strip accents
+    const socketRows = [];
+    for (const ry of [-0.0224, -0.0140, -0.0085, 0.0085, 0.0140, 0.0224]) {
+        socketRows.push(extrudeSketch({
+            outer: sketchRect(0, ry, W - 0.016, 0.0022, 0.0004, 2),
+            depth: 0.0003,
+            z0: zTop - 0.00005,
+        }));
+    }
+    parts.push(P(mergeMeshes(socketRows), [0.16, 0.17, 0.19], { roughness: 0.80, metalness: 0.08 }));
+
+    // 2. Central DIP-8 microcontroller / timer IC straddling the trough + 8 gull-wing leads
+    const icX = -0.020;
+    const icBody = extrudeSketch({
+        outer: sketchRect(icX, 0, 0.0102, 0.0068, 0.0005, 2),
+        depth: 0.0038,
+        z0: zTop + 0.0008,
+        bevel: 0.0004,
+    });
+    const leads = [];
+    for (let p = 0; p < 4; p++) {
+        const px = icX - 0.0038 + p * 0.00254;
+        for (const sy of [-1, 1]) {
+            leads.push(sweepTube({
+                points: [[px, sy * 0.0030, zTop + 0.0024], [px, sy * 0.0040, zTop + 0.0024], [px, sy * 0.0040, zTop - 0.0008]],
+                radius: 0.00032,
+                bendRadius: 0.0005,
+                sides: 6,
+            }));
+        }
+    }
+    parts.push(P(icBody, [0.11, 0.12, 0.14], { roughness: 0.46, metalness: 0.10 }));
+
+    // 3. Lathe-turned dog-bone axial resistors with 4 color-code bands & bent leads!
+    const resistorSpecs = [
+        { cx: 0.012, cy: -0.010, bands: [[0.45, 0.22, 0.08], [0.10, 0.10, 0.10], [0.82, 0.14, 0.12], [0.84, 0.68, 0.22]] }, // 1kΩ
+        { cx: 0.036, cy: -0.010, bands: [[0.82, 0.14, 0.12], [0.82, 0.14, 0.12], [0.45, 0.22, 0.08], [0.84, 0.68, 0.22]] }, // 220Ω
+        { cx: 0.060, cy: -0.010, bands: [[0.92, 0.80, 0.10], [0.50, 0.18, 0.66], [0.82, 0.14, 0.12], [0.84, 0.68, 0.22]] }, // 4.7kΩ
+    ];
+    const resistorBodies = [];
+    for (const r of resistorSpecs) {
+        const rz = zTop + 0.0042;
+        resistorBodies.push(revolveProfile({
+            profile: [
+                [0, -0.0046], [0.0014, -0.0046], [0.00165, -0.0038], [0.00165, -0.0026],
+                [0.00135, -0.0018], [0.00135, 0.0018], [0.00165, 0.0026], [0.00165, 0.0038],
+                [0.0014, 0.0046], [0, 0.0046],
+            ],
+            origin: [r.cx, r.cy, rz],
+            axis: [1, 0, 0],
+            segments: 16,
+        }));
+        const bandXs = [-0.0030, -0.0012, 0.0005, 0.0026];
+        r.bands.forEach((col, bi) => {
+            const bx = bandXs[bi];
+            const br = Math.abs(bx) > 0.0022 ? 0.00172 : 0.00142;
+            const bm = revolveProfile({
+                profile: [[br - 0.00025, bx - 0.00042], [br, bx - 0.00042], [br, bx + 0.00042], [br - 0.00025, bx + 0.00042], [br - 0.00025, bx - 0.00042]],
+                origin: [r.cx, r.cy, rz],
+                axis: [1, 0, 0],
+                segments: 16,
+            });
+            parts.push(P(bm, col, { roughness: 0.36, metalness: bi === 3 ? 0.85 : 0.08 }));
+        });
+        for (const sx of [-1, 1]) {
+            leads.push(sweepTube({
+                points: [[r.cx + sx * 0.0044, r.cy, rz], [r.cx + sx * 0.0076, r.cy, rz], [r.cx + sx * 0.0076, r.cy, zTop - 0.0008]],
+                radius: 0.00032,
+                bendRadius: 0.0010,
+                sides: 6,
+            }));
+        }
+    }
+    parts.push(P(mergeMeshes(resistorBodies), [0.84, 0.72, 0.54], { roughness: 0.42, metalness: 0.04 }));
+
+    // 4. Domed translucent 5 mm LEDs (red, emerald green, amber) with flange, dome & wire legs!
+    const ledSpecs = [
+        { x: 0.012, y: 0.011, color: [0.96, 0.16, 0.14] },
+        { x: 0.036, y: 0.011, color: [0.14, 0.90, 0.36] },
+        { x: 0.060, y: 0.011, color: [0.98, 0.68, 0.10] },
+    ];
+    for (const l of ledSpecs) {
+        const z0 = zTop + 0.0032;
+        const dome = revolveProfile({
+            profile: [
+                [0, z0], [0.0029, z0], [0.0029, z0 + 0.0011], [0.0025, z0 + 0.0011],
+                [0.0025, z0 + 0.0052], [0.0022, z0 + 0.0064], [0.0015, z0 + 0.0073],
+                [0.0007, z0 + 0.0077], [0, z0 + 0.0078],
+            ],
+            origin: [l.x, l.y, 0],
+            segments: 18,
+        });
+        parts.push(P(dome, l.color, {
+            roughness: 0.12,
+            metalness: 0.04,
+            clearcoat: 0.92,
+            opacity: 0.74,
+            emissive: l.color,
+            emissiveIntensity: 0.85,
+        }));
+        for (const dx of [-0.00127, 0.00127]) {
+            leads.push(sweepTube({
+                points: [[l.x + dx, l.y, z0 + 0.0025], [l.x + dx, l.y, zTop - 0.0008]],
+                radius: 0.00032,
+                sides: 6,
+            }));
+        }
+    }
+    parts.push(P(mergeMeshes(leads), [0.80, 0.83, 0.88], { roughness: 0.22, metalness: 0.92 }));
+
+    // 5. Bent solid-core 22AWG jumper wires via sweepTube!
+    const jumpers = [
+        { pts: [[-0.058, -0.023, zTop - 0.0006], [-0.058, -0.023, zTop + 0.011], [-0.023, -0.009, zTop + 0.011], [-0.023, -0.009, zTop - 0.0006]], col: [0.88, 0.14, 0.14] },
+        { pts: [[-0.052, 0.023, zTop - 0.0006], [-0.052, 0.023, zTop + 0.009], [-0.016, 0.009, zTop + 0.009], [-0.016, 0.009, zTop - 0.0006]], col: [0.12, 0.13, 0.15] },
+        { pts: [[-0.018, -0.013, zTop - 0.0006], [-0.018, -0.013, zTop + 0.013], [0.004, -0.010, zTop + 0.013], [0.004, -0.010, zTop - 0.0006]], col: [0.94, 0.78, 0.12] },
+        { pts: [[0.020, -0.010, zTop - 0.0006], [0.020, -0.010, zTop + 0.014], [0.013, 0.009, zTop + 0.014], [0.013, 0.009, zTop - 0.0006]], col: [0.14, 0.70, 0.34] },
+        { pts: [[0.044, -0.010, zTop - 0.0006], [0.044, -0.010, zTop + 0.014], [0.037, 0.009, zTop + 0.014], [0.037, 0.009, zTop - 0.0006]], col: [0.16, 0.44, 0.88] },
+        { pts: [[0.068, -0.010, zTop - 0.0006], [0.068, -0.010, zTop + 0.014], [0.061, 0.009, zTop + 0.014], [0.061, 0.009, zTop - 0.0006]], col: [0.94, 0.44, 0.10] },
+    ];
+    for (const j of jumpers) {
+        parts.push(P(
+            sweepTube({ points: j.pts, radius: 0.00058, bendRadius: 0.0028, sides: 8 }),
+            j.col,
+            { roughness: 0.44, metalness: 0.05 },
+        ));
+    }
+
+    return parts;
+}
+
+/**
+ * 19. Mechanical / Electronics Tool Kit Assembly (base flush at z = 0):
+ *     Combines `buildBreadboardAndCircuitCad()` and `buildPhillipsScrewdriverCad()`.
+ */
+export function buildMechanicalToolKitCad() {
+    const breadboard = transformParts(buildBreadboardAndCircuitCad(), { at: [0, 0.026, 0] });
+    const screwdriver = transformParts(buildPhillipsScrewdriverCad(), { at: [0, -0.046, 0.0148], rot: rotZ(3) });
+    return [...breadboard, ...screwdriver];
+}
+
+/**
+ * 20a. Analytical Laboratory Balance (base flush at z = 0, front control console facing -Y):
+ *      Beveled powder-coated lab scale housing, sloped ergonomic front control console w/ holed
+ *      digital LCD bezel & tactile membrane keys, holed anodized aluminum draft-shield glass chamber
+ *      w/ sliding door pulls, and lathe-turned brushed stainless-steel weighing pan (`revolveProfile`)!
+ */
+export function buildAnalyticalBalanceCad() {
+    const parts = [];
+    const W = 0.215, D = 0.210;
+    const zBase = 0.012, zDeck = 0.088;
+
+    // 1. 4 lathe-turned rubber leveling feet flush at z = 0
+    const feet = [];
+    for (const fx of [-0.085, 0.085]) for (const fy of [-0.145, 0.085]) {
+        feet.push(revolveProfile({
+            profile: [[0, 0], [0.014, 0], [0.014, 0.006], [0.009, 0.012], [0, 0.012]],
+            origin: [fx, fy, 0],
+            segments: 14,
+        }));
+    }
+    parts.push(P(mergeMeshes(feet), [0.12, 0.13, 0.15], { roughness: 0.85, metalness: 0.05 }));
+
+    // 2. Beveled powder-coated main chassis + sloped front control console (watertight loft)
+    const mainChassis = extrudeSketch({
+        outer: sketchRect(0, 0.010, W, D, 0.014, 4),
+        depth: zDeck - zBase,
+        z0: zBase,
+        bevel: 0.005,
+    });
+    const consolePoly = sketchPolygon([
+        [-0.175, zBase, 0.004],
+        [-0.088, zBase, 0.004],
+        [-0.088, zDeck - 0.004, 0.006],
+        [-0.175, zBase + 0.024, 0.005],
+    ], 3);
+    const frontConsole = extrudeSketch({
+        outer: consolePoly,
+        depth: W - 0.016,
+        z0: -(W - 0.016) * 0.5,
+        bevel: 0.004,
+        frame: FRAME_YZ(),
+    });
+    parts.push(P(mergeMeshes([mainChassis, frontConsole]), [0.91, 0.93, 0.95], { roughness: 0.30, metalness: 0.14 }));
+
+    // 3. Angled digital LCD bezel (holed frame!) + backlit cyan LCD display + tactile membrane buttons
+    const slopeRad = Math.atan2((zDeck - 0.004) - (zBase + 0.024), 0.175 - 0.088);
+    const slopeDeg = (slopeRad * 180) / Math.PI;
+    const lcdCenter = [0, -0.132, 0.062];
+    const lcdBezel = extrudeSketch({
+        outer: sketchRect(0, 0.006, 0.152, 0.054, 0.005, 3),
+        holes: [sketchRect(0, 0.011, 0.118, 0.032, 0.002, 2)],
+        depth: 0.005,
+        z0: 0,
+        bevel: 0.001,
+    });
+    const lcdScreen = extrudeSketch({
+        outer: sketchRect(0, 0.011, 0.119, 0.033, 0.002, 2),
+        depth: 0.003,
+        z0: 0.001,
+    });
+    const buttons = [];
+    for (let b = 0; b < 5; b++) {
+        const bx = -0.052 + b * 0.026;
+        buttons.push(extrudeSketch({
+            outer: sketchRect(bx, -0.015, 0.018, 0.009, 0.002, 2),
+            depth: 0.003,
+            z0: 0.0035,
+            bevel: 0.0005,
+        }));
+    }
+    const qSlope = rotX(slopeDeg);
+    parts.push(P(transformMesh(lcdBezel, { at: lcdCenter, rot: qSlope }), [0.14, 0.16, 0.20], { roughness: 0.32, metalness: 0.28 }));
+    parts.push(P(transformMesh(lcdScreen, { at: lcdCenter, rot: qSlope }), [0.16, 0.84, 0.90], {
+        roughness: 0.14,
+        metalness: 0.06,
+        emissive: [0.12, 0.76, 0.84],
+        emissiveIntensity: 1.1,
+    }));
+    parts.push(P(transformMesh(mergeMeshes(buttons), { at: lcdCenter, rot: qSlope }), [0.22, 0.44, 0.72], { roughness: 0.48, metalness: 0.08 }));
+
+    // 4. Draft-shield glass chamber with HOLED anodized aluminum frames on all 4 sides & top!
+    const chW = 0.192, chD = 0.186, chH = 0.225;
+    const chY = 0.012;
+    const chZ0 = zDeck;
+    const chZMid = chZ0 + chH * 0.5;
+    const aluFrames = [
+        // Front holed window frame
+        extrudeSketch({
+            outer: sketchRect(0, chZMid, chW, chH, 0.006, 3),
+            holes: [sketchRect(0, chZMid, chW - 0.024, chH - 0.026, 0.003, 2)],
+            depth: 0.010,
+            z0: 0,
+            bevel: 0.0012,
+            frame: FRAME_XZ_FRONT([0, chY - chD * 0.5 + 0.010, 0]),
+        }),
+        // Rear holed window frame
+        extrudeSketch({
+            outer: sketchRect(0, chZMid, chW, chH, 0.006, 3),
+            holes: [sketchRect(0, chZMid, chW - 0.024, chH - 0.026, 0.003, 2)],
+            depth: 0.010,
+            z0: 0,
+            bevel: 0.0012,
+            frame: FRAME_XZ_FRONT([0, chY + chD * 0.5, 0]),
+        }),
+        // Left & Right holed sliding-door frames (FRAME_YZ)
+        extrudeSketch({
+            outer: sketchRect(chY, chZMid, chD - 0.016, chH, 0.005, 3),
+            holes: [sketchRect(chY, chZMid, chD - 0.042, chH - 0.026, 0.003, 2)],
+            depth: 0.010,
+            z0: -chW * 0.5,
+            bevel: 0.0012,
+            frame: FRAME_YZ(),
+        }),
+        extrudeSketch({
+            outer: sketchRect(chY, chZMid, chD - 0.016, chH, 0.005, 3),
+            holes: [sketchRect(chY, chZMid, chD - 0.042, chH - 0.026, 0.003, 2)],
+            depth: 0.010,
+            z0: chW * 0.5 - 0.010,
+            bevel: 0.0012,
+            frame: FRAME_YZ(),
+        }),
+        // Top holed sliding-roof frame
+        extrudeSketch({
+            outer: sketchRect(0, chY, chW, chD, 0.006, 3),
+            holes: [sketchRect(0, chY, chW - 0.026, chD - 0.026, 0.003, 2)],
+            depth: 0.010,
+            z0: chZ0 + chH - 0.010,
+            bevel: 0.0012,
+        }),
+    ];
+    // Twin swept sliding-door pull handles on left & right sides
+    for (const side of [-1, 1]) {
+        const hx = side * (chW * 0.5);
+        aluFrames.push(sweepTube({
+            points: [
+                [hx, chY - 0.055, chZMid - 0.030],
+                [hx + side * 0.014, chY - 0.055, chZMid - 0.030],
+                [hx + side * 0.014, chY - 0.055, chZMid + 0.030],
+                [hx, chY - 0.055, chZMid + 0.030],
+            ],
+            radius: 0.0030,
+            bendRadius: 0.006,
+            sides: 8,
+        }));
+    }
+    parts.push(P(mergeMeshes(aluFrames), [0.74, 0.78, 0.83], { roughness: 0.26, metalness: 0.86 }));
+
+    // Borosilicate glass draft-shield panels
+    const glassPanels = [
+        extrudeSketch({ outer: sketchRect(0, chZMid, chW - 0.020, chH - 0.022, 0.002, 2), depth: 0.003, z0: 0, frame: FRAME_XZ_FRONT([0, chY - chD * 0.5 + 0.007, 0]) }),
+        extrudeSketch({ outer: sketchRect(0, chZMid, chW - 0.020, chH - 0.022, 0.002, 2), depth: 0.003, z0: 0, frame: FRAME_XZ_FRONT([0, chY + chD * 0.5 - 0.003, 0]) }),
+        extrudeSketch({ outer: sketchRect(chY, chZMid, chD - 0.036, chH - 0.022, 0.002, 2), depth: 0.003, z0: -chW * 0.5 + 0.0035, frame: FRAME_YZ() }),
+        extrudeSketch({ outer: sketchRect(chY, chZMid, chD - 0.036, chH - 0.022, 0.002, 2), depth: 0.003, z0: chW * 0.5 - 0.0065, frame: FRAME_YZ() }),
+        extrudeSketch({ outer: sketchRect(0, chY, chW - 0.022, chD - 0.022, 0.002, 2), depth: 0.003, z0: chZ0 + chH - 0.0065 }),
+    ];
+    parts.push(P(mergeMeshes(glassPanels), [0.78, 0.90, 0.96], { roughness: 0.06, metalness: 0.05, clearcoat: 0.95, opacity: 0.24 }));
+
+    // 5. Lathe-turned brushed stainless-steel weighing pan + dark circular draft ring inside chamber!
+    const draftRing = revolveProfile({
+        profile: [
+            [0.050, zDeck], [0.056, zDeck], [0.056, zDeck + 0.024],
+            [0.052, zDeck + 0.024], [0.052, zDeck + 0.004], [0.050, zDeck + 0.004], [0.050, zDeck],
+        ],
+        origin: [0, chY, 0],
+        segments: 28,
+    });
+    const steelPan = revolveProfile({
+        profile: [
+            [0, zDeck], [0.009, zDeck], [0.009, zDeck + 0.018],
+            [0.044, zDeck + 0.020], [0.046, zDeck + 0.026], [0.044, zDeck + 0.027],
+            [0.042, zDeck + 0.023], [0, zDeck + 0.023],
+        ],
+        origin: [0, chY, 0],
+        segments: 28,
+    });
+    parts.push(P(draftRing, [0.16, 0.18, 0.22], { roughness: 0.44, metalness: 0.55 }));
+    parts.push(P(steelPan, [0.84, 0.87, 0.91], { roughness: 0.16, metalness: 0.95 }));
+    return parts;
+}
+
+/**
+ * 20b. Compound Binocular Optical Microscope (base flush at z = 0, user viewing from -Y):
+ *      Beveled cast-aluminum base w/ Köhler illuminator, heavy curved C-frame arm (`extrudeSketch`),
+ *      revolving nosepiece turret with 3 lathe-turned brass/black objective lenses (4×, 10×, 40×),
+ *      holed mechanical XY specimen stage w/ slide & micrometer knobs, binocular angled eyepieces,
+ *      and bilateral coaxial coarse/fine focus knobs!
+ */
+export function buildOpticalMicroscopeCad() {
+    const parts = [];
+    const yOpt = -0.052; // Optical axis Y coordinate
+
+    // 1. Heavy beveled cast-aluminum base + 4 rubber feet + Köhler base illuminator
+    const feet = [];
+    for (const fx of [-0.072, 0.072]) for (const fy of [-0.102, 0.102]) {
+        feet.push(revolveProfile({
+            profile: [[0, 0], [0.012, 0], [0.012, 0.007], [0, 0.007]],
+            origin: [fx, fy, 0],
+            segments: 12,
+        }));
+    }
+    const baseBody = extrudeSketch({
+        outer: sketchRect(0, 0, 0.180, 0.248, 0.022, 5),
+        depth: 0.036,
+        z0: 0.007,
+        bevel: 0.006,
+    });
+    const lampRing = revolveProfile({
+        profile: [[0, 0.043], [0.026, 0.043], [0.024, 0.058], [0.018, 0.058], [0.018, 0.052], [0, 0.052]],
+        origin: [0, yOpt, 0],
+        segments: 22,
+    });
+    const lampLens = revolveProfile({
+        profile: [[0, 0.051], [0.0175, 0.051], [0.0175, 0.056], [0.010, 0.059], [0, 0.060]],
+        origin: [0, yOpt, 0],
+        segments: 20,
+    });
+
+    // 2. Heavy C-frame curved microscope arm (`extrudeSketch` of curved C-polygon along FRAME_YZ!)
+    const cArmPoly = sketchPolygon([
+        [0.032, 0.040, 0.010],
+        [0.105, 0.040, 0.016],
+        [0.105, 0.220, 0.044],
+        [0.062, 0.295, 0.038],
+        [-0.068, 0.295, 0.016],
+        [-0.068, 0.252, 0.010],
+        [0.028, 0.252, 0.022],
+        [0.058, 0.205, 0.024],
+        [0.058, 0.110, 0.016],
+        [0.032, 0.088, 0.012],
+    ], 6);
+    const cArm = extrudeSketch({
+        outer: cArmPoly,
+        depth: 0.056,
+        z0: -0.028,
+        bevel: 0.005,
+        frame: FRAME_YZ(),
+    });
+
+    // 3. Mechanical XY specimen stage (holed anodized plate + sub-stage condenser + slide + XY coaxial knobs)
+    const zStage = 0.156;
+    const stagePlate = extrudeSketch({
+        outer: sketchRect(0, yOpt + 0.010, 0.132, 0.126, 0.008, 3),
+        holes: [sketchCircle(0, yOpt, 0.018, 20)],
+        depth: 0.012,
+        z0: zStage - 0.012,
+        bevel: 0.0018,
+    });
+    const stageBracket = extrudeSketch({
+        outer: sketchRect(0, 0.036, 0.052, 0.062, 0.005, 2),
+        depth: 0.022,
+        z0: zStage - 0.022,
+        bevel: 0.002,
+    });
+    // Sub-stage Abbe condenser assembly
+    const condenser = revolveProfile({
+        profile: [[0, 0.106], [0.018, 0.106], [0.024, 0.118], [0.024, 0.138], [0.019, 0.144], [0, 0.144]],
+        origin: [0, yOpt, 0],
+        segments: 20,
+    });
+    // Hanging coaxial XY micrometer stem & twin knurled knobs
+    const xyKnobs = revolveProfile({
+        profile: [
+            [0, 0.092], [0.0085, 0.092], [0.0085, 0.106], [0.0115, 0.108],
+            [0.0115, 0.124], [0.0045, 0.126], [0.0045, 0.148], [0, 0.148],
+        ],
+        origin: [0.072, yOpt + 0.022, 0],
+        segments: 16,
+    });
+    // Glass specimen slide + spring clips
+    const glassSlide = extrudeSketch({
+        outer: sketchRect(0, yOpt, 0.074, 0.026, 0.0015, 2),
+        depth: 0.0022,
+        z0: zStage + 0.0004,
+    });
+    const coverslip = extrudeSketch({
+        outer: sketchRect(0, yOpt, 0.018, 0.018, 0.0005, 2),
+        depth: 0.0008,
+        z0: zStage + 0.0026,
+    });
+    const clips = [
+        sweepTube({ points: [[-0.048, yOpt + 0.028, zStage + 0.002], [-0.042, yOpt + 0.010, zStage + 0.007], [-0.026, yOpt + 0.004, zStage + 0.003]], radius: 0.0014, bendRadius: 0.004, sides: 6 }),
+        sweepTube({ points: [[0.048, yOpt + 0.028, zStage + 0.002], [0.042, yOpt + 0.010, zStage + 0.007], [0.026, yOpt + 0.004, zStage + 0.003]], radius: 0.0014, bendRadius: 0.004, sides: 6 }),
+    ];
+
+    // 4. Revolving objective turret + 3 distinct lathe-turned brass/black/chrome objective lenses!
+    const zTurret = 0.242;
+    const turret = revolveProfile({
+        profile: [
+            [0, zTurret - 0.010], [0.030, zTurret - 0.010], [0.036, zTurret - 0.002],
+            [0.036, zTurret + 0.008], [0.024, zTurret + 0.014], [0, zTurret + 0.014],
+        ],
+        origin: [0, yOpt, 0],
+        segments: 24,
+    });
+    const blackObjMeshes = [];
+    const brassObjMeshes = [];
+    const buildObjective = ({ len, tipR, bandColor, at, rot }) => {
+        const body = revolveProfile({
+            profile: [
+                [0, -len], [tipR, -len], [tipR * 1.15, -len + 0.007],
+                [0.0092, -len + 0.014], [0.0092, 0], [0, 0],
+            ],
+            segments: 18,
+        });
+        const brassTip = revolveProfile({
+            profile: [
+                [0, -len - 0.003], [tipR * 0.85, -len - 0.003],
+                [tipR * 1.04, -len + 0.002], [0, -len + 0.002],
+            ],
+            segments: 16,
+        });
+        const ring = revolveProfile({
+            profile: [
+                [0.0086, -0.012], [0.0098, -0.012], [0.0098, -0.008],
+                [0.0086, -0.008], [0.0086, -0.012],
+            ],
+            segments: 18,
+        });
+        blackObjMeshes.push(transformMesh(body, { at, rot }));
+        brassObjMeshes.push(transformMesh(brassTip, { at, rot }));
+        parts.push(P(transformMesh(ring, { at, rot }), bandColor, { roughness: 0.30, metalness: 0.25 }));
+    };
+    // 40× active high-power objective (straight down toward slide, blue ISO ring)
+    buildObjective({ len: 0.056, tipR: 0.0048, bandColor: [0.14, 0.42, 0.88], at: [0, yOpt, zTurret - 0.008], rot: null });
+    // 10× medium objective (angled left-outward, yellow ISO ring)
+    buildObjective({ len: 0.044, tipR: 0.0056, bandColor: [0.94, 0.78, 0.10], at: [-0.022, yOpt + 0.008, zTurret - 0.006], rot: rotY(36) });
+    // 4× scanning objective (angled right-outward, red ISO ring)
+    buildObjective({ len: 0.034, tipR: 0.0064, bandColor: [0.88, 0.16, 0.14], at: [0.022, yOpt + 0.008, zTurret - 0.006], rot: rotY(-36) });
+
+    // 5. Binocular Siedentopf prism head + twin angled lathe-turned eyepieces!
+    const prismHead = extrudeSketch({
+        outer: sketchRect(0, yOpt + 0.008, 0.092, 0.082, 0.014, 4),
+        depth: 0.042,
+        z0: 0.292,
+        bevel: 0.006,
+    });
+    const eyepieces = [];
+    const ocularGlass = [];
+    const eyeTilt = rotX(-52); // tilts +Z barrel forward toward viewer at -Y (38° above horizontal!)
+    for (const ex of [-0.031, 0.031]) {
+        const tube = revolveProfile({
+            profile: [
+                [0, 0], [0.0135, 0], [0.0135, 0.068], [0.0165, 0.072],
+                [0.0165, 0.082], [0.0155, 0.084], [0.0115, 0.084],
+                [0.0115, 0.078], [0, 0.078],
+            ],
+            segments: 20,
+        });
+        const lens = revolveProfile({
+            profile: [[0, 0.078], [0.0112, 0.078], [0.0112, 0.081], [0, 0.082]],
+            segments: 18,
+        });
+        eyepieces.push(transformMesh(tube, { at: [ex, yOpt - 0.022, 0.314], rot: eyeTilt }));
+        ocularGlass.push(transformMesh(lens, { at: [ex, yOpt - 0.022, 0.314], rot: eyeTilt }));
+    }
+
+    // 6. Bilateral coaxial coarse & fine focus knobs on both sides of the C-arm!
+    const coarseKnobs = [];
+    const fineKnobs = [];
+    for (const side of [-1, 1]) {
+        coarseKnobs.push(revolveProfile({
+            profile: [
+                [0, 0], [0.022, 0], [0.024, 0.004], [0.024, 0.018], [0.021, 0.021], [0, 0.021],
+            ],
+            origin: [side * 0.028, 0.074, 0.118],
+            axis: [side, 0, 0],
+            segments: 22,
+        }));
+        fineKnobs.push(revolveProfile({
+            profile: [
+                [0, 0.020], [0.0125, 0.020], [0.0135, 0.023], [0.0135, 0.034], [0.0115, 0.036], [0, 0.036],
+            ],
+            origin: [side * 0.028, 0.074, 0.118],
+            axis: [side, 0, 0],
+            segments: 20,
+        }));
+    }
+
+    parts.push(P(mergeMeshes([baseBody, cArm, prismHead]), [0.90, 0.91, 0.93], { roughness: 0.30, metalness: 0.18 }));
+    parts.push(P(mergeMeshes([...feet, lampRing, stagePlate, stageBracket, condenser, xyKnobs, turret, ...blackObjMeshes, ...eyepieces, ...coarseKnobs]), [0.12, 0.13, 0.16], { roughness: 0.38, metalness: 0.58 }));
+    parts.push(P(mergeMeshes(brassObjMeshes), [0.84, 0.68, 0.28], { roughness: 0.22, metalness: 0.92 }));
+    parts.push(P(mergeMeshes([...fineKnobs, ...clips]), [0.78, 0.82, 0.88], { roughness: 0.20, metalness: 0.92 }));
+    parts.push(P(lampLens, [1.0, 0.94, 0.78], { roughness: 0.10, emissive: [1.0, 0.92, 0.72], emissiveIntensity: 1.5 }));
+    parts.push(P(mergeMeshes(ocularGlass), [0.24, 0.36, 0.74], { roughness: 0.06, metalness: 0.15, clearcoat: 0.95 }));
+    parts.push(P(glassSlide, [0.80, 0.92, 0.96], { roughness: 0.08, opacity: 0.38 }));
+    parts.push(P(coverslip, [0.68, 0.20, 0.56], { roughness: 0.22, opacity: 0.72 }));
+    return parts;
+}
+
+/**
+ * 20. Scientific Laboratory Instruments Bench Set (base flush at z = 0):
+ *     Combines `buildAnalyticalBalanceCad()` and `buildOpticalMicroscopeCad()`.
+ */
+export function buildScientificInstrumentsCad() {
+    const balance = transformParts(buildAnalyticalBalanceCad(), { at: [-0.18, 0, 0] });
+    const microscope = transformParts(buildOpticalMicroscopeCad(), { at: [0.18, 0, 0] });
+    return [...balance, ...microscope];
+}
+
+/**
+ * 21a. Articulated Cabinet Carcass Body (base flush at z = 0, front openings facing -Y):
+ *      Recessed toe-kick plinth, holed front face-frame with TWO real interior cutout bays
+ *      (upper drawer bay + lower door bay), internal adjustable shelf w/ steel shelf pins,
+ *      side steel drawer runner tracks, and beveled overhanging hardwood top slab!
+ */
+export function buildCabinetBodyCad({ width = 0.60, depth = 0.48, height = 0.76, wall = 0.022 } = {}) {
+    const hw = width * 0.5, hd = depth * 0.5;
+    const zKick = 0.060;
+    const zTopBot = height - 0.026;
+    const zDivBot = 0.540;
+    const zDivTop = zDivBot + wall;
+    const innerW = width - wall * 2;
+    const carcassParts = [];
+    const metalParts = [];
+
+    // Recessed matte-charcoal toe-kick plinth flush at z = 0
+    const plinth = extrudeSketch({
+        outer: sketchRect(0, 0.022, width - 0.036, depth - 0.044, 0.004, 2),
+        depth: zKick,
+        z0: 0,
+    });
+
+    // Side panels, rear backplate, bottom deck, mid horizontal divider rail
+    carcassParts.push(extrudeSketch({ outer: sketchRect(0, (zKick + zTopBot) * 0.5, depth, zTopBot - zKick, 0.003, 2), depth: wall, z0: -hw, frame: FRAME_YZ() }));
+    carcassParts.push(extrudeSketch({ outer: sketchRect(0, (zKick + zTopBot) * 0.5, depth, zTopBot - zKick, 0.003, 2), depth: wall, z0: hw - wall, frame: FRAME_YZ() }));
+    carcassParts.push(extrudeSketch({ outer: sketchRect(0, (zKick + zTopBot) * 0.5, innerW + 0.002, zTopBot - zKick, 0.002, 2), depth: 0.016, z0: 0, frame: FRAME_XZ_FRONT([0, hd, 0]) }));
+    carcassParts.push(extrudeSketch({ outer: sketchRect(0, 0, innerW + 0.002, depth - 0.016, 0.002, 2), depth: wall, z0: zKick }));
+    carcassParts.push(extrudeSketch({ outer: sketchRect(0, 0, innerW + 0.002, depth - 0.016, 0.002, 2), depth: wall, z0: zDivBot }));
+
+    // Holed front face-frame with TWO real interior bay cutouts (lower cabinet door + upper drawer)!
+    const lowHoleH = zDivBot - (zKick + wall) - 0.004;
+    const lowHoleZ = zKick + wall + lowHoleH * 0.5 + 0.002;
+    const upHoleH = zTopBot - zDivTop - 0.004;
+    const upHoleZ = zDivTop + upHoleH * 0.5 + 0.002;
+    carcassParts.push(extrudeSketch({
+        outer: sketchRect(0, (zKick + zTopBot) * 0.5, width, zTopBot - zKick, 0.004, 2),
+        holes: [
+            sketchRect(0, lowHoleZ, innerW - 0.004, lowHoleH, 0.002, 2),
+            sketchRect(0, upHoleZ, innerW - 0.004, upHoleH, 0.002, 2),
+        ],
+        depth: 0.020,
+        z0: 0,
+        bevel: 0.002,
+        frame: FRAME_XZ_FRONT([0, -hd + 0.020, 0]),
+    }));
+
+    // Internal adjustable wooden shelf inside the lower bay + 4 brushed-steel shelf support pins
+    const zShelf = 0.305;
+    carcassParts.push(extrudeSketch({
+        outer: sketchRect(0, 0.020, innerW - 0.004, depth - 0.072, 0.003, 2),
+        depth: 0.018,
+        z0: zShelf,
+        bevel: 0.0015,
+    }));
+    for (const sx of [-innerW * 0.5 + 0.006, innerW * 0.5 - 0.006]) {
+        for (const sy of [-0.14, 0.16]) {
+            metalParts.push(revolveProfile({
+                profile: [[0, -0.005], [0.004, -0.005], [0.004, 0.005], [0, 0.005]],
+                origin: [sx, sy, zShelf - 0.004],
+                axis: [1, 0, 0],
+                segments: 10,
+            }));
+        }
+    }
+
+    // Twin steel drawer slide rails mounted along inner upper walls
+    for (const side of [-1, 1]) {
+        const rx = side > 0 ? (innerW * 0.5 - 0.010) : (-innerW * 0.5);
+        metalParts.push(extrudeSketch({
+            outer: sketchRect(0.010, upHoleZ - 0.024, depth - 0.065, 0.026, 0.002, 2),
+            depth: 0.010,
+            z0: rx,
+            frame: FRAME_YZ(),
+        }));
+    }
+
+    // Beveled overhanging hardwood top slab
+    const topSlab = extrudeSketch({
+        outer: sketchRect(0, -0.006, width + 0.024, depth + 0.024, 0.008, 3),
+        depth: 0.026,
+        z0: zTopBot,
+        bevel: 0.004,
+    });
+
+    return [
+        P(plinth, [0.14, 0.15, 0.18], { roughness: 0.62, metalness: 0.12 }),
+        P(mergeMeshes(carcassParts), [0.58, 0.42, 0.27], { roughness: 0.48, metalness: 0.04 }),
+        P(topSlab, [0.48, 0.34, 0.21], { roughness: 0.38, metalness: 0.04, clearcoat: 0.25 }),
+        P(mergeMeshes(metalParts), [0.76, 0.80, 0.85], { roughness: 0.24, metalness: 0.88 }),
+    ];
+}
+
+/**
+ * 21b. Beveled Shaker Cabinet Door with Swept Brushed-Steel Pull Handle & Concealed Hinges
+ *      (centered at origin, front face toward -Y).
+ */
+export function buildCabinetDoorCad({ width = 0.552, height = 0.454, thickness = 0.020, hingeSide = 'left' } = {}) {
+    const ht = thickness * 0.5;
+    // Holed beveled outer Shaker stile-and-rail frame
+    const frame = extrudeSketch({
+        outer: sketchRect(0, 0, width, height, 0.004, 3),
+        holes: [sketchRect(0, 0, width - 0.104, height - 0.104, 0.003, 2)],
+        depth: thickness,
+        z0: 0,
+        bevel: 0.0025,
+        frame: FRAME_XZ_FRONT([0, ht, 0]),
+    });
+    // Recessed beveled center panel inside the Shaker frame
+    const panel = extrudeSketch({
+        outer: sketchRect(0, 0, width - 0.096, height - 0.096, 0.002, 2),
+        depth: thickness * 0.58,
+        z0: 0,
+        bevel: 0.0015,
+        frame: FRAME_XZ_FRONT([0, ht - 0.001, 0]),
+    });
+
+    // Swept brushed-steel vertical pull handle + mounting standoffs opposite the hinge edge
+    const hSign = hingeSide === 'left' ? 1 : -1;
+    const hx = hSign * (width * 0.5 - 0.036);
+    const steelParts = [
+        sweepTube({
+            points: [
+                [hx, -ht + 0.001, -0.068],
+                [hx, -ht - 0.028, -0.068],
+                [hx, -ht - 0.028, 0.068],
+                [hx, -ht + 0.001, 0.068],
+            ],
+            radius: 0.0058,
+            bendRadius: 0.011,
+            sides: 12,
+        }),
+    ];
+    for (const hz of [-0.068, 0.068]) {
+        steelParts.push(revolveProfile({
+            profile: [[0, 0], [0.009, 0], [0.009, 0.005], [0, 0.005]],
+            origin: [hx, -ht, hz],
+            axis: [0, -1, 0],
+            segments: 14,
+        }));
+    }
+    // Twin concealed steel cup-hinge knuckles on the hinge edge
+    const kSign = -hSign;
+    for (const kz of [-height * 0.34, height * 0.34]) {
+        steelParts.push(revolveProfile({
+            profile: [[0, -0.018], [0.0055, -0.018], [0.0055, 0.018], [0, 0.018]],
+            origin: [kSign * (width * 0.5 - 0.008), ht + 0.004, kz],
+            axis: [0, 0, 1],
+            segments: 12,
+        }));
+    }
+
+    return [
+        P(frame, [0.58, 0.42, 0.27], { roughness: 0.44, metalness: 0.04, clearcoat: 0.16 }),
+        P(panel, [0.54, 0.38, 0.24], { roughness: 0.48, metalness: 0.04 }),
+        P(mergeMeshes(steelParts), [0.80, 0.83, 0.88], { roughness: 0.20, metalness: 0.92 }),
+    ];
+}
+
+/**
+ * 21c. Open-Top 5-Wall Sliding Drawer Box with Beveled Front Fascia & Swept Pull Handle
+ *      (centered in X/Y, bottom flush at z = 0, front fascia facing -Y).
+ */
+export function buildSlidingDrawerCad({
+    width = 0.520,
+    depth = 0.415,
+    height = 0.136,
+    fasciaWidth = 0.552,
+    fasciaHeight = 0.168,
+    wall = 0.014,
+} = {}) {
+    const hw = width * 0.5, hd = depth * 0.5;
+    const floorT = 0.010;
+    const fasciaT = 0.020;
+
+    // 5-wall open-top birch drawer box (bottom floor + left/right walls + back + inner front sub-wall)
+    const boxParts = [
+        // Bottom floor panel
+        extrudeSketch({ outer: sketchRect(0, 0, width - wall * 0.6, depth - wall * 0.6, 0.002, 2), depth: floorT, z0: 0 }),
+        // Left & right side walls
+        extrudeSketch({ outer: sketchRect(0, height * 0.5, depth, height, 0.002, 2), depth: wall, z0: -hw, bevel: 0.001, frame: FRAME_YZ() }),
+        extrudeSketch({ outer: sketchRect(0, height * 0.5, depth, height, 0.002, 2), depth: wall, z0: hw - wall, bevel: 0.001, frame: FRAME_YZ() }),
+        // Rear & inner front sub-walls
+        extrudeSketch({ outer: sketchRect(0, height * 0.5, width - wall * 2, height, 0.002, 2), depth: wall, z0: 0, bevel: 0.001, frame: FRAME_XZ_FRONT([0, hd, 0]) }),
+        extrudeSketch({ outer: sketchRect(0, height * 0.5, width - wall * 2, height, 0.002, 2), depth: wall, z0: 0, bevel: 0.001, frame: FRAME_XZ_FRONT([0, -hd + wall, 0]) }),
+    ];
+
+    // Beveled overhanging walnut front fascia mounted flush to -hd
+    const fasciaZ = fasciaHeight * 0.5 - 0.012;
+    const fascia = extrudeSketch({
+        outer: sketchRect(0, fasciaZ, fasciaWidth, fasciaHeight, 0.004, 3),
+        depth: fasciaT,
+        z0: 0,
+        bevel: 0.003,
+        frame: FRAME_XZ_FRONT([0, -hd, 0]),
+    });
+
+    // Swept horizontal brushed-steel bar pull handle + circular mounting bosses + side runner rails
+    const yFront = -hd - fasciaT;
+    const steelParts = [
+        sweepTube({
+            points: [
+                [-0.072, yFront + 0.001, fasciaZ],
+                [-0.072, yFront - 0.028, fasciaZ],
+                [0.072, yFront - 0.028, fasciaZ],
+                [0.072, yFront + 0.001, fasciaZ],
+            ],
+            radius: 0.0058,
+            bendRadius: 0.011,
+            sides: 12,
+        }),
+    ];
+    for (const bx of [-0.072, 0.072]) {
+        steelParts.push(revolveProfile({
+            profile: [[0, 0], [0.009, 0], [0.009, 0.005], [0, 0.005]],
+            origin: [bx, yFront, fasciaZ],
+            axis: [0, -1, 0],
+            segments: 14,
+        }));
+    }
+    for (const side of [-1, 1]) {
+        const rx = side > 0 ? hw : -hw - 0.008;
+        steelParts.push(extrudeSketch({
+            outer: sketchRect(0, height * 0.42, depth - 0.020, 0.022, 0.002, 2),
+            depth: 0.008,
+            z0: rx,
+            frame: FRAME_YZ(),
+        }));
+    }
+
+    return [
+        P(mergeMeshes(boxParts), [0.80, 0.68, 0.48], { roughness: 0.56, metalness: 0.02 }),
+        P(fascia, [0.58, 0.42, 0.27], { roughness: 0.44, metalness: 0.04, clearcoat: 0.16 }),
+        P(mergeMeshes(steelParts), [0.80, 0.83, 0.88], { roughness: 0.20, metalness: 0.92 }),
+    ];
+}
+
+/**
+ * 21. Complete Articulated Cabinet + Hinged Door + Sliding Drawer Assembly (base flush at z = 0):
+ *     Supports live articulation via `doorOpenDeg` (hinged about left jamb) & `drawerSlide` (forward along -Y)!
+ */
+export function buildArticulatedCabinetDrawerCad({
+    width = 0.60,
+    depth = 0.48,
+    height = 0.76,
+    doorOpenDeg = 0,
+    drawerSlide = 0,
+} = {}) {
+    const hd = depth * 0.5;
+    const body = buildCabinetBodyCad({ width, depth, height });
+
+    // Place door hinged at left jamb pivot (x = -doorW/2, y = -hd)
+    const doorW = width - 0.048;
+    const doorH = 0.454;
+    const doorParts = buildCabinetDoorCad({ width: doorW, height: doorH, thickness: 0.020, hingeSide: 'left' });
+    const pivotX = -doorW * 0.5;
+    const pivotY = -hd - 0.004;
+    const doorZ = 0.082 + doorH * 0.5 + 0.002;
+    const rad = (-doorOpenDeg * Math.PI) / 180; // swings outward-left into -Y aisle
+    const qDoor = [0, 0, Math.sin(rad * 0.5), Math.cos(rad * 0.5)];
+    const placedDoor = doorParts.map(p => {
+        const shiftedToPivot = transformMesh(p.local, { at: [-pivotX, 0, 0] });
+        const rotated = transformMesh(shiftedToPivot, { at: [pivotX, pivotY, doorZ], rot: qDoor });
+        return { ...p, local: rotated };
+    });
+
+    // Place sliding drawer inside upper bay, translated forward by `drawerSlide`
+    const drawerD = depth - 0.065;
+    const drawerParts = buildSlidingDrawerCad({
+        width: width - 0.080,
+        depth: drawerD,
+        height: 0.136,
+        fasciaWidth: width - 0.048,
+        fasciaHeight: 0.168,
+    });
+    const placedDrawer = transformParts(drawerParts, {
+        at: [0, -hd + drawerD * 0.5 - drawerSlide, 0.576],
+    });
+
+    return [...body, ...placedDoor, ...placedDrawer];
 }
