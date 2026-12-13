@@ -82,7 +82,7 @@
     "lucide-react": "^0.468.0",
     "nanoid": "^5.1.11",
     "next": "^16.4.5",
-    "occt-wasm": "https://pub-b6a15fe2a2a844b29538c2e91a569c52.r2.dev/occt-wasm/occt-wasm-5.7.1-commandagi.4.tgz",
+    "occt-wasm": "https://github.com/CommandAGI/commandagi-core-public/releases/download/occt-wasm-5.7.1-commandagi.4/occt-wasm-5.7.1-commandagi.4.tgz",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "svg2pdf.js": "^2.7.0",
