@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import RAPIER from '@dimforge/rapier3d-compat';
 import {SimEngine} from '../../../runtime/adapters/sim-engine.js';
-import {toTissueFrame, StationController, seatReference} from '../live-body.js';
+import {toTissueFrame, StationController, seatReference, workspaceReference, reachAdjustment} from '../live-body.js';
 import {OrganicAgentRuntime} from '../organic-agent.js';
 import {motorGates,blendMotorHead} from '../motor-program.js';
 import {assetAddress,readFlagship} from '../flagship.js';
@@ -138,4 +138,30 @@ test('automatic motor gates fade across intent changes at the same rate for diff
     assert.equal(start.rest,1);
     const alarm={rest:0,speak:0,reach:0,yield:1};
     assert.deepEqual(smoothMotorGates(start,alarm,.05),alarm);
+});
+
+test('small heading noise does not swap arms during a reach across the midline',()=>{
+  const intent={action:'reach',attentionPoint:[.6,.05,1.15]};
+  const agent={mind:{lastIntention:intent},motor:{joints:{spine_upper:0}}};
+  const measured={position:[0,0,0],q:{},yaw:0};
+  const a=workspaceReference(agent,measured,null,.05);
+  assert.equal(a.gesture,'l');
+  intent.attentionPoint[1]=-.018;
+  measured.gesture=a.gesture;
+  assert.equal(workspaceReference(agent,measured,a.q,.05).gesture,'l');
+  intent.attentionPoint[1]=-.3;
+  assert.equal(workspaceReference(agent,measured,a.q,.05).gesture,'r');
+  intent.action='listen';
+  assert.equal(workspaceReference(agent,measured,a.q,.05).gesture,null);
+});
+
+test('reach feedback reduces endpoint error in a rotated frame and stays bounded at singular poses',()=>{
+  for(const sign of [-1,1]){
+    const columns=[[0,sign*.4,.3],[-sign*.5,0,0],[0,sign*.25,.12]];
+    const error=[sign*.04,sign*.06,.025];
+    const update=reachAdjustment(columns,error);
+    const residual=error.map((x,j)=>x-columns.reduce((s,c,i)=>s+c[j]*update[i],0));
+    assert(Math.hypot(...residual)<.5*Math.hypot(...error));
+    assert(reachAdjustment([[0,0,0],columns[0],columns[0]],[8,9,10]).every(v=>Number.isFinite(v) && Math.abs(v)<=.35));
+  }
 });

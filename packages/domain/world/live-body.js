@@ -145,6 +145,68 @@ export class LiveBody {
     }
 }
 
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+
+// Damped least squares in task space. Three positive pivots even when a
+// straight elbow puts two joint axes on the same line.
+export function reachAdjustment(columns,error) {
+    const matrix=error.map((v,i)=>[
+        ...error.map((_,j)=>columns.reduce((s,c)=>s+c[i]*c[j],i===j?.0121:0)),v
+    ]);
+    for(let k=0;k<3;k++){
+        const pivot=matrix[k][k];
+        for(let j=k;j<4;j++)matrix[k][j]/=pivot;
+        for(let i=0;i<3;i++)if(i!==k){
+            const scale=matrix[i][k];
+            for(let j=k;j<4;j++)matrix[i][j]-=scale*matrix[k][j];
+        }
+    }
+    const v=matrix.map(row=>row[3]);
+    return columns.map(c=>Math.max(-.35,Math.min(.35,dot(c,v))));
+}
+
+// Estimate the endpoint Jacobian from the live anatomy. Both lever arms
+// and joint axes follow the measured rotation of the parent link.
+export function reachFeedback(live,side,target,position,commands,dt) {
+    const {engine,skin:{unit}}=live;
+    const hand=unit+'-hand-'+side;
+    const endpoint=vec(engine.bodies.get(hand).rb.translation());
+    const delta=difference(target,position);
+    const d=Math.hypot(delta[0],delta[1]);
+    if(d<.12)return null;
+    const contact=live.telemetry?.contactWrenches.filter(w=>w.body===hand)
+        .reduce((f,w)=>f+w.forceN,0)??0;
+    // Point with the distal end of the hand. Back off if it meets a ledge.
+    const gap=.11+Math.min(.12,.004*contact);
+    const error=difference(target,endpoint);
+    for(let i=0;i<2;i++)error[i]-=gap*delta[i]/d;
+    const columns=[],joints=[];
+    for(const joint of ['shoulder','elbow']){
+        const id=unit+'-'+joint+'-'+side;
+        // Multi-axis motors point back to their parent constraint.
+        const motor=engine.motorOf(id)?.spec;
+        const spec=motor?.c??motor;
+        if(!spec?.anchor_a)return null;
+        const parent=pose(engine.bodies.get(spec.a).rb);
+        const arm=difference(difference(endpoint,parent.p),rotate(parent.q,spec.anchor_a));
+        for(const dof of [spec,...(spec.dofs??[])]){
+            columns.push(cross(rotate(parent.q,dof.axis),arm));
+            joints.push(dof.id.slice(unit.length+1).replaceAll('-','_'));
+        }
+    }
+    const update=reachAdjustment(columns,error);
+    for(const [i,name] of joints.entries()){
+        const last=live.q[name];
+        if(!Number.isFinite(last)||!Number.isFinite(commands[name]))continue;
+        const desired=last+update[i];
+        const mix=1-Math.exp(-dt/.1);
+        const correction=Math.max(-.17,Math.min(.17,mix*(desired-commands[name])));
+        commands[name]+=correction;
+    }
+    return {centreDistanceM:Math.hypot(...difference(target,endpoint)),contactN:contact};
+}
+
 // Convert attended points into a smooth, reachable hand reference. A pointing
 // gesture stops short of a display. The tracker is a proposal, so large IK
 // residuals fade back to the bounded anatomical reference.
@@ -162,7 +224,9 @@ export function workspaceReference(agent, measured, previous, dt) {
         const ahead=x*c+y*s, left=y*c-x*s;
         const height=agent.look?.height_m??1.74;
         if (ahead>0.12 && ahead<1.25 && Math.abs(left)<.78 && z>.55) {
-            const side=left>.04?'l':'r';
+            // A small change in stance must not switch hands mid-reach.
+            const previousSide=intent.action==='reach'?measured.gesture:null;
+            const side=previousSide && Math.abs(left)<.12 ? previousSide : left>.04?'l':'r';
             const sign=side==='l'?1:-1;
             const reach=intent.action==='reach';
             const raise=Math.atan2(ahead,Math.max(.05,.81*height-z));
