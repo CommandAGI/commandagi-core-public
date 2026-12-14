@@ -2138,3 +2138,1390 @@ export function verifyModalPassivity(model, {
         violations,
     };
 }
+
+// ============================================================================
+// 5. Sparse CSR Matrix, Linear Solvers, Sparse Tet FEM & Shift-Invert Lanczos
+// ============================================================================
+
+function makeLanczosRng(seed = 42) {
+    let s = (seed | 0) || 1;
+    return () => {
+        s = (s + 0x6d2b79f5) | 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+function vecDot(a, b) {
+    let s = 0.0;
+    const n = a.length;
+    for (let i = 0; i < n; i++) s += a[i] * b[i];
+    return s;
+}
+
+function vecNorm2(a) {
+    return Math.sqrt(vecDot(a, a));
+}
+
+function binarySearchCol(colIdx, start, end, target) {
+    let lo = start;
+    let hi = end - 1;
+    while (lo <= hi) {
+        const mid = (lo + hi) >>> 1;
+        const c = colIdx[mid];
+        if (c === target) return mid;
+        if (c < target) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}
+
+/**
+ * Genuine Compressed Sparse Row (CSR) matrix backed by typed arrays:
+ *   - `rowPtr: Int32Array` (length `nrows + 1`)
+ *   - `colIdx: Int32Array` (length `nnz`, strictly ascending per row)
+ *   - `values: Float64Array` (length `nnz`)
+ */
+export class CsrMatrix {
+    constructor({ n = null, nrows = null, ncols = null, rowPtr, colIdx, values }) {
+        const rows = nrows ?? n ?? (rowPtr ? rowPtr.length - 1 : 0);
+        const cols = ncols ?? n ?? rows;
+        if (!(rows > 0 && cols > 0)) {
+            throw new Error(`CsrMatrix requires positive dimensions (got ${rows}x${cols})`);
+        }
+        const rp = rowPtr instanceof Int32Array ? rowPtr : Int32Array.from(rowPtr);
+        const ci = colIdx instanceof Int32Array ? colIdx : Int32Array.from(colIdx);
+        const vv = values instanceof Float64Array ? values : Float64Array.from(values);
+        if (rp.length !== rows + 1) {
+            throw new Error(`CsrMatrix rowPtr length (${rp.length}) !== nrows + 1 (${rows + 1})`);
+        }
+        const nnz = rp[rows];
+        if (ci.length !== nnz || vv.length !== nnz) {
+            throw new Error(`CsrMatrix nnz mismatch: rowPtr[nrows]=${nnz}, colIdx=${ci.length}, values=${vv.length}`);
+        }
+        this.n = rows;
+        this.nrows = rows;
+        this.ncols = cols;
+        this.nnz = nnz;
+        this.rowPtr = rp;
+        this.colIdx = ci;
+        this.values = vv;
+    }
+
+    /**
+     * Build a CSR matrix from COO triplets `(rows[k], cols[k], vals[k])`, summing duplicates
+     * and sorting column indices strictly ascending per row.
+     */
+    static fromTriplets(n, rows, cols, vals, { ncols = n, symmetrize = false, dropTol = 0.0 } = {}) {
+        const nrows = n | 0;
+        const nCols = ncols | 0;
+        const rowMaps = Array.from({ length: nrows }, () => new Map());
+        const count = vals.length;
+
+        for (let k = 0; k < count; k++) {
+            const r = rows[k] | 0;
+            const c = cols[k] | 0;
+            const v = Number(vals[k]);
+            if (v === 0.0 || !Number.isFinite(v)) continue;
+            if (r < 0 || r >= nrows || c < 0 || c >= nCols) {
+                throw new RangeError(`Triplet (${r}, ${c}) out of bounds for ${nrows}x${nCols}`);
+            }
+            if (symmetrize) {
+                const half = 0.5 * v;
+                rowMaps[r].set(c, (rowMaps[r].get(c) ?? 0.0) + half);
+                rowMaps[c].set(r, (rowMaps[c].get(r) ?? 0.0) + half);
+            } else {
+                rowMaps[r].set(c, (rowMaps[r].get(c) ?? 0.0) + v);
+            }
+        }
+
+        const rowPtr = new Int32Array(nrows + 1);
+        let totalNnz = 0;
+        const sortedRows = new Array(nrows);
+        for (let r = 0; r < nrows; r++) {
+            const entries = [];
+            for (const [c, v] of rowMaps[r].entries()) {
+                if (dropTol > 0.0 && Math.abs(v) <= dropTol) continue;
+                if (v !== 0.0) entries.push([c, v]);
+            }
+            entries.sort((a, b) => a[0] - b[0]);
+            sortedRows[r] = entries;
+            totalNnz += entries.length;
+            rowPtr[r + 1] = totalNnz;
+        }
+
+        const colIdx = new Int32Array(totalNnz);
+        const values = new Float64Array(totalNnz);
+        let p = 0;
+        for (let r = 0; r < nrows; r++) {
+            const entries = sortedRows[r];
+            for (let k = 0; k < entries.length; k++) {
+                colIdx[p] = entries[k][0];
+                values[p] = entries[k][1];
+                p++;
+            }
+        }
+
+        return new CsrMatrix({ n: nrows, nrows, ncols: nCols, rowPtr, colIdx, values });
+    }
+
+    /**
+     * Convert a dense square matrix (2D array or flat Float64Array) into a `CsrMatrix`.
+     */
+    static fromDense(mat, dropTol = 0.0) {
+        const { data, n } = toFlatSquareMatrix(mat, 'CsrMatrix.fromDense');
+        const rowPtr = new Int32Array(n + 1);
+        let nnz = 0;
+        for (let i = 0; i < n; i++) {
+            const off = i * n;
+            for (let j = 0; j < n; j++) {
+                if (Math.abs(data[off + j]) > dropTol) nnz++;
+            }
+            rowPtr[i + 1] = nnz;
+        }
+        const colIdx = new Int32Array(nnz);
+        const values = new Float64Array(nnz);
+        let p = 0;
+        for (let i = 0; i < n; i++) {
+            const off = i * n;
+            for (let j = 0; j < n; j++) {
+                const v = data[off + j];
+                if (Math.abs(v) > dropTol) {
+                    colIdx[p] = j;
+                    values[p] = v;
+                    p++;
+                }
+            }
+        }
+        return new CsrMatrix({ n, nrows: n, ncols: n, rowPtr, colIdx, values });
+    }
+
+    /**
+     * Sparse matrix-vector product: `out = A * x`.
+     */
+    matvec(x, out = null) {
+        const n = this.nrows;
+        const y = out ?? new Float64Array(n);
+        const rp = this.rowPtr;
+        const ci = this.colIdx;
+        const vv = this.values;
+        for (let r = 0; r < n; r++) {
+            let sum = 0.0;
+            const end = rp[r + 1];
+            for (let p = rp[r]; p < end; p++) {
+                sum += vv[p] * x[ci[p]];
+            }
+            y[r] = sum;
+        }
+        return y;
+    }
+
+    /**
+     * If `y` is supplied, computes the bilinear form `x^T * A * y` with zero allocation.
+     * If `y` is omitted, returns `this.matvec(x)`.
+     */
+    dot(x, y = null) {
+        if (y === null || y === undefined) {
+            return this.matvec(x);
+        }
+        const n = this.nrows;
+        const rp = this.rowPtr;
+        const ci = this.colIdx;
+        const vv = this.values;
+        let total = 0.0;
+        for (let r = 0; r < n; r++) {
+            const xr = x[r];
+            if (xr === 0.0) continue;
+            let rowSum = 0.0;
+            const end = rp[r + 1];
+            for (let p = rp[r]; p < end; p++) {
+                rowSum += vv[p] * y[ci[p]];
+            }
+            total += xr * rowSum;
+        }
+        return total;
+    }
+
+    /**
+     * Return a new `CsrMatrix` equal to `0.5 * (A + A^T)` without dense allocation.
+     */
+    symmetrize() {
+        if (this.nrows !== this.ncols) {
+            throw new Error('CsrMatrix.symmetrize requires a square matrix');
+        }
+        const n = this.nrows;
+        const rp = this.rowPtr;
+        const ci = this.colIdx;
+        const vv = this.values;
+        const rowMaps = Array.from({ length: n }, () => new Map());
+
+        for (let r = 0; r < n; r++) {
+            const end = rp[r + 1];
+            for (let p = rp[r]; p < end; p++) {
+                const c = ci[p];
+                const half = 0.5 * vv[p];
+                rowMaps[r].set(c, (rowMaps[r].get(c) ?? 0.0) + half);
+                rowMaps[c].set(r, (rowMaps[c].get(r) ?? 0.0) + half);
+            }
+        }
+
+        const outRp = new Int32Array(n + 1);
+        const sortedRows = new Array(n);
+        let totalNnz = 0;
+        for (let r = 0; r < n; r++) {
+            const entries = [];
+            for (const [c, v] of rowMaps[r].entries()) {
+                if (v !== 0.0) entries.push([c, v]);
+            }
+            entries.sort((a, b) => a[0] - b[0]);
+            sortedRows[r] = entries;
+            totalNnz += entries.length;
+            outRp[r + 1] = totalNnz;
+        }
+        const outCi = new Int32Array(totalNnz);
+        const outVv = new Float64Array(totalNnz);
+        let ptr = 0;
+        for (let r = 0; r < n; r++) {
+            const entries = sortedRows[r];
+            for (let k = 0; k < entries.length; k++) {
+                outCi[ptr] = entries[k][0];
+                outVv[ptr] = entries[k][1];
+                ptr++;
+            }
+        }
+        return new CsrMatrix({ n, nrows: n, ncols: n, rowPtr: outRp, colIdx: outCi, values: outVv });
+    }
+
+    /**
+     * Sparse linear combination `alpha * this + beta * other` directly in CSR (O(nnz)).
+     */
+    addScaled(other, alpha = 1.0, beta = 1.0) {
+        if (!(other instanceof CsrMatrix) || other.nrows !== this.nrows || other.ncols !== this.ncols) {
+            throw new Error('CsrMatrix.addScaled requires a CsrMatrix of matching dimensions');
+        }
+        const n = this.nrows;
+        const rpA = this.rowPtr, ciA = this.colIdx, vvA = this.values;
+        const rpB = other.rowPtr, ciB = other.colIdx, vvB = other.values;
+
+        // Pass 1: count merged nonzeros per row
+        const outRp = new Int32Array(n + 1);
+        let totalNnz = 0;
+        for (let r = 0; r < n; r++) {
+            let pA = rpA[r], endA = rpA[r + 1];
+            let pB = rpB[r], endB = rpB[r + 1];
+            let rowCount = 0;
+            while (pA < endA && pB < endB) {
+                const cA = ciA[pA], cB = ciB[pB];
+                if (cA < cB) { pA++; rowCount++; }
+                else if (cB < cA) { pB++; rowCount++; }
+                else { pA++; pB++; rowCount++; }
+            }
+            rowCount += (endA - pA) + (endB - pB);
+            totalNnz += rowCount;
+            outRp[r + 1] = totalNnz;
+        }
+
+        // Pass 2: fill merged sorted CSR
+        const outCi = new Int32Array(totalNnz);
+        const outVv = new Float64Array(totalNnz);
+        let ptr = 0;
+        for (let r = 0; r < n; r++) {
+            let pA = rpA[r], endA = rpA[r + 1];
+            let pB = rpB[r], endB = rpB[r + 1];
+            while (pA < endA && pB < endB) {
+                const cA = ciA[pA], cB = ciB[pB];
+                if (cA < cB) {
+                    outCi[ptr] = cA;
+                    outVv[ptr] = alpha * vvA[pA];
+                    pA++; ptr++;
+                } else if (cB < cA) {
+                    outCi[ptr] = cB;
+                    outVv[ptr] = beta * vvB[pB];
+                    pB++; ptr++;
+                } else {
+                    outCi[ptr] = cA;
+                    outVv[ptr] = alpha * vvA[pA] + beta * vvB[pB];
+                    pA++; pB++; ptr++;
+                }
+            }
+            while (pA < endA) {
+                outCi[ptr] = ciA[pA];
+                outVv[ptr] = alpha * vvA[pA];
+                pA++; ptr++;
+            }
+            while (pB < endB) {
+                outCi[ptr] = ciB[pB];
+                outVv[ptr] = beta * vvB[pB];
+                pB++; ptr++;
+            }
+        }
+        return new CsrMatrix({ n, nrows: n, ncols: this.ncols, rowPtr: outRp, colIdx: outCi, values: outVv });
+    }
+
+    diagonal(out = new Float64Array(this.nrows)) {
+        const n = this.nrows;
+        const rp = this.rowPtr, ci = this.colIdx, vv = this.values;
+        for (let r = 0; r < n; r++) {
+            const p = binarySearchCol(ci, rp[r], rp[r + 1], r);
+            out[r] = p >= 0 ? vv[p] : 0.0;
+        }
+        return out;
+    }
+
+    bandwidth() {
+        const n = this.nrows;
+        const rp = this.rowPtr, ci = this.colIdx;
+        let bw = 0;
+        for (let r = 0; r < n; r++) {
+            const start = rp[r];
+            const end = rp[r + 1];
+            if (start < end) {
+                const dLo = Math.abs(r - ci[start]);
+                const dHi = Math.abs(ci[end - 1] - r);
+                if (dLo > bw) bw = dLo;
+                if (dHi > bw) bw = dHi;
+            }
+        }
+        return bw;
+    }
+
+    maxAbsEntry() {
+        let m = 0.0;
+        const vv = this.values;
+        for (let i = 0; i < vv.length; i++) {
+            const a = Math.abs(vv[i]);
+            if (a > m) m = a;
+        }
+        return m;
+    }
+
+    toDense() {
+        const M = makeMatrix2D(this.nrows);
+        const rp = this.rowPtr, ci = this.colIdx, vv = this.values;
+        for (let r = 0; r < this.nrows; r++) {
+            const row = M[r];
+            for (let p = rp[r]; p < rp[r + 1]; p++) {
+                row[ci[p]] = vv[p];
+            }
+        }
+        return M;
+    }
+}
+
+/**
+ * Direct banded LDL^T factorization for symmetric sparse CSR matrices with half-bandwidth `b`.
+ * Uses O(n * b) memory and O(n * b^2 / 2) flops. Returns `null` if a near-zero pivot is hit.
+ */
+export function factorBandedLDLT(A, { pivotTol = 1e-14 } = {}) {
+    if (!(A instanceof CsrMatrix) || A.nrows !== A.ncols) {
+        throw new Error('factorBandedLDLT requires a square CsrMatrix');
+    }
+    const n = A.n;
+    const bw = A.bandwidth();
+    const stride = bw + 1;
+    const Lcol = new Float64Array(n * stride);
+    const D = new Float64Array(n);
+
+    const rp = A.rowPtr, ci = A.colIdx, vv = A.values;
+    let maxDiag = 0.0;
+    for (let r = 0; r < n; r++) {
+        const end = rp[r + 1];
+        for (let p = rp[r]; p < end; p++) {
+            const c = ci[p];
+            if (c <= r) {
+                const d = r - c;
+                Lcol[c * stride + d] = vv[p];
+                if (d === 0) {
+                    const a = Math.abs(vv[p]);
+                    if (a > maxDiag) maxDiag = a;
+                }
+            }
+        }
+    }
+
+    const minPivot = Math.max(1e-30, maxDiag * pivotTol);
+
+    for (let j = 0; j < n; j++) {
+        const jBase = j * stride;
+        const pivot = Lcol[jBase];
+        if (!Number.isFinite(pivot) || Math.abs(pivot) <= minPivot) {
+            return null;
+        }
+        D[j] = pivot;
+        const invP = 1.0 / pivot;
+        const maxD = Math.min(bw, n - 1 - j);
+
+        for (let d = 1; d <= maxD; d++) {
+            Lcol[jBase + d] *= invP;
+        }
+
+        for (let d = 1; d <= maxD; d++) {
+            const lVal = Lcol[jBase + d];
+            if (lVal === 0.0) continue;
+            const scale = lVal * pivot;
+            const dstBase = (j + d) * stride;
+            const srcBase = jBase + d;
+            const rem = maxD - d;
+            for (let m = 0; m <= rem; m++) {
+                Lcol[dstBase + m] -= scale * Lcol[srcBase + m];
+            }
+        }
+    }
+
+    return { n, bandwidth: bw, stride, Lcol, D };
+}
+
+/**
+ * Solve `(L D L^T) x = b` using a cached factor from `factorBandedLDLT`.
+ */
+export function solveBandedLDLT(factor, b, out = null) {
+    const { n, bandwidth: bw, stride, Lcol, D } = factor;
+    const x = out ?? new Float64Array(n);
+    for (let i = 0; i < n; i++) x[i] = b[i];
+
+    // Forward solve: L y = b
+    for (let j = 0; j < n; j++) {
+        const xj = x[j];
+        if (xj === 0.0) continue;
+        const maxD = Math.min(bw, n - 1 - j);
+        const base = j * stride;
+        for (let d = 1; d <= maxD; d++) {
+            x[j + d] -= Lcol[base + d] * xj;
+        }
+    }
+
+    // Diagonal solve: D z = y
+    for (let j = 0; j < n; j++) {
+        x[j] /= D[j];
+    }
+
+    // Backward solve: L^T x = z
+    for (let j = n - 1; j >= 0; j--) {
+        const maxD = Math.min(bw, n - 1 - j);
+        const base = j * stride;
+        let sum = x[j];
+        for (let d = 1; d <= maxD; d++) {
+            sum -= Lcol[base + d] * x[j + d];
+        }
+        x[j] = sum;
+    }
+
+    return x;
+}
+
+function buildSsorContext(A, omega = 1.2) {
+    const n = A.n;
+    const rp = A.rowPtr, ci = A.colIdx, vv = A.values;
+    const diag = new Float64Array(n);
+    const diagPtr = new Int32Array(n);
+    for (let r = 0; r < n; r++) {
+        const p = binarySearchCol(ci, rp[r], rp[r + 1], r);
+        diagPtr[r] = p;
+        diag[r] = p >= 0 && Math.abs(vv[p]) > 1e-30 ? vv[p] : 1.0;
+    }
+    const w = Math.max(0.1, Math.min(1.95, Number(omega) || 1.2));
+    const tmp = new Float64Array(n);
+    return {
+        apply(rVec, zOut) {
+            // Forward sweep: (D/w + L) y = r
+            for (let i = 0; i < n; i++) {
+                let s = rVec[i];
+                const dPtr = diagPtr[i];
+                const end = dPtr >= 0 ? dPtr : rp[i + 1];
+                for (let p = rp[i]; p < end; p++) {
+                    const c = ci[p];
+                    if (c < i) s -= vv[p] * tmp[c];
+                }
+                tmp[i] = (s * w) / diag[i];
+            }
+            // Middle diagonal scale: (D/w) y -> store in tmp
+            for (let i = 0; i < n; i++) {
+                tmp[i] *= diag[i] / w;
+            }
+            // Backward sweep: (D/w + U) z = tmp
+            for (let i = n - 1; i >= 0; i--) {
+                let s = tmp[i];
+                const dPtr = diagPtr[i];
+                const start = dPtr >= 0 ? dPtr + 1 : rp[i];
+                const end = rp[i + 1];
+                for (let p = start; p < end; p++) {
+                    const c = ci[p];
+                    if (c > i) s -= vv[p] * zOut[c];
+                }
+                zOut[i] = (s * w) / diag[i];
+            }
+        },
+    };
+}
+
+function solvePcgInternal(A, b, { tol = 1e-11, maxIter = null, preconditioner = 'ssor', omega = 1.2, x0 = null, ssorCtx = null } = {}) {
+    const n = A.n;
+    const x = x0 ? Float64Array.from(x0) : new Float64Array(n);
+    const bNorm = vecNorm2(b);
+    if (bNorm === 0.0) {
+        return { x: new Float64Array(n), converged: true, iterations: 0, residualNorm: 0.0, relativeResidual: 0.0, solver: `pcg_${preconditioner}` };
+    }
+
+    const r = new Float64Array(n);
+    const Ax = A.matvec(x);
+    for (let i = 0; i < n; i++) r[i] = b[i] - Ax[i];
+
+    let rNorm = vecNorm2(r);
+    if (rNorm <= tol * bNorm) {
+        return { x, converged: true, iterations: 0, residualNorm: rNorm, relativeResidual: rNorm / bNorm, solver: `pcg_${preconditioner}` };
+    }
+
+    const useSsor = preconditioner === 'ssor';
+    const ctx = useSsor ? (ssorCtx ?? buildSsorContext(A, omega)) : null;
+    const invDiag = !useSsor ? (() => {
+        const d = A.diagonal();
+        const inv = new Float64Array(n);
+        for (let i = 0; i < n; i++) inv[i] = Math.abs(d[i]) > 1e-30 ? 1.0 / d[i] : 1.0;
+        return inv;
+    })() : null;
+
+    const applyPrecond = (src, dst) => {
+        if (useSsor) {
+            ctx.apply(src, dst);
+        } else {
+            for (let i = 0; i < n; i++) dst[i] = invDiag[i] * src[i];
+        }
+    };
+
+    const z = new Float64Array(n);
+    const p = new Float64Array(n);
+    const Ap = new Float64Array(n);
+
+    applyPrecond(r, z);
+    p.set(z);
+    let rz = vecDot(r, z);
+
+    const iterLimit = maxIter ?? Math.max(250, Math.min(4 * n, 6000));
+    let iter = 0;
+    let converged = false;
+
+    for (iter = 1; iter <= iterLimit; iter++) {
+        A.matvec(p, Ap);
+        const pAp = vecDot(p, Ap);
+        if (!(pAp > 0.0) || !Number.isFinite(pAp)) {
+            break;
+        }
+        const alpha = rz / pAp;
+        for (let i = 0; i < n; i++) {
+            x[i] += alpha * p[i];
+            r[i] -= alpha * Ap[i];
+        }
+        rNorm = vecNorm2(r);
+        if (rNorm <= tol * bNorm) {
+            converged = true;
+            break;
+        }
+        applyPrecond(r, z);
+        const rzNext = vecDot(r, z);
+        const beta = rzNext / Math.max(1e-300, rz);
+        for (let i = 0; i < n; i++) {
+            p[i] = z[i] + beta * p[i];
+        }
+        rz = rzNext;
+    }
+
+    // Recompute true residual
+    A.matvec(x, Ap);
+    let trueResSq = 0.0;
+    for (let i = 0; i < n; i++) {
+        const d = b[i] - Ap[i];
+        trueResSq += d * d;
+    }
+    const trueRes = Math.sqrt(trueResSq);
+    return {
+        x,
+        converged: converged || trueRes <= tol * bNorm,
+        iterations: iter,
+        residualNorm: trueRes,
+        relativeResidual: trueRes / bNorm,
+        solver: `pcg_${preconditioner}`,
+    };
+}
+
+/**
+ * Solve a sparse symmetric linear system `A x = b` where `A` is a `CsrMatrix`.
+ *
+ * Supports:
+ *  - `solver: 'auto'` (default): uses direct banded LDL^T when half-bandwidth <= `bandedBandwidthLimit`,
+ *    with 1 iterative refinement step, and automatically falls back to SSOR-PCG for wide-bandwidth systems.
+ *  - `solver: 'banded_ldlt'`: direct banded LDL^T factorization + iterative refinement.
+ *  - `solver: 'pcg'`: Preconditioned Conjugate Gradient with `'ssor'` (default) or `'jacobi'` preconditioner.
+ */
+export function solveSparseLinearSystem(A, b, {
+    tol = 1e-11,
+    maxIter = null,
+    preconditioner = 'ssor',
+    omega = 1.2,
+    solver = 'auto',
+    x0 = null,
+    bandedBandwidthLimit = 200,
+    bandedFactor = null,
+} = {}) {
+    const mat = A instanceof CsrMatrix ? A : CsrMatrix.fromDense(A);
+    const n = mat.n;
+    const rhs = b instanceof Float64Array ? b : Float64Array.from(b);
+    if (rhs.length !== n) {
+        throw new Error(`solveSparseLinearSystem dimension mismatch: A is ${n}x${n}, b has length ${rhs.length}`);
+    }
+
+    const bNorm = vecNorm2(rhs);
+    if (bNorm === 0.0) {
+        return { x: new Float64Array(n), converged: true, iterations: 0, residualNorm: 0.0, relativeResidual: 0.0, solver: 'trivial' };
+    }
+
+    const tryBanded = solver === 'banded_ldlt' || (solver === 'auto' && (bandedFactor !== null || mat.bandwidth() <= bandedBandwidthLimit));
+    if (tryBanded) {
+        const fac = bandedFactor ?? factorBandedLDLT(mat);
+        if (fac) {
+            const x = solveBandedLDLT(fac, rhs);
+            const Ax = mat.matvec(x);
+            const r = new Float64Array(n);
+            for (let i = 0; i < n; i++) r[i] = rhs[i] - Ax[i];
+            let resNorm = vecNorm2(r);
+            // One step of iterative refinement if residual exceeds tol
+            if (resNorm > tol * bNorm) {
+                const dx = solveBandedLDLT(fac, r);
+                for (let i = 0; i < n; i++) x[i] += dx[i];
+                mat.matvec(x, Ax);
+                for (let i = 0; i < n; i++) r[i] = rhs[i] - Ax[i];
+                resNorm = vecNorm2(r);
+            }
+            const relRes = resNorm / bNorm;
+            if (solver === 'banded_ldlt' || relRes <= Math.max(tol * 100.0, 1e-8)) {
+                return {
+                    x,
+                    converged: relRes <= Math.max(tol * 100.0, 1e-9),
+                    iterations: 1,
+                    residualNorm: resNorm,
+                    relativeResidual: relRes,
+                    solver: 'banded_ldlt',
+                };
+            }
+        } else if (solver === 'banded_ldlt') {
+            throw new Error('solveSparseLinearSystem: banded LDL^T encountered a singular pivot');
+        }
+    }
+
+    return solvePcgInternal(mat, rhs, { tol, maxIter, preconditioner, omega, x0 });
+}
+
+/**
+ * Assemble sparse CSR stiffness `K` and mass `M` matrices directly for 3D linear
+ * tetrahedral (CST) meshes of 1,000 - 10,000+ DOFs without ever allocating O(N^2) dense arrays.
+ *
+ * Uses two-pass symbolic + numeric CSR assembly matching `buildTetMeshMatrices` identically.
+ */
+export function buildSparseTetMeshMatrices({
+    vertices,
+    tets,
+    youngsModulus,
+    poissonRatio = 0.3,
+    density,
+    fixedVertexIndices = [],
+    fixedDofs = null,
+    massLumping = false,
+}) {
+    if (!(youngsModulus > 0 && Number.isFinite(youngsModulus))) {
+        throw new Error('buildSparseTetMeshMatrices requires positive finite youngsModulus');
+    }
+    if (!(poissonRatio > -1.0 && poissonRatio < 0.5 && Number.isFinite(poissonRatio))) {
+        throw new Error('buildSparseTetMeshMatrices requires poissonRatio in (-1, 0.5)');
+    }
+    if (!(density > 0 && Number.isFinite(density))) {
+        throw new Error('buildSparseTetMeshMatrices requires positive finite density');
+    }
+
+    const { flat: verts, count: nVertices } = normalizeVertices3D(vertices);
+    const { flat: tetIdx, count: nTets } = normalizeTets(tets, nVertices);
+    const totalDofs = nVertices * 3;
+
+    const isFixed = new Uint8Array(totalDofs);
+    if (fixedVertexIndices) {
+        for (const vIdx of fixedVertexIndices) {
+            const v = vIdx | 0;
+            if (v >= 0 && v < nVertices) {
+                isFixed[3 * v] = 1;
+                isFixed[3 * v + 1] = 1;
+                isFixed[3 * v + 2] = 1;
+            }
+        }
+    }
+    if (fixedDofs) {
+        for (const d of fixedDofs) {
+            const dof = d | 0;
+            if (dof >= 0 && dof < totalDofs) isFixed[dof] = 1;
+        }
+    }
+
+    const dofMap = new Int32Array(totalDofs);
+    const freeDofsList = [];
+    const fixedDofsList = [];
+    for (let d = 0; d < totalDofs; d++) {
+        if (isFixed[d]) {
+            dofMap[d] = -1;
+            fixedDofsList.push(d);
+        } else {
+            dofMap[d] = freeDofsList.length;
+            freeDofsList.push(d);
+        }
+    }
+
+    const nFree = freeDofsList.length;
+    if (nFree === 0) {
+        throw new Error('All DOFs are constrained; at least one free DOF is required');
+    }
+
+    // Pass 1: Symbolic sparsity graph for K and M (strictly O(nnz) memory)
+    const kAdj = Array.from({ length: nFree }, () => new Set());
+    const mAdj = Array.from({ length: nFree }, () => new Set());
+    const localFree = new Int32Array(12);
+
+    for (let e = 0; e < nTets; e++) {
+        for (let a = 0; a < 4; a++) {
+            const base = 3 * tetIdx[4 * e + a];
+            localFree[3 * a] = dofMap[base];
+            localFree[3 * a + 1] = dofMap[base + 1];
+            localFree[3 * a + 2] = dofMap[base + 2];
+        }
+        for (let r = 0; r < 12; r++) {
+            const gr = localFree[r];
+            if (gr < 0) continue;
+            const setK = kAdj[gr];
+            for (let c = 0; c < 12; c++) {
+                const gc = localFree[c];
+                if (gc >= 0) setK.add(gc);
+            }
+        }
+        if (massLumping) {
+            for (let r = 0; r < 12; r++) {
+                const gr = localFree[r];
+                if (gr >= 0) mAdj[gr].add(gr);
+            }
+        } else {
+            for (let a = 0; a < 4; a++) {
+                for (let b = 0; b < 4; b++) {
+                    for (let comp = 0; comp < 3; comp++) {
+                        const gr = localFree[3 * a + comp];
+                        const gc = localFree[3 * b + comp];
+                        if (gr >= 0 && gc >= 0) mAdj[gr].add(gc);
+                    }
+                }
+            }
+        }
+    }
+
+    const finalizePattern = (adj) => {
+        const rowPtr = new Int32Array(nFree + 1);
+        let nnz = 0;
+        const rows = new Array(nFree);
+        for (let r = 0; r < nFree; r++) {
+            const arr = Array.from(adj[r]).sort((a, b) => a - b);
+            rows[r] = arr;
+            nnz += arr.length;
+            rowPtr[r + 1] = nnz;
+        }
+        const colIdx = new Int32Array(nnz);
+        let p = 0;
+        for (let r = 0; r < nFree; r++) {
+            const arr = rows[r];
+            for (let k = 0; k < arr.length; k++) colIdx[p++] = arr[k];
+        }
+        return { rowPtr, colIdx, values: new Float64Array(nnz) };
+    };
+
+    const kPat = finalizePattern(kAdj);
+    const mPat = finalizePattern(mAdj);
+    const kRp = kPat.rowPtr, kCi = kPat.colIdx, kVv = kPat.values;
+    const mRp = mPat.rowPtr, mCi = mPat.colIdx, mVv = mPat.values;
+
+    // Pass 2: Numeric FEM element assembly directly into CSR value arrays
+    const lambda = (youngsModulus * poissonRatio) / ((1.0 + poissonRatio) * (1.0 - 2.0 * poissonRatio));
+    const mu = youngsModulus / (2.0 * (1.0 + poissonRatio));
+    const c11 = lambda + 2.0 * mu;
+
+    const grad = new Float64Array(12);
+    const B = new Float64Array(6 * 12);
+    const DB = new Float64Array(6 * 12);
+    let totalVolume = 0.0;
+
+    for (let e = 0; e < nTets; e++) {
+        const i0 = tetIdx[4 * e];
+        const i1 = tetIdx[4 * e + 1];
+        const i2 = tetIdx[4 * e + 2];
+        const i3 = tetIdx[4 * e + 3];
+
+        const x0 = verts[3 * i0], y0 = verts[3 * i0 + 1], z0 = verts[3 * i0 + 2];
+        const j00 = verts[3 * i1] - x0, j01 = verts[3 * i2] - x0, j02 = verts[3 * i3] - x0;
+        const j10 = verts[3 * i1 + 1] - y0, j11 = verts[3 * i2 + 1] - y0, j12 = verts[3 * i3 + 1] - y0;
+        const j20 = verts[3 * i1 + 2] - z0, j21 = verts[3 * i2 + 2] - z0, j22 = verts[3 * i3 + 2] - z0;
+
+        const cf00 = j11 * j22 - j12 * j21;
+        const cf01 = -(j10 * j22 - j12 * j20);
+        const cf02 = j10 * j21 - j11 * j20;
+        const detJ = j00 * cf00 + j01 * cf01 + j02 * cf02;
+        const vol = Math.abs(detJ) / 6.0;
+
+        if (!(vol > 1e-18) || !Number.isFinite(vol)) {
+            throw new Error(`Degenerate or zero-volume tetrahedron at index ${e} (detJ=${detJ})`);
+        }
+        totalVolume += vol;
+
+        const invDet = 1.0 / detJ;
+        const cf10 = -(j01 * j22 - j02 * j21);
+        const cf11 = j00 * j22 - j02 * j20;
+        const cf12 = -(j00 * j21 - j01 * j20);
+        const cf20 = j01 * j12 - j02 * j11;
+        const cf21 = -(j00 * j12 - j02 * j10);
+        const cf22 = j00 * j11 - j01 * j10;
+
+        const g1x = cf00 * invDet, g1y = cf10 * invDet, g1z = cf20 * invDet;
+        const g2x = cf01 * invDet, g2y = cf11 * invDet, g2z = cf21 * invDet;
+        const g3x = cf02 * invDet, g3y = cf12 * invDet, g3z = cf22 * invDet;
+        grad[0] = -(g1x + g2x + g3x);
+        grad[1] = -(g1y + g2y + g3y);
+        grad[2] = -(g1z + g2z + g3z);
+        grad[3] = g1x; grad[4] = g1y; grad[5] = g1z;
+        grad[6] = g2x; grad[7] = g2y; grad[8] = g2z;
+        grad[9] = g3x; grad[10] = g3y; grad[11] = g3z;
+
+        B.fill(0.0);
+        for (let a = 0; a < 4; a++) {
+            const ba = grad[3 * a], ca = grad[3 * a + 1], da = grad[3 * a + 2];
+            const col = 3 * a;
+            B[0 * 12 + col] = ba;
+            B[1 * 12 + col + 1] = ca;
+            B[2 * 12 + col + 2] = da;
+            B[3 * 12 + col] = ca;
+            B[3 * 12 + col + 1] = ba;
+            B[4 * 12 + col + 1] = da;
+            B[4 * 12 + col + 2] = ca;
+            B[5 * 12 + col] = da;
+            B[5 * 12 + col + 2] = ba;
+        }
+
+        for (let j = 0; j < 12; j++) {
+            const b0 = B[0 * 12 + j];
+            const b1 = B[1 * 12 + j];
+            const b2 = B[2 * 12 + j];
+            DB[0 * 12 + j] = c11 * b0 + lambda * (b1 + b2);
+            DB[1 * 12 + j] = c11 * b1 + lambda * (b0 + b2);
+            DB[2 * 12 + j] = c11 * b2 + lambda * (b0 + b1);
+            DB[3 * 12 + j] = mu * B[3 * 12 + j];
+            DB[4 * 12 + j] = mu * B[4 * 12 + j];
+            DB[5 * 12 + j] = mu * B[5 * 12 + j];
+        }
+
+        const nodes = [i0, i1, i2, i3];
+        for (let a = 0; a < 4; a++) {
+            const base = 3 * nodes[a];
+            localFree[3 * a] = dofMap[base];
+            localFree[3 * a + 1] = dofMap[base + 1];
+            localFree[3 * a + 2] = dofMap[base + 2];
+        }
+
+        // Scatter-add K_e into CSR K
+        for (let r = 0; r < 12; r++) {
+            const gr = localFree[r];
+            if (gr < 0) continue;
+            const rStart = kRp[gr], rEnd = kRp[gr + 1];
+            for (let c = r; c < 12; c++) {
+                const gc = localFree[c];
+                if (gc < 0) continue;
+                let sum = 0.0;
+                for (let s = 0; s < 6; s++) sum += B[s * 12 + r] * DB[s * 12 + c];
+                const val = vol * sum;
+                const p1 = binarySearchCol(kCi, rStart, rEnd, gc);
+                kVv[p1] += val;
+                if (gr !== gc) {
+                    const p2 = binarySearchCol(kCi, kRp[gc], kRp[gc + 1], gr);
+                    kVv[p2] += val;
+                }
+            }
+        }
+
+        // Scatter-add M_e into CSR M
+        if (massLumping) {
+            const mNode = (density * vol) * 0.25;
+            for (let r = 0; r < 12; r++) {
+                const gr = localFree[r];
+                if (gr >= 0) {
+                    const p = binarySearchCol(mCi, mRp[gr], mRp[gr + 1], gr);
+                    mVv[p] += mNode;
+                }
+            }
+        } else {
+            const mFactor = (density * vol) / 20.0;
+            for (let a = 0; a < 4; a++) {
+                for (let b = a; b < 4; b++) {
+                    const mVal = a === b ? 2.0 * mFactor : mFactor;
+                    for (let comp = 0; comp < 3; comp++) {
+                        const gr = localFree[3 * a + comp];
+                        const gc = localFree[3 * b + comp];
+                        if (gr < 0 || gc < 0) continue;
+                        const p1 = binarySearchCol(mCi, mRp[gr], mRp[gr + 1], gc);
+                        mVv[p1] += mVal;
+                        if (gr !== gc) {
+                            const p2 = binarySearchCol(mCi, mRp[gc], mRp[gc + 1], gr);
+                            mVv[p2] += mVal;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    const K = new CsrMatrix({ n: nFree, nrows: nFree, ncols: nFree, rowPtr: kRp, colIdx: kCi, values: kVv });
+    const M = new CsrMatrix({ n: nFree, nrows: nFree, ncols: nFree, rowPtr: mRp, colIdx: mCi, values: mVv });
+    const totalMass = density * totalVolume;
+
+    return {
+        K,
+        M,
+        freeDofs: Int32Array.from(freeDofsList),
+        fixedDofs: Int32Array.from(fixedDofsList),
+        totalDofs,
+        nFree,
+        nVertices,
+        nTets,
+        dofsPerNode: 3,
+        totalVolume,
+        totalMass,
+        massLumping: Boolean(massLumping),
+        nnzK: K.nnz,
+        nnzM: M.nnz,
+    };
+}
+
+/**
+ * Solve the large sparse symmetric generalized eigenproblem `K phi_i = omega_i^2 M phi_i`
+ * via Shift-Invert Lanczos with full two-pass Modified Gram-Schmidt M-reorthogonalization:
+ *
+ *   (K - sigma M)^{-1} M phi_i = mu_i phi_i,   omega_i^2 = sigma + 1 / mu_i
+ *
+ * Uses cached direct banded LDL^T (when bandwidth is moderate) or SSOR-PCG for every
+ * shift-invert solve, diagonalizes the small m x m tridiagonal Lanczos projection via
+ * cyclic Jacobi, transforms Ritz vectors to physical DOFs, and verifies exact sparse
+ * M-orthonormality ||Phi^T M Phi - I||_inf and generalized eigen-residuals.
+ */
+export function solveSparseGeneralizedEigenmodes({
+    K,
+    M,
+    numModes = 6,
+    shift = 0.0,
+    maxKrylov = 48,
+    tol = 1e-8,
+    cgTol = 1e-11,
+    seed = 42,
+    dampingAlpha = 0.0,
+    dampingBeta = 0.0,
+    modalDampingRatio = null,
+    skipRigidBodyModes = false,
+    linearSolver = 'auto',
+    preconditioner = 'ssor',
+    bandedBandwidthLimit = 220,
+}) {
+    const Kcsr = K instanceof CsrMatrix ? K : CsrMatrix.fromDense(K);
+    const Mcsr = M instanceof CsrMatrix ? M : CsrMatrix.fromDense(M);
+    if (Kcsr.nrows !== Kcsr.ncols || Mcsr.nrows !== Mcsr.ncols || Kcsr.n !== Mcsr.n) {
+        throw new Error(`Sparse dimension mismatch: K is ${Kcsr.nrows}x${Kcsr.ncols}, M is ${Mcsr.nrows}x${Mcsr.ncols}`);
+    }
+
+    const n = Kcsr.n;
+    const targetModes = Math.max(1, Math.min(n, Math.floor(numModes)));
+    const mMax = Math.max(targetModes, Math.min(n, Math.max(targetModes + 6, Math.floor(maxKrylov))));
+
+    // Build shifted operator A_sigma = K - sigma * M in CSR
+    const Asigma = shift === 0.0 ? Kcsr : Kcsr.addScaled(Mcsr, 1.0, -shift);
+
+    // Prepare cached linear solver for (K - sigma M) w = rhs
+    let solverUsed = 'pcg';
+    let bandedFac = null;
+    let ssorCtx = null;
+
+    if (linearSolver === 'banded_ldlt' || (linearSolver === 'auto' && Asigma.bandwidth() <= bandedBandwidthLimit)) {
+        bandedFac = factorBandedLDLT(Asigma);
+        if (bandedFac) {
+            solverUsed = 'banded_ldlt';
+        } else if (linearSolver === 'banded_ldlt') {
+            throw new Error('solveSparseGeneralizedEigenmodes: banded LDL^T failed (singular K - sigma M); adjust shift');
+        }
+    }
+    if (!bandedFac) {
+        solverUsed = `pcg_${preconditioner}`;
+        if (preconditioner === 'ssor') {
+            ssorCtx = buildSsorContext(Asigma, 1.2);
+        }
+    }
+
+    let linearSolves = 0;
+    let totalCgIters = 0;
+    let maxLinearRelRes = 0.0;
+
+    const applyShiftInvert = (rhs) => {
+        linearSolves++;
+        if (bandedFac) {
+            const x = solveBandedLDLT(bandedFac, rhs);
+            // Single iterative refinement pass for machine precision
+            const Ax = Asigma.matvec(x);
+            const res = new Float64Array(n);
+            let rSq = 0.0;
+            let bSq = 0.0;
+            for (let i = 0; i < n; i++) {
+                const d = rhs[i] - Ax[i];
+                res[i] = d;
+                rSq += d * d;
+                bSq += rhs[i] * rhs[i];
+            }
+            if (bSq > 0.0 && Math.sqrt(rSq / bSq) > 1e-12) {
+                const dx = solveBandedLDLT(bandedFac, res);
+                for (let i = 0; i < n; i++) x[i] += dx[i];
+                Asigma.matvec(x, Ax);
+                rSq = 0.0;
+                for (let i = 0; i < n; i++) {
+                    const d = rhs[i] - Ax[i];
+                    rSq += d * d;
+                }
+            }
+            const rel = bSq > 0.0 ? Math.sqrt(rSq / bSq) : 0.0;
+            if (rel > maxLinearRelRes) maxLinearRelRes = rel;
+            totalCgIters += 1;
+            return x;
+        }
+        const sol = solvePcgInternal(Asigma, rhs, {
+            tol: cgTol,
+            preconditioner,
+            omega: 1.2,
+            ssorCtx,
+        });
+        totalCgIters += sol.iterations;
+        if (sol.relativeResidual > maxLinearRelRes) maxLinearRelRes = sol.relativeResidual;
+        return sol.x;
+    };
+
+    const rng = makeLanczosRng(seed);
+    const makeRandomMNormalized = (existingV, existingMV) => {
+        for (let attempt = 0; attempt < 8; attempt++) {
+            const v = new Float64Array(n);
+            for (let i = 0; i < n; i++) v[i] = rng() - 0.5;
+            // Two-pass M-orthogonalization against all existing Krylov vectors
+            for (let pass = 0; pass < 2; pass++) {
+                for (let i = 0; i < existingV.length; i++) {
+                    const h = vecDot(v, existingMV[i]);
+                    const vi = existingV[i];
+                    for (let r = 0; r < n; r++) v[r] -= h * vi[r];
+                }
+            }
+            const mv = Mcsr.matvec(v);
+            const mNormSq = vecDot(v, mv);
+            if (mNormSq > 1e-24) {
+                const invN = 1.0 / Math.sqrt(mNormSq);
+                for (let r = 0; r < n; r++) {
+                    v[r] *= invN;
+                    mv[r] *= invN;
+                }
+                return { v, mv };
+            }
+        }
+        return null;
+    };
+
+    const V = [];
+    const MV = [];
+    const alphaArr = new Float64Array(mMax);
+    const betaArr = new Float64Array(mMax);
+
+    const initVec = makeRandomMNormalized(V, MV);
+    if (!initVec) {
+        throw new Error('solveSparseGeneralizedEigenmodes: mass matrix M is not positive definite');
+    }
+    V.push(initVec.v);
+    MV.push(initVec.mv);
+
+    let krylovDim = 0;
+    let converged = false;
+    const minCheckDim = Math.min(n, Math.max(targetModes + 6, 2 * targetModes + 2));
+
+    const buildTridiagonalFlat = (k) => {
+        const T = new Float64Array(k * k);
+        for (let i = 0; i < k; i++) {
+            T[i * k + i] = alphaArr[i];
+            if (i + 1 < k) {
+                T[i * k + (i + 1)] = betaArr[i];
+                T[(i + 1) * k + i] = betaArr[i];
+            }
+        }
+        return T;
+    };
+
+    for (let j = 0; j < mMax; j++) {
+        const vj = V[j];
+        const mvj = MV[j];
+        const w = applyShiftInvert(mvj);
+
+        // Subtract previous Lanczos vector
+        if (j > 0 && betaArr[j - 1] > 0.0) {
+            const bPrev = betaArr[j - 1];
+            const vPrev = V[j - 1];
+            for (let r = 0; r < n; r++) w[r] -= bPrev * vPrev[r];
+        }
+
+        const alpha = vecDot(w, mvj);
+        alphaArr[j] = alpha;
+        for (let r = 0; r < n; r++) w[r] -= alpha * vj[r];
+
+        // Full two-pass Modified Gram-Schmidt M-reorthogonalization (eliminates ghost modes)
+        for (let pass = 0; pass < 2; pass++) {
+            for (let i = 0; i <= j; i++) {
+                const h = vecDot(w, MV[i]);
+                if (h === 0.0) continue;
+                const vi = V[i];
+                for (let r = 0; r < n; r++) w[r] -= h * vi[r];
+            }
+        }
+
+        const mw = Mcsr.matvec(w);
+        const wMw = Math.max(0.0, vecDot(w, mw));
+        const beta = Math.sqrt(wMw);
+        krylovDim = j + 1;
+
+        // Check convergence on Ritz values periodically once Krylov subspace is rich enough
+        if (krylovDim >= minCheckDim && (krylovDim % 4 === 0 || krylovDim === mMax || beta <= 1e-14 * Math.max(1.0, Math.abs(alpha)))) {
+            const T = buildTridiagonalFlat(krylovDim);
+            const { eigenvalues: muVals, eigenvectors: S } = cyclicJacobiSymmetric(T, krylovDim, 1e-13, 120);
+            const validPairs = [];
+            for (let r = 0; r < krylovDim; r++) {
+                const mu = muVals[r];
+                if (Math.abs(mu) <= 1e-15) continue;
+                const lam = shift + 1.0 / mu;
+                if (shift === 0.0 && lam < -1e-6 * Math.abs(1.0 / mu)) continue;
+                const lastComp = Math.abs(S[(krylovDim - 1) * krylovDim + r]);
+                const shiftAmp = shift === 0.0 ? 1.0 : Math.max(1.0, Math.abs(lam) / Math.max(1e-30, Math.abs(lam - shift)));
+                const relRitzErr = (beta * lastComp * shiftAmp) / Math.max(1e-30, Math.abs(mu));
+                validPairs.push({ mu, lam, relRitzErr });
+            }
+            // Largest |mu| are closest to shift
+            validPairs.sort((a, b) => Math.abs(b.mu) - Math.abs(a.mu));
+            if (validPairs.length >= targetModes) {
+                const ritzTol = tol * 0.1;
+                let allOk = true;
+                for (let r = 0; r < targetModes; r++) {
+                    if (validPairs[r].relRitzErr > ritzTol) {
+                        allOk = false;
+                        break;
+                    }
+                }
+                if (allOk) {
+                    converged = true;
+                    break;
+                }
+            }
+        }
+
+        if (j + 1 >= mMax) break;
+
+        if (beta <= 1e-14 * Math.max(1.0, Math.abs(alpha))) {
+            // Invariant subspace reached: restart with a fresh M-orthogonal vector (decoupled block)
+            betaArr[j] = 0.0;
+            const fresh = makeRandomMNormalized(V, MV);
+            if (!fresh) {
+                converged = true;
+                break;
+            }
+            V.push(fresh.v);
+            MV.push(fresh.mv);
+        } else {
+            betaArr[j] = beta;
+            const invB = 1.0 / beta;
+            for (let r = 0; r < n; r++) {
+                w[r] *= invB;
+                mw[r] *= invB;
+            }
+            V.push(w);
+            MV.push(mw);
+        }
+    }
+
+    // Final tridiagonal eigendecomposition
+    const Tfinal = buildTridiagonalFlat(krylovDim);
+    const { eigenvalues: muVals, eigenvectors: S } = cyclicJacobiSymmetric(Tfinal, krylovDim, 1e-13, 150);
+
+    // Collect candidate Ritz eigenpairs sorted by proximity to shift (largest |mu|)
+    const candidates = [];
+    for (let r = 0; r < krylovDim; r++) {
+        const mu = muVals[r];
+        if (!Number.isFinite(mu) || Math.abs(mu) <= 1e-15) continue;
+        const lam = shift + 1.0 / mu;
+        if (!Number.isFinite(lam)) continue;
+        candidates.push({ col: r, mu, lam });
+    }
+    candidates.sort((a, b) => Math.abs(b.mu) - Math.abs(a.mu));
+
+    // Estimate largest eigenvalue magnitude for rigid-body cutoff if needed
+    let maxLamEst = 1e-30;
+    for (let i = 0; i < candidates.length; i++) {
+        const a = Math.abs(candidates[i].lam);
+        if (a > maxLamEst) maxLamEst = a;
+    }
+    const rigidCutoff = 1e-8 * maxLamEst;
+
+    const chosen = [];
+    for (let i = 0; i < candidates.length; i++) {
+        const c = candidates[i];
+        if (skipRigidBodyModes && c.lam <= rigidCutoff) continue;
+        chosen.push(c);
+        if (chosen.length >= targetModes) break;
+    }
+    // Sort chosen modes ascending by physical eigenvalue omega^2
+    chosen.sort((a, b) => a.lam - b.lam);
+
+    const m = chosen.length;
+    const eigenvalues = new Float64Array(m);
+    const omegas = new Float64Array(m);
+    const frequenciesHz = new Float64Array(m);
+    const dampingRatios = new Float64Array(m);
+    const modeShapes = new Array(m);
+    const Mphi = new Array(m);
+    const Kphi = new Array(m);
+
+    // Reconstruct physical Ritz mode shapes phi_k = V * s_k with exact M-reorthonormalization
+    for (let k = 0; k < m; k++) {
+        const col = chosen[k].col;
+        const phi = new Float64Array(n);
+        for (let i = 0; i < krylovDim; i++) {
+            const coeff = S[i * krylovDim + col];
+            if (coeff === 0.0) continue;
+            const vi = V[i];
+            for (let r = 0; r < n; r++) phi[r] += coeff * vi[r];
+        }
+
+        // Exact M-orthogonalization against previously extracted modes
+        for (let pass = 0; pass < 2; pass++) {
+            for (let prev = 0; prev < k; prev++) {
+                const h = vecDot(phi, Mphi[prev]);
+                const pPrev = modeShapes[prev];
+                for (let r = 0; r < n; r++) phi[r] -= h * pPrev[r];
+            }
+        }
+
+        const mp = Mcsr.matvec(phi);
+        const mNorm = Math.sqrt(Math.max(1e-30, vecDot(phi, mp)));
+        const invN = 1.0 / mNorm;
+        for (let r = 0; r < n; r++) {
+            phi[r] *= invN;
+            mp[r] *= invN;
+        }
+
+        // Canonical sign convention (largest-magnitude entry positive)
+        let maxAbs = 0.0;
+        let maxIdx = 0;
+        for (let r = 0; r < n; r++) {
+            const a = Math.abs(phi[r]);
+            if (a > maxAbs) {
+                maxAbs = a;
+                maxIdx = r;
+            }
+        }
+        if (phi[maxIdx] < 0.0) {
+            for (let r = 0; r < n; r++) {
+                phi[r] = -phi[r];
+                mp[r] = -mp[r];
+            }
+        }
+
+        const kp = Kcsr.matvec(phi);
+        let lam = vecDot(phi, kp); // exact Rayleigh quotient (phi^T M phi === 1)
+        if (lam < 0.0 && Math.abs(lam) <= 1e-7 * maxLamEst) lam = 0.0;
+
+        modeShapes[k] = phi;
+        Mphi[k] = mp;
+        Kphi[k] = kp;
+        eigenvalues[k] = Math.max(0.0, lam);
+        const omega = Math.sqrt(eigenvalues[k]);
+        omegas[k] = omega;
+        frequenciesHz[k] = omega / TAU;
+
+        let zeta;
+        if (Array.isArray(modalDampingRatio) || ArrayBuffer.isView(modalDampingRatio)) {
+            zeta = Number(modalDampingRatio[k] ?? modalDampingRatio[modalDampingRatio.length - 1] ?? 0.0);
+        } else if (typeof modalDampingRatio === 'number' && Number.isFinite(modalDampingRatio)) {
+            zeta = modalDampingRatio;
+        } else {
+            zeta = omega > 0.0 ? 0.5 * (dampingAlpha / omega + dampingBeta * omega) : 0.0;
+        }
+        dampingRatios[k] = Math.max(0.0, zeta);
+    }
+
+    // Verify exact sparse generalized eigen-residuals and M/K orthonormality
+    const eigenResiduals = new Float64Array(m);
+    let eigenResidualMax = 0.0;
+    const maxK = Kcsr.maxAbsEntry();
+
+    for (let k = 0; k < m; k++) {
+        const lam = eigenvalues[k];
+        const kp = Kphi[k];
+        const mp = Mphi[k];
+        const phi = modeShapes[k];
+        let resSq = 0.0;
+        let mpSq = 0.0;
+        let phiSq = 0.0;
+        for (let r = 0; r < n; r++) {
+            const diff = kp[r] - lam * mp[r];
+            resSq += diff * diff;
+            mpSq += mp[r] * mp[r];
+            phiSq += phi[r] * phi[r];
+        }
+        const denom = lam > 0.0
+            ? Math.max(1e-30, lam * Math.sqrt(mpSq))
+            : Math.max(1e-30, maxK * Math.sqrt(phiSq));
+        const relRes = Math.sqrt(resSq) / denom;
+        eigenResiduals[k] = relRes;
+        if (relRes > eigenResidualMax) eigenResidualMax = relRes;
+    }
+
+    let orthogonalityErrorM = 0.0;
+    let orthogonalityErrorK = 0.0;
+    const kScale = Math.max(1.0, m > 0 ? eigenvalues[m - 1] : 1.0);
+    for (let i = 0; i < m; i++) {
+        const phiI = modeShapes[i];
+        for (let j = i; j < m; j++) {
+            const dotM = vecDot(phiI, Mphi[j]);
+            const dotK = vecDot(phiI, Kphi[j]);
+            const errM = Math.abs(dotM - (i === j ? 1.0 : 0.0));
+            const errK = Math.abs(dotK - (i === j ? eigenvalues[i] : 0.0)) / kScale;
+            if (errM > orthogonalityErrorM) orthogonalityErrorM = errM;
+            if (errK > orthogonalityErrorK) orthogonalityErrorK = errK;
+        }
+    }
+
+    const fullyConverged = converged || eigenResidualMax <= Math.max(tol * 10.0, 1e-5);
+
+    return {
+        frequenciesHz,
+        omegas,
+        eigenvalues,
+        modeShapes,
+        dampingRatios,
+        orthogonalityErrorM,
+        orthogonalityErrorK,
+        eigenResidualMax,
+        eigenResiduals,
+        krylovDim,
+        converged: fullyConverged,
+        solverUsed,
+        linearSolveStats: {
+            solves: linearSolves,
+            totalIterations: totalCgIters,
+            maxRelativeResidual: maxLinearRelRes,
+        },
+        shift,
+        nDofs: n,
+        nModes: m,
+    };
+}
+

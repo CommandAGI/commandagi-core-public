@@ -10,13 +10,19 @@ export class ContactTrace {
         this.jointAttribution = {};
         this.contactWindowS = options.contactWindowS ?? 0.04;
         this.settleWindowS = options.settleWindowS ?? 0.08;
+        this.restingMaxForceN = options.restingMaxForceN ?? 0.25;
+        this.restingMaxMassUg = options.restingMaxMassUg ?? 0.018;
         this.topJoints = options.topJoints ?? 5;
         this.minJointEffort = options.minJointEffort ?? 1e-4;
         this.startTime = null;
+        this._restingBaseline = new Map();
+        this._lastWritingSample = new Map();
     }
 
     markReset(time = 0) {
         this.startTime = Number.isFinite(time) ? time : 0;
+        this._restingBaseline.clear();
+        this._lastWritingSample.clear();
     }
 
     _normalizeJointEfforts(jointEfforts) {
@@ -66,7 +72,28 @@ export class ContactTrace {
         this.latest.set(body, { action, body, hand, effort: eff, impulse, time, jointEfforts: joints });
     }
 
-    _isPassiveEdge(record, step, time, context) {
+    _isRestingWritingContact(record, body, time, lastHit) {
+        if (record?.channel !== 'exam_writing') return false;
+        const mag = Number(record.magnitude);
+        const massUg = Number(record.detail?.depositedMassUg);
+        if (!Number.isFinite(mag) || !Number.isFinite(massUg)) return false;
+        if (!(mag > 0 && mag <= this.restingMaxForceN)) return false;
+        if (!(massUg >= 0 && massUg <= this.restingMaxMassUg)) return false;
+        const explicitSpeed = Number(record.detail?.velMps ?? record.detail?.speedMps ?? record.detail?.slip ?? 0);
+        if (Number.isFinite(explicitSpeed) && Math.abs(explicitSpeed) > 0.002) return false;
+
+        // Require physical provenance of passive resting: either the implement was already
+        // resting passively on the surface during the initial settling window (e.g., vertical
+        // drafting-guide pencil resting under dead weight) or it was previously touched and
+        // released by the robot and has returned to quasi-static dead-weight equilibrium.
+        const baseline = this._restingBaseline.get(body);
+        const prev = this._lastWritingSample.get(body);
+        const nearBaseline = baseline !== undefined && Math.abs(mag - baseline) <= 0.03;
+        const quasiStaticAfterRelease = Boolean(lastHit) && prev !== undefined && Math.abs(mag - prev.mag) <= 0.015;
+        return nearBaseline || quasiStaticAfterRelease;
+    }
+
+    _isPassiveEdge(record, step, time, context, body = null, lastHit = null) {
         if (record?.passive === true || context?.passive === true) return true;
         if (step === 0) return true;
         if (this.startTime !== null && Number.isFinite(time) && (time - this.startTime) <= this.settleWindowS) {
@@ -79,6 +106,9 @@ export class ContactTrace {
             const hasGrip = act.detail?.grip !== undefined && act.detail?.grip !== null;
             if (!(mag > 1e-9) && !hasGrip) return true;
         }
+        if (body && this._isRestingWritingContact(record, body, time, lastHit)) {
+            return true;
+        }
         return false;
     }
 
@@ -89,13 +119,31 @@ export class ContactTrace {
         const sources = body === 'hex-pencil' ? [body, 'pencil-chuck', 'guide-carriage']
             : body === 'rubber-eraser' ? [body, 'eraser-grip'] : [body];
         const hit = sources.map(id => this.latest.get(id)).filter(Boolean).sort((a, b) => b.time - a.time)[0];
+        const mag = Number(record.magnitude);
+        const massUg = Number(record.detail?.depositedMassUg);
+        if (
+            channel === 'exam_writing' &&
+            Number.isFinite(mag) && mag > 0 && mag <= this.restingMaxForceN &&
+            Number.isFinite(massUg) && massUg >= 0 && massUg <= this.restingMaxMassUg &&
+            !hit &&
+            (step === 0 || (this.startTime !== null && Number.isFinite(time) && (time - this.startTime) <= this.settleWindowS))
+        ) {
+            this._restingBaseline.set(body, mag);
+        }
         if (!hit || time - hit.time > this.contactWindowS) {
-            if (this._isPassiveEdge(record, step, time, context)) {
+            const isPassive = this._isPassiveEdge(record, step, time, context, body, hit);
+            if (channel === 'exam_writing' && Number.isFinite(mag)) {
+                this._lastWritingSample.set(body, { mag, massUg, time });
+            }
+            if (isPassive) {
                 this.passive[channel] = (this.passive[channel] ?? 0) + 1;
                 return 'passive';
             }
             this.unattributed[channel] = (this.unattributed[channel] ?? 0) + 1;
             return 'unattributed';
+        }
+        if (channel === 'exam_writing' && Number.isFinite(mag)) {
+            this._lastWritingSample.set(body, { mag, massUg, time });
         }
         const cause = { sourceId: hit.hand, targetId: hit.body, channel, time: hit.time, step: hit.action.step };
         const log = event => this.auditor.recordEvent(event).id;
