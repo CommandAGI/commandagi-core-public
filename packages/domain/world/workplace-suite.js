@@ -919,7 +919,7 @@ function buildMidiControllerCad() {
 }
 
 /** Sleek CNC unibody silver aluminum laptop display lid (centered at origin). */
-function buildLaptopDisplayLidCad({ width = 0.34, height = 0.22, depth = 0.007 } = {}) {
+export function buildLaptopDisplayLidCad({ width = 0.34, height = 0.22, depth = 0.007 } = {}) {
     const parts = [];
     parts.push(P(
         extrudeSketch({
@@ -947,7 +947,7 @@ function buildLaptopDisplayLidCad({ width = 0.34, height = 0.22, depth = 0.007 }
 }
 
 /** Sleek laptop aluminum base chassis + recessed glass trackpad + clutch hinge (centered at z = 0). */
-function buildLaptopBaseChassisCad({ width = 0.34, depth = 0.225, thickness = 0.012 } = {}) {
+export function buildLaptopBaseChassisCad({ width = 0.34, depth = 0.225, thickness = 0.012 } = {}) {
     const ht = thickness * 0.5;
     return [
         P(
@@ -2767,8 +2767,8 @@ export function buildWorkplaceEnvironment({
         if (includeHumans) {
             humans = [
                 { id: 'maya', at: [0.64, 1.38, 0.0], yaw: -Math.PI / 2, look: HUMAN_LOOKS.maya },
-                { id: 'leo', at: [-1.08, 1.24, 0.0], yaw: -0.25, look: HUMAN_LOOKS.leo_creative },
-                { id: 'aisha', at: [-0.34, 1.38, 0.0], yaw: -2.40, look: HUMAN_LOOKS.aisha_sre },
+                { id: 'leo', at: [-1.19, 1.12, 0.0], yaw: -0.25, look: HUMAN_LOOKS.leo_creative },
+                { id: 'aisha', at: [-0.31, 1.49, 0.0], yaw: -2.40, look: HUMAN_LOOKS.aisha_sre },
             ];
             humanPolicies = [];
             humanAgents = [
@@ -2794,7 +2794,7 @@ export function buildWorkplaceEnvironment({
                     id: 'leo',
                     name: 'Leo',
                     role: 'interaction_designer',
-                    at: [-1.08, 1.24, 0.0],
+                    at: [-1.19, 1.12, 0.0],
                     yaw: -0.25,
                     look: HUMAN_LOOKS.leo_creative,
                     garmentType: 'shirt',
@@ -2812,7 +2812,7 @@ export function buildWorkplaceEnvironment({
                     id: 'aisha',
                     name: 'Aisha',
                     role: 'platform_engineer',
-                    at: [-0.34, 1.38, 0.0],
+                    at: [-0.31, 1.49, 0.0],
                     yaw: -2.40,
                     look: HUMAN_LOOKS.aisha_sre,
                     garmentType: 'shirt',
@@ -3375,7 +3375,19 @@ export function buildWorkplaceEnvironment({
     };
 
     // Room architectural shell (windows, baseboards, luminaires, datacenter fiber runner)
-    placeBase('arch-room', buildArchitecturalRoomCad({ preset: key }));
+    // Close the visual cutaway at the floor perimeter. Keep the two distant
+    // panels on the architecture mesh, outside the interactive work envelope.
+    // Adding rigid bodies here changes solver ordering for every robot contact.
+    const half=byId.get('floor').shape.hx;
+    const perimeter=(x,y,w,d,wall)=>P(extrudeSketch({
+        outer:sketchRect(x,y,w,d,0,1),depth:3.40,z0:0,
+    }),byId.get(wall).color,{roughness:.90,perimeter:true});
+    placeBase('arch-room', [...buildArchitecturalRoomCad({
+        preset: key,
+        backY: byId.get('back-wall').at[1] - 0.05,
+        rightX: byId.get('side-wall-r').at[0] - 0.05,
+    }),perimeter(-half,.5,.10,2*half,'side-wall-r'),
+       perimeter(0,.5-half,2*half,.10,'back-wall')]);
 
     // Common grounded props across presets
     if (byId.has('lamp-base')) placeBase('lamp-base', buildArticulatedDeskLampCad());
@@ -3441,6 +3453,10 @@ export function buildWorkplaceEnvironment({
     } else if (key === 'social_coworking') {
         placeBase('cw-trestle', buildCafeTrestleLegsCad({ width: 2.10, depth: 0.94, topZ }));
         placeBase('cw-notebook', buildExamNotebookCad());
+        // The second laptop faces the opposite side of the table.
+        cadBodyLooks.set('cw-laptop-2b', buildNotebookKeyboard());
+        cadBodyLooks.set('cw-laptop-2s', buildLaptopDisplayLidCad({width:0.32, height:0.21, depth:0.010})
+            .map(p=>({...p, local:transformMesh(p.local,{rot:rotZ(180)})})));
     } else if (key === 'piano_conservatory') {
         // Strip baked static white/black key meshes (indices 1 & 2) so our 22 live articulated keys move cleanly!
         const fullPianoParts = buildAcousticPianoCad({ nWhiteKeys: 13, liveSustain: true });
@@ -3498,4 +3514,21 @@ export function buildWorkplaceEnvironment({
         cameraPresets,
         grounding,
     };
+}
+
+export function buildNotebookKeyboard(){
+        const base = buildLaptopBaseChassisCad({ width: 0.32, depth: 0.22, thickness: 0.012 });
+        const caps=[];
+        for(let row=0;row<5;row++) for(let col=0;col<14;col++) {
+            if(row===0 && col>3 && col<10) continue;
+            const space=row===0 && col===3;
+            caps.push(extrudeSketch({
+                outer:sketchRect(((space?6:col)-6.5)*.020,.014+(row-2)*.020,space ? .136 : .018,.017,.002,3),
+                depth:.0025,z0:.0058,bevel:.00045}));
+        }
+        base.push(P(mergeMeshes(caps),[.13,.14,.15],{metalness:.03,roughness:.52}));
+        // The hinge is recessed into the rear edge. Center the chassis on
+        // the existing collider and keep the key travel above the deck.
+        return base.map((part,i)=>({...part,
+            local:transformMesh(part.local,{at:[0,.020,i===2?-.004:0]})}));
 }

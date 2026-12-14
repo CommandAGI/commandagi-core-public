@@ -946,14 +946,20 @@ export function stepActivationDynamics(activations, excitations, dt, options = {
  * @param {object} [options] `{ lambda?, iterations?, warmStart?, weights?, coContraction? }`
  */
 export function solveMuscleActivationsQP(muscleState, targetTorques, options = {}) {
+    return refineActivations(muscleState,targetTorques,options,null);
+}
+
+// Public QP results own their arrays. Inference only needs activations and
+// can reuse private model scratch space across successive synchronous calls.
+function refineActivations(muscleState,targetTorques,options,scratch) {
     const D = muscleState.D;
     const M = muscleState.M;
-    const tauStar = toDofVector(targetTorques, 0);
+    const tauStar = scratch?.tau ?? toDofVector(targetTorques, 0);
     const lambda = finite(options.lambda) && options.lambda >= 0 ? options.lambda : 3.0e-4;
     const iterations = Math.max(1, Math.round(options.iterations ?? 60));
     const coContraction = clamp(options.coContraction ?? 0.0, 0.0, 0.35);
 
-    const w = new Float64Array(D);
+    const w = scratch?.w ?? new Float64Array(D);
     if (options.weights) {
         const wIn = toDofVector(options.weights, 1);
         for (let j = 0; j < D; j++) w[j] = Math.max(1e-12, wIn[j]);
@@ -964,7 +970,7 @@ export function solveMuscleActivationsQP(muscleState, targetTorques, options = {
         }
     }
 
-    const a = new Float64Array(M);
+    const a = scratch?.a ?? new Float64Array(M);
     if (options.warmStart && options.warmStart.length === M) {
         for (let i = 0; i < M; i++) a[i] = clamp(options.warmStart[i], coContraction, 1.0);
     } else if (coContraction > 0) {
@@ -976,7 +982,7 @@ export function solveMuscleActivationsQP(muscleState, targetTorques, options = {
     const spA = muscleState.sparseA;
 
     // Precompute diagonal Hessian h_i = sum_j w_j A_{j,i}^2 + lambda
-    const diagH = new Float64Array(M);
+    const diagH = scratch?.diagH ?? new Float64Array(M);
     for (let i = 0; i < M; i++) {
         const nC = spCount[i];
         const spOff = i * 6;
@@ -990,7 +996,7 @@ export function solveMuscleActivationsQP(muscleState, targetTorques, options = {
     }
 
     // Residual r = tau_p + A * a - tau*
-    const r = new Float64Array(D);
+    const r = scratch?.r ?? new Float64Array(D);
     for (let j = 0; j < D; j++) r[j] = muscleState.passiveTorque[j] - tauStar[j];
     for (let i = 0; i < M; i++) {
         const ai = a[i];
@@ -1034,6 +1040,7 @@ export function solveMuscleActivationsQP(muscleState, targetTorques, options = {
         if (maxStep < 1e-6) break;
     }
 
+    if (scratch) return a;
     const realizedTorque = new Float64Array(D);
     let weightedSqErr = 0.0;
     let rawSqErr = 0.0;
@@ -1067,14 +1074,14 @@ export function solveMuscleActivationsQP(muscleState, targetTorques, options = {
  * Build the exact 145-D normalized feature vector consumed by `MassMuscleCoordinatorMLP`:
  *   x = [ tau_star_norm (25), q_norm (25), qd_norm (25), fatigue (70) ]
  */
-export function buildCoordinatorFeatures(tauStar, q, qd, fatigue, out = null) {
+export function buildCoordinatorFeatures(tauStar, q, qd, fatigue, out = null, scratch = null) {
     const D = MASS_DOF_COUNT;
     const M = MASS_MUSCLE_COUNT;
     const x = out ?? new Float64Array(3 * D + M);
-    const tauVec = toDofVector(tauStar, 0);
-    const qVec = toDofVector(q, 0);
-    const qdVec = toDofVector(qd, 0);
-    const fatVec = toMuscleVector(fatigue, 0);
+    const tauVec = toDofVector(tauStar, 0, scratch?.tau);
+    const qVec = toDofVector(q, 0, scratch?.q);
+    const qdVec = toDofVector(qd, 0, scratch?.qd);
+    const fatVec = toMuscleVector(fatigue, 0, scratch?.fatigue);
 
     for (let j = 0; j < D; j++) {
         x[j] = clamp(tauVec[j] / DOF_TORQUE_SCALE[j], -2.5, 2.5);
@@ -1223,7 +1230,13 @@ export function predictActivations(compiledModel, tauStar, q, qd = null, fatigue
         throw new Error('predictActivations requires a model loaded via loadCoordinatorWeights(...)');
     }
 
-    const feat = buildCoordinatorFeatures(tauStar, q, qd, fatigue, compiledModel._feat);
+    const scratch = compiledModel._scratch ??= {
+        tau:new Float64Array(MASS_DOF_COUNT), q:new Float64Array(MASS_DOF_COUNT),
+        qd:new Float64Array(MASS_DOF_COUNT), fatigue:new Float64Array(MASS_MUSCLE_COUNT),
+        w:new Float64Array(MASS_DOF_COUNT), r:new Float64Array(MASS_DOF_COUNT),
+        a:new Float64Array(MASS_MUSCLE_COUNT), diagH:new Float64Array(MASS_MUSCLE_COUNT),
+    };
+    const feat = buildCoordinatorFeatures(tauStar, q, qd, fatigue, compiledModel._feat, scratch);
     const out = options.out ?? new Float64Array(MASS_MUSCLE_COUNT);
     const D = MASS_DOF_COUNT;
 
@@ -1259,13 +1272,13 @@ export function predictActivations(compiledModel, tauStar, q, qd = null, fatigue
     const refineSteps = Math.max(0, Math.round(options.refineSteps ?? 0));
     if (refineSteps > 0) {
         const ms = options.muscleState ?? computeMuscleJacobianAndForces(q, qd, fatigue, options);
-        const qpRes = solveMuscleActivationsQP(ms, tauStar, {
+        const refined = refineActivations(ms, tauStar, {
             warmStart: out,
             iterations: refineSteps,
             lambda: options.lambda ?? 3.0e-4,
             coContraction: options.coContraction ?? 0.0,
-        });
-        out.set(qpRes.activations);
+        },scratch);
+        out.set(refined);
     }
 
     return out;

@@ -3,6 +3,7 @@
  * and that shape placed at a pose in millimetres (the scene renderer's unit, Z up). Pure. Flat triangles, three vertices
  * of three numbers each, with per-vertex normals: the shape the SceneView draws and force dragging picks.
  */
+import { drapeGarments } from './garment-drape.js';
 import { convexHull } from './convex.js';
 import { heatColor, heatScale } from './tactile.js';
 import { rodLawOfSpec } from './sim-rod.js';
@@ -853,6 +854,9 @@ export function skinnedLook(person, meshes, bodies) {
     const cs = Math.cos(person.yaw), sn = Math.sin(person.yaw), at = person.at;
     // A worn item hides the skin under it (its `hides`: ranges of base vertices).
     const items = wornItems(P, look), hidden = new Set();
+    // Clothing can hide virtually the entire torso. Keep its simulation surface
+    // intact, then submit only exposed triangles to either renderer.
+    const binding = look.liveSoftTissue ? new Int32Array(U).fill(-1) : null;
     for (const it of items)
         for (const [a, b] of it.hides ?? [])
             for (let v = a; v <= b; v++)
@@ -892,13 +896,17 @@ export function skinnedLook(person, meshes, bodies) {
             kept.forEach(([s, w], q) => { segs[8 * v + q] = segSlot[s]; segs[8 * v + 4 + q] = w / total; });
         }
         // Its triangles, but the skin's that a worn item hides; its normals from them.
-        const tris = [];
+        const tris = [], covered = [];
         for (let t = 0; t < it.indices.length; t += 3) {
             const a = it.indices[t], b = it.indices[t + 1], d = it.indices[t + 2];
-            if (it.name === 'skin' && (hidden.has(P.used[it.refs[3 * a]]) || hidden.has(P.used[it.refs[3 * b]]) || hidden.has(P.used[it.refs[3 * d]])))
+            if (it.name === 'skin' && (hidden.has(P.used[it.refs[3 * a]]) || hidden.has(P.used[it.refs[3 * b]]) || hidden.has(P.used[it.refs[3 * d]]))) {
+                if (binding) covered.push(a, b, d);
                 continue;
+            }
             tris.push(a, b, d);
         }
+        const visible = tris.length;
+        for (const v of covered) tris.push(v);
         const N = new Float32Array(n * 3);
         for (let t = 0; t < tris.length; t += 3) {
             const [a, b, d] = [tris[t], tris[t + 1], tris[t + 2]];
@@ -953,6 +961,20 @@ export function skinnedLook(person, meshes, bodies) {
                 uvs[2 * kk + 1] = it.uvs[2 * v + 1];
             }
         });
+        // Shade the scalp beneath separated hair ribbons. Fade out across
+        // the temples and forehead so the hairline follows the head at any yaw.
+        if (it.name === 'skin' && look.hair_style && look.hair_style !== 'none') {
+            let crown=-Infinity;
+            for(let v=2;v<rest.length;v+=3) crown=Math.max(crown,rest[v]);
+            const height=shapeLook.height_m ?? 1.74;
+            for(let v=0;v<rest.length;v+=3) {
+                const dx=rest[v]-1000*at[0], dy=rest[v+1]-1000*at[1];
+                const x=(dx*cs+dy*sn)/height, y=Math.abs(dy*cs-dx*sn)/height;
+                const line=27-0.35*x+0.14*y;
+                const f=Math.max(0,Math.min(1,(line-(crown-rest[v+2])/height)/5));
+                if(f>0)for(let k=0;k<3;k++)colors[v+k]+=(.86*(look.hair?.[k]??.15)-colors[v+k])*f;
+            }
+        }
         // Clean arch-aligned UVs [0..1, 0..1] for MakeHuman eyebrows & drop buried internal backing triangles
         // so feathered eyebrow hair-stroke alpha maps render with soft natural hairs and zero rectangular edges.
         if (it.name === 'brows' && uvs) {
@@ -1076,6 +1098,32 @@ export function skinnedLook(person, meshes, bodies) {
             positions: new Float32Array(m * 3),
             normals: new Float32Array(m * 3),
         };
+        if (binding && it.name === 'skin' && part.weld) {
+            tris.forEach((v, i) => { binding[it.refs[3 * v]] = part.weld.v2w[i]; });
+            if (covered.length) {
+                tris.length = visible;
+                for (const [key, width] of Object.entries({
+                    rest: 3, restNormals: 3, positions: 3, normals: 3, index: 4, weight: 4,
+                    colors: 3, uvs: 2, opticalChannels: 4, tissueState: 4,
+                })) if (part[key]) part[key] = part[key].subarray(0, visible * width);
+                part.weld = { nVerts: visible, weldedCount: part.weld.weldedCount, v2w: part.weld.v2w.subarray(0, visible) };
+            }
+        }
+        if (binding && it.name.startsWith('outfit:')) {
+            // MakeHuman garments already have barycentric attachments. Transfer
+            // displacements through those same weights, attenuated by fit.
+            const ids = new Int32Array(m * 3), weights = new Float32Array(m * 3);
+            tris.forEach((v, i) => {
+                const fit = 0.92 * Math.exp(-Math.hypot(...it.offsets.subarray(3*v, 3*v+3)) / 55);
+                for (let j = 0; j < 3; j++) {
+                    const src = 3*v+j, wi = binding[it.refs[src]];
+                    if (!(wi >= 0)) continue;
+                    ids[3*i+j] = wi;
+                    weights[3*i+j] = fit * it.refWeights[src];
+                }
+            });
+            part.tissueBinding = { ids, weights };
+        }
         // Its face's moves (the skin, the brows, the eyes): each unit's move of each corner it moves, as its refs' blend,
         // scaled to the body and turned by the yaw (mm).
         if (faceMoves && ['skin', 'brows', 'eyes'].includes(it.name)) {
@@ -1123,6 +1171,7 @@ export function skinnedLook(person, meshes, bodies) {
         slots,
         start,
         unit: person.id,
+        at: [...at],
         yaw: person.yaw ?? 0,
         anatomy: { muscle: look.muscle ?? 0.55, weight: look.weight ?? 0.45, body: look.body ?? 'masculine', pediatric: shape.pediatric ?? 0, preset: anatomySpec.preset },
         anatomySpec,
@@ -1148,6 +1197,7 @@ function clothFollow(cl, rest, index = null, skip = null) {
     const cx = V.slice(0, 3 * n).reduce((a, x, i) => (a[i % 3] += x / n, a), [0, 0, 0]);
     const corners = new Int32Array(m * 4).fill(-1), weights = new Float32Array(m * 4), offsets = new Float32Array(m * 3);
     const ringZ = r => V[3 * r * n + 2];
+    const freedom = new Float32Array(m);
     for (let v = 0; v < m; v++) {
         const x = rest[3 * v] / 1000, y = rest[3 * v + 1] / 1000, z = rest[3 * v + 2] / 1000;
         if (z >= ringZ(0) || (skip && index && skip.has(index[4 * v])))
@@ -1162,11 +1212,16 @@ function clothFollow(cl, rest, index = null, skip = null) {
         let b = [0, 0, 0];
         ids.forEach((i, q) => { for (let d = 0; d < 3; d++)
             b[d] += ws[q] * V[3 * i + d]; });
+        // Blend from the skinned yoke into the simulated fabric below its
+        // waist seam. Hard attachment at the first free vertex tears the hem
+        // from the rest of the coat as the trunk folds over the pelvis.
+        const u = Math.min(1, Math.max(0, (ringZ(0)-z)/.085));
+        freedom[v] = u*u*(3-2*u);
         corners.set(ids, 4 * v);
         weights.set(ws, 4 * v);
         offsets.set([rest[3 * v] - b[0] * 1000, rest[3 * v + 1] - b[1] * 1000, rest[3 * v + 2] - b[2] * 1000], 3 * v);
     }
-    return { id: cl.id, corners, weights, offsets, around: n, count: V.length / 3, slot: 0 };
+    return { id: cl.id, corners, weights, offsets, freedom, around: n, count: V.length / 3, slot: 0 };
 }
 /**
  * How long hair follows its strands (sim-bodies.js hairStrands: rods from the nape down, their first nodes pinned to
@@ -1202,7 +1257,7 @@ function strandFollow(st, rest) {
         w[v] = Math.min(1, (nape - p[2]) / 0.04);
         offsets.set([(p[0] - best.c[0]) * 1000, (p[1] - best.c[1]) * 1000, (p[2] - best.c[2]) * 1000], 3 * v);
     }
-    return { id: st.id, nodes, t, w, offsets };
+    return { id: st.id, count: n, nodes, t, w, offsets };
 }
 /** What poses a person from a frame (world/sim.js simLayout): each body's pose, each particle of a set, each person's face. */
 export function framePoser(layout, frame) {
@@ -1243,6 +1298,21 @@ export function poseSkinned(look, poseOf, clothAt = null, faceOf = null) {
         const { restNormals, index, weight, positions, normals } = m;
         // Its expression now: the rest moved by each face unit's weight, before the bodies carry it.
         let rest = m.rest;
+        if (m.tissueBinding && look.softTissueSolver) {
+            rest = m.fitRest ??= new Float32Array(m.rest.length);
+            const { ids, weights } = m.tissueBinding, disp = look.softTissueSolver.dispLocalMm;
+            const cs = Math.cos(look.yaw), sn = Math.sin(look.yaw);
+            for (let i = 0; i < rest.length; i += 3) {
+                let dx=0, dy=0, dz=0;
+                for (let j=i; j<i+3; j++) {
+                    const k=3*ids[j], w=weights[j];
+                    dx+=w*disp[k]; dy+=w*disp[k+1]; dz+=w*disp[k+2];
+                }
+                rest[i] = m.rest[i]+cs*dx-sn*dy;
+                rest[i+1] = m.rest[i+1]+sn*dx+cs*dy;
+                rest[i+2] = m.rest[i+2]+dz;
+            }
+        }
         if (m.face && face) {
             rest = m.faced ??= new Float32Array(m.rest.length);
             rest.set(m.rest);
@@ -1283,155 +1353,7 @@ export function poseSkinned(look, poseOf, clothAt = null, faceOf = null) {
                 } : {}),
             }
         );
-        // A loose garment hangs where its cloth is: each vertex its four particles' blend and its offset at rest, the
-        // offset turned as the body that holds the cloth has turned. The cloth's rings are smoothed round with
-        // radius preservation so smoothing removes saw-tooth hems without shrinking the garment inward into the legs.
-        const f = m.follow, got = f && clothAt ? clothAt(f.id, 0) : null;
-        if (got) {
-            const P = new Float64Array(3 * f.count), Q = new Float64Array(3 * f.count), n = f.around, rows = Math.floor(f.count / n);
-            for (let i = 0; i < f.count; i++)
-                P.set(clothAt(f.id, i), 3 * i);
-            for (let r = 0; r < rows; r++) {
-                let cx = 0, cy = 0;
-                for (let a = 0; a < n; a++) {
-                    const idx = 3 * (r * n + a);
-                    cx += P[idx];
-                    cy += P[idx + 1];
-                }
-                cx /= n;
-                cy /= n;
-                for (let a = 0; a < n; a++) {
-                    const i = r * n + a, l = r * n + (a + n - 1) % n, rr = r * n + (a + 1) % n;
-                    if (r === 0) {
-                        Q[3 * i] = P[3 * i];
-                        Q[3 * i + 1] = P[3 * i + 1];
-                        Q[3 * i + 2] = P[3 * i + 2];
-                        continue;
-                    }
-                    const sx = 0.5 * P[3 * i] + 0.25 * (P[3 * l] + P[3 * rr]);
-                    const sy = 0.5 * P[3 * i + 1] + 0.25 * (P[3 * l + 1] + P[3 * rr + 1]);
-                    const sz = 0.5 * P[3 * i + 2] + 0.25 * (P[3 * l + 2] + P[3 * rr + 2]);
-                    const rRaw = Math.hypot(P[3 * i] - cx, P[3 * i + 1] - cy);
-                    const rSm = Math.hypot(sx - cx, sy - cy);
-                    const k = rSm > 1e-6 && rRaw > rSm ? rRaw / rSm : 1;
-                    Q[3 * i] = cx + (sx - cx) * k;
-                    Q[3 * i + 1] = cy + (sy - cy) * k;
-                    Q[3 * i + 2] = sz;
-                }
-            }
-            const o = f.slot * 12, R = M.subarray(o, o + 9);
-            for (let v = 0, i = 0; v < rest.length; v += 3, i++) {
-                if (f.corners[4 * i] < 0)
-                    continue;
-                let x = 0, y = 0, z = 0;
-                for (let q = 0; q < 4; q++) {
-                    const c = 3 * f.corners[4 * i + q], w = f.weights[4 * i + q];
-                    x += w * Q[c];
-                    y += w * Q[c + 1];
-                    z += w * Q[c + 2];
-                }
-                const a = f.offsets[v], b = f.offsets[v + 1], c = f.offsets[v + 2];
-                positions[v] = x * 1000 + R[0] * a + R[1] * b + R[2] * c;
-                positions[v + 1] = y * 1000 + R[3] * a + R[4] * b + R[5] * c;
-                positions[v + 2] = z * 1000 + R[6] * a + R[7] * b + R[8] * c;
-            }
-        }
-        // Long hair hangs where its strands are: each vertex under the nape at its strand's point and its offset at rest
-        // (turned as the head has turned), blended with where the head carries it just under the nape.
-        const h = m.strands, gotS = h && clothAt ? clothAt(h.id, 0) : null;
-        if (gotS) {
-            const o = h.slot * 12, R = M.subarray(o, o + 9);
-            for (let v = 0, i = 0; v < rest.length; v += 3, i++) {
-                if (h.nodes[2 * i] < 0)
-                    continue;
-                const a = clothAt(h.id, h.nodes[2 * i]), b = clothAt(h.id, h.nodes[2 * i + 1]), u = h.t[i], w = h.w[i];
-                const ox = h.offsets[v], oy = h.offsets[v + 1], oz = h.offsets[v + 2];
-                for (let d = 0; d < 3; d++) {
-                    const at = (a[d] + u * (b[d] - a[d])) * 1000 + R[3 * d] * ox + R[3 * d + 1] * oy + R[3 * d + 2] * oz;
-                    positions[v + d] += w * (at - positions[v + d]);
-                }
-            }
-        }
     }
-    // Zero-poke garment-over-skin clearance: ensure no posed torso/pelvis/leg skin vertex (e.g. thigh or knee) pokes
-    // outside a loose garment's rendered surface due to chord sag between coarse cloth rings. Arm/hand skin vertices
-    // are excluded so hanging arms next to the hips never tent a skirt or jacket hem outward.
-    const skinMesh = look.meshes.find(m => m.name === 'skin');
-    if (skinMesh) {
-        const sp = skinMesh.positions;
-        const sIdx = skinMesh.index;
-        const armSlots = new Set(look.slots.flatMap((id, si) => (/-(?:upper-arm|forearm|hand)-[lr]$/.test(id) ? [si] : [])));
-        for (const m of look.meshes) {
-            if (!m.follow || !(clothAt && clothAt(m.follow.id, 0)))
-                continue;
-            const gp = m.positions;
-            let zMin = Infinity, zMax = -Infinity, cx = 0, cy = 0, gn = 0;
-            for (let i = 0; i < gp.length; i += 3) {
-                const z = gp[i + 2];
-                if (z < zMin) zMin = z;
-                if (z > zMax) zMax = z;
-                cx += gp[i];
-                cy += gp[i + 1];
-                gn++;
-            }
-            if (!gn || zMax - zMin < 20)
-                continue;
-            cx /= gn;
-            cy /= gn;
-            // Bin max torso/leg skin radius over (zBin, angleBin) in mm
-            const NZ = 20, NA = 36;
-            const skinR = new Float32Array(NZ * NA);
-            const zSpan = zMax - zMin + 1e-6;
-            for (let i = 0, vi = 0; i < sp.length; i += 3, vi++) {
-                if (armSlots.has(sIdx[4 * vi]))
-                    continue;
-                const z = sp[i + 2];
-                if (z < zMin - 20 || z > zMax + 20)
-                    continue;
-                const dx = sp[i] - cx, dy = sp[i + 1] - cy;
-                const r = Math.hypot(dx, dy);
-                if (r > 280)
-                    continue;
-                const zb = Math.max(0, Math.min(NZ - 1, Math.floor(((z - zMin) / zSpan) * NZ)));
-                const ang = ((Math.atan2(dy, dx) / (2 * Math.PI)) % 1 + 1) % 1;
-                const ab = Math.floor(ang * NA) % NA;
-                const idx = zb * NA + ab;
-                if (r > skinR[idx])
-                    skinR[idx] = r;
-            }
-            // Dilate 1 bin in z and angle so neighboring garment triangles clear curved thighs smoothly
-            const padR = new Float32Array(NZ * NA);
-            for (let zb = 0; zb < NZ; zb++)
-                for (let ab = 0; ab < NA; ab++) {
-                    let mr = 0;
-                    for (let dz = -1; dz <= 1; dz++) {
-                        const z2 = Math.max(0, Math.min(NZ - 1, zb + dz));
-                        for (let da = -1; da <= 1; da++) {
-                            const a2 = (ab + da + NA) % NA;
-                            const v = skinR[z2 * NA + a2];
-                            if (v > mr) mr = v;
-                        }
-                    }
-                    padR[zb * NA + ab] = mr;
-                }
-            const CLEAR_MM = 8.0;
-            for (let i = 0; i < gp.length; i += 3) {
-                const z = gp[i + 2];
-                const dx = gp[i] - cx, dy = gp[i + 1] - cy;
-                const r = Math.hypot(dx, dy);
-                if (r < 1e-3)
-                    continue;
-                const zb = Math.max(0, Math.min(NZ - 1, Math.floor(((z - zMin) / zSpan) * NZ)));
-                const ang = ((Math.atan2(dy, dx) / (2 * Math.PI)) % 1 + 1) % 1;
-                const ab = Math.floor(ang * NA) % NA;
-                const minR = padR[zb * NA + ab];
-                if (minR > 0 && r < minR + CLEAR_MM) {
-                    const s = (minR + CLEAR_MM) / r;
-                    gp[i] = cx + dx * s;
-                    gp[i + 1] = cy + dy * s;
-                }
-            }
-        }
-    }
+    if (clothAt) drapeGarments(look, M, clothAt);
     return look.meshes;
 }

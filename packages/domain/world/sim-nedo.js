@@ -220,8 +220,7 @@ function getOptimizerScratch(key, n, width) {
             hA: new Float32Array(n * width),
             hB: new Float32Array(n * width),
             hC: new Float32Array(n * width),
-            mlp: new Float32Array(4 * width),
-            dirHid: new Float32Array(width),
+            mlp: new Float32Array(16 * width),
             hMean: new Float32Array(width),
             scaleHid: new Float32Array(width),
             update: new Float32Array(3 * n),
@@ -249,6 +248,53 @@ function getOptimizerScratch(key, n, width) {
     return s;
 }
 
+// Reuse four rows of each weight matrix across four cloth vertices.
+// Dot products keep their original summation order and double precision
+// until the original float32 store, including the unrounded GELU input.
+function denseTile(x, xBase, inputs, weights, bias, y, yBase, rows, count, operation) {
+    const put = (i, z) => {
+        if (operation === 'add') y[i] += z;
+        else if (operation === 'gelu') y[i] = gelu(z);
+        else if (operation === 'silu') y[i] = silu(z);
+        else y[i] = z;
+    };
+    const x1 = xBase + inputs, x2 = x1 + inputs, x3 = x2 + inputs;
+    let r = 0;
+    if (count === 4) {
+        for (; r + 3 < rows; r += 4) {
+            const w0 = r * inputs, w1 = w0 + inputs, w2 = w1 + inputs, w3 = w2 + inputs;
+            let a0 = bias[r], a1 = bias[r+1], a2 = bias[r+2], a3 = bias[r+3];
+            let b0 = a0, b1 = a1, b2 = a2, b3 = a3;
+            let c0 = a0, c1 = a1, c2 = a2, c3 = a3;
+            let d0 = a0, d1 = a1, d2 = a2, d3 = a3;
+            for (let k = 0; k < inputs; k++) {
+                const u = weights[w0+k], v = weights[w1+k], w = weights[w2+k], t = weights[w3+k];
+                const a = x[xBase+k], b = x[x1+k], c = x[x2+k], d = x[x3+k];
+                a0 += u*a; a1 += v*a; a2 += w*a; a3 += t*a;
+                b0 += u*b; b1 += v*b; b2 += w*b; b3 += t*b;
+                c0 += u*c; c1 += v*c; c2 += w*c; c3 += t*c;
+                d0 += u*d; d1 += v*d; d2 += w*d; d3 += t*d;
+            }
+            const i = yBase+r, j = i+rows, k = j+rows, l = k+rows;
+            put(i,a0); put(i+1,a1); put(i+2,a2); put(i+3,a3);
+            put(j,b0); put(j+1,b1); put(j+2,b2); put(j+3,b3);
+            put(k,c0); put(k+1,c1); put(k+2,c2); put(k+3,c3);
+            put(l,d0); put(l+1,d1); put(l+2,d2); put(l+3,d3);
+        }
+    }
+    const start = r;
+    for (let i = 0; i < count; i++) {
+        const input = xBase+i*inputs;
+        for (let r = start; r < rows; r++) {
+            const off = r*inputs;
+            let z = bias[r];
+            for (let c = 0; c < inputs; c++)
+                z += weights[off+c] * x[input+c];
+            put(yBase+i*rows+r, z);
+        }
+    }
+}
+
 /**
  * Exact 1:1 CPU forward pass of NeDO's `LearnedOptimizer` (`nedo/nn/network.py`).
  *
@@ -265,7 +311,9 @@ export function forwardNedoOptimizer(weights, gradient, pinned, graph, history, 
     const W = weights.width;
     const W4 = 4 * W;
     const sc = scratch ?? getOptimizerScratch(null, n, W);
-    const { rawGrad, feat, hA, hB, hC, mlp, dirHid, hMean, scaleHid, update } = sc;
+    // Accommodate callers reusing a pre-tiling scratch object.
+    if (sc.mlp.length < W4 * 4) sc.mlp = new Float32Array(W4 * 4);
+    const { rawGrad, feat, hA, hB, hC, mlp, hMean, scaleHid, update } = sc;
 
     // 1. Mask pinned gradient & compute peak-scaled free RMS (exact `free_rms` in network.py)
     let peak = 0;
@@ -320,7 +368,8 @@ export function forwardNedoOptimizer(weights, gradient, pinned, graph, history, 
         feat[f + 7] = isPin ? 0 : softClip(lastUpdate[o + 1] * us1);
         feat[f + 8] = isPin ? 0 : softClip(lastUpdate[o + 2] * us2);
 
-        // Layer 0: 9 -> W + SiLU (stored in dirHid as temp)
+        // Layer 0: 9 -> W + SiLU
+        const base = i * W;
         const f0 = feat[f], f1 = feat[f + 1], f2 = feat[f + 2],
               f3 = feat[f + 3], f4 = feat[f + 4], f5 = feat[f + 5],
               f6 = feat[f + 6], f7 = feat[f + 7], f8 = feat[f + 8];
@@ -330,18 +379,11 @@ export function forwardNedoOptimizer(weights, gradient, pinned, graph, history, 
                 + enc0W[wOff] * f0 + enc0W[wOff + 1] * f1 + enc0W[wOff + 2] * f2
                 + enc0W[wOff + 3] * f3 + enc0W[wOff + 4] * f4 + enc0W[wOff + 5] * f5
                 + enc0W[wOff + 6] * f6 + enc0W[wOff + 7] * f7 + enc0W[wOff + 8] * f8;
-            dirHid[r] = silu(z);
-        }
-        // Layer 2: W -> W into hA[i]
-        const base = i * W;
-        for (let r = 0; r < W; r++) {
-            const wOff = r * W;
-            let acc = enc2B[r];
-            for (let c = 0; c < W; c++)
-                acc += enc2W[wOff + c] * dirHid[c];
-            hA[base + r] = acc;
+            hB[base+r] = silu(z);
         }
     }
+    for (let i = 0; i < n; i += 4)
+        denseTile(hB, i*W, W, enc2W, enc2B, hA, i*W, W, Math.min(4,n-i), 'linear');
 
     // 3. MeanGraphBlock(s)
     const { rowPtr, neighbors } = graph;
@@ -379,45 +421,27 @@ export function forwardNedoOptimizer(weights, gradient, pinned, graph, history, 
             }
             for (let c = 0; c < W; c++) hC[base + c] *= invDeg;
 
-            // hA[i] += Linear(hC[i], projW, projB)
-            for (let r = 0; r < W; r++) {
-                const wOff = r * W;
-                let acc = projB[r];
+        }
+        // Reuse the completed neighbor buffer for the second normalization.
+        for (let first = 0; first < n; first += 4) {
+            const count = Math.min(4, n - first), offset = first * W;
+            denseTile(hC, offset, W, projW, projB, hA, offset, W, count, 'add');
+            for (let i = first; i < first + count; i++) {
+                const base = i * W;
+                let mean = 0;
+                for (let c = 0; c < W; c++) mean += hA[base + c];
+                mean /= W;
+                let v = 0;
+                for (let c = 0; c < W; c++) {
+                    const d = hA[base + c] - mean;
+                    v += d * d;
+                }
+                const invStd = 1.0 / Math.sqrt(v / W + 1e-5);
                 for (let c = 0; c < W; c++)
-                    acc += projW[wOff + c] * hC[base + c];
-                hA[base + r] += acc;
+                    hC[base + c] = (hA[base + c] - mean) * invStd * norm2W[c] + norm2B[c];
             }
-
-            // LayerNorm2(hA[i]) -> dirHid
-            let mean = 0;
-            for (let c = 0; c < W; c++) mean += hA[base + c];
-            mean /= W;
-            let v = 0;
-            for (let c = 0; c < W; c++) {
-                const d = hA[base + c] - mean;
-                v += d * d;
-            }
-            const invStd = 1.0 / Math.sqrt(v / W + 1e-5);
-            for (let c = 0; c < W; c++)
-                dirHid[c] = (hA[base + c] - mean) * invStd * norm2W[c] + norm2B[c];
-
-            // MLP1 (W -> 4W) + GELU
-            for (let r = 0; r < W4; r++) {
-                const wOff = r * W;
-                let acc = mlp1B[r];
-                for (let c = 0; c < W; c++)
-                    acc += mlp1W[wOff + c] * dirHid[c];
-                mlp[r] = gelu(acc);
-            }
-
-            // MLP2 (4W -> W) residual into hA[i]
-            for (let r = 0; r < W; r++) {
-                const wOff = r * W4;
-                let acc = mlp2B[r];
-                for (let c = 0; c < W4; c++)
-                    acc += mlp2W[wOff + c] * mlp[c];
-                hA[base + r] += acc;
-            }
+            denseTile(hC, offset, W, mlp1W, mlp1B, mlp, 0, W4, count, 'gelu');
+            denseTile(mlp, 0, W4, mlp2W, mlp2B, hA, offset, W, count, 'add');
         }
     }
 
@@ -441,20 +465,18 @@ export function forwardNedoOptimizer(weights, gradient, pinned, graph, history, 
             hMean[c] += nv;
         }
 
-        // direction_head: Linear(W->W) -> SiLU -> Linear(W->3) -> tanh
-        for (let r = 0; r < W; r++) {
-            const wOff = r * W;
-            let acc = dir0B[r];
-            for (let c = 0; c < W; c++)
-                acc += dir0W[wOff + c] * hB[base + c];
-            dirHid[r] = silu(acc);
-        }
+    }
+    // direction_head: Linear(W->W) -> SiLU -> Linear(W->3) -> tanh
+    for (let i = 0; i < n; i += 4)
+        denseTile(hB, i*W, W, dir0W, dir0B, hC, i*W, W, Math.min(4,n-i), 'silu');
+    for (let i = 0; i < n; i++) {
+        const base = i*W;
         const o = 3 * i;
         for (let d = 0; d < 3; d++) {
             const wOff = d * W;
             let acc = dir2B[d];
             for (let c = 0; c < W; c++)
-                acc += dir2W[wOff + c] * dirHid[c];
+                acc += dir2W[wOff + c] * hC[base+c];
             update[o + d] = Math.tanh(acc);
         }
     }

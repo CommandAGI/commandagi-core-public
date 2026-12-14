@@ -1964,6 +1964,7 @@ export class SoftTissueBodySolver {
         poseState = {},
         muscleState = null,
         contactWrenches = [],
+        respiration = null,
         gravityWorld = [0, 0, -GRAVITY_STD],
         rootLinAccelWorld = [0, 0, 0],
         rootAngVelWorld = [0, 0, 0],
@@ -2197,7 +2198,8 @@ export class SoftTissueBodySolver {
                     forceN: w.forceN,
                     radiusMm,
                     kind: w.kind ?? 'object',
-                    regionFilter: -1, // applies to all facing vertices
+                    regionFilter: w.kind==='plantar' ? 5 : -1,
+                    surfaceRadiusMm: w.surfaceRadiusMm,
                 });
             }
         }
@@ -2299,6 +2301,7 @@ export class SoftTissueBodySolver {
         const cP0Kpa = new Float64Array(nC);
         const cPMeanKpa = new Float64Array(nC);
         const cRegFilter = new Int8Array(nC);
+        const cCurvature = new Float64Array(nC);
 
         for (let ci = 0; ci < nC; ci++) {
             const w = allContacts[ci];
@@ -2308,7 +2311,9 @@ export class SoftTissueBodySolver {
             const pMeanKpa = (w.forceN / Math.max(1e-5, areaM2)) * 0.001;
             const p0Kpa = 1.5 * pMeanKpa;
             // Hertzian nonlinear indentation depth (mm) calibrated to human adipose/muscle compliance (~18-24 kPa)
-            const deltaMax = clamp(R * 0.25 * Math.pow(p0Kpa / 16.0, 0.68), 0.0, 26.0);
+            const deltaMax = w.kind==='plantar' ? plantarCompressionMm(w.forceN) :
+                clamp(R * 0.25 * Math.pow(p0Kpa / 16.0, 0.68), 0.0, 26.0);
+            if(w.surfaceRadiusMm>0 && finite(w.surfaceRadiusMm))cCurvature[ci]=w.surfaceRadiusMm;
             // Volume-conserving Poisson annular bulge amplitude calibrated so V_bulge ~ V_indent (within <15%!)
             const bulgeAmp = 0.42 * deltaMax;
 
@@ -2374,6 +2379,12 @@ export class SoftTissueBodySolver {
         const hipR  = pa.hipFlexR;
         const kneeL = pa.kneeFlexL;
         const kneeR = pa.kneeFlexR;
+        // Rib expansion precedes abdominal excursion. A missing respiratory
+        // signal leaves the reference shape unchanged, including in replay.
+        const depth = clamp(finite(respiration?.depth) ? respiration.depth : 0, 0, 1);
+        const phase = finite(respiration?.phase) ? respiration.phase : 0;
+        const rib = stScale * depth * Math.sin(phase);
+        const belly = stScale * depth * Math.sin(phase - 0.23);
         const latB  = pa.spineLatBend;
         const spFlx = pa.spineFlex;
 
@@ -2480,7 +2491,7 @@ export class SoftTissueBodySolver {
                     const invR = cInvR[ci];
 
                     // Signed distance along contact inward normal
-                    const sDist = rx * cnx + ry * cny + rz * cnz;
+                    let sDist = rx * cnx + ry * cny + rz * cnz;
                     if (sDist < -0.75 * R || sDist > 1.55 * R) continue;
 
                     // Tangential offset in contact plane
@@ -2488,6 +2499,13 @@ export class SoftTissueBodySolver {
                     const ty = ry - sDist * cny;
                     const tz = rz - sDist * cnz;
                     const rad = Math.hypot(tx, ty, tz);
+                    // For a sphere the surface falls away from its tangent
+                    // plane by the sagitta. No contact past its silhouette.
+                    const curvatureRadius=cCurvature[ci];
+                    if(curvatureRadius>0){
+                        if(rad>=curvatureRadius)continue;
+                        sDist+=curvatureRadius-Math.sqrt(curvatureRadius*curvatureRadius-rad*rad);
+                    }
                     const rho = rad * invR;
                     if (rho > 2.10) continue;
 
@@ -2504,7 +2522,7 @@ export class SoftTissueBodySolver {
 
                         let indent = cDeltaMax[ci] * softMask * facing * hertz * planeProx;
                         // Flush-to-contact-plane clamp if vertex sits behind contact plane on compliant zone
-                        if (sDist < 0 && softMask > 0.08) {
+                        if (rf!==5 && sDist < 0 && softMask > 0.08) {
                             const flushNeed = (-sDist) * facing * (1.0 - rho * rho) * (0.4 + 0.6 * softMask);
                             if (flushNeed > indent) indent = Math.min(flushNeed, 26.0 * softMask);
                         }
@@ -2646,6 +2664,14 @@ export class SoftTissueBodySolver {
                 dz += nz * creaseMm;
             }
 
+            if (depth && regionTag[wi] === 0 && zn > 0.5 && zn < 0.85) {
+                const thorax = rib * gauss(zn, 0.716, 0.047);
+                const abdomen = belly * gauss(zn, 0.61, 0.048);
+                const anterior = smoothstep(-0.02, 0.055, (px - torsoCx) / H);
+                dx += anterior * (5.5 * thorax + 7.0 * abdomen);
+                dy += (py - torsoCy) / H * (36 * thorax + 19 * abdomen);
+                dz += (0.4 + 0.6 * anterior) * 2.6 * thorax;
+            }
             // Commit total body-local 3D displacement (mm)
             outDisp[o3]     = dx;
             outDisp[o3 + 1] = dy;
@@ -2741,4 +2767,16 @@ export class SoftTissueBodySolver {
         }
         return this;
     }
+}
+
+// F(d) = k0*d + a*d³. Its tangent stiffness rises from 32 to 212 N/mm
+// at d=10.3 mm, using barefoot walking measurements (PMID 24504425).
+// A modelling prior for plantar contacts, including the forefoot. It does
+// not account for shoe construction, strain rate or hysteresis.
+export function plantarCompressionMm(forceN) {
+    if(!(forceN>0))return 0;
+    const k=32,a=(212-k)/(3*10.3**2);
+    let d=Math.min(forceN/k,Math.cbrt(forceN/a));
+    for(let i=0;i<6;i++)d-=(k*d+a*d**3-forceN)/(k+3*a*d*d);
+    return Math.min(13,d);
 }

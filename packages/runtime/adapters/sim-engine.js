@@ -1190,6 +1190,32 @@ export class SimEngine {
         else
             joint.configureMotorPosition((target ?? 0) * len, stiffness * gain, damping * gain);
     }
+    /** Current external contact impulses on one body (metres, inward normal, N s).
+     * Use the same solver-iteration correction as contact reports and robotLoads. */
+    forEachBodyContact(id, visit) {
+        const rb = this.bodies.get(id)?.rb;
+        if (!rb) return;
+        const N = this.world.numSolverIterations, scale = N / (N + 1) / this.k;
+        for (let j = 0; j < rb.numColliders(); j++) {
+            const col = rb.collider(j);
+            this.world.contactPairsWith(col.raw, other => {
+                const body = this.bodyByHandle.get(other.parent()?.handle);
+                if (!body) return;
+                this.world.contactPair(col.raw, other, (m, flipped) => {
+                    const n = m.normal(), sign = flipped ? 1 : -1;
+                    const ct = col.translation(), cq = col.rotation();
+                    for (let i = 0; i < m.numContacts(); i++) {
+                        const impulse = m.contactImpulse(i) * scale;
+                        if (!(impulse > 0)) continue;
+                        const lp = flipped ? m.localContactPoint2(i) : m.localContactPoint1(i);
+                        if (!lp) continue;
+                        const p = rotate(cq, [lp.x / this.k, lp.y / this.k, lp.z / this.k]);
+                        visit(body, [ct.x+p[0], ct.y+p[1], ct.z+p[2]], [sign*n.x, sign*n.y, sign*n.z], impulse);
+                    }
+                });
+            });
+        }
+    }
     /**
      * A joint's relative rotation now (b's in a's frame), its turn about the axis since it started (radians, in
      * (-pi, pi]; `frame` unwraps it), and its slide along the axis (m, from a's anchor to b's).
@@ -4336,9 +4362,11 @@ export class SimEngine {
                 wk.swStart = footLocal(a.legs[wk.swing]);
             }
             const speed = Math.hypot(vx, vy);
-            const stepT = Math.max(0.28, (0.38 - 0.06 * speed) * Math.sqrt(legLen / 0.90));
+            // Optional calibrated parameters used only by the biped controller.
+            const gait = this.gaitByUnit?.get(a.body.spec.unit) ?? this.gaitParameters;
+            const stepT = Math.max(0.28, ((gait?.period ?? 0.38) - 0.06 * speed) * Math.sqrt(legLen / 0.90));
             wk.u += this.dt / stepT;
-            const swTouch = wk.u > 0.55 && (footLoads[wk.swing] * toNewtons) > 0.05 * m * g;
+            const swTouch = wk.u > (gait?.touchdown ?? 0.55) && (footLoads[wk.swing] * toNewtons) > 0.05 * m * g;
             if (wk.u >= 1.0 || swTouch) {
                 wk.swing = 1 - wk.swing;
                 wk.u = 0;
@@ -4350,10 +4378,10 @@ export class SimEngine {
             const roll = Math.atan2(up[0] * L[0] + up[1] * L[1], Math.max(0.1, up[2]));
             const u = Math.min(1, wk.u);
             const mj = u * u * u * (10 - 15 * u + 6 * u * u);
-            const bend0 = legLen < 0.85 ? 0.004 : 0.011;
+            const bend0 = gait?.bend ?? (legLen < 0.85 ? 0.004 : 0.011);
             const Hnom = legLen - bend0 - 0.082 * cr;
             const speedLift = 0.022 * Math.min(1, speed / 1.5);
-            const liftH = (0.052 + speedLift) * (legLen / 0.90);
+            const liftH = ((gait?.clearance ?? 0.052) + speedLift) * (legLen / 0.90);
             const dComX = (c[0] - hx) * F[0] + (c[1] - hy) * F[1];
             const dComY = (c[0] - hx) * L[0] + (c[1] - hy) * L[1];
             // If walking briskly forward into a blocked shin-height obstacle (e.g. a crate pinned against a wall),
@@ -4368,20 +4396,24 @@ export class SimEngine {
             // ankle joint) lands at the capture point — zero steady-state forward drift during spot turns and steps.
             const leanBias = 0.04 * cr;
             const comXTerm = Math.abs(effVx) < 0.03 ? 0.25 * dComX : 0.25 * (dComX - leanBias);
-            const xGoal = Math.max(-0.45 * legLen, Math.min(0.50 * legLen, 0.58 * effVx * stepT + 1.00 * T * (vAhead - effVx) + comXTerm));
-            const yNom = swLeg.k * 0.78 * hipHalfY;
+            const xGoal = Math.max(-0.45 * legLen, Math.min(0.50 * legLen, (gait?.stride ?? 0.58) * effVx * stepT + (gait?.capture ?? 1) * T * (vAhead - effVx) + comXTerm));
+            const yNom = swLeg.k * (gait?.width ?? 0.78) * hipHalfY;
             const yLo = swLeg.k > 0 ? 0.01 : -0.40 * legLen;
             const yHi = swLeg.k > 0 ? 0.40 * legLen : -0.01;
             const sideWalk = Math.abs(vy) > 0.12 && Math.abs(vx) < 0.15 && Math.abs(vAhead) < 0.25;
             const yStep = sideWalk ? (swLeg.k * Math.sign(vy) > 0 ? 1.4 * vy * stepT : 0.4 * vy * stepT) : 0.85 * vy * stepT;
-            const yGoal = Math.max(yLo, Math.min(yHi, yNom + yStep + 0.95 * T * (vAcross - vy) + 0.25 * dComY));
+            const yGoal = Math.max(yLo, Math.min(yHi, yNom + yStep + (gait?.lateral ?? 0.95) * T * (vAcross - vy) + 0.25 * dComY));
             const sw0 = wk.swStart ?? [0, yNom, -Hnom];
             const swX = sw0[0] + (xGoal - sw0[0]) * mj;
             const swY = sw0[1] + (yGoal - sw0[1]) * mj;
             // Late in swing, gently reach foot down past -Hnom so downhill slopes make clean foot contact.
-            const reachDown = u > 0.72 ? 0.035 * (u - 0.72) / 0.28 : 0;
+            const reachDown = u > 0.72 ? (gait?.reachDown ?? 0.035) * (u - 0.72) / 0.28 : 0;
             const swZ = Math.max(-(legLen - 0.007), -Hnom + liftH * Math.sin(Math.PI * u) - reachDown);
-            const swIk = legIK(swX, swZ, l1, l2, -0.04 * Math.sin(Math.PI * u));
+            // Dorsiflex into heel contact. Yield through the knee as the
+            // forefoot settles, then restore extension through midstance.
+            // Only internal motors change. Contact impulses stay unmodified.
+            const heel = (gait?.heel ?? 0) * Math.max(0, (u-.45)/.55);
+            const swIk = legIK(swX, swZ, l1, l2, -0.04 * Math.sin(Math.PI * u) + heel);
             const swAbdW = Math.atan2(swLeg.k * (swY - swLeg.hipY), Math.max(0.25, -swZ));
             // Swing leg in world vertical space (compensating live pelvis pitch & roll).
             setMot(swLeg.hipId, swIk.hip + pitch, 1);
@@ -4393,14 +4425,19 @@ export class SimEngine {
             // Stance leg: supports height and drives stride push-off while yielding hip stiffness to internal upright torque (SIMBICON Eq. 2).
             const stNow = footLocal(stLeg);
             const pushErrX = Math.max(-0.25, Math.min(0.25, effVx - vAhead));
-            const xPush = Math.max(-0.35 * legLen, Math.min(0.35 * legLen, stNow[0] - effVx * 0.11 - 0.09 * pushErrX + (Math.abs(effVx) < 0.03 ? 0.08 * vAhead : 0)));
+            const xPush = Math.max(-0.35 * legLen, Math.min(0.35 * legLen, stNow[0] - effVx * (gait?.push ?? 0.11) - 0.09 * pushErrX + (Math.abs(effVx) < 0.03 ? 0.08 * vAhead : 0)));
             const yPush = Math.max(-0.35 * legLen, Math.min(0.35 * legLen, stNow[1] - vy * (sideWalk ? 0.35 : 0.16) - 0.15 * (vy - vAcross)));
-            const stToe = u > 0.65 && vx > 0.1 ? -0.18 * (u - 0.65) / 0.35 : 0;
+            const stToe = u > 0.65 && vx > 0.1 ? -(gait?.toe ?? 0.18) * (u - 0.65) / 0.35 : 0;
             const Hst = legLen - bend0 - 0.082 * cr;
+            const loading = Math.max(0, 1-u/.46);
+            const kneeYield = (gait?.yieldRad ?? 0) * 4 * loading * (1-loading);
             const stIk = legIK(xPush, -Hst, l1, l2, stToe);
+            stIk.hip += kneeYield*.5;
+            stIk.knee += kneeYield;
+            stIk.ankle += kneeYield*.5+(gait?.heel ?? 0)*loading*loading;
             const stAbdW = Math.atan2(stLeg.k * (yPush - stLeg.hipY), Math.max(0.25, Hst));
             setMot(stLeg.hipId, stIk.hip + pitch * 0.3, 0.35);
-            setMot(stLeg.kneeId, stIk.knee, 1);
+            setMot(stLeg.kneeId, stIk.knee, 1-(gait?.compliance ?? 0)*loading);
             setMot(stLeg.ankId, stIk.ankle, 0.85);
             setMot(stLeg.abdId, stAbdW + stLeg.k * roll * 0.3, sideWalk ? 0.45 : 0.35);
             setMot(stLeg.ankRollId, -(stAbdW + stLeg.k * roll * 0.3), 0.85);

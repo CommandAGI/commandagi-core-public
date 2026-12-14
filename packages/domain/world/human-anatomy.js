@@ -1094,15 +1094,16 @@ export function applyAnatomicalRelief(positionsMm, normals, colors, look = {}, o
         if (isTorso > 0.05 && frontMask > 0.05 && zn > 0.692 && zn < 0.805) {
             const pecSpan = isTorso * frontMask * smoothstep(0.008, 0.022, ay) * smoothstep(0.092, 0.070, ay);
             // Angular inferior border sweeping laterally & up into anterior axillary fold
-            const pecCurveZ = 0.720 + 0.016 * smoothstep(0.048, 0.086, ay);
+            const insertion = smoothstep(0.016, 0.094, ay);
+            const pecCurveZ = 0.712 + 0.041 * insertion;
             const pecSternal = pecSpan * smoothstep(pecCurveZ - 0.006, pecCurveZ + 0.012, zn) * smoothstep(0.778, 0.758, zn);
-            const pecClav = pecSpan * gauss(zn, 0.784, 0.012);
-            const pecSplit = pecSpan * gauss(zn, 0.770, 0.0055);
+            const pecClav = pecSpan * gauss(zn, 0.788 - .023 * insertion, 0.010);
+            const pecSplit = pecSpan * gauss(zn, 0.770 - .009 * insertion, 0.0045);
             const pecLowerEdge = pecSpan * gauss(zn, pecCurveZ - 0.005, 0.0068);
             if (masc > 0.5) {
                 // Flatter, angular sculpted plate (slight central flatten + crisp inferior shelf, never ballooned!)
                 const plateFlat = 0.78 + 0.22 * smoothstep(0.020, 0.068, ay);
-                d += (3.8 * pecSternal * plateFlat + 2.8 * pecClav - 1.1 * pecSplit) * muscleDef
+                d += (2.2 * pecSternal * plateFlat + 2.0 * pecClav - .7 * pecSplit) * muscleDef
                     - 2.8 * (0.55 + 0.45 * muscleDef) * pecLowerEdge;
                 ao -= 0.105 * (0.50 + 0.50 * muscleDef) * pecLowerEdge + 0.042 * muscleDef * pecSplit;
             } else {
@@ -1195,7 +1196,7 @@ export function applyAnatomicalRelief(positionsMm, normals, colors, look = {}, o
         // 2G. Thighs: Rectus Femoris, Vastus Lateralis/Medialis, IT Band Groove & Hamstring Tendons
         if (isLeg > 0.2 && zn > 0.285 && zn < 0.488) {
             const relY = ay - legCenterY;
-            const rectusFem = isLeg * frontMask * gauss(relY, 0.0, 0.015) * gauss(zn, 0.398, 0.050);
+            const rectusFem = isLeg * frontMask * gauss(relY, .16 * (zn - .38), 0.014) * gauss(zn, 0.398, 0.050);
             const vastusLat = isLeg * smoothstep(-0.1, 0.6, nx + 0.65 * Math.abs(ny)) * gauss(relY, 0.024, 0.015) * gauss(zn, 0.388, 0.052);
             const vastusMed = isLeg * frontMask * gauss(relY, -0.019, 0.0125) * gauss(zn, 0.330, 0.024);
             const ham = isLeg * backMask * gauss(relY, 0.0, 0.022) * gauss(zn, 0.385, 0.050);
@@ -1203,7 +1204,7 @@ export function applyAnatomicalRelief(positionsMm, normals, colors, look = {}, o
             const hamTendons = isLeg * backMask * gauss(Math.abs(relY), 0.020, 0.0065) * gauss(zn, 0.296, 0.022);
             const itGroove = isLeg * latMask * gauss(relY, 0.032, 0.008) * smoothstep(0.305, 0.340, zn) * smoothstep(0.460, 0.425, zn);
 
-            d += (3.6 * masc + 1.8 * isFem) * muscleDef * (rectusFem * 0.85 + vastusLat * 0.95 + vastusMed * 1.0 + ham * 0.72)
+            d += (3.4 * masc + 2.1 * isFem) * (0.35 + 0.8 * muscleDef) * (rectusFem * 0.85 + vastusLat * 0.95 + vastusMed * 1.0 + ham * 0.72)
                 + 2.0 * skeletalVis * hamTendons
                 - 1.4 * muscleDef * (hamCleft + itGroove);
             const quadGroove = isLeg * frontMask * gauss(relY, 0.013, 0.0060) * gauss(zn, 0.370, 0.042);
@@ -1251,20 +1252,29 @@ export function applyAnatomicalRelief(positionsMm, normals, colors, look = {}, o
                 const dorsalFace = smoothstep(0.15, 0.65, ny * sideSign); // dorsal hand faces laterally in rest pose
                 const palmarFace = smoothstep(0.15, 0.65, -ny * sideSign);
 
-                // Subtle distal phalangeal length refinement below MCP knuckles (zn < 0.448)
-                if (zn < 0.448) {
-                    const fingerExtMm = (0.448 - zn) * H;
-                    sdz += fingerExtMm * handTrimFrac * hMask;
+                // The proxy's MCP row is near 0.478 H. The thumb branches
+                // above the index and opposes it rather than curling with it.
+                if (zn < 0.478) {
+                    const fingerExtMm = (0.478 - zn) * H;
+                    // Bend the finger ray toward the palm, progressively from
+                    // index to little finger. Preserve arc length through the curl.
+                    const ulnar = smoothstep(.095, .035, lx / H);
+                    const distal = smoothstep(.478, .432, zn);
+                    const bend = (.86 + .54 * ulnar) * (.6 * distal + .4 * smoothstep(.478, .455, zn));
+                    sdx -= .22 * (lx - .065 * H) * hMask * distal;
+                    const arc = fingerExtMm * (1 - handTrimFrac);
+                    sdy -= sideSign * hMask * arc * (1 - Math.cos(bend)) / Math.max(.0001,bend);
+                    sdz += hMask * (fingerExtMm - arc * (bend < .0001 ? 1 : Math.sin(bend)/bend));
                 }
                 // Dorsal MCP knuckle prominences & metacarpal extensor tendon ridges
-                const mcpBand = hMask * dorsalFace * gauss(zn, 0.452, 0.0085);
-                const extZone = hMask * dorsalFace * smoothstep(0.452, 0.464, zn) * smoothstep(0.500, 0.486, zn);
+                const mcpBand = hMask * dorsalFace * gauss(zn, 0.478, 0.0085);
+                const extZone = hMask * dorsalFace * smoothstep(0.478, 0.488, zn) * smoothstep(0.514, 0.494, zn);
                 const extWave = Math.sin((lx - 55 * stScale) * (0.28 / stScale));
                 d += (1.9 * mcpBand * (0.55 + 0.45 * Math.max(0, extWave)) + 1.1 * extZone * Math.max(0, extWave)) * skeletalVis;
                 ao -= 0.055 * extZone * Math.max(0, -extWave);
 
                 // Fingernail plate mask (dorsal fingertips + dorsal thumb tip)
-                const tipDist = smoothstep(0.415, 0.398, zn);
+                const tipDist = smoothstep(0.444, 0.425, zn);
                 const thumbTip = smoothstep(152 * stScale, 172 * stScale, lx) * gauss(zn, 0.456, 0.011);
                 const fNail = hMask * smoothstep(0.28, 0.68, ny * sideSign) * clamp(tipDist + thumbTip, 0, 1);
                 if (fNail > nailMaskWelded[wi]) nailMaskWelded[wi] = fNail;

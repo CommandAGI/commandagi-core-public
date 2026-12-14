@@ -875,3 +875,38 @@ test('Test 7: Tangential fascia skin sliding is strictly tangent, compression fo
     assert.ok(autoRes.fiberLengths[MASS_MUSCLE_INDEX.latissimus_dorsi_l] > 1.05, 'Pose-derived overhead shoulder elevation must elongate latissimus_dorsi_l');
 });
 
+
+test('opposite respiratory phases move the chest at fixed skeletal pose',()=>{
+    const spec=createParametricAnatomySpec('gluteofemoral_adipose_female');
+    const {positions,normals,slots,index,weight}=HUMANOID_MESH;
+    const map=buildSixLayerTissueMap(positions,normals,slots,index,weight,spec);
+    const run=(phase,depth)=>new SoftTissueBodySolver(map,spec).solveStep({
+        dt:1/60,respiration:{depth,phase},
+    }).dispLocalMm;
+    assert.deepEqual(run(0,0),run(Math.PI,0));
+    const a=run(Math.PI/2,.8), b=run(-Math.PI/2,.8);
+    let max=0;
+    for(let j=0;j<a.length;j++)max=Math.max(max,Math.abs(a[j]-b[j]));
+    assert.ok(max>.5 && max<20,String(max));
+});
+
+test('heel response stiffens with load and a curved indenter contacts less of a fixed patch',async()=>{
+    const {plantarCompressionMm:depth}=await import('../anatomical-body.js');
+    assert.equal(depth(0),0);
+    assert.ok(depth(350)>depth(150));
+    assert.ok(depth(750)-depth(550)<depth(350)-depth(150));
+    assert.ok(depth(950)<11);
+    const spec=createParametricAnatomySpec('gluteofemoral_adipose_female');
+    const {positions,normals,slots,index,weight}=HUMANOID_MESH;
+    const map=buildSixLayerTissueMap(positions,normals,slots,index,weight,spec);
+    let minX=Infinity,idx=-1;
+    for(let j=0;j<map.weldedCount;j++){
+        if(map.regionTag[j]===3 && map.localPos[3*j]<minX){minX=map.localPos[3*j];idx=j;}
+    }
+    assert.ok(idx>=0);
+    const w={pointLocalMm:map.localPos.slice(3*idx,3*idx+3),normalLocal:[1,0,0],forceN:240,radiusMm:85};
+    const count=surfaceRadiusMm=>new SoftTissueBodySolver(map,spec).solveStep({
+        dt:.025,contactWrenches:[{...w,surfaceRadiusMm}],
+    }).contactIndentMm.filter(v=>v<-.1).length;
+    assert.ok(count(35)>0 && count(35)<count(undefined));
+});

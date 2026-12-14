@@ -1,3 +1,4 @@
+import { motorSettings, motorObservation, motorGates, blendMotorHead } from './motor-program.js';
 /**
  * BOTTOM-UP ORGANIC EMBODIED AGENT RUNTIME (`core/packages/domain/world/organic-agent.js`)
  *
@@ -953,6 +954,20 @@ export function deliberativeCognitiveBackend(obs, internalState) {
         }
     }
 
+    // Physical tasks carry a destination, never animation timings. A local
+    // safety response still outranks the task. Looking at the goal cannot
+    // mark it complete without measured movement or seat load.
+    const task=goals.find(g=>g.status==='active' &&
+        (g.kind==='stand'||((g.kind==='approach_station'||g.kind==='reach') && g.targetPos?.length===3 && g.targetPos.every(finite)) ||
+         (g.kind==='use_seat' && g.targetId)));
+    if(task){
+        candidates.push({
+            action:task.kind,attentionPoint:task.targetPos??null,targetId:task.targetId,
+            desiredPosture:task.kind==='use_seat'?'seated':'standing',
+            utility:.68+.23*task.priority,reason:task.id,
+        });
+    }
+
     // Goal-driven proactive communication when holding an unshared belief for a peer
     const commGoal = goals.find(g =>
         g.status === 'active'
@@ -1186,7 +1201,8 @@ export class OrganicAgentMind {
             if (obj.inFovea) {
                 // Confirm inspection goals ONLY via live egocentric foveal vision!
                 for (const g of this.goals) {
-                    if (g.status === 'active' && g.targetId && g.targetId === obj.id) {
+                    if (g.status === 'active' && g.targetId && g.targetId === obj.id &&
+                        g.kind!=='approach_station' && g.kind!=='use_seat') {
                         g.lastVerifiedSec = simTime;
                         this.addBelief({
                             id: `seen-${obj.id}`,
@@ -1410,7 +1426,7 @@ export class OrganicAgentMind {
 // ── Layer 3: Neuromuscular & Biomechanical Motor Controller ──────────────────
 
 /** Pure-JS deterministic MLP forward pass for learned neural motor policy weights. */
-export function evaluateMlpPolicy(weights, obsVec) {
+export function evaluateMlpPolicy(weights, obsVec, head = null) {
     if (!weights || !Array.isArray(weights.layers) || weights.layers.length === 0) return null;
 
     // Optional input observation normalization
@@ -1424,7 +1440,7 @@ export function evaluateMlpPolicy(weights, obsVec) {
     }
 
     for (let li = 0; li < weights.layers.length; li++) {
-        const layer = weights.layers[li];
+        const layer = head && li === weights.layers.length-1 ? head : weights.layers[li];
         const W = layer.weight;
         const b = layer.bias;
         const outDim = b.length;
@@ -1436,7 +1452,8 @@ export function evaluateMlpPolicy(weights, obsVec) {
             let acc = b[o] ?? 0;
             const nIn = Math.min(row.length, x.length);
             for (let k = 0; k < nIn; k++) acc += row[k] * x[k];
-            if (act === 'relu') next[o] = acc > 0 ? acc : 0;
+            if (act === 'silu') next[o] = acc / (1 + Math.exp(-acc));
+            else if (act === 'relu') next[o] = acc > 0 ? acc : 0;
             else if (act === 'elu') next[o] = acc >= 0 ? acc : Math.exp(acc) - 1;
             else if (act === 'linear') next[o] = acc;
             else next[o] = Math.tanh(acc);
@@ -1463,6 +1480,7 @@ export class OrganicMotorController {
         this.pelvisAssist = false;
         this.bio = bio;
         this.policyWeights = null;
+        this.motorSettings = motorSettings();
 
         this.joints = {};
         this.jointVel = {};
@@ -1518,6 +1536,14 @@ export class OrganicMotorController {
         this.policyWeights = deepClone(weights);
     }
 
+    programMotor(spec) {
+        const settings = motorSettings(spec);
+        if (settings.strength > 0 && !this.policyWeights?.deltas)
+            throw Error('Motor edits require a matching checkpoint');
+        this.motorSettings = settings;
+        return deepClone(settings);
+    }
+
     /** Compute instantaneous RMS amplitude of an active Klatt utterance at local time `tLocal`. */
     _sampleSpeechRms(utt, tLocal) {
         if (!utt?.synthesis?.pcm?.length || tLocal < 0 || tLocal > utt.durationSec) return 0;
@@ -1536,7 +1562,7 @@ export class OrganicMotorController {
      * Advance neuromuscular motor controller by `dt` seconds.
      * Returns `{ jointLoads, faceWeights, viseme, comBalance, torsoPose, pelvisAssist: false }`.
      */
-    step({ dt, simTime, agent, intention, activeUtterance, rng }) {
+    step({ dt, simTime, agent, intention, activeUtterance, rng, locomotion = null, measured = null }) {
         const h = Math.max(1e-4, dt);
         const bio = this.bio;
         const phys = bio.physiology;
@@ -1570,8 +1596,13 @@ export class OrganicMotorController {
         // If target is far behind/off-axis (> 62°), smoothly pivot pelvis yaw via foot step-turn
         if (!isSeated && Math.abs(desiredRelAz) > 1.08) {
             const turnRate = clamp(Math.sign(desiredRelAz) * 1.15 * (1 - 0.35 * fatigue), -1.2, 1.2);
-            agent.pose.yaw = wrapAngle(agent.pose.yaw + turnRate * h);
-            desiredRelAz = wrapAngle(desiredRelAz - turnRate * h);
+            if (locomotion) {
+                locomotion.heading = wrapAngle(bodyYaw + clamp(desiredRelAz, -.65, .65));
+                locomotion.turn = true;
+            } else {
+                agent.pose.yaw = wrapAngle(agent.pose.yaw + turnRate * h);
+                desiredRelAz = wrapAngle(desiredRelAz - turnRate * h);
+            }
         }
 
         // Eye saccade leads head (~55 ms time constant), then head (~0.18 s), then upper torso (~0.35 s)
@@ -1599,13 +1630,16 @@ export class OrganicMotorController {
                 const ux = yx / yNorm;
                 const uy = yy / yNorm;
                 const stepSpeed = isSeated ? 0.0 : 0.48 * (1 - 0.3 * fatigue);
-                agent.pose.position[0] += ux * stepSpeed * h;
-                agent.pose.position[1] += uy * stepSpeed * h;
-                agent.pose.position[2] = 0.0; // strictly grounded!
-
-                // Project yield direction into sagittal/coronal torso lean away from threat
                 const alongFwd = ux * bFwd[0] + uy * bFwd[1];
                 const alongLeft = ux * bLeft[0] + uy * bLeft[1];
+                if (locomotion) {
+                    locomotion.vx = alongFwd * stepSpeed;
+                    locomotion.vy = alongLeft * stepSpeed;
+                } else {
+                    agent.pose.position[0] += ux * stepSpeed * h;
+                    agent.pose.position[1] += uy * stepSpeed * h;
+                    agent.pose.position[2] = 0;
+                }
                 yieldPitchBias = clamp(alongFwd * 0.16, -0.18, 0.14); // negative = lean back
                 yieldLeanBias = clamp(alongLeft * 0.16, -0.18, 0.18);
             }
@@ -1694,7 +1728,9 @@ export class OrganicMotorController {
 
         // Optional pure-JS learned MLP motor policy residual
         if (this.policyWeights) {
-            const obsVec = [
+            const trained=this.policyWeights.schema==='commandagi.organic-human-motor.v1' && this.policyWeights.bounds;
+            const obsVec = trained ? motorObservation({motor:this,agent,intention,measured,
+                yaw:desiredRelAz,pitch:desiredRelPitch,shift:wBias,fatigue,speech:prosodyDrive,height:heightM}) : [
                 this.comPitch,
                 this.comPitchVel,
                 this.comRoll,
@@ -1708,14 +1744,25 @@ export class OrganicMotorController {
                 ...ORGANIC_MOTOR_JOINTS.map(j => this.joints[j]),
                 ...ORGANIC_MOTOR_JOINTS.map(j => this.jointVel[j]),
             ];
-            const mlpOut = evaluateMlpPolicy(this.policyWeights, obsVec);
+            const {mix,strength}=this.motorSettings;
+            const gates=trained && this.policyWeights.deltas ? mix??motorGates(obsVec) : null;
+            const head=gates ? blendMotorHead(this.policyWeights,gates,strength) : null;
+            this.activeMotorGates=gates;
+            const mlpOut = evaluateMlpPolicy(this.policyWeights, obsVec, head);
             if (mlpOut) {
                 const order = this.policyWeights.jointOrder ?? ORGANIC_MOTOR_JOINTS;
                 const nOut = Math.min(mlpOut.length, order.length);
                 for (let i = 0; i < nOut; i++) {
                     const jName = order[i];
                     if (targets[jName] !== undefined) {
-                        targets[jName] += clamp(mlpOut[i], -0.45, 0.45);
+                        if (trained) {
+                            const {low,high}=this.policyWeights.bounds;
+                            const cmd=clamp(mlpOut[i],low[i],high[i]);
+                            // The exported arms/head predict absolute angles. The
+                            // first six outputs are normalized balance commands.
+                            const delta=i<6 ? .055*cmd : .38*(cmd-targets[jName]);
+                            targets[jName]+=clamp(delta,-.28,.28);
+                        } else targets[jName] += clamp(mlpOut[i], -0.45, 0.45);
                     }
                 }
             }
@@ -1850,6 +1897,7 @@ export class OrganicMotorController {
             eyeYaw: this.eyeYaw,
             eyePitch: this.eyePitch,
             speechProsodyEnv: this.speechProsodyEnv,
+            motorSettings: deepClone(this.motorSettings),
             policyWeights: this.policyWeights ? deepClone(this.policyWeights) : null,
             lastFaceWeights: { ...this.lastFaceWeights },
             lastViseme: { ...this.lastViseme },
@@ -1868,6 +1916,8 @@ export class OrganicMotorController {
         this.eyeYaw = snap.eyeYaw ?? 0;
         this.eyePitch = snap.eyePitch ?? 0;
         this.speechProsodyEnv = snap.speechProsodyEnv ?? 0;
+        this.motorSettings = motorSettings(snap.motorSettings);
+        this.activeMotorGates = null;
         this.policyWeights = snap.policyWeights ? deepClone(snap.policyWeights) : null;
         this.lastFaceWeights = { ...(snap.lastFaceWeights ?? {}) };
         this.lastViseme = { ...(snap.lastViseme ?? this.lastViseme) };
@@ -2122,6 +2172,27 @@ export class OrganicAgentRuntime {
         agent.mind.setBackend(backendFn);
     }
 
+    /** Replace a single external task. Preserve intrinsic goals and beliefs. */
+    setTask(agentId,{kind,targetPos=null,targetId=null}) {
+        const agent=this.agents.get(agentId);
+        if(!agent)throw Error('Unknown agent '+agentId);
+        const point=kind==='approach_station'||kind==='inspect_target'||kind==='reach';
+        if(point){
+            if(!Array.isArray(targetPos)||targetPos.length!==3||!targetPos.every(finite)||targetId!==null)
+                throw TypeError('Expected a finite destination in metres');
+        }else if(kind==='use_seat'){
+            if(typeof targetId!=='string'||!targetId||targetPos!==null)throw TypeError('Expected a seat id');
+        }else if((kind!=='stand'&&kind!=='clear')||targetPos!==null||targetId!==null){
+            throw TypeError('Unsupported task or arguments');
+        }
+        const id='external-task:'+agentId;
+        const remaining=agent.mind.goals.filter(g=>g.id!==id);
+        const goal=kind==='clear'?null:normalizeAgentGoal({id,kind,targetPos,targetId,priority:1},0);
+        agent.mind.goals=goal?[goal,...remaining]:remaining;
+        agent._lastCogSec=-1e9;
+        return deepClone(goal);
+    }
+
     /** Load pure-JS learned MLP motor policy weights for one agent or all agents. */
     loadMotorPolicyWeights(agentIdOrWeights, maybeWeights = undefined) {
         if (typeof agentIdOrWeights === 'string') {
@@ -2227,6 +2298,7 @@ export class OrganicAgentRuntime {
         acousticEvents = [],
         extraObstacles = [],
         extraJointLoadsByAgent = null,
+        physicalAgents = null,
     } = {}) {
         const h = Math.max(0, dt ?? 0);
         if (finite(simTime)) {
@@ -2239,6 +2311,29 @@ export class OrganicAgentRuntime {
         }
         this.stepCount++;
 
+        // When a dynamics engine owns the root, perception reads its measured
+        // pose. Motor intentions can request steps but never integrate a second root.
+        const locomotion = new Map();
+        for (const [id, measured] of physicalAgents ?? []) {
+            const agent = this.agents.get(id);
+            if (!agent) continue;
+            agent.pose = {position:[...measured.position],yaw:measured.yaw};
+            agent.posture = measured.seated ? 'seated' : 'standing';
+            for(const goal of agent.mind.goals){
+                if(goal.status!=='active')continue;
+                const dest=goal.targetPos;
+                const reached=goal.kind==='approach_station' && dest && !measured.seated &&
+                    Math.hypot(dest[0]-measured.position[0],dest[1]-measured.position[1])<.16 &&
+                    Math.hypot(...(measured.velocity??[0,0]).slice(0,2))<.19;
+                const seated=goal.kind==='use_seat' && measured.seated && measured.seatId===goal.targetId;
+                const standing=goal.kind==='stand' && !measured.seated && measured.upright;
+                if(reached || seated || standing) {
+                    goal.status='achieved';
+                    goal.lastVerifiedSec=simTime;
+                }
+            }
+            locomotion.set(id,{heading:measured.yaw,vx:0,vy:0,turn:false});
+        }
         const { candidates, obstacles } = this._buildPerceptionScene(worldBodies, extraObstacles);
 
         // Temporarily attach extraObstacles to speechBus occlusion resolver so acoustic & visual barriers match 100%!
@@ -2280,9 +2375,9 @@ export class OrganicAgentRuntime {
                     agent._lastCogSec = this.simTime;
 
                     // Execute cognitive action side-effects cleanly
-                    if (intention.desiredPosture === 'seated' && agent.posture !== 'seated') {
+                    if (!locomotion.has(agent.id) && intention.desiredPosture === 'seated' && agent.posture !== 'seated') {
                         agent.posture = 'seated';
-                    } else if (intention.desiredPosture === 'standing' && agent.posture !== 'standing') {
+                    } else if (!locomotion.has(agent.id) && intention.desiredPosture === 'standing' && agent.posture !== 'standing') {
                         agent.posture = 'standing';
                     }
 
@@ -2345,6 +2440,8 @@ export class OrganicAgentRuntime {
                 // ── Layer 3: Bottom-Up Neuromuscular Motor Control ───────────
                 const myActiveUtt = activeBySpeaker.get(agent.id) ?? null;
                 const motorOut = agent.motor.step({
+                    locomotion: locomotion.get(agent.id),
+                    measured: physicalAgents?.get(agent.id),
                     dt: h,
                     simTime: this.simTime,
                     agent,
@@ -2370,6 +2467,7 @@ export class OrganicAgentRuntime {
             simTime: round4(this.simTime),
             stepCount: this.stepCount,
             agents: this.getAgentTelemetry(),
+            locomotion: Object.fromEntries(locomotion),
             floorState: this.speechBus.getFloorState(this.simTime),
             activeUtterances: this.speechBus.getActiveUtterances(this.simTime).map(u => ({
                 id: u.id,
@@ -2404,6 +2502,7 @@ export class OrganicAgentRuntime {
                     torsoTwist: round5(a.motor.joints.spine_upper_twist),
                 },
                 pelvisAssist: a.motor.pelvisAssist,
+                motorProgram: {...deepClone(a.motor.motorSettings),available:!!a.motor.policyWeights?.deltas},
                 joints: Object.fromEntries(Object.entries(a.motor.joints).map(([k, v]) => [k, round5(v)])),
                 faceWeights: { ...a.motor.lastFaceWeights },
                 viseme: { ...a.motor.lastViseme },

@@ -38,6 +38,8 @@ export declare class SimEngine {
     grab: null | { body: EngineBody | null; robot: unknown; joint: number; point: number[] | null; target: number[]; force: number[] };
     get t(): number;
     get steps(): number;
+    /** Contact point in metres, inward world normal, normal impulse in N s. */
+    forEachBodyContact(id: string, visit: (other: EngineBody, point: number[], normal: number[], impulse: number) => void): void;
     step(): void;
     /** The current value of a scene name (`us.stock`, `oil.us.inflow`, `t` …), undefined when the scene has none. */
     read(name: string): number | undefined;

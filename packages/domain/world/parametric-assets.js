@@ -938,9 +938,8 @@ export function buildStudioSpeakerCad() {
  * 15. Architectural Room Backdrop Elements (holed curtain-wall windows w/ mullions & glazing, anodized baseboards,
  *     suspended linear LED luminaires, overhead datacenter cable trays & yellow fiber runner, brass sprinkler heads!).
  */
-export function buildArchitecturalRoomCad({ preset = 'modern_office' } = {}) {
+export function buildArchitecturalRoomCad({ preset = 'modern_office', backY = 1.62, rightX = 2.19 } = {}) {
     const parts = [];
-    const backY = 1.62;
     const isIndustrial = preset === 'warehouse_dispatch' || preset === 'factory_cnc_cell';
     const isDatacenter = preset === 'datacenter_noc';
     const isDark = isDatacenter || preset === 'trading_desk' || preset === 'creative_studio';
@@ -949,7 +948,7 @@ export function buildArchitecturalRoomCad({ preset = 'modern_office' } = {}) {
     parts.push(P(
         mergeMeshes([
             extrudeSketch({ outer: sketchRect(0, backY - 0.012, 6.2, 0.024, 0.002, 2), depth: 0.105, z0: 0 }),
-            extrudeSketch({ outer: sketchRect(2.18, 0, 0.024, 4.4, 0.002, 2), depth: 0.105, z0: 0 }),
+            extrudeSketch({ outer: sketchRect(rightX-.012, 0, 0.024, 4.4, 0.002, 2), depth: 0.105, z0: 0 }),
         ]),
         isDark ? [0.16, 0.18, 0.22] : [0.24, 0.26, 0.30],
         { roughness: 0.44, metalness: 0.52 },
@@ -964,14 +963,14 @@ export function buildArchitecturalRoomCad({ preset = 'modern_office' } = {}) {
                 sketchRect(0.88, 1.50, 0.98, 1.70, 0.006, 2),
             ],
             depth: 0.075,
-            z0: 2.12,
+            z0: rightX-.075,
             bevel: 0.005,
             frame: FRAME_YZ(),
         });
         parts.push(P(winFrame, isIndustrial ? [0.22, 0.24, 0.28] : [0.18, 0.20, 0.24], { roughness: 0.36, metalness: 0.72 }));
         // Sunlit exterior sky-glazing plane recessed inside mullions
         parts.push(P(
-            extrudeSketch({ outer: sketchRect(0.35, 1.50, 2.10, 1.75, 0.004, 2), depth: 0.008, z0: 2.155, frame: FRAME_YZ() }),
+            extrudeSketch({ outer: sketchRect(0.35, 1.50, 2.10, 1.75, 0.004, 2), depth: 0.008, z0: rightX-.043, frame: FRAME_YZ() }),
             isDark ? [0.22, 0.32, 0.48] : [0.82, 0.90, 0.98],
             { roughness: 0.10, metalness: 0.08, emissive: isDark ? [0.14, 0.22, 0.36] : [0.70, 0.82, 0.95], emissiveIntensity: isDark ? 0.55 : 0.72 },
         ));
@@ -1038,16 +1037,71 @@ export function buildArchitecturalRoomCad({ preset = 'modern_office' } = {}) {
     const slab = (x,y,z,w,d,h) => extrudeSketch({
         outer:sketchRect(x,y,w,d),depth:h,z0:z,
     });
-    for (let i=-5;i<4;i++) for (let j=-6;j<2;j++) {
+    for (let i=-7;i<5;i++) for (let j=-6;j<4;j++) {
         panels.push(slab(i*.6,j*.6+.1,3.06,.59,.59,.018));
     }
-    for (let i=-5;i<=4;i++) trim.push(slab(i*.6-.30,-1.40,3.05,.016,4.8,.018));
-    for (let j=-6;j<=2;j++) trim.push(slab(-.6,j*.6-.20,3.05,5.4,.016,.018));
+    for (let i=-7;i<=5;i++) trim.push(slab(i*.6-.30,-.8,3.05,.016,6.0,.018));
+    for (let j=-6;j<=4;j++) trim.push(slab(-.9,j*.6-.20,3.05,7.2,.016,.018));
     for (const x of [-1.66,-.45,.88,1.75]) {
-        trim.push(slab(x,1.591,.27,.13,.018,.085));
+        trim.push(slab(x,backY-.013,.27,.13,.018,.085));
         for (const dx of [-.03,.03]) for (const pin of [-.008,.008])
-            services.push(slab(x+dx+pin,1.581,.305,.004,.003,.014));
-        services.push(sweepTube({points:[[x,1.59,.355],[x,1.59,3.05]],radius:.007,sides:8}));
+            services.push(slab(x+dx+pin,backY-.024,.305,.004,.003,.014));
+        services.push(sweepTube({points:[[x,backY-.012,.355],[x,backY-.012,3.05]],radius:.007,sides:8}));
+    }
+    // Recessed supply slots, stepped diffuser trim and lamp lenses.
+    const slots=[], lenses=[];
+    for (const x of [-1.8, 1.2]) {
+        for (const y of [-1.1, 1.3]) {
+            trim.push(slab(x,y,3.042,.56,.32,.017));
+            for(let i=-3;i<=3;i++) slots.push(slab(x,y+i*.037,3.039,.50,.016,.004));
+        }
+        const y=-1.1;
+        trim.push(slab(x+.60,y,3.04,.56,.56,.019));
+        lenses.push(slab(x+.60,y,3.034,.52,.52,.009));
+    }
+    parts.push(P(mergeMeshes(slots),[.13,.14,.15],{roughness:.78}));
+    parts.push(P(mergeMeshes(lenses),[.98,.97,.93],{emissive:[1,.98,.93],emissiveIntensity:1.05}));
+    if (!isDatacenter) {
+        // Reveal, projecting sill and partial Venetian blind with angled blades.
+        trim.push(slab(rightX-.087,.35,.554,.18,2.30,.035));
+        trim.push(slab(rightX-.084,.35,2.36,.058,2.19,.064));
+        for(let j=0;j<10;j++) trim.push(transformMesh(slab(0,0,-.001,.046,2.13,.002),{
+            rot:[0,Math.sin(.27),0,Math.cos(.27)],at:[rightX-.094,.35,2.33-j*.036]}));
+        for (const y of [-.52,.36,1.23]) services.push(sweepTube({
+            points:[[rightX-.098,y,1.99],[rightX-.098,y,2.38]], radius:.0013, sides:5}));
+    }
+    if (['social_coworking','modern_office','creative_studio','piano_conservatory','office_1970s'].includes(preset)) {
+        // Veneered slats with a felt backing and a shadow gap above the skirting.
+        const slats=[[],[],[]], backing=[];
+        const walnut=preset==='office_1970s'||isDark;
+        for(const [start,end] of [[-4.15,-1.52],[1.22,rightX-.015]]) {
+            backing.push(slab((start+end)/2,backY-.012,.119,end-start,.024,2.925));
+            for(let x=start+.024,i=0;x<end-.02;x+=.053,i++) {
+                slats[(i*7+Math.floor(i/4))%3].push(extrudeSketch({
+                    outer:sketchRect(x,backY-.039,.036,.031,.002,2),depth:2.90,z0:.132,bevel:.001}));
+            }
+        }
+        parts.push(P(mergeMeshes(backing),[.13,.125,.12],{roughness:.95,surface:'cloth',metalness:0}));
+        slats.forEach((group,i)=>parts.push(P(mergeMeshes(group),
+            (walnut?[.40,.26,.17]:[.69,.51,.34]).map(v=>v*(.95+.05*i)),{surface:'wood',roughness:.51,metalness:0})));
+        const frames=[],mats=[],art=[[],[],[],[]];
+        const frame=FRAME_XZ_FRONT([0,backY,0]);
+        const panel=(outer,z0,depth)=>extrudeSketch({outer,frame,z0,depth});
+        for (let j=0;j<3;j++) {
+            const x=-.90+j*.78, z=1.91;
+            frames.push(panel(sketchRect(x,z,.63,.84,.004,2),0,.034));
+            mats.push(panel(sketchRect(x,z,.604,.814),.034,.003));
+            art[0].push(panel(sketchRect(x,z,.50,.696),.037,.001));
+            art[1].push(panel(sketchCircle(x-.11+.092*j,z+.115+.03*j,.085,48),.038,.001));
+            for(let k=0;k<2;k++) {
+                const line=[[x-.25,z-.348],[x+.25,z-.348]];
+                for(let i=0;i<=24;i++) line.push([x+.25-.5*i/24,z-.12*k+.072*Math.sin(i*.145+j+k)+.018*Math.cos(i*.4+j)]);
+                art[2+k].push(panel(sketchPolygon(line),.039+.001*k,.001));
+            }
+        }
+        parts.push(P(mergeMeshes(frames),[.20,.16,.12],{surface:'wood',metalness:0}));
+        parts.push(P(mergeMeshes(mats),[.93,.91,.85],{roughness:.89,metalness:0}));
+        art.forEach((g,i)=>parts.push(P(mergeMeshes(g),[[.81,.76,.66],[.75,.34,.19],[.32,.47,.44],[.16,.26,.29]][i],{roughness:.94,metalness:0})));
     }
     if (isIndustrial) {
         for (const y of [-1.8,0,1.42]) {
