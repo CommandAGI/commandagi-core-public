@@ -30,6 +30,7 @@ import { resolveSim } from '../../../domain/world/sim.js';
 import { resolvedOps, opsSizing, opsReplay, cellEdits, machinesOf, availabilityOf, OPS_RULES, OPS_STATES, CELL_OWNS } from '../../../domain/world/sim-ops.js';
 import { metricLabel } from '../../../domain/world/factory.js';
 import { editOps, editOpsSystem } from '../../../domain/world/scene-edits.js';
+import { mountFactoryDesignPanel } from './factory-design.js';
 
 const HORIZONS = [['8h', 28800], ['1d', 86400], ['3d', 259200]];
 /** A machine state's colour (the stack light's), by OPS_STATES. */
@@ -345,8 +346,29 @@ export function opsSurface({ scene, values, sceneView, wrap, root, session, layo
             plants.forEach(p => { const read = reader(lastM.frame, p.id); if (read)
                 paintPlant(p, read, lastM); });
     }
+    // ---- Factory Design Mode drawer (Section 3 & 5 interactive line experiments, CAD & operator workflow)
+    const initialPlantId = plants[0]?.id === 'fulfilment' ? 'factory-d' : 'two-station-line';
+    const factoryDesign = mountFactoryDesignPanel({
+        plantId: initialPlantId,
+        onApplyEdit(change) {
+            const p0 = plants[0];
+            if (!p0) return;
+            const hasTarget =
+                (change.location && p0.spec.locations.some(l => l.id === change.location)) ||
+                (change.station && p0.spec.stations.some(s => s.id === change.station)) ||
+                (change.routing && p0.spec.routings.some(r => r.item === change.routing && r.ops.some(o => o.id === change.op))) ||
+                (change.order && (p0.spec.orders ?? []).some(o => o.id === change.order));
+            if (hasTarget) void edit(p0.id, change);
+        },
+        onReplayAt(t) {
+            if (events.length) replayAt(t);
+        },
+    });
+    // i18n-ignore: 'layers' is a glyph name
+    const factoryDesignSection = section('layers', l10n('workbench.ui.ops-factory-design', 'Factory design mode'), null, factoryDesign.el);
     return {
-        runSections: [...runSections, eventsSection, forecastSection], designSections: [stationSection, routeSection],
+        runSections: [...runSections, eventsSection, forecastSection], designSections: [stationSection, routeSection, factoryDesignSection],
+        factoryDesign,
         selectedMesh: () => null,
         picker: null,
         meshes() { return []; },
