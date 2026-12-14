@@ -1824,6 +1824,7 @@ export function buildWorkplaceEnvironment({
     const cadBodyLooks = new Map();
     let humans = [];
     let humanPolicies = [];
+    let humanAgents = [];
     let interactiveSpec = {};
     let furnitureSpec = {};
     let cameraPresets = {
@@ -1905,15 +1906,46 @@ export function buildWorkplaceEnvironment({
         if (includeHumans) {
             humans = [
                 { id: 'maya', at: [-0.95, 1.05, 0.0], yaw: -0.45, look: HUMAN_LOOKS.maya },
-                { id: 'marcus', at: [1.58, .58, 0], yaw: Math.PI, look: HUMAN_LOOKS.marcus },
+                { id: 'marcus', at: [1.58, 0.58, 0.0], yaw: Math.PI, look: HUMAN_LOOKS.marcus },
             ];
-            humanPolicies = [
-                { id: 'maya-act', kind: 'humanoid', unit: 'maya', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'marcus', seconds: 10 }] },
-                { id: 'marcus-act', kind: 'humanoid', unit: 'marcus', repeat: true, routine: [
-                    {do:'sit',seat:[1.92,.58,.46],facing:Math.PI},
-                    {do:'idle',activity:'talk',with:'maya',seconds:8},
-                    {do:'stand'},
-                ] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'maya',
+                    name: 'Maya',
+                    role: 'software_lead',
+                    at: [-0.95, 1.05, 0.0],
+                    yaw: -0.45,
+                    look: HUMAN_LOOKS.maya,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.78, conscientiousness: 0.85, extraversion: 0.68, agreeableness: 0.72, neuroticism: 0.25, expressiveness: 0.66, tempo: 0.58 },
+                    vocalProfile: { pitchHz: 212, formantScale: 1.08, speakingRateWps: 2.75, level: 0.22 },
+                    goals: [
+                        { id: 'maya-review-deploy', kind: 'review_display', description: 'Verify deployment output on main studio monitor', targetId: 'monitor', priority: 0.78, recurring: true },
+                        { id: 'maya-sync-marcus', kind: 'coordinate_with', description: 'Coordinate release checklist with Marcus', peerId: 'marcus', topic: 'deployment', priority: 0.72 },
+                    ],
+                    beliefs: [
+                        { id: 'maya-b1', topic: 'deployment', statement: 'Staging CI checks passed and the production rollout is ready to verify on the monitor.' },
+                    ],
+                },
+                {
+                    id: 'marcus',
+                    name: 'Marcus',
+                    role: 'systems_engineer',
+                    at: [1.58, 0.58, 0.0],
+                    yaw: Math.PI,
+                    look: HUMAN_LOOKS.marcus,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.62, conscientiousness: 0.88, extraversion: 0.52, agreeableness: 0.68, neuroticism: 0.22, expressiveness: 0.54, tempo: 0.48 },
+                    vocalProfile: { pitchHz: 118, formantScale: 0.92, speakingRateWps: 2.45, level: 0.23 },
+                    goals: [
+                        { id: 'marcus-monitor-hw', kind: 'monitor_equipment', description: 'Monitor studio compute puck and safe robot workspace clearance', targetId: 'studio-puck', priority: 0.75, recurring: true },
+                        { id: 'marcus-sync-maya', kind: 'coordinate_with', description: 'Coordinate infrastructure telemetry with Maya', peerId: 'maya', topic: 'telemetry', priority: 0.64 },
+                    ],
+                    beliefs: [
+                        { id: 'marcus-b1', topic: 'telemetry', statement: 'Cluster thermals and power telemetry are nominal across all worker nodes.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -1991,9 +2023,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'arthur', at: [-0.88, 1.08, 0.0], yaw: -0.40, look: HUMAN_LOOKS.arthur_70s },
                 { id: 'diane', at: [1.12, 0.40, 0.0], yaw: 2.75, look: HUMAN_LOOKS.diane_70s },
             ];
-            humanPolicies = [
-                { id: 'arthur-act', kind: 'humanoid', unit: 'arthur', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'diane', seconds: 10 }] },
-                { id: 'diane-act', kind: 'humanoid', unit: 'diane', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'arthur', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'arthur',
+                    name: 'Arthur',
+                    role: 'mainframe_supervisor',
+                    at: [-0.88, 1.08, 0.0],
+                    yaw: -0.40,
+                    look: HUMAN_LOOKS.arthur_70s,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.48, conscientiousness: 0.86, extraversion: 0.54, agreeableness: 0.62, neuroticism: 0.30, expressiveness: 0.50, tempo: 0.45 },
+                    vocalProfile: { pitchHz: 114, formantScale: 0.90, speakingRateWps: 2.35, level: 0.23 },
+                    goals: [
+                        { id: 'arthur-check-crt', kind: 'review_display', description: 'Inspect batch job output on the CRT terminal', targetId: 'monitor', priority: 0.76, recurring: true },
+                        { id: 'arthur-sync-diane', kind: 'coordinate_with', description: 'Verify ledger filing with Diane', peerId: 'diane', topic: 'batch', priority: 0.66 },
+                    ],
+                    beliefs: [
+                        { id: 'arthur-b1', topic: 'batch', statement: 'Batch job 042 on TTY01 is queued for ledger reconciliation.' },
+                    ],
+                },
+                {
+                    id: 'diane',
+                    name: 'Diane',
+                    role: 'operations_clerk',
+                    at: [1.12, 0.40, 0.0],
+                    yaw: 2.75,
+                    look: HUMAN_LOOKS.diane_70s,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.66, conscientiousness: 0.82, extraversion: 0.64, agreeableness: 0.78, neuroticism: 0.24, expressiveness: 0.62, tempo: 0.56 },
+                    vocalProfile: { pitchHz: 204, formantScale: 1.07, speakingRateWps: 2.65, level: 0.22 },
+                    goals: [
+                        { id: 'diane-check-files', kind: 'inspect_target', description: 'Check filing cabinet archives and ledger notes', targetId: 'file-cab-1', priority: 0.70, recurring: true },
+                        { id: 'diane-sync-arthur', kind: 'coordinate_with', description: 'Coordinate terminal printout review with Arthur', peerId: 'arthur', topic: 'ledger', priority: 0.62 },
+                    ],
+                    beliefs: [
+                        { id: 'diane-b1', topic: 'ledger', statement: 'The quarterly batch punch cards are archived in drawer two.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2065,9 +2132,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'devon', at: [-0.88, 0.92, 0.0], yaw: -0.40, look: HUMAN_LOOKS.devon_hivis },
                 { id: 'elena', at: [1.08, 0.42, 0.0], yaw: 2.75, look: HUMAN_LOOKS.elena_ops },
             ];
-            humanPolicies = [
-                { id: 'devon-act', kind: 'humanoid', unit: 'devon', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'elena', seconds: 10 }] },
-                { id: 'elena-act', kind: 'humanoid', unit: 'elena', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'devon', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'devon',
+                    name: 'Devon',
+                    role: 'logistics_lead',
+                    at: [-0.88, 0.92, 0.0],
+                    yaw: -0.40,
+                    look: HUMAN_LOOKS.devon_hivis,
+                    garmentType: 'apron',
+                    traits: { openness: 0.58, conscientiousness: 0.84, extraversion: 0.66, agreeableness: 0.70, neuroticism: 0.20, expressiveness: 0.62, tempo: 0.58 },
+                    vocalProfile: { pitchHz: 120, formantScale: 0.93, speakingRateWps: 2.65, level: 0.25 },
+                    goals: [
+                        { id: 'devon-check-wms', kind: 'review_display', description: 'Confirm pallet manifest on rugged WMS terminal', targetId: 'monitor', priority: 0.78, recurring: true },
+                        { id: 'devon-sync-elena', kind: 'coordinate_with', description: 'Coordinate bay 4 dispatch clearance with Elena', peerId: 'elena', topic: 'dispatch', priority: 0.72 },
+                    ],
+                    beliefs: [
+                        { id: 'devon-b1', topic: 'dispatch', statement: 'Pallet 108 in bay four is staged and cleared for outbound WMS dispatch.' },
+                    ],
+                },
+                {
+                    id: 'elena',
+                    name: 'Elena',
+                    role: 'warehouse_safety_ops',
+                    at: [1.08, 0.42, 0.0],
+                    yaw: 2.75,
+                    look: HUMAN_LOOKS.elena_ops,
+                    garmentType: 'apron',
+                    traits: { openness: 0.64, conscientiousness: 0.90, extraversion: 0.60, agreeableness: 0.74, neuroticism: 0.22, expressiveness: 0.58, tempo: 0.54 },
+                    vocalProfile: { pitchHz: 198, formantScale: 1.06, speakingRateWps: 2.70, level: 0.24 },
+                    goals: [
+                        { id: 'elena-inspect-racks', kind: 'monitor_equipment', description: 'Inspect pallet rack aisle clearance and hazmat drums', targetId: 'rack-l', priority: 0.74, recurring: true },
+                        { id: 'elena-sync-devon', kind: 'coordinate_with', description: 'Confirm aisle safety with Devon', peerId: 'devon', topic: 'safety', priority: 0.68 },
+                    ],
+                    beliefs: [
+                        { id: 'elena-b1', topic: 'safety', statement: 'The high-bay aisle is clear and spill bund containment checks out.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2131,9 +2233,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'sam', at: [-0.82, 0.78, 0.0], yaw: -0.25, look: HUMAN_LOOKS.sam_sre },
                 { id: 'aisha', at: [0.84, 0.62, 0.0], yaw: 2.75, look: HUMAN_LOOKS.aisha_sre },
             ];
-            humanPolicies = [
-                { id: 'sam-act', kind: 'humanoid', unit: 'sam', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'aisha', seconds: 10 }] },
-                { id: 'aisha-act', kind: 'humanoid', unit: 'aisha', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'sam', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'sam',
+                    name: 'Sam',
+                    role: 'site_reliability_engineer',
+                    at: [-0.82, 0.78, 0.0],
+                    yaw: -0.25,
+                    look: HUMAN_LOOKS.sam_sre,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.72, conscientiousness: 0.86, extraversion: 0.54, agreeableness: 0.68, neuroticism: 0.28, expressiveness: 0.56, tempo: 0.55 },
+                    vocalProfile: { pitchHz: 132, formantScale: 0.95, speakingRateWps: 2.70, level: 0.25 },
+                    goals: [
+                        { id: 'sam-check-kvm', kind: 'review_display', description: 'Check NVMe swap diagnostics on KVM crash-cart monitor', targetId: 'monitor', priority: 0.80, recurring: true },
+                        { id: 'sam-sync-aisha', kind: 'coordinate_with', description: 'Report rack health to Aisha over cold-aisle noise', peerId: 'aisha', topic: 'rack', priority: 0.70 },
+                    ],
+                    beliefs: [
+                        { id: 'sam-b1', topic: 'rack', statement: 'Rack A05 NVMe array rebuilt cleanly with zero ECC errors.' },
+                    ],
+                },
+                {
+                    id: 'aisha',
+                    name: 'Aisha',
+                    role: 'datacenter_infra_engineer',
+                    at: [0.84, 0.62, 0.0],
+                    yaw: 2.75,
+                    look: HUMAN_LOOKS.aisha_sre,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.76, conscientiousness: 0.88, extraversion: 0.62, agreeableness: 0.76, neuroticism: 0.20, expressiveness: 0.64, tempo: 0.58 },
+                    vocalProfile: { pitchHz: 208, formantScale: 1.07, speakingRateWps: 2.75, level: 0.25 },
+                    goals: [
+                        { id: 'aisha-inspect-rack', kind: 'monitor_equipment', description: 'Inspect 42U cold-aisle server cabinets for thermal alerts', targetId: 'rack-3', priority: 0.76, recurring: true },
+                        { id: 'aisha-sync-sam', kind: 'coordinate_with', description: 'Confirm cold-aisle airflow balance with Sam', peerId: 'sam', topic: 'cooling', priority: 0.66 },
+                    ],
+                    beliefs: [
+                        { id: 'aisha-b1', topic: 'cooling', statement: 'Cold-aisle intake temperature is steady at nineteen degrees Celsius.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2196,9 +2333,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'marcus', at: [-1.18, 1.08, 0.0], yaw: -0.45, look: HUMAN_LOOKS.marcus },
                 { id: 'priya', at: [1.32, 0.44, 0.0], yaw: 2.75, look: HUMAN_LOOKS.priya },
             ];
-            humanPolicies = [
-                { id: 'marcus-act', kind: 'humanoid', unit: 'marcus', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'priya', seconds: 10 }] },
-                { id: 'priya-act', kind: 'humanoid', unit: 'priya', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'marcus', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'marcus',
+                    name: 'Marcus',
+                    role: 'quantitative_trader',
+                    at: [-1.18, 1.08, 0.0],
+                    yaw: -0.45,
+                    look: HUMAN_LOOKS.marcus,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.65, conscientiousness: 0.86, extraversion: 0.62, agreeableness: 0.60, neuroticism: 0.30, expressiveness: 0.60, tempo: 0.64 },
+                    vocalProfile: { pitchHz: 118, formantScale: 0.92, speakingRateWps: 2.85, level: 0.23 },
+                    goals: [
+                        { id: 'marcus-watch-turret', kind: 'review_display', description: 'Monitor order fills across triple-monitor trading turret', targetId: 'monitor', priority: 0.82, recurring: true },
+                        { id: 'marcus-sync-priya', kind: 'coordinate_with', description: 'Coordinate risk exposure limits with Priya', peerId: 'priya', topic: 'risk', priority: 0.72 },
+                    ],
+                    beliefs: [
+                        { id: 'marcus-b1', topic: 'risk', statement: 'Delta exposure is hedged within intraday desk risk thresholds.' },
+                    ],
+                },
+                {
+                    id: 'priya',
+                    name: 'Priya',
+                    role: 'risk_analyst',
+                    at: [1.32, 0.44, 0.0],
+                    yaw: 2.75,
+                    look: HUMAN_LOOKS.priya,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.74, conscientiousness: 0.92, extraversion: 0.56, agreeableness: 0.72, neuroticism: 0.24, expressiveness: 0.56, tempo: 0.58 },
+                    vocalProfile: { pitchHz: 215, formantScale: 1.09, speakingRateWps: 2.75, level: 0.22 },
+                    goals: [
+                        { id: 'priya-watch-ticker', kind: 'review_display', description: 'Verify live market ticker wall and execution fills', targetId: 'tr-mon-r', priority: 0.78, recurring: true },
+                        { id: 'priya-sync-marcus', kind: 'coordinate_with', description: 'Confirm liquidity status with Marcus', peerId: 'marcus', topic: 'liquidity', priority: 0.68 },
+                    ],
+                    beliefs: [
+                        { id: 'priya-b1', topic: 'liquidity', statement: 'Order book liquidity is stable and variance limits remain green.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2276,9 +2448,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'drlin', at: [-0.36, 1.24, 0.0], yaw: -0.78, look: HUMAN_LOOKS.dr_lin },
                 { id: 'drpatel', at: [1.34, 0.52, 0.0], yaw: 2.65, look: HUMAN_LOOKS.dr_patel },
             ];
-            humanPolicies = [
-                { id: 'drlin-act', kind: 'humanoid', unit: 'drlin', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'drpatel', seconds: 10 }] },
-                { id: 'drpatel-act', kind: 'humanoid', unit: 'drpatel', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'drlin', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'drlin',
+                    name: 'Dr. Lin',
+                    role: 'principal_biochemist',
+                    at: [-0.36, 1.24, 0.0],
+                    yaw: -0.78,
+                    look: HUMAN_LOOKS.dr_lin,
+                    garmentType: 'lab_coat',
+                    traits: { openness: 0.84, conscientiousness: 0.94, extraversion: 0.52, agreeableness: 0.76, neuroticism: 0.20, expressiveness: 0.54, tempo: 0.48 },
+                    vocalProfile: { pitchHz: 218, formantScale: 1.10, speakingRateWps: 2.55, level: 0.21 },
+                    goals: [
+                        { id: 'drlin-inspect-balance', kind: 'monitor_equipment', description: 'Verify analytical microbalance draft shield and sample vial', targetId: 'lab-balance', priority: 0.82, recurring: true },
+                        { id: 'drlin-sync-drpatel', kind: 'coordinate_with', description: 'Share 96-well assay QC result with Dr. Patel', peerId: 'drpatel', topic: 'assay', priority: 0.72 },
+                    ],
+                    beliefs: [
+                        { id: 'drlin-b1', topic: 'assay', statement: 'Plate 96 calibration curve achieved ninety nine point four percent linearity.' },
+                    ],
+                },
+                {
+                    id: 'drpatel',
+                    name: 'Dr. Patel',
+                    role: 'clinical_lab_director',
+                    at: [1.34, 0.52, 0.0],
+                    yaw: 2.65,
+                    look: HUMAN_LOOKS.dr_patel,
+                    garmentType: 'lab_coat',
+                    traits: { openness: 0.76, conscientiousness: 0.90, extraversion: 0.58, agreeableness: 0.78, neuroticism: 0.18, expressiveness: 0.56, tempo: 0.46 },
+                    vocalProfile: { pitchHz: 124, formantScale: 0.94, speakingRateWps: 2.45, level: 0.22 },
+                    goals: [
+                        { id: 'drpatel-check-lims', kind: 'review_display', description: 'Review LIMS informatics record on articulated display', targetId: 'monitor', priority: 0.78, recurring: true },
+                        { id: 'drpatel-sync-drlin', kind: 'coordinate_with', description: 'Confirm reagent provenance with Dr. Lin', peerId: 'drlin', topic: 'reagent', priority: 0.66 },
+                    ],
+                    beliefs: [
+                        { id: 'drpatel-b1', topic: 'reagent', statement: 'Buffer lot 14B is logged in LIMS and cleared for clinical microscopy.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2346,9 +2553,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'carlos', at: [-1.52, 0.58, 0.0], yaw: -0.25, look: HUMAN_LOOKS.devon_hivis },
                 { id: 'hannah', at: [1.18, 0.68, 0.0], yaw: 2.75, look: HUMAN_LOOKS.elena_ops },
             ];
-            humanPolicies = [
-                { id: 'carlos-act', kind: 'humanoid', unit: 'carlos', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'hannah', seconds: 10 }] },
-                { id: 'hannah-act', kind: 'humanoid', unit: 'hannah', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'carlos', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'carlos',
+                    name: 'Carlos',
+                    role: 'cnc_machinist',
+                    at: [-1.52, 0.58, 0.0],
+                    yaw: -0.25,
+                    look: HUMAN_LOOKS.devon_hivis,
+                    garmentType: 'apron',
+                    traits: { openness: 0.60, conscientiousness: 0.90, extraversion: 0.58, agreeableness: 0.72, neuroticism: 0.22, expressiveness: 0.58, tempo: 0.52 },
+                    vocalProfile: { pitchHz: 116, formantScale: 0.92, speakingRateWps: 2.55, level: 0.26 },
+                    goals: [
+                        { id: 'carlos-watch-cnc', kind: 'monitor_equipment', description: 'Monitor 5-axis CNC spindle enclosure and fixture', targetId: 'cnc-cell', priority: 0.84, recurring: true },
+                        { id: 'carlos-sync-hannah', kind: 'coordinate_with', description: 'Coordinate CNC spindle interlock check with Hannah', peerId: 'hannah', topic: 'spindle', priority: 0.70 },
+                    ],
+                    beliefs: [
+                        { id: 'carlos-b1', topic: 'spindle', statement: 'Five axis spindle warm up is complete and coolant pressure is nominal.' },
+                    ],
+                },
+                {
+                    id: 'hannah',
+                    name: 'Hannah',
+                    role: 'manufacturing_safety_engineer',
+                    at: [1.18, 0.68, 0.0],
+                    yaw: 2.75,
+                    look: HUMAN_LOOKS.elena_ops,
+                    garmentType: 'apron',
+                    traits: { openness: 0.68, conscientiousness: 0.92, extraversion: 0.62, agreeableness: 0.74, neuroticism: 0.20, expressiveness: 0.60, tempo: 0.56 },
+                    vocalProfile: { pitchHz: 202, formantScale: 1.07, speakingRateWps: 2.65, level: 0.25 },
+                    goals: [
+                        { id: 'hannah-check-hmi', kind: 'review_display', description: 'Verify CNC HMI pedestal alarms and E-stop clearance', targetId: 'monitor', priority: 0.80, recurring: true },
+                        { id: 'hannah-sync-carlos', kind: 'coordinate_with', description: 'Confirm cell perimeter safety with Carlos', peerId: 'carlos', topic: 'interlock', priority: 0.68 },
+                    ],
+                    beliefs: [
+                        { id: 'hannah-b1', topic: 'interlock', statement: 'HMI pedestal emergency stop loop tested green before cycle start.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2421,9 +2663,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'sora', at: [-1.05, 1.02, 0.0], yaw: -0.45, look: HUMAN_LOOKS.sora_creative },
                 { id: 'leo', at: [1.14, 0.48, 0.0], yaw: 2.75, look: HUMAN_LOOKS.leo_creative },
             ];
-            humanPolicies = [
-                { id: 'sora-act', kind: 'humanoid', unit: 'sora', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'leo', seconds: 10 }] },
-                { id: 'leo-act', kind: 'humanoid', unit: 'leo', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'sora', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'sora',
+                    name: 'Sora',
+                    role: 'mastering_engineer',
+                    at: [-1.05, 1.02, 0.0],
+                    yaw: -0.45,
+                    look: HUMAN_LOOKS.sora_creative,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.90, conscientiousness: 0.78, extraversion: 0.64, agreeableness: 0.76, neuroticism: 0.24, expressiveness: 0.72, tempo: 0.54 },
+                    vocalProfile: { pitchHz: 214, formantScale: 1.09, speakingRateWps: 2.60, level: 0.21 },
+                    goals: [
+                        { id: 'sora-check-meters', kind: 'monitor_equipment', description: 'Monitor outboard VU meter bridge and DAW display', targetId: 'studio-bridge', priority: 0.78, recurring: true },
+                        { id: 'sora-sync-leo', kind: 'coordinate_with', description: 'Discuss stereo mix balance with Leo', peerId: 'leo', topic: 'mix', priority: 0.70 },
+                    ],
+                    beliefs: [
+                        { id: 'sora-b1', topic: 'mix', statement: 'Scene four master bus peaks at minus one decibel true peak with clean low end.' },
+                    ],
+                },
+                {
+                    id: 'leo',
+                    name: 'Leo',
+                    role: 'sound_designer',
+                    at: [1.14, 0.48, 0.0],
+                    yaw: 2.75,
+                    look: HUMAN_LOOKS.leo_creative,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.88, conscientiousness: 0.72, extraversion: 0.72, agreeableness: 0.80, neuroticism: 0.22, expressiveness: 0.74, tempo: 0.60 },
+                    vocalProfile: { pitchHz: 128, formantScale: 0.95, speakingRateWps: 2.70, level: 0.22 },
+                    goals: [
+                        { id: 'leo-check-midi', kind: 'monitor_equipment', description: 'Check tactile MIDI controller pad levels and monitors', targetId: 'studio-midi', priority: 0.72, recurring: true },
+                        { id: 'leo-sync-sora', kind: 'coordinate_with', description: 'Coordinate foley stem timing with Sora', peerId: 'sora', topic: 'stems', priority: 0.66 },
+                    ],
+                    beliefs: [
+                        { id: 'leo-b1', topic: 'stems', statement: 'All spatial foley stems are aligned and ready for final bounce.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2493,10 +2770,62 @@ export function buildWorkplaceEnvironment({
                 { id: 'leo', at: [-1.08, 1.24, 0.0], yaw: -0.25, look: HUMAN_LOOKS.leo_creative },
                 { id: 'aisha', at: [-0.34, 1.38, 0.0], yaw: -2.40, look: HUMAN_LOOKS.aisha_sre },
             ];
-            humanPolicies = [
-                { id: 'maya-act', kind: 'humanoid', unit: 'maya', repeat: true, routine: [{ do: 'idle', activity: 'type', at: [0.64, 0.68, 0.76], seconds: 10 }] },
-                { id: 'leo-act', kind: 'humanoid', unit: 'leo', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'aisha', seconds: 10 }] },
-                { id: 'aisha-act', kind: 'humanoid', unit: 'aisha', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'leo', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'maya',
+                    name: 'Maya',
+                    role: 'product_lead',
+                    at: [0.64, 1.38, 0.0],
+                    yaw: -Math.PI / 2,
+                    look: HUMAN_LOOKS.maya,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.80, conscientiousness: 0.86, extraversion: 0.70, agreeableness: 0.76, neuroticism: 0.22, expressiveness: 0.66, tempo: 0.58 },
+                    vocalProfile: { pitchHz: 212, formantScale: 1.08, speakingRateWps: 2.70, level: 0.21 },
+                    goals: [
+                        { id: 'maya-review-laptop', kind: 'review_display', description: 'Review standup action items on communal table laptop', targetId: 'cw-laptop-2s', priority: 0.78, recurring: true },
+                        { id: 'maya-sync-team', kind: 'coordinate_with', description: 'Sync sprint milestones with Aisha', peerId: 'aisha', topic: 'standup', priority: 0.66 },
+                    ],
+                    beliefs: [
+                        { id: 'maya-b1', topic: 'standup', statement: 'Standup notes are captured and design handoff starts this afternoon.' },
+                    ],
+                },
+                {
+                    id: 'leo',
+                    name: 'Leo',
+                    role: 'interaction_designer',
+                    at: [-1.08, 1.24, 0.0],
+                    yaw: -0.25,
+                    look: HUMAN_LOOKS.leo_creative,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.88, conscientiousness: 0.72, extraversion: 0.76, agreeableness: 0.82, neuroticism: 0.20, expressiveness: 0.74, tempo: 0.60 },
+                    vocalProfile: { pitchHz: 128, formantScale: 0.95, speakingRateWps: 2.68, level: 0.22 },
+                    goals: [
+                        { id: 'leo-sync-aisha', kind: 'coordinate_with', description: 'Review prototype feedback with Aisha', peerId: 'aisha', topic: 'prototype', priority: 0.72 },
+                        { id: 'leo-check-laptop', kind: 'review_display', description: 'Check live demo on main laptop display', targetId: 'monitor', priority: 0.64, recurring: true },
+                    ],
+                    beliefs: [
+                        { id: 'leo-b1', topic: 'prototype', statement: 'The new onboarding prototype tested smoothly with two user cohorts.' },
+                    ],
+                },
+                {
+                    id: 'aisha',
+                    name: 'Aisha',
+                    role: 'platform_engineer',
+                    at: [-0.34, 1.38, 0.0],
+                    yaw: -2.40,
+                    look: HUMAN_LOOKS.aisha_sre,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.76, conscientiousness: 0.88, extraversion: 0.64, agreeableness: 0.78, neuroticism: 0.20, expressiveness: 0.64, tempo: 0.56 },
+                    vocalProfile: { pitchHz: 208, formantScale: 1.07, speakingRateWps: 2.72, level: 0.22 },
+                    goals: [
+                        { id: 'aisha-sync-leo', kind: 'coordinate_with', description: 'Coordinate API integration with Leo', peerId: 'leo', topic: 'api', priority: 0.70 },
+                        { id: 'aisha-check-laptop', kind: 'review_display', description: 'Inspect live terminal logs on shared laptop', targetId: 'monitor', priority: 0.62, recurring: true },
+                    ],
+                    beliefs: [
+                        { id: 'aisha-b1', topic: 'api', statement: 'The websocket telemetry endpoint is live in staging for prototype testing.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2623,9 +2952,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'sora', at: [-1.05, 0.92, 0.0], yaw: -0.45, look: HUMAN_LOOKS.sora_creative },
                 { id: 'leo', at: [1.14, 0.62, 0.0], yaw: 2.70, look: HUMAN_LOOKS.leo_creative },
             ];
-            humanPolicies = [
-                { id: 'sora-act', kind: 'humanoid', unit: 'sora', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'leo', seconds: 10 }] },
-                { id: 'leo-act', kind: 'humanoid', unit: 'leo', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'sora', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'sora',
+                    name: 'Sora',
+                    role: 'piano_instructor',
+                    at: [-1.05, 0.92, 0.0],
+                    yaw: -0.45,
+                    look: HUMAN_LOOKS.sora_creative,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.92, conscientiousness: 0.84, extraversion: 0.60, agreeableness: 0.82, neuroticism: 0.18, expressiveness: 0.74, tempo: 0.50 },
+                    vocalProfile: { pitchHz: 214, formantScale: 1.09, speakingRateWps: 2.50, level: 0.21 },
+                    goals: [
+                        { id: 'sora-observe-piano', kind: 'inspect_target', description: 'Listen to acoustic phrasing and watch keyboard articulation', targetId: 'piano-body', priority: 0.82, recurring: true },
+                        { id: 'sora-sync-leo', kind: 'coordinate_with', description: 'Share acoustic tuning feedback with Leo', peerId: 'leo', topic: 'tuning', priority: 0.68 },
+                    ],
+                    beliefs: [
+                        { id: 'sora-b1', topic: 'tuning', statement: 'Middle C through D5 dampers are voiced evenly for the recital arpeggio.' },
+                    ],
+                },
+                {
+                    id: 'leo',
+                    name: 'Leo',
+                    role: 'acoustics_technician',
+                    at: [1.14, 0.62, 0.0],
+                    yaw: 2.70,
+                    look: HUMAN_LOOKS.leo_creative,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.84, conscientiousness: 0.80, extraversion: 0.66, agreeableness: 0.78, neuroticism: 0.20, expressiveness: 0.66, tempo: 0.54 },
+                    vocalProfile: { pitchHz: 128, formantScale: 0.95, speakingRateWps: 2.58, level: 0.22 },
+                    goals: [
+                        { id: 'leo-observe-piano', kind: 'monitor_equipment', description: 'Monitor conservatory piano action and room resonance', targetId: 'piano-body', priority: 0.76, recurring: true },
+                        { id: 'leo-sync-sora', kind: 'coordinate_with', description: 'Coordinate recital room acoustics with Sora', peerId: 'sora', topic: 'acoustics', priority: 0.64 },
+                    ],
+                    beliefs: [
+                        { id: 'leo-b1', topic: 'acoustics', statement: 'Cedar diffuser panels keep the recital room decay balanced around four hundred milliseconds.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2680,9 +3044,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'priya', at: [-0.95, 1.08, 0.0], yaw: -0.45, look: HUMAN_LOOKS.priya },
                 { id: 'sam', at: [1.08, 0.50, 0.0], yaw: 2.75, look: HUMAN_LOOKS.sam_sre },
             ];
-            humanPolicies = [
-                { id: 'priya-act', kind: 'humanoid', unit: 'priya', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'sam', seconds: 10 }] },
-                { id: 'sam-act', kind: 'humanoid', unit: 'sam', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'priya', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'priya',
+                    name: 'Priya',
+                    role: 'exam_proctor',
+                    at: [-0.95, 1.08, 0.0],
+                    yaw: -0.45,
+                    look: HUMAN_LOOKS.priya,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.70, conscientiousness: 0.92, extraversion: 0.46, agreeableness: 0.74, neuroticism: 0.22, expressiveness: 0.48, tempo: 0.46 },
+                    vocalProfile: { pitchHz: 215, formantScale: 1.09, speakingRateWps: 2.45, level: 0.19 },
+                    goals: [
+                        { id: 'priya-observe-exam', kind: 'inspect_target', description: 'Observe drafting notebook and pencil work quietly', targetId: 'exam-notebook', priority: 0.80, recurring: true },
+                        { id: 'priya-sync-sam', kind: 'coordinate_with', description: 'Confirm exam timing sheet with Sam', peerId: 'sam', topic: 'exam', priority: 0.62 },
+                    ],
+                    beliefs: [
+                        { id: 'priya-b1', topic: 'exam', statement: 'Examination notebook and graphite drafting tools are ready at the maple table.' },
+                    ],
+                },
+                {
+                    id: 'sam',
+                    name: 'Sam',
+                    role: 'teaching_assistant',
+                    at: [1.08, 0.50, 0.0],
+                    yaw: 2.75,
+                    look: HUMAN_LOOKS.sam_sre,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.72, conscientiousness: 0.84, extraversion: 0.52, agreeableness: 0.76, neuroticism: 0.24, expressiveness: 0.52, tempo: 0.50 },
+                    vocalProfile: { pitchHz: 132, formantScale: 0.95, speakingRateWps: 2.50, level: 0.20 },
+                    goals: [
+                        { id: 'sam-check-board', kind: 'inspect_target', description: 'Verify rubric instructions on classroom whiteboard', targetId: 'exam-whiteboard', priority: 0.72, recurring: true },
+                        { id: 'sam-sync-priya', kind: 'coordinate_with', description: 'Confirm grading rubric alignment with Priya', peerId: 'priya', topic: 'rubric', priority: 0.60 },
+                    ],
+                    beliefs: [
+                        { id: 'sam-b1', topic: 'rubric', statement: 'Drafting rubric tolerances are posted on the front whiteboard.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2758,9 +3157,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'sam', at: [-1.05, 1.02, 0.0], yaw: -0.45, look: HUMAN_LOOKS.sam_sre },
                 { id: 'elena', at: [1.14, 0.52, 0.0], yaw: 2.75, look: HUMAN_LOOKS.elena_ops },
             ];
-            humanPolicies = [
-                { id: 'sam-act', kind: 'humanoid', unit: 'sam', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'elena', seconds: 10 }] },
-                { id: 'elena-act', kind: 'humanoid', unit: 'elena', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'sam', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'sam',
+                    name: 'Sam',
+                    role: 'hardware_test_engineer',
+                    at: [-1.05, 1.02, 0.0],
+                    yaw: -0.45,
+                    look: HUMAN_LOOKS.sam_sre,
+                    garmentType: 'apron',
+                    traits: { openness: 0.78, conscientiousness: 0.88, extraversion: 0.56, agreeableness: 0.70, neuroticism: 0.22, expressiveness: 0.56, tempo: 0.54 },
+                    vocalProfile: { pitchHz: 132, formantScale: 0.95, speakingRateWps: 2.62, level: 0.22 },
+                    goals: [
+                        { id: 'sam-check-scope', kind: 'monitor_equipment', description: 'Monitor oscilloscope waveform and breadboard tactile switch test', targetId: 'bench-scope', priority: 0.82, recurring: true },
+                        { id: 'sam-sync-elena', kind: 'coordinate_with', description: 'Coordinate bench power supply voltage limits with Elena', peerId: 'elena', topic: 'circuit', priority: 0.70 },
+                    ],
+                    beliefs: [
+                        { id: 'sam-b1', topic: 'circuit', statement: 'The bench supply is current limited to five hundred milliamps for breadboard switch verification.' },
+                    ],
+                },
+                {
+                    id: 'elena',
+                    name: 'Elena',
+                    role: 'electronics_technician',
+                    at: [1.14, 0.52, 0.0],
+                    yaw: 2.75,
+                    look: HUMAN_LOOKS.elena_ops,
+                    garmentType: 'apron',
+                    traits: { openness: 0.70, conscientiousness: 0.90, extraversion: 0.60, agreeableness: 0.76, neuroticism: 0.20, expressiveness: 0.60, tempo: 0.55 },
+                    vocalProfile: { pitchHz: 198, formantScale: 1.06, speakingRateWps: 2.65, level: 0.22 },
+                    goals: [
+                        { id: 'elena-check-breadboard', kind: 'inspect_target', description: 'Inspect breadboard LED indicators and M3 fastener block', targetId: 'breadboard-circuit', priority: 0.78, recurring: true },
+                        { id: 'elena-sync-sam', kind: 'coordinate_with', description: 'Confirm ESD mat grounding with Sam', peerId: 'sam', topic: 'esd', priority: 0.66 },
+                    ],
+                    beliefs: [
+                        { id: 'elena-b1', topic: 'esd', statement: 'ESD workbench mat grounding strap verified within one megohm.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -2885,9 +3319,44 @@ export function buildWorkplaceEnvironment({
                 { id: 'maya', at: [-0.95, 1.15, 0.0], yaw: -0.45, look: HUMAN_LOOKS.maya },
                 { id: 'leo', at: [1.14, 0.62, 0.0], yaw: 2.75, look: HUMAN_LOOKS.leo_creative },
             ];
-            humanPolicies = [
-                { id: 'maya-act', kind: 'humanoid', unit: 'maya', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'leo', seconds: 10 }] },
-                { id: 'leo-act', kind: 'humanoid', unit: 'leo', repeat: true, routine: [{ do: 'idle', activity: 'talk', with: 'maya', seconds: 10 }] },
+            humanPolicies = [];
+            humanAgents = [
+                {
+                    id: 'maya',
+                    name: 'Maya',
+                    role: 'household_resident',
+                    at: [-0.95, 1.15, 0.0],
+                    yaw: -0.45,
+                    look: HUMAN_LOOKS.maya,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.76, conscientiousness: 0.80, extraversion: 0.68, agreeableness: 0.80, neuroticism: 0.22, expressiveness: 0.68, tempo: 0.54 },
+                    vocalProfile: { pitchHz: 212, formantScale: 1.08, speakingRateWps: 2.60, level: 0.21 },
+                    goals: [
+                        { id: 'maya-check-cabinet', kind: 'inspect_target', description: 'Check oak cabinet door and drawer organization', targetId: 'cabinet-body', priority: 0.74, recurring: true },
+                        { id: 'maya-sync-leo', kind: 'coordinate_with', description: 'Coordinate household tidying checklist with Leo', peerId: 'leo', topic: 'cabinet', priority: 0.66 },
+                    ],
+                    beliefs: [
+                        { id: 'maya-b1', topic: 'cabinet', statement: 'The top cabinet drawer holds spare chargers and the wall toggle controls the nook lamp.' },
+                    ],
+                },
+                {
+                    id: 'leo',
+                    name: 'Leo',
+                    role: 'household_partner',
+                    at: [1.14, 0.62, 0.0],
+                    yaw: 2.75,
+                    look: HUMAN_LOOKS.leo_creative,
+                    garmentType: 'shirt',
+                    traits: { openness: 0.82, conscientiousness: 0.72, extraversion: 0.74, agreeableness: 0.82, neuroticism: 0.20, expressiveness: 0.70, tempo: 0.56 },
+                    vocalProfile: { pitchHz: 128, formantScale: 0.95, speakingRateWps: 2.62, level: 0.22 },
+                    goals: [
+                        { id: 'leo-check-switch', kind: 'inspect_target', description: 'Check hallway light switch pier and side table', targetId: 'light-switch-plate', priority: 0.70, recurring: true },
+                        { id: 'leo-sync-maya', kind: 'coordinate_with', description: 'Coordinate safe robot assistance space with Maya', peerId: 'maya', topic: 'nook', priority: 0.64 },
+                    ],
+                    beliefs: [
+                        { id: 'leo-b1', topic: 'nook', statement: 'The nook floor is clear so the assistant can open the cabinet door freely.' },
+                    ],
+                },
             ];
         }
         cameraPresets = {
@@ -3020,6 +3489,7 @@ export function buildWorkplaceEnvironment({
         cadBodyLooks,
         humans,
         humanPolicies,
+        humanAgents,
         preset: key,
         meta,
         hasComputer,

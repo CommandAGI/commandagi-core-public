@@ -51,6 +51,7 @@ import { groundAt } from '../../domain/world/sim-paths.js';
 import { mountOf } from '../../domain/world/g1-camera.js';
 import { g1Model, lowCmdSet, handCmdSet, locoProblem, UPPER_MOTORS } from '../../domain/world/g1.js';
 import { DeviceLifecycleTracker } from '../../domain/world/device-lifecycle.js';
+import { MultiphysicsCoupler } from '../../domain/world/multiphysics-coupler.js';
 const S = Math.SQRT1_2;
 /** How far (m) a robot's link may come into a fixed body before its servo stalls. */
 const CONTACT_SLOP = 0.0002;
@@ -243,6 +244,8 @@ class MetreCollider {
     get handle() { return this.raw.handle; }
     translation() { return vec3(this.raw.translation(), 1 / this.k); }
     rotation() { return this.raw.rotation(); }
+    friction() { return this.raw.friction(); }
+    setFriction(mu) { this.raw.setFriction(mu); }
     containsPoint(p) { return this.raw.containsPoint(vec3(p, this.k)); }
     /** The contact with another MetreCollider within `prediction` metres: distance and points in metres. */
     contactCollider(other, prediction) {
@@ -272,6 +275,9 @@ class MetreBody {
     addForce(f, wake) { this.raw.addForce(vec3(f, this.k), wake); }
     addTorque(t, wake) { this.raw.addTorque(vec3(t, this.k * this.k), wake); }
     addForceAtPoint(f, p, wake) { this.raw.addForceAtPoint(vec3(f, this.k), vec3(p, this.k), wake); }
+    applyImpulse(j, wake) { this.raw.applyImpulse(vec3(j, this.k), wake); }
+    applyTorqueImpulse(t, wake) { this.raw.applyTorqueImpulse(vec3(t, this.k * this.k), wake); }
+    applyImpulseAtPoint(j, p, wake) { this.raw.applyImpulseAtPoint(vec3(j, this.k), vec3(p, this.k), wake); }
     worldCom() { return vec3(this.raw.worldCom(), 1 / this.k); }
     resetForces(wake) { this.raw.resetForces(wake); }
     resetTorques(wake) { this.raw.resetTorques(wake); }
@@ -422,15 +428,38 @@ export class SimEngine {
             if (ext && item.id !== undefined) map.set(item.id, ext);
             return cleaned ?? item;
         }) : list;
-        const validatedSource = (sourceScene.batteries || sourceScene.docks)
+        // Preserve optional bidirectional multiphysics coupler config across validateSim.
+        const MULTIPHYSICS_TOP_KEYS = ['multiphysics', 'softTissues', 'vibrationStructures', 'thermalFrictionCouplings', 'electromechanicalJoints'];
+        const hasMultiphysics = MULTIPHYSICS_TOP_KEYS.some(k => sourceScene[k] !== undefined);
+        let multiphysicsConfig = null;
+        if (hasMultiphysics) {
+            multiphysicsConfig = {
+                ...(sourceScene.multiphysics && typeof sourceScene.multiphysics === 'object' ? sourceScene.multiphysics : {}),
+            };
+            if (sourceScene.softTissues !== undefined)
+                multiphysicsConfig.softTissues = [...(multiphysicsConfig.softTissues ?? []), ...sourceScene.softTissues];
+            if (sourceScene.vibrationStructures !== undefined)
+                multiphysicsConfig.vibrationStructures = [...(multiphysicsConfig.vibrationStructures ?? []), ...sourceScene.vibrationStructures];
+            if (sourceScene.thermalFrictionCouplings !== undefined)
+                multiphysicsConfig.thermalFrictionCouplings = [...(multiphysicsConfig.thermalFrictionCouplings ?? []), ...sourceScene.thermalFrictionCouplings];
+            if (sourceScene.electromechanicalJoints !== undefined)
+                multiphysicsConfig.electromechanicalJoints = [...(multiphysicsConfig.electromechanicalJoints ?? []), ...sourceScene.electromechanicalJoints];
+        }
+        let validatedSource = (sourceScene.batteries || sourceScene.docks || hasMultiphysics)
             ? {
                 ...sourceScene,
                 ...(sourceScene.batteries ? { batteries: stripExtras(sourceScene.batteries, BATTERY_EXTRA_KEYS, batteryExtras) } : {}),
                 ...(sourceScene.docks ? { docks: stripExtras(sourceScene.docks, DOCK_EXTRA_KEYS, dockExtras) } : {}),
             }
             : sourceScene;
+        if (hasMultiphysics) {
+            for (const k of MULTIPHYSICS_TOP_KEYS)
+                delete validatedSource[k];
+        }
         validateSim(validatedSource);
         const { scene, values } = resolveSim(validatedSource, overrides);
+        if (multiphysicsConfig)
+            scene.multiphysics = multiphysicsConfig;
         for (const b of scene.batteries ?? []) {
             const ext = batteryExtras.get(b.id);
             if (ext) Object.assign(b, ext);
@@ -645,6 +674,10 @@ export class SimEngine {
         this.tmpFrame = new Float64Array(this.frameSize);
         this._frameLayout = null;
         this.buildReach();
+        // Unified bidirectional multiphysics coupler: null (zero step overhead) unless declared on scene.
+        this.coupler = (scene.multiphysics && scene.multiphysics.enabled !== false)
+            ? new MultiphysicsCoupler(scene.multiphysics, { gravity: this.gravity, dt: this.dt })
+            : null;
     }
     /** The collider descriptions of a body's shape (Rapier's units), before its mass, friction and groups are set. */
     shapeColliders(b) {
@@ -2814,6 +2847,10 @@ export class SimEngine {
                 p.err = this.vars[p.slot] - p.pending;
             }
     }
+    /** Live telemetry from the unified bidirectional multiphysics coupler (or null if unused). */
+    multiphysicsState() {
+        return this.coupler ? this.coupler.state() : null;
+    }
     /** Advance one fixed step. */
     step() {
         const { vars, dt } = this;
@@ -3056,6 +3093,8 @@ export class SimEngine {
                 for (const rb of pair)
                     if (rb.raw.isSleeping())
                         rb.raw.wakeUp();
+        if (this.coupler)
+            this.coupler.preStep(this, dt);
         this.world?.step(this.events ?? undefined, this.hooks ?? undefined);
         if (this.seats?.size)
             this.seatHold();
@@ -3065,6 +3104,8 @@ export class SimEngine {
             this.measureContacts();
         if (this.batteries.length)
             this.stepBatteries();
+        if (this.coupler)
+            this.coupler.postStep(this, dt);
         this.stepScrews();
         if (this.linkOf?.size)
             this.robotLoads();
@@ -4550,11 +4591,20 @@ export class SimEngine {
             let admissibleTau = 0, tau = 0;
             if (pScale > 0) {
                 const scaledCmd = pScale === 1 ? requestedTau : requestedTau * pScale;
-                admissibleTau = Math.max(-effMax, Math.min(effMax, scaledCmd));
-                tau = scaledCmd - m.friction * Math.tanh(dq / 0.05);
-                tau = Math.max(-effMax, Math.min(effMax, Number.isFinite(tau) ? tau : 0));
-                if (Math.abs(dq) >= m.max_speed && tau * dq > 0)
-                    tau = 0;
+                if (this.coupler && this.coupler.electromechanicalJoints.has(m.id)) {
+                    const bat = this.batteries.find(b => b.spec.unit === unit);
+                    const em = this.coupler.limitElectromechanicalTorque(m.id, scaledCmd, dq, bat ? bat.voltage : null, pScale);
+                    admissibleTau = Math.max(-effMax, Math.min(effMax, em.torqueNm));
+                    tau = admissibleTau - m.friction * Math.tanh(dq / 0.05);
+                    tau = Math.max(-effMax, Math.min(effMax, Number.isFinite(tau) ? tau : 0));
+                }
+                else {
+                    admissibleTau = Math.max(-effMax, Math.min(effMax, scaledCmd));
+                    tau = scaledCmd - m.friction * Math.tanh(dq / 0.05);
+                    tau = Math.max(-effMax, Math.min(effMax, Number.isFinite(tau) ? tau : 0));
+                    if (Math.abs(dq) >= m.max_speed && tau * dq > 0)
+                        tau = 0;
+                }
             }
             const powerW = tau * dq;
             m.q = th;

@@ -86,7 +86,7 @@ export function restoreInto(live, cap, keep = false) {
  */
 const BUILT = 'devices nedoWeights source R scene values hz dt layout heldIndex recordEvery k gravity bodies bodyList bodyByHandle linkOf fixedBodies contacts hooks events interlocks air joints jointValues torqueMotors screws mates particles grids benches bodySlots robotSlots gridSlots particleSlots entityList systems contactSlots opticsSlots vars slotNames reach dynamicList entityScratch exprForces sourceFns electrodeFns particleFns motions env refs usedBodies usedGrids usedParticles usesTime colliders anchors deformables hasRodAttach wireJoints socketGrids frameSize tmpFrame digest history cutting world aircraft robots units turns people docks g1Models guards unitGroupOf personUnits physSystems muscleJoint lifecycleTracker _frameLayout _frameBodies _frameRobots _frameAircraft _frameGrids _frameParticles _frameCloths _frameRods _frameSystems _frameOptics _frameJoints _frameFaces _frameContacts _frameBatteries';
 const STEP = 'v0 sensed sensedAt pushed';
-const STATE = 'step_ grab tracks trips hadForces grabbed grabbedSet tips seats assists goals motorPaths motorGains rolling pdMotors locos armSdks batteries lidarNext faces statuses holds ownGroups ghosts grounds minds muscles actuatorAccounting lifecycle';
+const STATE = 'step_ grab tracks trips hadForces grabbed grabbedSet tips seats assists goals motorPaths motorGains rolling pdMotors locos armSdks batteries lidarNext faces statuses holds ownGroups ghosts grounds minds muscles actuatorAccounting lifecycle coupler';
 export const KNOWN_FIELDS = new Set(`${BUILT} ${STEP} ${STATE}`.split(' '));
 const ROBOT_FIELDS = new Set('id entry model place state links order fk held queue substeps contact depths skins senses jointChannel channelJoint tripped base'.split(' '));
 const posed = b => capture({ p: b.p, q: b.q, v: b.v, w: b.w, last: b.last }, `the pose of ${b.id}`);
@@ -179,7 +179,9 @@ export function snapshotOf(e) {
             // Each person's internal mind state (personality, emotions, beliefs, thoughts, gaze).
             minds: e.minds?.size ? capture([...e.minds], 'the minds') : null,
             // Each muscle-actuated unit's joint activation/target/torque state.
-            muscles: e.muscles?.size ? [...e.muscles].map(([unit, m]) => [unit, [...m.joints].map(([cid, jm]) => [cid, jm.target, jm.smoothTarget, jm.act, jm.torque, jm.cap, jm.power])]) : null
+            muscles: e.muscles?.size ? [...e.muscles].map(([unit, m]) => [unit, [...m.joints].map(([cid, jm]) => [cid, jm.target, jm.smoothTarget, jm.act, jm.torque, jm.cap, jm.power])]) : null,
+            // Unified bidirectional multiphysics coupler state (soft tissues, modal vibration, thermal/tribology, EM, audit).
+            coupler: e.coupler ? capture(e.coupler.save(), 'the multiphysics coupler') : null,
         };
     }
     catch (err) {
@@ -343,6 +345,8 @@ export function loadSnapshot(e, snap) {
                 Object.assign(jm, { target, smoothTarget, act, torque, cap, power });
         }
     }
+    if (snap.coupler && e.coupler)
+        e.coupler.load(snap.coupler);
     if (snap.tips)
         e.tips = new Map(snap.tips.map(([key, handle, version, local]) => [key, { collider: e.world.getCollider(handle), version, local }]));
     if (e.benches.length)

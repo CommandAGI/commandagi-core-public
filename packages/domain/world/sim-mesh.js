@@ -7,6 +7,13 @@ import { convexHull } from './convex.js';
 import { heatColor, heatScale } from './tactile.js';
 import { rodLawOfSpec } from './sim-rod.js';
 import { lookShape, bodyId, floatingDynamics } from './sim-bodies.js';
+import {
+    diffuseSkinningWeights,
+    applyAnatomicalRelief,
+    computeDualQuaternionSkinning,
+    resolveAnatomySpecFromLook,
+    SoftTissueBodySolver,
+} from './human-anatomy.js';
 const SEG = 20, RINGS = 8;
 const tri = (out, n, a, b, c, na, nb, nc) => { out.p.push(...a, ...b, ...c); out.n.push(...(na ?? n), ...(nb ?? n), ...(nc ?? n)); };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -705,7 +712,7 @@ function itemColour(it, look, mean) {
     if (it.name === 'skin')
         return look.skin ? { scale: look.skin.map((x, j) => x / (mean?.[j] ?? 0.75)) } : null;
     if (it.name === 'brows' || it.name.startsWith('hair:'))
-        return look.hair ? { scale: look.hair } : null;
+        return Array.isArray(look.hair) && look.hair.length >= 3 ? { scale: look.hair } : { scale: [0.18, 0.13, 0.09] };
     const dye = it.name.startsWith('footwear:') ? look.shoes : it.name.endsWith(':top') ? look.top : it.name.endsWith(':bottom') ? look.bottom : null;
     return dye ? { dye } : null;
 }
@@ -746,7 +753,11 @@ export function skinnedLook(person, meshes, bodies) {
         return nodesLook(person, meshes, bodies);
     if (!P || !B || !dyn?.look)
         return null;
-    const shape = lookShape(dyn.look, look);
+    const anatomySpec = resolveAnatomySpecFromLook(look);
+    const shapeLook = (look.anatomy && !Number.isFinite(look.height_m))
+        ? { ...look, height_m: anatomySpec.skeletal.statureM }
+        : look;
+    const shape = lookShape(dyn.look, shapeLook);
     // The body: its average, moved along each component by the corners it is made of, scaled to its height (mm).
     const k = B.k, c = new Float64Array(k), races = dyn.look.shape?.races ?? [];
     for (const [i, x] of shape.corners)
@@ -850,6 +861,7 @@ export function skinnedLook(person, meshes, bodies) {
     const faceMoves = P.faces?.length ? P.faces.map((f, fi) => { const mv = new Map(); for (let i = 0; i < f.vertices.length; i++)
         mv.set(f.vertices[i], [f.moves[3 * i], f.moves[3 * i + 1], f.moves[3 * i + 2]]); return [fi, mv]; }) : null;
     const out = [];
+    let skinRelief = null;
     for (const it of items) {
         const n = it.refs.length / 3, pos = new Float32Array(n * 3);
         // The proxy's own scale: its reference lengths on this body over theirs on the average masculine body.
@@ -941,8 +953,52 @@ export function skinnedLook(person, meshes, bodies) {
                 uvs[2 * kk + 1] = it.uvs[2 * v + 1];
             }
         });
+        // Clean arch-aligned UVs [0..1, 0..1] for MakeHuman eyebrows & drop buried internal backing triangles
+        // so feathered eyebrow hair-stroke alpha maps render with soft natural hairs and zero rectangular edges.
+        if (it.name === 'brows' && uvs) {
+            // Find front-most brow ridge X per side (left y > 0, right y < 0) to detect visible brow strip vs internal backing
+            let maxXL = -Infinity, maxXR = -Infinity;
+            const localX = new Float32Array(m), localY = new Float32Array(m), localZ = new Float32Array(m);
+            for (let kk = 0; kk < m; kk++) {
+                const wx = rest[3 * kk] - at[0] * 1000, wy = rest[3 * kk + 1] - at[1] * 1000;
+                const lx = cs * wx + sn * wy, ly = -sn * wx + cs * wy, lz = rest[3 * kk + 2] - at[2] * 1000;
+                localX[kk] = lx; localY[kk] = ly; localZ[kk] = lz;
+                if (ly >= 0 && lx > maxXL) maxXL = lx;
+                if (ly < 0 && lx > maxXR) maxXR = lx;
+            }
+            // Compute per-side (ayMin..ayMax) and (zMin..zMax) over visible front brow vertices (within 18 mm of brow front)
+            let ayMin = Infinity, ayMax = -Infinity, zMin = Infinity, zMax = -Infinity;
+            for (let kk = 0; kk < m; kk++) {
+                const mx = localY[kk] >= 0 ? maxXL : maxXR;
+                if (localX[kk] < mx - 18) continue;
+                const ay = Math.abs(localY[kk]);
+                if (ay < ayMin) ayMin = ay;
+                if (ay > ayMax) ayMax = ay;
+                if (localZ[kk] < zMin) zMin = localZ[kk];
+                if (localZ[kk] > zMax) zMax = localZ[kk];
+            }
+            const aySpan = Math.max(1, ayMax - ayMin);
+            const zSpan = Math.max(1, zMax - zMin);
+            for (let t = 0; t + 2 < m; t += 3) {
+                const mx = (localY[t] + localY[t + 1] + localY[t + 2]) >= 0 ? maxXL : maxXR;
+                const avgX = (localX[t] + localX[t + 1] + localX[t + 2]) / 3;
+                const hiddenBack = avgX < mx - 18;
+                for (let q = 0; q < 3; q++) {
+                    const kk = t + q;
+                    if (hiddenBack) {
+                        uvs[2 * kk] = 0.0;
+                        uvs[2 * kk + 1] = 0.0;
+                    } else {
+                        const bu = Math.max(0, Math.min(1, (Math.abs(localY[kk]) - ayMin) / aySpan));
+                        const bv = Math.max(0, Math.min(1, (localZ[kk] - zMin) / zSpan));
+                        uvs[2 * kk] = bu;
+                        uvs[2 * kk + 1] = bv;
+                    }
+                }
+            }
+        }
         // Fix cylindrical UV wraparound seam per triangle so RepeatWrapping continues smoothly with zero seam stripe.
-        if (uvs && it.wrap_u) {
+        if (uvs && it.wrap_u && it.name !== 'brows') {
             for (let t = 0; t < m; t += 3) {
                 const u0 = uvs[2 * t], u1 = uvs[2 * (t + 1)], u2 = uvs[2 * (t + 2)];
                 if (Math.max(u0, u1, u2) - Math.min(u0, u1, u2) > 0.5) {
@@ -952,7 +1008,74 @@ export function skinnedLook(person, meshes, bodies) {
                 }
             }
         }
-        const part = { name: it.name, rest, restNormals, index, weight, colors, ...(uvs ? { uvs } : {}), material: { name: it.material, metallic: 0, roughness: it.roughness }, positions: new Float32Array(m * 3), normals: new Float32Array(m * 3) };
+        // Diffused multi-bone skinning weights + 6-layer musculoskeletal/adipose anatomical sculpting on skin mesh
+        let meshPbr = null;
+        let meshRelief = null;
+        if (it.name === 'skin') {
+            const diff = diffuseSkinningWeights(rest, index, weight, slots, { iterations: 12, lambda: 0.48 });
+            meshRelief = applyAnatomicalRelief(rest, restNormals, colors, { ...look, pediatric: shape.pediatric ?? 0 }, {
+                at,
+                yaw: person.yaw,
+                slots,
+                index,
+                weight,
+                weld: diff.weld,
+                anatomySpec,
+            });
+            skinRelief = meshRelief;
+            const skinSet = P.pbr?.sets?.skin;
+            if (skinSet && P.pbr?.images) {
+                meshPbr = {
+                    set: skinSet,
+                    normal: P.pbr.images[skinSet.normal] ?? null,
+                    roughness: P.pbr.images[skinSet.roughness] ?? null,
+                };
+            }
+        } else if (it.name.startsWith('hair:')) {
+            const hairSet = P.pbr?.sets?.hair;
+            if (hairSet && P.pbr?.images) {
+                meshPbr = {
+                    set: hairSet,
+                    normal: P.pbr.images[hairSet.normal] ?? null,
+                    roughness: P.pbr.images[hairSet.roughness] ?? null,
+                };
+            }
+        } else if (it.name.startsWith('outfit:')) {
+            diffuseSkinningWeights(rest, index, weight, slots, { iterations: 10, lambda: 0.45 });
+        }
+        const anatomyMeta = {
+            muscle: look.muscle ?? 0.55,
+            weight: look.weight ?? 0.45,
+            body: look.body ?? 'masculine',
+            pediatric: shape.pediatric ?? 0,
+            preset: anatomySpec.preset,
+        };
+        const part = {
+            name: it.name,
+            rest,
+            restNormals,
+            index,
+            weight,
+            colors,
+            ...(uvs ? { uvs } : {}),
+            ...(meshPbr ? { pbr: meshPbr } : {}),
+            ...(it.name === 'skin' ? {
+                anatomy: anatomyMeta,
+                anatomySpec,
+                ...(meshRelief?.tissueMap ? {
+                    tissueMap: meshRelief.tissueMap,
+                    weld: meshRelief.weld,
+                    opticalChannels: meshRelief.opticalChannels,
+                    opticalChannelsWelded: meshRelief.opticalChannelsWelded,
+                    tissueState: meshRelief.tissueState,
+                    tissueStateWelded: meshRelief.tissueStateWelded,
+                    nailMaskWelded: meshRelief.nailMaskWelded,
+                } : {}),
+            } : {}),
+            material: { name: it.material, metallic: 0, roughness: it.roughness },
+            positions: new Float32Array(m * 3),
+            normals: new Float32Array(m * 3),
+        };
         // Its face's moves (the skin, the brows, the eyes): each unit's move of each corner it moves, as its refs' blend,
         // scaled to the body and turned by the yaw (mm).
         if (faceMoves && ['skin', 'brows', 'eyes'].includes(it.name)) {
@@ -992,7 +1115,28 @@ export function skinnedLook(person, meshes, bodies) {
         out.push(part);
     }
     const start = slots.map(id => { const r = person.rest?.[id]; if (r) return r; const b = byId.get(id); return { p: b?.at ?? [0, 0, 0], q: b?.rot ?? [0, 0, 0, 1] }; });
-    return { meshes: out, slots, start, unit: person.id, ...(P.pbr ? { pbr: P.pbr } : {}), bakeMean: P.bake_mean ?? dyn.look.bake_mean };
+    const softTissueSolver = (skinRelief?.tissueMap && look.liveSoftTissue)
+        ? new SoftTissueBodySolver(skinRelief.tissueMap, anatomySpec)
+        : null;
+    return {
+        meshes: out,
+        slots,
+        start,
+        unit: person.id,
+        yaw: person.yaw ?? 0,
+        anatomy: { muscle: look.muscle ?? 0.55, weight: look.weight ?? 0.45, body: look.body ?? 'masculine', pediatric: shape.pediatric ?? 0, preset: anatomySpec.preset },
+        anatomySpec,
+        ...(skinRelief?.tissueMap ? {
+            tissueMap: skinRelief.tissueMap,
+            opticalChannels: skinRelief.opticalChannels,
+            tissueState: skinRelief.tissueState,
+            nailMaskWelded: skinRelief.nailMaskWelded,
+            createSoftTissueSolver: (opts) => new SoftTissueBodySolver(skinRelief.tissueMap, anatomySpec, opts),
+        } : {}),
+        ...(softTissueSolver ? { softTissueSolver } : {}),
+        ...(P.pbr ? { pbr: P.pbr } : {}),
+        bakeMean: P.bake_mean ?? dyn.look.bake_mean,
+    };
 }
 /**
  * How a loose garment follows its cloth (sim-bodies.js looseCloth: rings of particles about the body, the top held):
@@ -1080,11 +1224,17 @@ const qmat = ([x, y, z, w]) => [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 
 export function poseSkinned(look, poseOf, clothAt = null, faceOf = null) {
     const face = faceOf ? faceOf(look.unit) : null;
     const n = look.slots.length, M = new Float64Array(n * 12);
+    const boneQuats = new Array(n), boneTrans = new Array(n);
     look.slots.forEach((id, j) => {
         const now = poseOf(id), s0 = look.start[j];
-        if (!now)
+        if (!now) {
+            boneQuats[j] = null;
+            boneTrans[j] = null;
             return void M.set([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], j * 12);
-        // delta = T(p) R(q) R(q0)^T T(-p0), in millimetres.
+        }
+        boneQuats[j] = now.q;
+        boneTrans[j] = now.p;
+        // delta = T(p) R(q) R(q0)^T T(-p0), in millimetres (used for cloth/strand attachment frames).
         const R1 = qmat(now.q), R0 = qmat(s0.q), R = [0, 1, 2].flatMap(r => [0, 1, 2].map(c => R1[3 * r] * R0[3 * c] + R1[3 * r + 1] * R0[3 * c + 1] + R1[3 * r + 2] * R0[3 * c + 2]));
         const p0 = s0.p.map(v => v * 1000), p = now.p.map(v => v * 1000), t = [0, 1, 2].map(r => p[r] - (R[3 * r] * p0[0] + R[3 * r + 1] * p0[1] + R[3 * r + 2] * p0[2]));
         M.set([...R, ...t], j * 12);
@@ -1108,29 +1258,31 @@ export function poseSkinned(look, poseOf, clothAt = null, faceOf = null) {
                 }
             }
         }
-        for (let i = 0, v = 0; v < rest.length; i += 4, v += 3) {
-            const x = rest[v], y = rest[v + 1], z = rest[v + 2], a = restNormals[v], b = restNormals[v + 1], c = restNormals[v + 2];
-            let px = 0, py = 0, pz = 0, nx = 0, ny = 0, nz = 0;
-            for (let k = 0; k < 4; k++) {
-                const w = weight[i + k];
-                if (!w)
-                    continue;
-                const o = index[i + k] * 12;
-                px += w * (M[o] * x + M[o + 1] * y + M[o + 2] * z + M[o + 9]);
-                py += w * (M[o + 3] * x + M[o + 4] * y + M[o + 5] * z + M[o + 10]);
-                pz += w * (M[o + 6] * x + M[o + 7] * y + M[o + 8] * z + M[o + 11]);
-                nx += w * (M[o] * a + M[o + 1] * b + M[o + 2] * c);
-                ny += w * (M[o + 3] * a + M[o + 4] * b + M[o + 5] * c);
-                nz += w * (M[o + 6] * a + M[o + 7] * b + M[o + 8] * c);
+        // Antipodality-corrected Dual-Quaternion Skinning (DQS) + scapulohumeral rhythm & pose-space anatomy
+        // + optional live 6-layer SoftTissueBodySolver rest-space displacement
+        computeDualQuaternionSkinning(
+            rest,
+            restNormals,
+            index,
+            weight,
+            boneQuats,
+            boneTrans,
+            look.start,
+            positions,
+            normals,
+            {
+                slots: look.slots,
+                muscle: look.anatomy?.muscle ?? m.anatomy?.muscle ?? 0.72,
+                enablePoseAnatomy: m.name === 'skin' || String(m.name).startsWith('outfit:'),
+                ...(m.name === 'skin' && look.softTissueSolver ? {
+                    softTissueSolver: look.softTissueSolver,
+                    weld: m.weld ?? look.tissueMap?.weld,
+                    yaw: look.yaw ?? 0,
+                    _deformedRestBuf: (m._deformedRestBuf ??= new Float32Array(rest.length)),
+                    _deformedNrmBuf: (m._deformedNrmBuf ??= new Float32Array(restNormals.length)),
+                } : {}),
             }
-            const l = Math.hypot(nx, ny, nz) || 1;
-            positions[v] = px;
-            positions[v + 1] = py;
-            positions[v + 2] = pz;
-            normals[v] = nx / l;
-            normals[v + 1] = ny / l;
-            normals[v + 2] = nz / l;
-        }
+        );
         // A loose garment hangs where its cloth is: each vertex its four particles' blend and its offset at rest, the
         // offset turned as the body that holds the cloth has turned. The cloth's rings are smoothed round with
         // radius preservation so smoothing removes saw-tooth hems without shrinking the garment inward into the legs.
