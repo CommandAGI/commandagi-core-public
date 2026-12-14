@@ -84,9 +84,9 @@ export function restoreInto(live, cap, keep = false) {
  * `reach` (the fixed bodies in the world now, SimEngine.stepReach) is built: which are in is the Rapier world's own state,
  * and its next check puts in the same ones from the bodies' places and speeds.
  */
-const BUILT = 'devices nedoWeights source R scene values hz dt layout heldIndex recordEvery k gravity bodies bodyList bodyByHandle linkOf fixedBodies contacts hooks events interlocks air joints jointValues torqueMotors screws mates particles grids benches bodySlots robotSlots gridSlots particleSlots entityList systems contactSlots opticsSlots vars slotNames reach dynamicList entityScratch exprForces sourceFns electrodeFns particleFns motions env refs usedBodies usedGrids usedParticles usesTime colliders anchors deformables wireJoints socketGrids frameSize tmpFrame digest history cutting world aircraft robots units turns people docks g1Models guards unitGroupOf personUnits physSystems muscleJoint';
+const BUILT = 'devices nedoWeights source R scene values hz dt layout heldIndex recordEvery k gravity bodies bodyList bodyByHandle linkOf fixedBodies contacts hooks events interlocks air joints jointValues torqueMotors screws mates particles grids benches bodySlots robotSlots gridSlots particleSlots entityList systems contactSlots opticsSlots vars slotNames reach dynamicList entityScratch exprForces sourceFns electrodeFns particleFns motions env refs usedBodies usedGrids usedParticles usesTime colliders anchors deformables hasRodAttach wireJoints socketGrids frameSize tmpFrame digest history cutting world aircraft robots units turns people docks g1Models guards unitGroupOf personUnits physSystems muscleJoint lifecycleTracker _frameLayout _frameBodies _frameRobots _frameAircraft _frameGrids _frameParticles _frameCloths _frameRods _frameSystems _frameOptics _frameJoints _frameFaces _frameContacts _frameBatteries';
 const STEP = 'v0 sensed sensedAt pushed';
-const STATE = 'step_ grab tracks trips hadForces grabbed grabbedSet tips seats assists goals motorPaths motorGains rolling pdMotors locos armSdks batteries lidarNext faces statuses holds ownGroups ghosts grounds minds muscles';
+const STATE = 'step_ grab tracks trips hadForces grabbed grabbedSet tips seats assists goals motorPaths motorGains rolling pdMotors locos armSdks batteries lidarNext faces statuses holds ownGroups ghosts grounds minds muscles actuatorAccounting lifecycle';
 export const KNOWN_FIELDS = new Set(`${BUILT} ${STEP} ${STATE}`.split(' '));
 const ROBOT_FIELDS = new Set('id entry model place state links order fk held queue substeps contact depths skins senses jointChannel channelJoint tripped base'.split(' '));
 const posed = b => capture({ p: b.p, q: b.q, v: b.v, w: b.w, last: b.last }, `the pose of ${b.id}`);
@@ -161,12 +161,15 @@ export function snapshotOf(e) {
             // The joints driven at a speed, which keep their bodies awake (by their constraints' ids).
             rolling: e.rolling?.size ? [...e.rolling.keys()] : null,
             // A G1's joint actuators (each one's goal and what it read and gave last step), its loco and arm SDK commands,
-            // its battery's charge and its lidar's next scan.
-            pdMotors: e.pdMotors.map(m => [capture({ ...m.cmd }, `the goal of ${m.id}`), m.q, m.dq, m.tau]),
+            // its battery's charge/thermal/energy ledger and its lidar's next scan.
+            pdMotors: e.pdMotors.map(m => [capture({ ...m.cmd }, `the goal of ${m.id}`), m.q, m.dq, m.tau, m.requestedTau ?? m.tau, m.admissibleTau ?? m.tau, m.powerW ?? 0]),
             locos: capture([...e.locos], 'the loco commands'),
             armSdks: capture([...e.armSdks], 'the arm SDK commands'),
-            batteries: e.batteries.map(b => [b.wh, b.voltage, b.current, b.power, b.charging]),
+            batteries: e.batteries.map(b => [b.wh, b.voltage, b.current, b.power, b.charging, b.temp_c ?? 22, b.thermal_loss_w ?? 0, b.energy_in_j ?? 0, b.energy_out_j ?? 0, b.thermal_shutdown ? 1 : 0, b.initial_wh ?? b.wh]),
             lidarNext: [...e.lidarNext],
+            // Authoritative actuator effort/energy accounting and device/biological lifecycle state.
+            actuatorAccounting: capture(e.actuatorAccounting ?? {}, 'actuator accounting'),
+            lifecycle: capture(e.lifecycle ?? { units: {} }, 'device lifecycle'),
             // Who is a ghost now (their colliders' groups are the Rapier snapshot's), and each ground set given while it
             // ran (sim-engine.js groundCommand): its bodies by their handles in the Rapier snapshot.
             ghosts: [...e.ghosts],
@@ -235,6 +238,7 @@ export function loadSnapshot(e, snap) {
         e.world.free();
         e.world = world;
         rebind(e, world);
+        e._frameLayout = null;
         for (const [id, handle] of snap.joints)
             e.joints.set(id, world.getImpulseJoint(handle));
     }
@@ -307,11 +311,19 @@ export function loadSnapshot(e, snap) {
         e.rolling = new Map(snap.rolling.map(id => { const m = e.motorOf(id); return [id, [e.bodies.get(m.a).rb, e.bodies.get(m.b).rb]]; }));
     else
         e.rolling?.clear();
-    snap.pdMotors?.forEach(([cmd, q, dq, tau], i) => Object.assign(e.pdMotors[i], { cmd: { ...cmd }, q, dq, tau }));
+    snap.pdMotors?.forEach(([cmd, q, dq, tau, requestedTau = tau, admissibleTau = tau, powerW = 0], i) => Object.assign(e.pdMotors[i], { cmd: { ...cmd }, q, dq, tau, requestedTau, admissibleTau, powerW }));
     e.locos = new Map(restoreInto([], snap.locos ?? []));
     e.armSdks = new Map(restoreInto([], snap.armSdks ?? []));
-    snap.batteries?.forEach(([wh, voltage, current, power, charging], i) => Object.assign(e.batteries[i], { wh, voltage, current, power, charging }));
+    snap.batteries?.forEach(([wh, voltage, current, power, charging, temp_c = 22, thermal_loss_w = 0, energy_in_j = 0, energy_out_j = 0, thermal_shutdown = 0, initial_wh], i) => Object.assign(e.batteries[i], {
+        wh, voltage, current, power, charging,
+        temp_c, thermal_loss_w, energy_in_j, energy_out_j,
+        thermal_shutdown: !!thermal_shutdown,
+        ...(initial_wh !== undefined ? { initial_wh } : {}),
+    }));
     e.lidarNext = new Map(snap.lidarNext ?? []);
+    e.actuatorAccounting = restoreInto({}, snap.actuatorAccounting ?? {});
+    e.lifecycle = restoreInto({ units: {} }, snap.lifecycle ?? { units: {} });
+    e.lifecycleTracker?.bind(e.lifecycle);
     e.ghosts = new Set(snap.ghosts ?? []);
     e.grounds = new Map(restoreInto([], snap.grounds ?? []));
     for (const [unit, w, path] of snap.faces ?? []) {

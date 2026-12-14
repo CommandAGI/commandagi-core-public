@@ -50,6 +50,7 @@ import { physiologySystemId, physiologyCommandProblem, mindCommandProblem, apply
 import { groundAt } from '../../domain/world/sim-paths.js';
 import { mountOf } from '../../domain/world/g1-camera.js';
 import { g1Model, lowCmdSet, handCmdSet, locoProblem, UPPER_MOTORS } from '../../domain/world/g1.js';
+import { DeviceLifecycleTracker } from '../../domain/world/device-lifecycle.js';
 const S = Math.SQRT1_2;
 /** How far (m) a robot's link may come into a fixed body before its servo stalls. */
 const CONTACT_SLOP = 0.0002;
@@ -403,8 +404,42 @@ export class SimEngine {
         this.people = placedBodies.people.length ? placedBodies.people : (sourceScene.bodies ?? []).filter(b => b.robot && devices[b.robot.device]).map(b => ({ id: b.unit, device: b.robot.device, definition: devices[b.robot.device], at: b.robot.at, yaw: b.robot.yaw ?? 0, ...(b.robot.ghost ? { ghost: true } : {}) }));
         // An operations system's entities are bodies of the scene: each item's pool of them (sim-ops-bridge.js).
         sourceScene = opsScene(sourceScene);
-        validateSim(sourceScene);
-        const { scene, values } = resolveSim(sourceScene, overrides);
+        // Preserve optional physical-contact charging & thermal parameters on batteries/docks across validateSim.
+        const BATTERY_EXTRA_KEYS = ['charger_contact_id', 'contact_body', 'dock_body', 'thermal_mass_j_per_c', 'cooling_w_per_c'];
+        const DOCK_EXTRA_KEYS = ['contact_id', 'dock_body', 'contact_body'];
+        const batteryExtras = new Map(), dockExtras = new Map();
+        const stripExtras = (list, keys, map) => Array.isArray(list) ? list.map(item => {
+            if (!item || typeof item !== 'object') return item;
+            let cleaned = null, ext = null;
+            for (const k of keys) {
+                if (k in item) {
+                    cleaned ??= { ...item };
+                    ext ??= {};
+                    ext[k] = item[k];
+                    delete cleaned[k];
+                }
+            }
+            if (ext && item.id !== undefined) map.set(item.id, ext);
+            return cleaned ?? item;
+        }) : list;
+        const validatedSource = (sourceScene.batteries || sourceScene.docks)
+            ? {
+                ...sourceScene,
+                ...(sourceScene.batteries ? { batteries: stripExtras(sourceScene.batteries, BATTERY_EXTRA_KEYS, batteryExtras) } : {}),
+                ...(sourceScene.docks ? { docks: stripExtras(sourceScene.docks, DOCK_EXTRA_KEYS, dockExtras) } : {}),
+            }
+            : sourceScene;
+        validateSim(validatedSource);
+        const { scene, values } = resolveSim(validatedSource, overrides);
+        for (const b of scene.batteries ?? []) {
+            const ext = batteryExtras.get(b.id);
+            if (ext) Object.assign(b, ext);
+        }
+        for (const d of scene.docks ?? []) {
+            const ext = dockExtras.get(d.id);
+            if (ext) Object.assign(d, ext);
+        }
+        sourceScene = validatedSource;
         if (!rapier && ((scene.bodies ?? []).length || (scene.robots ?? []).length))
             throw Error('a simulation with bodies or robots needs an initialised Rapier module');
         this.devices = { ...devices };
@@ -536,9 +571,30 @@ export class SimEngine {
         this.locos = new Map();
         this.lidarNext = new Map();
         this.armSdks = new Map();
-        // Each battery: its charge now (Wh) and what it gave last step.
-        this.batteries = (scene.batteries ?? []).map(b => ({ spec: b, wh: b.capacity_wh * (b.soc ?? 100) / 100, voltage: b.v_full, current: 0, power: 0, charging: 0 }));
+        // Each battery: its charge now (Wh), thermal state (°C), energy ledger (J), and what it gave last step.
+        this.batteries = (scene.batteries ?? []).map(b => {
+            const wh = b.capacity_wh * (b.soc ?? 100) / 100;
+            const open = b.v_empty + (b.v_full - b.v_empty) * (wh / b.capacity_wh);
+            return {
+                spec: b,
+                wh,
+                initial_wh: wh,
+                voltage: open,
+                current: 0,
+                power: 0,
+                charging: 0,
+                temp_c: 22,
+                thermal_loss_w: 0,
+                energy_in_j: 0,
+                energy_out_j: 0,
+                thermal_shutdown: false,
+            };
+        });
         this.docks = scene.docks ?? [];
+        // Authoritative actuator effort & energy accounting + persistent device/tissue lifecycle tracker (plain-data state).
+        this.actuatorAccounting = {};
+        this.lifecycleTracker = new DeviceLifecycleTracker();
+        this.lifecycle = this.lifecycleTracker.state;
         // Each person's face (`faces`): its expression's units now, and the path in time a `face` command gave them.
         this.faces = new Map((scene.faces ?? []).map(f => [f.unit, { names: f.names, w: new Float64Array(f.names.length), path: null }]));
         // Each person's mind (`minds`: personality, emotions, beliefs, thoughts, gaze), mutable by `mind` commands.
@@ -1027,7 +1083,7 @@ export class SimEngine {
         if (c.motor && 'pd' in c.motor)
             // A joint actuator: its driver's PD law is applied as a torque each step (applyForces), not by Rapier's motor,
             // which has no torque limit.
-            this.pdMotors.push({ id: c.id, c, a: this.bodies.get(c.a), b: this.bodies.get(c.b), axis: ax, max: c.motor.max, max_speed: c.motor.max_speed ?? Infinity, friction: c.motor.friction ?? 0, cmd: { q: 0, dq: 0, tau: 0, kp: 0, kd: 0, ...c.motor.pd }, q: 0, dq: 0, tau: 0 });
+            this.pdMotors.push({ id: c.id, c, a: this.bodies.get(c.a), b: this.bodies.get(c.b), axis: ax, max: c.motor.max, max_speed: c.motor.max_speed ?? Infinity, friction: c.motor.friction ?? 0, cmd: { q: 0, dq: 0, tau: 0, kp: 0, kd: 0, ...c.motor.pd }, q: 0, dq: 0, tau: 0, requestedTau: 0, admissibleTau: 0, powerW: 0 });
         else if (c.motor && 'torque' in c.motor)
             this.torqueMotors.push({ id: c.id, a: this.bodies.get(c.a), b: this.bodies.get(c.b), axis: ax, prismatic: c.type === 'prismatic', spec: c.motor, effort: 0, fn: this.env ? compileExpr(typeof c.motor.torque === 'number' ? String(c.motor.torque) : c.motor.torque, this.env(null, null)).fn : null });
         else if (c.motor && !dofs) {
@@ -1244,6 +1300,7 @@ export class SimEngine {
         if (!def)
             throw Error(`robot ${entry.id}: the engine was not given ${entry.device} (the definition it names is read before the simulation starts)`);
         const model = robotModel(def, entry.device), placed = placeRobot(entry, model), place = placement(entry), state = robotState(model, placed.q);
+        state.servoEffort = new Float64Array(model.joints.length);
         const fk = forward(model, state.q, place), { R } = this;
         const links = model.links.map(l => {
             if (!l.hulls.length)
@@ -1510,7 +1567,7 @@ export class SimEngine {
                 out.push({ robot: unit, channel: 'contacts', values: this.contactForces([...model.body.feet, ...model.body.hands, ...(model.body.fingers ?? [])].filter(Boolean)) });
             const bat = this.batteries.find(b => b.spec.unit === unit);
             if (bat && want('battery'))
-                out.push({ robot: unit, channel: 'battery', values: { soc: 100 * bat.wh / bat.spec.capacity_wh, voltage: bat.voltage, current: bat.current, power: bat.power, charging: bat.charging } });
+                out.push({ robot: unit, channel: 'battery', values: { soc: 100 * bat.wh / bat.spec.capacity_wh, wh: bat.wh, voltage: bat.voltage, current: bat.current, power: bat.power, charging: bat.charging, temp_c: bat.temp_c, thermal_loss_w: bat.thermal_loss_w, thermal_shutdown: bat.thermal_shutdown } });
             const lidar = (person.definition.channels ?? []).find(c => c.id === 'lidar' && c.scan);
             if (model && lidar && (only ? only.robot === unit && only.channel === 'lidar' : this.lidarDue(unit, lidar.scan.rate_hz)))
                 out.push({ robot: unit, channel: 'lidar', values: this.lidarScan(unit, mountOf(this.scene, person, lidar.mount), lidar.scan) });
@@ -1869,11 +1926,84 @@ export class SimEngine {
                 for (const [i, v] of r.queue.shift().targets)
                     r.state.target[i] = v;
             }
+            const pScale = this.powerScaleFor(r.id);
+            const joints = r.model.joints;
+            let reqSq = 0, admSq = 0;
+            for (let i = 0; i < joints.length; i++) {
+                const j = joints[i];
+                const raw = r.state.limp || r.state.limpAt?.[i]
+                    ? 0
+                    : j.velocity
+                        ? j.kv * (r.state.target[i] - r.state.qd[i])
+                        : j.kp * (r.state.target[i] - r.state.q[i]) - j.kv * r.state.qd[i];
+                const clamped = Math.max(-j.maxTorque, Math.min(j.maxTorque, Number.isFinite(raw) ? raw : 0));
+                reqSq += clamped * clamped;
+                const adm = clamped * pScale;
+                admSq += adm * adm;
+            }
+            if (!r.state.servoEffort || r.state.servoEffort.length !== joints.length)
+                r.state.servoEffort = new Float64Array(joints.length);
+            if (pScale <= 0) {
+                // Unpowered or shutdown: zero admissible servo torque and freeze joint motion before stepRobot().
+                r.state.servoEffort.fill(0);
+                r.state.qd.fill(0);
+                r.fk = forward(r.model, r.state.q, r.place);
+                const acc = this.ensureActuatorAccounting(r.id);
+                acc.requestedEffortNorm = Math.sqrt(reqSq);
+                acc.admissibleEffortNorm = 0;
+                acc.appliedEffortNorm = 0;
+                acc.mechanicalPowerW = 0;
+                continue;
+            }
             const pull = this.grab?.robot === r ? this.grab : null, before = (this.fixedBodies.length || this.robots.length > 1) ? Float64Array.from(r.state.q) : null;
-            stepRobot(r.model, r.state, r.place, this.dt, this.gravity, this.heldLoad(r), r.substeps, pull);
+            let savedLimits = null;
+            if (pScale < 1) {
+                savedLimits = joints.map(j => [j.maxTorque, j.kp]);
+                for (let i = 0; i < joints.length; i++) {
+                    joints[i].maxTorque = savedLimits[i][0] * pScale;
+                    if (!joints[i].velocity)
+                        joints[i].kp = savedLimits[i][1] * pScale;
+                }
+            }
+            try {
+                stepRobot(r.model, r.state, r.place, this.dt, this.gravity, this.heldLoad(r), r.substeps, pull);
+            }
+            finally {
+                if (savedLimits) {
+                    for (let i = 0; i < joints.length; i++) {
+                        joints[i].maxTorque = savedLimits[i][0];
+                        joints[i].kp = savedLimits[i][1];
+                    }
+                }
+            }
             r.fk = forward(r.model, r.state.q, r.place);
             if (before)
                 this.stopOnFixed(r, before);
+            let appSq = 0, mechW = 0, peakTau = 0, ratedTau = 0;
+            for (let i = 0; i < joints.length; i++) {
+                const tau = r.state.servoEffort[i] ?? 0;
+                const dq = r.state.qd[i] ?? 0;
+                appSq += tau * tau;
+                mechW += Math.abs(tau * dq);
+                peakTau = Math.max(peakTau, Math.abs(tau));
+                ratedTau = Math.max(ratedTau, joints[i].maxTorque ?? 100);
+            }
+            const acc = this.ensureActuatorAccounting(r.id);
+            acc.requestedEffortNorm = Math.sqrt(reqSq);
+            acc.admissibleEffortNorm = Math.sqrt(admSq);
+            acc.appliedEffortNorm = Math.sqrt(appSq);
+            acc.mechanicalPowerW = mechW;
+            if (!this.batteries.some(b => b.spec.unit === r.id)) {
+                acc.energyConsumedJ += mechW * this.dt;
+                this.lifecycleTracker.step({
+                    unit: r.id,
+                    kind: 'mechanical',
+                    mechanicalWorkJ: mechW * this.dt,
+                    peakTorqueNm: peakTau,
+                    ratedTorqueNm: ratedTau || 100,
+                    dt: this.dt,
+                });
+            }
         }
         // Apply kinematic targets in a second pass: `stopOnFixed` temporarily moves other robots' link bodies and
         // restores them in `finally`, and `setTranslation` in Rapier resets a pending `setNextKinematicTranslation`.
@@ -2927,14 +3057,14 @@ export class SimEngine {
                     if (rb.raw.isSleeping())
                         rb.raw.wakeUp();
         this.world?.step(this.events ?? undefined, this.hooks ?? undefined);
-        if (this.batteries.length)
-            this.stepBatteries();
         if (this.seats?.size)
             this.seatHold();
         if (this.pushed?.length)
             this.unpushBodies();
         if (this.contacts.length)
             this.measureContacts();
+        if (this.batteries.length)
+            this.stepBatteries();
         this.stepScrews();
         if (this.linkOf?.size)
             this.robotLoads();
@@ -4308,31 +4438,163 @@ export class SimEngine {
             this.bodies.get(mo.b).rb.wakeUp();
         }
     }
+    /** Resolve which embodiment unit a PD joint actuator belongs to. */
+    unitOfPdMotor(m) {
+        if (m.b?.spec?.unit)
+            return m.b.spec.unit;
+        if (m.a?.spec?.unit)
+            return m.a.spec.unit;
+        const bat = this.batteries.find(b => m.id.startsWith(`${b.spec.unit}-`));
+        return bat ? bat.spec.unit : m.id.split('-')[0];
+    }
+    /** Ensure plain-data actuator accounting entry exists for `unit`. */
+    ensureActuatorAccounting(unit) {
+        return (this.actuatorAccounting[unit] ??= {
+            requestedEffortNorm: 0,
+            admissibleEffortNorm: 0,
+            appliedEffortNorm: 0,
+            mechanicalPowerW: 0,
+            thermalLossW: 0,
+            energyConsumedJ: 0,
+        });
+    }
+    /**
+     * Authoritative power scaling factor for `unit` at actuation time:
+     * returns 0 if ANY battery for `unit` has `wh <= 0` or protective thermal shutdown (`temp_c >= 78°C`),
+     * or if lifecycle state is `'shutdown'`; otherwise returns `voltageDerate * thermalDerate * lifecycleDerate` in (0, 1].
+     */
+    powerScaleFor(unit) {
+        const lc = this.lifecycleTracker.get(unit);
+        if (lc.state === 'shutdown')
+            return 0;
+        const lifecycleDerate = lc.torqueDerateFactor;
+        if (lifecycleDerate <= 0)
+            return 0;
+        let batScale = 1;
+        for (const b of this.batteries) {
+            if (b.spec.unit !== unit)
+                continue;
+            if (b.wh <= 0 || b.thermal_shutdown || (b.temp_c ?? 22) >= 78)
+                return 0;
+            const B = b.spec;
+            const span = Math.max(1e-6, B.v_full - B.v_empty);
+            const vFrac = (b.voltage - B.v_empty) / span;
+            const voltageDerate = vFrac >= 0.2 ? 1.0 : Math.max(0.15, vFrac / 0.2);
+            const temp = b.temp_c ?? 22;
+            const thermalDerate = temp <= 60 ? 1.0 : Math.max(0.15, 1.0 - 0.85 * (temp - 60) / 18);
+            batScale = Math.min(batScale, voltageDerate * thermalDerate);
+        }
+        return Math.max(0, Math.min(1, batScale * lifecycleDerate));
+    }
+    /** Real Rapier normal contact force (N) between two named bodies (or a bolted robot and a body). */
+    pairContactForceN(idA, idB) {
+        if (!this.world || !idA || !idB)
+            return 0;
+        const colsOf = id => {
+            const b = this.bodies.get(id);
+            if (b)
+                return Array.from({ length: b.rb.numColliders() }, (_, i) => b.rb.raw.collider(i));
+            const r = this.robots.find(x => x.id === id);
+            if (r)
+                return [...r.links.flatMap(l => l.colliders.map(c => c.raw)), ...(r.base?.colliders.map(c => c.raw) ?? [])];
+            return [];
+        };
+        const colsA = colsOf(idA), colsB = colsOf(idB);
+        if (!colsA.length || !colsB.length)
+            return 0;
+        const setB = new Set(colsB.map(c => c.handle));
+        const N = this.world.numSolverIterations, scale = N / (N + 1) / (this.k * this.dt);
+        let imp = 0;
+        for (const ca of colsA) {
+            this.world.contactPairsWith(ca, other => {
+                if (!setB.has(other.handle))
+                    return;
+                this.world.contactPair(ca, other, m => {
+                    for (let i = 0; i < m.numContacts(); i++)
+                        imp += Math.max(0, m.contactImpulse(i));
+                });
+            });
+        }
+        return imp * scale;
+    }
+    /** Normal contact force (N) for a declared contact pair ID (or body ID fallback). */
+    chargerContactForceN(contactId) {
+        if (!contactId)
+            return 0;
+        const c = this.contacts.find(x => x.spec.id === contactId);
+        if (c)
+            return c.state[1] ?? 0;
+        if (this.bodies.has(contactId))
+            return this.contactForces([contactId])[contactId] ?? 0;
+        return 0;
+    }
     /**
      * Each joint actuator (`motor { pd }`) this step, from where its joint is now: tau = kp (q - angle) + kd (dq - speed)
-     * + tau_ff, less its Coulomb friction (smoothed over 0.05 rad/s, so a joint at rest is not shaken), clamped to
-     * `max`, and none in the direction of a turn already at `max_speed`. Its torque turns b about the axis as a holds it,
-     * and its reaction turns a. What it read and gave (angle, speed, torque) is its `actuators()` state.
+     * + tau_ff, less its Coulomb friction (smoothed over 0.05 rad/s, so a joint at rest is not shaken), scaled and clamped
+     * by `powerScaleFor(unit)` BEFORE torque is applied. When unpowered (`powerScaleFor(unit) === 0`), `m.tau = 0` and
+     * zero torque is applied even if a fresh `pd` / `arm_sdk` / `lowcmd` command was just issued.
      */
     applyActuators() {
+        const unitAcc = new Map();
         for (const m of this.pdMotors) {
             const v = this.jointValues.get(m.id);
             if (!v)
                 continue;
+            const unit = this.unitOfPdMotor(m);
+            const pScale = this.powerScaleFor(unit);
             const th = this.jointState(v).th, wa = m.a.rb.angvel(), wb = m.b.rb.angvel(), u = rotate(m.a.rb.rotation(), m.axis);
             const dq = (wb.x - wa.x) * u[0] + (wb.y - wa.y) * u[1] + (wb.z - wa.z) * u[2], c = m.cmd;
-            let tau = c.kp * (c.q - th) + c.kd * (c.dq - dq) + c.tau - m.friction * Math.tanh(dq / 0.05);
-            tau = Math.max(-m.max, Math.min(m.max, Number.isFinite(tau) ? tau : 0));
-            if (Math.abs(dq) >= m.max_speed && tau * dq > 0)
-                tau = 0;
+            const rawCmd = c.kp * (c.q - th) + c.kd * (c.dq - dq) + c.tau;
+            const requestedTau = Number.isFinite(rawCmd) ? rawCmd : 0;
+            const effMax = m.max * pScale;
+            let admissibleTau = 0, tau = 0;
+            if (pScale > 0) {
+                const scaledCmd = pScale === 1 ? requestedTau : requestedTau * pScale;
+                admissibleTau = Math.max(-effMax, Math.min(effMax, scaledCmd));
+                tau = scaledCmd - m.friction * Math.tanh(dq / 0.05);
+                tau = Math.max(-effMax, Math.min(effMax, Number.isFinite(tau) ? tau : 0));
+                if (Math.abs(dq) >= m.max_speed && tau * dq > 0)
+                    tau = 0;
+            }
+            const powerW = tau * dq;
             m.q = th;
             m.dq = dq;
             m.tau = tau;
-            const t = { x: u[0] * tau, y: u[1] * tau, z: u[2] * tau };
-            if (m.b.spec.type !== 'fixed' && m.b.spec.type !== 'kinematic')
-                m.b.rb.addTorque(t, true);
-            if (m.a.spec.type !== 'fixed' && m.a.spec.type !== 'kinematic')
-                m.a.rb.addTorque({ x: -t.x, y: -t.y, z: -t.z }, true);
+            m.requestedTau = requestedTau;
+            m.admissibleTau = admissibleTau;
+            m.powerW = powerW;
+            const agg = unitAcc.get(unit) ?? unitAcc.set(unit, { reqSq: 0, admSq: 0, appSq: 0, mechW: 0, peakTau: 0, ratedTau: 0 }).get(unit);
+            agg.reqSq += requestedTau * requestedTau;
+            agg.admSq += admissibleTau * admissibleTau;
+            agg.appSq += tau * tau;
+            agg.mechW += Math.max(0, powerW);
+            agg.peakTau = Math.max(agg.peakTau, Math.abs(tau));
+            agg.ratedTau = Math.max(agg.ratedTau, m.max ?? 100);
+            if (tau !== 0) {
+                const t = { x: u[0] * tau, y: u[1] * tau, z: u[2] * tau };
+                if (m.b.spec.type !== 'fixed' && m.b.spec.type !== 'kinematic')
+                    m.b.rb.addTorque(t, true);
+                if (m.a.spec.type !== 'fixed' && m.a.spec.type !== 'kinematic')
+                    m.a.rb.addTorque({ x: -t.x, y: -t.y, z: -t.z }, true);
+            }
+        }
+        for (const [unit, agg] of unitAcc) {
+            const acc = this.ensureActuatorAccounting(unit);
+            acc.requestedEffortNorm = Math.sqrt(agg.reqSq);
+            acc.admissibleEffortNorm = Math.sqrt(agg.admSq);
+            acc.appliedEffortNorm = Math.sqrt(agg.appSq);
+            acc.mechanicalPowerW = agg.mechW;
+            if (!this.batteries.some(b => b.spec.unit === unit)) {
+                acc.energyConsumedJ += agg.mechW * this.dt;
+                this.lifecycleTracker.step({
+                    unit,
+                    kind: this.personUnits.has(unit) || this.physSystems?.has(unit) ? 'biological' : 'mechanical',
+                    mechanicalWorkJ: agg.mechW * this.dt,
+                    peakTorqueNm: agg.peakTau,
+                    ratedTorqueNm: agg.ratedTau || 100,
+                    dt: this.dt,
+                });
+            }
         }
     }
     /**
@@ -4376,44 +4638,146 @@ export class SimEngine {
         return this.g1Models.get(unit);
     }
     /**
-     * Each battery over the last step: its unit draws its idle power, each motor's mechanical power where it gives work
-     * (tau x speed above 0) over its efficiency, and its copper's loss (copper_w_per_nm2 x tau², the I²R of a motor
-     * whose current is in proportion to its torque); work the motors take back charges nothing. On a dock (its pelvis
-     * within the dock's radius, its pelvis moving under 0.25 m/s: standing, as it steps in place) it is charged at its own rate (charge_w, at most the dock's
-     * power), tapering from 80 % to nothing at full. The terminal voltage falls from v_full to v_empty with the charge and
-     * by r_ohm x the current; an empty battery gives no torque.
+     * Each battery over the last step: accounts for EVERY powered actuator path on its unit — BOTH `pdMotors` AND
+     * bolted `this.robots` chains (`|tau * dq|` mechanical power + `tau^2` copper loss) — plus idle power and internal
+     * $I^2 R$ + inverter thermal losses with Newton convection cooling (derating above 60°C, protective shutdown at >= 78°C).
+     * Supports physical/electrical contact charging (`b.spec.charger_contact_id`, `dock.contact_id`, or `contact_body`/`dock_body`
+     * verified via real Rapier contact force > 0) in addition to backwards-compatible pelvis-dock charging.
+     * Exact energy ledger (`energy_in_j`, `energy_out_j`) satisfies $dE = E_{\text{in}} - E_{\text{out}}$.
      */
     stepBatteries() {
         const dt = this.dt;
         for (const b of this.batteries) {
-            const B = b.spec, prefix = `${B.unit}-`;
-            let mech = 0, copper = 0;
+            const B = b.spec, unit = B.unit, prefix = `${unit}-`;
+            let mech = 0, copper = 0, peakTorque = 0, ratedTorque = 0;
             for (const m of this.pdMotors)
-                if (m.id.startsWith(prefix)) {
+                if (m.id.startsWith(prefix) || this.unitOfPdMotor(m) === unit) {
                     mech += Math.max(0, m.tau * m.dq);
                     copper += m.tau * m.tau;
+                    peakTorque = Math.max(peakTorque, Math.abs(m.tau));
+                    ratedTorque = Math.max(ratedTorque, m.max ?? 100);
                 }
-            const draw = B.idle_w + mech / B.efficiency + (B.copper_w_per_nm2 ?? 0) * copper;
-            const pelvis = this.bodies.get(bodyIdOf(B.unit, 'pelvis'));
-            let charge = 0;
-            if (pelvis) {
-                const p = pelvis.rb.translation(), v = pelvis.rb.linvel();
-                const dock = this.docks.find(d => Math.hypot(p.x - d.at[0], p.y - d.at[1]) <= d.radius_m);
-                if (dock && Math.hypot(v.x, v.y) < 0.25) {
-                    const soc = b.wh / B.capacity_wh;
-                    charge = Math.min(B.charge_w, dock.power_w ?? Infinity) * (soc < 0.8 ? 1 : Math.max(0, (1 - soc) / 0.2));
+            const robot = this.robots.find(r => r.id === unit);
+            if (robot) {
+                const eff = robot.state.servoEffort, qd = robot.state.qd;
+                for (let i = 0; i < robot.model.joints.length; i++) {
+                    const tau = eff ? eff[i] : 0;
+                    const dq = qd[i] ?? 0;
+                    mech += Math.abs(tau * dq);
+                    copper += tau * tau;
+                    peakTorque = Math.max(peakTorque, Math.abs(tau));
+                    ratedTorque = Math.max(ratedTorque, robot.model.joints[i].maxTorque ?? 100);
                 }
             }
-            b.wh = Math.min(B.capacity_wh, Math.max(0, b.wh + (charge - draw) * dt / 3600));
-            const soc = b.wh / B.capacity_wh, open = B.v_empty + (B.v_full - B.v_empty) * soc;
-            b.power = draw;
-            b.charging = charge > 0 ? 1 : 0;
-            b.current = (draw - charge) / open;
+            // Charging: physical/electrical Rapier contact charging when declared, else pelvis-dock charging.
+            let charge = 0;
+            const socBefore = b.wh / B.capacity_wh;
+            const taper = socBefore < 0.8 ? 1 : Math.max(0, (1 - socBefore) / 0.2);
+            const hasDeclaredContact = Boolean(
+                B.charger_contact_id || (B.contact_body && B.dock_body) ||
+                this.docks.some(d => d.contact_id || (d.contact_body && d.dock_body))
+            );
+            if (hasDeclaredContact) {
+                let contactForceN = 0, powerCap = Infinity;
+                if (B.charger_contact_id) {
+                    contactForceN = Math.max(contactForceN, this.chargerContactForceN(B.charger_contact_id));
+                    const matchingDock = this.docks.find(d => d.contact_id === B.charger_contact_id) ?? this.docks[0];
+                    if (matchingDock?.power_w !== undefined)
+                        powerCap = Math.min(powerCap, matchingDock.power_w);
+                }
+                if (B.contact_body && B.dock_body) {
+                    contactForceN = Math.max(contactForceN, this.pairContactForceN(B.contact_body, B.dock_body));
+                    const matchingDock = this.docks.find(d => d.dock_body === B.dock_body) ?? this.docks[0];
+                    if (matchingDock?.power_w !== undefined)
+                        powerCap = Math.min(powerCap, matchingDock.power_w);
+                }
+                for (const d of this.docks) {
+                    let f = 0;
+                    if (d.contact_id)
+                        f = Math.max(f, this.chargerContactForceN(d.contact_id));
+                    if (d.contact_body && d.dock_body)
+                        f = Math.max(f, this.pairContactForceN(d.contact_body, d.dock_body));
+                    else if (d.dock_body && B.contact_body)
+                        f = Math.max(f, this.pairContactForceN(B.contact_body, d.dock_body));
+                    if (f > 0) {
+                        contactForceN = Math.max(contactForceN, f);
+                        if (d.power_w !== undefined)
+                            powerCap = Math.min(powerCap, d.power_w);
+                    }
+                }
+                if (contactForceN > 0)
+                    charge = Math.min(B.charge_w, powerCap) * taper;
+            }
+            else {
+                const pelvis = this.bodies.get(bodyIdOf(unit, 'pelvis'));
+                if (pelvis) {
+                    const p = pelvis.rb.translation(), v = pelvis.rb.linvel();
+                    const dock = this.docks.find(d => Math.hypot(p.x - d.at[0], p.y - d.at[1]) <= d.radius_m);
+                    if (dock && Math.hypot(v.x, v.y) < 0.25)
+                        charge = Math.min(B.charge_w, dock.power_w ?? Infinity) * taper;
+                }
+            }
+            const storedBeforeJ = b.wh * 3600;
+            const capacityJ = B.capacity_wh * 3600;
+            const openBefore = B.v_empty + (B.v_full - B.v_empty) * socBefore;
+            const inverterLossW = mech > 0 ? mech * Math.max(0, 1 / B.efficiency - 1) : 0;
+            const copperLossW = (B.copper_w_per_nm2 ?? 0) * copper;
+            const demandDraw = B.idle_w + mech / B.efficiency + copperLossW;
+            const estCurrent = openBefore > 1e-6 ? (demandDraw - charge) / openBefore : 0;
+            const i2rLossW = (B.r_ohm ?? 0) * estCurrent * estCurrent;
+            const totalDrawW = demandDraw + i2rLossW;
+
+            // Exact energy-conserving storage integration: storedAfterJ - storedBeforeJ === actualInJ - actualOutJ
+            const desiredInJ = charge * dt;
+            const desiredOutJ = totalDrawW * dt;
+            let actualInJ = desiredInJ;
+            let actualOutJ = desiredOutJ;
+            const uncappedJ = storedBeforeJ + desiredInJ - desiredOutJ;
+            if (uncappedJ < 0)
+                actualOutJ = Math.max(0, storedBeforeJ + desiredInJ);
+            else if (uncappedJ > capacityJ)
+                actualInJ = Math.max(0, capacityJ - storedBeforeJ + desiredOutJ);
+            const storedAfterJ = Math.max(0, Math.min(capacityJ, storedBeforeJ + actualInJ - actualOutJ));
+            b.wh = storedAfterJ / 3600;
+            b.energy_in_j = (b.energy_in_j ?? 0) + actualInJ;
+            b.energy_out_j = (b.energy_out_j ?? 0) + actualOutJ;
+
+            const actualDrawW = dt > 0 ? actualOutJ / dt : 0;
+            const actualChargeW = dt > 0 ? actualInJ / dt : 0;
+            const soc = b.wh / B.capacity_wh;
+            const open = B.v_empty + (B.v_full - B.v_empty) * soc;
+            b.power = actualDrawW;
+            b.charging = actualChargeW > 0 ? 1 : 0;
+            b.current = open > 1e-6 ? (actualDrawW - actualChargeW) / open : 0;
             b.voltage = open - (B.r_ohm ?? 0) * b.current;
-            if (b.wh <= 0)
-                for (const m of this.pdMotors)
-                    if (m.id.startsWith(prefix))
-                        m.cmd = { q: 0, dq: 0, tau: 0, kp: 0, kd: 0 };
+
+            // Thermal accumulation: ambient 22°C, rising from I^2 R + inverter + copper losses, cooling via Newton convection.
+            const realI2R = (B.r_ohm ?? 0) * b.current * b.current;
+            const thermalLossW = realI2R + inverterLossW + copperLossW;
+            b.thermal_loss_w = thermalLossW;
+            const cTh = B.thermal_mass_j_per_c ?? Math.max(40, Math.min(2500, B.capacity_wh * 4));
+            const hA = B.cooling_w_per_c ?? Math.max(1.5, cTh / 360);
+            const coolingW = hA * ((b.temp_c ?? 22) - 22);
+            b.temp_c = Math.max(12, (b.temp_c ?? 22) + ((thermalLossW - coolingW) / cTh) * dt);
+            if (b.temp_c >= 78)
+                b.thermal_shutdown = true;
+            else if (b.thermal_shutdown && b.temp_c <= 70)
+                b.thermal_shutdown = false;
+
+            const acc = this.ensureActuatorAccounting(unit);
+            acc.thermalLossW = thermalLossW;
+            acc.energyConsumedJ = b.energy_out_j;
+            this.lifecycleTracker.step({
+                unit,
+                kind: 'mechanical',
+                mechanicalWorkJ: mech * dt,
+                peakTorqueNm: peakTorque,
+                ratedTorqueNm: ratedTorque || 100,
+                temperatureC: b.temp_c,
+                maxTempC: 75,
+                batteryCycleDelta: capacityJ > 0 ? actualOutJ / capacityJ : 0,
+                dt,
+            });
         }
     }
     /** The normal force (N) each body of `ids` is pressed with by everything it touches, from the last step's contacts. */
@@ -4484,13 +4848,34 @@ export class SimEngine {
         this.lidarNext.set(unit, Math.max(next + 1 / hz, this.t));
         return true;
     }
-    /** Each battery now: { <id>: { soc (%), voltage, current, power, charging } }. */
+    /** Each battery now: { <id>: { unit, soc (%), wh, voltage, current, power, charging, temp_c, thermal_loss_w, thermal_shutdown, energy_in_j, energy_out_j } }. */
     batteriesNow() {
-        return Object.fromEntries(this.batteries.map(b => [b.spec.id, { unit: b.spec.unit, soc: 100 * b.wh / b.spec.capacity_wh, voltage: b.voltage, current: b.current, power: b.power, charging: b.charging }]));
+        return Object.fromEntries(this.batteries.map(b => [b.spec.id, {
+            unit: b.spec.unit,
+            soc: 100 * b.wh / b.spec.capacity_wh,
+            wh: b.wh,
+            voltage: b.voltage,
+            current: b.current,
+            power: b.power,
+            charging: b.charging,
+            temp_c: b.temp_c ?? 22,
+            thermal_loss_w: b.thermal_loss_w ?? 0,
+            thermal_shutdown: !!b.thermal_shutdown,
+            energy_in_j: b.energy_in_j ?? 0,
+            energy_out_j: b.energy_out_j ?? 0,
+        }]));
     }
-    /** Each joint actuator now: { <constraint>: { q, dq, tau } } (its angle, speed and the torque it gave last step). */
+    /** Each joint actuator now: { <constraint>: { q, dq, tau, requestedTau, admissibleTau, appliedTau, powerW } }. */
     actuators() {
-        return Object.fromEntries(this.pdMotors.map(m => [m.id, { q: m.q, dq: m.dq, tau: m.tau }]));
+        return Object.fromEntries(this.pdMotors.map(m => [m.id, {
+            q: m.q,
+            dq: m.dq,
+            tau: m.tau,
+            requestedTau: m.requestedTau ?? m.tau,
+            admissibleTau: m.admissibleTau ?? m.tau,
+            appliedTau: m.tau,
+            powerW: m.powerW ?? (m.tau * m.dq),
+        }]));
     }
     /**
      * `face { unit, set?, path?, since? }`: a person's expression. `set { <unit's name>: weight }` now (0 to 1), and
@@ -4600,8 +4985,9 @@ export class SimEngine {
         if (cmd.exert !== undefined)
             this.setPhysiologyVar(sys, 'exertion', Math.min(1, Math.max(cur.exertion, cmd.exert)));
     }
-    /** Couple live mind evolution ↔ physiology ODE inputs (emotional arousal & kinetic exertion) before systems step. */
+    /** Couple live mind evolution ↔ physiology ODE inputs (emotional arousal & realized actuator mechanical + isometric exertion) before systems step. */
     stepMindsAndPhysiology(dt) {
+        const K_ISO = 0.6;
         for (const [unit, mind] of this.minds ?? []) {
             const sys = this.physSystems?.get(unit) ?? null;
             const phys = sys ? this.physiologyOf(unit, sys) : null;
@@ -4614,24 +5000,45 @@ export class SimEngine {
                 }
             }
         }
-        // For physiology units WITHOUT Hill muscles, estimate exertion from pelvis/limb motion so walking elevates HR/breath.
+        // Couple realized mechanical power + isometric holding load from pdMotors / muscles directly into <unit>-phys.exertion;
+        // fall back to pelvis motion proxy only when a physiology unit has neither pdMotors nor Hill muscles.
         for (const [unit, sys] of this.physSystems ?? []) {
-            if (this.muscles?.has(unit))
+            const idx = sys.names.indexOf('exertion');
+            if (idx < 0)
                 continue;
+            const mUnit = this.muscles?.get(unit) ?? null;
+            const pdList = this.pdMotors.filter(m => this.unitOfPdMotor(m) === unit);
+            if (mUnit || pdList.length > 0) {
+                let mechPowerW = 0, isoTorqueNm = 0;
+                for (const m of pdList) {
+                    mechPowerW += Math.max(0, m.tau * m.dq);
+                    isoTorqueNm += Math.abs(m.tau);
+                }
+                if (mUnit) {
+                    for (const jm of mUnit.joints.values()) {
+                        mechPowerW += Math.max(0, jm.power ?? 0);
+                        isoTorqueNm += Math.abs(jm.torque ?? 0);
+                    }
+                }
+                const realizedPowerW = mechPowerW + K_ISO * isoTorqueNm;
+                const targetExert = Math.min(1, realizedPowerW / 650);
+                this.vars[sys.slots[idx]] += (targetExert - this.vars[sys.slots[idx]]) * Math.min(1, dt * 2.5);
+                continue;
+            }
             const root = this.bodies.get(`${unit}-pelvis`);
             if (!root)
                 continue;
             const v = root.rb.linvel(), speed = Math.hypot(v.x, v.y, v.z);
             const exertEst = Math.min(1, speed / 2.2);
-            const idx = sys.names.indexOf('exertion');
-            if (idx >= 0 && exertEst > this.vars[sys.slots[idx]])
+            if (exertEst > this.vars[sys.slots[idx]])
                 this.vars[sys.slots[idx]] += (exertEst - this.vars[sys.slots[idx]]) * Math.min(1, dt * 3);
         }
     }
     /**
      * Step Hill-type joint muscle actuators (`scene.muscles`) at 240 Hz:
      * activation lag (tau_act/tau_deact), force-velocity & force-length envelopes, arousal co-contraction,
-     * physiological torque ceiling (`cap`), fatigue weakening, and metabolic power feedback into `<unit>-phys.exertion`.
+     * physiological torque ceiling (`cap`) modulated by biological tissue integrity (`lifecycleTracker`),
+     * and fatigue weakening. Realized mechanical + isometric power feeds into `<unit>-phys.exertion` via `stepMindsAndPhysiology`.
      */
     stepMuscles(dt) {
         for (const [unit, mUnit] of this.muscles) {
@@ -4639,7 +5046,8 @@ export class SimEngine {
             const phys = sys ? this.physiologyOf(unit, sys) : null;
             const mind = this.minds?.get(unit) ?? null;
             const physIn = { fatigue: phys?.fatigue ?? 0.1, arousal: phys?.arousal ?? 0.2, stress: mind?.emotions?.stress ?? 0.1 };
-            let totalPower = 0;
+            const bioScale = this.powerScaleFor(unit);
+            let totalPower = 0, peakTau = 0, ratedTau = 0;
             for (const [cid, jm] of mUnit.joints) {
                 const v = this.jointValues.get(cid), mo = this.motorOf(cid);
                 if (!v || !mo?.driveRaw)
@@ -4650,26 +5058,32 @@ export class SimEngine {
                 const baseG = this.motorGains?.get(cid);
                 const kp = baseG?.stiffness ?? jm.kp, kd = baseG?.damping ?? jm.kd;
                 const res = stepHillMuscle(jm, { q, dq, target: jm.target, kp, kd, maxTorque: jm.maxTorque, limits: jm.limits }, physIn, mUnit.cfg, dt);
-                jm.torque = res.torque;
-                jm.cap = res.cap;
-                jm.power = res.power;
-                totalPower += res.power;
+                const effCap = res.cap * bioScale;
+                const effTorque = res.torque * bioScale;
+                jm.torque = effTorque;
+                jm.cap = effCap;
+                jm.power = res.power * bioScale;
+                totalPower += jm.power;
+                peakTau = Math.max(peakTau, Math.abs(effTorque));
+                ratedTau = Math.max(ratedTau, jm.maxTorque ?? 120);
                 // Smooth desired target through neural activation time constant and cap spring error to physiological torque limit.
                 const rising = Math.abs(jm.target - q) > Math.abs(jm.smoothTarget - q);
                 const tau = rising ? mUnit.cfg.tau_act : mUnit.cfg.tau_deact;
                 jm.smoothTarget += (jm.target - jm.smoothTarget) * Math.min(1, dt / Math.max(tau, dt));
-                const maxErr = res.cap / Math.max(res.stiffness, 1e-3);
+                const effStiff = res.stiffness * bioScale;
+                const maxErr = effCap / Math.max(effStiff, 1e-3);
                 const err = jm.smoothTarget - q;
                 const effTarget = Math.abs(err) > maxErr ? q + Math.sign(err) * maxErr : jm.smoothTarget;
-                mo.driveRaw({ target: effTarget, stiffness: res.stiffness, damping: res.damping });
+                mo.driveRaw({ target: effTarget, stiffness: effStiff, damping: res.damping });
             }
-            if (sys) {
-                const idx = sys.names.indexOf('exertion');
-                if (idx >= 0) {
-                    const targetExert = Math.min(1, totalPower / 650);
-                    this.vars[sys.slots[idx]] += (targetExert - this.vars[sys.slots[idx]]) * Math.min(1, dt * 2.5);
-                }
-            }
+            this.lifecycleTracker.step({
+                unit,
+                kind: 'biological',
+                mechanicalWorkJ: totalPower * dt,
+                peakTorqueNm: peakTau,
+                ratedTorqueNm: ratedTau || 120,
+                dt,
+            });
         }
     }
     /** `assist { body, heading }`: the heading (radians about z, from +x) the body's balance aid turns it to; null lets it be. */

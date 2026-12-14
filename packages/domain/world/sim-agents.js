@@ -28,10 +28,15 @@ export const AGENT_VERBS = Object.freeze(['ctrl', 'actuator', 'ik', 'trajectory'
  * its own bodies and constraints.
  */
 export const BODY_UNIT_VERBS = Object.freeze(['goal', 'motors', 'motor', 'assist', 'face', 'mind', 'physiology', 'loco', 'lowcmd', 'handcmd', 'arm_sdk']);
+/** Physically admissible embodied action verbs for evaluated agents (strict privilege separation). */
+export const EMBODIED_VERBS = Object.freeze(['ctrl', 'actuator', 'ik', 'trajectory', 'grip', 'stop', 'goal', 'motors', 'motor', 'loco', 'lowcmd', 'handcmd', 'arm_sdk', 'speak']);
+/** Privileged / simulator-admin verbs that MUST be refused in strict embodied mode, even with full unit grant. */
+export const ADMIN_VERBS = Object.freeze(['physiology', 'mind', 'face', 'assist', 'pose', 'grab', 'drag', 'release', 'read_frame', 'add_robot', 'remove_robot']);
 /** Verbs that name joints: a grant of some joints covers them for those joints. */
 const JOINT_VERBS = new Set(['ctrl', 'actuator', 'trajectory']);
 /** The fields of an agent's entry. */
-export const AGENT_FIELDS = Object.freeze({ needs: ['id', 'units'], may: ['model', 'instructions', 'label'] });
+export const AGENT_FIELDS = Object.freeze({ needs: ['id', 'units'], may: ['model', 'instructions', 'label', 'mode'] });
+const AGENT_MODES = new Set(['embodied', 'admin', 'privileged']);
 
 /**
  * The model an agent names (`<route>/<model>`, a route of agent-clis.js API_ROUTES, chosen as an instance's is), else the
@@ -70,6 +75,8 @@ export function validateSceneAgents(s) {
         for (const k of ['model', 'instructions', 'label'])
             if (a[k] !== undefined && (typeof a[k] !== 'string' || !a[k]))
                 throw Error(`${where}: ${k} is a text`);
+        if (a.mode !== undefined && (typeof a.mode !== 'string' || !AGENT_MODES.has(a.mode)))
+            throw Error(`${where}: mode must be one of ${[...AGENT_MODES].join(', ')}`);
     }
 }
 
@@ -96,15 +103,181 @@ const robotNamed = (cmd, scene) => cmd.robotId ?? cmd.robot ?? ((scene?.robots ?
 const jointsOf = cmd => cmd.verb === 'actuator' ? [cmd.name] : cmd.verb === 'ctrl' ? Object.keys(cmd.targets ?? {}) : (cmd.waypoints ?? []).flatMap(w => Object.keys(w?.targets ?? {}));
 
 /**
- * Whether `by` may give `cmd` in this scene: null, or the refusal's words. An agent the scene attaches to its units
- * gives only what its grant covers. Any other principal (the person or agent at the page, a policy of the design) acts
- * with the session's own authority, whatever its kind: being an agent is never the reason for a refusal.
+ * Unified embodiment capability descriptor for ANY embodiment in a scene (human, G1, FR3, SO-101, etc.).
+ * Returns `{ id, kind: 'chain' | 'bodied', joints, verbs, sensors, resources, mode }` or `null` if `unitId` is absent.
  */
-export function admitCommand(scene, by, cmd) {
-    const agent = sceneAgents(scene).find(a => a.by === by);
-    if (!agent)
+export function embodimentCapabilities(scene, unitId, { robots = {}, people = {}, mode = 'embodied' } = {}) {
+    if (!unitId || typeof unitId !== 'string')
         return null;
+    const sc = scene ?? {};
+    const units = bodyUnits(sc);
+    const bodyUnit = units.get(unitId) ?? null;
+    const chainEntry = (sc.robots ?? []).find(r => r.id === unitId) ?? null;
+    const isBodied = Boolean(bodyUnit) || (unitId in people) || (sc.bodies ?? []).some(b => b.unit === unitId);
+    const isChain = !isBodied && (Boolean(chainEntry) || (unitId in robots));
+    if (!isBodied && !isChain)
+        return null;
+
+    const kind = isBodied ? 'bodied' : 'chain';
+    const embodied = mode === 'embodied';
+
+    // Joints
+    let joints = [];
+    if (kind === 'chain') {
+        if (Array.isArray(robots[unitId]?.joints)) {
+            joints = robots[unitId].joints.map(j => ({ ...j }));
+        }
+        else if (chainEntry?.joints && typeof chainEntry.joints === 'object') {
+            joints = Object.keys(chainEntry.joints).map(name => ({ name }));
+        }
+    }
+    else {
+        if (Array.isArray(people[unitId]?.joints)) {
+            joints = people[unitId].joints.map(j => ({ ...j }));
+        }
+        else {
+            const cons = (sc.constraints ?? []).filter(c => bodyUnit ? bodyUnit.constraints.has(c.id) : c.id?.startsWith(`${unitId}-`));
+            for (const c of cons) {
+                const baseName = c.id.startsWith(`${unitId}-`) ? c.id.slice(unitId.length + 1).replace(/-/g, '_') : c.id;
+                const actuator = c.motor ? ('pd' in c.motor ? 'pd' : 'torque' in c.motor ? 'torque' : 'servo') : 'passive';
+                joints.push({
+                    name: baseName,
+                    id: c.id,
+                    ...(c.limits ? { lo: c.limits[0], hi: c.limits[1] } : {}),
+                    actuator,
+                });
+                for (const d of c.dofs ?? []) {
+                    const dName = d.id.startsWith(`${unitId}-`) ? d.id.slice(unitId.length + 1).replace(/-/g, '_') : d.id;
+                    const dAct = d.motor ? ('pd' in d.motor ? 'pd' : 'torque' in d.motor ? 'torque' : 'servo') : 'passive';
+                    joints.push({
+                        name: dName,
+                        id: d.id,
+                        ...(d.limits ? { lo: d.limits[0], hi: d.limits[1] } : {}),
+                        actuator: dAct,
+                    });
+                }
+            }
+        }
+    }
+
+    // Resources
+    const batteries = (sc.batteries ?? []).filter(b => b.unit === unitId).map(b => ({
+        id: b.id,
+        capacity_wh: b.capacity_wh,
+        v_full: b.v_full,
+        v_empty: b.v_empty,
+        charge_w: b.charge_w,
+    }));
+    const hasPdMotors = kind === 'bodied' && (
+        joints.some(j => j.actuator === 'pd') ||
+        (sc.constraints ?? []).some(c => (bodyUnit ? bodyUnit.constraints.has(c.id) : c.id?.startsWith(`${unitId}-`)) && c.motor && 'pd' in c.motor)
+    );
+    const hasMuscles = (sc.muscles ?? []).some(m => m.unit === unitId);
+    const hasPhysiology = (sc.systems ?? []).some(y => y.id === `${unitId}-phys`);
+    const hasMind = (sc.minds ?? []).some(m => m.unit === unitId);
+    const hasFace = (sc.faces ?? []).some(f => f.unit === unitId);
+    const hasAssist = (sc.bodies ?? []).some(b => b.unit === unitId && b.assist);
+    const resources = {
+        batteries,
+        hasBattery: batteries.length > 0,
+        hasPdMotors,
+        hasMuscles,
+        hasPhysiology,
+        lifecycle: true,
+    };
+
+    // Verbs
+    const verbSet = new Set();
+    if (kind === 'chain') {
+        for (const v of ['ctrl', 'actuator', 'ik', 'trajectory', 'grip', 'stop', 'speak'])
+            verbSet.add(v);
+        if (!embodied)
+            verbSet.add('pose');
+    }
+    else {
+        for (const v of ['goal', 'motors', 'motor', 'stop', 'speak'])
+            verbSet.add(v);
+        const defChannels = people[unitId]?.definition?.channels ?? [];
+        const isTorqueHumanoid = hasPdMotors || defChannels.some(c => c.id === 'lowcmd' || c.id === 'loco' || c.id === 'arm_sdk');
+        if (isTorqueHumanoid) {
+            for (const v of ['loco', 'lowcmd', 'handcmd', 'arm_sdk'])
+                verbSet.add(v);
+        }
+        if (!embodied) {
+            if (hasAssist) verbSet.add('assist');
+            if (hasFace) verbSet.add('face');
+            if (hasMind) verbSet.add('mind');
+            if (hasPhysiology) verbSet.add('physiology');
+        }
+    }
+    const verbs = embodied
+        ? [...verbSet].filter(v => EMBODIED_VERBS.includes(v) && !ADMIN_VERBS.includes(v))
+        : [...verbSet];
+
+    // Sensors (own embodiment observations only)
+    const sensorSet = new Set(['joints', 'lifecycle']);
+    if (kind === 'chain') {
+        sensorSet.add('tool');
+        sensorSet.add('held');
+        for (const s of robots[unitId]?.sensors ?? [])
+            sensorSet.add(s);
+    }
+    else {
+        sensorSet.add('pose');
+        sensorSet.add('goal');
+        sensorSet.add('contacts');
+        if (hasPdMotors) sensorSet.add('actuators');
+        if (batteries.length) sensorSet.add('battery');
+        if (hasMuscles) sensorSet.add('muscles');
+        if (hasPhysiology) sensorSet.add('physiology');
+        const defChannels = people[unitId]?.definition?.channels ?? [];
+        if (defChannels.some(c => c.id === 'lidar' && c.scan))
+            sensorSet.add('lidar');
+        if (defChannels.some(c => c.camera) || (sc.cameras ?? []).some(c => c.unit === unitId || c.body?.startsWith(`${unitId}-`)))
+            sensorSet.add('camera');
+    }
+
+    return {
+        id: unitId,
+        kind,
+        joints,
+        verbs,
+        sensors: [...sensorSet],
+        resources,
+        mode,
+    };
+}
+
+/**
+ * Whether `by` may give `cmd` in this scene: null, or the refusal's words. An agent the scene attaches to its units
+ * gives only what its grant covers. In strict `embodied` mode (`agent.mode === 'embodied'`, `opts.mode === 'embodied'`,
+ * or `opts.strictEmbodied === true`), EVERY `ADMIN_VERBS` command is refused even when `grant === true`. Any other
+ * principal (the person or agent at the page, a policy of the design) acts with the session's own authority unless
+ * `opts.mode === 'embodied'` is explicitly requested.
+ */
+export function admitCommand(scene, by, cmd, opts = {}) {
+    const agent = sceneAgents(scene).find(a => a.by === by);
+    const mode = opts.mode ?? agent?.mode ?? (opts.strictEmbodied ? 'embodied' : null);
+    const embodied = mode === 'embodied';
+    if (!agent) {
+        if (embodied && ADMIN_VERBS.includes(cmd?.verb))
+            return `${by} may not ${cmd.verb} in embodied mode: privileged/admin command is forbidden`;
+        return null;
+    }
+    if (embodied && ADMIN_VERBS.includes(cmd?.verb))
+        return `${by} may not ${cmd.verb} in embodied mode: privileged/admin command is refused even with full unit grant`;
+    if (cmd.verb === 'speak') {
+        if (cmd.unit !== undefined) {
+            if (!agent.robots[cmd.unit])
+                return `${by} holds no grant on ${cmd.unit}: it drives ${Object.keys(agent.robots).join(', ')}`;
+        }
+        return null;
+    }
     const units = bodyUnits(scene);
+    if (cmd.verb === 'stop' && cmd.unit !== undefined && units.has(cmd.unit)) {
+        const grant = agent.robots[cmd.unit];
+        return grant ? null : `${by} holds no grant on ${cmd.unit}: it drives ${Object.keys(agent.robots).join(', ')}`;
+    }
     if (BODY_UNIT_VERBS.includes(cmd.verb)) {
         // A robot of bodies: the unit the command acts on, by its goal's unit, its constraints or its body.
         const named = ['goal', 'face', 'mind', 'physiology', 'loco', 'lowcmd', 'handcmd', 'arm_sdk'].includes(cmd.verb) ? [cmd.unit] : cmd.verb === 'assist' ? [unitOfBody(units, cmd.body)] : (cmd.verb === 'motor' ? [cmd.constraint] : Object.keys(cmd.set ?? {})).map(c => unitOfConstraint(units, c));
@@ -138,10 +311,13 @@ export function admitCommand(scene, by, cmd) {
 
 /**
  * The tools of one agent (OpenAI's function shape, `{ <name>: { description, parameters } }`): each verb of
- * `capabilities().verbs` its grant covers, and the reads `read_state` (its robots now), `read_frame` (the scene now) and
- * `wait` (scene time). `robots`: { <id>: { joints: [{ name, lo, hi }] } } as the engine models them, for the words.
+ * `capabilities().verbs` its grant covers, and the reads `read_state` (its robots now), `read_frame` (the scene now,
+ * omitted in strict embodied mode) and `wait` (scene time). `robots`: { <id>: { joints: [{ name, lo, hi }] } } as the
+ * engine models them, for the words.
  */
-export function agentToolSpecs(agent, verbs, robots = {}, people = {}) {
+export function agentToolSpecs(agent, verbs, robots = {}, people = {}, opts = {}) {
+    const mode = opts.mode ?? agent?.mode ?? (opts.strictEmbodied ? 'embodied' : null);
+    const embodied = mode === 'embodied';
     const bodied = Object.keys(agent.robots).filter(r => r in people), mine = Object.keys(agent.robots).filter(r => !(r in people)), whole = mine.filter(r => agent.robots[r] === true);
     const robotParam = list => ({ type: 'string', enum: list, description: 'the robot' });
     const jointWords = mine.map(r => {
@@ -169,15 +345,20 @@ export function agentToolSpecs(agent, verbs, robots = {}, people = {}) {
         const words = bodied.map(r => `${r}: ${(people[r]?.joints ?? []).filter(j => agent.robots[r] === true || agent.robots[r].has(j.name)).map(j => `${j.name} [${+j.lo.toFixed(3)}, ${+j.hi.toFixed(3)}]`).join(', ')}`).join('; ');
         out.motors = { description: 'Set joint targets of a person directly (radians from its standing rest pose), overriding its controller until it sets them again.', parameters: { type: 'object', properties: { unit: { type: 'string', enum: bodied }, targets: { type: 'object', additionalProperties: { type: 'number' }, description: words } }, required: ['unit', 'targets'] } };
     }
-    if (verbs.includes('mind') && wholeBodied.length)
+    if (!embodied && verbs.includes('mind') && wholeBodied.length)
         out.mind = { description: 'Update a person\'s internal mind state (recorded in the run): record a thought, add or update a belief, shift emotions (joy, sadness, anger, fear, surprise, disgust, curiosity, warmth, calm, focus, stress, valence, arousal, dominance), or direct gaze.', parameters: { type: 'object', properties: { unit: { type: 'string', enum: wholeBodied }, think: { type: 'string', description: 'a thought to record in working memory' }, believe: { type: 'object', properties: { id: { type: 'string' }, statement: { type: 'string' }, confidence: { type: 'number' }, valence: { type: 'number' }, about: { type: 'string' } }, required: ['statement'] }, forget_belief: { type: 'string' }, emotions: { type: 'object', additionalProperties: { type: 'number' } }, gaze: { type: 'object', properties: { mode: { type: 'string', enum: ['auto', 'fixed', 'avoid'] }, at: { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 }, target: { type: 'string' } } } }, required: ['unit'] } };
-    if (verbs.includes('physiology') && wholeBodied.length)
+    if (!embodied && verbs.includes('physiology') && wholeBodied.length)
         out.physiology = { description: 'Apply a physiological event or update to a person (eat a meal, drink water, exert, or set body-state variables such as breath_rate, heart_rate, stomach, hunger, fatigue).', parameters: { type: 'object', properties: { unit: { type: 'string', enum: wholeBodied }, eat: { type: 'number', description: '0 to 1 meal size' }, drink: { type: 'number', description: '0 to 1 hydration intake' }, exert: { type: 'number', description: '0 to 1 exertion impulse' }, set: { type: 'object', additionalProperties: { type: 'number' } } }, required: ['unit'] } };
     // A G1 (a robot of joint actuators): its loco service's mode, a velocity or a route (g1.js locoProblem).
     if (verbs.includes('loco') && wholeBodied.length)
         out.loco = { description: 'Tell a Unitree G1 how to move; its locomotion controller does it on what it senses: a mode (stand, walk, damp, zero_torque, release), or a velocity [vx, vy, omega] (m/s, m/s, rad/s; at most 0.8, 0.5, 1.57) held for duration seconds, or a route of points [x, y] (metres) it walks round what it senses at speed m/s, ending facing heading (radians) when given.', parameters: { type: 'object', properties: { unit: { type: 'string', enum: wholeBodied }, mode: { type: 'string', enum: ['stand', 'walk', 'damp', 'zero_torque', 'release'] }, velocity: { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 }, duration: { type: 'number' }, route: { type: 'array', items: { type: 'array', items: { type: 'number' }, minItems: 2, maxItems: 2 } }, speed: { type: 'number' }, heading: { type: 'number' } }, required: ['unit'] } };
+    if (verbs.includes('arm_sdk') && wholeBodied.length)
+        out.arm_sdk = { description: 'Send upper-body arm SDK motor targets and blend weight to a Unitree G1.', parameters: { type: 'object', properties: { unit: { type: 'string', enum: wholeBodied }, msg: { type: 'object' } }, required: ['unit', 'msg'] } };
+    if (verbs.includes('speak'))
+        out.speak = { description: 'Speak aloud in the scene conversation from your embodiment.', parameters: { type: 'object', properties: { text: { type: 'string', description: 'utterance text' }, unit: { type: 'string', enum: Object.keys(agent.robots) } }, required: ['text'] } };
     out.read_state = { description: 'Your robots now: each joint\'s angle, speed and target, the tool point and what it holds; each person: where it stands, its heading, its joints and its goal; the scene time and step.', parameters: { type: 'object', properties: {} } };
-    out.read_frame = { description: 'The scene now: every free body\'s place and speed, every robot\'s tool point; the scene time and step.', parameters: { type: 'object', properties: {} } };
+    if (!embodied)
+        out.read_frame = { description: 'The scene now: every free body\'s place and speed, every robot\'s tool point; the scene time and step.', parameters: { type: 'object', properties: {} } };
     out.wait = { description: 'Wait while the scene runs (scene seconds, at most 10), then read your robots.', parameters: { type: 'object', properties: { seconds: { type: 'number' } }, required: ['seconds'] } };
     return out;
 }

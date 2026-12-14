@@ -4,6 +4,7 @@ import { createToolState, SurfaceWritingEngine, WRITING_MEDIA } from './surface-
 import { ContactAudio } from './contact-audio.js';
 import { membraneModes } from './modal-acoustics.js';
 import { CausalityAuditor } from './physical-mechanics.js';
+import { tagBodyMaterial, tagContactExclusion } from './physical-integrity-audit.js';
 
 const wood = [.54, .32, .15], steel = [.55, .59, .64], rubber = [.08, .09, .11];
 const linen = [.94, .91, .82];
@@ -45,29 +46,38 @@ export function computeMicroscopeFocus(angleRad, options = {}) {
 }
 
 export function installExtensions(preset, {bodies, constraints, contacts, cadBodyLooks, interactiveSpec}) {
-    function add(id, at, shape, color, mass, mesh) {
-        bodies.push({id, at, shape, color, friction: .48,
-            ...(mass ? {type: 'dynamic', mass} : {type: 'fixed'})});
+    function inferMaterial(color) {
+        if (color === wood) return 'oak_wood';
+        if (color === steel) return 'steel_s235';
+        if (color === rubber) return 'rubber_eraser';
+        if (color === linen) return 'wool_cloth';
+        return 'abs_plastic';
+    }
+    function add(id, at, shape, color, mass, mesh, material = inferMaterial(color)) {
+        const body = tagBodyMaterial({id, at, shape, color, friction: .48,
+            ...(mass ? {type: 'dynamic', mass} : {type: 'fixed'})}, material);
+        bodies.push(body);
         if (mesh) cadBodyLooks.set(id, [{local: mesh, color,
             material: {roughness: .46, metalness: color === steel ? .74 : .04}}]);
+        return body;
     }
-    function block(id, at, hx, hy, hz, color, mass) {
-        add(id, at, {type: 'box', hx, hy, hz}, color, mass, extrudeSketch({
+    function block(id, at, hx, hy, hz, color, mass, material) {
+        return add(id, at, {type: 'box', hx, hy, hz}, color, mass, extrudeSketch({
             outer: sketchRect(0, 0, 2*hx, 2*hy, Math.min(.003, hx*.4, hy*.4), 3),
             z0: -hz, depth: 2*hz,
-        }));
+        }), material);
     }
-    function disk(id, at, r, half, color) {
-        add(id, at, {type: 'cylinder', r, half}, color, 0, revolveProfile({
+    function disk(id, at, r, half, color, material) {
+        return add(id, at, {type: 'cylinder', r, half}, color, 0, revolveProfile({
             profile: [[0,-half], [r,-half], [r,half], [0,half]], segments: 48,
-        }));
+        }), material);
     }
     function sensor(id, a, b) {
         contacts.push({id, a, b, report: ['count','normal','slip','point']});
     }
     function fasten(a, b, offset) {
         constraints.push({id: 'mount-'+b, a, b, type: 'fixed', anchor_a: offset, anchor_b: [0,0,0]});
-        contacts.push({id: 'mount-contact-'+b, a, b, collide: false});
+        contacts.push(tagContactExclusion({id: 'mount-contact-'+b, a, b, collide: false}, 'internal_joint_pair'));
     }
 
     if (preset === 'creative_studio') {
@@ -105,35 +115,35 @@ export function installExtensions(preset, {bodies, constraints, contacts, cadBod
         // Two membranes with different radii share a mallet. ContactAudio
         // synthesizes their modes from the actual head radii and impulses.
         for (const [suffix, x, y, r, top] of [['',.598,.222,.137,.748], ['-tom',.596,.51,.113,.818]]) {
-            disk('drum-base'+suffix, [x,y,.012], .114,.012, rubber);
-            disk('drum-stand'+suffix, [x,y,(top-.14)/2], .017,(top-.188)/2, steel);
-            disk('drum-shell'+suffix, [x,y,top-.085], r,.079, [.42,.12,.08]);
-            disk('drum-hoop'+suffix, [x,y,top-.012], r+.003,.006, steel);
-            disk('drum-head'+suffix, [x,y,top-.003], r,.003, linen);
+            disk('drum-base'+suffix, [x,y,.012], .114,.012, rubber, 'rubber_eraser');
+            disk('drum-stand'+suffix, [x,y,(top-.14)/2], .017,(top-.188)/2, steel, 'steel_s235');
+            disk('drum-shell'+suffix, [x,y,top-.085], r,.079, [.42,.12,.08], 'oak_wood');
+            disk('drum-hoop'+suffix, [x,y,top-.012], r+.003,.006, steel, 'aluminum_6061');
+            disk('drum-head'+suffix, [x,y,top-.003], r,.003, linen, 'wool_cloth');
             sensor('mallet-on'+(suffix || '-drum'), 'drum-mallet', 'drum-head'+suffix);
         }
-        block('mallet-rack', [.78,.225,.332], .028,.17,.332, wood);
-        block('mallet-rest', [.78,.14,.671], .028,.04,.007, rubber);
-        add('drum-mallet', [.78,.345,.685], {type:'sphere', r:.021}, linen, .032);
-        block('mallet-grip', [.78,.205,.685], .007,.12,.007, wood, .029);
+        block('mallet-rack', [.78,.225,.332], .028,.17,.332, wood, 0, 'oak_wood');
+        block('mallet-rest', [.78,.14,.671], .028,.04,.007, rubber, 0, 'rubber_eraser');
+        add('drum-mallet', [.78,.345,.685], {type:'sphere', r:.021}, linen, .032, null, 'piano_felt');
+        block('mallet-grip', [.78,.205,.685], .007,.12,.007, wood, .029, 'oak_wood');
         fasten('drum-mallet','mallet-grip',[0,-.14,0]);
     }
 
     if (preset === 'datacenter_noc') {
         // Open-front 2.5-inch bay projecting from rack 3. The rails and stop
         // constrain insertion by collision. Neither carrier is tied to the rack.
-        block('nvme-backplane', [bayX,1.044,seatZ+.01], .046,.006,.021, [.07,.33,.18]);
+        block('nvme-backplane', [bayX,1.044,seatZ+.01], .046,.006,.021, [.07,.33,.18], 0, 'copper');
         for (const side of [-1,1]) {
-            block('nvme-rail-'+side, [bayX+side*.043,.98,seatZ+.01], .003,.058,.016, steel);
+            block('nvme-rail-'+side, [bayX+side*.043,.98,seatZ+.01], .003,.058,.016, steel, 0, 'steel_s235');
         }
-        block('nvme-roof', [bayX,.98,seatZ+.028], .046,.058,.002, steel);
-        block('nvme-shelf', [bayX-.056,.986,seatZ-.006], .102,.064,.003, steel);
+        block('nvme-roof', [bayX,.98,seatZ+.028], .046,.058,.002, steel, 0, 'steel_s235');
+        block('nvme-shelf', [bayX-.056,.986,seatZ-.006], .102,.064,.003, steel, 0, 'steel_s235');
         for (const [id, report] of carriers) {
             const spare = id.endsWith('spare'), x = spare ? bayX-.116 : bayX;
-            block(id, [x,seatY,seatZ], .038,.056,.003, steel, .049);
-            block(id+'-drive', [x,seatY+.003,seatZ+.01], .035,.05,.007, rubber, .097);
+            block(id, [x,seatY,seatZ], .038,.056,.003, steel, .049, 'steel_s235');
+            block(id+'-drive', [x,seatY+.003,seatZ+.01], .035,.05,.007, rubber, .097, 'aluminum_6061');
             block(id+'-handle', [x,seatY-.063,seatZ+.008], .034,.007,.011,
-                spare ? [.13,.58,.85] : [.98,.47,.12], .018);
+                spare ? [.13,.58,.85] : [.98,.47,.12], .018, 'abs_plastic');
             fasten(id, id+'-drive', [0,.003,.01]);
             fasten(id, id+'-handle', [0,-.063,.008]);
             sensor(report, id, 'nvme-backplane');
@@ -149,10 +159,25 @@ export function installExtensions(preset, {bodies, constraints, contacts, cadBod
             // Purely passive damped prismatic rails (zero motors) so a single arm can depress the plunger
             // vertically and slide the pipette horizontally without tipping it over.
             pipette.at = [-0.46, 0.34, 0.899];
+            // Shape the rigid pipette barrel so it sits cleanly above the vial mouth (z_top = 0.848 m)
+            // and microplate rim (z_top = 0.818 m) without needing any collision exclusion against
+            // independent vessels, while its fine capillary tip at local z = -0.084 m enters the opening.
+            const barrelRing = (r, z) => Array.from({ length: 12 }, (_, i) => [
+                r * Math.cos((i * Math.PI) / 6),
+                r * Math.sin((i * Math.PI) / 6),
+                z,
+            ]);
+            pipette.shape = {
+                type: 'hulls',
+                pieces: [
+                    [...barrelRing(0.011, -0.045), ...barrelRing(0.011, 0.084)],
+                    [...barrelRing(0.004, -0.048), ...barrelRing(0.009, -0.045)],
+                ],
+            };
             plunger.at = [-0.46, 0.34, 0.997];
-            block('lab-pipette-post-l', [-0.505, 0.395, 0.870], 0.006, 0.006, 0.070, steel);
-            block('lab-pipette-post-r', [-0.260, 0.395, 0.870], 0.006, 0.006, 0.070, steel);
-            block('lab-pipette-rail', [-0.3825, 0.395, 0.934], 0.1285, 0.006, 0.006, steel);
+            block('lab-pipette-post-l', [-0.505, 0.395, 0.870], 0.006, 0.006, 0.070, steel, 0, 'steel_s235');
+            block('lab-pipette-post-r', [-0.260, 0.395, 0.870], 0.006, 0.006, 0.070, steel, 0, 'steel_s235');
+            block('lab-pipette-rail', [-0.3825, 0.395, 0.934], 0.1285, 0.006, 0.006, steel, 0, 'steel_s235');
             // Carriage with a front finger-push tab protruding to y = 0.265 so a single robot arm
             // can slide the pipette horizontally without its wrist contacting pipette-plunger.
             add('lab-pipette-carriage', [-0.46, 0.365, 0.934], {
@@ -164,7 +189,7 @@ export function installExtensions(preset, {bodies, constraints, contacts, cadBod
             }, [0.22, 0.30, 0.38], 0.035, extrudeSketch({
                 outer: sketchRect(0, -0.036, 0.028, 0.136, 0.003, 3),
                 z0: -0.008, depth: 0.016,
-            }));
+            }), 'aluminum_6061');
             constraints.push({
                 id: 'j-pipette-x', type: 'prismatic',
                 a: 'lab-pipette-rail', b: 'lab-pipette-carriage',
@@ -180,9 +205,8 @@ export function installExtensions(preset, {bodies, constraints, contacts, cadBod
                 motor: { target: 0, stiffness: 0, damping: 0.6 },
             });
             contacts.push(
-                { id: 'pipette-guide-clear', a: 'micropipette', b: ['lab-vial', 'lab-plate-1', 'lab-pipette-rail', 'lab-pipette-carriage', 'lab-pipette-post-l', 'lab-pipette-post-r'], collide: false },
-                { id: 'pipette-plunger-clear', a: 'pipette-plunger', b: ['lab-pipette-rail', 'lab-pipette-carriage'], collide: false },
-                { id: 'pipette-carriage-clear', a: 'lab-pipette-carriage', b: ['lab-pipette-rail', 'lab-pipette-post-l', 'lab-pipette-post-r', 'lab-vial', 'lab-plate-1'], collide: false },
+                tagContactExclusion({ id: 'pipette-guide-clear', a: 'micropipette', b: ['lab-pipette-carriage'], collide: false }, 'guide_bearing'),
+                tagContactExclusion({ id: 'pipette-carriage-clear', a: 'lab-pipette-carriage', b: ['lab-pipette-rail'], collide: false }, 'guide_bearing'),
             );
         }
 
@@ -192,7 +216,7 @@ export function installExtensions(preset, {bodies, constraints, contacts, cadBod
             // Symmetrical double-sided radial grip keeps COM on the revolute axis (zero gravity drift),
             // and purely passive viscous damping retains whatever focus angle the robot dials in.
             const knobPos = [...MICROSCOPE_FOCUS_SPEC.focusKnobPos];
-            const knobBody = {
+            const knobBody = tagBodyMaterial({
                 id: MICROSCOPE_FOCUS_SPEC.focusKnobId,
                 type: 'dynamic',
                 at: knobPos,
@@ -207,7 +231,7 @@ export function installExtensions(preset, {bodies, constraints, contacts, cadBod
                         corners(0, 0, 0, 0.010, 0.048, 0.007),
                     ],
                 },
-            };
+            }, 'aluminum_6061');
             bodies.push(knobBody);
             cadBodyLooks.set(knobBody.id, [
                 {
@@ -236,7 +260,7 @@ export function installExtensions(preset, {bodies, constraints, contacts, cadBod
                 limits: [-0.25, 2.2],
                 motor: { target: 0, stiffness: 0, damping: 0.06 },
             });
-            contacts.push({ id: 'focus-knob-mount', a: 'lab-microscope', b: knobBody.id, collide: false });
+            contacts.push(tagContactExclusion({ id: 'focus-knob-mount', a: 'lab-microscope', b: knobBody.id, collide: false }, 'internal_joint_pair'));
             interactiveSpec.lab = {
                 ...(interactiveSpec.lab || {}),
                 ...MICROSCOPE_FOCUS_SPEC,
@@ -464,15 +488,15 @@ export function buildArticulatedArm({
     const yEe = by + L2 + 0.104;
 
     const bodies = [
-        { id: id('ped-foot'), type: 'fixed', shape: { type: 'cylinder', r: 0.14, half: 0.012 }, at: [bx, by, 0.012], color: jointCol },
-        { id: id('ped-col'), type: 'fixed', shape: { type: 'cylinder', r: 0.045, half: pedH / 2 }, at: [bx, by, 0.024 + pedH / 2], color: jointCol },
-        { id: id('base'), type: 'fixed', shape: { type: 'cylinder', r: 0.068, half: 0.030 }, at: [bx, by, bz], color: jointCol },
-        { id: id('turret'), type: 'dynamic', shape: { type: 'cylinder', r: 0.046, half: 0.035 }, at: [bx, by, bz + 0.065], mass: 0.90, linear_damping: 1.0, angular_damping: 1.0, color: bodyCol },
-        { id: id('upper'), type: 'dynamic', shape: { type: 'box', hx: 0.025, hy: 0.025, hz: L1 / 2 }, at: [bx, by, zShoulder + L1 / 2], mass: 0.70, linear_damping: 1.0, angular_damping: 1.0, color: bodyCol },
-        { id: id('fore'), type: 'dynamic', shape: { type: 'box', hx: 0.021, hy: L2 / 2, hz: 0.021 }, at: [bx, by + L2 / 2, zElbow], mass: 0.50, linear_damping: 1.0, angular_damping: 1.0, color: bodyCol },
-        { id: id('wrist-p'), type: 'dynamic', shape: { type: 'box', hx: 0.018, hy: 0.022, hz: 0.018 }, at: [bx, yWristP, zElbow], mass: 0.28, linear_damping: 1.0, angular_damping: 1.0, color: jointCol },
-        { id: id('wrist-y'), type: 'dynamic', shape: { type: 'box', hx: 0.016, hy: 0.020, hz: 0.016 }, at: [bx, yWristY, zElbow], mass: 0.24, linear_damping: 1.0, angular_damping: 1.0, color: bodyCol },
-        { id: id('ee'), type: 'dynamic', shape: { type: 'box', hx: 0.020, hy: 0.020, hz: 0.016 }, at: [bx, yEe, zElbow], mass: 0.22, linear_damping: 1.0, angular_damping: 1.0, color: jointCol },
+        tagBodyMaterial({ id: id('ped-foot'), type: 'fixed', shape: { type: 'cylinder', r: 0.14, half: 0.012 }, at: [bx, by, 0.012], color: jointCol }, 'steel_s235'),
+        tagBodyMaterial({ id: id('ped-col'), type: 'fixed', shape: { type: 'cylinder', r: 0.045, half: pedH / 2 }, at: [bx, by, 0.024 + pedH / 2], color: jointCol }, 'steel_s235'),
+        tagBodyMaterial({ id: id('base'), type: 'fixed', shape: { type: 'cylinder', r: 0.068, half: 0.030 }, at: [bx, by, bz], color: jointCol }, 'aluminum_6061'),
+        tagBodyMaterial({ id: id('turret'), type: 'dynamic', shape: { type: 'cylinder', r: 0.046, half: 0.035 }, at: [bx, by, bz + 0.065], mass: 0.90, linear_damping: 1.0, angular_damping: 1.0, color: bodyCol }, 'aluminum_6061'),
+        tagBodyMaterial({ id: id('upper'), type: 'dynamic', shape: { type: 'box', hx: 0.025, hy: 0.025, hz: L1 / 2 }, at: [bx, by, zShoulder + L1 / 2], mass: 0.70, linear_damping: 1.0, angular_damping: 1.0, color: bodyCol }, 'aluminum_6061'),
+        tagBodyMaterial({ id: id('fore'), type: 'dynamic', shape: { type: 'box', hx: 0.021, hy: L2 / 2, hz: 0.021 }, at: [bx, by + L2 / 2, zElbow], mass: 0.50, linear_damping: 1.0, angular_damping: 1.0, color: bodyCol }, 'aluminum_6061'),
+        tagBodyMaterial({ id: id('wrist-p'), type: 'dynamic', shape: { type: 'box', hx: 0.018, hy: 0.022, hz: 0.018 }, at: [bx, yWristP, zElbow], mass: 0.28, linear_damping: 1.0, angular_damping: 1.0, color: jointCol }, 'aluminum_6061'),
+        tagBodyMaterial({ id: id('wrist-y'), type: 'dynamic', shape: { type: 'box', hx: 0.016, hy: 0.020, hz: 0.016 }, at: [bx, yWristY, zElbow], mass: 0.24, linear_damping: 1.0, angular_damping: 1.0, color: bodyCol }, 'aluminum_6061'),
+        tagBodyMaterial({ id: id('ee'), type: 'dynamic', shape: { type: 'box', hx: 0.020, hy: 0.020, hz: 0.016 }, at: [bx, yEe, zElbow], mass: 0.22, linear_damping: 1.0, angular_damping: 1.0, color: jointCol }, 'steel_s235'),
     ];
 
     const joints = [
@@ -499,8 +523,8 @@ export function buildArticulatedArm({
         const jawY = yEe + 0.026;
         const jawL = id('jaw-l'), jawR = id('jaw-r');
         bodies.push(
-            { id: jawL, type: 'dynamic', shape: { type: 'box', hx: 0.004, hy: 0.005, hz: 0.009 }, at: [bx - jawOpenHalfM, jawY, zElbow], mass: 0.04, friction: jawFriction, restitution: 0.02, color: rubber },
-            { id: jawR, type: 'dynamic', shape: { type: 'box', hx: 0.004, hy: 0.005, hz: 0.009 }, at: [bx + jawOpenHalfM, jawY, zElbow], mass: 0.04, friction: jawFriction, restitution: 0.02, color: rubber },
+            tagBodyMaterial({ id: jawL, type: 'dynamic', shape: { type: 'box', hx: 0.004, hy: 0.005, hz: 0.009 }, at: [bx - jawOpenHalfM, jawY, zElbow], mass: 0.04, friction: jawFriction, restitution: 0.02, color: rubber }, 'silicone_fingertip'),
+            tagBodyMaterial({ id: jawR, type: 'dynamic', shape: { type: 'box', hx: 0.004, hy: 0.005, hz: 0.009 }, at: [bx + jawOpenHalfM, jawY, zElbow], mass: 0.04, friction: jawFriction, restitution: 0.02, color: rubber }, 'silicone_fingertip'),
         );
         armBodyIds.push(jawL, jawR);
         const jl = { id: jid('jaw-l'), a: id('ee'), b: jawL, anchorA: [-jawOpenHalfM, 0.026, 0], anchorB: [0, 0, 0], axis: [1, 0, 0], limits: [-0.022, 0.022], stiffness: 1600, damping: 55, q0: -0.006 };
@@ -518,13 +542,14 @@ export function buildArticulatedArm({
     }
 
     const contacts = [];
-    for (let i = 0; i < armBodyIds.length - 1; i++) {
-        contacts.push({
+    const chainBodyIds = armBodyIds.slice(2); // articulated chain starting at base -> turret -> ... -> ee/jaws
+    for (let i = 0; i < chainBodyIds.length - 1; i++) {
+        contacts.push(tagContactExclusion({
             id: `${prefix}-self-clear-${i}`,
-            a: armBodyIds[i],
-            b: armBodyIds.slice(i + 1),
+            a: chainBodyIds[i],
+            b: chainBodyIds.slice(i + 1),
             collide: false,
-        });
+        }, 'adjacent_articulated_link'));
     }
 
     return {
@@ -671,7 +696,7 @@ export function createArmIkController(engine, arm, { tipLocal = arm.tipLocal } =
 }
 
 function makeFloorBody() {
-    return { id: 'floor', type: 'fixed', shape: { type: 'box', hx: 3.0, hy: 3.0, hz: 0.05 }, at: [0, 0.5, -0.05], friction: 0.9, color: [0.45, 0.45, 0.47] };
+    return tagBodyMaterial({ id: 'floor', type: 'fixed', shape: { type: 'box', hx: 3.0, hy: 3.0, hz: 0.05 }, at: [0, 0.5, -0.05], friction: 0.9, color: [0.45, 0.45, 0.47] }, 'oak_wood');
 }
 
 /**
@@ -703,12 +728,12 @@ export function buildDrumKitScene({ basePos = [0.598, -0.34, 0.78], hz = 240 } =
         a: arm.eeBodyId, b: 'mallet-grip',
         anchor_a: [0, 0.020, 0], anchor_b: [0, -0.120, 0],
     });
-    contacts.push({
+    contacts.push(tagContactExclusion({
         id: 'arm-mallet-clear',
-        a: arm.armBodyIds,
-        b: ['mallet-grip', 'drum-mallet', 'mallet-rack', 'mallet-rest'],
+        a: arm.armBodyIds.slice(2),
+        b: ['mallet-grip', 'drum-mallet'],
         collide: false,
-    });
+    }, 'adjacent_articulated_link'));
 
     const scene = {
         name: 'robot-drum-kit',
@@ -883,11 +908,11 @@ export function buildOilPaintingScene({ basePos = [0.56, -0.24, 0.68], hz = 240 
     installExtensions('creative_studio', { bodies, constraints, contacts, cadBodyLooks, interactiveSpec });
 
     // Grounded table supporting the oil palette and easel base at z = 0.740
-    bodies.push({
+    bodies.push(tagBodyMaterial({
         id: 'studio-desk', type: 'fixed',
         shape: { type: 'box', hx: 0.45, hy: 0.35, hz: 0.37 },
         at: [0.56, 0.45, 0.37], friction: 0.5, color: wood,
-    });
+    }, 'oak_wood'));
 
     const arm = buildArticulatedArm({ prefix: 'paint-arm', basePos, L1: 0.36, L2: 0.38 });
     bodies.push(...arm.bodies);
@@ -903,12 +928,12 @@ export function buildOilPaintingScene({ basePos = [0.56, -0.24, 0.68], hz = 240 
         a: arm.eeBodyId, b: 'oil-brush',
         anchor_a: [0, 0.020, 0], anchor_b: [0, -brushLength / 2, 0],
     });
-    contacts.push({
+    contacts.push(tagContactExclusion({
         id: 'arm-brush-clear',
-        a: arm.armBodyIds,
-        b: ['oil-brush', 'studio-desk'],
+        a: arm.armBodyIds.slice(2),
+        b: ['oil-brush'],
         collide: false,
-    });
+    }, 'adjacent_articulated_link'));
 
     const scene = {
         name: 'robot-oil-painting',
@@ -1044,11 +1069,11 @@ export function buildNvmeHotSwapScene({ basePos = [0.45, 0.28, 0.64], hz = 240 }
 
     // Front ESD server maintenance shelf flush with nvme-shelf (z = seatZ - 0.006)
     // so hot-swap carriers stay flat and level during extraction, staging, and re-insertion.
-    bodies.push({
+    bodies.push(tagBodyMaterial({
         id: 'nvme-service-tray', type: 'fixed',
         shape: { type: 'box', hx: 0.20, hy: 0.092, hz: 0.003 },
         at: [0.52, 0.829, seatZ - 0.006], friction: 0.35, color: steel,
-    });
+    }, 'steel_s235'));
 
     const arm = buildArticulatedArm({
         prefix: 'nvme-arm',
@@ -1062,12 +1087,12 @@ export function buildNvmeHotSwapScene({ basePos = [0.45, 0.28, 0.64], hz = 240 }
     bodies.push(...arm.bodies);
     constraints.push(...arm.constraints);
     contacts.push(...arm.contacts);
-    contacts.push({
+    contacts.push(tagContactExclusion({
         id: 'nvme-arm-rack-clear',
         a: arm.armBodyIds.filter(n => !n.includes('jaw')),
         b: ['nvme-shelf', 'nvme-service-tray', 'nvme-rail--1', 'nvme-rail-1', 'nvme-roof'],
         collide: false,
-    });
+    }, 'adjacent_articulated_link'));
 
     const scene = {
         name: 'robot-nvme-hotswap',

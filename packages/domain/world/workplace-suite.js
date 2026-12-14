@@ -1,5 +1,6 @@
 import { installExtensions } from './workplace-extensions.js';
 import { CABINET_PULL_PROJECTION, installHardware } from './workplace-hardware.js';
+import { tagBodyMaterial, tagContactExclusion } from './physical-integrity-audit.js';
 /**
  * Comprehensive Suite of 13 Genuinely Distinct, 100% Grounded Parametric B-Rep CAD Environments
  * for CommandAGI SimEngine:
@@ -1556,9 +1557,9 @@ function buildComputerPeripheralCluster({
 
     const keyBodyIds = keys.map(k => k.bodyId);
     const contacts = [
-        { id: 'keys-case', a: keyBodyIds, b: ['kb-case'], collide: false },
-        { id: 'mouse-parts', a: ['mouse'], b: ['mouse-lmb', 'mouse-rmb', 'mouse-wheel'], collide: false },
-        { id: 'mon-stand-nocollide', a: ['monitor'], b: ['mon-neck', 'mon-base', 'kb-case', supportBodyId], collide: false },
+        tagContactExclusion({ id: 'keys-case', a: keyBodyIds, b: ['kb-case'], collide: false }, 'guide_bearing'),
+        tagContactExclusion({ id: 'mouse-parts', a: ['mouse'], b: ['mouse-lmb', 'mouse-rmb', 'mouse-wheel'], collide: false }, 'internal_joint_pair'),
+        tagContactExclusion({ id: 'mon-stand-nocollide', a: ['monitor'], b: ['mon-neck', 'mon-base'], collide: false }, 'adjacent_articulated_link'),
         { id: 'mouse-pad', a: 'mouse', b: ['mousepad', supportBodyId], friction: 0.24, restitution: 0.04, report: ['count', 'normal', 'slip', 'point'] },
     ];
 
@@ -1676,6 +1677,126 @@ function buildRoomShell({
         { id: 'baseboard-b', type: 'fixed', shape: { type: 'box', hx: floorHalf, hy: 0.012, hz: 0.055 }, at: [0, backWallY - 0.06, 0.055], color: baseboardColor },
         { id: 'arch-room', type: 'fixed', shape: { type: 'box', hx: 0.02, hy: 0.02, hz: 0.005 }, at: [0, 0, 0.005], color: [0.2, 0.2, 0.2] },
     ];
+}
+
+const METAL_DESK_PRESETS = new Set([
+    'office_1970s',
+    'warehouse_dispatch',
+    'datacenter_noc',
+    'wet_lab_clinic',
+    'factory_cnc_cell',
+]);
+
+function resolveWorkplaceBodyMaterial(id, preset) {
+    // Musical acoustics & precision writing/erasing instruments
+    if (id === 'piano-body') return 'sitka_spruce';
+    if (id === 'hex-pencil' || id === 'retro-pencil') return 'graphite_hb';
+    if (id === 'rubber-eraser' || id === 'mouse-wheel' || id === 'esd-mat') return 'rubber_eraser';
+    if (id === 'exam-ruler') return 'brass_c360';
+    if (id === 'lab-bench-main') return 'ptfe';
+    if (id === 'mousepad') return 'wool_cloth';
+
+    // Glass & ceramic vessels / borosilicate draft-shield balance
+    if (
+        id === 'lab-balance' ||
+        id === 'lab-vial' ||
+        id.startsWith('lab-bottle-') ||
+        id === 'coffee-mug' ||
+        id === 'cw-mug-2' ||
+        id === 'side-table-mug' ||
+        id.startsWith('plant-')
+    ) return 'borosilicate_glass';
+
+    // Paper notebooks & notepads
+    if (
+        id === 'exam-notebook' ||
+        id === 'wing-notebook' ||
+        id === 'retro-notepad' ||
+        id === 'cw-notebook' ||
+        id === 'side-table-notebook'
+    ) return 'bond_paper';
+
+    // PBT keycaps, piano keys, mouse buttons & tactile switches
+    if (
+        id.startsWith('key-') ||
+        id.startsWith('pkey-') ||
+        id === 'mouse-lmb' ||
+        id === 'mouse-rmb' ||
+        id === 'bb-tact-switch' ||
+        id === 'pipette-plunger'
+    ) return 'pbt_plastic';
+
+    // Anodized / cast aluminum frames, stands, optical instruments & fixtures
+    if (
+        id === 'mon-base' ||
+        id === 'mon-neck' ||
+        id.startsWith('tr-base-') ||
+        id.startsWith('tr-neck-') ||
+        id === 'lamp-base' ||
+        id === 'cart-kvm' ||
+        id === 'lab-microscope' ||
+        id === 'm3-fastener-block' ||
+        id === 'cw-trestle' ||
+        id === 'studio-bridge'
+    ) return 'aluminum_6061';
+
+    // Structural steel frames, legs, racks, CNC hardware & tools
+    if (
+        id === 'phillips-screwdriver' ||
+        id.startsWith('leg-') ||
+        id.startsWith('lims-leg-') ||
+        id === 'desk-beam' ||
+        id === 'desk-wing-beam' ||
+        id.startsWith('tanker-') ||
+        id === 'file-cab-1' ||
+        id === 'cart-frame' ||
+        id.startsWith('rack-') ||
+        id === 'drum-blue' ||
+        id === 'drum-red' ||
+        id === 'bollard-l' ||
+        id === 'fac-bollard' ||
+        id === 'fac-drum' ||
+        id === 'cnc-cell' ||
+        id === 'cnc-pedestal' ||
+        id === 'tr-frame' ||
+        id === 'esd-riser' ||
+        id.startsWith('dc-grate-') ||
+        id.startsWith('wh-track-') ||
+        id.startsWith('studio-leg-') ||
+        id === 'cabinet-plinth'
+    ) return 'steel_s235';
+
+    // Desk tops (preset-aware steel vs. oak/walnut/maple)
+    if (id === 'desk') return METAL_DESK_PRESETS.has(preset) ? 'steel_s235' : 'oak_wood';
+
+    // Solid wood furniture, paneling, trim & wood flooring
+    if (
+        id === 'desk-wing-r' ||
+        id.startsWith('wall-slat-') ||
+        id.startsWith('panel-70s-') ||
+        id.startsWith('cons-panel-') ||
+        id.startsWith('studio-slat-') ||
+        id === 'baseboard-b' ||
+        id === 'piano-bench' ||
+        id === 'exam-table' ||
+        id === 'exam-chair' ||
+        id === 'esd-bench' ||
+        id === 'cabinet-body' ||
+        id === 'cabinet-door' ||
+        id === 'cabinet-drawer' ||
+        id === 'side-table' ||
+        id === 'floor'
+    ) return 'oak_wood';
+
+    // Polymer / composite housings, computer peripherals, architectural panels & assay trays
+    return 'abs_plastic';
+}
+
+function assignWorkplaceMaterials(bodies, preset) {
+    for (const b of bodies) {
+        if (!b || b.material) continue;
+        tagBodyMaterial(b, resolveWorkplaceBodyMaterial(b.id, preset));
+    }
 }
 
 // ============================================================================
@@ -2488,8 +2609,8 @@ export function buildWorkplaceEnvironment({
         const whiteKeyBodyIds = pianoKeys.filter(k => !k.isSharp).map(k => k.bodyId);
         const blackKeyBodyIds = pianoKeys.filter(k => k.isSharp).map(k => k.bodyId);
         contacts.push(
-            { id: 'piano-keys-body', a: pianoKeyBodyIds, b: ['piano-body'], collide: false },
-            { id: 'piano-keys-wb', a: whiteKeyBodyIds, b: blackKeyBodyIds, collide: false },
+            tagContactExclusion({ id: 'piano-keys-body', a: pianoKeyBodyIds, b: ['piano-body'], collide: false }, 'guide_bearing'),
+            tagContactExclusion({ id: 'piano-keys-wb', a: whiteKeyBodyIds, b: blackKeyBodyIds, collide: false }, 'adjacent_articulated_link'),
         );
 
         interactiveSpec = {
@@ -2614,7 +2735,7 @@ export function buildWorkplaceEnvironment({
             motor: { target: .0005, stiffness: 120, damping: 1.4 },
         });
         contacts.push(
-            { id: 'bb-switch-board', a: ['bb-tact-switch'], b: ['breadboard-circuit', 'esd-mat'], collide: false },
+            tagContactExclusion({ id: 'bb-switch-board', a: ['bb-tact-switch'], b: ['breadboard-circuit'], collide: false }, 'guide_bearing'),
         );
 
         cadBodyLooks.set('phillips-screwdriver', buildPhillipsScrewdriverCad({ totalLength: 0.216 }));
@@ -2734,9 +2855,9 @@ export function buildWorkplaceEnvironment({
         );
 
         contacts.push(
-            { id: 'cabinet-door-body', a: ['cabinet-body'], b: ['cabinet-door', 'cabinet-drawer'], collide: false },
-            { id: 'cabinet-door-drawer', a: ['cabinet-door'], b: ['cabinet-drawer'], collide: false },
-            { id: 'switch-toggle-plate', a: ['light-switch-toggle'], b: ['light-switch-plate', 'switch-panel'], collide: false },
+            tagContactExclusion({ id: 'cabinet-door-body', a: ['cabinet-body'], b: ['cabinet-door', 'cabinet-drawer'], collide: false }, 'internal_joint_pair'),
+            tagContactExclusion({ id: 'cabinet-door-drawer', a: ['cabinet-door'], b: ['cabinet-drawer'], collide: false }, 'adjacent_articulated_link'),
+            tagContactExclusion({ id: 'switch-toggle-plate', a: ['light-switch-toggle'], b: ['light-switch-plate', 'switch-panel'], collide: false }, 'adjacent_articulated_link'),
         );
 
         cadBodyLooks.set('cabinet-door', buildCabinetDoorCad({ width: doorW, height: doorH, thickness: doorT, hingeSide: 'left', pullProjection: CABINET_PULL_PROJECTION }));
@@ -2880,6 +3001,7 @@ export function buildWorkplaceEnvironment({
 
     installHardware(bodies, constraints, contacts, draftingGuide);
     installExtensions(key, {bodies, constraints, contacts, cadBodyLooks, interactiveSpec});
+    assignWorkplaceMaterials(bodies, key);
     if (draftingGuide && key==='written_exam_hall') {
         interactiveSpec.draftingGuide = true;
         const rot = [0, Math.SQRT1_2, 0, Math.SQRT1_2];
