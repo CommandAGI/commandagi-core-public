@@ -15,7 +15,7 @@ const rim=(radius,width,y,color,m)=>part(revolveProfile({
     axis:[0,1,0],origin:[0,y,0],segments:32,
 }),color,m);
 
-export function installLift(ws,definition,placement) {
+export function installLift(ws,definition,placement,{stagedLoad=true}={}) {
     const {at,yaw,id}=placement;
     const lifted=lowerBodyRobot(definition,{id,device:definition.id,at,yaw});
     for(const b of lifted.bodies){
@@ -93,6 +93,7 @@ export function installLift(ws,definition,placement) {
         ws.cadBodyLooks.set(b.id,parts);
     }
     ws.constraints.push(...lifted.constraints);
+    if(!stagedLoad)return;
     const x=1.56;
     const load={id:'staged-load',type:'dynamic',shape:{type:'box',hx:.40,hy:.35,hz:.23},mass:38,
         at:[at[0]+x*Math.cos(yaw),at[1]+x*Math.sin(yaw),at[2]+.345],
