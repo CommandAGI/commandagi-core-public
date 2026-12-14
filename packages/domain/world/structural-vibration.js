@@ -25,6 +25,12 @@
 
 import { MATERIALS } from './physical-mechanics.js';
 import { beamModes, plateModes } from './modal-acoustics.js';
+import {
+    solveGeneralizedEigenmodes,
+    buildTetMeshMatrices,
+    buildBeamMeshMatrices,
+    GeneralizedModalElastodynamics,
+} from './multiphysics-coupling.js';
 
 const TAU = Math.PI * 2;
 const AIR_DENSITY = 1.204; // kg/m^3 at 20 C, 1 atm
@@ -538,6 +544,391 @@ export class StructuralVibrationEngine {
     }
 
     /**
+     * Register an arbitrary elastic 3D tetrahedral mesh or 1D Euler-Bernoulli beam mesh
+     * using exact generalized FEM modal extraction (`K phi_i = omega_i^2 M phi_i`).
+     *
+     * Integrates directly alongside existing analytical structures: participates in
+     * `stepStructures`, `stepActuators`, `exciteStructure`, `exciteMeshNode`,
+     * `endEffectorPerturbation`, `renderActuatorAudio`, and `ModalAcousticEngine` export.
+     */
+    registerGeneralizedMeshStructure(id, spec = {}) {
+        if (!id || typeof id !== 'string') {
+            throw new Error('registerGeneralizedMeshStructure requires a non-empty string id');
+        }
+
+        const {
+            material = 'steel_s235',
+            meshType = (spec.vertices && spec.tets) ? 'tet' : (spec.K && spec.M ? 'matrices' : 'beam'),
+            vertices = null,
+            tets = null,
+            fixedVertexIndices = [],
+            fixedDofs = null,
+            massLumping = false,
+            lengthM = spec.length ?? 0.35,
+            widthM = spec.width ?? 0.06,
+            thicknessM = spec.height ?? 0.03,
+            segments = 10,
+            boundary = 'cantilever',
+            K: customK = null,
+            M: customM = null,
+            freeDofs: customFreeDofs = null,
+            totalDofs: customTotalDofs = null,
+            dofsPerNode: customDofsPerNode = null,
+            nModes = spec.numModes ?? 6,
+            dampingAlpha = 0.0,
+            dampingBeta = 0.0,
+            modalDampingRatio = null,
+            dampingMultiplier = 1.0,
+            position = [0, 0, 0],
+            parentId = null,
+            couplingGain = 0.25,
+            senseNodeIndex = null,
+            exciteNodeIndex = null,
+            bendingAxis = [0, 0, 1],
+            surfaceAreaM2: explicitSurfaceAreaM2 = null,
+            integrator = 'exact_exponential',
+        } = spec;
+
+        const resolvedMat = resolveMaterialSpec(material);
+        const matProps = resolvedMat
+            ? resolvedMat.props
+            : {
+                youngsModulus: spec.youngsModulus ?? MATERIALS.steel_s235.youngsModulus,
+                poissonRatio: spec.poissonRatio ?? MATERIALS.steel_s235.poissonRatio,
+                density: spec.density ?? MATERIALS.steel_s235.density,
+                lossFactor: spec.lossFactor ?? MATERIALS.steel_s235.lossFactor,
+            };
+
+        const E = typeof spec.youngsModulus === 'number' && spec.youngsModulus > 0
+            ? spec.youngsModulus
+            : matProps.youngsModulus;
+        const nu = typeof spec.poissonRatio === 'number'
+            ? spec.poissonRatio
+            : (matProps.poissonRatio ?? 0.3);
+        const rho = typeof spec.density === 'number' && spec.density > 0
+            ? spec.density
+            : matProps.density;
+        const lossFactor = Math.max(
+            1e-5,
+            ((typeof spec.lossFactor === 'number' ? spec.lossFactor : (matProps.lossFactor ?? 0.003))) *
+            Math.max(1e-3, dampingMultiplier)
+        );
+
+        let fem;
+        if (meshType === 'matrices' || (customK && customM)) {
+            const nFree = customK.length;
+            const dpn = customDofsPerNode ?? 3;
+            fem = {
+                K: customK,
+                M: customM,
+                freeDofs: customFreeDofs ? Int32Array.from(customFreeDofs) : Int32Array.from({ length: nFree }, (_, i) => i),
+                totalDofs: customTotalDofs ?? nFree,
+                nFree,
+                nVertices: Math.ceil((customTotalDofs ?? nFree) / dpn),
+                dofsPerNode: dpn,
+                totalVolume: lengthM * widthM * thicknessM,
+                totalMass: rho * lengthM * widthM * thicknessM,
+            };
+        } else if (meshType === 'tet') {
+            fem = buildTetMeshMatrices({
+                vertices,
+                tets,
+                youngsModulus: E,
+                poissonRatio: nu,
+                density: rho,
+                fixedVertexIndices,
+                fixedDofs,
+                massLumping,
+            });
+        } else {
+            fem = buildBeamMeshMatrices({
+                length: lengthM,
+                width: widthM,
+                height: thicknessM,
+                segments,
+                youngsModulus: E,
+                density: rho,
+                boundary,
+            });
+        }
+
+        const useRayleigh = (dampingAlpha > 0 || dampingBeta > 0) && modalDampingRatio === null;
+        const effModalDamping = useRayleigh
+            ? null
+            : (modalDampingRatio !== null ? modalDampingRatio : 0.5 * lossFactor);
+
+        const eig = solveGeneralizedEigenmodes({
+            K: fem.K,
+            M: fem.M,
+            numModes: Math.min(nModes, fem.nFree),
+            dampingAlpha: useRayleigh ? dampingAlpha : 0.0,
+            dampingBeta: useRayleigh ? dampingBeta : 0.0,
+            modalDampingRatio: effModalDamping,
+            skipRigidBodyModes: true,
+        });
+
+        const nNodes = fem.nVertices ?? fem.nNodes ?? Math.max(1, Math.floor(fem.totalDofs / fem.dofsPerNode));
+        const defaultNode = Math.max(0, nNodes - 1);
+        const sNode = senseNodeIndex !== null && senseNodeIndex !== undefined
+            ? clamp(senseNodeIndex | 0, 0, nNodes - 1)
+            : defaultNode;
+        const eNode = exciteNodeIndex !== null && exciteNodeIndex !== undefined
+            ? clamp(exciteNodeIndex | 0, 0, nNodes - 1)
+            : sNode;
+
+        // Build global DOF -> free DOF inverse map for fast nodal mode-shape extraction
+        const globalToFree = new Int32Array(fem.totalDofs).fill(-1);
+        for (let j = 0; j < fem.freeDofs.length; j++) {
+            globalToFree[fem.freeDofs[j]] = j;
+        }
+
+        const charThick = Math.max(1e-4, Math.min(thicknessM, widthM));
+        const D = (E * Math.pow(charThick, 3)) / (12.0 * (1.0 - nu * nu));
+        const arealMass = rho * charThick;
+        const critFreqHz = ((SPEED_OF_SOUND * SPEED_OF_SOUND) / TAU) * Math.sqrt(arealMass / Math.max(1e-18, D));
+        const surfaceAreaM2 = explicitSurfaceAreaM2 !== null && explicitSurfaceAreaM2 > 0
+            ? Number(explicitSurfaceAreaM2)
+            : (meshType === 'tet'
+                ? Math.max(1e-4, 6.0 * Math.pow(Math.max(1e-9, fem.totalVolume), 2 / 3))
+                : 2.0 * lengthM * (widthM + thicknessM));
+
+        const bendDir = norm3(bendingAxis);
+        const radEffArr = new Float64Array(eig.nModes);
+
+        const modes = [];
+        for (let k = 0; k < eig.nModes; k++) {
+            const omega = eig.omegas[k];
+            const freq = eig.frequenciesHz[k];
+            const zeta = clamp(eig.dampingRatios[k], 0.0, 0.999);
+            // M-orthonormalized generalized coordinates: M_k = 1, K_k = omega_k^2, C_k = 2 zeta_k omega_k
+            const M = 1.0;
+            const K = omega * omega;
+            const C = 2.0 * zeta * omega;
+            const omegaD = omega * Math.sqrt(Math.max(1e-9, 1.0 - zeta * zeta));
+            const radiationEfficiency = computeRadiationEfficiency(freq, critFreqHz, surfaceAreaM2, k);
+            radEffArr[k] = radiationEfficiency;
+
+            const phi = eig.modeShapes[k];
+            let phiSqSum = 0.0;
+            for (let j = 0; j < phi.length; j++) phiSqSum += phi[j] * phi[j];
+            const surfacePhi = phi.length > 0 ? Math.sqrt(phiSqSum / phi.length) : 1.0;
+
+            let tipPhi;
+            let axis;
+            let participation;
+
+            if (fem.dofsPerNode === 3) {
+                const sb = 3 * sNode;
+                const sx = globalToFree[sb] >= 0 ? phi[globalToFree[sb]] : 0.0;
+                const sy = globalToFree[sb + 1] >= 0 ? phi[globalToFree[sb + 1]] : 0.0;
+                const sz = globalToFree[sb + 2] >= 0 ? phi[globalToFree[sb + 2]] : 0.0;
+                const sNorm = Math.hypot(sx, sy, sz);
+                tipPhi = sNorm > 1e-12 ? sNorm : surfacePhi;
+                axis = sNorm > 1e-12 ? [sx / sNorm, sy / sNorm, sz / sNorm] : DEFAULT_MODE_AXES[k % DEFAULT_MODE_AXES.length];
+
+                const eb = 3 * eNode;
+                const ex = globalToFree[eb] >= 0 ? phi[globalToFree[eb]] : 0.0;
+                const ey = globalToFree[eb + 1] >= 0 ? phi[globalToFree[eb + 1]] : 0.0;
+                const ez = globalToFree[eb + 2] >= 0 ? phi[globalToFree[eb + 2]] : 0.0;
+                const eNorm = Math.hypot(ex, ey, ez);
+                participation = eNorm > 1e-12 ? eNorm : surfacePhi;
+            } else {
+                const swIdx = globalToFree[2 * sNode];
+                const sw = swIdx >= 0 ? phi[swIdx] : 0.0;
+                tipPhi = Math.abs(sw) > 1e-12 ? Math.abs(sw) : surfacePhi;
+                const sign = sw < 0 ? -1.0 : 1.0;
+                axis = [bendDir[0] * sign, bendDir[1] * sign, bendDir[2] * sign];
+
+                const ewIdx = globalToFree[2 * eNode];
+                const ew = ewIdx >= 0 ? Math.abs(phi[ewIdx]) : 0.0;
+                participation = ew > 1e-12 ? ew : surfacePhi;
+            }
+
+            modes.push({
+                index: k,
+                label: `fem_${meshType}(${k})`,
+                M,
+                C,
+                K,
+                freq,
+                omega,
+                omegaD,
+                zeta,
+                decayRate: zeta * omega,
+                radiationEfficiency,
+                participation,
+                tipPhi,
+                surfacePhi,
+                axis,
+                q: 0.0,
+                v: 0.0,
+                a: 0.0,
+                audioPhase: 0.0,
+                audioEnv: 0.0,
+            });
+        }
+
+        const femModel = new GeneralizedModalElastodynamics({
+            omegas: eig.omegas,
+            modeShapes: eig.modeShapes,
+            dampingRatios: eig.dampingRatios,
+            freeDofs: fem.freeDofs,
+            totalDofs: fem.totalDofs,
+            dofsPerNode: fem.dofsPerNode,
+            integrator,
+            radiationEfficiency: radEffArr,
+            surfaceAreaM2,
+        });
+
+        const structure = {
+            id,
+            kind: 'generalized_fem',
+            spec: {
+                kind: 'generalized_fem',
+                meshType,
+                material: resolvedMat ? resolvedMat.key : 'custom',
+                materialProps: { youngsModulus: E, poissonRatio: nu, density: rho, lossFactor },
+                lengthM,
+                widthM,
+                thicknessM,
+                segments,
+                boundary,
+                massKg: fem.totalMass,
+                totalVolume: fem.totalVolume,
+                nModes: modes.length,
+                dofsPerNode: fem.dofsPerNode,
+                nFree: fem.nFree,
+                totalDofs: fem.totalDofs,
+                senseNodeIndex: sNode,
+                exciteNodeIndex: eNode,
+                bendingAxis: [...bendDir],
+                dampingAlpha,
+                dampingBeta,
+                modalDampingRatio,
+                dampingMultiplier,
+                integrator,
+                parentId: parentId ?? null,
+                couplingGain: clamp(Number(couplingGain) || 0, 0, 0.95),
+                // Preserve mesh geometry for deterministic save/load when provided
+                vertices: meshType === 'tet' ? vertices : null,
+                tets: meshType === 'tet' ? tets : null,
+                fixedVertexIndices: meshType === 'tet' ? Array.from(fixedVertexIndices ?? []) : null,
+                massLumping: Boolean(massLumping),
+            },
+            position: [Number(position[0]) || 0, Number(position[1]) || 0, Number(position[2]) || 0],
+            parentId: parentId ?? null,
+            couplingGain: clamp(Number(couplingGain) || 0, 0, 0.95),
+            surfaceAreaM2,
+            critFreqHz,
+            modes,
+            femModel,
+            femEigenmodes: eig,
+            globalToFree,
+            lastActuatorFreqHz: 0.0,
+        };
+
+        this.structures.set(id, structure);
+        return structure;
+    }
+
+    _syncFemModel(structure) {
+        if (!structure?.femModel) return;
+        const model = structure.femModel;
+        for (let k = 0; k < structure.modes.length && k < model.nModes; k++) {
+            model.q[k] = structure.modes[k].q;
+            model.qDot[k] = structure.modes[k].v;
+            model.qDDot[k] = structure.modes[k].a;
+        }
+        model.time = this.time;
+    }
+
+    /**
+     * Apply a localized nodal impulse (3D vector `[Jx, Jy, Jz]` for tet meshes or scalar `J`
+     * for beam meshes) directly to node `nodeIndex` of a generalized FEM structure via exact
+     * modal projection `delta qDot_k = phi_k(nodeIndex) . J`.
+     */
+    exciteMeshNode(structureId, nodeIndex, impulse, { durationS = 0 } = {}) {
+        const s = this.structures.get(structureId);
+        if (!s || !s.femModel) return;
+
+        const dpn = s.femModel.dofsPerNode;
+        const fullImpulse = new Float64Array(s.femModel.totalDofs);
+        const base = (nodeIndex | 0) * dpn;
+
+        if (Array.isArray(impulse) || ArrayBuffer.isView(impulse)) {
+            for (let c = 0; c < dpn && c < impulse.length; c++) {
+                if (base + c >= 0 && base + c < fullImpulse.length) {
+                    fullImpulse[base + c] = Number(impulse[c]) || 0.0;
+                }
+            }
+        } else if (Number.isFinite(impulse)) {
+            if (base >= 0 && base < fullImpulse.length) {
+                fullImpulse[base] = Number(impulse);
+            }
+        }
+
+        const modalImp = s.femModel.projectToModal(fullImpulse);
+        const cutoffHz = durationS > 0 ? 0.45 / durationS : Infinity;
+
+        for (let k = 0; k < s.modes.length; k++) {
+            const m = s.modes[k];
+            const lpf = Number.isFinite(cutoffHz)
+                ? 1.0 / (1.0 + (m.freq / cutoffHz) * (m.freq / cutoffHz))
+                : 1.0;
+            m.v += (modalImp[k] * lpf) / m.M;
+            m.a = (-m.C * m.v - m.K * m.q) / m.M;
+        }
+        this._syncFemModel(s);
+    }
+
+    /**
+     * Read full physical nodal displacement, velocity, acceleration, energy, and acoustic
+     * radiation state for a generalized FEM structure.
+     */
+    getMeshNodalState(structureId) {
+        const s = this.structures.get(structureId);
+        if (!s || !s.femModel) return null;
+        this._syncFemModel(s);
+        return {
+            displacement: s.femModel.getDisplacement(true),
+            velocity: s.femModel.getVelocity(true),
+            acceleration: s.femModel.getAcceleration(true),
+            senseNode: s.femModel.getNodeState(s.spec.senseNodeIndex),
+            energy: s.femModel.getEnergy(),
+            acousticRadiation: s.femModel.getAcousticRadiation(),
+        };
+    }
+
+    /**
+     * Export extracted modes of any registered structure (analytical or generalized FEM)
+     * in `ModalAcousticEngine.registerBody`-compatible descriptor format.
+     */
+    exportModalAcousticModes(structureId) {
+        const s = this.structures.get(structureId);
+        if (!s) return [];
+        const totalMass = s.spec?.massKg ?? 1.0;
+        return s.modes.map((m, idx) => {
+            const effMass = s.kind === 'generalized_fem'
+                ? Math.max(1e-6, 1.0 / Math.max(1e-12, (m.surfacePhi ?? 1.0) * (m.surfacePhi ?? 1.0)))
+                : m.M;
+            return {
+                kind: s.kind === 'generalized_fem' ? 'fem_modal' : (s.spec?.geometry ?? 'beam'),
+                index: idx,
+                label: m.label,
+                freq: m.freq,
+                omega: m.omega,
+                dampingRatio: m.zeta,
+                decayRate: m.decayRate,
+                effectiveMass: Math.min(effMass, Math.max(totalMass * 10, effMass)),
+                gain: m.radiationEfficiency / Math.sqrt(idx + 1),
+                radiationEfficiency: m.radiationEfficiency,
+                modeShape: () => 1.0,
+                modeShapeNormalized: () => 1.0,
+            };
+        });
+    }
+
+    /**
      * Register a physical servo / harmonic-drive actuator coupled to a structural link.
      */
     registerActuator(id, config = {}) {
@@ -628,6 +1019,7 @@ export class StructuralVibrationEngine {
         m.q = Number(q) || 0;
         m.v = Number(v) || 0;
         m.a = (-m.C * m.v - m.K * m.q) / m.M;
+        this._syncFemModel(s);
     }
 
     /**
@@ -653,6 +1045,7 @@ export class StructuralVibrationEngine {
             m.v += (impulseNs * w * lpf) / m.M;
             m.a = (-m.C * m.v - m.K * m.q) / m.M;
         }
+        this._syncFemModel(s);
     }
 
     /**
@@ -763,6 +1156,7 @@ export class StructuralVibrationEngine {
                 }
                 stepExactModalOscillator(m, fTotal, h);
             }
+            if (s.femModel) this._syncFemModel(s);
         }
     }
 
@@ -1353,7 +1747,7 @@ export class StructuralVibrationEngine {
                 const m = s.modes[k];
                 if (m.freq >= nyquistGuard) continue;
 
-                const velAmp = Math.hypot(m.v, m.omega * m.q);
+                const velAmp = (m.surfacePhi ?? 1.0) * Math.hypot(m.v, m.omega * m.q);
                 const targetAmp = acousticCoeff * m.radiationEfficiency * velAmp;
                 if (targetAmp <= 1e-12 && m.audioEnv <= 1e-12) {
                     m.audioEnv = 0.0;
@@ -1488,20 +1882,49 @@ export class StructuralVibrationEngine {
                 ? sSnap.spec.material
                 : { key: sSnap.spec.material, ...sSnap.spec.materialProps };
 
-            const s = this.registerStructure(sSnap.id, {
-                material: matArg,
-                lengthM: sSnap.spec.lengthM,
-                widthM: sSnap.spec.widthM,
-                thicknessM: sSnap.spec.thicknessM,
-                massKg: sSnap.spec.massKg,
-                nModes: sSnap.spec.nModes,
-                position: sSnap.position,
-                parentId: sSnap.spec.parentId,
-                couplingGain: sSnap.spec.couplingGain,
-                geometry: sSnap.spec.geometry,
-                boundary: sSnap.spec.boundary,
-                dampingMultiplier: sSnap.spec.dampingMultiplier,
-            });
+            let s;
+            if (sSnap.spec.kind === 'generalized_fem') {
+                s = this.registerGeneralizedMeshStructure(sSnap.id, {
+                    material: matArg,
+                    meshType: sSnap.spec.meshType,
+                    vertices: sSnap.spec.vertices,
+                    tets: sSnap.spec.tets,
+                    fixedVertexIndices: sSnap.spec.fixedVertexIndices ?? [],
+                    massLumping: Boolean(sSnap.spec.massLumping),
+                    lengthM: sSnap.spec.lengthM,
+                    widthM: sSnap.spec.widthM,
+                    thicknessM: sSnap.spec.thicknessM,
+                    segments: sSnap.spec.segments,
+                    boundary: sSnap.spec.boundary,
+                    nModes: sSnap.spec.nModes,
+                    position: sSnap.position,
+                    parentId: sSnap.spec.parentId,
+                    couplingGain: sSnap.spec.couplingGain,
+                    senseNodeIndex: sSnap.spec.senseNodeIndex,
+                    exciteNodeIndex: sSnap.spec.exciteNodeIndex,
+                    bendingAxis: sSnap.spec.bendingAxis,
+                    dampingAlpha: sSnap.spec.dampingAlpha,
+                    dampingBeta: sSnap.spec.dampingBeta,
+                    modalDampingRatio: sSnap.spec.modalDampingRatio,
+                    dampingMultiplier: sSnap.spec.dampingMultiplier,
+                    integrator: sSnap.spec.integrator,
+                });
+            } else {
+                s = this.registerStructure(sSnap.id, {
+                    material: matArg,
+                    lengthM: sSnap.spec.lengthM,
+                    widthM: sSnap.spec.widthM,
+                    thicknessM: sSnap.spec.thicknessM,
+                    massKg: sSnap.spec.massKg,
+                    nModes: sSnap.spec.nModes,
+                    position: sSnap.position,
+                    parentId: sSnap.spec.parentId,
+                    couplingGain: sSnap.spec.couplingGain,
+                    geometry: sSnap.spec.geometry,
+                    boundary: sSnap.spec.boundary,
+                    dampingMultiplier: sSnap.spec.dampingMultiplier,
+                });
+            }
             s.lastActuatorFreqHz = Number(sSnap.lastActuatorFreqHz) || 0.0;
             for (let k = 0; k < s.modes.length && k < (sSnap.modes?.length ?? 0); k++) {
                 const ms = sSnap.modes[k];
@@ -1511,6 +1934,7 @@ export class StructuralVibrationEngine {
                 s.modes[k].audioPhase = Number(ms.audioPhase) || 0.0;
                 s.modes[k].audioEnv = Number(ms.audioEnv) || 0.0;
             }
+            if (s.femModel) this._syncFemModel(s);
         }
 
         for (const aSnap of (state.actuators ?? [])) {

@@ -22,3 +22,4 @@ jobs:
       - run: pnpm --filter @commandagi/fab typecheck && pnpm --filter @commandagi/fab test
       - run: pnpm --filter @commandagi/lenses typecheck
       - run: pnpm --filter @commandagi/primitives typecheck
+      - run: pnpm --filter @commandagi/world test
