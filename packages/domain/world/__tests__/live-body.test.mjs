@@ -99,3 +99,43 @@ test('archive reader parses placements without executing TSX or allowing travers
     assert.deepEqual(data.boxes[0].size,[8,12,.2]);
     assert.equal(data.props[0].at[0],1);
 });
+
+test('a walker anticipates visible crossing traffic using measured relative velocity only',()=>{
+    const trial=(peerV,ownV=[0,0],walls=[])=>{
+        const rt=new OrganicAgentRuntime({seed:872,enableCloth:false,walls,agents:[
+            {id:'walker',at:[0,0,0],yaw:0,goals:[{kind:'approach_station',targetPos:[3,0,1],priority:1}]},
+            {id:'peer',at:[1.1,.1,0],yaw:Math.PI}]});
+        const own={position:[0,0,0],yaw:0,comVelocity:ownV,velocity:[...ownV,0]};
+        const other={position:[1.1,.1,0],yaw:Math.PI,comVelocity:peerV,velocity:[...peerV,0]};
+        const peers=new Map([['walker',own],['peer',other]]);
+        const agent=rt.agents.get('walker');
+        const motion=rt.step({dt:.05,physicalAgents:peers}).locomotion.walker;
+        const controller=new StationController();
+        controller.speed=.66;
+        controller.step({engine:{scene:{bodies:[]}},agent,measured:own,peers,motion,commands:{},dt:.05});
+        assert.deepEqual(agent.pose.position,[0,0,0]);
+        assert.equal(agent.mind.goals[0].status,'active');
+        return {motion,obs:agent._lastObs};
+    };
+    const incoming=trial([-.9,0],[.4,0]);
+    assert.deepEqual(incoming.obs.vision.visibleAgents[0].velocity,[-.9,0,0]);
+    assert.equal(incoming.obs.proxemics.nearestIntrusion,null);
+    assert.equal(incoming.motion.phase,'giving_way');
+    assert.ok(incoming.motion.vx<.66 && incoming.motion.vx>.5);
+    for(const sample of [trial([.9,0]),trial([.7,0],[.7,0]),trial([0,1]),
+        trial([-.9,0],[.4,0],[{id:'wall',at:[.55,0,1],shape:{type:'box',hx:.04,hy:1,hz:1}}])])
+        assert.notEqual(sample.motion.phase,'giving_way');
+});
+
+test('automatic motor gates fade across intent changes at the same rate for different control ticks',async()=>{
+    const {smoothMotorGates}=await import('../motor-program.js');
+    const start={rest:1,speak:0,reach:0,yield:0},next={rest:0,speak:0,reach:1,yield:0};
+    const once=smoothMotorGates(start,next,.1);
+    const twice=smoothMotorGates(smoothMotorGates(start,next,.05),next,.05);
+    assert.ok(once.reach>0&&once.reach<1);
+    assert.ok(Math.abs(once.reach-twice.reach)<1e-12);
+    assert.ok(Math.abs(once.reach+once.rest-1)<1e-12);
+    assert.equal(start.rest,1);
+    const alarm={rest:0,speak:0,reach:0,yield:1};
+    assert.deepEqual(smoothMotorGates(start,alarm,.05),alarm);
+});

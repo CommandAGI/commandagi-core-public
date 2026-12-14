@@ -56,6 +56,15 @@ export function motorGates(obs) {
     return {reach,speak,yield:retreat,rest:Math.max(0,1-reach-speak-retreat)};
 }
 
+// A continuous first-order filter on the weights avoids instantly swapping
+// whole output rows between speech and pointing. A new yield cue takes
+// priority immediately. Manual mixes bypass the filter in the controller.
+export function smoothMotorGates(previous,next,dt) {
+    if(!previous || next.yield>previous.yield)return next;
+    const alpha=-Math.expm1(-Math.max(0,dt)/.12);
+    return Object.fromEntries(modes.map(k=>[k,previous[k]*(1-alpha)+next[k]*alpha]));
+}
+
 // Compose W0 + Σ a_i ΔW_i before inference. Hidden layers and the source
 // arrays are immutable. Zero strength is the unmodified checkpoint.
 export function blendMotorHead(program,gates,strength=1) {

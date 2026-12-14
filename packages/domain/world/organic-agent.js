@@ -1,4 +1,4 @@
-import { motorSettings, motorObservation, motorGates, blendMotorHead } from './motor-program.js';
+import { motorSettings, motorObservation, motorGates, smoothMotorGates, blendMotorHead } from './motor-program.js';
 /**
  * BOTTOM-UP ORGANIC EMBODIED AGENT RUNTIME (`core/packages/domain/world/organic-agent.js`)
  *
@@ -189,6 +189,7 @@ export const DEFAULT_PROXEMICS_CONFIG = Object.freeze({
     yieldThresholdM: 0.70,
     touchThresholdM: 0.35,
     comfortTargetM: 0.95,
+    lookAheadSec: 1.1,
 });
 
 export const ORGANIC_MOTOR_JOINTS = Object.freeze([
@@ -661,6 +662,7 @@ export function perceiveWorld(agent, context) {
         acousticEvents = [],
         visionConfig = DEFAULT_VISION_CONFIG,
         proxemicsConfig = DEFAULT_PROXEMICS_CONFIG,
+        observerVelocity = [0,0],
     } = context;
 
     const headFrame = computeAgentHeadFrame(agent);
@@ -688,6 +690,7 @@ export function perceiveWorld(agent, context) {
     ]);
 
     const intrusions = [];
+    let approaching = null;
     for (let i = 0; i < candidates.length; i++) {
         const c = candidates[i];
         if (!c || c.id === agent.id) continue;
@@ -704,6 +707,25 @@ export function perceiveWorld(agent, context) {
 
         const isVisible = visibleIdSet.has(c.id);
         const isTouching = effectiveDist < proxemicsConfig.touchThresholdM;
+        // Forecast only visible pedestrians. Keep this separate from
+        // contact-range alerts so a possible crossing never triggers speech
+        // or a blind step backwards. Extrapolation uses no goal information.
+        if (isVisible && (c.kind==='human'||c.kind==='agent') &&
+            horizDist >= proxemicsConfig.yieldThresholdM && Math.abs(dz)<1.15) {
+            const vx=(c.velocity?.[0]??0)-observerVelocity[0];
+            const vy=(c.velocity?.[1]??0)-observerVelocity[1];
+            const speed2=vx*vx+vy*vy, approach=-(dx*vx+dy*vy);
+            const gap=horizDist*horizDist-proxemicsConfig.yieldThresholdM**2;
+            const disc=approach*approach-speed2*gap;
+            if(speed2>.04 && approach>0 && disc>0){
+                const entry=gap/(approach+Math.sqrt(disc));
+                if(entry<(proxemicsConfig.lookAheadSec??1.1) &&
+                    (!approaching||entry<approaching.entrySec) &&
+                    hasLineOfSight(headFrame.eyePos,pos,obstacles,new Set([agent.id,c.id]))){
+                    approaching={id:c.id,entrySec:entry,distanceM:horizDist};
+                }
+            }
+        }
         if (effectiveDist >= proxemicsConfig.personalSpaceM) continue;
         if (!isVisible && !isTouching) continue;
 
@@ -755,6 +777,7 @@ export function perceiveWorld(agent, context) {
         proxemics: {
             intrusions,
             nearestIntrusion: intrusions[0] ?? null,
+            approaching,
         },
         proprioception,
     };
@@ -1481,6 +1504,7 @@ export class OrganicMotorController {
         this.bio = bio;
         this.policyWeights = null;
         this.motorSettings = motorSettings();
+        this.activeMotorGates = null;
 
         this.joints = {};
         this.jointVel = {};
@@ -1526,6 +1550,7 @@ export class OrganicMotorController {
 
     /** Load pure-JS learned neural MLP motor policy weights (compatible with gb10-1 exports). */
     loadMotorPolicyWeights(weights) {
+        this.activeMotorGates = null;
         if (!weights) {
             this.policyWeights = null;
             return;
@@ -1745,7 +1770,7 @@ export class OrganicMotorController {
                 ...ORGANIC_MOTOR_JOINTS.map(j => this.jointVel[j]),
             ];
             const {mix,strength}=this.motorSettings;
-            const gates=trained && this.policyWeights.deltas ? mix??motorGates(obsVec) : null;
+            const gates=trained && this.policyWeights.deltas ? mix??smoothMotorGates(this.activeMotorGates,motorGates(obsVec),h) : null;
             const head=gates ? blendMotorHead(this.policyWeights,gates,strength) : null;
             this.activeMotorGates=gates;
             const mlpOut = evaluateMlpPolicy(this.policyWeights, obsVec, head);
@@ -1898,6 +1923,7 @@ export class OrganicMotorController {
             eyePitch: this.eyePitch,
             speechProsodyEnv: this.speechProsodyEnv,
             motorSettings: deepClone(this.motorSettings),
+            activeMotorGates: deepClone(this.activeMotorGates),
             policyWeights: this.policyWeights ? deepClone(this.policyWeights) : null,
             lastFaceWeights: { ...this.lastFaceWeights },
             lastViseme: { ...this.lastViseme },
@@ -1917,7 +1943,7 @@ export class OrganicMotorController {
         this.eyePitch = snap.eyePitch ?? 0;
         this.speechProsodyEnv = snap.speechProsodyEnv ?? 0;
         this.motorSettings = motorSettings(snap.motorSettings);
-        this.activeMotorGates = null;
+        this.activeMotorGates = deepClone(snap.activeMotorGates??null);
         this.policyWeights = snap.policyWeights ? deepClone(snap.policyWeights) : null;
         this.lastFaceWeights = { ...(snap.lastFaceWeights ?? {}) };
         this.lastViseme = { ...(snap.lastViseme ?? this.lastViseme) };
@@ -2234,7 +2260,7 @@ export class OrganicAgentRuntime {
     }
 
     /** Build candidate perceivable entities and opaque obstacles for the current step. */
-    _buildPerceptionScene(worldBodies = [], extraObstacles = []) {
+    _buildPerceptionScene(worldBodies = [], extraObstacles = [], physicalAgents = null) {
         const obstacles = [...this.walls];
         for (let i = 0; i < extraObstacles.length; i++) {
             const norm = normalizeObstacle(extraObstacles[i], i);
@@ -2246,13 +2272,15 @@ export class OrganicAgentRuntime {
 
         // All registered organic agents (strictly external physical observables!)
         for (const a of this.agents.values()) {
+            const measured=physicalAgents?.get(a.id);
+            const velocity=measured?.comVelocity??measured?.velocity;
             const eyeZ = a.pose.position[2] + (a.posture === 'seated' ? 0.715 : 0.936) * (a.bio?.anthropometry?.heightM ?? 1.74);
             candidates.push({
                 id: a.id,
                 kind: a.kind,
                 label: a.name,
                 position: [a.pose.position[0], a.pose.position[1], eyeZ],
-                velocity: [0, 0, 0],
+                velocity: [velocity?.[0]??0, velocity?.[1]??0, 0],
                 speakingNow: activeSpeakers.has(a.id),
                 isRobot: a.kind === 'robot',
                 isSeat: false,
@@ -2334,7 +2362,7 @@ export class OrganicAgentRuntime {
             }
             locomotion.set(id,{heading:measured.yaw,vx:0,vy:0,turn:false});
         }
-        const { candidates, obstacles } = this._buildPerceptionScene(worldBodies, extraObstacles);
+        const { candidates, obstacles } = this._buildPerceptionScene(worldBodies, extraObstacles, physicalAgents);
 
         // Temporarily attach extraObstacles to speechBus occlusion resolver so acoustic & visual barriers match 100%!
         const prevResolver = this.speechBus.occlusionResolver;
@@ -2359,6 +2387,7 @@ export class OrganicAgentRuntime {
                     acousticEvents,
                     visionConfig: this.visionConfig,
                     proxemicsConfig: this.proxemicsConfig,
+                    observerVelocity: physicalAgents?.get(agent.id)?.comVelocity??physicalAgents?.get(agent.id)?.velocity,
                 });
                 agent._lastObs = obs;
                 agent._lastAudioObsSec = this.simTime;

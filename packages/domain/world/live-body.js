@@ -372,13 +372,18 @@ export class StationController {
         const next=points[0]??approach;
         const angle=wrap(Math.atan2(next[1]-p[1],next[0]-p[0])-yaw);
         const remaining=distance(approach);
-        const desired=Math.min(.78,Math.max(0,remaining-.10)*1.45)*Math.max(0,Math.cos(angle));
+        // Slow down for a predicted crossing without changing the task,
+        // the route or the physical root. A current intrusion has already
+        // been handled by the motor controller above this layer.
+        const crossing=agent._lastObs?.proxemics?.approaching;
+        const desired=crossing?0:Math.min(.78,Math.max(0,remaining-.10)*1.45)*Math.max(0,Math.cos(angle));
         this.speed+=Math.max(-1.65*dt,Math.min(1.1*dt,desired-this.speed));
         motion.heading=wrap(yaw+Math.max(-.54,Math.min(.54,angle)));
         motion.turn=Math.abs(angle)>.21 && remaining>.16;
         motion.vx=this.speed;
         motion.vy=Math.sin(angle)*Math.min(this.speed,.18);
-        motion.phase='approaching';
+        motion.phase=crossing?'giving_way':'approaching';
+        if(crossing)motion.crossing={...crossing};
         motion.remaining=remaining;
     }
 }
