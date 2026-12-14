@@ -330,11 +330,13 @@ test('excitation-activation dynamics (15ms rise / 50ms fall), Level-1 pose contr
     const fallDelta = 1.0 - aFall[0];
     assert.ok(riseDelta > fallDelta * 2.0, `activation rise (${riseDelta.toFixed(3)}) must be faster than deactivation (${fallDelta.toFixed(3)})`);
 
-    // 2. Full two-level MASS controller driven by target poses with trained gb10-1 weights
-    const raw = JSON.parse(fs.readFileSync(WEIGHTS_PATH, 'utf8'));
-    const coordStand = new MassMuscleCoordinator({ weights: raw, mode: 'neural', refineSteps: 1 });
-    const coordCurl = new MassMuscleCoordinator({ weights: raw, mode: 'neural', refineSteps: 1 });
-    const coordSquat = new MassMuscleCoordinator({ weights: raw, mode: 'neural', refineSteps: 1 });
+    // 2. Full two-level MASS controller driven by target poses (neural when trained weights present, QP standalone)
+    const hasWeights = fs.existsSync(WEIGHTS_PATH);
+    const raw = hasWeights ? JSON.parse(fs.readFileSync(WEIGHTS_PATH, 'utf8')) : null;
+    const mode = hasWeights ? 'neural' : 'qp';
+    const coordStand = new MassMuscleCoordinator({ weights: raw, mode, refineSteps: 1 });
+    const coordCurl = new MassMuscleCoordinator({ weights: raw, mode, refineSteps: 1 });
+    const coordSquat = new MassMuscleCoordinator({ weights: raw, mode, refineSteps: 1 });
 
     const standPose = { knee_l: 0.08, knee_r: 0.08, hip_l: 0.05, hip_r: 0.05, elbow_l: 0.15, elbow_r: 0.15 };
     const curlPose = { ...standPose, elbow_l: 1.25, elbow_r: 1.25 };

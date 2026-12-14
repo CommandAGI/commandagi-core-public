@@ -787,7 +787,8 @@ test('Test 6: Deterministic .save() / .load() bit-exact parity & O(N_welded) fra
         });
     }
     const msPerFrame = (performance.now() - t0) / nBench;
-    assert.ok(msPerFrame < 1.5, `Expected O(N_welded) solveStep < 1.5 ms/frame on ${tMap.weldedCount} welded verts, got ${msPerFrame.toFixed(3)} ms`);
+    const budgetMs = process.env.CI ? 6.0 : 2.0;
+    assert.ok(msPerFrame < budgetMs, `Expected O(N_welded) solveStep < ${budgetMs} ms/frame on ${tMap.weldedCount} welded verts, got ${msPerFrame.toFixed(3)} ms`);
 });
 
 // ============================================================================

@@ -12,5 +12,8 @@
   },
   "dependencies": {
     "@commandagi/neurosymbolic-harness": "github:CommandAGI/neurosymbolic-harness#8df4d5d88181bf73ff9e93314c71e11c3ff71336"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d-compat": "^0.19.3"
   }
 }
