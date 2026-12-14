@@ -48,13 +48,13 @@ export const MOCK_POPULATION = /^(user|org)-mock-/;
  * that holds it (`working/home+<id>+assets/kicad` before `working/home+<id>/assets/kicad`), else the account's whole
  * checkout, whether or not it is here.
  */
-export function homeFolder(home, p = '') {
+export function homeFolder(home, p = '', root = ROOT) {
     if (MOCK_POPULATION.test(home))
         return [FIXTURE_DRIVES, home, ...segs(p)].join('/');
     const parts = segs(p);
     for (let k = parts.length; k > 0; k--) {
         const dir = `${WORKING_TREE}/${checkoutName(['home', home, ...parts.slice(0, k)].join('/'))}`;
-        if (existsSync(path.join(ROOT, dir)))
+        if (existsSync(path.join(root, dir)))
             return [dir, ...parts.slice(k)].join('/');
     }
     return [accountCheckout(home), ...parts].join('/');
@@ -81,8 +81,8 @@ export function inShippedCopies(abs) {
     return roots.some(r => abs === r || abs.startsWith(r + path.sep));
 }
 
-/** The absolute path an address names in this checkout, or null when this computer has no copy of it. */
-export function addressPath(address) {
+/** The absolute path an address names in this checkout (or an explicit host checkout for an embedded core), or null when this computer has no copy of it. */
+export function addressPath(address, { root = ROOT } = {}) {
     let a;
     try {
         a = parseAddress(address);
@@ -97,6 +97,6 @@ export function addressPath(address) {
     // population, its fixture Drive.
     if (!/^(user|org)-/.test(home))
         return null;
-    const at = path.join(ROOT, homeFolder(home, a.path));
-    return existsSync(path.join(ROOT, homeFolder(home, segs(a.path)[0] ?? ''))) ? at : null;
+    const at = path.join(root, homeFolder(home, a.path, root));
+    return existsSync(path.join(root, homeFolder(home, segs(a.path)[0] ?? '', root))) ? at : null;
 }

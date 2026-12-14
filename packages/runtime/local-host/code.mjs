@@ -231,6 +231,16 @@ export function parseTasklistMemory(stdout) {
     }
     return null;
 }
+// A sandbox can reject spawning the platform meter synchronously. Report
+// that exactly like a failed meter callback. The wall timer still applies.
+function sampleProcess(...args) {
+    try {
+        execFile(...args);
+    } catch (err) {
+        if (!['EPERM', 'EACCES', 'ENOENT'].includes(err.code)) throw err;
+        args.at(-1)(err, '');
+    }
+}
 /** Resident memory of a process in bytes, or null when it cannot be read. */
 async function rssOf(pid) {
     if (process.platform === 'linux') {
@@ -239,8 +249,8 @@ async function rssOf(pid) {
         return m ? Number(m[1]) * 1024 : null;
     }
     if (process.platform === 'win32')
-        return new Promise(resolve => execFile('tasklist', ['/FI', `PID eq ${pid}`, '/FO', 'CSV', '/NH'], { windowsHide: true }, (err, stdout) => resolve(err ? null : parseTasklistMemory(stdout))));
-    return new Promise(resolve => execFile('ps', ['-o', 'rss=', '-p', String(pid)], (err, stdout) => resolve(err ? null : Number(stdout.trim()) * 1024 || null)));
+        return new Promise(resolve => sampleProcess('tasklist', ['/FI', `PID eq ${pid}`, '/FO', 'CSV', '/NH'], { windowsHide: true }, (err, stdout) => resolve(err ? null : parseTasklistMemory(stdout))));
+    return new Promise(resolve => sampleProcess('ps', ['-o', 'rss=', '-p', String(pid)], (err, stdout) => resolve(err ? null : Number(stdout.trim()) * 1024 || null)));
 }
 /** Linux's clock ticks in a second (`getconf CLK_TCK`, 100 on nearly every machine), read once. */
 let ticks = null;
@@ -264,7 +274,7 @@ async function cpuMsOf(pid) {
         const used = Number(fields[11]) + Number(fields[12]);
         return Number.isFinite(used) ? used * 1000 / (await ticksPerSecond()) : null;
     }
-    return new Promise(resolve => execFile('ps', ['-o', 'time=', '-p', String(pid)], (err, stdout) => {
+    return new Promise(resolve => sampleProcess('ps', ['-o', 'time=', '-p', String(pid)], (err, stdout) => {
         // [[dd-]hh:]mm:ss[.ss]
         const m = err ? null : /^(?:(\d+)-)?(?:(\d+):)?(\d+):(\d+(?:\.\d+)?)$/.exec(stdout.trim());
         resolve(m ? (((Number(m[1] ?? 0) * 24 + Number(m[2] ?? 0)) * 60 + Number(m[3])) * 60 + Number(m[4])) * 1000 : null);
