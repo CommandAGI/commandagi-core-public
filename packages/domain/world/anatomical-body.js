@@ -1824,6 +1824,18 @@ export class SoftTissueBodySolver {
         this._tendonTension   = new Float32Array(TENDON_NAMES.length * 2);        // [t*2 + 0(L)/1(R)]
         this._oscDispMm       = new Float32Array(OSCILLATOR_DEPOTS.length * 3);
 
+        // Contact support is bounded in bind space. Binning the original
+        // patches along z avoids testing every foot contact on the head.
+        // A single band is the exhaustive reference for regression tests.
+        this._contactBands = Array.from({length: options.contactBinning===false ? 1 : 32},()=>[]);
+        this._contactBand = new Uint8Array(N);
+        const invHeight = this._contactBands.length / tissueMap.bodyHeightMm;
+        for(let wi=0;wi<N;wi++){
+            const z = (tissueMap.localPos[3*wi+2]-tissueMap.minZMm)*invHeight;
+            this._contactBand[wi] = clamp(Math.floor(z),0,this._contactBands.length-1);
+        }
+        this._patchBuffer = null;
+
         // Initialize 11 3D damped harmonic oscillators from `spec`
         const { adiposeDepots, tissue } = this.spec;
         const ageNorm = clamp((tissue.ageYears - 20) / 70, 0, 1);
@@ -2287,21 +2299,31 @@ export class SoftTissueBodySolver {
 
         // Precompute Hertz contact constants for each active patch
         const nC = allContacts.length;
-        const cPx = new Float64Array(nC);
-        const cPy = new Float64Array(nC);
-        const cPz = new Float64Array(nC);
-        const cNx = new Float64Array(nC);
-        const cNy = new Float64Array(nC);
-        const cNz = new Float64Array(nC);
-        const cR  = new Float64Array(nC);
-        const cInvR = new Float64Array(nC);
-        const cMaxR2 = new Float64Array(nC);
-        const cDeltaMax = new Float64Array(nC);
-        const cBulgeAmp = new Float64Array(nC);
-        const cP0Kpa = new Float64Array(nC);
-        const cPMeanKpa = new Float64Array(nC);
-        const cRegFilter = new Int8Array(nC);
-        const cCurvature = new Float64Array(nC);
+        const bands = this._contactBands, bandId = this._contactBand;
+        const invHeight = bands.length/H;
+        for (const band of bands) band.length=0;
+        if(!this._patchBuffer || this._patchBuffer.cPx.length<nC){
+            const capacity = Math.max(8,nC*2);
+            this._patchBuffer = {
+                cPx: new Float64Array(capacity),
+                cPy: new Float64Array(capacity),
+                cPz: new Float64Array(capacity),
+                cNx: new Float64Array(capacity),
+                cNy: new Float64Array(capacity),
+                cNz: new Float64Array(capacity),
+                cR: new Float64Array(capacity),
+                cInvR: new Float64Array(capacity),
+                cMaxR2: new Float64Array(capacity),
+                cDeltaMax: new Float64Array(capacity),
+                cBulgeAmp: new Float64Array(capacity),
+                cP0Kpa: new Float64Array(capacity),
+                cPMeanKpa: new Float64Array(capacity),
+                cRegFilter: new Int8Array(capacity),
+                cCurvature: new Float64Array(capacity),
+            };
+        }
+        const {cPx,cPy,cPz,cNx,cNy,cNz,cR,cInvR,cMaxR2,cDeltaMax,
+            cBulgeAmp,cP0Kpa,cPMeanKpa,cRegFilter,cCurvature}=this._patchBuffer;
 
         for (let ci = 0; ci < nC; ci++) {
             const w = allContacts[ci];
@@ -2313,7 +2335,12 @@ export class SoftTissueBodySolver {
             // Hertzian nonlinear indentation depth (mm) calibrated to human adipose/muscle compliance (~18-24 kPa)
             const deltaMax = w.kind==='plantar' ? plantarCompressionMm(w.forceN) :
                 clamp(R * 0.25 * Math.pow(p0Kpa / 16.0, 0.68), 0.0, 26.0);
-            if(w.surfaceRadiusMm>0 && finite(w.surfaceRadiusMm))cCurvature[ci]=w.surfaceRadiusMm;
+            cCurvature[ci]=w.surfaceRadiusMm>0 && finite(w.surfaceRadiusMm)?w.surfaceRadiusMm:0;
+            // Keep the original summation order. The exact spherical
+            // distance and region checks below still decide every contact.
+            const lo=clamp(Math.floor((w.pz-2.25*R-minZ)*invHeight),0,bands.length-1);
+            const hi=clamp(Math.floor((w.pz+2.25*R-minZ)*invHeight),0,bands.length-1);
+            for(let bin=lo;bin<=hi;bin++)bands[bin].push(ci);
             // Volume-conserving Poisson annular bulge amplitude calibrated so V_bulge ~ V_indent (within <15%!)
             const bulgeAmp = 0.42 * deltaMax;
 
@@ -2476,7 +2503,9 @@ export class SoftTissueBodySolver {
                 const cVert = compArr[wi];
                 const rTag = regionTag[wi];
 
-                for (let ci = 0; ci < nC; ci++) {
+                const nearby=bands[bandId[wi]];
+                for (let j = 0; j < nearby.length; j++) {
+                    const ci=nearby[j];
                     const rf = cRegFilter[ci];
                     if (rf >= 0 && rf !== rTag) continue;
 

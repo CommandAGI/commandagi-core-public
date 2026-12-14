@@ -910,3 +910,24 @@ test('heel response stiffens with load and a curved indenter contacts less of a 
     }).contactIndentMm.filter(v=>v<-.1).length;
     assert.ok(count(35)>0 && count(35)<count(undefined));
 });
+
+test('contact binning preserves patch order and curvature across changes in contact count',()=>{
+    const {positions,normals,slots,index,weight}=HUMANOID_MESH;
+    const map=buildSixLayerTissueMap(positions,normals,slots,index,weight,createParametricAnatomySpec('athletic_male'));
+    const a=new SoftTissueBodySolver(map);
+    const b=new SoftTissueBodySolver(map,null,{contactBinning:false});
+    const patches=Array.from({length:45},(_,i)=>{
+        const off=3*(i*153%map.weldedCount);
+        return {pointLocalMm:map.localPos.slice(off,off+3),normalLocal:[1,.5,.2],forceN:100+i*10,radiusMm:75};
+    });
+    for(const n of [0,1,45,3,0,17]){
+        const input={dt:1/60,poseState:{kneeFlexL:2.25,shoulderAbductR:-.24},
+            contactWrenches:patches.slice(0,n).map(w=>({...w,surfaceRadiusMm:n===45?100:0}))};
+        const x=a.solveStep(input);
+        // A one-bin pass processes all patches at each vertex.
+        const y=b.solveStep(input);
+        assert.deepEqual(x.dispLocalMm,y.dispLocalMm);
+        assert.deepEqual(x.erythemaField,y.erythemaField);
+        assert.deepEqual(x.contactPressureKpa,y.contactPressureKpa);
+    }
+});
