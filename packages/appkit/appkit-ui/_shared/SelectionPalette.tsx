@@ -83,6 +83,7 @@ import {
   type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
+import { isAnnotating } from "../studio/creative/keys";
 import { Icons, Menu, cn, type MenuItem } from "@commandagi/ui";
 import { useTranslations } from "../messages";
 import { track } from "../host";
@@ -304,7 +305,7 @@ export function SelectionPalette({
   useEffect(() => {
     if (!visible || !onDismiss) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onDismiss();
+      if (e.key === "Escape" && !e.defaultPrevented && !isAnnotating(e)) onDismiss();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -319,6 +320,7 @@ export function SelectionPalette({
           editorId={editorId}
           selectionKind={selectionKind}
           labelled={labelled}
+          docked={docked}
           separatorBefore={
             i > 0 &&
             shown[i - 1]!.section !== undefined &&
@@ -329,7 +331,7 @@ export function SelectionPalette({
       {rest.length > 0 && (
         <DropdownControl
           more
-          className={cn(PALETTE_BASE, "text-text-soft hover:bg-panel-2 hover:text-text")}
+          className={cn(docked ? DOCKED_BASE : PALETTE_BASE, "text-text-soft hover:bg-panel-2 hover:text-text")}
           action={{
             id: "more",
             type: "dropdown",
@@ -356,12 +358,11 @@ export function SelectionPalette({
     </>
   );
 
-  // A docked palette is a row in the editor's own strip: it stays where the editor put it, so it needs neither a
-  // portal nor a measured position.
+  // A docked palette is a row in the editor's own strip: exact-fit flush rectangular items, no nested rounded pills.
   if (docked) {
     if (!visible) return null;
     return (
-      <div role="toolbar" aria-label={t("label")} className={cn("flex items-center gap-0.5", className)}>
+      <div role="toolbar" aria-label={t("label")} className={cn("flex h-full items-stretch gap-0", className)}>
         {controls}
       </div>
     );
@@ -391,7 +392,7 @@ export function SelectionPalette({
         }}
         className={cn(
           // Only the controls take the pointer: the rim of the bar never steals a press meant for the canvas under it.
-          "border-line bg-panel rounded-pill pointer-events-none flex items-center gap-0.5 border p-1 shadow-lg [&>*]:pointer-events-auto",
+          "border-line bg-panel pointer-events-none flex items-center gap-0.5 rounded-[6px] border p-0.5 shadow-lg [&>*]:pointer-events-auto",
           "transition-[opacity,transform] duration-100 motion-reduce:transition-none",
           entered ? "translate-y-0 opacity-100" : "translate-y-0.5 opacity-0",
           className,
@@ -419,15 +420,17 @@ function PaletteControl({
   selectionKind,
   separatorBefore,
   labelled,
+  docked,
 }: {
   action: SelectionPaletteAction;
   editorId: string;
   selectionKind: string;
   separatorBefore: boolean;
   labelled: boolean;
+  docked: boolean;
 }) {
   const Icon = action.icon ? Icons[action.icon] : undefined;
-  const icon = action.glyph ?? (Icon ? <Icon className="h-4 w-4" /> : null);
+  const icon = action.glyph ?? (Icon ? <Icon className="h-3.5 w-3.5" /> : null);
   const content =
     labelled && action.type === "icon" && !action.iconOnly ? (
       <span className="flex items-center gap-1.5">
@@ -437,11 +440,16 @@ function PaletteControl({
     ) : (
       icon
     );
-  const base = PALETTE_BASE;
+  const base = docked ? DOCKED_BASE : PALETTE_BASE;
 
   return (
     <>
-      {separatorBefore && <span aria-hidden className="bg-line mx-0.5 h-6 w-px shrink-0" />}
+      {separatorBefore && (
+        <span
+          aria-hidden
+          className={docked ? "bg-line h-full w-px shrink-0" : "bg-line mx-0.5 h-5 w-px shrink-0"}
+        />
+      )}
       {action.type === "dropdown" ? (
         <DropdownControl action={action} className={base} />
       ) : (
@@ -460,7 +468,7 @@ function PaletteControl({
             action.type === "icon" && (action as { destructive?: boolean }).destructive
               ? "text-bad hover:bg-bad/10"
               : action.type === "toggle" && action.active === true
-                ? "bg-accent/10 text-accent"
+                ? "bg-accent/12 text-accent"
                 : action.type === "toggle" && action.active === "mixed"
                   ? "text-accent/70"
                   : "text-text-soft hover:bg-panel-2 hover:text-text",
@@ -473,9 +481,15 @@ function PaletteControl({
   );
 }
 
-/** 44px under a finger, 28px under a pointer: dense where a pointer can hit it. */
+/** Floating selection palette item: crisp 4px radius matching our unified technical compromise. */
 const PALETTE_BASE = cn(
-  "grid h-11 min-w-11 place-items-center rounded-pill px-2 text-sm font-medium transition sm:h-7 sm:min-w-7 sm:px-1.5",
+  "grid h-10 min-w-10 place-items-center rounded-[4px] px-2 text-xs font-medium transition-colors sm:h-7 sm:min-w-7 sm:px-1.5",
+  "disabled:pointer-events-none disabled:opacity-40",
+);
+
+/** Docked strip item: exact-fit full-height rectangular cell with zero outer padding or rounded container chrome. */
+const DOCKED_BASE = cn(
+  "grid h-full min-w-8 place-items-center rounded-none px-2.5 text-[12px] font-medium transition-colors",
   "disabled:pointer-events-none disabled:opacity-40",
 );
 

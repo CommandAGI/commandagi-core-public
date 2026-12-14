@@ -281,6 +281,12 @@ function ensureAnnotationsMgr() {
                 if (owner)
                     reveal('right', panelKey(owner, 'agent'));
             },
+            onOpenRail: () => {
+                reveal('right', '#annotations');
+            },
+            onRailChange: () => {
+                rightRegion?.paint();
+            },
         });
         for (const [paneId, cbs] of pendingAnnSubs)
             for (const cb of cbs)
@@ -412,6 +418,43 @@ const detailsQuiet = () => {
     return !detailsHeld;
 };
 panels.contribute(SHELL, { id: 'details', region: 'right', label: () => l10n('workbench.ui.details-tab', 'Details'), order: 0, quiet: detailsQuiet, render: el => { el.append(detailsNode); } });
+panels.contribute(SHELL, Object.defineProperties({
+    id: 'annotations',
+    region: 'right',
+    icon: 'pin',
+    label: () => l10n('workbench.ui.annotations-tab', 'Annotations'),
+    order: 255,
+    quiet: () => !paneAnnotationMeta(focusedPane(), activeTab()?.focus),
+    render(el) {
+        let alive = true;
+        let unmount = null;
+        const mountWith = mgr => {
+            if (!alive || !el.isConnected)
+                return;
+            const pid = activeTab()?.focus;
+            const pane = pid ? activeTab()?.panes?.[pid] : null;
+            const paneEl = pid ? document.querySelector(`[data-pane="${CSS.escape(pid)}"]`) : null;
+            const meta = pane && pid ? paneAnnotationMeta(pane, pid) : null;
+            if (meta && paneEl)
+                mgr.syncPane({ paneId: pid, paneEl, meta });
+            unmount = mgr.mountDock(el, () => activeTab()?.focus ?? null);
+        };
+        if (annotationsMgr)
+            mountWith(annotationsMgr);
+        else
+            void ensureAnnotationsMgr().then(mountWith).catch(() => { });
+        return () => {
+            alive = false;
+            unmount?.();
+            unmount = null;
+        };
+    },
+}, {
+    dot: {
+        enumerable: true,
+        get() { return (annotationsMgr?.openCount(activeTab()?.focus) ?? 0) > 0; },
+    },
+}));
 let rightRegion = null;
 const assets = new Map(), assetErrors = new Map(), assetLoads = new Map(), assetDeps = new Map(), placedCache = new Map();
 /**
@@ -748,7 +791,7 @@ let restoredUI = handed;
 const SHELL_LEFT_TABS = ['nav', 'apps', 'files'];
 // A first visit: in the desktop app four tabs at the root of the home drive (a pane that names no place is there); a
 // browser page or a phone starts on one blank view.
-let tabs = tabPlace === 'titlebar' ? [makeTab(1, { kind: 'world', domain: 'all', selected: 'printer-1' }), makeTab(2, { kind: 'files', selected: null }), makeTab(3, { kind: 'devices', domain: 'all' }), makeTab(4, { kind: 'simulator', domain: 'all' })] : [makeTab(1, { kind: 'files', selected: null })], activeId = 1, dock = { tab: 'nav', width: 290, collapsed: false }, right = { width: 320, collapsed: false, tab: panelKey(SHELL, 'details') }, recents = [], events = [], navSelect = null, redrawPlaceRegions = null;
+let tabs = tabPlace === 'titlebar' ? [makeTab(1, { kind: 'world', domain: 'all', selected: 'printer-1' }), makeTab(2, { kind: 'files', selected: null }), makeTab(3, { kind: 'devices', domain: 'all' }), makeTab(4, { kind: 'simulator', domain: 'all' })] : [makeTab(1, { kind: 'files', selected: null })], activeId = 1, dock = { tab: 'nav', width: 236, collapsed: false }, right = { width: 288, collapsed: false, tab: panelKey(SHELL, 'details') }, recents = [], events = [], navSelect = null, redrawPlaceRegions = null;
 if (!share.token) try {
     // A page opened to show something starts from what it was opened for, never from a saved layout: a browser copies
     // the opener's session into a tab it opens, and that busy layout would send the page's own link to yet another tab.
@@ -3947,6 +3990,10 @@ function shell() {
     const lhead = panelHeader();
     if (phoneFoot)
         lhead.append(phoneFoot.create);
+    else if (!phone && !noLeft) {
+        const hideLeftLabel = l10n('workbench.ui.hide-sidebar', 'Hide sidebar');
+        lhead.append(button(icon('sidebar', 16), () => { dock.collapsed = true; persistUI(); render(); }, { class: 'panel-header-action quiet panel-header-collapse', 'data-action': 'collapse-left', title: hideLeftLabel, 'aria-label': hideLeftLabel }));
+    }
     const side = h('aside', { class: 'dock' + (leftOpen ? '' : ' closed'), 'aria-label': l10n('workbench.ui.sidebar', 'Sidebar'), hidden: phone && drawer !== 'left' }, lhead, phone ? lrail : null, h('div', { class: 'dock-body' }, gitPanel, nav, appsPanel, filesPanel, leftBody), phoneFoot?.foot);
     // A shared view without a folder to list has no left rail or dock: they keep their places in the grid at no width (a
     // hidden element would drop out of the grid and move the panes into its column).
@@ -3966,6 +4013,10 @@ function shell() {
     const closeLabel = l10n('workbench.ui.close', 'Close');
     if (phone)
         rhead.append(button(icon('x', 16), () => setDrawer(null), { class: 'panel-header-action quiet sheet-x', title: closeLabel, 'aria-label': closeLabel }));
+    else {
+        const hideRightLabel = l10n('workbench.ui.hide-details', 'Hide details');
+        rhead.append(button(icon('panel-right', 16), () => { right.collapsed = true; persistUI(); render(); }, { class: 'panel-header-action quiet panel-header-collapse', 'data-action': 'collapse-right', title: hideRightLabel, 'aria-label': hideRightLabel }));
+    }
     const rdock = h('aside', { class: 'dock rdock' + (rightOpen ? '' : ' closed'), 'aria-label': l10n('workbench.ui.details', 'Details'), hidden: phone && drawer !== 'right' }, phone ? h('div', { class: 'rdock-grab', 'aria-hidden': 'true' }, h('span')) : null, rhead, phone ? rrail : null, rbody);
     // Capture: the region's own tab press only chooses the tab; the rail's press also opens or puts away the panel. The
     // sheet's strip only chooses (the region's own press).
@@ -5761,6 +5812,14 @@ function renderWorld({ detail, right }, { outline = true } = {}) {
         Object.assign(wrap.dataset, { model: model.loading ? 'building' : model.meshes ? 'drawn' : 'not-drawn', modelMeshes: String(model.meshes?.length ?? 0), modelHeight: String(heightOf(model.meshes ?? [])), modelParts: [...new Set((model.meshes ?? []).map(m => m.name).filter(Boolean))].join(' ') });
     wrap.append(canvas, h('div', { class: 'scene-caption' }, (() => { loadAssets(items); const real = items.filter(e => assets.has(assetKey(defOf(e)))).length; return l10n('workbench.ui.real-of-length-objects-from-cad', '{real} of {length} objects from CAD · rest layout proxies · not collision-validated', { real, length: items.length }); })(), modelNote ? h('div', { 'data-model-note': '' }, modelNote) : null, twinNote(), unknownNote, rapidNotes), h('div', { class: 'scene-foot' }, h('div', { class: 'scene-hint' }, touchQuery.matches ? l10n('workbench.ui.drag-to-orbit-two-fingers-to', 'Drag to orbit · two fingers to pan · pinch to zoom') : l10n('workbench.ui.drag-to-orbit-shift-drag-to', 'Drag to orbit · shift-drag to pan · scroll to zoom'))));
     detail.append(wrap);
+    if (!sharing() && !present) {
+        const fabButtons = [
+            world.draft ? button([icon('save', 14), l10n('workbench.ui.save', 'Save')], act(() => saveWorld(world)), { class: 'pane-fab-btn secondary' }) : null,
+            realWorld(world) ? button([icon('play', 14), l10n('workbench.ui.simulate', 'Simulate')], () => void simulateHere(), { class: 'pane-fab-btn' }) : null,
+        ].filter(Boolean);
+        if (fabButtons.length)
+            detail.append(h('div', { class: 'pane-fab-dock', 'data-world-fab': '' }, ...fabButtons));
+    }
     try {
         // Visual shell only: the world's declared space as a room, else just ground under the units. Takes no picks.
         // Three layers (core/view.js): where I left off in this pane > the world's suggested view > my preferences.
@@ -6547,7 +6606,7 @@ function openWiring(addr, beside = null) {
     render();
 }
 /** A wiring pane: the world's wiring view (its View as Node Graph), filling the pane. */
-function renderWiring({ detail }) {
+function renderWiring({ detail, right }) {
     const pane = current(), world = currentWorld(pane);
     if (!world)
         return noWorld(detail, pane);
@@ -6558,7 +6617,7 @@ function renderWiring({ detail }) {
     catch {
         return [];
     } };
-    detail.append(h('div', { class: 'wr-pane', 'data-wiring-pane': world.id }, wiringView(world, { channelsOf: channelsOfUnit, agents: () => seatedAgents(live()), toast }).el));
+    detail.append(h('div', { class: 'wr-pane', 'data-wiring-pane': world.id }, wiringView(world, { channelsOf: channelsOfUnit, agents: () => seatedAgents(live()), toast, inspectorHost: right }).el));
 }
 function renderSimulator(context) {
     const pane = current(), shown = currentWorld(pane);
@@ -8648,6 +8707,7 @@ async function render() {
     drawing = null;
     // The draw is over: the right dock lists Details by what the focused pane wrote (detailsQuiet).
     rightRegion?.paint();
+    annotationsMgr?.refreshDock?.();
     windowClock.focus(tab.focus);
     syncFocus();
     const refocusAfter = refocusKept;
@@ -8700,6 +8760,7 @@ function refocus(from) {
     kept.docks.delete(to);
     kept.right.replaceChildren(...next.right.childNodes);
     rightRegion?.paint();
+    annotationsMgr?.refreshDock?.();
     const pane = tab.panes[to];
     for (const el of document.querySelectorAll('.pane-area > .pane'))
         el.classList.toggle('focused', el.dataset.pane === to);
@@ -9954,10 +10015,38 @@ function endChord() {
     chord.note.remove();
     chord = null;
 }
+const ANNOTATION_UI_SEL = '.pane-ann-stage, .pane-ann-composer, .pane-ann-rail, [data-annotation-ui]';
+const EDITABLE_FIELD_SEL = 'input, textarea, select, [contenteditable]:not([contenteditable=false]), [role="textbox"]';
+const NATIVE_FOCUSABLE_TAGS = new Set(['A', 'AREA', 'AUDIO', 'BUTTON', 'IFRAME', 'INPUT', 'SELECT', 'SUMMARY', 'TEXTAREA', 'VIDEO']);
+function isAnnotatingKeyEvent(e, deep) {
+    const appRoot = document.getElementById('app');
+    const host = e.target instanceof Element ? e.target : null;
+    const active = document.activeElement instanceof Element ? document.activeElement : null;
+    for (const node of [deep, host, active]) {
+        if (!node)
+            continue;
+        if (node.closest?.(ANNOTATION_UI_SEL))
+            return true;
+        if (typeof ShadowRoot !== 'undefined' && node.getRootNode?.() instanceof ShadowRoot)
+            return true;
+        if (node.shadowRoot)
+            return true;
+        if (appRoot && node !== document.body && node !== document.documentElement && !appRoot.contains(node) && !node.closest?.('dialog, .menu, .sheet-scrim, .setm-bg, .toast, [data-cagi-overlay]')) {
+            if (node.matches?.(EDITABLE_FIELD_SEL) || (node === active && !NATIVE_FOCUSABLE_TAGS.has(node.tagName) && !node.isContentEditable && !node.hasAttribute('tabindex')))
+                return true;
+        }
+    }
+    return false;
+}
 addEventListener('keydown', e => {
     if (!booted || e.defaultPrevented || e.isComposing)
         return;
-    const editing = e.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable=false])');
+    const path = e.composedPath?.();
+    const first = path?.[0];
+    const deep = first instanceof Element ? first : (first?.parentElement ?? (e.target instanceof Element ? e.target : null));
+    if (isAnnotatingKeyEvent(e, deep))
+        return;
+    const editing = deep?.closest?.(EDITABLE_FIELD_SEL) ?? e.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable=false])');
     let run = null;
     if (e.key === 'Escape' && chord)
         run = () => endChord();

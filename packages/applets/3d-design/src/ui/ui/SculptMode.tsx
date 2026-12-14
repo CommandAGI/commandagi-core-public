@@ -23,6 +23,7 @@ import { setSculptCommit } from "./sculptApi";
 import { unwrapMesh } from "../model/meshUnwrap";
 import { useTranslations } from "../../messages";
 import { ToolOptionsBar } from "@commandagi/appkit-ui/operations";
+import { attachTrackpadGestures } from "@commandagi/appkit-ui";
 import { SCULPT_TOOL } from "../../operations";
 import { useStoredToolOptions } from "./declaredOperations";
 import { drawnArrays } from "../model/mesh-instance";
@@ -455,14 +456,6 @@ export function SculptMode() {
     const onUp = () => {
       mode = "none";
     };
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      orbit.dist = Math.max(
-        size * 0.3,
-        Math.min(size * 20, orbit.dist * (1 + Math.sign(e.deltaY) * 0.1)),
-      );
-      place();
-    };
 
     function applyBrush(center: THREE.Vector3, grabDelta: THREE.Vector3) {
       const m = meshRef.current;
@@ -595,7 +588,17 @@ export function SculptMode() {
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
     renderer.domElement.addEventListener("pointerleave", onLeave);
-    renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
+    const detachGestures = attachTrackpadGestures(renderer.domElement, {
+      onZoom(factor) {
+        orbit.dist = Math.max(size * 0.3, Math.min(size * 20, orbit.dist / factor));
+        place();
+      },
+      onPan(dx, dy) {
+        orbit.az -= dx * 0.006;
+        orbit.el = Math.max(-1.45, Math.min(1.45, orbit.el + dy * 0.006));
+        place();
+      },
+    });
 
     const resize = () => {
       const w = mount.clientWidth || 1,
@@ -631,7 +634,7 @@ export function SculptMode() {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       renderer.domElement.removeEventListener("pointerleave", onLeave);
-      renderer.domElement.removeEventListener("wheel", onWheel);
+      detachGestures();
       brushDisc.geometry.dispose();
       (brushDisc.material as THREE.Material).dispose();
       brushRing.geometry.dispose();

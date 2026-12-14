@@ -147,7 +147,11 @@ export function filePanelOwner(filePath) {
  * `file:<drive>:<path>#right:controls` → `controls`, `file:<drive>:<path>#agent` → `agent`.
  */
 export function shortenRightForView(right, view) {
-    if (typeof right !== 'string' || !right || view?.kind !== 'file' || !view.path)
+    if (typeof right !== 'string' || !right)
+        return right;
+    if (right === 'shell#annotations' || right === '#annotations')
+        return 'annotations';
+    if (view?.kind !== 'file' || !view.path)
         return right;
     let panelId = null;
     if (right.startsWith('#right:')) {

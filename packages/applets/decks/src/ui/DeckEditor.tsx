@@ -43,7 +43,7 @@ import { ExportLosses } from "./ExportLosses";
 import { useDeckImages } from "./useDeckImages";
 import { SelectionPalette, resolveSelectionPalette, track } from "@commandagi/appkit-ui";
 import { ShellLibrary, useLibraryDrop, libraryName } from "@commandagi/appkit-ui";
-import { StatusBar, ToolSearch, ownsKeys, useCommands, type Hint, type QuickAction, type ToolMode, type StudioCommand } from "@commandagi/appkit-ui/studio/creative";
+import { StatusBar, ToolSearch, isAnnotating, isTyping, ownsKeys, useCommands, type Hint, type QuickAction, type ToolMode, type StudioCommand } from "@commandagi/appkit-ui/studio/creative";
 import {
   STOCK_LAYOUT,
   addElement as addElementToGraph,
@@ -254,6 +254,7 @@ function DeckEditorInner(props: EditorSurfaceProps & { initial: DeckGraph; codeL
   const [savedFlash, setSavedFlash] = useState(false);
   const [busy, setBusy] = useState(false);
   const [zoom, setZoom] = useState<number | null>(null);
+  const [fitRevision, setFitRevision] = useState(0);
   const [scale, setScale] = useState(1);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const history = useRef<{ past: DeckGraph[]; future: DeckGraph[]; at: number }>({ past: [], future: [], at: 0 });
@@ -852,10 +853,11 @@ function DeckEditorInner(props: EditorSurfaceProps & { initial: DeckGraph; codeL
   // ── keys a text field keeps for itself: delete, nudge, escape, undo, select all, duplicate, save ──
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const inField = editingText || (target && (target.isContentEditable || target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT"));
+      if (e.defaultPrevented || isAnnotating(e)) return;
+      const inField = editingText || isTyping(e);
       const mod = e.metaKey || e.ctrlKey;
       if (mod && e.key.toLowerCase() === "s") {
+        if (!ownsKeys(rootRef.current)) return;
         e.preventDefault();
         if (canEdit) void doSave(true);
         return;
@@ -1135,7 +1137,15 @@ function DeckEditorInner(props: EditorSurfaceProps & { initial: DeckGraph; codeL
         onRightTabChange={(id) => setRightTab(id as typeof rightTab)}
         status={
           <StatusBar
-            zoom={{ value: scale, onChange: setZoom, onFit: () => setZoom(null), presets: ZOOMS }}
+            zoom={{
+              value: scale,
+              onChange: setZoom,
+              onFit: () => {
+                setZoom(null);
+                setFitRevision((n) => n + 1);
+              },
+              presets: ZOOMS,
+            }}
             navigator={
               masterView
                 ? { index: Math.max(1, cards.findIndex((c) => c.id === masterView) + 1), count: cards.length, onChange: (i) => cards[i - 1] && showCard(cards[i - 1]!.id), label: t("status.layout") }
@@ -1179,10 +1189,16 @@ function DeckEditorInner(props: EditorSurfaceProps & { initial: DeckGraph; codeL
           <div ref={stageWrapRef} className="h-full" onDragOver={libraryDrop.onDragOver} onDrop={libraryDrop.onDrop} data-master-view={masterView ? (layoutName ?? "master") : undefined}>
             <SlideStage
               slide={stageSlide}
+              prevSlide={!masterView && clampedIndex > 0 ? slides[clampedIndex - 1] ?? null : null}
+              nextSlide={!masterView && clampedIndex < slides.length - 1 ? slides[clampedIndex + 1] ?? null : null}
+              onStepSlide={!masterView ? (delta) => goToSlide(clampedIndex + delta) : undefined}
               editable={canEdit}
               selectedIds={selectedIds}
               tool={tool}
               zoom={zoom}
+              onZoomChange={setZoom}
+              fitRevision={fitRevision}
+              onViewportChange={measureSelected}
               images={images}
               expand={expand}
               onSelect={setSelectedIds}

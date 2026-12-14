@@ -112,15 +112,21 @@ export function wiringView(world, services = {}) {
     let pending = null, selected = null, error = null, drag = null, states = new Map(), shown = '';
     const svg = s('svg', { class: 'wr-svg', role: 'group', 'aria-label': l10n('workbench.ui.wiring-graph', 'What controls what in {name}', { name: world.name }) });
     const canvas = h('div', { class: 'wr-canvas' }, svg);
-    const inspector = h('div', { class: 'wr-inspector' });
+    const hostedInspector = services.inspectorHost ?? null;
+    const inspector = h('div', { class: hostedInspector ? 'wr-inspector in-dock' : 'wr-inspector' });
+    if (hostedInspector)
+        hostedInspector.replaceChildren(inspector);
     const note = h('div', { class: 'wr-note', 'aria-live': 'polite' });
     const bar = h('div', { class: 'wr-tools' },
         tool('plus', l10n('workbench.ui.wiring-add-follow', 'Add a follow block'), () => { pending = { leader: null, robot: null }; selected = 'pending'; paint(); }, { 'data-wiring-add': 'follow', title: l10n('workbench.ui.wiring-add-follow-title', 'A follow block: drag a unit\'s state into it and its output to a unit\'s commands; it is written into world.tsx') }),
         note);
+    const body = hostedInspector
+        ? h('div', { class: 'wr-body hosted' }, canvas)
+        : h('div', { class: 'wr-body' }, canvas, inspector);
     const el = h('div', { class: 'wr', 'data-wiring': world.id, tabIndex: 0, onKeydown: e => {
             if ((e.key === 'Delete' || e.key === 'Backspace') && selected && e.target === el)
                 void removeSelected();
-        } }, bar, h('div', { class: 'wr-body' }, canvas, inspector));
+        } }, bar, body);
 
     const say = (e, bad = true) => { error = bad ? (e?.message ?? String(e)) : null; note.textContent = error ?? ''; note.classList.toggle('bad', !!error); if (bad)
         services.toast?.(e, true); };

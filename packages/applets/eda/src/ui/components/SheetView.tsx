@@ -11,7 +11,7 @@ import SheetLibraryPanel from "./SheetLibraryPanel";
 import { addCodePart } from "../../model/code-parts";
 import { addLibraryPart, readSymbolLibrary } from "../../model/schematic/library-authoring";
 import { asText, isAddressRef, symbolFileStem, symbolLibraryName } from "../lib/library-files";
-import { libraryName, useLibraryDrop } from "@commandagi/appkit-ui";
+import { libraryName, useLibraryDrop, useTrackpadGestures } from "@commandagi/appkit-ui";
 import { editorSetting } from "@commandagi/appkit-ui/host";
 import { useBoardPlacement } from "./SheetBoardPlacement";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -288,22 +288,22 @@ export default function SheetView({
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  useEffect(() => {
-    const element = canvas.current;
-    if (!element) return;
-    const wheel = (event: WheelEvent) => {
-      event.preventDefault();
+  useTrackpadGestures(canvas, {
+    onZoom(factor, cursor) {
+      const element = canvas.current;
+      if (!element) return;
       const rect = element.getBoundingClientRect();
       setViewport((v) =>
         v.zoomAt(
-          point("client", event.clientX - rect.left, event.clientY - rect.top),
-          Math.exp(-event.deltaY * 0.001),
+          point("client", cursor.clientX - rect.left, cursor.clientY - rect.top),
+          factor,
         ),
       );
-    };
-    element.addEventListener("wheel", wheel, { passive: false });
-    return () => element.removeEventListener("wheel", wheel);
-  }, []);
+    },
+    onPan(dx, dy) {
+      setViewport((v) => v.panBy(dx, dy));
+    },
+  });
   const visible = viewport.visibleDocumentRect();
   const viewBox = `${visible.x} ${visible.y} ${visible.width} ${visible.height}`;
   // React can replace the SVG on any render. Keep the camera in the rendered markup so drawing

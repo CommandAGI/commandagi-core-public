@@ -44,11 +44,160 @@ export interface StageBox {
 }
 
 /**
- * The largest a slide is ever shown. A slide is authored at its real size and the stage only ever
- * scales it to fit, so a factor beyond this cannot come from a real viewport — it comes from a slide
- * whose stored size is degenerate, and unbounded it lays out a DOM node big enough to hang the tab.
+ * The smallest and largest a slide is ever shown on the editing stage.
+ * A slide is authored at its real size and the stage clamps zoom within this band so neither
+ * pinching out nor a degenerate slide size can ever produce an unusable or tab-hanging DOM node.
  */
+export const MIN_STAGE_ZOOM = 0.15;
 export const MAX_STAGE_ZOOM = 8;
+
+/** Offset of the slide from its centred resting position inside the stage wrapper, in CSS pixels. */
+export interface StagePan {
+  x: number;
+  y: number;
+}
+
+/** Clamp a requested zoom factor into the stage's safe range. */
+export function clampStageZoom(zoom: number): number {
+  if (!Number.isFinite(zoom) || zoom <= 0) return 1;
+  return Math.min(MAX_STAGE_ZOOM, Math.max(MIN_STAGE_ZOOM, zoom));
+}
+
+/** Top-left corner of the scaled slide inside the wrapper, in wrapper-local CSS pixels. */
+export function slideOrigin(
+  wrap: { width: number; height: number },
+  slide: SlideSize,
+  scale: number,
+  pan: StagePan,
+): { left: number; top: number } {
+  return {
+    left: (wrap.width - slide.width * scale) / 2 + pan.x,
+    top: (wrap.height - slide.height * scale) / 2 + pan.y,
+  };
+}
+
+/** Vertical gap between adjacent slides in the editing strip, in CSS pixels. */
+export const SLIDE_GAP = 40;
+
+export interface StageNeighbors {
+  hasPrev?: boolean;
+  hasNext?: boolean;
+  gap?: number;
+}
+
+/**
+ * Keep at least `minVisiblePx` of the slide reachable inside the wrapper on both axes so fast
+ * trackpad flings never lose the slide off-screen. When previous/next slides exist in the strip,
+ * vertical pan extends far enough to scroll those neighbors into focus.
+ */
+export function clampStagePan(
+  wrap: { width: number; height: number },
+  slide: SlideSize,
+  scale: number,
+  pan: StagePan,
+  minVisiblePx = 96,
+  neighbors?: StageNeighbors,
+): StagePan {
+  if (!(wrap.width > 0 && wrap.height > 0)) return pan;
+  const shownW = slide.width * scale;
+  const shownH = slide.height * scale;
+  const keepX = Math.min(minVisiblePx, shownW * 0.5, wrap.width * 0.5);
+  const keepY = Math.min(minVisiblePx, shownH * 0.5, wrap.height * 0.5);
+  const maxX = Math.max(0, (wrap.width + shownW) / 2 - keepX);
+  const baseMaxY = Math.max(0, (wrap.height + shownH) / 2 - keepY);
+  const stride = shownH + (neighbors?.gap ?? SLIDE_GAP);
+  const maxYDown = neighbors?.hasPrev ? stride + baseMaxY : baseMaxY;
+  const maxYUp = neighbors?.hasNext ? stride + baseMaxY : baseMaxY;
+  return {
+    x: Math.min(maxX, Math.max(-maxX, pan.x)),
+    y: Math.min(maxYDown, Math.max(-maxYUp, pan.y)),
+  };
+}
+
+/** Apply a trackpad scroll delta (positive deltaX/deltaY moves content left/up, matching natural scroll). */
+export function panStage(
+  wrap: { width: number; height: number },
+  slide: SlideSize,
+  scale: number,
+  pan: StagePan,
+  deltaX: number,
+  deltaY: number,
+  neighbors?: StageNeighbors,
+): StagePan {
+  return clampStagePan(wrap, slide, scale, { x: pan.x - deltaX, y: pan.y - deltaY }, 96, neighbors);
+}
+
+/**
+ * Decide whether vertical scrolling has brought the previous or next slide into the majority of
+ * the workspace viewport. Returns `{ delta: -1 | 1, nextPanY }` where `nextPanY` preserves the
+ * exact on-screen pixel position of the newly focused slide so focus changes with zero jump.
+ */
+export function adjacentSlideFocus(
+  wrap: { width: number; height: number },
+  slide: SlideSize,
+  scale: number,
+  pan: StagePan,
+  neighbors: StageNeighbors,
+): { delta: -1 | 1; nextPanY: number } | null {
+  if (!(wrap.height > 0 && slide.height > 0 && scale > 0)) return null;
+  const shownH = slide.height * scale;
+  const gap = neighbors.gap ?? SLIDE_GAP;
+  const stride = shownH + gap;
+  const activeTop = (wrap.height - shownH) / 2 + pan.y;
+  const visible = (top: number) => Math.max(0, Math.min(wrap.height, top + shownH) - Math.max(0, top));
+  const activeVis = visible(activeTop);
+  const majorityCheck = (adjVis: number, signedPan: number) =>
+    shownH >= wrap.height * 0.55
+      ? adjVis > wrap.height * 0.5 && adjVis > activeVis
+      : signedPan > stride * 0.52 && adjVis > activeVis;
+
+  if (neighbors.hasPrev && pan.y > 0) {
+    const prevVis = visible(activeTop - stride);
+    if (majorityCheck(prevVis, pan.y)) {
+      return { delta: -1, nextPanY: pan.y - stride };
+    }
+  }
+  if (neighbors.hasNext && pan.y < 0) {
+    const nextVis = visible(activeTop + stride);
+    if (majorityCheck(nextVis, -pan.y)) {
+      return { delta: 1, nextPanY: pan.y + stride };
+    }
+  }
+  return null;
+}
+
+/**
+ * Zoom the stage by `factor` while keeping the slide point currently under `cursor` (wrapper-local
+ * CSS pixels) pinned to that same cursor position.
+ */
+export function zoomStageAt(
+  wrap: { width: number; height: number },
+  slide: SlideSize,
+  oldScale: number,
+  pan: StagePan,
+  factor: number,
+  cursor: { x: number; y: number },
+): { zoom: number; pan: StagePan } {
+  const safeOld = clampStageZoom(oldScale);
+  const nextZoom = clampStageZoom(safeOld * factor);
+  const origin = slideOrigin(wrap, slide, safeOld, pan);
+  const docX = (cursor.x - origin.left) / safeOld;
+  const docY = (cursor.y - origin.top) / safeOld;
+  const nextLeft = cursor.x - docX * nextZoom;
+  const nextTop = cursor.y - docY * nextZoom;
+  const rawPan = {
+    x: nextLeft - (wrap.width - slide.width * nextZoom) / 2,
+    y: nextTop - (wrap.height - slide.height * nextZoom) / 2,
+  };
+  return { zoom: nextZoom, pan: clampStagePan(wrap, slide, nextZoom, rawPan) };
+}
+
+/** Convert a ctrl/meta+wheel pinch event's deltaY into a smooth multiplicative zoom factor. */
+export function wheelPinchFactor(deltaY: number, deltaMode = 0): number {
+  const px = deltaMode === 1 ? deltaY * 16 : deltaMode === 2 ? deltaY * 100 : deltaY;
+  const clamped = Math.max(-120, Math.min(120, px));
+  return Math.exp(-clamped * 0.01);
+}
 
 /**
  * The camera that fits a slide into a wrapper, or null when there is nothing to fit yet.

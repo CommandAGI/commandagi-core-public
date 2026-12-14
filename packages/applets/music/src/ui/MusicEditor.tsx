@@ -1030,6 +1030,7 @@ function MusicEditorInner(
               onArm={armTrack}
               onAddTrack={newTrack}
               onOpenEditor={() => setEditorOpen(true)}
+              onZoom={(factor) => setZoom((z) => Math.max(0.1, Math.min(8, z * factor)))}
             />
           </div>
           {editorOpen && editorClip && editorTrack && (

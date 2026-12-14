@@ -4,6 +4,7 @@ import { h, button, tool } from '../dom.js';
 import { fileBar } from './chrome.js';
 import { l10n } from '../i18n.js';
 import { palette, surface, decodeImage, drawFitted } from '../picture.js';
+import { attachTrackpadGestures } from '../trackpad.js';
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.bmp': 'image/bmp' };
 const clampZoom = z => Math.min(64, Math.max(1 / 64, z));
 export default {
@@ -64,7 +65,18 @@ export default {
         img.addEventListener('load', () => { info.textContent = `${img.naturalWidth} × ${img.naturalHeight}`; paint(); });
         img.addEventListener('error', () => { info.textContent = l10n('workbench.ui.this-browser-cannot-decode-the-image', 'This browser cannot decode the image'); });
         const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-        stage.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * .0015), ...local(e)); commit(); }, { passive: false });
+        const detachGestures = attachTrackpadGestures(stage, {
+            onZoom(factor, cursor) {
+                zoomAt(factor, ...local(cursor));
+                commit();
+            },
+            onPan(dx, dy) {
+                const v = current();
+                view = { fit: false, zoom: v.zoom, x: v.x + dx, y: v.y + dy };
+                paint();
+                commit();
+            },
+        });
         const down = new Map();
         let last = null;
         stage.addEventListener('pointerdown', e => { stage.setPointerCapture(e.pointerId); down.set(e.pointerId, local(e)); last = null; });
@@ -96,6 +108,6 @@ export default {
         const resize = new ResizeObserver(() => { if (view.fit)
             paint(); });
         resize.observe(stage);
-        return () => { resize.disconnect(); URL.revokeObjectURL(url); };
+        return () => { detachGestures(); resize.disconnect(); URL.revokeObjectURL(url); };
     }
 };

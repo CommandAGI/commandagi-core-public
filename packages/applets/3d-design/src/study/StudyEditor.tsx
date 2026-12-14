@@ -672,7 +672,52 @@ export default function StudyEditor({
       }
       leftLabel={t("studyRail")}
       leftIcon="flask"
-      right={<StudyResults problems={problems} progress={progress} running={running} sweep={shown?.sweep ?? null} sweepId={shown?.id ?? null} />}
+      right={
+        <div className="flex h-full min-h-0 flex-col">
+          {field && (
+            <div className="border-line flex shrink-0 flex-col gap-1.5 border-b p-3 text-[12px]" data-field-legend="">
+              <label className="flex items-center gap-1.5">
+                <input type="checkbox" checked={showField} onChange={(e) => setShowField(e.target.checked)} aria-label={t("showField")} />
+                <span>{t("showField")}</span>
+              </label>
+              <label className="flex items-center gap-1.5">
+                <span className="text-muted">{t("quantity")}</span>
+                <select aria-label={t("quantity")} className="border-line bg-panel rounded border px-1 py-0.5" value={quantityShown} onChange={(e) => setQuantity(e.target.value as FieldQuantity)} data-field-quantity={quantityShown}>
+                  {quantities.map((q) => (
+                    <option key={q} value={q}>
+                      {t(`${q}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {!flow && cases.length > 1 && (
+                <label className="flex items-center gap-1.5">
+                  <span className="text-muted">{t("loadCase")}</span>
+                  <select aria-label={t("loadCase")} className="border-line bg-panel rounded border px-1 py-0.5" value={caseShown ?? ""} onChange={(e) => setFieldCase(e.target.value)}>
+                    {cases.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {shownField && (
+                <div className="flex flex-col gap-0.5">
+                  <div className="h-2.5 w-full rounded-sm" style={{ background: `linear-gradient(to right, ${[0, 0.25, 0.5, 0.75, 1].map((x) => `rgb(${heat(x).map((c) => Math.round(c * 255)).join(",")})`).join(", ")})` }} />
+                  <div className="text-muted flex justify-between text-[11px]" data-field-range={`${shownField.min}:${shownField.max}`}>
+                    <span>{shownField.min.toPrecision(3)}</span>
+                    <span>{QUANTITY_UNITS[quantityShown]}</span>
+                    <span>{shownField.max.toPrecision(3)}</span>
+                  </div>
+                  <p className="text-muted m-0 text-[11px]">{flow ? t("fieldOfFlow") : t("fieldOf", { level: shown?.sweep.levels.length ?? 0, loadCase: caseShown ?? "" })}</p>
+                </div>
+              )}
+            </div>
+          )}
+          <div className="min-h-0 flex-1">
+            <StudyResults problems={problems} progress={progress} running={running} sweep={shown?.sweep ?? null} sweepId={shown?.id ?? null} />
+          </div>
+        </div>
+      }
     >
       <div className="flex h-full min-h-0 flex-col" data-mode="study">
         {banners}
@@ -727,45 +772,6 @@ export default function StudyEditor({
         )}
         <div className="relative min-h-0 flex-1">
           <StudyView bodies={bodies} roles={roles} field={shownField} view={view} onPick={onPick} label={t("viewLabel", { name: partName })} />
-          {field && (
-            <div className="bg-panel/90 border-line absolute right-3 bottom-3 flex flex-col gap-1.5 rounded border p-2 text-[12px] shadow" data-field-legend="">
-              <label className="flex items-center gap-1.5">
-                <input type="checkbox" checked={showField} onChange={(e) => setShowField(e.target.checked)} aria-label={t("showField")} />
-                <span>{t("showField")}</span>
-              </label>
-              <label className="flex items-center gap-1.5">
-                <span className="text-muted">{t("quantity")}</span>
-                <select aria-label={t("quantity")} className="border-line bg-panel rounded border px-1 py-0.5" value={quantityShown} onChange={(e) => setQuantity(e.target.value as FieldQuantity)} data-field-quantity={quantityShown}>
-                  {quantities.map((q) => (
-                    <option key={q} value={q}>
-                      {t(`${q}`)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {!flow && cases.length > 1 && (
-                <label className="flex items-center gap-1.5">
-                  <span className="text-muted">{t("loadCase")}</span>
-                  <select aria-label={t("loadCase")} className="border-line bg-panel rounded border px-1 py-0.5" value={caseShown ?? ""} onChange={(e) => setFieldCase(e.target.value)}>
-                    {cases.map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              {shownField && (
-                <div className="flex flex-col gap-0.5">
-                  <div className="h-2.5 w-44 rounded-sm" style={{ background: `linear-gradient(to right, ${[0, 0.25, 0.5, 0.75, 1].map((x) => `rgb(${heat(x).map((c) => Math.round(c * 255)).join(",")})`).join(", ")})` }} />
-                  <div className="text-muted flex justify-between text-[11px]" data-field-range={`${shownField.min}:${shownField.max}`}>
-                    <span>{shownField.min.toPrecision(3)}</span>
-                    <span>{QUANTITY_UNITS[quantityShown]}</span>
-                    <span>{shownField.max.toPrecision(3)}</span>
-                  </div>
-                  <p className="text-muted m-0 text-[11px]">{flow ? t("fieldOfFlow") : t("fieldOf", { level: shown?.sweep.levels.length ?? 0, loadCase: caseShown ?? "" })}</p>
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </FocusFrame>

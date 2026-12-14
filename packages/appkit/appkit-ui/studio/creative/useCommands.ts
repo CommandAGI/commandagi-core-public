@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { usePaneChrome } from "../../paneChrome";
-import { isBareKey, isTyping, matchesShortcut, ownsKeys } from "./keys";
+import { isAnnotating, isBareKey, isTyping, matchesShortcut, ownsKeys } from "./keys";
 
 /**
  * One command of an app: what Ctrl+K (ToolSearch) finds, what its shortcut runs, and what the shell's command palette
@@ -105,14 +105,14 @@ export function useCommands(commands: readonly StudioCommand[], { scope }: { sco
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || !ownsKeys(scope.current)) return;
+      if (e.defaultPrevented || isAnnotating(e) || !ownsKeys(scope.current)) return;
       if (matchesShortcut(e, "Mod+K")) {
         e.preventDefault();
         e.stopPropagation();
         setSearchOpen((o) => !o);
         return;
       }
-      const typing = isTyping(e.target);
+      const typing = isTyping(e);
       for (const c of latest.current) {
         if (!c.shortcut || c.enabled === false || c.bind === false) continue;
         if (typing && (isBareKey(c.shortcut) || FIELD_KEYS.has(c.shortcut))) continue;

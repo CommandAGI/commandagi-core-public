@@ -10,6 +10,7 @@ import { useTranslations } from "../intl";
 import { Button, Icons, cn, type IconProps } from "@commandagi/ui";
 import { ShellBackground } from "@commandagi/ui";
 import { track } from "@commandagi/appkit-ui/host";
+import { useTrackpadGestures } from "@commandagi/appkit-ui";
 import { useCloud } from "../lib/store";
 import {
   PROVIDER_LABEL,
@@ -79,18 +80,27 @@ export function ArchitectureCanvas() {
     return () => observer.disconnect();
   }, [fit]);
 
-  const zoom = (factor: number) => {
+  const zoom = (factor: number, cursor?: { clientX: number; clientY: number }) => {
     const el = wrapRef.current;
     if (!el) return;
-    const cx = el.clientWidth / 2;
-    const cy = el.clientHeight / 2;
+    const rect = el.getBoundingClientRect();
+    const cx = cursor ? cursor.clientX - rect.left : el.clientWidth / 2;
+    const cy = cursor ? cursor.clientY - rect.top : el.clientHeight / 2;
     setView((v) => {
       const s = Math.min(2.5, Math.max(0.2, v.scale * factor));
-      // Keep the viewport center fixed while zooming.
       const k = s / v.scale;
       return { scale: s, tx: cx - (cx - v.tx) * k, ty: cy - (cy - v.ty) * k };
     });
   };
+
+  useTrackpadGestures(wrapRef, {
+    onZoom(factor, cursor) {
+      zoom(factor, cursor);
+    },
+    onPan(dx, dy) {
+      setView((v) => ({ ...v, tx: v.tx + dx, ty: v.ty + dy }));
+    },
+  });
 
   // Neighborhood of the selection (for edge/card dimming).
   const connected = useMemo(() => {
@@ -222,11 +232,6 @@ export function ArchitectureCanvas() {
         onPointerUp={() => (pan.current = null)}
         onPointerCancel={() => (pan.current = null)}
         onLostPointerCapture={() => (pan.current = null)}
-        onWheel={(e) => {
-          if (!(e.ctrlKey || e.metaKey)) return;
-          e.preventDefault();
-          zoom(e.deltaY < 0 ? 1.1 : 0.9);
-        }}
       >
         <div
           className="absolute left-0 top-0 origin-top-left"

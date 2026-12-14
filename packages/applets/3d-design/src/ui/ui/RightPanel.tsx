@@ -3,6 +3,7 @@ import { Icons } from "@commandagi/ui";
 import { useDocumentStore } from "../store/context";
 import { useTranslations } from "../../messages";
 import { PropertiesPanel } from "./PropertiesPanel";
+import { PlacementEditor } from "./PlacementEditor";
 import { ParametersPanel } from "./ParametersPanel";
 import { ScenePanel } from "./ScenePanel";
 import { BackdropPanel } from "./BackdropPanel";
@@ -71,6 +72,7 @@ export function RightPanel({
       {rightTab === "object" && (
         <>
           <PropertiesPanel />
+          <PlacementEditor />
           <EngineeringPanel />
           <ParametersPanel />
           <MaterialsPanel />

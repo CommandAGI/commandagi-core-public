@@ -11,8 +11,9 @@
  * before it returns. One margin both ways is the hysteresis: a pointer resting on the boundary cannot chatter. */
 export const DOCK_COLLAPSE_MARGIN = 56;
 
-/** The width of the left and right rails: the docks' tab icons at the window's edges, always shown (owner 2026-11-07). */
-export const RAIL = 52;
+/** The width of the left and right rails: the docks' tab icons at the window's edges, always shown (owner 2026-11-07).
+ *  Matches ComputaCo's 56px icon rail so 38px rounded rail buttons center cleanly on the 62px header band. */
+export const RAIL = 56;
 /** Each dock's size range and its size while collapsed (0: it vanishes; a left or right dock beside its rail). */
 export const DOCKS = Object.freeze({
     left: Object.freeze({ min: 200, max: 520, collapsedSize: 0 }),

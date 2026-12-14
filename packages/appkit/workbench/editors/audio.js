@@ -12,6 +12,7 @@ import { h, button, notice } from '../dom.js';
 import { kb } from './chrome.js';
 import { icon } from '../icons.js';
 import { l10n } from '../i18n.js';
+import { attachTrackpadGestures } from '../trackpad.js';
 
 export const AUDIO_MIME = { '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.oga': 'audio/ogg', '.opus': 'audio/ogg', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.flac': 'audio/flac' };
 /** Frames per peak bucket: what is kept of a file; closer zoom reads the frames themselves. */
@@ -395,19 +396,18 @@ export function mountAudio(container, file, ctx) {
         el.currentTime = t;
         draw();
     });
-    stage.addEventListener('wheel', e => {
-        const d = duration();
-        if (!d) return;
-        if (e.ctrlKey || e.metaKey) {
-            e.preventDefault();
-            zoomBy(Math.exp(-e.deltaY * 0.002), secondAt(e.clientX));
-        } else if (viewSpan) {
-            e.preventDefault();
-            const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    attachTrackpadGestures(stage, {
+        onZoom(factor, cursor) {
+            if (!duration()) return;
+            zoomBy(factor, secondAt(cursor.clientX));
+        },
+        onPan(dx, dy) {
+            if (!duration() || !viewSpan) return;
+            const delta = Math.abs(dx) > Math.abs(dy) ? -dx : -dy;
             viewStart += (delta / (stage.clientWidth || 1)) * viewSpan;
             draw();
-        }
-    }, { passive: false });
+        },
+    });
     stage.addEventListener('keydown', e => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const k = e.key;

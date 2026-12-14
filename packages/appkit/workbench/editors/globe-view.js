@@ -9,6 +9,7 @@ import { project, greatCircle, graticule, visibleRuns, hitGlobe, dragView, centr
 import { ramp } from './sim-views.js';
 import { countries } from './land.js';
 import { l10n } from '../i18n.js';
+import { attachTrackpadGestures } from '../trackpad.js';
 
 const token = (name, fallback) => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v ? `hsl(${v})` : fallback; };
 const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -705,6 +706,22 @@ export function mountGlobe(canvas, { onPick = () => { }, view: start = null, onV
     });
     // A read-only debug/automation hook: where a place is on screen now, and what was drawn (the browser check uses it).
     Object.defineProperty(canvas, '__globe', { value: { screenOf: (lat, lon) => { const p = project(lat, lon, view), r = canvas.getBoundingClientRect(); return { x: r.left + p.x, y: r.top + p.y, front: p.front }; }, drawn: () => ({ nodes: model.nodes.length, edges: model.edges.length, selected: model.selected ?? null, countries: facts.countries, labels: facts.labels, front: facts.front ?? 0, choropleth: facts.choropleth, at: facts.at ?? null, pan: { ...pan }, centre: { x: view.cx, y: view.cy } }) }, enumerable: false });
-    canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.6, Math.min(6, zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); draw(); onView({ lat: view.lat, lon: view.lon, zoom, pan }); }, { passive: false });
+    attachTrackpadGestures(canvas, {
+        onZoom(factor) {
+            zoom = Math.max(0.6, Math.min(6, zoom * factor));
+            draw();
+            onView({ lat: view.lat, lon: view.lon, zoom, pan });
+        },
+        onPan(dx, dy, e) {
+            if (e.shiftKey) {
+                const keep = Math.max(60, view.r * 0.75);
+                pan = { x: Math.max(-keep, Math.min(keep, pan.x + dx)), y: Math.max(-keep, Math.min(keep, pan.y + dy)) };
+            } else {
+                view = dragView(view, dx, dy);
+            }
+            draw();
+            onView({ lat: view.lat, lon: view.lon, zoom, pan });
+        },
+    });
     return { draw, view: () => ({ lat: view.lat, lon: view.lon, zoom, pan: { ...pan } }), setView(v) { view = { ...view, ...v }; zoom = v.zoom ?? zoom; if (v.pan) pan = { x: Number(v.pan.x) || 0, y: Number(v.pan.y) || 0 }; centred = true; draw(); } };
 }

@@ -94,7 +94,25 @@ export function createPanelRegistry() {
  * The panel a region shows: the requested one if still contributed, else the first. `#<id>` asks for a panel by its id
  * whoever owns it: a dashboard names the tab its pane's file will contribute ("#annotations") before that file is open.
  */
-export function activePanel(list, wanted) { return list.find(p => p.key === wanted) ?? (String(wanted ?? '').startsWith('#') ? list.find(p => `#${p.id}` === wanted) : null) ?? list[0] ?? null; }
+export function activePanel(list, wanted) {
+    const direct = list.find(p => p.key === wanted);
+    if (direct)
+        return direct;
+    const w = String(wanted ?? '');
+    if (w.startsWith('#')) {
+        const byId = list.find(p => `#${p.id}` === w);
+        if (byId)
+            return byId;
+    }
+    const hashAt = w.indexOf('#');
+    if (hashAt > 0) {
+        const id = w.slice(hashAt + 1);
+        const shellFallback = list.find(p => p.key === panelKey(SHELL, id));
+        if (shellFallback)
+            return shellFallback;
+    }
+    return list[0] ?? null;
+}
 /**
  * Every dock tab wears an icon (docs/regions.md § dock tab icons): a panel names its own (`icon`), else its kind's by its
  * id (an editor's `right:<tab>` / `left:<tab>`, a page's `page:<id>`). There is no fallback glyph: a panel that has

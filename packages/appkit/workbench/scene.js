@@ -3,6 +3,7 @@ import { bounds } from '../../domain/world/geometry.js';
 import { setting } from './prefs.js';
 import { l10n } from './i18n.js';
 import { cutAt } from '../../domain/world/view.js';
+import { attachTrackpadGestures } from './trackpad.js';
 // Self-contained triangle renderer, no network or package dependency. Coordinates are millimetres, Z up.
 // "realistic": linear-space GGX/Cook-Torrance, a procedural roughness-prefiltered indoor environment, a PCF key-light
 // shadow map, an overhead "sky cover" map for AO under shelves, screen-space AO (WebGL2), triplanar bump textures in
@@ -639,7 +640,24 @@ export class SceneView {
             listen('webglcontextlost', e => { e.preventDefault(); this.lost = true; clearTimeout(this.refine); });
             listen('webglcontextrestored', () => { this.lost = false; this.surfaceTextures.clear(); this.white = null; this.initGL(); this.freePosed(); this.groups = this.upload(this.items); this.overlayGroups = this.upload(this.overlay); this.ghostGroups = this.upload(this.ghost); this.roomGroups = this.upload(this.room); this.draw(); });
         }
-        listen('wheel', e => { e.preventDefault(); this.state.distance = Math.max(8, Math.min(60000, this.state.distance * Math.exp(e.deltaY * .001))); this.requestDraw(); this.onState(structuredClone(this.state)); }, { passive: false });
+        const detachGestures = attachTrackpadGestures(canvas, {
+            onZoom: factor => {
+                this.state.distance = Math.max(8, Math.min(60000, this.state.distance / factor));
+                this.requestDraw();
+                this.onState(structuredClone(this.state));
+            },
+            onPan: (dx, dy, e) => {
+                if (e.shiftKey || e.deltaX !== 0) {
+                    this.state.yaw -= dx * .006;
+                    this.state.pitch = Math.max(.06, Math.min(1.5, this.state.pitch - dy * .006));
+                } else {
+                    this.state.distance = Math.max(8, Math.min(60000, this.state.distance * Math.exp(-dy * .001)));
+                }
+                this.requestDraw();
+                this.onState(structuredClone(this.state));
+            },
+        });
+        this.off.push(detachGestures);
         this.resize = new ResizeObserver(() => this.requestDraw(SETTLE_MS));
         this.resize.observe(canvas);
         this.theme = new MutationObserver(() => this.requestDraw(SETTLE_MS));

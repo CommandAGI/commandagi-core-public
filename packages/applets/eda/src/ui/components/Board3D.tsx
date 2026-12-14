@@ -2,6 +2,7 @@
 
 import { Ghost } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { ExternalPartRef, ThreeDDocument } from "@commandagi/3d-core/types";
 import { createPcbModelResolver } from "../lib/pcb-model-resolver";
 import type { EditorSurfaceProps } from "@commandagi/appkit-ui/contract";
@@ -116,6 +117,10 @@ interface Props {
    * picture of numbers nobody chose. `ThermalControl` below is where a person states them.
    */
   bench?: BoardBench;
+  /** The shell's left dock target, when hosted (hosts the PCB layer list instead of floating over the 3D view). */
+  leftTarget?: HTMLElement | null;
+  /** The shell's right dock target, when hosted (hosts PCB mode, thermal controls, and derived overlays). */
+  rightTarget?: HTMLElement | null;
 }
 
 /**
@@ -136,6 +141,8 @@ export default function Board3D({
   onSave,
   admit,
   bench,
+  leftTarget,
+  rightTarget,
 }: Props) {
   const t = useTranslations("editors.eda.board3d");
   const [themeKey, setThemeKey] = useState("green-hasl");
@@ -662,114 +669,147 @@ export default function Board3D({
         showGrid
         derivedAnnotations={shownAnnotations}
       />
-      {derived.reads.length > 0 && (
-        <div className="eda-derived-overlays threed-root cagi-stage-safe-left">
-          <DerivedOverlayPanel
-            reads={derived.reads}
-            visible={derived.reads
-              .map((read) => read.producer.id)
-              .filter((id) => !hiddenProducers.includes(id))}
-            onToggle={toggleProducer}
+      {(() => {
+        const derivedOverlays =
+          derived.reads.length > 0 ? (
+            <div className="eda-derived-overlays threed-root cagi-stage-safe-left">
+              <DerivedOverlayPanel
+                reads={derived.reads}
+                visible={derived.reads
+                  .map((read) => read.producer.id)
+                  .filter((id) => !hiddenProducers.includes(id))}
+                onToggle={toggleProducer}
+              />
+              <RatsnestPanel
+                diff={derived.diff}
+                refusal={derived.refusal ?? pcbMode.refusal}
+                padRefusals={projection.pads.refusals}
+                unheld={pcbMode.skipped}
+              />
+              <ThermalPanel view={thermal} />
+            </div>
+          ) : derived.refusal ||
+            pcbMode.refusal ||
+            thermal.refusal ||
+            projection.pads.refusals.length > 0 ||
+            pcbMode.skipped.length > 0 ? (
+            // A REFUSAL BEFORE ANYTHING WAS EVER PUBLISHED still has to reach the screen. `readAll` is
+            // empty on the first refresh, so gating every word behind it is how the loudest failures
+            // became invisible.
+            <div className="eda-derived-overlays threed-root cagi-stage-safe-left">
+              <RatsnestPanel
+                diff={null}
+                refusal={derived.refusal ?? pcbMode.refusal}
+                padRefusals={projection.pads.refusals}
+                unheld={pcbMode.skipped}
+              />
+              <ThermalPanel view={thermal} />
+            </div>
+          ) : null;
+
+        const layerList = (
+          <PcbLayerList
+            stack={projection.layers.stack}
+            visibility={sceneDocument.semanticVisibility}
+            refusal={projection.layers.refusal}
+            onToggle={toggleLayer}
           />
-          <RatsnestPanel
-            diff={derived.diff}
-            refusal={derived.refusal ?? pcbMode.refusal}
-            padRefusals={projection.pads.refusals}
-            unheld={pcbMode.skipped}
+        );
+
+        const modePanel = (
+          <PcbModePanel
+            view={pcbMode}
+            labelOf={placementOf.label}
+            paramsOf={mateParams}
+            canEdit={canEdit && !!onSave}
+            onMove={moveComponent}
+            onAutoplace={autoplaceOn}
+            draggable={dragSurface.targets.size}
+            undraggable={dragSurface.excluded}
+            status={placementStatus}
           />
-          <ThermalPanel view={thermal} />
-        </div>
-      )}
-      {derived.reads.length === 0 &&
-        (derived.refusal ||
-          pcbMode.refusal ||
-          thermal.refusal ||
-          projection.pads.refusals.length > 0 ||
-          pcbMode.skipped.length > 0) && (
-          // A REFUSAL BEFORE ANYTHING WAS EVER PUBLISHED still has to reach the screen. `readAll` is
-          // empty on the first refresh, so gating every word behind it is how the loudest failures
-          // became invisible.
-          <div className="eda-derived-overlays threed-root cagi-stage-safe-left">
-            <RatsnestPanel
-              diff={null}
-              refusal={derived.refusal ?? pcbMode.refusal}
-              padRefusals={projection.pads.refusals}
-              unheld={pcbMode.skipped}
-            />
-            <ThermalPanel view={thermal} />
+        );
+
+        const thermalControl = (
+          <div className="eda-thermal-control cagi-stage-safe-right">
+            <label>
+              {t("thermal.part")}
+              <select
+                value={heat?.ref ?? ""}
+                onChange={(event) =>
+                  setHeat(
+                    event.target.value
+                      ? { ref: event.target.value, supplyV: 5, outputV: 3.3, loadMa: 40 }
+                      : null,
+                  )
+                }
+                aria-label={t("thermal.part")}
+              >
+                <option value="">{t("thermal.off")}</option>
+                {projection.components.map((component) => (
+                  <option key={component.footprintUuid} value={component.footprintRef}>
+                    {component.footprintRef}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {heat && (
+              <>
+                <label>
+                  {t("thermal.supply")}
+                  <input
+                    type="number"
+                    step="0.1"
+                    value={heat.supplyV}
+                    onChange={(e) => setHeat({ ...heat, supplyV: Number(e.target.value) })}
+                  />
+                </label>
+                <label>
+                  {t("thermal.output")}
+                  <input
+                    type="number"
+                    step="0.1"
+                    value={heat.outputV}
+                    onChange={(e) => setHeat({ ...heat, outputV: Number(e.target.value) })}
+                  />
+                </label>
+                <label>
+                  {t("thermal.load")}
+                  <input
+                    type="number"
+                    step="1"
+                    value={heat.loadMa}
+                    onChange={(e) => setHeat({ ...heat, loadMa: Number(e.target.value) })}
+                  />
+                </label>
+              </>
+            )}
           </div>
-        )}
-      <PcbLayerList
-        stack={projection.layers.stack}
-        visibility={sceneDocument.semanticVisibility}
-        refusal={projection.layers.refusal}
-        onToggle={toggleLayer}
-      />
-      <PcbModePanel
-        view={pcbMode}
-        labelOf={placementOf.label}
-        paramsOf={mateParams}
-        canEdit={canEdit && !!onSave}
-        onMove={moveComponent}
-        onAutoplace={autoplaceOn}
-        draggable={dragSurface.targets.size}
-        undraggable={dragSurface.excluded}
-        status={placementStatus}
-      />
-      <div className="eda-thermal-control cagi-stage-safe-right">
-        <label>
-          {t("thermal.part")}
-          <select
-            value={heat?.ref ?? ""}
-            onChange={(event) =>
-              setHeat(
-                event.target.value
-                  ? { ref: event.target.value, supplyV: 5, outputV: 3.3, loadMa: 40 }
-                  : null,
-              )
-            }
-            aria-label={t("thermal.part")}
-          >
-            <option value="">{t("thermal.off")}</option>
-            {projection.components.map((component) => (
-              <option key={component.footprintUuid} value={component.footprintRef}>
-                {component.footprintRef}
-              </option>
-            ))}
-          </select>
-        </label>
-        {heat && (
+        );
+
+        const rightPanels = (
+          <div className="eda-board3d-dock">
+            {modePanel}
+            {thermalControl}
+            {derivedOverlays}
+          </div>
+        );
+
+        return (
           <>
-            <label>
-              {t("thermal.supply")}
-              <input
-                type="number"
-                step="0.1"
-                value={heat.supplyV}
-                onChange={(e) => setHeat({ ...heat, supplyV: Number(e.target.value) })}
-              />
-            </label>
-            <label>
-              {t("thermal.output")}
-              <input
-                type="number"
-                step="0.1"
-                value={heat.outputV}
-                onChange={(e) => setHeat({ ...heat, outputV: Number(e.target.value) })}
-              />
-            </label>
-            <label>
-              {t("thermal.load")}
-              <input
-                type="number"
-                step="1"
-                value={heat.loadMa}
-                onChange={(e) => setHeat({ ...heat, loadMa: Number(e.target.value) })}
-              />
-            </label>
+            {leftTarget === undefined ? layerList : leftTarget ? createPortal(layerList, leftTarget) : null}
+            {rightTarget === undefined ? (
+              <>
+                {derivedOverlays}
+                {modePanel}
+                {thermalControl}
+              </>
+            ) : rightTarget ? (
+              createPortal(rightPanels, rightTarget)
+            ) : null}
           </>
-        )}
-      </div>
+        );
+      })()}
       <div className="board3d-theme cagi-stage-safe-right" role="toolbar" aria-label={t("theme.ariaLabel")}>
         <button
           type="button"

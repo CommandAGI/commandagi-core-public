@@ -3,6 +3,7 @@
 //   of the document and never leaves the screen. The DOCUMENT's 2D content (decals, UV paint) goes through
 //   Draw's scene compiler — see `./decals.ts` and `./paintDraw.ts`.
 // @ts-nocheck — verbatim cad-x engine/UI; predates our stricter tsconfig (noUncheckedIndexedAccess/noImplicitOverride). Preserve as-is per port rules.
+import { attachTrackpadGestures } from "@commandagi/appkit-ui";
 import { AnimationPlacement } from "./animationPlacement";
 import { buildSceneConstraintOverlay, pickSceneConstraintOverlay } from "./sceneConstraintOverlay";
 import { findingMarks, type FindingMark } from "../model/finding-marks";
@@ -9533,26 +9534,45 @@ class ViewportCtx {
     window.addEventListener("keydown", this.onModKey);
     window.addEventListener("keyup", this.onModKey);
     this.offSketchStyle = onSketchStyle(() => this.refreshSketchInteract());
-    el.addEventListener(
-      "wheel",
-      (e) => {
-        e.preventDefault();
+    this.detachGestures = attachTrackpadGestures(el, {
+      onZoom: (factor) => {
         this.movedByPerson = true;
         this.ride?.release();
         this.spherical.radius = Math.max(
           1,
-          Math.min(this.maxRadius(), this.spherical.radius * Math.pow(1.0015, e.deltaY)),
+          Math.min(this.maxRadius(), this.spherical.radius / factor),
         );
         this.updateCamera();
       },
-      { passive: false },
-    );
+      onPan: (dx, dy, e) => {
+        this.movedByPerson = true;
+        this.ride?.release();
+        // Plain vertical mouse wheel (deltaX === 0, no Shift) keeps classic CAD dolly zoom;
+        // two-finger trackpad swipes (with horizontal delta) orbit, and Shift + swipe pans.
+        if (e.shiftKey) {
+          this.panCamera(dx, dy);
+        } else if (e.deltaX !== 0) {
+          this.spherical.theta += dx * 0.008;
+          this.spherical.phi = Math.max(
+            0.01,
+            Math.min(Math.PI - 0.01, this.spherical.phi + dy * 0.008),
+          );
+        } else {
+          this.spherical.radius = Math.max(
+            1,
+            Math.min(this.maxRadius(), this.spherical.radius * Math.pow(1.0015, -dy)),
+          );
+        }
+        this.updateCamera();
+      },
+    });
 
     this.resizeObs = new ResizeObserver(() => this.onResize());
     this.resizeObs.observe(this.host);
   }
   private resizeObs: ResizeObserver | null = null;
   private offSketchStyle: (() => void) | null = null;
+  private detachGestures: (() => void) | null = null;
 
   private onKey = (e: KeyboardEvent): void => {
     if (isEditableTarget(e)) return; // don't finish a sketch while the user is typing in the agent composer
@@ -11055,6 +11075,7 @@ class ViewportCtx {
     this.closeTyped();
     this.sceneShapes?.dispose();
     this.offSketchStyle?.();
+    this.detachGestures?.();
     this.removeBox();
     cancelAnimationFrame(this.hoverRaf);
     cancelAnimationFrame(this.raf);

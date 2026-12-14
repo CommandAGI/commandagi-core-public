@@ -9,6 +9,7 @@
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { cn } from "@commandagi/ui";
+import { useTrackpadGestures } from "@commandagi/appkit-ui";
 import { KitIcon, OptionsSeparator } from "@commandagi/appkit-ui/studio/creative";
 import { ToolOptionsBar, useToolOptions } from "@commandagi/appkit-ui/operations";
 import { addNote, clipParams, setClipNotes, updateNote, GRID_BEATS, type MasterParams, type Note, type OpGraph, type TrackView } from "@commandagi/app-music";
@@ -70,11 +71,29 @@ export function PianoRoll({
   const clip = clipParams(graph, clipId);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [scrollLeft, setScrollLeft] = useState(0);
+  const [pxPerBeat, setPxPerBeat] = useState(PIANO_PX_PER_BEAT);
   // A drawn note takes the length of the last one drawn or resized (Logic, Ableton).
   const lastLength = useRef(0.5);
   const gridRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const laneRef = useRef<HTMLDivElement>(null);
+
+  useTrackpadGestures(scrollRef, {
+    onZoom(factor, cursor) {
+      const el = scrollRef.current;
+      const rect = el?.getBoundingClientRect();
+      const offsetX = el && rect ? Math.max(0, cursor.clientX - rect.left - KEYS_W) : 0;
+      const beatAtCursor = el ? (el.scrollLeft + offsetX) / pxPerBeat : 0;
+      const next = Math.max(16, Math.min(320, pxPerBeat * factor));
+      if (next === pxPerBeat) return;
+      setPxPerBeat(next);
+      if (el) {
+        requestAnimationFrame(() => {
+          el.scrollLeft = Math.max(0, beatAtCursor * next - offsetX);
+        });
+      }
+    },
+  });
   const selectedNote = sel?.kind === "note" && sel.clipId === clipId ? sel.id : null;
   const color = (a: number) => trackColor(track.track.colorIndex, a);
 
@@ -97,14 +116,14 @@ export function PianoRoll({
   const notes = clip.notes ?? [];
   const bar = beatsPerBar(master.timeSig);
   const contentBeats = Math.max(bar * 4, Math.ceil(clip.length / bar) * bar, Math.ceil(notes.reduce((m, n) => Math.max(m, n.start + n.dur), 0) / bar) * bar, bar);
-  const gridWidth = contentBeats * PIANO_PX_PER_BEAT;
+  const gridWidth = contentBeats * pxPerBeat;
   const gridHeight = pitches.length * PIANO_KEY_H;
 
   const audition = (pitch: number) => {
     if (track.instrument) engine?.audition({ part: track.trackId }, pitch);
   };
   const beatAt = (clientX: number, grid: number, floor = false) => {
-    const x = (clientX - gridRef.current!.getBoundingClientRect().left) / PIANO_PX_PER_BEAT;
+    const x = (clientX - gridRef.current!.getBoundingClientRect().left) / pxPerBeat;
     return Math.max(0, (floor ? Math.floor(x / grid) : Math.round(x / grid)) * grid);
   };
   const pitchAt = (clientY: number) =>
@@ -147,7 +166,7 @@ export function PianoRoll({
   const onGridMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!drag) return;
     if (drag.mode === "move") {
-      const dBeat = (e.clientX - drag.x0) / PIANO_PX_PER_BEAT;
+      const dBeat = (e.clientX - drag.x0) / pxPerBeat;
       const g = step(e);
       const start = Math.max(0, Math.round((drag.start0 + dBeat) / g) * g);
       const pitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, drag.pitch0 + Math.round((drag.y0 - e.clientY) / PIANO_KEY_H)));
@@ -158,7 +177,7 @@ export function PianoRoll({
       mutate((gr) => updateNote(gr, clipId, drag.id, { start, pitch }));
     } else if (drag.mode === "resize") {
       const g = step(e);
-      const dur = Math.max(g, Math.round((drag.dur0 + (e.clientX - drag.x0) / PIANO_PX_PER_BEAT) / g) * g);
+      const dur = Math.max(g, Math.round((drag.dur0 + (e.clientX - drag.x0) / pxPerBeat) / g) * g);
       lastLength.current = dur;
       mutate((gr) => updateNote(gr, clipId, drag.id, { dur }));
     }
@@ -168,7 +187,7 @@ export function PianoRoll({
     const rect = laneRef.current!.getBoundingClientRect();
     return Math.round(Math.max(0.05, Math.min(1, 1 - (clientY - rect.top) / rect.height)) * 100) / 100;
   };
-  const laneBeat = (clientX: number) => (clientX - laneRef.current!.getBoundingClientRect().left + scrollLeft) / PIANO_PX_PER_BEAT;
+  const laneBeat = (clientX: number) => (clientX - laneRef.current!.getBoundingClientRect().left + scrollLeft) / pxPerBeat;
   const onLaneMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (drag?.mode !== "vel") return;
     const line = drag.line || Math.abs(e.clientX - drag.x0) > 6;
@@ -177,7 +196,7 @@ export function PianoRoll({
     // The line from where the drag started to the pointer: each note whose onset is under it takes its height there.
     const a = laneBeat(drag.x0), b = laneBeat(e.clientX), va = drag.vel0, vb = velAt(e.clientY);
     // A note's bar is a few pixels wide: one the line starts or ends on counts.
-    const reach = 6 / PIANO_PX_PER_BEAT;
+    const reach = 6 / pxPerBeat;
     const lo = Math.min(a, b) - reach, hi = Math.max(a, b) + reach;
     const next = drag.notes0.map((n) =>
       n.start >= lo && n.start <= hi ? { ...n, vel: Math.round(Math.max(0.05, Math.min(1, a === b ? vb : va + ((vb - va) * (n.start - a)) / (b - a))) * 100) / 100 } : n,
@@ -186,7 +205,7 @@ export function PianoRoll({
   };
   const onLaneDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || !notes.length) return;
-    const x = (e.clientX - laneRef.current!.getBoundingClientRect().left + scrollLeft) / PIANO_PX_PER_BEAT;
+    const x = (e.clientX - laneRef.current!.getBoundingClientRect().left + scrollLeft) / pxPerBeat;
     // The selected note when the pointer is over it, else the nearest onset.
     const under = notes.filter((n) => x >= n.start - 0.1 && x <= n.start + n.dur);
     const pick: Note =
@@ -231,7 +250,7 @@ export function PianoRoll({
           {beats
             .filter((b) => b % bar === 0)
             .map((b) => (
-              <span key={b} className="text-muted border-line absolute inset-y-0 border-l pl-1 font-mono text-[10px] leading-5 tabular-nums" style={{ left: b * PIANO_PX_PER_BEAT }}>
+              <span key={b} className="text-muted border-line absolute inset-y-0 border-l pl-1 font-mono text-[10px] leading-5 tabular-nums" style={{ left: b * pxPerBeat }}>
                 {Math.floor((clip.start + b) / bar) + 1}
               </span>
             ))}
@@ -278,11 +297,11 @@ export function PianoRoll({
             <span
               key={b}
               className="pointer-events-none absolute top-0 h-full w-px"
-              style={{ left: b * PIANO_PX_PER_BEAT, background: b % bar === 0 ? "var(--line-strong)" : "var(--line)" }}
+              style={{ left: b * pxPerBeat, background: b % bar === 0 ? "var(--line-strong)" : "var(--line)" }}
             />
           ))}
           {clip.length < contentBeats && (
-            <span className="bg-panel pointer-events-none absolute top-0 h-full opacity-60" style={{ left: clip.length * PIANO_PX_PER_BEAT, width: (contentBeats - clip.length) * PIANO_PX_PER_BEAT }} />
+            <span className="bg-panel pointer-events-none absolute top-0 h-full opacity-60" style={{ left: clip.length * pxPerBeat, width: (contentBeats - clip.length) * pxPerBeat }} />
           )}
           {notes.map((n) => {
             const on = selectedNote === n.id;
@@ -294,8 +313,8 @@ export function PianoRoll({
                 aria-selected={on}
                 className={cn("absolute rounded-[2px]", canEdit && "cursor-grab", on && "ring-text-strong ring-1")}
                 style={{
-                  left: n.start * PIANO_PX_PER_BEAT,
-                  width: Math.max(6, n.dur * PIANO_PX_PER_BEAT - 1),
+                  left: n.start * pxPerBeat,
+                  width: Math.max(6, n.dur * pxPerBeat - 1),
                   top: (PITCH_MAX - n.pitch) * PIANO_KEY_H + 1,
                   height: PIANO_KEY_H - 2,
                   background: color(0.45 + 0.55 * n.vel),
@@ -306,7 +325,7 @@ export function PianoRoll({
             );
           })}
           {playhead >= 0 && playhead <= contentBeats && (
-            <span className="bg-accent pointer-events-none absolute top-0 z-10 h-full w-px" style={{ left: playhead * PIANO_PX_PER_BEAT }} />
+            <span className="bg-accent pointer-events-none absolute top-0 z-10 h-full w-px" style={{ left: playhead * pxPerBeat }} />
           )}
         </div>
       </div>
@@ -332,7 +351,7 @@ export function PianoRoll({
               data-velocity={n.id}
               title={t("velocityValue", { value: Math.round(n.vel * 127) })}
               className="absolute bottom-0 w-[3px]"
-              style={{ left: n.start * PIANO_PX_PER_BEAT - scrollLeft, height: `${n.vel * 100}%`, background: selectedNote === n.id ? "var(--text-strong)" : color(0.9) }}
+              style={{ left: n.start * pxPerBeat - scrollLeft, height: `${n.vel * 100}%`, background: selectedNote === n.id ? "var(--text-strong)" : color(0.9) }}
             >
               <span className="absolute -left-[2px] -top-[3px] h-[7px] w-[7px] rounded-full" style={{ background: "inherit" }} />
             </span>

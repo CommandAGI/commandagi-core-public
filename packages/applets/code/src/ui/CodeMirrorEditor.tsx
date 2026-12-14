@@ -6,7 +6,7 @@ import { oneDark } from "@codemirror/theme-one-dark";
 import { linter, type Diagnostic } from "@codemirror/lint";
 import { autocompletion, type CompletionContext } from "@codemirror/autocomplete";
 import { EditorState } from "@codemirror/state";
-import { EditorView } from "@codemirror/view";
+import { EditorView, ViewPlugin } from "@codemirror/view";
 import { cn } from "@commandagi/ui";
 import { loadLanguage } from "./codemirrorLang";
 import { type CodeDiagnostic } from "./lib/codeWorkspace";
@@ -127,12 +127,46 @@ export default function CodeMirrorEditor({
     });
     const completionData = EditorState.languageData.of(() => [{ autocomplete: localCompletion }]);
     const gutterSpacing = EditorView.theme({
-      ".cm-gutters": { paddingLeft: "6px", paddingRight: "4px" },
+      ".cm-gutters": {
+        paddingLeft: "6px",
+        paddingRight: "4px",
+        borderRight: "1px solid transparent",
+        transition: "border-color 120ms ease, box-shadow 120ms ease",
+      },
+      "&.cm-scrolled-x .cm-gutters": {
+        borderRight: "1px solid var(--line-strong, hsl(var(--border-2, 0 0% 35%)))",
+        boxShadow: "4px 0 10px -4px rgba(0, 0, 0, 0.22)",
+      },
       ".cm-foldGutter": { marginLeft: "4px", marginRight: "8px", minWidth: "20px" },
       ".cm-foldGutter .cm-gutterElement": { padding: "0 4px" },
     });
+    // Establish a crisp right boundary on the sticky gutter whenever horizontal scroll is non-zero.
+    const horizontalScrollBoundary = ViewPlugin.fromClass(
+      class {
+        scroller: HTMLElement;
+        dom: HTMLElement;
+        onScroll: () => void;
+        constructor(view: EditorView) {
+          this.scroller = view.scrollDOM;
+          this.dom = view.dom;
+          this.onScroll = () => {
+            this.dom.classList.toggle("cm-scrolled-x", this.scroller.scrollLeft > 0);
+          };
+          this.scroller.addEventListener("scroll", this.onScroll, { passive: true });
+          this.onScroll();
+        }
+        update() {
+          this.onScroll();
+        }
+        destroy() {
+          this.scroller.removeEventListener("scroll", this.onScroll);
+          this.dom.classList.remove("cm-scrolled-x");
+        }
+      },
+    );
     return [
       gutterSpacing,
+      horizontalScrollBoundary,
       ...(langExt ? [langExt] : []),
       diagnosticExtension,
       completionData,

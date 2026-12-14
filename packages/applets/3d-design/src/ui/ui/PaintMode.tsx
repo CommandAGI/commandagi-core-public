@@ -22,6 +22,7 @@ import { buildAtlasUVs } from "./paintAtlas";
 import { setPaintCommit, setPaintClear, runPaintClear } from "./paintApi";
 import { useTranslations } from "../../messages";
 import { OptionField, OptionsSeparator } from "@commandagi/appkit-ui/studio/creative";
+import { attachTrackpadGestures } from "@commandagi/appkit-ui";
 import { ToolOptionsBar } from "@commandagi/appkit-ui/operations";
 import { PAINT_TOOL } from "../../operations";
 import { useStoredToolOptions } from "./declaredOperations";
@@ -435,15 +436,17 @@ export function PaintMode() {
     renderer.domElement.addEventListener("pointerdown", onDown);
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      orbit.dist = Math.max(
-        span * 0.3,
-        Math.min(span * 20, orbit.dist * (1 + Math.sign(e.deltaY) * 0.1)),
-      );
-      place();
-    };
-    renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
+    const detachGestures = attachTrackpadGestures(renderer.domElement, {
+      onZoom(factor) {
+        orbit.dist = Math.max(span * 0.3, Math.min(span * 20, orbit.dist / factor));
+        place();
+      },
+      onPan(dx, dy) {
+        orbit.az -= dx * 0.006;
+        orbit.el = Math.max(-1.45, Math.min(1.45, orbit.el + dy * 0.006));
+        place();
+      },
+    });
 
     const resize = () => {
       const w = mount.clientWidth || 1,
@@ -478,7 +481,7 @@ export function PaintMode() {
       renderer.domElement.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
-      renderer.domElement.removeEventListener("wheel", onWheel);
+      detachGestures();
       for (const b of bodies) {
         b.tex.dispose();
         (b.mesh.material as THREE.Material).dispose();

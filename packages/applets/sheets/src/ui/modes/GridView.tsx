@@ -7,11 +7,11 @@
 // ../../elements.ts), and each of its charts lies over the cells from its anchor cell.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { cellRef, colIndex, colName, getCell } from "@commandagi/app-sheets/document";
+import { cellRef, colIndex, colName, getCell, parseRef } from "@commandagi/app-sheets/document";
 import { CHART_SIZE, chartAnchor, chartData, hiddenRows } from "@commandagi/app-sheets/elements";
 import type { CellValue, GridSheet, SheetChart } from "@commandagi/app-sheets/types";
 import { Icons } from "@commandagi/ui";
-import { SelectionPalette, resolveSelectionPalette, track } from "@commandagi/appkit-ui";
+import { SelectionPalette, resolveSelectionPalette, track, useTrackpadGestures } from "@commandagi/appkit-ui";
 import { useEditorAnnotationsState } from "@commandagi/appkit-ui/editorAnnotations";
 import { ChartView } from "./ChartView";
 import { cellKey, displayValue } from "@commandagi/app-sheets/formula";
@@ -27,9 +27,85 @@ import { shouldBeginTouchEdit } from "./touchEdit";
 import { useTranslations } from "../messages";
 
 const ROW_H = 26;
+const CELL_LINE_H = 18;
+const CELL_PAD_Y = 3;
+const CELL_PAD_X = 6;
 const COL_W = 96;
 const HEAD_W = 48;
 const OVERSCAN = 6;
+
+let measureCtx: CanvasRenderingContext2D | null | undefined;
+function getMeasureCtx(): CanvasRenderingContext2D | null {
+  if (measureCtx !== undefined) return measureCtx;
+  if (typeof document === "undefined") {
+    measureCtx = null;
+    return null;
+  }
+  const c = document.createElement("canvas");
+  measureCtx = c.getContext("2d");
+  return measureCtx;
+}
+
+/** Count rendered lines for wrapped text inside a cell of `innerWidth` px (12px font). */
+function measureWrappedLines(text: string, innerWidth: number, bold: boolean): number {
+  if (!text) return 1;
+  const maxW = Math.max(16, innerWidth);
+  const ctx = getMeasureCtx();
+  const font = `${bold ? 600 : 400} 12px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif`;
+  if (ctx) ctx.font = font;
+  const measure = (s: string) => (ctx ? ctx.measureText(s).width : s.length * (bold ? 7.2 : 6.8));
+
+  let lines = 0;
+  for (const para of text.split(/\r?\n/)) {
+    if (!para) {
+      lines += 1;
+      continue;
+    }
+    const tokens = para.split(/(\s+)/);
+    let lineW = 0;
+    let hasContent = false;
+    for (const tok of tokens) {
+      if (!tok) continue;
+      const w = measure(tok);
+      if (hasContent && lineW + w > maxW) {
+        lines += 1;
+        // Skip leading whitespace on the new wrapped line
+        if (/^\s+$/.test(tok)) {
+          lineW = 0;
+          hasContent = false;
+          continue;
+        }
+        lineW = 0;
+      }
+      if (w > maxW && !/^\s+$/.test(tok)) {
+        // Long unbroken token: wrap by character budget
+        const extra = Math.max(1, Math.ceil((lineW + w) / maxW));
+        lines += extra - 1;
+        lineW = (lineW + w) % maxW;
+        hasContent = true;
+      } else {
+        lineW += w;
+        if (!/^\s+$/.test(tok)) hasContent = true;
+      }
+    }
+    lines += 1;
+  }
+  return Math.max(1, lines);
+}
+
+/** First row index whose bottom edge is below `y` (binary search over cumulative offsets). */
+function rowAtOffset(offsets: number[], y: number): number {
+  const n = offsets.length - 1;
+  if (n <= 0 || y <= 0) return 0;
+  let lo = 0;
+  let hi = n - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (offsets[mid + 1]! <= y) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
 
 export function GridView({ store, onOpenChart }: { store: WorkbookStore; onOpenChart: (id: string) => void }) {
   const sheet = store.activeSheet;
@@ -42,8 +118,15 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [viewport, setViewport] = useState(600);
+  const [gridZoom, setGridZoom] = useState(1);
   const [editing, setEditing] = useState<{ row: number; col: number; value: string } | null>(null);
-  const editRef = useRef<HTMLInputElement>(null);
+  const editRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
+
+  useTrackpadGestures(scrollRef, {
+    onZoom(factor) {
+      setGridZoom((z) => Math.max(0.5, Math.min(2.5, Math.round(z * factor * 1000) / 1000)));
+    },
+  });
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -102,9 +185,40 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
   );
   const filteredCols = useMemo(() => new Set((sheet.filter?.criteria ?? []).map((c) => colIndex(c.column))), [sheet.filter]);
 
-  const startRow = Math.max(0, Math.floor(scrollTop / ROW_H) - OVERSCAN);
-  const visibleRows = Math.ceil(viewport / ROW_H) + OVERSCAN * 2;
-  const endRow = Math.min(rowCount, startRow + visibleRows);
+  // Dynamic per-row heights: any row with a wrapped cell expands cleanly so the entire row fits its
+  // wrapped lines; explicit `sheet.rowHeights[r]` acts as a minimum floor.
+  const { rowHeights, rowOffsets, totalH } = useMemo(() => {
+    const wrappedByRow = new Map<number, number>();
+    for (const [ref, cell] of Object.entries(sheet.cells)) {
+      if (!cell?.fmt?.wrap) continue;
+      const pos = parseRef(ref);
+      if (!pos) continue;
+      const comp = cell.f ? computed.get(cellKey(sheet.name, ref)) : undefined;
+      const raw: CellValue = cell.v ?? null;
+      let display = displayValue(raw, comp);
+      display = applyFormat(display, comp ? (comp.value as CellValue) : raw, cell.fmt);
+      const innerW = colW(pos.col) - CELL_PAD_X * 2;
+      const lines = measureWrappedLines(display, innerW, !!cell.fmt.bold);
+      const needed = Math.max(ROW_H, lines * CELL_LINE_H + CELL_PAD_Y * 2 + 1);
+      const prev = wrappedByRow.get(pos.row) ?? ROW_H;
+      if (needed > prev) wrappedByRow.set(pos.row, needed);
+    }
+    const heights = new Array<number>(rowCount);
+    const offsets = new Array<number>(rowCount + 1);
+    let y = 0;
+    for (let i = 0; i < rowCount; i++) {
+      offsets[i] = y;
+      const r = shownRows ? shownRows[i]! : i;
+      const h = Math.max(ROW_H, sheet.rowHeights?.[r] ?? ROW_H, wrappedByRow.get(r) ?? ROW_H);
+      heights[i] = h;
+      y += h;
+    }
+    offsets[rowCount] = y;
+    return { rowHeights: heights, rowOffsets: offsets, totalH: y };
+  }, [sheet.cells, sheet.name, sheet.rowHeights, computed, colW, rowCount, shownRows]);
+
+  const startRow = Math.max(0, rowAtOffset(rowOffsets, scrollTop) - OVERSCAN);
+  const endRow = Math.min(rowCount, rowAtOffset(rowOffsets, scrollTop + viewport) + 1 + OVERSCAN);
 
   const totalW = useMemo(() => {
     let w = HEAD_W;
@@ -200,7 +314,7 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
           anchor: extend ? selection.anchor : { row: nr, col: nc },
           focus: { row: nr, col: nc },
         });
-        ensureVisible(scrollRef.current, placeOf(nr));
+        ensureVisible(scrollRef.current, rowOffsets, placeOf(nr));
       };
       switch (e.key) {
         case "ArrowUp":
@@ -242,13 +356,13 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
           }
       }
     },
-    [editing, selection, sheet.cols, sheet.id, store, beginEdit, clearSelection, stepRow, placeOf],
+    [editing, selection, sheet.cols, sheet.id, store, beginEdit, clearSelection, stepRow, placeOf, rowOffsets],
   );
 
   const onEditKey = useCallback(
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
-      const v = (e.target as HTMLInputElement).value;
-      if (e.key === "Enter") {
+    (e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const v = (e.target as HTMLInputElement | HTMLTextAreaElement).value;
+      if (e.key === "Enter" && !e.altKey) {
         e.preventDefault();
         commitEdit(v, { dr: e.shiftKey ? -1 : 1, dc: 0 });
       } else if (e.key === "Tab") {
@@ -370,6 +484,7 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
       copy: tPalette("copy"),
       bold: tPalette("bold"),
       italic: tPalette("italic"),
+      wrap: tPanelsShared("wrap"),
       formatHint: tPalette("formatHint"),
       alignHint: tPalette("alignHint"),
       mixed: tPalette("mixed"),
@@ -378,16 +493,18 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
       autofitColumn: tPalette("autofitColumn"),
       deleteRange: tPalette("deleteRange"),
     }),
-    [tPalette, paletteNumberFormatLabels, paletteAlignLabels],
+    [tPalette, tPanelsShared, paletteNumberFormatLabels, paletteAlignLabels],
   );
 
   const selectionPaletteSource = useMemo(
     () =>
       createSheetsSelectionPalette({
         labels: paletteLabels,
+        wrapGlyph: <WrapGlyph />,
         onCopy: copySelection,
         onToggleBold: (next) => store.format(sheet.id, rangeRefs, { bold: next }),
         onToggleItalic: (next) => store.format(sheet.id, rangeRefs, { italic: next }),
+        onToggleWrap: (next) => store.format(sheet.id, rangeRefs, { wrap: next }),
         onSetNumFmt: (numFmt) => store.format(sheet.id, rangeRefs, { numFmt }),
         onSetAlign: (align) => store.format(sheet.id, rangeRefs, { align }),
         onAutofitColumn: autofitColumn,
@@ -417,7 +534,7 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
       {paletteActions.length > 0 && (
         <div
           data-selection-palette-strip=""
-          className="border-line bg-panel flex h-9 shrink-0 items-center gap-2 overflow-x-auto border-b px-2"
+          className="border-line bg-panel flex h-8 shrink-0 items-stretch gap-0 overflow-x-auto border-b px-0"
         >
           <SelectionPalette
             docked
@@ -437,7 +554,7 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
         role="grid"
         aria-label={sheet.name}
       >
-        <div style={{ width: totalW, height: rowCount * ROW_H + ROW_H }} className="relative" data-shown-rows={rowCount} data-hidden-rows={hidden.size}>
+        <div style={{ width: totalW, height: totalH + ROW_H, zoom: gridZoom }} className="relative" data-shown-rows={rowCount} data-hidden-rows={hidden.size}>
           {/* sticky column header */}
           <div className="bg-panel-2 sticky top-0 z-20 flex h-[26px]" style={{ width: totalW }}>
             <div
@@ -460,22 +577,24 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
           </div>
 
           {/* spacer for rows above the window */}
-          <div style={{ position: "absolute", top: ROW_H + startRow * ROW_H, left: 0 }}>
+          <div style={{ position: "absolute", top: ROW_H + (rowOffsets[startRow] ?? 0), left: 0 }}>
             {Array.from({ length: Math.max(0, endRow - startRow) }, (_, ri) => {
-              const r = shownRows ? shownRows[startRow + ri]! : startRow + ri;
+              const idx = startRow + ri;
+              const r = shownRows ? shownRows[idx]! : idx;
+              const rowH = rowHeights[idx] ?? ROW_H;
               return (
-                <div key={r} className="flex" style={{ height: ROW_H }}>
+                <div key={r} className="flex" style={{ height: rowH }}>
                   {/* row header: a filtered sheet's row numbers are in the accent colour, so the gaps read as hidden rows */}
                   <div
                     data-row={r + 1}
-                    className={`border-line sticky left-0 z-10 flex items-center justify-center border-b border-r text-[11px] tabular-nums ${
+                    className={`border-line sticky left-0 z-10 flex items-start justify-center border-b border-r pt-[3px] text-[11px] leading-[18px] tabular-nums ${
                       r >= rect.r0 && r <= rect.r1
                         ? "bg-accent/10 text-text-strong"
                         : shownRows
                           ? "bg-panel-2 text-accent"
                           : "bg-panel-2 text-muted"
                     }`}
-                    style={{ width: HEAD_W }}
+                    style={{ width: HEAD_W, height: rowH }}
                   >
                     {r + 1}
                   </div>
@@ -487,6 +606,7 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
                       row={r}
                       col={c}
                       width={colW(c)}
+                      height={rowH}
                       selected={r >= rect.r0 && r <= rect.r1 && c >= rect.c0 && c <= rect.c1}
                       isFocus={r === selection.focus.row && c === selection.focus.col}
                       editing={editing?.row === r && editing?.col === c}
@@ -535,7 +655,7 @@ function Grid({ store, sheet, onOpenChart }: { store: WorkbookStore; sheet: Grid
                 sheet={sheet}
                 chart={chart}
                 left={colOffsets[Math.min(at.col, sheet.cols)] ?? HEAD_W}
-                top={ROW_H + placeOf(at.row) * ROW_H}
+                top={ROW_H + (rowOffsets[placeOf(at.row)] ?? placeOf(at.row) * ROW_H)}
                 onOpen={() => onOpenChart(chart.id)}
               />
             );
@@ -575,6 +695,7 @@ function CellBox({
   row,
   col,
   width,
+  height,
   selected,
   isFocus,
   editing,
@@ -593,13 +714,14 @@ function CellBox({
   row: number;
   col: number;
   width: number;
+  height: number;
   selected: boolean;
   isFocus: boolean;
   editing: boolean;
   editValue: string;
-  editRef: React.RefObject<HTMLInputElement | null>;
+  editRef: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>;
   onEditChange: (v: string) => void;
-  onEditKey: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+  onEditKey: (e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   onEditBlur: (v: string) => void;
   onMouseDown: (extend: boolean, clientPoint?: { x: number; y: number }) => void;
   onMouseEnter: (buttons: number) => void;
@@ -620,6 +742,32 @@ function CellBox({
   const isError = comp?.error;
   const fmt = cell?.fmt;
   const align = fmt?.align ?? (typeof (comp?.value ?? raw) === "number" ? "right" : "left");
+  const wrapped = !!fmt?.wrap;
+
+  const editorStyle: React.CSSProperties = {
+    position: "absolute",
+    inset: 0,
+    zIndex: 10,
+    width: "100%",
+    minWidth: width,
+    height: "100%",
+    margin: 0,
+    padding: `${CELL_PAD_Y}px ${CELL_PAD_X}px`,
+    border: 0,
+    borderRadius: 0,
+    fontFamily: "inherit",
+    fontSize: "12px",
+    lineHeight: `${CELL_LINE_H}px`,
+    fontWeight: fmt?.bold ? 600 : 400,
+    fontStyle: fmt?.italic ? "italic" : "normal",
+    textAlign: align,
+    background: "var(--bg)",
+    color: "var(--text)",
+    boxShadow: "inset 0 0 0 2px var(--accent)",
+    outline: "none",
+    resize: "none",
+    boxSizing: "border-box",
+  };
 
   return (
     <div
@@ -646,18 +794,23 @@ function CellBox({
       onMouseDown={(e) => onMouseDown(e.shiftKey, { x: e.clientX, y: e.clientY })}
       onMouseEnter={(e) => onMouseEnter(e.buttons)}
       onDoubleClick={onDoubleClick}
-      className={`border-line relative box-border overflow-hidden border-b border-r px-1.5 text-[12px] leading-[24px] ${
+      className={`border-line relative box-border overflow-hidden border-b border-r text-[12px] ${
         selected ? "bg-accent/5" : ""
-      } ${isFocus ? "outline-accent z-[5] outline outline-2 -outline-offset-1" : ""}`}
+      } ${isFocus ? "z-[5]" : ""}`}
       style={{
         width,
-        height: ROW_H,
+        height,
+        padding: `${CELL_PAD_Y}px ${CELL_PAD_X}px`,
+        lineHeight: `${CELL_LINE_H}px`,
         textAlign: align,
         fontWeight: fmt?.bold ? 600 : undefined,
         fontStyle: fmt?.italic ? "italic" : undefined,
-        background: fmt?.bg || (selected ? undefined : undefined),
+        background: fmt?.bg || undefined,
         color: isError ? "var(--bad)" : fmt?.color || undefined,
-        whiteSpace: fmt?.wrap ? "normal" : "nowrap",
+        whiteSpace: wrapped ? "pre-wrap" : "nowrap",
+        overflowWrap: wrapped ? "break-word" : undefined,
+        wordBreak: wrapped ? "break-word" : undefined,
+        boxShadow: isFocus && !editing ? "inset 0 0 0 2px var(--accent)" : undefined,
       }}
       title={isError ? t("formulaError") : annotated ? `#${annotated.index}: ${annotated.text}` : undefined}
     >
@@ -679,20 +832,39 @@ function CellBox({
         />
       )}
       {editing ? (
-        <input
-          ref={editRef}
-          value={editValue}
-          onChange={(e) => onEditChange(e.target.value)}
-          onKeyDown={onEditKey}
-          onBlur={(e) => onEditBlur(e.target.value)}
-          spellCheck={false}
-          className="border-accent bg-bg text-text absolute inset-0 z-10 w-full border-2 px-1.5 text-[12px] leading-[22px] outline-none"
-          style={{ minWidth: width }}
-        />
+        wrapped ? (
+          <textarea
+            ref={editRef as React.RefObject<HTMLTextAreaElement>}
+            value={editValue}
+            onChange={(e) => onEditChange(e.target.value)}
+            onKeyDown={onEditKey}
+            onBlur={(e) => onEditBlur(e.target.value)}
+            spellCheck={false}
+            style={editorStyle}
+          />
+        ) : (
+          <input
+            ref={editRef as React.RefObject<HTMLInputElement>}
+            value={editValue}
+            onChange={(e) => onEditChange(e.target.value)}
+            onKeyDown={onEditKey}
+            onBlur={(e) => onEditBlur(e.target.value)}
+            spellCheck={false}
+            style={editorStyle}
+          />
+        )
       ) : (
         display
       )}
     </div>
+  );
+}
+
+function WrapGlyph() {
+  return (
+    <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4m2-2-2 2 2 2M4 18h5" />
+    </svg>
   );
 }
 
@@ -712,11 +884,11 @@ function FormulaBar({
     if (!editing) setDraft(value);
   }, [value, editing]);
   return (
-    <div className="border-line bg-panel flex h-11 shrink-0 items-center gap-2 border-b px-2 sm:h-9">
-      <span className="border-line bg-bg text-muted grid h-6 w-16 shrink-0 place-items-center rounded-md border text-[12px] font-medium tabular-nums">
+    <div className="border-line bg-panel flex h-8 shrink-0 items-stretch gap-0 border-b px-0">
+      <span className="border-line bg-panel-2/60 text-muted grid h-full w-16 shrink-0 place-items-center border-r text-[12px] font-medium tabular-nums">
         {refLabel}
       </span>
-      <span className="text-muted shrink-0">ƒx</span>
+      <span className="border-line text-muted grid h-full w-8 shrink-0 place-items-center border-r text-[12px] italic">ƒx</span>
       <input
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
@@ -739,7 +911,8 @@ function FormulaBar({
         }}
         spellCheck={false}
         placeholder={t("formulaPlaceholder")}
-        className="text-text placeholder:text-muted h-10 min-w-0 flex-1 bg-transparent font-mono text-[13px] outline-none sm:h-7"
+        className="text-text placeholder:text-muted h-full min-w-0 flex-1 border-0 bg-transparent px-2.5 py-0 font-mono text-[12.5px] leading-none outline-none"
+        style={{ height: "100%", border: 0, padding: "0 10px" }}
       />
     </div>
   );
@@ -749,11 +922,11 @@ function clamp(v: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, v));
 }
 /** Scroll so the row at `place` among the shown rows is in view. */
-function ensureVisible(el: HTMLDivElement | null, place: number) {
+function ensureVisible(el: HTMLDivElement | null, offsets: number[], place: number) {
   if (!el) return;
-  const top = place * ROW_H;
-  const bottom = top + ROW_H;
+  const top = offsets[place] ?? place * ROW_H;
+  const bottom = offsets[place + 1] ?? top + ROW_H;
   if (top < el.scrollTop) el.scrollTop = top;
-  else if (bottom > el.scrollTop + el.clientHeight - 26)
-    el.scrollTop = bottom - el.clientHeight + 26;
+  else if (bottom > el.scrollTop + el.clientHeight - ROW_H)
+    el.scrollTop = bottom - el.clientHeight + ROW_H;
 }

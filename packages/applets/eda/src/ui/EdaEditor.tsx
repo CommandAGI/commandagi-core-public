@@ -1005,6 +1005,7 @@ export default function EdaEditor({
             readSibling={read}
             observeThreeD={observeDoc}
             toolbarTarget={hosted ? toolbarEl : null}
+            rightTarget={hosted ? rightEl : null}
             onChange={(next) => sheetEditor.edit(() => next)}
             onUndo={() => sheetEditor.undo()}
             onRedo={() => sheetEditor.redo()}
@@ -1116,6 +1117,8 @@ export default function EdaEditor({
               resolveProject={resolveProject}
               listFiles={listFiles}
               canEdit={effectiveCanEdit}
+              leftTarget={hosted ? leftEl : null}
+              rightTarget={hosted ? rightEl : null}
               // THE SAME DOOR THE 2D BOARD EDITOR SAVES THROUGH. A placement gesture in PCB mode
               // writes a MATE PARAMETER, and the mate parameter is written back into the part's
               // placement here, so it survives the next render.
@@ -1218,7 +1221,7 @@ export default function EdaEditor({
       ]
     : [], [libraryAccepts, mountLibrary, refTo, fileName, t]);
   const leftPanels = useMemo(() =>
-    tab === "pcb"
+    tab === "pcb" || tab === "3d"
       ? [
           {
             id: "layers",
@@ -1249,6 +1252,7 @@ export default function EdaEditor({
             },
           ]
         : libraryPanel, [tab, libraryPanel]);
+  const hasRightPortal = engineView || tab === "surfaces" || tab === "3d";
   // One array while the tabs stay the same: a fresh one each render registers the right dock again (FocusFrame).
   const detailsLabel = t("rightTabs.details"), changesLabel = t("rightTabs.changes"), bomLabel = t("rightTabs.bom");
   const rightTabs = useMemo(
@@ -1270,7 +1274,7 @@ export default function EdaEditor({
     <div className="eda-root eda-portal-host" style={{ height: "100%" }}>
       <ChangesPanel changes={changes} hosted={!!designDiff} />
     </div>
-  ) : engineView ? (
+  ) : hasRightPortal ? (
     <div className="eda-root eda-portal-host" ref={setRightEl} style={{ height: "100%" }} />
   ) : loaded ? (
     info

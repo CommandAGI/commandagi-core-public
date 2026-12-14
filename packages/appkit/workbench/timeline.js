@@ -23,8 +23,8 @@ export function timebar(clock) {
     // While the track shows one finished source's span, its end is the newest moment it has: the button goes there,
     // because the pane's own newest moment may be days away and out of the shown span.
     const live = button(l10n('workbench.ui.live', 'Live'), () => { const sp = view(); if (zoom !== null && sp && sp.end !== null) clock.scrub(sp.end, { magnetMs: 0 }); else clock.goLive(); }, { class: 'tb-live quiet', title: l10n('workbench.ui.jump-to-the-newest-moment', 'Jump to the newest moment') });
-    const track = h('div', { class: 'tb-track', role: 'slider', 'aria-label': l10n('workbench.ui.pane-time', 'Pane time'), tabIndex: 0 }), lanes = h('div', { class: 'tb-lanes' }), flags = h('div', { class: 'tb-flags' }), fill = h('div', { class: 'tb-fill' }), handle = h('div', { class: 'tb-handle' });
-    track.append(lanes, fill, flags, handle);
+    const track = h('div', { class: 'tb-track', role: 'slider', 'aria-label': l10n('workbench.ui.pane-time', 'Pane time'), tabIndex: 0 }), lanes = h('div', { class: 'tb-lanes' }), flags = h('div', { class: 'tb-flags' }), fill = h('div', { class: 'tb-fill' }), handle = h('div', { class: 'tb-handle' }), tip = h('span', { class: 'tb-tip', hidden: true });
+    track.append(lanes, fill, flags, handle, tip);
     const times = h('span', { class: 'tb-times selectable' }), note = h('span', { class: 'tb-note' });
     const rate = h('select', { class: 'tb-rate', 'aria-label': l10n('workbench.ui.playback-speed', 'Playback speed'), title: l10n('workbench.ui.playback-speed', 'Playback speed'), onChange: e => clock.setRate(Number(e.target.value)) }, RATES.map(r => h('option', { value: r, selected: r === 1 }, l10n('workbench.ui.r', '{r}×', { r }))));
     const scopeWords = { pane: l10n('workbench.ui.time-scope-pane', 'Pane'), tab: l10n('workbench.ui.time-scope-tab', 'Tab'), world: l10n('workbench.ui.time-scope-world', 'World') };
@@ -59,16 +59,34 @@ export function timebar(clock) {
         const now = Date.now(), width = track.getBoundingClientRect().width || 1, end = sp.end ?? now;
         clock.scrub(tAt(x, sp, now), { magnetMs: snap ? (end - sp.start) * MAGNET_PX / width : 0 });
     };
+    const showTip = x => {
+        const sp = view();
+        if (!sp)
+            return void (tip.hidden = true);
+        const r = track.getBoundingClientRect();
+        if (!r.width)
+            return;
+        const frac = Math.max(0, Math.min(1, (x - r.left) / r.width));
+        const end = sp.end ?? Date.now();
+        const at = sp.start + frac * (end - sp.start);
+        put(tip, clockText(at - sp.start));
+        tip.style.left = `${frac * 100}%`;
+        tip.hidden = false;
+    };
+    track.addEventListener('pointermove', e => { if (!dragging) showTip(e.clientX); });
+    track.addEventListener('pointerleave', () => { if (!dragging) tip.hidden = true; });
     track.addEventListener('pointerdown', e => {
         if (!clock.span())
             return;
         dragging = true;
+        el.classList.add('dragging');
         try {
             track.setPointerCapture(e.pointerId);
         }
         catch { /* a synthetic or released pointer: dragging still works while over the track */ }
         seek(e.clientX);
-        const move = ev => seek(ev.clientX), up = () => { dragging = false; track.removeEventListener('pointermove', move); };
+        showTip(e.clientX);
+        const move = ev => { seek(ev.clientX); showTip(ev.clientX); }, up = () => { dragging = false; el.classList.remove('dragging'); tip.hidden = true; track.removeEventListener('pointermove', move); };
         track.addEventListener('pointermove', move);
         track.addEventListener('pointerup', up, { once: true });
         track.addEventListener('pointercancel', up, { once: true });
@@ -131,7 +149,9 @@ export function timebar(clock) {
         play.title = showPlay ? l10n('workbench.ui.play-from-the-playhead', 'Play from the playhead') : srcs.some(s => s.kind === 'simulation') ? l10n('workbench.ui.pause-views-hold-simulations-pause', 'Pause: views hold, simulations pause') : l10n('workbench.ui.pause-views-hold-this-moment-a', 'Pause: views hold this moment (a real world and its recording go on)');
         put(live, finished ? 'end' : 'live');
         live.title = finished ? l10n('workbench.ui.jump-to-the-end', 'Jump to the end') : l10n('workbench.ui.jump-to-the-newest-moment', 'Jump to the newest moment');
-        live.classList.toggle('on', mode === 'live' && !finished);
+        const atLive = mode === 'live' && !finished;
+        live.classList.toggle('on', atLive);
+        el.classList.toggle('at-live', atLive);
         el.dataset.mode = mode;
         if (document.activeElement !== rate)
             rate.value = String(clock.rate);

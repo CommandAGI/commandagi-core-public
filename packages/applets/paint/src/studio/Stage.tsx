@@ -8,6 +8,7 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { cn } from "@commandagi/ui";
+import { useTrackpadGestures } from "@commandagi/appkit-ui";
 import { isTyping } from "@commandagi/appkit-ui/studio/creative";
 import { clampZoom, fitZoom } from "../ui/viewport";
 
@@ -108,6 +109,14 @@ export function Stage({
   const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
     if (drag.current?.pointer === e.pointerId) drag.current = null;
   };
+  useTrackpadGestures(view.wrap, {
+    onZoom(factor, cursor) {
+      view.zoomAt(factor, cursor.clientX, cursor.clientY);
+    },
+    onPan(dx, dy) {
+      view.setPan({ x: view.pan.x + dx, y: view.pan.y + dy });
+    },
+  });
   const w = doc.width * view.zoom, h = doc.height * view.zoom;
   return (
     <div
@@ -120,7 +129,6 @@ export function Stage({
       onPointerDownCapture={onPointerDownCapture}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
-      onWheel={(e) => view.zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY)}
     >
       <div
         className="absolute shadow-[0_0_0_1px_var(--line),0_8px_24px_rgba(0,0,0,0.25)]"

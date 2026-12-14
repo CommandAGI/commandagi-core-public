@@ -32,8 +32,13 @@
 import {
   PDFDocument,
   StandardFonts,
-  rgb,
+  clip,
   degrees,
+  endPath,
+  popGraphicsState,
+  pushGraphicsState,
+  rectangle,
+  rgb,
   type PDFFont,
   type PDFPage,
   type RGB,
@@ -116,6 +121,26 @@ const STANDARD: Record<string, StandardFonts> = {
   "Courier-Bold": StandardFonts.CourierBold,
   "Courier-Oblique": StandardFonts.CourierOblique,
   "Courier-BoldOblique": StandardFonts.CourierBoldOblique,
+  Symbol: StandardFonts.Symbol,
+  ZapfDingbats: StandardFonts.ZapfDingbats,
+};
+
+/** Check whether a pdf-lib StandardFont can encode a string without throwing. */
+function canEncode(font: PDFFont, text: string): boolean {
+  try {
+    font.encodeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Common Unicode symbols that map cleanly onto ZapfDingbats glyphs when WinAnsi and Symbol lack them. */
+const DINGBAT_ALIAS: Record<string, string> = {
+  "\u2705": "\u2714", // ✅ -> ✔
+  "\u2611": "\u2714", // ☑ -> ✔
+  "\u274c": "\u2715", // ❌ -> ✕
+  "\u274e": "\u2715", // ❎ -> ✕
 };
 
 class FontCache {
@@ -277,10 +302,11 @@ async function drawText(node: SceneText, world: Mat2D, ctx: Ctx): Promise<void> 
 
   const { rotationDeg } = transformParts(world);
   const baseFill = node.fill?.kind === "solid" ? node.fill.color : ([0, 0, 0, 1] as Rgba);
+  const opacityScale = node.opacity ?? 1;
 
   for (const line of plan.lines) {
     for (const run of line.runs) {
-      await drawRun(run, node, world, rotationDeg, baseFill, ctx);
+      await drawRun(run, node, world, rotationDeg, baseFill, opacityScale, ctx);
     }
   }
 }
@@ -317,17 +343,18 @@ async function drawRun(
   world: Mat2D,
   rotationDeg: number,
   baseFill: Rgba,
+  opacityScale: number,
   ctx: Ctx,
 ): Promise<void> {
   // BY CLUSTER. A glyph's `codepoint` is only the FIRST codepoint of its cluster, so joining one per
   // glyph silently dropped every character shaping had absorbed — a `fi` ligature exported as `f`,
   // while the deterministic backend (which draws glyph ids) drew both. Same defect, same fix, in every
   // target that draws CHARACTERS rather than glyph ids.
-  const text = clusterSpans(run, node.layout.plainText)
-    .map((s) => s.text)
-    .join("");
+  const spans = clusterSpans(run, node.layout.plainText);
+  const text = spans.map((s) => s.text).join("");
   if (!text.trim()) return;
-  const color = run.style.color ?? baseFill;
+  const rawColor = run.style.color ?? baseFill;
+  const color: Rgba = [rawColor[0], rawColor[1], rawColor[2], clamp01(rawColor[3] * opacityScale)];
   const outlines = glyphOutlinesFor(run.font);
   if (outlines) {
     drawRunOutlines(run, node, world, outlines, color, ctx);
@@ -338,32 +365,77 @@ async function drawRun(
   ctx.usedFonts.add(psName);
 
   const sizePt = pxToPt(run.style.sizePx);
-  // The plan's pen position for this run, in the node's local space, then in the world.
-  const local = { x: node.origin.x + run.x, y: node.origin.y + run.baseline };
-  const world_ = applyPoint(world, local);
-  const { x, y } = toPdf(ctx, world_.x, world_.y);
-
-  try {
-    ctx.page.drawText(text, {
-      x,
-      y,
-      size: sizePt,
-      font,
+  const drawAt = (segment: string, localX: number, useFont: PDFFont, sizeScale = 1, dyPx = 0) => {
+    const world_ = applyPoint(world, { x: node.origin.x + localX, y: node.origin.y + run.baseline + dyPx });
+    const pt = toPdf(ctx, world_.x, world_.y);
+    ctx.page.drawText(segment, {
+      x: pt.x,
+      y: pt.y,
+      size: sizePt * sizeScale,
+      font: useFont,
       color: toRgb(color),
       opacity: color[3],
       ...(rotationDeg ? { rotate: degrees(-rotationDeg) } : {}),
     });
-  } catch {
-    // WinAnsi cannot encode every codepoint the layout accepted. Report the loss by name rather than
-    // silently emitting nothing.
-    ctx.degradations.push({
-      code: "text-unencodable",
-      detail: `a run could not be encoded in the standard font's WinAnsi encoding and was dropped: "${text.slice(0, 32)}"`,
-      severity: "dropped",
-      nodeId: node.id,
-    });
-    return;
+  };
+
+  // Fast path: entire run is WinAnsi-encodable in the resolved standard font.
+  if (canEncode(font, text)) {
+    drawAt(text, run.x, font);
+  } else {
+    // Split at cluster boundaries so a single non-WinAnsi symbol (→, ≥, √, −, ✓…) uses Symbol or
+    // ZapfDingbats at its exact laid-out glyph x rather than dropping the entire text run.
+    let symFont: PDFFont | undefined;
+    let zapfFont: PDFFont | undefined;
+    let buf = "";
+    let bufX = run.x;
+    const flush = () => {
+      if (buf) drawAt(buf, bufX, font);
+      buf = "";
+    };
+    for (const sp of spans) {
+      const gx = sp.x;
+      if (canEncode(font, sp.text)) {
+        if (!buf) bufX = gx;
+        buf += sp.text;
+        continue;
+      }
+      flush();
+      const ch = sp.text;
+      symFont ??= await ctx.fonts.get("Symbol");
+      if (canEncode(symFont, ch)) {
+        ctx.usedFonts.add("Symbol");
+        drawAt(ch, gx, symFont);
+        continue;
+      }
+      zapfFont ??= await ctx.fonts.get("ZapfDingbats");
+      const ding = DINGBAT_ALIAS[ch] ?? ch;
+      if (canEncode(zapfFont, ding)) {
+        ctx.usedFonts.add("ZapfDingbats");
+        drawAt(ding, gx, zapfFont);
+        continue;
+      }
+      // Subscript (₀–₉) & superscript (⁰–⁹) digits: render the ASCII digit at 68% size with baseline shift.
+      const subIdx = "₀₁₂₃₄₅₆₇₈₉".indexOf(ch);
+      const supIdx = "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(ch);
+      if (subIdx >= 0 || supIdx >= 0) {
+        const digit = String(subIdx >= 0 ? subIdx : supIdx);
+        const shiftPx = subIdx >= 0 ? run.style.sizePx * 0.22 : -run.style.sizePx * 0.34;
+        drawAt(digit, gx, font, 0.68, shiftPx);
+        continue;
+      }
+      ctx.degradations.push({
+        code: "text-unencodable",
+        detail: `a glyph could not be encoded in the standard PDF fonts and was dropped: "${ch.slice(0, 8)}"`,
+        severity: "dropped",
+        nodeId: node.id,
+      });
+    }
+    flush();
   }
+
+  const startWorld = applyPoint(world, { x: node.origin.x + run.x, y: node.origin.y + run.baseline });
+  const { x, y } = toPdf(ctx, startWorld.x, startWorld.y);
 
   if (run.style.underline || run.style.strikethrough) {
     const dy = run.style.underline
@@ -432,6 +504,17 @@ async function drawImage(node: SceneImage, world: Mat2D, ctx: Ctx): Promise<void
   const { x, y } = toPdf(ctx, w.x, w.y);
   const { rotationDeg } = transformParts(world);
 
+  const needsClip = (fit === "cover" || fit === "none") && (dw > rect.width + 0.5 || dh > rect.height + 0.5) && !rotationDeg;
+  if (needsClip) {
+    const clipOrigin = applyPoint(world, { x: rect.x, y: rect.y + rect.height });
+    const cp = toPdf(ctx, clipOrigin.x, clipOrigin.y);
+    ctx.page.pushOperators(
+      pushGraphicsState(),
+      rectangle(cp.x, cp.y, pxToPt(rect.width), pxToPt(rect.height)),
+      clip(),
+      endPath(),
+    );
+  }
   ctx.page.drawImage(embedded, {
     x,
     y,
@@ -440,6 +523,7 @@ async function drawImage(node: SceneImage, world: Mat2D, ctx: Ctx): Promise<void
     ...(node.opacity != null && node.opacity < 1 ? { opacity: node.opacity } : {}),
     ...(rotationDeg ? { rotate: degrees(-rotationDeg) } : {}),
   });
+  if (needsClip) ctx.page.pushOperators(popGraphicsState());
 }
 
 /** The rotation a world matrix applies, in degrees clockwise in slide space. */

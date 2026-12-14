@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BoxSelect, Cpu, Redo2, Route, Undo2 } from "lucide-react";
-import { Ribbon, RibbonButton, RibbonGroup } from "@commandagi/appkit-ui";
+import { Ribbon, RibbonButton, RibbonGroup, useTrackpadGestures } from "@commandagi/appkit-ui";
 import { useTranslations as useFullKeys } from "@commandagi/appkit-ui/i18n";
 import { ToolOptionsBar, useToolOptions, type PickContext } from "@commandagi/appkit-ui/operations";
 import type { OpGraph } from "@commandagi/document/graph";
@@ -46,6 +46,8 @@ type Props = {
   canRedo?: boolean;
   /** The shell's tool row, when the editor is hosted: the tools and the operations go there. */
   toolbarTarget?: HTMLElement | null;
+  /** The shell's right dock, when hosted: the surface inspector goes there instead of beside the canvas. */
+  rightTarget?: HTMLElement | null;
 };
 type Endpoint = { part: string; pin: string };
 export default function SurfaceBoardEditor({
@@ -59,6 +61,7 @@ export default function SurfaceBoardEditor({
   canUndo = false,
   canRedo = false,
   toolbarTarget = null,
+  rightTarget,
 }: Props) {
   const t = useTranslations("editors.eda.surfaceBoard");
   const tf = useFullKeys("");
@@ -84,6 +87,8 @@ export default function SurfaceBoardEditor({
   const [start, setStart] = useState<Endpoint | null>(null);
   const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
   const [checks, setChecks] = useState<SurfaceViolation[] | null>(null);
+  const atlasRef = useRef<SVGSVGElement | null>(null);
+  const [atlasView, setAtlasView] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const parts = readParts(graph).filter((p) => !p.params.powerSymbol);
   const pads = surfacePads(graph);
   const charts = mount?.domain.charts ?? [];
@@ -268,6 +273,40 @@ export default function SurfaceBoardEditor({
   const minY = allPoints.length ? Math.min(...allPoints.map((p) => p[1])) : 0;
   const spanX = allPoints.length ? Math.max(...allPoints.map((p) => p[0])) - minX : 40;
   const spanY = allPoints.length ? Math.max(...allPoints.map((p) => p[1])) - minY : 30;
+  const baseAtlasView = { x: minX - 4, y: minY - 4, w: spanX + 8, h: spanY + 8 };
+  useTrackpadGestures(atlasRef, {
+    onZoom(factor, cursor) {
+      const svg = atlasRef.current;
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      if (!(rect.width > 0 && rect.height > 0)) return;
+      const fracX = (cursor.clientX - rect.left) / rect.width;
+      const fracY = (cursor.clientY - rect.top) / rect.height;
+      setAtlasView((cur) => {
+        const v = cur ?? baseAtlasView;
+        const scale = 1 / factor;
+        const nw = Math.max(2, Math.min(baseAtlasView.w * 10, v.w * scale));
+        const nh = Math.max(2, Math.min(baseAtlasView.h * 10, v.h * scale));
+        return {
+          x: v.x + (v.w - nw) * fracX,
+          y: v.y + (v.h - nh) * fracY,
+          w: nw,
+          h: nh,
+        };
+      });
+    },
+    onPan(dx, dy) {
+      const svg = atlasRef.current;
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      if (!(rect.width > 0 && rect.height > 0)) return;
+      setAtlasView((cur) => {
+        const v = cur ?? baseAtlasView;
+        const pxPerUnit = Math.min(rect.width / v.w, rect.height / v.h) || 1;
+        return { ...v, x: v.x - dx / pxPerUnit, y: v.y - dy / pxPerUnit };
+      });
+    },
+  });
   const first = start && pads.find((p) => p.part === start.part && p.pin === start.pin);
   /** The CAD part is loaded and its faces still fit the circuit: the tools and the operations can edit. */
   const ready = canEdit && sourceValid;
@@ -387,10 +426,15 @@ export default function SurfaceBoardEditor({
           )}
         </div>
         <svg
+          ref={atlasRef}
           role="application"
           aria-label={t("atlas")}
-          viewBox={`${minX - 4} ${minY - 4} ${spanX + 8} ${spanY + 8}`}
-          style={{ width: "100%", height: "100%", background: "#13242b" }}
+          viewBox={
+            atlasView
+              ? `${atlasView.x} ${atlasView.y} ${atlasView.w} ${atlasView.h}`
+              : `${minX - 4} ${minY - 4} ${spanX + 8} ${spanY + 8}`
+          }
+          style={{ width: "100%", height: "100%", background: "#13242b", touchAction: "none" }}
           onPointerDown={(event) => {
             if (!canEdit || !sourceValid) return;
             const matrix = event.currentTarget.getScreenCTM();
@@ -512,84 +556,93 @@ export default function SurfaceBoardEditor({
           )}
         </svg>
       </div>
-      <aside className="eda-sheet-side" style={{ width: 260, overflow: "auto", padding: 12 }}>
-        <label>
-          {t("cadRef")}
-          <input
-            aria-label={t("cadRef")}
-            value={cadRef}
-            onChange={(e) => setCadRef(e.target.value)}
-          />
-        </label>
-        <button
-          className="btn sm"
-          disabled={loading || !readSibling || !cadRef.trim()}
-          onClick={loadCad}
-        >
-          {t("load")}
-        </button>
-        <fieldset disabled={!ready}>
-          <legend>{tf(SURFACE_TOOLS[mode].label)}</legend>
-          <p>{t(mode === "faces" ? "faceHint" : mode === "place" ? "placeHint" : "routeHint")}</p>
-          {!stack && mount && <p>{t("stackHint")}</p>}
-          <ol>
-            {charts.map((c) => (
-              <li key={c.id}>{c.id}</li>
-            ))}
-          </ol>
-          {mode === "place" && (
+      {(() => {
+        const side = (
+          <aside
+            className="eda-sheet-side"
+            style={rightTarget === undefined ? { width: 260, overflow: "auto", padding: 12 } : { padding: 12 }}
+          >
+            <label>
+              {t("cadRef")}
+              <input
+                aria-label={t("cadRef")}
+                value={cadRef}
+                onChange={(e) => setCadRef(e.target.value)}
+              />
+            </label>
             <button
               className="btn sm"
-              disabled={!part}
-              onClick={() => edit(() => removeSurfacePart(graph, part))}
+              disabled={loading || !readSibling || !cadRef.trim()}
+              onClick={loadCad}
             >
-              {t("removePart")}
+              {t("load")}
             </button>
-          )}
-          {mode === "route" && (
-            <button
-              className="btn sm"
-              disabled={!start}
-              onClick={() => {
-                setStart(null);
-                setPoints([]);
-              }}
-            >
-              {t("cancelRoute")}
-            </button>
-          )}
-        </fieldset>
-        {readConductors(graph)
-          .filter((c) => "mount" in c.params && c.params.mount)
-          .map((c) => (
-            <button
-              key={c.node.id}
-              className="btn sm"
-              disabled={!canEdit}
-              onClick={() => edit(() => removeSurfaceTrace(graph, c.node.id))}
-            >
-              {t("removeTrace")} · {c.node.id}
-            </button>
-          ))}
-        {checks && (
-          <div role="status">
-            {checks.length ? (
-              <ul>
-                {checks.map((issue, i) => (
-                  <li key={i}>{issue.message}</li>
+            <fieldset disabled={!ready}>
+              <legend>{tf(SURFACE_TOOLS[mode].label)}</legend>
+              <p>{t(mode === "faces" ? "faceHint" : mode === "place" ? "placeHint" : "routeHint")}</p>
+              {!stack && mount && <p>{t("stackHint")}</p>}
+              <ol>
+                {charts.map((c) => (
+                  <li key={c.id}>{c.id}</li>
                 ))}
-              </ul>
-            ) : (
-              t("clear")
+              </ol>
+              {mode === "place" && (
+                <button
+                  className="btn sm"
+                  disabled={!part}
+                  onClick={() => edit(() => removeSurfacePart(graph, part))}
+                >
+                  {t("removePart")}
+                </button>
+              )}
+              {mode === "route" && (
+                <button
+                  className="btn sm"
+                  disabled={!start}
+                  onClick={() => {
+                    setStart(null);
+                    setPoints([]);
+                  }}
+                >
+                  {t("cancelRoute")}
+                </button>
+              )}
+            </fieldset>
+            {readConductors(graph)
+              .filter((c) => "mount" in c.params && c.params.mount)
+              .map((c) => (
+                <button
+                  key={c.node.id}
+                  className="btn sm"
+                  disabled={!canEdit}
+                  onClick={() => edit(() => removeSurfaceTrace(graph, c.node.id))}
+                >
+                  {t("removeTrace")} · {c.node.id}
+                </button>
+              ))}
+            {checks && (
+              <div role="status">
+                {checks.length ? (
+                  <ul>
+                    {checks.map((issue, i) => (
+                      <li key={i}>{issue.message}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  t("clear")
+                )}
+              </div>
             )}
-          </div>
-        )}
-        {(error || sourceError || preview.error) && (
-          <p role="alert" style={{ color: "#f0a293" }}>
-            {error || sourceError || preview.error}
-          </p>
-        )}
-      </aside>
+            {(error || sourceError || preview.error) && (
+              <p role="alert" style={{ color: "#f0a293" }}>
+                {error || sourceError || preview.error}
+              </p>
+            )}
+          </aside>
+        );
+        if (rightTarget === undefined) return side;
+        return rightTarget ? createPortal(side, rightTarget) : null;
+      })()}
       </div>
     </div>
   );

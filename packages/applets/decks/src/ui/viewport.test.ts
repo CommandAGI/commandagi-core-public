@@ -10,11 +10,19 @@ import test from "node:test";
 
 import {
   MAX_STAGE_ZOOM,
+  MIN_STAGE_ZOOM,
+  SLIDE_GAP,
+  adjacentSlideFocus,
+  clampStagePan,
+  panStage,
   resizeBox,
   slideDelta,
+  slideOrigin,
   stageScale,
   stageView,
   thumbnailScale,
+  wheelPinchFactor,
+  zoomStageAt,
 } from "./viewport.js";
 
 const SLIDE = { width: 1280, height: 720 };
@@ -123,4 +131,74 @@ test("resizing round-trips: a drag and its opposite return the original box", ()
     const back = resizeBox(out, handle, { x: -30, y: -25 }, 20);
     assert.deepEqual(back, BOX, `${handle} round-trip`);
   }
+});
+
+test("two-finger pan moves opposite to wheel deltas and clamps so the slide never leaves the viewport", () => {
+  const wrap = { width: 1000, height: 700 };
+  const p1 = panStage(wrap, SLIDE, 0.5, { x: 0, y: 0 }, 40, -25);
+  assert.deepEqual(p1, { x: -40, y: 25 });
+
+  // Huge fling stays clamped with at least 96px of slide still inside the wrapper.
+  const flung = clampStagePan(wrap, SLIDE, 0.5, { x: 99999, y: -99999 }, 96);
+  const origin = slideOrigin(wrap, SLIDE, 0.5, flung);
+  near(origin.left, wrap.width - 96, "right clamp keeps 96px visible");
+  near(origin.top + SLIDE.height * 0.5, 96, "top clamp keeps 96px visible");
+});
+
+test("pinch-zoom keeps the slide point under the cursor fixed", () => {
+  const wrap = { width: 1000, height: 700 };
+  const cursor = { x: 740, y: 210 };
+  const oldScale = 0.6;
+  const oldPan = { x: 20, y: -15 };
+  const before = slideOrigin(wrap, SLIDE, oldScale, oldPan);
+  const docX = (cursor.x - before.left) / oldScale;
+  const docY = (cursor.y - before.top) / oldScale;
+
+  const { zoom, pan } = zoomStageAt(wrap, SLIDE, oldScale, oldPan, 2.0, cursor);
+  near(zoom, 1.2, "zoom doubled");
+  const after = slideOrigin(wrap, SLIDE, zoom, pan);
+  near(after.left + docX * zoom, cursor.x, "cursor x stays pinned to same slide point");
+  near(after.top + docY * zoom, cursor.y, "cursor y stays pinned to same slide point");
+
+  // Clamps at floor and ceiling.
+  assert.equal(zoomStageAt(wrap, SLIDE, oldScale, oldPan, 0.001, cursor).zoom, MIN_STAGE_ZOOM);
+  assert.equal(zoomStageAt(wrap, SLIDE, oldScale, oldPan, 1000, cursor).zoom, MAX_STAGE_ZOOM);
+});
+
+test("wheelPinchFactor zooms in on negative deltaY and out on positive deltaY smoothly", () => {
+  assert.ok(wheelPinchFactor(-10) > 1);
+  assert.ok(wheelPinchFactor(10) < 1);
+  near(wheelPinchFactor(0), 1, "zero delta is unity");
+});
+
+test("scrolling vertically into the next or previous slide switches focus once it occupies the majority of the workspace, with zero visual jump", () => {
+  const wrap = { width: 1000, height: 640 };
+  const scale = 0.75; // shownH = 540
+  const shownH = SLIDE.height * scale;
+  const stride = shownH + SLIDE_GAP; // 580
+
+  // Scrolling down slightly stays on current slide.
+  assert.equal(adjacentSlideFocus(wrap, SLIDE, scale, { x: 0, y: -200 }, { hasPrev: true, hasNext: true }), null);
+
+  // Scrolling down until next slide occupies >50% of wrap.height (>320px):
+  // activeTop = 50 + (-360) = -310, nextTop = -310 + 580 = 270 -> nextVis = 640 - 270 = 370 > 320.
+  const down = adjacentSlideFocus(wrap, SLIDE, scale, { x: 0, y: -360 }, { hasPrev: true, hasNext: true });
+  assert.ok(down);
+  assert.equal(down.delta, 1);
+  // Zero visual jump: next slide's top before switch === new active slide's top after switch.
+  const nextTopBefore = slideOrigin(wrap, SLIDE, scale, { x: 0, y: -360 }).top + stride;
+  const activeTopAfter = slideOrigin(wrap, SLIDE, scale, { x: 0, y: down.nextPanY }).top;
+  near(activeTopAfter, nextTopBefore, "scrolling to next slide preserves exact screen position");
+
+  // Scrolling up until prev slide occupies >50% of wrap.height:
+  const up = adjacentSlideFocus(wrap, SLIDE, scale, { x: 0, y: 360 }, { hasPrev: true, hasNext: true });
+  assert.ok(up);
+  assert.equal(up.delta, -1);
+  const prevTopBefore = slideOrigin(wrap, SLIDE, scale, { x: 0, y: 360 }).top - stride;
+  const activeTopAfterUp = slideOrigin(wrap, SLIDE, scale, { x: 0, y: up.nextPanY }).top;
+  near(activeTopAfterUp, prevTopBefore, "scrolling to prev slide preserves exact screen position");
+
+  // No switch when there is no neighbor in that direction.
+  assert.equal(adjacentSlideFocus(wrap, SLIDE, scale, { x: 0, y: 400 }, { hasPrev: false, hasNext: true }), null);
+  assert.equal(adjacentSlideFocus(wrap, SLIDE, scale, { x: 0, y: -400 }, { hasPrev: true, hasNext: false }), null);
 });

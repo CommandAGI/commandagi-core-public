@@ -26,7 +26,7 @@ import { compress } from "../optimize.ts";
 import { protect, protectionOf, unprotect } from "../protect.ts";
 import { ocr } from "../ocr.ts";
 import { COMMENT_TOOLS, PDF_OPERATIONS, pdfOperation, pdfTool, type PdfEngine, type PdfOperationContext, type SwatchId } from "../declarations.ts";
-import { OpPanel } from "@commandagi/appkit-ui";
+import { OpPanel, useTrackpadGestures } from "@commandagi/appkit-ui";
 import { OperationPanelBody, useDeclaredCommands, useToolOptions, type PickContext } from "@commandagi/appkit-ui/operations";
 import { useTranslations as useFullKeys } from "@commandagi/appkit-ui/i18n";
 import { verifySignatures, type SignatureCheck } from "../certificate.ts";
@@ -460,6 +460,11 @@ export default function PdfApp(props: EditorSurfaceProps) {
   const commands_open = () => searchOpen.current;
   const hasSel = !!textSel;
   const zoomBy = (f: number) => setZoom(zoomValue * f);
+  useTrackpadGestures(scroller, {
+    onZoom(factor) {
+      zoomBy(factor);
+    },
+  });
   const pageOps = (label: string, op: () => Promise<void>) => void run(label, op);
   const hubTools: { id: Mode | OperationId; hue: HubTool["hue"]; tasks: Task[]; code: boolean }[] = [
     { id: "export", hue: "blue", tasks: ["convert"], code: true },

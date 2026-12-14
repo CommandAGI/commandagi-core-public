@@ -145,8 +145,11 @@ export function CellInspector({
         {/* The cell's formula and value are the USER'S OWN CONTENT (§1c) and are shown verbatim; only the row label
             and the empty-state word are chrome. */}
         <FieldRow label={t("content")}>
-          <span className="border-line text-text flex h-6 min-w-0 flex-1 items-center truncate rounded-sm border px-1.5 font-mono text-[11px]" title={cell?.f ?? (cell?.v != null ? String(cell.v) : undefined)}>
-            {cell?.f ?? (cell?.v != null ? String(cell.v) : <span className="text-muted">{t("emptyCell")}</span>)}
+          <span
+            className="bg-panel-2/70 border-line text-text block min-w-0 flex-1 truncate rounded-[4px] border px-2 py-1 font-mono text-[11.5px] leading-[16px]"
+            title={cell?.f ?? (cell?.v != null ? String(cell.v) : undefined)}
+          >
+            {cell?.f ?? (cell?.v != null ? String(cell.v) : <span className="text-muted italic">{t("emptyCell")}</span>)}
           </span>
         </FieldRow>
         <FieldRow label={t("numberFormatLabel")}>

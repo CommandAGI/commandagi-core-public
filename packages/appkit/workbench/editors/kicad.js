@@ -8,6 +8,7 @@ import { h, notice, button, tool, checkbox } from '../dom.js';
 import { createBackendClient } from '../backend.js';
 import { flow, fileBar } from './chrome.js';
 import { l10n } from '../i18n.js';
+import { attachTrackpadGestures } from '../trackpad.js';
 const LIMIT = 2000000;
 let shared = null;
 const backend = () => shared ??= createBackendClient();
@@ -30,6 +31,18 @@ export default {
         let monochrome = !!ctx.state?.monochrome;
         const show = () => { stage.replaceChildren(); if (!url)
             return; const img = h('img', { src: url, alt: l10n('workbench.ui.name-drawn-by-kicad', '{name} drawn by KiCad', { name }), style: { width: `${zoom}%`, display: 'block' } }); stage.append(img); };
+        attachTrackpadGestures(stage, {
+            onZoom(factor) {
+                if (!url)
+                    return;
+                zoom = Math.max(25, Math.min(800, Math.round(zoom * factor)));
+                const img = stage.querySelector('img');
+                if (img)
+                    img.style.width = `${zoom}%`;
+                else
+                    show();
+            },
+        });
         async function render() {
             const mine = ++token;
             ctx.onState?.({ layers: [...chosen], monochrome });

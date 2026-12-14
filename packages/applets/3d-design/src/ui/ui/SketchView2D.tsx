@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { FileOutput, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { IconButton } from "@commandagi/ui";
-import { track } from "@commandagi/appkit-ui";
+import { track, useTrackpadGestures } from "@commandagi/appkit-ui";
 import { parseCssColor } from "@commandagi/2d-core/color";
 import {
   domImageSource,
@@ -247,18 +247,19 @@ export function SketchView2D() {
     }
   };
 
-  // The wheel needs a NON-passive listener to keep the page from scrolling under the zoom.
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !open) return;
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      const p = local(e);
-      setView((v) => (v ? zoomAbout(v, size, Math.exp(-e.deltaY * 0.0015), p.x, p.y) : v));
-    };
-    canvas.addEventListener("wheel", onWheel, { passive: false });
-    return () => canvas.removeEventListener("wheel", onWheel);
-  }, [open, size, sketchId]);
+  useTrackpadGestures(
+    canvasRef,
+    {
+      onZoom(factor, cursor) {
+        const p = local(cursor);
+        setView((v) => (v ? zoomAbout(v, size, factor, p.x, p.y) : v));
+      },
+      onPan(dx, dy) {
+        setView((v) => (v ? panBy(v, dx, dy) : v));
+      },
+    },
+    open,
+  );
 
   const zoomStep = (factor: number) =>
     setView((v) => (v ? zoomAbout(v, size, factor, size.width / 2, size.height / 2) : v));

@@ -1003,6 +1003,104 @@ function DocEditorInner(
   const [zoomSet, setZoomSet] = useState<number | null>(null);
   const fit = view.width ? Math.min(1, Math.floor(((view.width - 2 * AROUND) / paper.width) * 100) / 100) : 1;
   const zoom = narrow ? 1 : (zoomSet ?? fit);
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom;
+
+  // Pinch-to-zoom gesture on the document viewport: handles trackpad pinch (`wheel` with `ctrlKey`),
+  // Safari's `gesturestart`/`gesturechange`, and two-finger touch pinch, anchoring around the pointer.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || narrow) return;
+    const MIN_ZOOM = 0.25;
+    const MAX_ZOOM = 4;
+    const clampZoom = (z: number) => Math.round(Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z)) * 1000) / 1000;
+
+    const zoomAround = (nextRaw: number, clientX: number, clientY: number) => {
+      const prev = zoomRef.current;
+      const next = clampZoom(nextRaw);
+      if (Math.abs(next - prev) < 0.001) return;
+      const rect = el.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      const ratio = next / prev;
+      const nextLeft = (el.scrollLeft + px) * ratio - px;
+      const nextTop = (el.scrollTop + py) * ratio - py;
+      zoomRef.current = next;
+      setZoomSet(next);
+      requestAnimationFrame(() => {
+        el.scrollLeft = Math.max(0, nextLeft);
+        el.scrollTop = Math.max(0, nextTop);
+      });
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      // Normalize trackpad pinch deltaY (pixel vs line mode) into a smooth multiplicative scale.
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      const factor = Math.exp(-dy * 0.01);
+      zoomAround(zoomRef.current * factor, e.clientX, e.clientY);
+    };
+
+    // Safari trackpad pinch gesture events
+    let gestureBaseZoom = 1;
+    const onGestureStart = (e: Event) => {
+      e.preventDefault();
+      gestureBaseZoom = zoomRef.current;
+    };
+    const onGestureChange = (e: Event) => {
+      e.preventDefault();
+      const ge = e as Event & { scale?: number; clientX?: number; clientY?: number };
+      if (typeof ge.scale !== "number") return;
+      const rect = el.getBoundingClientRect();
+      const cx = typeof ge.clientX === "number" ? ge.clientX : rect.left + rect.width / 2;
+      const cy = typeof ge.clientY === "number" ? ge.clientY : rect.top + rect.height / 2;
+      zoomAround(gestureBaseZoom * ge.scale, cx, cy);
+    };
+    const onGestureEnd = (e: Event) => {
+      e.preventDefault();
+      gestureBaseZoom = zoomRef.current;
+    };
+
+    // Two-finger touch pinch
+    let touchBaseDist = 0;
+    let touchBaseZoom = 1;
+    const touchDist = (t: TouchList) => Math.hypot(t[0]!.clientX - t[1]!.clientX, t[0]!.clientY - t[1]!.clientY);
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        touchBaseDist = touchDist(e.touches);
+        touchBaseZoom = zoomRef.current;
+      }
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length !== 2 || touchBaseDist <= 0) return;
+      e.preventDefault();
+      const dist = touchDist(e.touches);
+      const cx = (e.touches[0]!.clientX + e.touches[1]!.clientX) / 2;
+      const cy = (e.touches[0]!.clientY + e.touches[1]!.clientY) / 2;
+      zoomAround(touchBaseZoom * (dist / touchBaseDist), cx, cy);
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) touchBaseDist = 0;
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("gesturestart", onGestureStart, { passive: false });
+    el.addEventListener("gesturechange", onGestureChange, { passive: false });
+    el.addEventListener("gestureend", onGestureEnd, { passive: false });
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchmove", onTouchMove, { passive: false });
+    el.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("gesturestart", onGestureStart);
+      el.removeEventListener("gesturechange", onGestureChange);
+      el.removeEventListener("gestureend", onGestureEnd);
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+      el.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [narrow]);
   const content = paper.height - 2 * paper.margin;
   const metrics = useMemo(() => (narrow ? { content: Infinity, margin: 0, between: 0, gap: BLOCK_GAP } : { content, margin: paper.margin, between: BETWEEN, gap: BLOCK_GAP }), [narrow, content, paper.margin]);
   const { layout, registerRow, rows: rowRefs } = usePagination(doc.blocks, metrics);
@@ -1535,8 +1633,8 @@ function MarkButton({ label, on, disabled, onPress, children }: { label: string;
       aria-pressed={on}
       title={label}
       className={cn(
-        "grid h-6 min-w-6 place-items-center rounded-sm px-1 text-[12.5px] transition-colors disabled:opacity-35",
-        on ? "bg-accent-soft text-text-strong" : "text-text-soft hover:bg-panel-3 hover:text-text",
+        "grid h-6 min-w-6 place-items-center rounded-[4px] px-1.5 text-[12px] transition-colors disabled:opacity-35",
+        on ? "bg-accent-soft text-text-strong ring-line-strong ring-1 ring-inset" : "text-text-soft hover:bg-panel-3 hover:text-text",
       )}
     >
       {children}

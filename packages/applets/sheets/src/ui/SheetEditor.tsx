@@ -40,7 +40,7 @@ import type { EditorSurfaceProps } from "@commandagi/appkit-ui/contract";
 import type { PanelControl } from "@commandagi/appkit-ui/regions/panelActions";
 import { FocusFrame, toastError, useEditorLabel } from "@commandagi/appkit-ui";
 import { LoadingScreen } from "@commandagi/appkit-ui";
-import { ModeSwitcher, ImportNotice } from "@commandagi/appkit-ui";
+import { ImportNotice } from "@commandagi/appkit-ui";
 import { resolveSeedMode, useEditorModes } from "@commandagi/appkit-ui";
 import { usePublishDeixisPicker, pickDomTargets } from "@commandagi/appkit-ui/editorDeixis";
 import { usePublishEditorAnnotations } from "@commandagi/appkit-ui/editorAnnotations";
@@ -229,7 +229,6 @@ function SheetEditorInner(
   const {
     mode,
     setMode,
-    modes: MODES,
   } = useEditorModes<Mode>("sheets", { seed: seedMode, fallback: "grid" });
   const [savedFlash, setSavedFlash] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -540,15 +539,20 @@ function SheetEditorInner(
     return () => window.removeEventListener("keydown", onKey);
   }, [canEdit, doSave]);
 
-  // ── The view switcher leads the TOOL ROW, not the header. Grid / Data / Pivot / Chart are VIEWS
-  // over one document, so they are not the mode rail (that column is for what the hand does — see
-  // docs/records/decisions/2026-09-08-the-mode-rail-belongs-to-the-hands-on-editors.md); and the header is
-  // the file's strip, whose `headerExtra` is `hidden sm:flex`, which left a phone with no way to reach
-  // Pivot at all. The tool row is where EDA and Music already keep theirs.
+  // ── Toolbar: direct operations in a flush, exact-fit ribbon (no redundant Grid/Data/Pivot/Chart pill switcher).
   const toolbar = (
-    <div className="flex min-w-0 items-center gap-3">
-      <ModeSwitcher<Mode> modes={MODES} active={effMode} onChange={setMode} />
-      <Ribbon tone="friendly" overflow="scroll">
+    <div className="flex h-full min-w-0 items-stretch gap-0">
+      {(effMode === "chart" || effMode === "pivot") && (
+        <button
+          type="button"
+          onClick={() => setMode(activeIsData ? "data" : "grid")}
+          className="border-line text-text-soft hover:bg-panel-2 hover:text-text-strong inline-flex h-full shrink-0 items-center gap-1.5 rounded-none border-r px-2.5 text-[12px] font-medium transition-colors"
+        >
+          <Icons.ArrowLeft className="h-3.5 w-3.5" />
+          <span>{active.name}</span>
+        </button>
+      )}
+      <Ribbon tone="friendly" overflow="scroll" className="cagi-ribbon-flush">
         <RibbonGroup>
           {SHEETS_OPERATIONS.map(opPanel)}
           {hasFilter && (

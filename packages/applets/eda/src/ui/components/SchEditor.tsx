@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useEdaViewDeixis } from "../deixis";
-import { isEditableTarget, libraryName, Ribbon, RibbonButton, RibbonGroup, useLibraryDrop } from "@commandagi/appkit-ui";
+import { isEditableTarget, libraryName, Ribbon, RibbonButton, RibbonGroup, useLibraryDrop, useTrackpadGestures } from "@commandagi/appkit-ui";
 import { asText, symbolFileStem } from "../lib/library-files";
 import { createPortal } from "react-dom";
 import { IconAction, InspectorEmpty, InspectorSection, InspectorSubhead, SegmentedField } from "@commandagi/appkit-ui/studio/creative";
@@ -395,18 +395,33 @@ export default function SchEditor({
     return snapPt(p, grid);
   }
 
-  const onWheel = (e: React.WheelEvent) => {
-    const w = clientToWorld(e.clientX, e.clientY);
-    const factor = Math.exp(e.deltaY * 0.0015);
-    const nw = vb.w * factor;
-    const nh = vb.h * factor;
-    setVb({
-      x: w.x - ((w.x - vb.x) / vb.w) * nw,
-      y: w.y - ((w.y - vb.y) / vb.h) * nh,
-      w: nw,
-      h: nh,
-    });
-  };
+  useTrackpadGestures(svgRef, {
+    onZoom(factor, cursor) {
+      const w = clientToWorld(cursor.clientX, cursor.clientY);
+      const scale = 1 / factor;
+      setVb((prev) => {
+        const nw = prev.w * scale;
+        const nh = prev.h * scale;
+        return {
+          x: w.x - ((w.x - prev.x) / prev.w) * nw,
+          y: w.y - ((w.y - prev.y) / prev.h) * nh,
+          w: nw,
+          h: nh,
+        };
+      });
+    },
+    onPan(dx, dy) {
+      const svg = svgRef.current;
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      if (!(rect.width > 0 && rect.height > 0)) return;
+      setVb((prev) => {
+        // preserveAspectRatio="xMidYMid meet" scales uniformly by the tighter axis
+        const pxPerMm = Math.min(rect.width / prev.w, rect.height / prev.h) || 1;
+        return { ...prev, x: prev.x - dx / pxPerMm, y: prev.y - dy / pxPerMm };
+      });
+    },
+  });
 
   const onDown = (e: React.MouseEvent) => {
     const d = docRef.current;
@@ -979,7 +994,6 @@ export default function SchEditor({
                       : "default"
                   : "crosshair",
             }}
-            onWheel={onWheel}
             onMouseDown={onDown}
             onDragOver={libraryDrop.onDragOver}
             onDrop={libraryDrop.onDrop}

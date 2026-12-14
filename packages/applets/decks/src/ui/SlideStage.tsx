@@ -19,11 +19,12 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@commandagi/ui";
 import { SlideSurface } from "./SlideSurface";
-import { resolvedTextStyleOf } from "../scene";
+import { primaryFamily, resolvedTextStyleOf } from "../scene";
+import { deckMetricsProvider } from "../fonts";
 import { richTextToInlineHtml } from "../richtext";
 import type { ImageBytes } from "../export";
 import { DECK_NODE, DEFAULT_GUTTER, type DeckBox, type DeckTextParams, type ResolvedElement, type ResolvedSlide } from "../types";
-import { resizeBox, stageScale, stageView, type ResizeHandleId } from "./viewport";
+import { SLIDE_GAP, adjacentSlideFocus, clampStagePan, panStage, resizeBox, slideOrigin, stageScale, stageView, wheelPinchFactor, zoomStageAt, type ResizeHandleId, type StagePan } from "./viewport";
 
 /**
  * The 8 resize handles. The ids are the SHARED `HandleId`s, so `resizeBox` reads the same names the
@@ -57,11 +58,23 @@ type Drag =
 
 export interface SlideStageProps {
   slide: ResolvedSlide;
+  /** The slide directly above the active slide in the deck, shown dimmed and non-interactable. */
+  prevSlide?: ResolvedSlide | null;
+  /** The slide directly below the active slide in the deck, shown dimmed and non-interactable. */
+  nextSlide?: ResolvedSlide | null;
+  /** Called when vertical scrolling brings the previous (-1) or next (+1) slide into the majority of the workspace. */
+  onStepSlide?: (delta: -1 | 1) => void;
   editable: boolean;
   selectedIds: readonly string[];
   tool: StageTool;
   /** The stage's zoom; null fits the slide. */
   zoom: number | null;
+  /** Called when trackpad pinch-zoom changes the stage zoom. */
+  onZoomChange?: (zoom: number) => void;
+  /** Incremented when the user asks to fit the slide, resetting any pan offset back to centre. */
+  fitRevision?: number;
+  /** Called when pan or zoom moves the slide on screen (so anchored overlays can re-measure). */
+  onViewportChange?: () => void;
   images?: ImageBytes;
   /** The ids a click on `id` selects: its group's members, or itself. */
   expand: (id: string) => string[];
@@ -86,10 +99,16 @@ export interface SlideStageProps {
 
 export function SlideStage({
   slide,
+  prevSlide = null,
+  nextSlide = null,
+  onStepSlide,
   editable,
   selectedIds,
   tool,
   zoom,
+  onZoomChange,
+  fitRevision = 0,
+  onViewportChange,
   images,
   expand,
   onSelect,
@@ -105,7 +124,9 @@ export function SlideStage({
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const slideRef = useRef<HTMLDivElement | null>(null);
   const [wrap, setWrap] = useState({ width: 0, height: 0 });
+  const [pan, setPan] = useState<StagePan>({ x: 0, y: 0 });
   const dragRef = useRef<Drag | null>(null);
+  const lastPressRef = useRef<{ id: string; time: number; x: number; y: number } | null>(null);
   const [band, setBand] = useState<{ mode: "marquee" | "draw"; x: number; y: number; w: number; h: number } | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
 
@@ -113,6 +134,160 @@ export function SlideStage({
   const fit = stageScale(stageView(wrap, { width, height }, STAGE_PADDING));
   const scale = zoom ?? fit;
   useEffect(() => onScale?.(scale), [scale, onScale]);
+
+  const hasPrev = Boolean(prevSlide && onStepSlide);
+  const hasNext = Boolean(nextSlide && onStepSlide);
+  // Tracks a slide id switched to via vertical strip scroll so pan stays continuous without snapping to 0.
+  const scrollSwitchTargetRef = useRef<string | null>(null);
+  const prevSlideIdRef = useRef(slide.id);
+
+  // Reset pan when the user explicitly clicks Fit.
+  useEffect(() => {
+    setPan({ x: 0, y: 0 });
+  }, [fitRevision]);
+
+  // Center the slide when switching via thumbnail/keyboard, but keep continuous pan when scrolling the strip.
+  useLayoutEffect(() => {
+    if (prevSlideIdRef.current !== slide.id) {
+      prevSlideIdRef.current = slide.id;
+      if (scrollSwitchTargetRef.current === slide.id) {
+        scrollSwitchTargetRef.current = null;
+      } else {
+        setPan({ x: 0, y: 0 });
+      }
+    }
+  }, [slide.id]);
+
+  // Keep pan clamped when the window resizes or zoom changes via StatusBar presets.
+  useEffect(() => {
+    setPan((p) => {
+      const next = clampStagePan(wrap, { width, height }, scale, p, 96, { hasPrev, hasNext });
+      return next.x === p.x && next.y === p.y ? p : next;
+    });
+  }, [wrap, width, height, scale, hasPrev, hasNext]);
+
+  // Keep latest camera numbers in a ref so high-frequency wheel/gesture listeners never tear down mid-gesture.
+  const camRef = useRef({ wrap, width, height, scale, pan, onZoomChange, hasPrev, hasNext, prevSlideId: prevSlide?.id ?? null, nextSlideId: nextSlide?.id ?? null, onStepSlide });
+  camRef.current = { wrap, width, height, scale, pan, onZoomChange, hasPrev, hasNext, prevSlideId: prevSlide?.id ?? null, nextSlideId: nextSlide?.id ?? null, onStepSlide };
+
+  useLayoutEffect(() => {
+    onViewportChange?.();
+  }, [pan, scale, onViewportChange]);
+
+  // Two-finger trackpad pan (wheel) + two-finger pinch zoom (ctrl/meta+wheel on Chromium/Firefox, gesture* on Safari).
+  // Attach on `window` so listeners survive workbench shell re-renders (which re-parent `.live-surface` into a fresh
+  // `.pane`) and still pan & zoom seamlessly through the transparent `.pane-ann-canvas` annotation overlay.
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+
+    const overStage = (ev: Event): boolean => {
+      if (!el.isConnected) return false;
+      const t = ev.target instanceof Element ? ev.target : null;
+      if (t?.closest(".pane-ann-rail, .pane-ann-composer, .pane-ann-bar")) return false;
+      if (t && el.contains(t)) return true;
+      if (t?.closest(".pane-ann-canvas, .pane-ann-marks")) {
+        const myPane = el.closest(".pane");
+        if (myPane && t.closest(".pane") !== myPane) return false;
+        const me = ev as MouseEvent;
+        if (typeof me.clientX === "number" && typeof me.clientY === "number") {
+          const r = el.getBoundingClientRect();
+          return me.clientX >= r.left && me.clientX <= r.right && me.clientY >= r.top && me.clientY <= r.bottom;
+        }
+        return true;
+      }
+      return false;
+    };
+
+    const currentWrap = () => {
+      const w = camRef.current.wrap;
+      return w.width > 0 && w.height > 0 ? w : { width: el.clientWidth, height: el.clientHeight };
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (!overStage(e)) return;
+      // Prevent browser page zoom (on pinch) and horizontal back/forward navigation swipe (on pan).
+      e.preventDefault();
+      const w = currentWrap();
+      const { width: sw, height: sh, scale: s, pan: p, onZoomChange: setZ } = camRef.current;
+      if (e.ctrlKey || e.metaKey) {
+        const rect = el.getBoundingClientRect();
+        const cursor = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        const factor = wheelPinchFactor(e.deltaY, e.deltaMode);
+        const next = zoomStageAt(w, { width: sw, height: sh }, s, p, factor, cursor);
+        camRef.current.scale = next.zoom;
+        camRef.current.pan = next.pan;
+        setPan(next.pan);
+        setZ?.(next.zoom);
+        return;
+      }
+      const dx = e.deltaMode === 1 ? e.deltaX * 16 : e.deltaX;
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      const { hasPrev: hp, hasNext: hn, prevSlideId, nextSlideId, onStepSlide: step } = camRef.current;
+      let nextPan = panStage(w, { width: sw, height: sh }, s, p, dx, dy, { hasPrev: hp, hasNext: hn });
+      if (step && (hp || hn)) {
+        const focus = adjacentSlideFocus(w, { width: sw, height: sh }, s, nextPan, { hasPrev: hp, hasNext: hn });
+        if (focus) {
+          scrollSwitchTargetRef.current = focus.delta < 0 ? prevSlideId : nextSlideId;
+          nextPan = { x: nextPan.x, y: focus.nextPanY };
+          camRef.current.pan = nextPan;
+          setPan(nextPan);
+          step(focus.delta);
+          return;
+        }
+      }
+      camRef.current.pan = nextPan;
+      setPan(nextPan);
+    };
+
+    // Safari trackpad pinch fires non-standard gesture* events instead of ctrl+wheel.
+    let gestureBase: { scale: number; pan: StagePan; cursor: { x: number; y: number } } | null = null;
+    type SafariGestureEvent = Event & { scale?: number; clientX?: number; clientY?: number };
+    const onGestureStart = (ev: Event) => {
+      if (!overStage(ev)) return;
+      ev.preventDefault();
+      const e = ev as SafariGestureEvent;
+      const rect = el.getBoundingClientRect();
+      const { scale: s, pan: p } = camRef.current;
+      gestureBase = {
+        scale: s,
+        pan: p,
+        cursor: {
+          x: typeof e.clientX === "number" ? e.clientX - rect.left : rect.width / 2,
+          y: typeof e.clientY === "number" ? e.clientY - rect.top : rect.height / 2,
+        },
+      };
+    };
+    const onGestureChange = (ev: Event) => {
+      if (!gestureBase) return;
+      ev.preventDefault();
+      const e = ev as SafariGestureEvent;
+      const factor = typeof e.scale === "number" && e.scale > 0 ? e.scale : 1;
+      const w = currentWrap();
+      const { width: sw, height: sh, onZoomChange: setZ } = camRef.current;
+      const next = zoomStageAt(w, { width: sw, height: sh }, gestureBase.scale, gestureBase.pan, factor, gestureBase.cursor);
+      camRef.current.scale = next.zoom;
+      camRef.current.pan = next.pan;
+      setPan(next.pan);
+      setZ?.(next.zoom);
+    };
+    const onGestureEnd = (ev: Event) => {
+      if (!gestureBase) return;
+      ev.preventDefault();
+      gestureBase = null;
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("gesturestart", onGestureStart, { passive: false });
+    window.addEventListener("gesturechange", onGestureChange, { passive: false });
+    window.addEventListener("gestureend", onGestureEnd, { passive: false });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("gesturestart", onGestureStart);
+      window.removeEventListener("gesturechange", onGestureChange);
+      window.removeEventListener("gestureend", onGestureEnd);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const el = wrapRef.current;
@@ -141,9 +316,41 @@ export function SlideStage({
   }, [editRequest, slide, setEditing]);
 
   /** A text being edited commits (on its blur) before the press that ends it changes the selection. */
-  const commitEditing = () => {
-    if (editingId && document.activeElement instanceof HTMLElement && document.activeElement.isContentEditable) document.activeElement.blur();
-  };
+  const commitEditing = useCallback(() => {
+    if (!editingId) return;
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active.isContentEditable) {
+      active.blur();
+    } else {
+      const ce = slideRef.current?.querySelector<HTMLElement>('[contenteditable="true"]');
+      if (ce) ce.blur();
+      else setEditing(null);
+    }
+  }, [editingId, setEditing]);
+
+  // Clicking outside the active text box or component (e.g., on the stage margin, another pane,
+  // or empty chrome) immediately blurs text editing and clears element selection, while preserving
+  // clicks inside the RHS inspector or floating selection toolbar that act on the selection.
+  useEffect(() => {
+    if (!editable || (!editingId && selectedIds.length === 0)) return;
+    const onOutsidePointerDown = (e: PointerEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (!target) return;
+      if (slideRef.current?.contains(target)) return;
+      if (
+        target.closest(
+          'aside.dock.rdock, [role="toolbar"], [role="menu"], [role="listbox"], [role="dialog"], [data-selection-palette-of], .focus-toolbar, .cagi-toolbar',
+        )
+      ) {
+        return;
+      }
+      lastPressRef.current = null;
+      commitEditing();
+      if (selectedIds.length > 0) onSelect([]);
+    };
+    window.addEventListener("pointerdown", onOutsidePointerDown, true);
+    return () => window.removeEventListener("pointerdown", onOutsidePointerDown, true);
+  }, [editable, editingId, selectedIds.length, commitEditing, onSelect]);
 
   const selected = useMemo(() => slide.elements.filter((e) => selectedIds.includes(e.id)), [slide, selectedIds]);
   /** A client point in slide units. */
@@ -209,11 +416,13 @@ export function SlideStage({
     };
   }, [editable, scale, tool, slide, selectedIds, expand, onSelect, onPatchBoxes, onPlace, toSlide]);
 
-  /** A press on the slide's ground: a drawing tool draws, the select tool starts a marquee. */
+  /** A press on the slide's ground: immediately blurs/deselects any focused element, then starts a marquee or draw. */
   const pressSlide = (e: React.PointerEvent) => {
     e.stopPropagation();
+    lastPressRef.current = null;
     if (!editable || e.button !== 0) return;
     commitEditing();
+    if (!e.shiftKey && selectedIds.length > 0) onSelect([]);
     const from = toSlide(e.clientX, e.clientY);
     dragRef.current = { mode: tool === "select" ? "marquee" : "draw", x0: e.clientX, y0: e.clientY, from, to: from, moved: false, additive: e.shiftKey };
   };
@@ -224,6 +433,30 @@ export function SlideStage({
       e.preventDefault();
       commitEditing();
       if (tool !== "select") return pressSlide(e);
+      const canEditThisText =
+        el.type === DECK_NODE.text &&
+        !(el.params as { locked?: boolean }).locked &&
+        (canEditText?.(el.id) ?? true);
+      // Enter text editing on ONE double-click even when click #1 just selected the element and
+      // mounted SelectionChrome handles under the cursor before click #2 arrived.
+      const now = performance.now();
+      const prev = lastPressRef.current;
+      const isDoubleClick =
+        canEditThisText &&
+        !e.shiftKey &&
+        (e.detail >= 2 ||
+          (prev !== null &&
+            prev.id === el.id &&
+            now - prev.time <= 500 &&
+            Math.hypot(e.clientX - prev.x, e.clientY - prev.y) <= 8));
+      if (isDoubleClick) {
+        lastPressRef.current = null;
+        dragRef.current = null;
+        onSelect([el.id]);
+        setEditing(el.id);
+        return;
+      }
+      lastPressRef.current = canEditThisText ? { id: el.id, time: now, x: e.clientX, y: e.clientY } : null;
       const ids = expand(el.id);
       if (e.shiftKey && mode === "move") {
         const on = ids.every((id) => selectedIds.includes(id));
@@ -239,30 +472,48 @@ export function SlideStage({
       dragRef.current = { mode, x0: e.clientX, y0: e.clientY, orig, moved: false };
   };
 
-  const shown = { width: width * scale, height: height * scale };
+  const origin = slideOrigin(wrap, { width, height }, scale, pan);
   const single = selected.length === 1 ? selected[0]! : null;
   const groupBox = selected.length > 1 ? boundsOf(selected) : null;
 
   return (
     <div
       ref={wrapRef}
-      // Fitted, the slide never needs a scrollbar; zoomed in, the stage scrolls.
-      className={cn("cagi-scroll bg-panel-2 relative flex h-full w-full", zoom === null ? "overflow-hidden" : "overflow-auto", tool !== "select" && "cursor-crosshair")}
+      // Trackpad two-finger pan and pinch-zoom own the stage viewport directly, so native scrollbars and overscroll bounce stay off.
+      className={cn("bg-panel-2 relative h-full w-full overflow-hidden overscroll-none", tool !== "select" && "cursor-crosshair")}
       onPointerDown={(e) => {
         if (!editable || e.button !== 0) return;
         commitEditing();
         onSelect([]);
       }}
     >
-      {/* `margin: auto` centres the slide and still lets it scroll from its left edge when it is wider than the stage. */}
-      <div className="relative m-auto shrink-0" style={{ width: shown.width + 2 * STAGE_PADDING, height: shown.height + 2 * STAGE_PADDING }}>
+      {prevSlide && (
         <div
-          ref={slideRef}
-          data-slide-stage=""
-          className="absolute shadow-[0_0_0_1px_rgba(0,0,0,.08),0_2px_10px_rgba(0,0,0,.22)]"
-          style={{ left: STAGE_PADDING, top: STAGE_PADDING, width, height, transform: `scale(${scale})`, transformOrigin: "0 0", background: "#fff" }}
-          onPointerDown={pressSlide}
+          aria-hidden="true"
+          data-adjacent-slide="prev"
+          className="pointer-events-none absolute select-none shadow-[0_0_0_1px_rgba(0,0,0,.06),0_2px_10px_rgba(0,0,0,.14)]"
+          style={{
+            left: origin.left,
+            top: origin.top - (height * scale + SLIDE_GAP),
+            width: prevSlide.size.width,
+            height: prevSlide.size.height,
+            transform: `scale(${scale})`,
+            transformOrigin: "0 0",
+            background: "#fff",
+            opacity: 0.38,
+          }}
         >
+          <SlideSurface slide={prevSlide} images={images} />
+          <div className="pointer-events-none absolute inset-0 bg-black/15" />
+        </div>
+      )}
+      <div
+        ref={slideRef}
+        data-slide-stage=""
+        className="absolute shadow-[0_0_0_1px_rgba(0,0,0,.08),0_2px_10px_rgba(0,0,0,.22)]"
+        style={{ left: origin.left, top: origin.top, width, height, transform: `scale(${scale})`, transformOrigin: "0 0", background: "#fff" }}
+        onPointerDown={pressSlide}
+      >
           <SlideSurface slide={slide} images={images} skipId={editingId ?? undefined} />
 
           {slide.elements.map((el) => (
@@ -311,8 +562,27 @@ export function SlideStage({
               style={{ left: band.x, top: band.y, width: band.w, height: band.h, border: `${1 / scale}px ${band.mode === "marquee" ? "dashed" : "solid"} var(--accent)`, background: band.mode === "marquee" ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "transparent" }}
             />
           )}
-        </div>
       </div>
+      {nextSlide && (
+        <div
+          aria-hidden="true"
+          data-adjacent-slide="next"
+          className="pointer-events-none absolute select-none shadow-[0_0_0_1px_rgba(0,0,0,.06),0_2px_10px_rgba(0,0,0,.14)]"
+          style={{
+            left: origin.left,
+            top: origin.top + (height * scale + SLIDE_GAP),
+            width: nextSlide.size.width,
+            height: nextSlide.size.height,
+            transform: `scale(${scale})`,
+            transformOrigin: "0 0",
+            background: "#fff",
+            opacity: 0.38,
+          }}
+        >
+          <SlideSurface slide={nextSlide} images={images} />
+          <div className="pointer-events-none absolute inset-0 bg-black/15" />
+        </div>
+      )}
     </div>
   );
 }
@@ -416,6 +686,39 @@ function TextOverlay({ el, slide, selectAll, prompted, onCommit }: { el: Resolve
   }, []);
 
   const rgba = style.color;
+  // Align the DOM contentEditable baseline to the exact SVG TextLayoutPlan baseline so text
+  // does not shift down when entering edit mode: layoutText() places line 0's baseline at
+  // `afmAscent` with zero top half-leading, whereas CSS splits `(lineHeight - fontBox) / 2`
+  // above the font ascent.
+  const { exactLineHeight, baselineShift } = useMemo(() => {
+    const provider = deckMetricsProvider();
+    const fm = provider.metrics({
+      family: primaryFamily(style.fontFamily, style.fontFamily),
+      weight: style.bold ? 700 : 400,
+      style: style.italic ? "italic" : "normal",
+    });
+    const naturalRatio = fm.ascent + fm.descent + fm.lineGap;
+    const lh = style.lineHeight ?? naturalRatio;
+    const lineH = lh * style.fontSizePx;
+    const afmAscent = fm.ascent * style.fontSizePx;
+    let cssAscent = 0.77 * style.fontSizePx;
+    let cssDescent = 0.23 * style.fontSizePx;
+    if (typeof document !== "undefined") {
+      const cv = document.createElement("canvas");
+      const ctx = cv.getContext("2d");
+      if (ctx) {
+        ctx.font = `${style.italic ? "italic " : ""}${style.bold ? "700 " : "400 "}${style.fontSizePx}px ${style.fontFamily}`;
+        const m = ctx.measureText("Hg");
+        if (Number.isFinite(m.fontBoundingBoxAscent) && m.fontBoundingBoxAscent > 0 && Number.isFinite(m.fontBoundingBoxDescent) && m.fontBoundingBoxDescent >= 0) {
+          cssAscent = m.fontBoundingBoxAscent;
+          cssDescent = m.fontBoundingBoxDescent;
+        }
+      }
+    }
+    const cssBaselineInLineBox = (lineH - (cssAscent + cssDescent)) / 2 + cssAscent;
+    return { exactLineHeight: lh, baselineShift: afmAscent - cssBaselineInLineBox };
+  }, [style.fontFamily, style.fontSizePx, style.bold, style.italic, style.lineHeight]);
+
   return (
     <div
       ref={ref}
@@ -435,9 +738,10 @@ function TextOverlay({ el, slide, selectAll, prompted, onCommit }: { el: Resolve
       style={{
         position: "absolute",
         left: el.box.x,
-        top: el.box.y,
+        top: el.box.y + baselineShift,
         width: el.box.w,
-        height: el.box.h,
+        minHeight: el.box.h,
+        height: style.valign === "top" ? undefined : el.box.h,
         ...(el.box.rotation ? { transform: `rotate(${el.box.rotation}deg)` } : {}),
         padding: Math.max(0, frame.inset ?? 0),
         boxSizing: "border-box",
@@ -447,13 +751,13 @@ function TextOverlay({ el, slide, selectAll, prompted, onCommit }: { el: Resolve
           : { display: "flex", flexDirection: "column" as const, justifyContent: style.valign === "middle" ? "center" : style.valign === "bottom" ? "flex-end" : "flex-start" }),
         fontFamily: style.fontFamily,
         fontSize: style.fontSizePx,
-        lineHeight: style.lineHeight ?? 1.25,
+        lineHeight: exactLineHeight,
         textAlign: style.align,
         fontWeight: style.bold ? 700 : 400,
         fontStyle: style.italic ? "italic" : "normal",
         color: `rgba(${Math.round(rgba[0] * 255)},${Math.round(rgba[1] * 255)},${Math.round(rgba[2] * 255)},${rgba[3]})`,
         outline: "none",
-        overflow: "hidden",
+        overflow: "visible",
       }}
       dangerouslySetInnerHTML={html}
     />
@@ -479,27 +783,33 @@ function SelectionChrome({
     >
       <div className="pointer-events-none absolute" style={{ inset: -metrics.outlineInset, border: `${metrics.outlineWidth}px solid var(--accent)` }} />
       {handles &&
-        HANDLES.map((hh) => (
-          <button
-            type="button"
-            key={hh.id}
-            onPointerDown={(e) => onPress(e, el, hh.id)}
-            aria-label={`Resize ${hh.id}`}
-            style={{
-              position: "absolute",
-              pointerEvents: "auto",
-              left: `calc(${hh.x * 100}% - ${metrics.hitSize / 2}px)`,
-              top: `calc(${hh.y * 100}% - ${metrics.hitSize / 2}px)`,
-              width: metrics.hitSize,
-              height: metrics.hitSize,
-              cursor: hh.cursor,
-              touchAction: "none",
-            }}
-            className="grid place-items-center bg-transparent"
-          >
-            <span className="border-accent bg-bg rounded-[1px] border" style={{ width: metrics.dotSize, height: metrics.dotSize, borderWidth: metrics.outlineWidth }} />
-          </button>
-        ))}
+        HANDLES.map((hh) => {
+          // Keep handle hit zones from swallowing the interior of small/short text boxes so the
+          // center of a label or heading stays directly clickable.
+          const hitW = hh.x === 0.5 ? Math.min(metrics.hitSize, Math.max(metrics.dotSize * 1.5, el.box.w * 0.45)) : Math.min(metrics.hitSize, Math.max(metrics.dotSize * 1.5, el.box.w * 0.35));
+          const hitH = hh.y === 0.5 ? Math.min(metrics.hitSize, Math.max(metrics.dotSize * 1.5, el.box.h * 0.45)) : Math.min(metrics.hitSize, Math.max(metrics.dotSize * 1.5, el.box.h * 0.35));
+          return (
+            <button
+              type="button"
+              key={hh.id}
+              onPointerDown={(e) => onPress(e, el, hh.id)}
+              aria-label={`Resize ${hh.id}`}
+              style={{
+                position: "absolute",
+                pointerEvents: "auto",
+                left: `calc(${hh.x * 100}% - ${hitW / 2}px)`,
+                top: `calc(${hh.y * 100}% - ${hitH / 2}px)`,
+                width: hitW,
+                height: hitH,
+                cursor: hh.cursor,
+                touchAction: "none",
+              }}
+              className="grid place-items-center bg-transparent"
+            >
+              <span className="border-accent bg-bg rounded-[1px] border" style={{ width: metrics.dotSize, height: metrics.dotSize, borderWidth: metrics.outlineWidth }} />
+            </button>
+          );
+        })}
     </div>
   );
 }

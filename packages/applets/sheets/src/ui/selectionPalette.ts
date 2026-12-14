@@ -18,6 +18,7 @@
 // duplicating them — resolved once in `GridView.tsx`, beside the same `useTranslations` calls, and
 // handed in.
 
+import type { ReactNode } from "react";
 import type { Cell, CellFormat } from "@commandagi/app-sheets/types";
 import type { SelectionPaletteAction, SelectionPaletteSource } from "@commandagi/appkit-ui";
 import { NUMBER_FORMATS } from "./format";
@@ -34,6 +35,7 @@ type Align = NonNullable<CellFormat["align"]>;
 export interface RangeFormatSummary {
   bold: boolean | "mixed";
   italic: boolean | "mixed";
+  wrap: boolean | "mixed";
   align: Align | "mixed" | undefined;
   /** A `NUMBER_FORMATS[].id`, `"general"` (no `numFmt` set), or `"mixed"`. */
   numFmtId: string | "mixed";
@@ -47,6 +49,7 @@ export function summarizeRangeFormat(
 ): RangeFormatSummary {
   const boldSeen = new Set<boolean>();
   const italicSeen = new Set<boolean>();
+  const wrapSeen = new Set<boolean>();
   const alignSeen = new Set<Align | undefined>();
   const numFmtIdSeen = new Set<string>();
 
@@ -54,16 +57,18 @@ export function summarizeRangeFormat(
     const fmt = cells[ref]?.fmt;
     boldSeen.add(!!fmt?.bold);
     italicSeen.add(!!fmt?.italic);
+    wrapSeen.add(!!fmt?.wrap);
     alignSeen.add(fmt?.align);
     numFmtIdSeen.add(idForNumFmt(fmt?.numFmt));
   }
 
   const bold = boldSeen.size <= 1 ? ([...boldSeen][0] ?? false) : "mixed";
   const italic = italicSeen.size <= 1 ? ([...italicSeen][0] ?? false) : "mixed";
+  const wrap = wrapSeen.size <= 1 ? ([...wrapSeen][0] ?? false) : "mixed";
   const align = alignSeen.size <= 1 ? [...alignSeen][0] : "mixed";
   const numFmtId = numFmtIdSeen.size <= 1 ? ([...numFmtIdSeen][0] ?? "general") : "mixed";
 
-  return { bold, italic, align, numFmtId };
+  return { bold, italic, wrap, align, numFmtId };
 }
 
 /** A `numFmt` code to its `NUMBER_FORMATS` catalog id — `"general"` when unset. An explicit code this
@@ -89,6 +94,7 @@ export interface SheetsSelectionPaletteLabels {
   copy: string;
   bold: string;
   italic: string;
+  wrap: string;
   /** Dropdown hint text (and fallback trigger label) for the number-format control. */
   formatHint: string;
   /** Dropdown hint text (and fallback trigger label) for the align control. */
@@ -106,9 +112,11 @@ export interface SheetsSelectionPaletteLabels {
 
 export interface SheetsSelectionPaletteDeps {
   labels: SheetsSelectionPaletteLabels;
+  wrapGlyph?: ReactNode;
   onCopy: () => void;
   onToggleBold: (next: boolean) => void;
   onToggleItalic: (next: boolean) => void;
+  onToggleWrap: (next: boolean) => void;
   onSetNumFmt: (numFmt: string | undefined) => void;
   onSetAlign: (align: Align) => void;
   /** Only ever dispatched for the shape-gated case below — the caller already knows which column. */
@@ -123,9 +131,11 @@ export function createSheetsSelectionPalette(
 ): SelectionPaletteSource<SheetsSelection> {
   const {
     labels: l,
+    wrapGlyph,
     onCopy,
     onToggleBold,
     onToggleItalic,
+    onToggleWrap,
     onSetNumFmt,
     onSetAlign,
     onAutofitColumn,
@@ -180,6 +190,15 @@ export function createSheetsSelectionPalette(
           section: "style",
           active: format.italic,
           onSelect: () => onToggleItalic(format.italic !== true),
+        },
+        {
+          id: "wrap",
+          type: "toggle",
+          glyph: wrapGlyph ?? "↩",
+          label: l.wrap,
+          section: "style",
+          active: format.wrap,
+          onSelect: () => onToggleWrap(format.wrap !== true),
         },
         {
           id: "align",

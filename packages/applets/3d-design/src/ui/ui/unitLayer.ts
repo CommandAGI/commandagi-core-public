@@ -90,8 +90,8 @@ export function frameBodies(frame: UnitFrame): { poseOf: (id: string) => BodyPos
     const v = at.map((i) => row[i!]!);
     return { p: v.slice(0, 3), q: v.slice(3) };
   };
-  const first = read(rest), placed = frame.placed ?? {};
-  return { poseOf: read(frame.row), startOf: (id) => placed[id] ?? first(id) };
+  const first = read(rest), placed = frame.placed ?? {}, cur = read(frame.row);
+  return { poseOf: (id) => cur(id) ?? placed[id] ?? null, startOf: (id) => placed[id] ?? first(id) };
 }
 
 type Template = { state: "loading" } | { state: "problem"; why: string } | { state: "ready"; group: THREE.Group; definition: UnitDefinition };
@@ -343,7 +343,12 @@ export class UnitLayer {
       const nodeDelta = (node: string | undefined) => (node ? deltaOf(bodyId(d.unit.id, node)) : null);
       // A lowered machine's frame is its body `<unit>-base` (sim-bodies.js lowerMachine), whatever its root node is
       // called; a unit the scene gives one body of its own id (a cart a vehicle carries, a part) moves whole with it.
-      const rootDelta = nodeDelta(root) ?? deltaOf(bodyId(d.unit.id, "base")) ?? deltaOf(d.unit.id);
+      const hasChildBody = [...d.nodes.keys()].some((node) => nodeDelta(node) !== null);
+      const rootDelta =
+        nodeDelta(root) ??
+        deltaOf(bodyId(d.unit.id, "base")) ??
+        deltaOf(d.unit.id) ??
+        (hasChildBody ? ([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] as Mat4) : null);
       if (rootDelta) {
         for (const [node, meshes] of d.nodes) {
           const m = m4.fromArray(mul(nodeDelta(node) ?? rootDelta, at.get(node) ?? base));

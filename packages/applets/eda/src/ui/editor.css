@@ -1444,6 +1444,31 @@
   border: 0;
   overflow: visible;
 }
+.eda-root.eda-portal-host .eda-board3d-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  overflow-y: auto;
+  height: 100%;
+}
+.eda-root.eda-portal-host .eda-layer-list,
+.eda-root.eda-portal-host .eda-pcb-mode,
+.eda-root.eda-portal-host .eda-thermal-control,
+.eda-root.eda-portal-host .eda-derived-overlays {
+  position: static;
+  inset: auto;
+  width: auto;
+  max-height: none;
+  border-radius: 8px;
+  backdrop-filter: none;
+  background: transparent;
+}
+.eda-root.eda-portal-host .eda-thermal-control {
+  flex-wrap: wrap;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
 .eda-root .eda-inspector :is(.cagi-section-body, fieldset, .eda-part-suppliers) {
   display: flex;
   flex-direction: column;

@@ -19,6 +19,7 @@ const LABELS = {
   copy: "Copy",
   bold: "Bold",
   italic: "Italic",
+  wrap: "Wrap text",
   formatHint: "Number format",
   alignHint: "Align",
   mixed: "Mixed",
@@ -37,6 +38,7 @@ function calls() {
       onCopy: () => seen.push({ fn: "copy" }),
       onToggleBold: (next: boolean) => seen.push({ fn: "bold", arg: next }),
       onToggleItalic: (next: boolean) => seen.push({ fn: "italic", arg: next }),
+      onToggleWrap: (next: boolean) => seen.push({ fn: "wrap", arg: next }),
       onSetNumFmt: (v: string | undefined) => seen.push({ fn: "numFmt", arg: v }),
       onSetAlign: (a: "left" | "center" | "right") => seen.push({ fn: "align", arg: a }),
       onAutofitColumn: () => seen.push({ fn: "autofit" }),
@@ -52,7 +54,7 @@ function sel(
     kind: "range",
     count: partial.rows * partial.cols,
     refs: [],
-    format: { bold: false, italic: false, align: undefined, numFmtId: "general" },
+    format: { bold: false, italic: false, wrap: false, align: undefined, numFmtId: "general" },
     ...partial,
   };
 }
@@ -140,7 +142,7 @@ test("range resolver: a rectangular block (rows>1 && cols>1) does NOT get Auto-f
   assert.ok(!actions.some((a) => a.id === "autofit-column"));
 });
 
-test("range resolver: every shape offers Copy, Format, Bold, Italic, Align and Delete", () => {
+test("range resolver: every shape offers Copy, Format, Bold, Italic, Wrap, Align and Delete", () => {
   const { deps } = calls();
   const source = createSheetsSelectionPalette(deps);
   for (const shape of [
@@ -152,7 +154,7 @@ test("range resolver: every shape offers Copy, Format, Bold, Italic, Align and D
     const ids = source.range!(sel(shape)).map((a) => a.id);
     assert.deepEqual(
       ids.filter((id) => id !== "autofit-column"),
-      ["copy", "format", "bold", "italic", "align", "delete"],
+      ["copy", "format", "bold", "italic", "wrap", "align", "delete"],
     );
   }
 });
@@ -173,7 +175,7 @@ test("range resolver: Bold toggle flips the CURRENT mixed-aware state, not a har
   const mixedSel = sel({
     rows: 2,
     cols: 1,
-    format: { bold: "mixed", italic: false, align: undefined, numFmtId: "general" },
+    format: { bold: "mixed", italic: false, wrap: false, align: undefined, numFmtId: "general" },
   });
   const bold = source.range!(mixedSel).find((a) => a.id === "bold")!;
   assert.equal(bold.type, "toggle");

@@ -15,8 +15,11 @@
   /* A run's annotations by state (editors/run.js, the time bar): amber waits for an answer, green is answered, blue
      is a remark, white is a person's own pin. */
   --ann-open: 38 92% 56%; --ann-answered: 104 45% 58%; --ann-remark: 208 85% 64%; --ann-pin: 0 0% 96%; --ann-ink: 0 0% 4%;
-  /* Generous ComputaCo header rhythm for the title bar, LHS/RHS dock headers, and split-pane headers. */
-  --header-h: 48px; --row-h: 34px;
+  /* Generous ComputaCo header rhythm: 62px top band (14px top + 38px row + 10px bottom -> 33px centerline)
+     shared across LHS rail, LHS dock header, main feathered header, RHS dock header, and RHS rail. */
+  --header-h: 62px; --titlebar-h: 44px; --row-h: 32px;
+  --track: hsl(0 0% 100% / .08); --hover-tint: hsl(0 0% 100% / .05);
+  --shadow-pill: 0 10px 26px -8px hsl(0 0% 0% / .46); --shadow-pill-hover: 0 12px 30px -8px hsl(0 0% 0% / .58);
   /* Floating surfaces: one radius for a panel, one for a control inside it, one for the command bar and its popup menu,
      one shadow, one translucent ground. */
   --radius-panel: 14px; --radius-control: 8px; --radius-pill: 999px; --radius-prompt: 22px;
@@ -25,7 +28,7 @@
   /* A modal (a sheet) is lifted off the scrim: its own ground (warm paper in the light theme) and a deep, soft shadow
      (docs/regions.md § modal presentation). */
   --paper: var(--bg-1); --shadow-modal: 0 32px 80px hsl(0 0% 0% / .65), 0 8px 24px hsl(0 0% 0% / .45);
-  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter Tight", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
   /* Canonical consumer-friendly UI typography scale (docs/regions.md § typography; mirrored in packages/appkit/ui/src/styles/tokens.css):
      --fs-micro (11.5px)  uppercase micro section headers, kbd hints, compact badges (weight 500–600; never body/inputs)
@@ -48,6 +51,8 @@
   --bg-0: 0 0% 100%; --bg-1: 60 11% 96%; --bg-2: 48 11% 92%; --bg-3: 48 10% 88%; --bg-dock: 60 11% 96%; --bg-dock-2: 48 11% 90%; --bg-dock-3: 46 11% 86%;
   --border-1: 48 12% 89%; --border-2: 47 10% 81%;
   --paper: 60 11% 98%; --shadow-float: 0 16px 32px -12px hsl(40 10% 10% / .16), 0 0 0 1px hsl(var(--border-1)); --shadow-modal: 0 32px 80px hsl(40 12% 10% / .2), 0 8px 24px hsl(40 12% 10% / .1);
+  --track: hsl(0 0% 0% / .06); --hover-tint: hsl(0 0% 0% / .035);
+  --shadow-pill: 0 10px 26px -8px hsl(0 0% 0% / .32); --shadow-pill-hover: 0 12px 30px -8px hsl(0 0% 0% / .42);
   /* text-3 is ComputaCo's warm muted ink (#67655f, 5.6:1 on white, >= 5:1 on stone dock). */
   --text-1: 0 0% 7%; --text-2: 0 0% 23%; --text-3: 45 4% 39%; --text-4: 45 4% 53%;
   --brand: 42 89% 40%; --brand-fg: 0 0% 100%; --warn: 32 81% 37%; --danger: 0 72% 51%; --ok: 112 39% 34%;
@@ -80,11 +85,13 @@ input, textarea, [contenteditable]:not([contenteditable=false]), .selectable,
 .detail-head, .detail-head * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus { outline: none; }
-:focus-visible { outline: 1px solid hsl(var(--brand)); outline-offset: -1px; }
+:focus-visible { outline: 2px solid hsl(var(--text-1) / .72); outline-offset: 2px; }
 ::selection { background: hsl(var(--brand) / .28); }
+* { scrollbar-width: thin; scrollbar-color: hsl(var(--border-2) / .65) transparent; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: hsl(var(--border-2)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--border-2) / .65); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--border-2)); }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: var(--fs-title); font-weight: 600; }
 h2 { font-size: var(--fs-body); font-weight: 600; }
@@ -148,8 +155,8 @@ input[type=number] { text-align: right; }
    beside its rail with one panel header; the centre column has no tab bar. The desktop app's title bar (its tabs, as
    jterm's) is the only bar over them. The time bar sits below when a time-aware pane is open. */
 .shell { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.shell.titled { grid-template-rows: var(--header-h) minmax(0, 1fr) auto; }
-.strip { display: flex; align-items: stretch; height: var(--header-h); background: hsl(var(--bg-1)); border-bottom: 1px solid hsl(var(--border-1)); user-select: none; min-width: 0; }
+.shell.titled { grid-template-rows: var(--titlebar-h) minmax(0, 1fr) auto; }
+.strip { display: flex; align-items: stretch; height: var(--titlebar-h); background: hsl(var(--bg-1)); border-bottom: 1px solid hsl(var(--border-1)); user-select: none; min-width: 0; }
 .brand-mark { width: 12px; height: 12px; background: hsl(var(--brand)); }
 /* the CommandAGI mark (old commandagi's looped ⌘ square, a mask painted in the text colour; no plate) at the window's top left */
 .brand-logo {
@@ -246,9 +253,10 @@ input[type=number] { text-align: right; }
 .chrome-button:hover { background: hsl(var(--bg-2)); color: hsl(var(--text-1)); }
 .chrome-button[aria-pressed=true] { background: transparent; color: hsl(var(--brand)); box-shadow: none; }
 .icon { display: block; flex: none; }
-.menu { position: fixed; z-index: 50; min-width: 180px; padding: 4px; background: hsl(var(--bg-2)); border: 1px solid hsl(var(--border-2)); border-radius: var(--radius-panel); box-shadow: var(--shadow-float); }
-.menu-item { display: flex; width: 100%; height: auto; border: 0; border-radius: 8px; padding: 6px 10px; font-size: var(--fs-ui); color: hsl(var(--text-2)); background: transparent; gap: 10px; }
-.menu-item:hover, .menu-item:focus-visible { background: hsl(var(--bg-3)); color: hsl(var(--text-1)); }
+.menu { position: fixed; z-index: 50; min-width: 184px; padding: 5px; background: hsl(var(--bg-1)); border: 1px solid hsl(var(--border-1)); border-radius: 12px; box-shadow: 0 20px 40px -20px hsl(0 0% 0% / .48), 0 0 0 1px hsl(var(--border-1) / .4); }
+:root[data-theme=light] .menu { background: hsl(var(--bg-0)); box-shadow: 0 20px 40px -20px hsl(40 10% 10% / .22), 0 0 0 1px hsl(var(--border-1) / .5); }
+.menu-item { display: flex; width: 100%; height: auto; border: 0; border-radius: 8px; padding: 6px 10px; font-size: var(--fs-ui); color: hsl(var(--text-2)); background: transparent; gap: 10px; transition: background-color 110ms ease, color 110ms ease; }
+.menu-item:hover, .menu-item:focus-visible { background: hsl(var(--bg-2)); color: hsl(var(--text-1)); }
 .menu-item .nav-glyph { color: hsl(var(--text-4)); }
 .menu-head { padding: 6px 12px 4px; }
 .menu-label { flex: 1; text-align: start; }
@@ -270,58 +278,66 @@ input[type=number] { text-align: right; }
 .menu.nav-menu .menu-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* clip: a focused control near the foot never scrolls the shell (a hidden overflow can still be scrolled) */
-.main { display: grid; grid-template-columns: 52px 280px 1px minmax(300px, 1fr) 1px 320px 52px; overflow: hidden; overflow: clip; min-height: 0; }
-.splitter { position: relative; background: hsl(var(--border-1) / .65); cursor: col-resize; transition: background-color 140ms ease; }
+.main { display: grid; grid-template-columns: 56px 236px 1px minmax(300px, 1fr) 1px 288px 56px; overflow: hidden; overflow: clip; min-height: 0; }
+.splitter { position: relative; background: hsl(var(--border-1) / .75); cursor: col-resize; transition: background-color 140ms ease; }
 .splitter::after { content: ''; position: absolute; inset: 0 -4px; z-index: 5; }
 .splitter:hover { background: hsl(var(--border-2)); }
 .splitter.dragging { background: hsl(var(--brand)); }
 
 /* a dock: its panel header, then its body; put away, its column has no width (app.js resize) */
-.dock { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: hsl(var(--bg-dock)); }
+.dock { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: hsl(var(--bg-dock)); }
 .shell:not(.phone) .dock.closed { visibility: hidden; overflow: hidden; }
-/* The one panel header (regions.js panelHeader): generous ComputaCo breathing room on the dock surface. */
-/* It has no rule of its own: the header stands on the dock's surface, and a hairline shows only while the panel is
-   scrolled under it (regions.js scrollEdges). The transparent border keeps the row's height. */
-.panel-header { display: flex; flex: none; align-items: center; height: var(--header-h); padding: 0 12px 0 16px; border-bottom: 1px solid transparent; transition: border-color .12s; }
-.panel-header.scrolled { border-bottom-color: hsl(var(--border-1)); }
-.panel-header-title { flex: 1 1 auto; margin: 0; min-width: 0; font: 600 var(--fs-body)/1.2 var(--font-sans); letter-spacing: -.015em; color: hsl(var(--text-1)); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* The one panel header (regions.js panelHeader): aligned pixel-for-pixel on the 62px ComputaCo header band
+   (14px top + 38px content row + 10px bottom = 33px vertical center across LHS rail, LHS dock, main header, RHS dock, RHS rail).
+   Feathered bottom lip fades scrolled list content smoothly under the translucent dock header instead of a harsh 1px rule. */
+.panel-header { position: relative; z-index: 6; display: flex; flex: none; align-items: center; gap: 4px; height: var(--header-h); padding: 14px 10px 10px 14px; background: hsl(var(--bg-dock) / .84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 0; }
+.panel-header::after { content: ''; position: absolute; inset-inline: 0; top: 100%; height: 14px; pointer-events: none; opacity: 0; background: linear-gradient(180deg, hsl(var(--bg-dock) / .78) 0%, transparent 100%); transition: opacity 140ms ease; }
+.panel-header.scrolled::after { opacity: 1; }
+.panel-header-title { flex: 1 1 auto; margin: 0; min-width: 0; font: 600 15.5px/1.2 var(--font-sans); letter-spacing: -.02em; color: hsl(var(--text-1)); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .panel-header-title.has-custom { display: flex; align-items: center; overflow: hidden; }
 /* The navigation's header is the product's name, as ComputaCo's sidebar is headed; the panel's own buttons stand at
    the header's right (regions.js setPanelHeader). */
-.panel-header[data-tab=nav] .panel-header-title { font: 600 var(--fs-title)/1.2 var(--font-sans); letter-spacing: -.02em; }
-.panel-header-actions { display: flex; flex: none; align-items: center; gap: 2px; margin-inline-start: auto; padding-inline-start: 8px; }
-button.panel-header-action { width: 32px; height: 32px; min-height: 0; padding: 0; justify-content: center; border-radius: 8px; color: hsl(var(--text-3)); transition: background-color 120ms ease, color 120ms ease; }
+.panel-header[data-tab=nav] .panel-header-title { font: 600 16px/1.2 var(--font-sans); letter-spacing: -.02em; }
+.panel-header-actions { display: flex; flex: none; align-items: center; gap: 2px; margin-inline-start: auto; padding-inline-start: 6px; }
+button.panel-header-action { width: 32px; height: 32px; min-height: 0; padding: 0; justify-content: center; border-radius: 8px; color: hsl(var(--text-3)); transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease; }
 button.panel-header-action:hover, button.panel-header-action[aria-pressed=true] { color: hsl(var(--text-1)); background: hsl(var(--bg-dock-2)); box-shadow: none; }
-/* The rails: generous 52px ComputaCo icon rails with rounded 10px pill buttons — zero single-side borders.
-   6px top padding centres the 36px top rail icon squarely on the 48px --header-h midline. */
-.rail { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; min-height: 0; padding: 6px 0 10px; background: hsl(var(--bg-dock)); overflow: hidden; }
+.panel-header-collapse { flex: none; opacity: .76; }
+.panel-header-collapse:hover { opacity: 1; }
+.panel-header > .panel-header-actions[hidden] + .panel-header-collapse { margin-inline-start: auto; }
+/* The rails: crisp 56px ComputaCo icon rails with 38px rounded 10px buttons — zero single-side borders.
+   14px top padding centers the 38px top rail icon squarely on the 33px vertical centerline of the 62px header band. */
+.rail { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; min-height: 0; padding: 14px 0 10px; background: hsl(var(--bg-dock)); overflow: hidden; }
 .rail-start { border-inline-end: 1px solid hsl(var(--border-1) / .55); }
 .rail-end { border-inline-start: 1px solid hsl(var(--border-1) / .55); }
 .rail .dock-tabs { flex-direction: column; align-items: center; gap: 4px; flex: 0 1 auto; width: 100%; min-height: 0; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; }
-.rail .dock-tab { position: relative; flex: none; width: 36px; height: 36px; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 10px; display: grid; place-items: center; justify-content: center; background: transparent; color: hsl(var(--text-3)); transition: background-color 120ms ease, color 120ms ease; }
-.rail .dock-tab .nav-glyph { width: auto; font-size: 18px; color: hsl(var(--text-3)); transition: color 120ms ease; }
-.rail .dock-tab:is(:hover, :focus-visible) { background: hsl(var(--bg-dock-2) / .65); color: hsl(var(--text-1)); }
+.rail .dock-tab { position: relative; flex: none; width: 38px; height: 38px; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 10px; display: grid; place-items: center; justify-content: center; background: transparent; color: hsl(var(--text-3)); transition: background-color 120ms ease, color 120ms ease; }
+.rail .dock-tab .nav-glyph { width: auto; font-size: 18px; color: hsl(var(--text-3)); transition: color 120ms ease, opacity 120ms ease; }
+.rail .dock-tab svg { opacity: .76; transition: opacity 120ms ease; }
+.rail .dock-tab:is(:hover, :focus-visible) { background: hsl(var(--bg-dock-2) / .55); color: hsl(var(--text-1)); }
 .rail .dock-tab:is(:hover, :focus-visible) .nav-glyph { color: hsl(var(--text-1)); }
+.rail .dock-tab:is(:hover, :focus-visible) svg { opacity: 1; }
 .rail.open .dock-tab.active { background: hsl(var(--bg-dock-2)); color: hsl(var(--text-1)); }
 .rail.open .dock-tab.active .nav-glyph { color: hsl(var(--text-1)); }
-.rail .dock-tab .tab-dot { position: absolute; top: 6px; inset-inline-end: 6px; margin: 0; }
+.rail.open .dock-tab.active svg { opacity: 1; }
+.rail .dock-tab .tab-dot { position: absolute; top: 7px; inset-inline-end: 7px; margin: 0; }
 /* Under the tabs: a hairline, then the apps pinned to the rail as soft rounded tiles (app.js renderShell); a press opens the app. */
-.rail-pins { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 1 auto; width: 100%; min-height: 0; padding: 4px 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
+.rail-pins { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 0 1 auto; width: 100%; min-height: 0; padding: 4px 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
 .rail-pins::-webkit-scrollbar { display: none; }
-.rail-hairline { flex: none; width: 22px; height: 1px; margin: 4px 0; background: hsl(var(--border-1)); }
-button.rail-pin { flex: none; width: 36px; height: 36px; min-height: 0; padding: 0; justify-content: center; border: 0; border-radius: 10px; background: transparent; overflow: hidden; transition: background-color 120ms ease; }
+.rail-hairline { flex: none; width: 22px; height: 1px; margin: 5px 0; background: hsl(var(--border-1)); opacity: .75; }
+button.rail-pin { flex: none; width: 38px; height: 38px; min-height: 0; padding: 0; justify-content: center; border: 0; border-radius: 10px; background: transparent; overflow: hidden; transition: background-color 120ms ease; }
 .rail-pin .app-icon { width: 26px; height: 26px; border-radius: 8px; overflow: hidden; }
-.rail-pin:is(:hover, :focus-visible) { background: hsl(var(--bg-dock-2)); }
+.rail-pin:is(:hover, :focus-visible) { background: hsl(var(--bg-dock-2) / .65); }
 .rail-pin.active { background: hsl(var(--bg-dock-2)); box-shadow: 0 0 0 1.5px hsl(var(--border-2)); }
-.rail-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; }
-.rail-button { flex: none; width: 36px; height: 36px; min-height: 0; padding: 0; justify-content: center; border-radius: 10px; border: 0; background: hsl(var(--bg-dock-2)); color: hsl(var(--text-1)); overflow: hidden; transition: background-color 120ms ease, opacity 120ms ease; }
-.rail-button:is(:hover, [aria-expanded=true]) { background: hsl(var(--bg-dock-3)); }
+.rail-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; }
+.rail-button { flex: none; width: 38px; height: 38px; min-height: 0; padding: 0; justify-content: center; border-radius: 10px; border: 0; background: transparent; color: hsl(var(--text-3)); overflow: hidden; transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease; }
+.rail-button:is(:hover, [aria-expanded=true]) { background: hsl(var(--bg-dock-2)); color: hsl(var(--text-1)); }
 .rail-new { background: hsl(var(--text-1)); color: hsl(var(--bg-0)); }
-.rail-new:is(:hover, :focus-visible, [aria-expanded=true]) { background: hsl(var(--text-1) / .85); color: hsl(var(--bg-0)); }
+.rail-new:is(:hover, :focus-visible, [aria-expanded=true]) { background: hsl(var(--text-1) / .88); color: hsl(var(--bg-0)); }
 .rail-back { margin-bottom: 4px; }
 .rail-avatar, .rail-avatar > svg { display: block; width: 100%; height: 100%; }
-.rail-account { border-radius: 50%; }
-.rail-account:is(:hover, [aria-expanded=true]) > .rail-avatar { opacity: .85; }
+.rail-account { border-radius: 10px; padding: 5px; }
+.rail-account > .rail-avatar { border-radius: 50%; overflow: hidden; }
+.rail-account:is(:hover, [aria-expanded=true]) > .rail-avatar { opacity: .9; }
 /* Inside a dock the surfaces step from the dock's colour, so a hover is never darker than the dock it sits on. */
 .dock { --bg-1: var(--bg-dock); --bg-2: var(--bg-dock-2); --bg-3: var(--bg-dock-3); }
 .dock-strip { display: flex; align-items: center; gap: 4px; height: var(--header-h); padding: 0 8px; border-bottom: 1px solid hsl(var(--border-1)); flex: none; }
@@ -387,19 +403,25 @@ span.dock-tab { display: flex; align-items: center; padding: 0 12px; }
 .nav-label button { height: 18px; padding: 0 4px; letter-spacing: 0; text-transform: none; font-family: var(--font-sans); }
 /* The Files tab's path breadcrumbs in the panel header (regions.js createHeaderBreadcrumbs): single-row, truncated
    from the start so the current folder stays visible even in a narrow sidebar. */
-.explorer-crumbs { display: flex; flex-wrap: nowrap; align-items: center; gap: 2px; min-width: 0; width: 100%; padding: 0; overflow: hidden; font: 600 var(--fs-body)/1.2 var(--font-sans); letter-spacing: -.015em; }
+.explorer-crumbs { display: flex; flex-wrap: nowrap; align-items: center; gap: 2px; min-width: 0; width: 100%; padding: 0; overflow: hidden; font: 600 15px/1.2 var(--font-sans); letter-spacing: -.015em; }
 .explorer-crumbs[data-measuring="true"] { overflow: visible; }
 .explorer-crumbs[data-measuring="true"] > * { flex: 0 0 auto !important; max-width: none !important; }
 /* A crumb's hover pill holds its name only: the "/" between two crumbs is an element of its own, outside both
    (owner, 2026-11-21). */
-.explorer-crumbs button { flex: 0 0 auto; height: 26px; min-height: 0; padding: 0 6px; min-width: 0; font: 500 var(--fs-ui)/1 var(--font-sans); color: hsl(var(--text-3)); border-radius: 6px; white-space: nowrap; }
+.explorer-crumbs button { flex: 0 0 auto; height: 26px; min-height: 0; padding: 0 7px; min-width: 0; font: 500 var(--fs-ui)/1 var(--font-sans); color: hsl(var(--text-3)); border-radius: 6px; white-space: nowrap; transition: background-color 110ms ease, color 110ms ease; }
 .explorer-crumbs button:hover { background: hsl(var(--bg-dock-2)); color: hsl(var(--text-1)); }
-.explorer-crumbs button.crumb-overflow { padding: 0 5px; }
+.explorer-crumbs button.crumb-overflow { padding: 0 6px; }
 .explorer-crumbs button svg { width: 14px; height: 14px; }
 .explorer-crumbs .crumb-sep { flex: 0 0 auto; color: hsl(var(--text-4)); font: 400 var(--fs-ui)/1 var(--font-sans); padding: 0 1px; user-select: none; }
-.explorer-crumbs .crumb[aria-current] { flex: 0 1 auto; min-width: 0; overflow: hidden; padding: 0 4px; font: 600 var(--fs-body)/1.2 var(--font-sans); color: hsl(var(--text-1)); opacity: 1; cursor: default; }
+.explorer-crumbs .crumb[aria-current] { flex: 0 1 auto; min-width: 0; overflow: hidden; padding: 0 5px; font: 600 15px/1.2 var(--font-sans); color: hsl(var(--text-1)); opacity: 1; cursor: default; }
 .explorer-crumbs[data-visible-count="1"]:not([data-truncated="ellipsis"]) .crumb[aria-current] { padding-inline-start: 0; }
 .explorer-crumbs .crumb-label { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Reusable concentric floating pill breadcrumbs (after ComputaCo .byo-crumbs): 32px outer pill -> 3px pad -> 26px inner pills. */
+.cagi-crumbs-pill { display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 3px; border-radius: 999px; background: hsl(var(--bg-0) / .90); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid hsl(var(--border-1)); box-shadow: 0 4px 14px -6px hsl(0 0% 0% / .18); max-width: 100%; overflow: hidden; }
+.cagi-crumbs-pill .cagi-crumb { display: inline-flex; align-items: center; gap: 4px; height: 26px; min-height: 0; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; font: 500 12.5px/1 var(--font-sans); color: hsl(var(--text-3)); max-width: 195px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background-color 110ms ease, color 110ms ease; }
+.cagi-crumbs-pill .cagi-crumb:hover { background: var(--hover-tint); color: hsl(var(--text-1)); }
+.cagi-crumbs-pill .cagi-crumb[aria-current] { font-weight: 600; color: hsl(var(--text-1)); cursor: default; }
+.cagi-crumbs-pill .cagi-crumb-sep { color: hsl(var(--text-4)); font-size: 13px; padding: 0 1px; user-select: none; }
 .tree-line { position: relative; }
 .tree-go { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); height: 20px; width: 20px; padding: 0; display: grid; place-items: center; opacity: 0; }
 .tree-go svg { width: 14px; height: 14px; }
@@ -434,62 +456,94 @@ span.dock-tab { display: flex; align-items: center; padding: 0 12px; }
 .outline-token { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--fs-micro) var(--font-mono); color: hsl(var(--text-4)); text-transform: lowercase; }
 .outline-empty { margin: 8px 12px; font-size: var(--fs-body); color: hsl(var(--text-4)); }
 
-/* detail: one header row, optional mono meta line, body */
+/* detail: one feathered translucent header row aligned with LHS/RHS headers, body scrolling cleanly beneath it */
 .detail { position: relative; background: hsl(var(--bg-0)); display: flex; flex-direction: column; overflow: hidden; }
 .detail-meta { font: var(--fs-caption) var(--font-mono); color: hsl(var(--text-3)); }
-/* pane header (after jterm & ComputaCo): hidden in single-pane tabs unless the view itself carries tools;
-   shown cleanly in split tabs (2+ panes) with generous height, soft surface contrast, and zero single-side borders. */
-.detail-head { flex: none; height: var(--header-h); min-height: var(--header-h); max-height: var(--header-h); overflow: hidden; background: hsl(var(--bg-0)); border-bottom: 1px solid transparent; transition: border-color .12s, background-color .12s; }
-.detail-head.scrolled { border-bottom-color: hsl(var(--border-1)); }
-.pane[data-single-pane="false"] > .detail-head { border-bottom-color: hsl(var(--border-1)); }
-.detail-row { height: 100%; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 0 10px 0 14px; overflow: hidden; white-space: nowrap; cursor: grab; touch-action: none; -webkit-touch-callout: none; }
+/* Main content area header (after ComputaCo .sim-hdr): exact 62px height (14px top + 38px row + 10px bottom -> 33px centerline)
+   with an 80px progressive feathered translucent blur via ::before + mask-image. */
+.detail-head { position: relative; z-index: 14; flex: none; height: var(--header-h); min-height: var(--header-h); max-height: var(--header-h); padding: 14px 14px 10px; overflow: visible; background: transparent; border-bottom: 0; transition: background-color .14s ease; }
+.detail-head::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -18px 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    hsl(var(--bg-0) / .54) 24%,
+    hsl(var(--bg-0) / .92) 48%,
+    hsl(var(--bg-0) / .96) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .72) 24%, #000 46%, #000 100%);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .72) 24%, #000 46%, #000 100%);
+}
+/* Full-bleed editor-host panes keep the header in flow so fixed editor toolrows/canvases never sit under the feather;
+   when scrolled, a gentle 14px feathered lip appears automatically. */
+.pane:has(> .detail-body.editor-host) > .detail-head::before { inset: 0; }
+.pane:has(> .detail-body.editor-host) > .detail-head.scrolled::before { inset: 0 0 -14px 0; }
+/* Scrollable non-editor panes float the feathered header over the top of the pane so content glides smoothly under the blur. */
+.shell:not(.phone) .pane:not(:has(> .detail-body.editor-host)) > .detail-head {
+  position: absolute; top: 0; inset-inline: 0; pointer-events: none;
+}
+.shell:not(.phone) .pane:not(:has(> .detail-body.editor-host)) > .detail-head .detail-row > * { pointer-events: auto; }
+.shell:not(.phone) .pane[data-single-pane="false"]:not(:has(> .detail-body.editor-host)) > .detail-head .detail-row { pointer-events: auto; }
+/* Compensate top scroll padding whenever a floating feathered header is visible above a scrollable body. */
+.shell:not(.phone) .pane[data-single-pane="false"]:not(:has(> .detail-body.editor-host)) > .detail-body,
+.shell:not(.phone) .pane[data-single-pane="true"]:not([data-kind="world"]):not(:has(> .detail-body.editor-host)):has(> .detail-head :is(
+  .toolbar > :not([hidden]):not(.cagi-head-slot),
+  .cagi-head-slot :is(button:not([hidden]), a:not([hidden]), input:not([hidden]), select:not([hidden]), [role="tab"]:not([hidden]), [role="button"]:not([hidden]), .cagi-head-title:not(:empty)),
+  .cagi-title-mark > :not([hidden]),
+  .head-annotate:not([hidden])
+)) > .detail-body { padding-top: calc(var(--header-h) + 10px); }
+.detail-row { height: 38px; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 0; overflow: hidden; white-space: nowrap; cursor: grab; touch-action: none; -webkit-touch-callout: none; }
 .detail-row > * { flex: none; }
-.detail-row h1 { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 500 var(--fs-ui)/1.2 var(--font-sans); letter-spacing: -.01em; text-transform: none; color: hsl(var(--text-2)); }
+.detail-row h1 { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 600 14.5px/1.2 var(--font-sans); letter-spacing: -.015em; text-transform: none; color: hsl(var(--text-1)); }
 .detail-row .detail-meta { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: var(--fs-caption)/1 var(--font-mono); color: hsl(var(--text-4)); }
 .detail-row .toolbar { margin-inline-start: auto; flex-wrap: nowrap; gap: 6px; }
 .detail-row .detail-meta ~ .toolbar, .detail-row .detail-meta ~ .pane-switch { margin-inline-start: 0; }
-.detail-row button { height: 28px; min-height: 0; min-width: 0; padding: 0 8px; font: var(--fs-ui)/1 var(--font-sans); border-radius: 8px; cursor: pointer; }
-.detail-row .badge { height: 18px; }
+.detail-row button { height: 30px; min-height: 0; min-width: 0; padding: 0 10px; font: 500 13px/1 var(--font-sans); border-radius: 999px; cursor: pointer; transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease; }
+.detail-row .badge { height: 20px; border-radius: 999px; }
 /* Single-pane header rule (after ../jterm): hide the pane header completely when a tab holds only one pane,
    leaving the main content sheet 100% clean and airy. */
 .shell:not(.phone) .pane[data-single-pane="true"] > .detail-head { display: none; }
-/* Single-pane world view: full-bleed 3D canvas with world tools floated quietly in a soft top-right pill. */
+/* Single-pane world view: full-bleed 3D canvas with ComputaCo's full-width feathered translucent header floating quietly over top. */
 .shell:not(.phone) .pane[data-single-pane="true"][data-kind="world"] > .detail-head {
-  display: block; position: absolute; top: 10px; inset-inline-end: 12px; z-index: 12;
-  width: auto; max-width: calc(100% - 24px); height: auto; min-height: 0; max-height: none;
-  padding: 4px 6px; border: 1px solid hsl(var(--border-1)); border-radius: 10px;
-  background: var(--surface-float); backdrop-filter: var(--blur-float);
-  box-shadow: 0 4px 16px hsl(0 0% 0% / .08);
+  display: block; position: absolute; top: 0; inset-inline: 0; z-index: 14;
+  width: auto; max-width: none; height: var(--header-h); min-height: var(--header-h); max-height: var(--header-h);
+  padding: 14px 14px 10px; border: 0; border-radius: 0; background: transparent; box-shadow: none; pointer-events: none;
 }
-.shell:not(.phone) .pane[data-single-pane="true"][data-kind="world"] > .detail-head .detail-row { height: auto; padding: 0; gap: 4px; cursor: default; }
-.shell:not(.phone) .pane[data-single-pane="true"][data-kind="world"] > .detail-head :is(h1, .detail-meta) { display: none; }
+.shell:not(.phone) .pane[data-single-pane="true"][data-kind="world"] > .detail-head .detail-row { height: 38px; padding: 0; gap: 8px; cursor: default; pointer-events: none; }
+.shell:not(.phone) .pane[data-single-pane="true"][data-kind="world"] > .detail-head .detail-row > * { pointer-events: auto; }
+.shell:not(.phone) .pane[data-single-pane="true"][data-kind="world"] > .detail-head .detail-meta { display: none; }
 /* Single-pane views that mount active view-specific controls (editor tabs/undo/save, page search/actions, device-def toolbar):
-   keep a calm, borderless-at-rest inline view bar on the main sheet surface so every view control remains reachable. */
+   keep a feathered translucent header bar aligned with the LHS/RHS headers so every view control remains crisp and reachable. */
 .shell:not(.phone) .pane[data-single-pane="true"]:not([data-kind="world"]) > .detail-head:has(
   .toolbar > :not([hidden]):not(.cagi-head-slot),
   .cagi-head-slot :is(button:not([hidden]), a:not([hidden]), input:not([hidden]), select:not([hidden]), [role="tab"]:not([hidden]), [role="button"]:not([hidden]), .cagi-head-title:not(:empty)),
   .cagi-title-mark > :not([hidden]),
   .head-annotate:not([hidden])
-) { display: block; background: hsl(var(--bg-0)); border-bottom-color: transparent; }
-.shell:not(.phone) .pane[data-single-pane="true"]:not([data-kind="world"]) > .detail-head.scrolled { border-bottom-color: hsl(var(--border-1)); }
+) { display: block; background: transparent; border-bottom-color: transparent; }
 .shell:not(.phone) .pane[data-single-pane="true"]:not([data-kind="world"]) > .detail-head .detail-row { cursor: default; }
-.detail-row button.quiet { min-width: 24px; padding: 0 3px; font-size: var(--fs-body); justify-content: center; }
+.detail-row button.quiet { min-width: 30px; padding: 0 6px; font-size: var(--fs-ui); justify-content: center; border-radius: 8px; }
 .detail-row .toolbar button.quiet { font-size: var(--fs-caption); }
 .detail-row .overflowed { display: none !important; }
-/* toolbars are glyphs (docs/regions.md § toolbars): one 24px square per verb, its words in the tooltip and its name */
-button.tool, .detail-row button.tool, .ed-bar button.tool { width: 24px; min-width: 24px; height: 24px; padding: 0; gap: 0; justify-content: center; flex: none; color: hsl(var(--text-3)); }
+/* toolbars are glyphs (docs/regions.md § toolbars): crisp 28px/30px rounded icon buttons, words in tooltip and name */
+button.tool, .detail-row button.tool, .ed-bar button.tool { width: 30px; min-width: 30px; height: 30px; padding: 0; gap: 0; justify-content: center; flex: none; border-radius: 8px; color: hsl(var(--text-3)); }
 button.tool:hover { color: hsl(var(--text-1)); background: hsl(var(--bg-2)); }
 button.tool.primary { background: hsl(var(--brand)); color: hsl(var(--brand-fg)); }
 button.tool.primary:hover { opacity: .9; background: hsl(var(--brand)); color: hsl(var(--brand-fg)); }
 button.tool.danger { color: hsl(var(--danger)); }
 /* the safing control (stop): red and filled, so it reads before any other tool */
 button.tool.safing, button.tool.safing:hover { background: hsl(var(--danger)); color: #fff; }
-button.tool[aria-pressed=true] { color: hsl(var(--brand)); box-shadow: none; background: hsl(var(--bg-2)); }
+button.tool[aria-pressed=true] { color: hsl(var(--text-1)); box-shadow: none; background: hsl(var(--bg-2)); }
 button.tool svg { width: 16px; height: 16px; flex: none; }
 /* A group divider stops 10% short of its bar's top and bottom, as the ribbons' do (owner, 2026-10-29). */
 .tool-sep { flex: none; align-self: stretch; width: 1px; min-height: 14px; margin: 0 5px; background: linear-gradient(hsl(var(--border-2)), hsl(var(--border-2))) center / 1px 80% no-repeat; }
-.detail-row .head-more { width: 24px; padding: 0; justify-content: center; border-color: transparent; letter-spacing: 0; color: hsl(var(--text-3)); }
-.detail-row .head-more:hover, .detail-row .head-more[aria-expanded=true] { color: hsl(var(--text-1)); }
+.detail-row .head-more { width: 32px; height: 32px; padding: 0; border-radius: 999px; justify-content: center; border-color: transparent; letter-spacing: 0; color: hsl(var(--text-3)); }
+.detail-row .head-more:hover, .detail-row .head-more[aria-expanded=true] { color: hsl(var(--text-1)); background: hsl(var(--bg-2)); }
 .detail-row h1.untitled { flex: 1 1 0; }
 /* A mounted page's own header row takes the room the empty title would (the marketplace keeps its search on a phone). */
 .detail-row:has(> .page-head-slot) > h1.untitled { display: none; }
@@ -534,15 +588,17 @@ button.tool svg { width: 16px; height: 16px; flex: none; }
 /* 3d viewport + details */
 .viewport-wrap { position: relative; flex: 1; min-height: 220px; }
 .scene { width: 100%; height: 100%; display: block; touch-action: none; }
-.scene-caption { position: absolute; inset-inline-start: 8px; top: 8px; pointer-events: none; font: 500 var(--fs-micro) var(--font-mono); color: hsl(var(--text-2)); background: hsl(var(--bg-1) / .7); padding: 2px 6px; border-radius: 3px; }
+.scene-caption { position: absolute; inset-inline-start: 14px; top: 8px; pointer-events: none; font: 500 var(--fs-micro) var(--font-mono); color: hsl(var(--text-2)); background: hsl(var(--bg-1) / .74); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 3px 8px; border-radius: 6px; }
+.shell:not(.phone) .pane[data-single-pane="true"][data-kind="world"] .scene-caption { top: calc(var(--header-h) + 4px); }
 /* The scene's foot: the hint over the tools, stacked, so neither covers the other (a long hint wraps). */
-.scene-foot { position: absolute; inset-inline-start: 8px; inset-inline-end: 8px; bottom: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; pointer-events: none; }
+.scene-foot { position: absolute; inset-inline-start: 14px; inset-inline-end: 14px; bottom: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; pointer-events: none; }
 .scene-foot > * { pointer-events: auto; }
-.scene-tools { display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: hsl(var(--bg-1) / .8); }
-.scene-tools > button { background: transparent; border-radius: 4px; }
+.scene-tools { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: hsl(var(--bg-1) / .84); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.scene-tools > button { background: transparent; border-radius: 6px; }
 .scene-tools > button:hover { background: hsl(var(--bg-3)); }
 .scene-tools > button[aria-pressed=true] { background: hsl(var(--bg-3)); box-shadow: none; }
-.scene-hint { align-self: flex-end; max-width: 100%; font: 500 var(--fs-micro) var(--font-mono); color: hsl(var(--text-3)); background: hsl(var(--bg-1) / .85); padding: 2px 6px; }
+.scene-hint { align-self: flex-end; max-width: 100%; font: 500 var(--fs-micro) var(--font-mono); color: hsl(var(--text-3)); background: hsl(var(--bg-1) / .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 3px 8px; border-radius: 6px; }
+.detail:has(> .pane-fab-dock:not([hidden])) .scene-hint { align-self: flex-start; }
 .scene-hint:empty { display: none; }
 .details { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; border-top: 1px solid hsl(var(--border-1)); padding: 8px 12px; background: hsl(var(--bg-1)); max-height: 42%; overflow: auto; }
 .details input { width: 76px; }
@@ -580,8 +636,8 @@ td small { font-size: var(--fs-caption); }
 .plate-label { display: flex; align-items: center; justify-content: center; font: 500 var(--fs-micro) var(--font-mono); color: hsl(var(--text-4)); }
 
 /* overlays */
-.toast { position: fixed; bottom: 12px; inset-inline-end: 12px; max-width: 340px; padding: 8px 12px; background: hsl(var(--bg-2)); color: hsl(var(--text-1)); border: 1px solid hsl(var(--border-2)); border-radius: var(--radius-panel); box-shadow: var(--shadow-float); font-size: var(--fs-ui); z-index: 40; overflow-wrap: anywhere; }
-.toast.error { border-color: hsl(var(--danger)); }
+.toast { position: fixed; bottom: 20px; inset-inline-end: 20px; max-width: 340px; padding: 10px 14px; background: hsl(var(--text-1)); color: hsl(var(--bg-0)); border: 1px solid hsl(var(--text-1) / .14); border-radius: 10px; box-shadow: 0 12px 28px -10px hsl(0 0% 0% / .42); font: 500 13.5px/1.4 var(--font-sans); z-index: 40; overflow-wrap: anywhere; }
+.toast.error { background: hsl(var(--danger)); color: #fff; border-color: transparent; }
 /* No modal scrolls sideways (owner, 2026-11-21). The cause they shared: a modal scrolls (`overflow: auto`, the
    browser's for a modal dialog; `overflow-y: auto` alone makes x auto too), so one child wider than its content box,
    a list with a fixed minimum width or a long unbroken name, drew a horizontal bar. A modal scrolls down only, and
@@ -615,14 +671,14 @@ details { margin-top: 12px; }
 summary { cursor: pointer; font: 500 var(--fs-caption) var(--font-mono); color: hsl(var(--text-3)); }
 video { width: 100%; max-height: 62vh; background: #000; }
 .bignumber { font-variant-numeric: tabular-nums; }
-@media (max-width: 900px) { .main { grid-template-columns: 220px 1px minmax(300px, 1fr); } .two { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
 
 /* split panes inside a tab (after jterm): absolute boxes from core/panes.js, quiet dividers over the seams */
 .detail.pane-area { position: relative; display: block; overflow: hidden; }
 .pane { position: absolute; min-width: 0; min-height: 0; }
-.pane.focused > .detail-head { background: hsl(var(--bg-1)); }
+.pane.focused > .detail-head { background: transparent; }
 .pane.focused .detail-row h1 { color: hsl(var(--text-1)); font-weight: 600; }
-.pane-area:has(.pane.focused) .pane:not(.focused) .detail-row h1 { color: hsl(var(--text-3)); font-weight: 400; }
+.pane-area:has(.pane.focused) .pane:not(.focused) .detail-row h1 { color: hsl(var(--text-3)); font-weight: 500; }
 .pane-area:has(.pane.focused) .pane:not(.focused) .detail-row .head-more { opacity: .65; }
 /* dragging a pane by its header (or a tab from the strip) onto another pane: the source dims, the target half lights */
 .pane.drag-source { opacity: .4; }
@@ -639,9 +695,15 @@ body.pane-dragging, body.pane-dragging * { cursor: grabbing !important; }
 .model-wrap { height: calc(100% - 64px); min-height: 200px; }
 
 /* right dock, explorer tree; + and the account are the left rail's foot (.rail-foot above) */
-.centre { display: grid; min-width: 0; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
-.share-mode .centre { grid-template-rows: var(--header-h) minmax(0, 1fr) auto; }
+.centre { position: relative; display: grid; min-width: 0; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.share-mode .centre { grid-template-rows: var(--titlebar-h) minmax(0, 1fr); }
 .centre > .detail { min-height: 0; }
+/* Floating feathered bottom timeline slot: overlays the foot of .centre so pane content glides cleanly beneath the blur. */
+.timebar-slot { position: absolute; inset-inline: 0; bottom: 0; z-index: 16; pointer-events: none; }
+.centre:has(.timebar:not([hidden])) .detail-body:not(.editor-host) { padding-bottom: 76px; }
+.centre:has(.timebar:not([hidden])) .scene-foot { bottom: 64px; }
+.centre:has(.timebar:not([hidden])) .fab.floating,
+.centre:has(.timebar:not([hidden])) .pane-fab-dock { bottom: 70px; }
 .rdock { border-inline-start: 0; --rdock-inset: 14px; --rdock-cols: minmax(0, 1fr) minmax(0, 48%); }
 .rdock-body { flex: 1; min-height: 0; overflow: auto; }
 /* The shell's own right-dock panels wear the property rows (docs/regions.md § property rows): the dock's inset, a
@@ -932,7 +994,11 @@ html .map-chip.map-kind[aria-pressed=true] { border-radius: 999px; background: h
 /* phone (docs/regions.md § the phone): no rails; one column, one pane at a time, its header the top bar; the left dock
    is a drawer from the screen's edge, the right dock a bottom sheet; nothing of the shell at the foot */
 @media (max-width: 640px) {
-  :root { --header-h: 48px; --row-h: 40px; --tap: 40px; }
+  :root { --header-h: 52px; --row-h: 40px; --tap: 40px; }
+  .panel-header { padding: 6px 10px 6px 14px; }
+  .detail-head { padding: 7px 8px; }
+  .detail-row { height: 38px; }
+  .panel-header-collapse { display: none; }
   button:where(:not(.cagi-app *)) { height: auto; min-height: var(--tap); }
   .nav-item, .tree-row, .menu-item, .recent-row, .item, .outline-row { min-height: var(--tap); }
   .shell { grid-template-rows: minmax(0, 1fr) auto auto; padding-bottom: 0; }
@@ -1067,34 +1133,64 @@ button:where(.quiet):where(:not(.cagi-app *)) { padding: 2px 5px; }
 body:has(.shell.present) .toast { display: none !important; }
 .splitter.inert { pointer-events: none; }
 
-/* the window's time bar (timeline.js, clock.js): one slim row at the foot of the centre column, hairline above, one accent */
-.timebar { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; background: hsl(var(--bg-1)); border-top: 1px solid hsl(var(--border-1)); font: var(--fs-caption) var(--font-mono); color: hsl(var(--text-3)); min-width: 0; }
+/* the window's floating feathered time bar (timeline.js, clock.js; after ComputaCo .pb):
+   floats at the foot of .centre with an upward-feathered progressive translucent blur, 4px scrubber rail,
+   14px circular handle (red when live, scales on hover/drag), hover timestamp tooltip, and pill controls. */
+.timebar { position: relative; display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 14px 20px 10px; background: transparent; border-top: 0; font: var(--fs-caption) var(--font-sans); color: hsl(var(--text-3)); min-width: 0; pointer-events: none; }
+.timebar::before {
+  content: '';
+  position: absolute;
+  inset: -32px 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    hsl(var(--bg-0) / .48) 44%,
+    hsl(var(--bg-0) / .88) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .5) 36%, #000 72%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .5) 36%, #000 72%, #000 100%);
+}
+.timebar > * { pointer-events: auto; }
 .timebar[hidden] { display: none; }
-.timebar .tb-play { width: 24px; height: 22px; min-height: 0; flex: none; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
-.timebar .tb-track { position: relative; flex: 1; min-width: 60px; height: 22px; cursor: pointer; touch-action: none; }
-.timebar .tb-track::before { content: ''; position: absolute; inset-inline-start: 0; inset-inline-end: 0; top: 10px; height: 2px; background: hsl(var(--border-2)); }
-.timebar .tb-fill { position: absolute; inset-inline-start: 0; top: 10px; height: 2px; background: hsl(var(--brand)); }
-.timebar .tb-handle { position: absolute; top: 5px; width: 10px; height: 12px; margin-inline-start: -5px; background: hsl(var(--brand)); border: 2px solid hsl(var(--bg-1)); }
-.timebar .tb-lane { position: absolute; height: 1px; background: hsl(var(--text-4)); opacity: .55; }
+.timebar .tb-play { width: 30px; height: 30px; min-height: 0; flex: none; padding: 0; border: 0; border-radius: 8px; background: transparent; color: hsl(var(--text-1)); display: inline-flex; align-items: center; justify-content: center; transition: background-color 120ms ease, opacity 120ms ease; }
+.timebar .tb-play:hover { background: var(--hover-tint); }
+.timebar .tb-play svg { width: 17px; height: 17px; }
+.timebar .tb-track { position: relative; flex: 1; min-width: 60px; height: 26px; cursor: pointer; touch-action: none; }
+.timebar .tb-track::before { content: ''; position: absolute; inset-inline-start: 0; inset-inline-end: 0; top: 11px; height: 4px; border-radius: 2px; background: var(--track); }
+.timebar .tb-fill { position: absolute; inset-inline-start: 0; top: 11px; height: 4px; border-radius: 2px; background: hsl(var(--text-1)); }
+.timebar .tb-handle { position: absolute; top: 6px; width: 14px; height: 14px; margin-inline-start: -7px; border-radius: 50%; background: hsl(var(--text-1)); box-shadow: 0 0 0 2px hsl(var(--bg-0)); transition: transform 100ms ease, background-color 120ms ease; }
+.timebar .tb-track:hover .tb-handle,
+.timebar .tb-track:focus-visible .tb-handle,
+.timebar.dragging .tb-handle { transform: scale(1.2); }
+.timebar.at-live .tb-handle { background: hsl(var(--danger)); }
+.timebar .tb-tip { position: absolute; bottom: 28px; transform: translateX(-50%); padding: 2px 8px; border-radius: 6px; background: hsl(var(--text-1)); color: hsl(var(--bg-0)); font: 500 11.5px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px hsl(0 0% 0% / .28); }
+.timebar .tb-lane { position: absolute; height: 2px; border-radius: 1px; background: hsl(var(--text-4)); opacity: .45; }
 .timebar .tb-flags { position: absolute; inset: 0; pointer-events: none; }
-.timebar .tb-flag { position: absolute; top: 2px; width: 2px; height: 9px; margin-inline-start: -1px; background: hsl(var(--ann-remark)); }
-.timebar .tb-flag::after { content: ''; position: absolute; inset-inline-start: 2px; top: 0; width: 6px; height: 4px; background: inherit; }
+.timebar .tb-flag { position: absolute; top: 9px; width: 8px; height: 8px; margin-inline-start: -4px; border-radius: 50%; background: hsl(var(--ann-remark)); box-shadow: 0 0 0 1.5px hsl(var(--bg-0)); }
 .timebar .tb-flag.s-open { background: hsl(var(--ann-open)); }
 .timebar .tb-flag.s-answered { background: hsl(var(--ann-answered)); }
-.timebar .tb-flag.s-pin { background: hsl(var(--ann-pin)); box-shadow: 0 0 0 1px hsl(var(--ann-ink) / .5); }
-.timebar .tb-lane.open { background: hsl(var(--brand)); opacity: .8; }
-.timebar .tb-track:focus-visible { outline: 1px solid hsl(var(--brand)); }
-.timebar .tb-times { flex: none; color: hsl(var(--text-2)); font-variant-numeric: tabular-nums; }
-.timebar .tb-note { flex: none; min-width: 42px; color: hsl(var(--text-4)); text-transform: uppercase; letter-spacing: .08em; }
+.timebar .tb-flag.s-pin { background: hsl(var(--ann-pin)); box-shadow: 0 0 0 1.5px hsl(var(--ann-ink) / .55); }
+.timebar .tb-lane.open { background: hsl(var(--brand)); opacity: .75; }
+.timebar .tb-track:focus-visible { outline: 2px solid hsl(var(--text-1) / .65); outline-offset: 2px; border-radius: 6px; }
+.timebar .tb-times { flex: none; font: 500 12px/1 var(--font-mono); color: hsl(var(--text-2)); font-variant-numeric: tabular-nums; }
+.timebar .tb-note { flex: none; min-width: 42px; font: 600 11px/1 var(--font-mono); color: hsl(var(--text-4)); text-transform: uppercase; letter-spacing: .06em; }
 .timebar[data-mode=paused] .tb-note { color: hsl(var(--warn, var(--brand))); }
 .timebar[data-mode=live] .tb-note { color: hsl(var(--danger)); }
-.timebar .tb-live { height: 20px; min-height: 0; padding: 0 8px; font: 600 var(--fs-micro)/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-.timebar .tb-live.on { color: hsl(var(--danger)); border-color: hsl(var(--danger)); }
-.timebar .tb-rate { height: 20px; min-height: 0; padding: 0 18px 0 2px; font: var(--fs-caption) var(--font-mono); color: hsl(var(--text-3)); }
-.timebar .tb-span { height: 20px; min-height: 0; max-width: 140px; padding: 0 18px 0 2px; font: var(--fs-caption) var(--font-mono); color: hsl(var(--text-3)); }
+.timebar .tb-live { display: inline-flex; align-items: center; gap: 5px; height: 26px; min-height: 0; padding: 0 10px; border-radius: 999px; border: 1px solid hsl(var(--border-1)); background: hsl(var(--bg-0) / .7); font: 600 11.5px/1 var(--font-sans); letter-spacing: .02em; text-transform: capitalize; color: hsl(var(--text-2)); transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
+.timebar .tb-live:hover { background: hsl(var(--bg-2)); color: hsl(var(--text-1)); }
+.timebar .tb-live.on { color: hsl(var(--danger)); border-color: hsl(var(--danger) / .45); background: hsl(var(--danger) / .10); }
+.timebar .tb-live.on::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--danger)); flex: none; }
+.timebar .tb-scope-box, .timebar .tb-span-box { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: hsl(var(--text-3)); }
+.timebar .tb-rate, .timebar .tb-scope, .timebar .tb-span { height: 26px; min-height: 0; padding: 0 20px 0 8px; border: 0; border-radius: 999px; background-color: var(--hover-tint); font: 500 12px/1 var(--font-sans); color: hsl(var(--text-2)); }
+.timebar .tb-rate:hover, .timebar .tb-scope:hover, .timebar .tb-span:hover { background-color: var(--track); color: hsl(var(--text-1)); }
+.timebar .tb-span { max-width: 140px; }
 .timebar .tb-span-box[hidden] { display: none; }
 .timebar .tb-lane.zoom { background: hsl(var(--brand)); opacity: .8; }
-@media (max-width: 640px) { .timebar { height: 36px; gap: 8px; padding: 0 8px; } .timebar .tb-note, .timebar .tb-rate, .timebar .tb-span-box { display: none; } .timebar .tb-play { width: 32px; height: 28px; } .timebar .tb-live { min-height: 28px; } .timebar .tb-track { height: 28px; } .timebar .tb-track::before, .timebar .tb-fill { top: 13px; } .timebar .tb-handle { top: 8px; } }
+@media (max-width: 640px) { .timebar { min-height: 46px; gap: 8px; padding: 10px 12px calc(8px + env(safe-area-inset-bottom)); } .timebar .tb-note, .timebar .tb-rate, .timebar .tb-scope-box, .timebar .tb-span-box { display: none; } .timebar .tb-play { width: 32px; height: 32px; } .timebar .tb-live { min-height: 28px; } .timebar .tb-track { height: 28px; } .timebar .tb-track::before, .timebar .tb-fill { top: 12px; } .timebar .tb-handle { top: 7px; } }
 /* the pane's own scrubber, linked to it (editors/stream.js) */
 .sv-scrub .sv-link { height: 22px; min-height: 0; padding: 0 8px; font: 10px var(--font-mono); }
 .sv-scrub .sv-link[aria-pressed=true] { background: transparent; color: hsl(var(--brand)); border: 1px solid hsl(var(--brand)); }
@@ -1220,29 +1316,28 @@ html:has(body.embed-page), body.embed-page { height: 100%; margin: 0; overflow: 
 /* the navigation sidebar (navbar.js) and the Files tab's tree (app.js renderExplorer) draw one row (nav.js navRow):
    clean rounded pill rows inside the padded dock sections. A tree row steps in by NAV_STEP per level (inline). */
 .navbar { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
-.nav-sections { flex: 1; min-height: 0; overflow: auto; padding: 4px 8px 16px; }
-.navbar .nav-item, .explorer .nav-item { width: 100%; margin: 0; height: auto; min-height: 34px; gap: 12px; padding: 7px 10px; border-radius: 8px; font-size: var(--fs-ui); font-weight: 500; color: hsl(var(--text-2)); }
-.navbar .nav-item:hover, .navbar .nav-item:focus-visible, .explorer .nav-item:hover, .explorer .nav-item:focus-visible { color: hsl(var(--text-1)); background: hsl(var(--bg-2) / .65); outline: 0; }
+.nav-sections { flex: 1; min-height: 0; overflow: auto; padding: 2px 10px 14px 8px; }
+.navbar .nav-item, .explorer .nav-item { width: 100%; margin: 0; height: auto; min-height: 32px; gap: 10px; padding: 5px 10px; border-radius: 8px; font-size: var(--fs-ui); font-weight: 500; color: hsl(var(--text-2)); }
+.navbar .nav-item:hover, .navbar .nav-item:focus-visible, .explorer .nav-item:hover, .explorer .nav-item:focus-visible { color: hsl(var(--text-1)); background: hsl(var(--bg-2) / .55); outline: 0; }
 .navbar .nav-item.selected, .explorer .nav-item.selected { color: hsl(var(--text-1)); background: hsl(var(--bg-2)); box-shadow: none; }
 .navbar .nav-item .nav-glyph, .explorer .nav-item .nav-glyph { width: 18px; min-width: 18px; color: inherit; }
 .navbar .nav-item .dock-tab-label, .explorer .nav-item .dock-tab-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tree-line .nav-item { padding-inline-end: 32px; }
 /* The Files tab (app.js renderExplorer): the tree at the navigation's own inset (breadcrumbs live in .panel-header). */
-.files-panel { padding: 4px 8px 16px; }
-/* The navigation's sections (navbar.js), as a chat app's sidebar: a section's head is a row (--fs-ui, muted, a plate on
-   hover) that folds it, its chevron at the end shown on hover, on keyboard focus, on touch and while folded; its rows
-   are 34px, --fs-ui, cut with an ellipsis. */
+.files-panel { padding: 2px 10px 14px 8px; }
+/* The navigation's sections (navbar.js), as ComputaCo's crisp sidebar: a section's head is a compact row that folds it,
+   its chevron at the end shown on hover, on keyboard focus, on touch and while folded; rows are 32px, cut with an ellipsis. */
 .navbar .nav-group + .nav-group { margin-top: 10px; }
-button.nav-group-head { display: flex; align-items: center; width: 100%; height: 32px; min-height: 0; padding: 0 4px 0 12px; border: 0; border-radius: 8px; background: transparent; color: hsl(var(--text-2)); font: 500 var(--fs-ui)/1 var(--font-sans); letter-spacing: 0; text-transform: none; cursor: pointer; transition: background-color .12s, color .12s; }
-button.nav-group-head:hover, button.nav-group-head:focus-visible { background: hsl(var(--bg-2)); color: hsl(var(--text-1)); outline: 0; }
+button.nav-group-head { display: flex; align-items: center; width: 100%; height: 30px; min-height: 0; padding: 0 4px 0 10px; border: 0; border-radius: 8px; background: transparent; color: hsl(var(--text-2)); font: 500 13px/1 var(--font-sans); letter-spacing: 0; text-transform: none; cursor: pointer; transition: background-color .12s, color .12s; }
+button.nav-group-head:hover, button.nav-group-head:focus-visible { background: hsl(var(--bg-2) / .65); color: hsl(var(--text-1)); outline: 0; }
 .nav-group-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
 .nav-group-chevron { flex: none; display: grid; place-items: center; width: 24px; height: 24px; color: hsl(var(--text-4)); opacity: 0; transition: opacity .12s; }
 .nav-group-head:hover .nav-group-chevron, .nav-group-head:focus-visible .nav-group-chevron, .nav-group-head[aria-expanded="false"] .nav-group-chevron { opacity: 1; }
 @media (hover: none) { .nav-group-chevron { opacity: 1; } }
 .nav-group-body { margin-top: 2px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
-.navbar .nav-group-body .nav-item { min-height: 34px; padding: 0 8px 0 12px; border-radius: 8px; font-size: var(--fs-ui); font-weight: 400; }
-.navbar .nav-group-body .nav-item:hover, .navbar .nav-group-body .nav-item:focus-visible { background: hsl(var(--bg-2)); }
-.navbar .nav-group-body .nav-item.selected { background: hsl(var(--bg-3)); font-weight: 500; }
+.navbar .nav-group-body .nav-item { min-height: 32px; padding: 0 8px 0 10px; border-radius: 8px; font-size: 13.5px; font-weight: 400; }
+.navbar .nav-group-body .nav-item:hover, .navbar .nav-group-body .nav-item:focus-visible { background: hsl(var(--bg-2) / .65); }
+.navbar .nav-group-body .nav-item.selected { background: hsl(var(--bg-2)); font-weight: 500; }
 .nav-empty { padding: 8px 12px; font-size: var(--fs-ui); color: hsl(var(--text-2)); }
 .navbar .nav-group-body .nav-pin .nav-item { padding-inline-end: 32px; }
 .nav-pin { position: relative; display: flex; align-items: center; }
@@ -1255,8 +1350,8 @@ button.nav-group-head:hover, button.nav-group-head:focus-visible { background: h
 img.org-mark { object-fit: cover; }
 .navbar .nav-item.nav-more { color: hsl(var(--text-2)); font-weight: 400; padding-inline-start: 38px; }
 .navbar .nav-item.nav-more:hover { color: hsl(var(--text-2)); }
-/* A rail's hover label (app.js railLabels): beside the icon, over everything, never in the pointer's way. */
-.rail-label { position: fixed; z-index: 1000; transform: translateY(-50%); padding: 4px 8px; border-radius: var(--radius-control); box-shadow: var(--shadow-float); border: 1px solid hsl(var(--border-1)); background: hsl(var(--bg-3)); color: hsl(var(--text-1)); font-size: var(--fs-caption); white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px hsl(0 0% 0% / .25); }
+/* A rail's hover label (app.js railLabels): crisp ComputaCo dark/ink pill beside the icon, never in the pointer's way. */
+.rail-label { position: fixed; z-index: 1000; transform: translateY(-50%); padding: 5px 9px; border-radius: 7px; border: 0; background: hsl(var(--text-1)); color: hsl(var(--bg-0)); font: 500 12.5px/1.2 var(--font-sans); white-space: nowrap; pointer-events: none; box-shadow: 0 8px 20px -6px hsl(0 0% 0% / .36); }
 .rail-label.before { transform: translate(-100%, -50%); }
 .dock-tab .brand-mark { width: 10px; height: 10px; }
 @media (pointer: coarse) { .nav-remove { opacity: 1; } }
@@ -1484,24 +1579,33 @@ html:not(.developer-mode) .cagi-title-mark [data-code-part] { display: none; }
 /* The device list sits on the pane itself: no frame around it. */
 .devices-rail > .toolbar > h3 { margin-inline-end: auto; }
 
-/* a pill for the one way to add (Google Drive's "New"): the dock foot's New, and a pane's floating action (devices · connect) */
-.fab { height: 40px; padding: 0 20px 0 14px; gap: 10px; border-radius: 999px; border: 1px solid transparent; background: hsl(var(--brand)); color: hsl(var(--brand-fg)); font: 500 var(--fs-ui) var(--font-sans, inherit); box-shadow: none; }
-.fab:hover, .fab:focus-visible { background: hsl(var(--brand)); color: hsl(var(--brand-fg)); opacity: .9; }
-.fab.floating { position: absolute; inset-inline-end: 20px; bottom: 20px; z-index: 5; }
+/* Main content area bottom-right CTA pill dock (after ComputaCo .sim-fab-dock / .sim-fab__btn):
+   high-contrast ink primary pill & crisp sheet secondary pill, anchored 20px from the pane's bottom-right corner
+   so it automatically tracks beside any open RHS drawer and lifts cleanly above the floating timeline. */
+.pane-fab-dock { position: absolute; inset-inline-end: 20px; bottom: 20px; z-index: 22; display: inline-flex; align-items: center; gap: 8px; pointer-events: auto; }
+.pane-fab-dock[hidden] { display: none !important; }
+.fab, .pane-fab-btn { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid hsl(var(--text-1)); background: hsl(var(--text-1)); color: hsl(var(--bg-0)); font: 600 13px/1 var(--font-sans, inherit); letter-spacing: -.01em; cursor: pointer; box-shadow: var(--shadow-pill); transition: opacity 140ms ease, box-shadow 140ms ease, background-color 140ms ease, transform 120ms ease; }
+.fab:hover, .fab:focus-visible, .pane-fab-btn:hover, .pane-fab-btn:focus-visible { background: hsl(var(--text-1)); color: hsl(var(--bg-0)); opacity: .92; box-shadow: var(--shadow-pill-hover); }
+.fab:active, .pane-fab-btn:active { transform: scale(.985); }
+.fab.secondary, .pane-fab-btn.secondary { border-color: hsl(var(--border-1)); background: hsl(var(--bg-0)); color: hsl(var(--text-1)); box-shadow: 0 8px 20px -10px hsl(0 0% 0% / .24); }
+.fab.secondary:hover, .pane-fab-btn.secondary:hover { background: hsl(var(--bg-1)); color: hsl(var(--text-1)); opacity: 1; }
+.fab.floating { position: absolute; inset-inline-end: 20px; bottom: 20px; z-index: 22; }
 /* A shell menu grown out of its pill (app.js growMenu: + connect): the same shape, flush below or above the pill. */
 .fab.grown-from { opacity: 1; }
-.fab.grown-from.down { border-radius: 20px 20px 0 0; }
-.fab.grown-from.up { border-radius: 0 0 20px 20px; }
-.menu.grown { min-width: 0; padding: 6px 0; border: 1px solid hsl(var(--brand)); background: hsl(var(--bg-2)); box-shadow: 0 8px 16px hsl(0 0% 0% / .18); }
-.menu.grown.down { border-top: 0; border-radius: 0 0 20px 20px; animation: menu-grow-down .16s ease-out; }
-.menu.grown.up { border-bottom: 0; border-radius: 20px 20px 0 0; animation: menu-grow-up .16s ease-out; }
+.fab.grown-from.down { border-radius: 19px 19px 0 0; }
+.fab.grown-from.up { border-radius: 0 0 19px 19px; }
+.menu.grown { min-width: 0; padding: 6px 0; border: 1px solid hsl(var(--border-2)); background: hsl(var(--bg-1)); box-shadow: 0 14px 32px -10px hsl(0 0% 0% / .32); }
+:root[data-theme=light] .menu.grown { background: hsl(var(--bg-0)); }
+.menu.grown.down { border-top: 0; border-radius: 0 0 19px 19px; animation: menu-grow-down .16s ease-out; }
+.menu.grown.up { border-bottom: 0; border-radius: 19px 19px 0 0; animation: menu-grow-up .16s ease-out; }
 .menu.grown .menu-item { min-height: 36px; padding: 8px 16px; gap: 12px; font-size: var(--fs-ui); align-items: center; }
 .menu.grown .menu-item svg { width: 18px; height: 18px; }
 .menu.grown .menu-head { padding: 8px 16px 4px; }
 @keyframes menu-grow-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes menu-grow-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@media (prefers-reduced-motion: reduce) { .menu.grown { animation: none; } }
-.detail:has(> .fab.floating) > .detail-body { padding-bottom: 80px; }
+@media (prefers-reduced-motion: reduce) { .menu.grown, .fab, .pane-fab-btn, .timebar .tb-handle { animation: none; transition: none; } }
+.detail:has(> .fab.floating) > .detail-body,
+.detail:has(> .pane-fab-dock:not([hidden])) > .detail-body { padding-bottom: 80px; }
 
 /* the connect panel's notes (devices-app.js connectPanel): what this computer reaches, what cannot connect and why */
 .devices-connect-notes { display: flex; flex-direction: column; gap: 4px; }
@@ -1968,9 +2072,9 @@ dialog.calibrate:not([open]) { display: none; }
 
 /* ── Universal Annotation System (annotations.js + annotations-ui.js) ─────────────────────────────────────────── */
 .detail-row button.head-annotate {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  min-width: 24px; height: 24px; padding: 0 4px;
-  border-radius: var(--radius-control); font-size: var(--fs-caption); font-weight: 500; color: hsl(var(--text-3));
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-width: 30px; height: 30px; padding: 0 8px;
+  border-radius: 999px; font-size: var(--fs-caption); font-weight: 500; color: hsl(var(--text-3));
   border: 1px solid transparent; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 .detail-row button.head-annotate:hover { background: hsl(var(--bg-2)); color: hsl(var(--text-1)); border-color: transparent; }

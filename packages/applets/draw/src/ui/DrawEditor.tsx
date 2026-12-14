@@ -28,7 +28,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Icons, cn, type DropMenuItem } from "@commandagi/ui";
 import { CodeSourceBanners, FocusFrame } from "@commandagi/appkit-ui";
 import { confirmSheet } from "@commandagi/appkit-ui";
-import { SelectionPalette, resolveSelectionPalette, track } from "@commandagi/appkit-ui";
+import { SelectionPalette, resolveSelectionPalette, track, useTrackpadGestures } from "@commandagi/appkit-ui";
 import { ImportNotice, type ToolMode } from "@commandagi/appkit-ui";
 import {
   FillStrokeSwatches,
@@ -1480,17 +1480,13 @@ export default function DrawEditor({
     setZoom(fitZoom(page, { width, height }, 0));
     setPan({ x: 0, y: 0 });
   };
-  useEffect(() => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    // Ctrl+wheel (and a trackpad pinch) zooms about the pointer; a plain wheel scrolls.
-    const onWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return;
-      e.preventDefault();
-      zoomAt(toDoc(e), { x: e.clientX, y: e.clientY }, Math.exp(-e.deltaY * 0.0025));
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+  useTrackpadGestures(scrollerRef, {
+    onZoom(factor, cursor) {
+      zoomAt(toDoc(cursor), { x: cursor.clientX, y: cursor.clientY }, factor);
+    },
+    onPan(dx, dy) {
+      setPan((p) => ({ x: p.x + dx, y: p.y + dy }));
+    },
   });
 
   // ── Lasso and eraser ──────────────────────────────────────────────────────────────────────────────

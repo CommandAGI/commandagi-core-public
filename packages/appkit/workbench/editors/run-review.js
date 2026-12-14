@@ -13,6 +13,7 @@
  */
 import { h, button, tool, toolSep } from '../dom.js';
 import { markdownText } from '../markdown-text.js';
+import { attachTrackpadGestures } from '../trackpad.js';
 import { icon } from '../icons.js';
 import { openMenu } from '../menu.js';
 import { annotationsOf, TEXT_MAX, REPLY_MAX } from '../../../domain/world/annotations.js';
@@ -169,8 +170,11 @@ export function zoomable(media) {
         }
     }
     const step = dir => set(dir > 0 ? z * 1.25 : z / 1.25);
-    scroll.addEventListener('wheel', e => { if (!e.ctrlKey)
-        return; e.preventDefault(); set(z * Math.exp(-e.deltaY / 300), { x: e.clientX, y: e.clientY }); }, { passive: false });
+    const detachGestures = attachTrackpadGestures(scroll, {
+        onZoom(factor, cursor) {
+            set(z * factor, { x: cursor.clientX, y: cursor.clientY });
+        },
+    });
     const resize = new ResizeObserver(() => lay());
     resize.observe(scroll);
     const ready = () => { z = zoomOf.get(shape()) ?? 1; lay(); };
@@ -187,7 +191,7 @@ export function zoomable(media) {
             set(1);
         else
             return false; return true; },
-        dispose() { resize.disconnect(); }
+        dispose() { detachGestures(); resize.disconnect(); }
     };
 }
 

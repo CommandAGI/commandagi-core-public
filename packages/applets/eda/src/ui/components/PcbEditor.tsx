@@ -5,7 +5,7 @@
 
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { useEdaViewDeixis } from "../deixis";
-import { isEditableTarget, OpPanel, openOpPanel, Ribbon, RibbonButton, RibbonGroup } from "@commandagi/appkit-ui";
+import { isEditableTarget, OpPanel, openOpPanel, Ribbon, RibbonButton, RibbonGroup, useTrackpadGestures } from "@commandagi/appkit-ui";
 import type { EditorSurfaceProps } from "@commandagi/appkit-ui/contract";
 import { useTranslations as useFullKeys } from "@commandagi/appkit-ui/i18n";
 import {
@@ -998,17 +998,23 @@ export default function PcbEditor({
     }
   }, [routeAngle, snap, requestDraw]);
 
-  const onWheel = (e: React.WheelEvent) => {
-    const rect = canvasRef.current!.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    const factor = Math.exp(-e.deltaY * 0.0015);
-    view.current = view.current.zoomAt(point("client", mx, my), factor, {
-      min: 0.05,
-      max: 5000,
-    });
-    requestDraw();
-  };
+  useTrackpadGestures(canvasRef, {
+    onZoom(factor, cursor) {
+      const el = canvasRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      view.current = view.current.zoomAt(
+        point("client", cursor.clientX - rect.left, cursor.clientY - rect.top),
+        factor,
+        { min: 0.05, max: 5000 },
+      );
+      requestDraw();
+    },
+    onPan(dx, dy) {
+      view.current = view.current.panBy(dx, dy);
+      requestDraw();
+    },
+  });
 
   const routingRule = (net: number) => {
     const rules = checkedRules();
@@ -2351,7 +2357,6 @@ export default function PcbEditor({
             ref={canvasRef}
             data-changes={changes ? Object.entries(changes.parts).map(([ref, c]) => `${ref}:${c}`).join(" ") : undefined}
             data-linked-parts={linked ? [...[...linked.picked].map((r) => `${r}:picked`), ...[...linked.pointed].filter((r) => !linked.picked.has(r)).map((r) => `${r}:pointed`)].join(" ") : undefined}
-            onWheel={onWheel}
             onMouseDown={onDown}
             onMouseUp={onUp}
             onMouseMove={onMove}

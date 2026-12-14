@@ -13,6 +13,7 @@
  * - Compact CSR adjacency for O(deg) neighbor lookups in tooltips & inspector
  */
 import { edgeStyle, flowWidths } from '../../domain/world/graph-layout.js';
+import { attachTrackpadGestures } from './trackpad.js';
 import {
     hashString32,
     buildGraphEngine,
@@ -1440,13 +1441,25 @@ export function renderGraph(el, ctx) {
             }
         });
 
-        c.addEventListener('wheel', e => {
-            e.preventDefault();
-            zoomSphereCamera(kept.cam, Math.exp(e.deltaY * 0.0012));
-            kept.cam.lastTouched = performance.now?.() ?? Date.now();
-            emitState({ throttle: true });
-            schedule();
-        }, { passive: false });
+        attachTrackpadGestures(c, {
+            onZoom(factor) {
+                zoomSphereCamera(kept.cam, 1 / factor);
+                kept.cam.lastTouched = performance.now?.() ?? Date.now();
+                emitState({ throttle: true });
+                schedule();
+            },
+            onPan(dx, dy, e) {
+                if (e.deltaX !== 0 || e.shiftKey) {
+                    kept.cam.yaw += dx * 0.005;
+                    kept.cam.pitch = Math.max(-1.45, Math.min(1.45, kept.cam.pitch + dy * 0.005));
+                } else {
+                    zoomSphereCamera(kept.cam, Math.exp(-dy * 0.0012));
+                }
+                kept.cam.lastTouched = performance.now?.() ?? Date.now();
+                emitState({ throttle: true });
+                schedule();
+            },
+        });
 
         c.addEventListener('touchstart', e => {
             if (e.touches.length === 1) {

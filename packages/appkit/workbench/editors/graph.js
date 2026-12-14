@@ -25,6 +25,7 @@
    nodes carry, and the table lists that number. The globe, the 2.5D graph and the table are surfaces of the same run. */
 import { h, button, tool, notice } from '../dom.js';
 import { icon } from '../icons.js';
+import { attachTrackpadGestures } from '../trackpad.js';
 import { parseGraphDefinition, resolveGraph, searchGraph, NODE_STATUSES } from '../../../domain/world/graphs.js';
 import { folderSource, isFolderGraphFile } from '../../../domain/world/folder-graph.js';
 import { outreachSource } from '../../../domain/world/outreach.js';
@@ -493,7 +494,28 @@ export default {
             if (n) hop(n.id);
         });
         canvas.addEventListener('pointercancel', () => { drag = null; });
-        canvas.addEventListener('wheel', e => { e.preventDefault(); zoomed = true; cam.zoom = Math.max(.3, Math.min(3, cam.zoom * Math.exp(-e.deltaY * .001))); draw(); persist(); }, { passive: false });
+        const detachGestures = attachTrackpadGestures(canvas, {
+            onZoom(factor) {
+                zoomed = true;
+                cam.zoom = Math.max(.3, Math.min(3, cam.zoom * factor));
+                draw();
+                persist();
+            },
+            onPan(dx, dy, e) {
+                anim = null;
+                if (e.shiftKey) {
+                    cam.yaw += dx * .006;
+                    cam.pitch = Math.max(.35, Math.min(Math.PI / 2, cam.pitch - dy * .004));
+                    turn.value = Math.round(cam.yaw * 180 / Math.PI);
+                    tilt.value = Math.round(cam.pitch * 180 / Math.PI);
+                } else {
+                    cam.panX += dx;
+                    cam.panY += dy;
+                }
+                draw();
+                persist();
+            },
+        });
         canvas.addEventListener('keydown', e => { if (e.key === 'Escape' && trail.length) hop(trail.pop(), { push: false }); });
         // A read-only debug/automation hook: where a node is on screen now (the browser check uses it).
         Object.defineProperty(canvas, '__explorer', { value: { screenOf: id => { const n = shown?.nodes.find(x => x.id === id), { w, h: ht } = size(); return n ? project(n, camFor(), w, ht) : null; }, focus: () => focus, animating: () => !!anim }, enumerable: false });
@@ -507,6 +529,6 @@ export default {
         const refreshTimer = pages ? setInterval(refresh, 15000) : null;
         document.addEventListener('visibilitychange', refresh);
         const stopWatch = pages && typeof ctx.source?.watch === 'function' ? ctx.source.watch(refresh, { path: ctx.path ?? file.name }) : null;
-        return () => { alive = false; loadTicket++; pages?.dispose(); clearTimeout(searchTimer); clearInterval(refreshTimer); stopWatch?.(); document.removeEventListener('visibilitychange', refresh); if (raf) cancelAnimationFrame(raf); ro?.disconnect(); spaces?.dispose(); ctx.surface?.setPanels([]); };
+        return () => { alive = false; loadTicket++; detachGestures(); pages?.dispose(); clearTimeout(searchTimer); clearInterval(refreshTimer); stopWatch?.(); document.removeEventListener('visibilitychange', refresh); if (raf) cancelAnimationFrame(raf); ro?.disconnect(); spaces?.dispose(); ctx.surface?.setPanels([]); };
     },
 };

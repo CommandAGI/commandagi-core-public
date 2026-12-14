@@ -12,7 +12,7 @@ export { ToolSearch } from "./ToolSearch";
 export { ToolHub, type HubTool, type HubHue } from "./ToolHub";
 export { ThumbGrid, Filmstrip, type Thumb, type FilmFrame } from "./ThumbGrid";
 export { useCommands, rankCommands, fuzzyScore, type StudioCommand, type CommandSet } from "./useCommands";
-export { matchesShortcut, showShortcut, isTyping, ownsKeys } from "./keys";
+export { matchesShortcut, showShortcut, isTyping, isAnnotating, ownsKeys } from "./keys";
 export { KitIcon } from "./icons";
 // The floating actions under a selection are the selection palette (one implementation; `max` gives it the "…").
 export { SelectionPalette, resolveSelectionPalette, rectFrom, type SelectionPaletteAction, type SelectionPaletteSource } from "../../_shared/SelectionPalette";

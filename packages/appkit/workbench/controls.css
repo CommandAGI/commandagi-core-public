@@ -22,11 +22,11 @@
   --cagi-ctrl-focus-ring: hsl(var(--brand, 45 86% 69%) / .38);
   --cagi-ctrl-shadow: 0 18px 44px -12px hsl(0 0% 0% / .72), 0 4px 14px -4px hsl(0 0% 0% / .52);
   --cagi-ctrl-thumb-shadow: 0 1px 3px hsl(0 0% 0% / .48);
-  --cagi-ctrl-h: 32px;
-  --cagi-ctrl-h-sm: 26px;
-  --cagi-ctrl-h-xs: 24px;
-  --cagi-ctrl-radius: 8px;
-  --cagi-ctrl-pop-radius: 12px;
+  --cagi-ctrl-h: 30px;
+  --cagi-ctrl-h-sm: 24px;
+  --cagi-ctrl-h-xs: 22px;
+  --cagi-ctrl-radius: 4px;
+  --cagi-ctrl-pop-radius: 6px;
   --cagi-ctrl-ease: cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -117,8 +117,40 @@
 :root button.cagi-combo.cagi-combo--sm,
 :root button.cagi-combo[data-cagi-proxy-for="select"] {
   height: var(--cagi-ctrl-h-sm);
-  padding: 0 8px 0 9px;
-  font-size: var(--fs-caption, 12px);
+  padding: 0 7px 0 8px;
+  border-radius: var(--cagi-ctrl-radius);
+  font-size: 11.5px;
+}
+
+/* Prevent combo-within-a-combo when progressive enhancement upgrades a <select> inside a
+   studio SelectField (`[data-field-box]`): dissolve the outer wrapper chrome and duplicate chevron
+   so only the single crisp `.cagi-combo` button renders. */
+:root [data-field-box]:has(> [data-cagi-proxy-for="select"]) {
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+:root [data-field-box]:has(> [data-cagi-proxy-for="select"]) > [data-select-chevron],
+:root [data-field-box]:has(> [data-cagi-proxy-for="select"]) > svg {
+  display: none !important;
+}
+:root [data-field-box] > button.cagi-combo[data-cagi-proxy-for="select"] {
+  width: 100%;
+  height: 24px;
+  min-width: 0;
+  border-radius: var(--cagi-ctrl-radius);
+}
+:root [data-options-bar] [data-field-box] > button.cagi-combo[data-cagi-proxy-for="select"],
+:root .cagi-toolrow [data-field-box] > button.cagi-combo[data-cagi-proxy-for="select"] {
+  height: 24px;
+  background: transparent;
+  border-color: var(--cagi-ctrl-border);
+}
+:root [data-options-bar] [data-field-box] > button.cagi-combo[data-cagi-proxy-for="select"]:hover:not(:disabled),
+:root .cagi-toolrow [data-field-box] > button.cagi-combo[data-cagi-proxy-for="select"]:hover:not(:disabled) {
+  background: var(--cagi-ctrl-hover);
+  border-color: var(--cagi-ctrl-border-hover);
 }
 :root button.cagi-combo.cagi-combo--xs,
 .toolbar button.cagi-combo[data-cagi-proxy-for="select"],

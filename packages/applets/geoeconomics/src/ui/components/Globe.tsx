@@ -17,6 +17,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@commandagi/ui";
+import { useTrackpadGestures } from "@commandagi/appkit-ui";
 import { useGeo } from "../lib/store";
 import { entityLocation } from "@commandagi/app-geoeconomics/world";
 import {
@@ -188,16 +189,24 @@ export function Globe({
     drag.current = null;
   };
   // Mercator zooms to sub-country / regional detail (vector coastlines stay crisp); the globe caps lower.
-  const onWheel = (e: React.WheelEvent) =>
-    setCamera({
-      scale: Math.max(
-        120,
-        Math.min(
-          isMap ? MAP_MAX_SCALE : GLOBE_MAX_SCALE,
-          camera.scale * Math.exp(-e.deltaY * 0.0015),
+  useTrackpadGestures(ref, {
+    onZoom(factor) {
+      setCamera({
+        scale: Math.max(
+          120,
+          Math.min(isMap ? MAP_MAX_SCALE : GLOBE_MAX_SCALE, camera.scale * factor),
         ),
-      ),
-    });
+      });
+    },
+    onPan(dx, dy) {
+      if (isMap && proj.invert) {
+        const c = proj.invert([size.w / 2 - dx, size.h / 2 - dy]);
+        if (c) setCamera({ centerLng: c[0], centerLat: clamp(c[1], -85, 85) });
+      } else {
+        setCamera(dragRotate(vp, dx, dy));
+      }
+    },
+  });
 
   const isSel = (kind: string, id: string) => selection?.kind === kind && selection.id === id;
 
@@ -214,7 +223,6 @@ export function Globe({
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onWheel={onWheel}
         onPointerLeave={() => setHover(null)}
       >
         {/* Ocean background: the globe's sphere disc, or a full-bleed rect for the mercator map. */}

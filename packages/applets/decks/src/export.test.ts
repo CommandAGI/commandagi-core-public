@@ -298,3 +298,44 @@ test("a PowerPoint holds every picture of the slide in the order of the code: th
   const media = Object.keys(zip).filter((n) => n.startsWith("ppt/media/"));
   assert.ok(media.some((n) => n.endsWith(".gif")) && !media.some((n) => n.endsWith(".webp")));
 });
+
+test("PDF export draws math arrows, inequalities, radicals and checkmarks via Symbol/ZapfDingbats without dropping runs", async () => {
+  const deck = `export default () => (
+    <deck name="Symbols">
+      <slide layout="Blank">
+        <text x={40} y={40} w={800} h={80} fontSize={24} fontFamily="Helvetica">ASP $5k → $1.2k · Signals ≥20 mm · √N · ✅ Done</text>
+      </slide>
+    </deck>
+  );`;
+  const g = fromCode(deck);
+  const file = await exportDeckFile(g, "pdf", "Symbols");
+  assert.equal(file.degradations.filter((c) => c === "text-unencodable").length, 0, file.degradations.join(", "));
+
+  const pdf = await PDFDocument.load(file.bytes);
+  const page = pdf.getPage(0);
+  const fonts = page.node.Resources()!.lookup(PDFName.of("Font"), PDFDict);
+  const baseFonts = [...fonts.entries()].map(([, ref]) =>
+    String((pdf.context.lookup(ref as PDFRef) as PDFDict).get(PDFName.of("BaseFont"))),
+  );
+  assert.ok(baseFonts.some((f) => f.includes("Helvetica")), baseFonts.join(", "));
+  assert.ok(baseFonts.some((f) => f.includes("Symbol")), baseFonts.join(", "));
+  assert.ok(baseFonts.some((f) => f.includes("ZapfDingbats")), baseFonts.join(", "));
+});
+
+test("PDF export clips fit='cover' images to their declared box", async () => {
+  const deck = `export default () => (
+    <deck name="CoverClip">
+      <slide layout="Blank">
+        <image src="${PNG_1x1}" x={50} y={50} w={400} h={100} fit="cover" />
+      </slide>
+    </deck>
+  );`;
+  const g = fromCode(deck);
+  const file = await exportDeckFile(g, "pdf", "CoverClip");
+  const pdf = await PDFDocument.load(file.bytes);
+  const page = pdf.getPage(0);
+  const contents = page.node.Contents();
+  const parts = contents instanceof PDFArray ? contents.asArray().map((r) => pdf.context.lookup(r)) : [contents];
+  const ops = parts.map((p) => Buffer.from(decodePDFRawStream(p as PDFRawStream).decode()).toString("latin1")).join("\n");
+  assert.match(ops, /\bW\s+n\b/, "cover-fit image should be clipped to its box");
+});

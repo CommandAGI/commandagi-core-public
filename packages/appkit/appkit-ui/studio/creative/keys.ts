@@ -41,15 +41,101 @@ export function showShortcut(shortcut: string): string {
   return [...order.map((m) => (m === "Mod" ? "Ctrl" : m)), key].join("+");
 }
 
-/** True when a keydown is typing into a field: bare-key tool shortcuts must not fire then. */
-export function isTyping(target: EventTarget | null): boolean {
-  const el = target as HTMLElement | null;
-  if (!el || !el.tagName) return false;
-  if (el.isContentEditable) return true;
-  if (el.tagName === "TEXTAREA" || el.tagName === "SELECT") return true;
-  if (el.tagName === "INPUT") {
-    const type = (el as HTMLInputElement).type;
+const ANNOTATION_UI_SELECTOR = ".pane-ann-stage, .pane-ann-composer, .pane-ann-rail, [data-annotation-ui]";
+const FOCUSABLE_TAGS = new Set(["A", "AREA", "AUDIO", "BUTTON", "IFRAME", "INPUT", "SELECT", "SUMMARY", "TEXTAREA", "VIDEO"]);
+
+function isEditableElement(el: unknown): boolean {
+  const node = el as HTMLElement | null;
+  if (!node || !node.tagName) return false;
+  if (node.isContentEditable) return true;
+  if (node.tagName === "TEXTAREA" || node.tagName === "SELECT") return true;
+  if (node.tagName === "INPUT") {
+    const type = (node as HTMLInputElement).type;
     return !["checkbox", "radio", "range", "button", "color"].includes(type);
+  }
+  if (node.getAttribute?.("role") === "textbox") return true;
+  return false;
+}
+
+function deepActiveElement(): Element | null {
+  if (typeof document === "undefined") return null;
+  let el: Element | null = document.activeElement;
+  while (el && (el as HTMLElement).shadowRoot?.activeElement) {
+    el = (el as HTMLElement).shadowRoot!.activeElement;
+  }
+  return el;
+}
+
+function resolveTargetElement(targetOrEvent: Event | EventTarget | null): Element | null {
+  if (!targetOrEvent) return null;
+  let raw: unknown = targetOrEvent;
+  if (typeof (targetOrEvent as Event).composedPath === "function") {
+    const path = (targetOrEvent as Event).composedPath();
+    raw = path[0] ?? (targetOrEvent as Event).target;
+  } else if (typeof targetOrEvent === "object" && "target" in targetOrEvent && !("tagName" in targetOrEvent)) {
+    raw = (targetOrEvent as Event).target;
+  }
+  if (!raw || typeof raw !== "object") return null;
+  const node = raw as Node;
+  if (node.nodeType === 3) return node.parentElement;
+  return "tagName" in node ? (node as Element) : null;
+}
+
+function isInShadowRoot(el: Element | null): boolean {
+  if (!el || typeof ShadowRoot === "undefined") return false;
+  return el.getRootNode?.() instanceof ShadowRoot;
+}
+
+/** True when `el` is part of a foreign overlay outside `#app` (e.g. a browser annotation extension). */
+function isExternalOverlayElement(el: Element | null): boolean {
+  if (!el || typeof document === "undefined") return false;
+  if (el === document.body || el === document.documentElement) return false;
+  if (isInShadowRoot(el) || !!(el as HTMLElement).shadowRoot) return true;
+  const appRoot = document.getElementById("app");
+  if (!appRoot || appRoot.contains(el)) return false;
+  if (el.closest?.("dialog, .menu, .sheet-scrim, .setm-bg, .toast, [data-cagi-overlay]")) return false;
+  if (isEditableElement(el)) return true;
+  // A closed shadow root retargets document.activeElement to a non-focusable host container outside #app.
+  if (el === document.activeElement && !FOCUSABLE_TAGS.has(el.tagName) && !(el as HTMLElement).isContentEditable && !el.hasAttribute("tabindex")) {
+    return true;
+  }
+  return false;
+}
+
+/** True when a keydown is typing into a field (including Shadow DOM fields): bare-key tool shortcuts must not fire then. */
+export function isTyping(target: EventTarget | Event | null): boolean {
+  const el = resolveTargetElement(target);
+  if (isEditableElement(el)) return true;
+  if (el && (el as HTMLElement).shadowRoot?.activeElement) {
+    let inner: Element | null = (el as HTMLElement).shadowRoot!.activeElement;
+    while (inner && (inner as HTMLElement).shadowRoot?.activeElement) {
+      inner = (inner as HTMLElement).shadowRoot!.activeElement;
+    }
+    if (isEditableElement(inner)) return true;
+  }
+  if (isExternalOverlayElement(el)) return true;
+  return false;
+}
+
+/**
+ * True when keyboard focus or the event target is inside an annotation UI (CommandAGI's pane annotation
+ * composer/rail or an external annotation overlay such as a Shadow DOM extension widget).
+ */
+export function isAnnotating(targetOrEvent?: Event | EventTarget | null): boolean {
+  const el = resolveTargetElement(targetOrEvent ?? null);
+  const active = typeof document !== "undefined" ? document.activeElement : null;
+  const deep = deepActiveElement();
+  for (const node of [el, active, deep]) {
+    if (!node) continue;
+    if (node.closest?.(ANNOTATION_UI_SELECTOR)) return true;
+    if (isExternalOverlayElement(node)) return true;
+  }
+  if (targetOrEvent && typeof (targetOrEvent as Event).composedPath === "function") {
+    for (const item of (targetOrEvent as Event).composedPath()) {
+      if (item && typeof (item as Element).matches === "function" && (item as Element).matches(ANNOTATION_UI_SELECTOR)) {
+        return true;
+      }
+    }
   }
   return false;
 }
@@ -60,6 +146,7 @@ export function isTyping(target: EventTarget | null): boolean {
  */
 export function ownsKeys(scope: HTMLElement | null): boolean {
   if (!scope || !scope.isConnected) return false;
+  if (isAnnotating()) return false;
   const active = document.activeElement;
   if (active && active !== document.body && scope.contains(active)) return true;
   if (active && active !== document.body && !scope.contains(active)) {

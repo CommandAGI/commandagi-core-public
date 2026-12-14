@@ -12,6 +12,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { View2D } from "@commandagi/2d-core/2d/view";
+import { isAnnotating, isTyping } from "@commandagi/appkit-ui/studio/creative";
 import { IconButton, Icons } from "@commandagi/ui";
 import { SlideSurface } from "./SlideSurface";
 import type { ImageBytes } from "../export";
@@ -80,6 +81,7 @@ export function Present({
       setIndex((i) => Math.max(0, i - 1));
     };
     const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || isAnnotating(e) || isTyping(e)) return;
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
         e.preventDefault();
         next();

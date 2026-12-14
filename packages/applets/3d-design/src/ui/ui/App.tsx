@@ -57,7 +57,6 @@ import { WalkOverlay } from "./walk/WalkMode";
 import { RightPanel } from "./RightPanel";
 import { SketchPlanePrompt } from "./SketchPlanePrompt";
 import { SketchPinPrompt } from "./SketchPinPrompt";
-import { PlacementEditor } from "./PlacementEditor";
 import { SculptMode, SculptOptions } from "./SculptMode";
 import { PaintMode, PaintOptions } from "./PaintMode";
 import { ThreeDTimeline } from "./ThreeDTimeline";
@@ -884,7 +883,6 @@ export function App({
                     <CadLayerOverlay />
                     {focused && (
                       <>
-                        <PlacementEditor />
                         <SketchPlanePrompt />
                         <SketchPinPrompt />
                         <ArmedPickPrompt />

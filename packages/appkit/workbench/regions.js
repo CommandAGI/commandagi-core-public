@@ -94,9 +94,15 @@ export function scrollEdges(root) {
         const t = e.target;
         if (!t?.closest)
             return;
-        const head = t.closest('.dock, .detail')?.querySelector(':scope > .panel-header, :scope > .detail-head');
+        const host = t.closest('.dock, .detail');
+        const head = host?.querySelector(':scope > .panel-header, :scope > .detail-head');
         const box = head?.getBoundingClientRect();
-        if (!head || !box?.height || head.contains(t) || Math.abs(t.getBoundingClientRect().top - box.bottom) > 2)
+        if (!head || !box?.height || head.contains(t))
+            return;
+        const tTop = t.getBoundingClientRect().top;
+        const hostTop = host.getBoundingClientRect().top;
+        // Support both in-flow headers (scroller starts at head bottom) and floating/feathered overlay headers (scroller starts at pane/dock top).
+        if (Math.abs(tTop - box.bottom) > 2 && Math.abs(tTop - hostTop) > 2)
             return;
         head.classList.toggle('scrolled', t.scrollTop > 0);
     };

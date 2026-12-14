@@ -9,6 +9,7 @@
 
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { cn } from "@commandagi/ui";
+import { useTrackpadGestures } from "@commandagi/appkit-ui";
 import { KitIcon, showShortcut } from "@commandagi/appkit-ui/studio/creative";
 import {
   addClip,
@@ -74,6 +75,7 @@ export function Arrange({
   onArm,
   onAddTrack,
   onOpenEditor,
+  onZoom,
 }: {
   graph: OpGraph;
   tracks: TrackView[];
@@ -93,6 +95,7 @@ export function Arrange({
   onArm: (trackId: string) => void;
   onAddTrack: () => void;
   onOpenEditor: () => void;
+  onZoom?: (factor: number) => void;
 }) {
   const t = useTranslations("editors.music.arrange");
   const bar = beatsPerBar(master.timeSig);
@@ -103,6 +106,22 @@ export function Arrange({
   const reorder = useRef<{ trackId: string; y0: number; moving: boolean } | null>(null);
   const scrubbing = useRef(false);
   const body = useRef<HTMLDivElement>(null);
+  useTrackpadGestures(body, {
+    onZoom(factor, cursor) {
+      if (!onZoom) return;
+      const el = body.current;
+      const rect = el?.getBoundingClientRect();
+      const offsetX = el && rect ? Math.max(0, cursor.clientX - rect.left - HEADER_W) : 0;
+      const beatAtCursor = el ? (el.scrollLeft + offsetX) / pxPerBeat : 0;
+      onZoom(factor);
+      if (el) {
+        const nextPpb = pxPerBeat * factor;
+        requestAnimationFrame(() => {
+          el.scrollLeft = Math.max(0, beatAtCursor * nextPpb - offsetX);
+        });
+      }
+    },
+  });
   const selectedTrack = trackOf(tracks, sel)?.trackId;
   const selectedClip = clipOfSelection(sel);
   const spb = secondsPerBeat(master.tempo, 0);

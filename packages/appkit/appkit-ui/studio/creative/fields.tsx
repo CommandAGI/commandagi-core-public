@@ -358,7 +358,7 @@ export function SelectField<V extends string>({
   className?: string;
 }) {
   return (
-    <span data-field-box="" className={cn("border-line-strong hover:border-text-soft focus-within:border-accent focus-within:shadow-[inset_0_-1px_0_var(--accent)] border-0 border-b bg-transparent relative inline-flex h-6 min-w-0 items-center", className)}>
+    <span data-field-box="" data-select-field="" className={cn("border-line-strong hover:border-text-soft focus-within:border-accent focus-within:shadow-[inset_0_-1px_0_var(--accent)] border-0 border-b bg-transparent relative inline-flex h-6 min-w-0 items-center", className)}>
       <select
         aria-label={label}
         value={value}
@@ -371,7 +371,7 @@ export function SelectField<V extends string>({
           </option>
         ))}
       </select>
-      <svg aria-hidden width="10" height="10" viewBox="0 0 24 24" className="text-muted pointer-events-none absolute right-1.5" fill="none" stroke="currentColor" strokeWidth="2.5">
+      <svg data-select-chevron="" aria-hidden width="10" height="10" viewBox="0 0 24 24" className="text-muted pointer-events-none absolute right-1.5" fill="none" stroke="currentColor" strokeWidth="2.5">
         <path d="m6 9 6 6 6-6" />
       </svg>
     </span>
@@ -399,7 +399,7 @@ export function SegmentedField<V extends string>({
     group.current?.querySelectorAll<HTMLButtonElement>("[role=radio]")[i]?.focus();
   };
   return (
-    <span ref={group} role="radiogroup" aria-label={label} className="border-line inline-flex h-6 overflow-hidden rounded-sm border">
+    <span ref={group} role="radiogroup" aria-label={label} className="border-line inline-flex h-6 overflow-hidden rounded-[4px] border">
       {options.map((o, i) => (
         <button
           key={o.value}

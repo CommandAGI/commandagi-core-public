@@ -13,6 +13,7 @@ import { importKicad } from "../model/kicad-import";
 import { fillZones } from "../lib/engine/zone-fill";
 import { drawPcb, type PcbRenderOpts } from "./render/pcb-render";
 import { View2D, point } from "@commandagi/2d-core/2d/view";
+import { useTrackpadGestures } from "@commandagi/appkit-ui";
 import { boardBBox } from "./render/pcb-bbox";
 import { useTranslations } from "../messages";
 
@@ -124,6 +125,26 @@ export default function PcbPreview({ url, className }: Props) {
     return () => ro.disconnect();
   }, [fit]);
 
+  useTrackpadGestures(canvasRef, {
+    onZoom(factor, cursor) {
+      const doc = docRef.current;
+      const wrap = wrapRef.current;
+      if (!doc || !wrap) return;
+      const r = wrap.getBoundingClientRect();
+      view.current = view.current.zoomAt(
+        point("client", cursor.clientX - r.left, cursor.clientY - r.top),
+        factor,
+        { min: 0.05, max: 5000 },
+      );
+      draw();
+    },
+    onPan(dx, dy) {
+      if (!docRef.current) return;
+      view.current = view.current.panBy(dx, dy);
+      draw();
+    },
+  });
+
   if (error) {
     return (
       <div className="bg-bg text-muted grid h-full w-full place-items-center p-4 text-center text-xs">
@@ -141,19 +162,6 @@ export default function PcbPreview({ url, className }: Props) {
       <canvas
         ref={canvasRef}
         className="block h-full w-full"
-        onWheel={(e) => {
-          const doc = docRef.current;
-          const wrap = wrapRef.current;
-          if (!doc || !wrap) return;
-          const r = wrap.getBoundingClientRect();
-          const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
-          view.current = view.current.zoomAt(
-            point("client", e.clientX - r.left, e.clientY - r.top),
-            factor,
-            { min: 0.05, max: 5000 },
-          );
-          draw();
-        }}
         onPointerDown={(e) => {
           (e.target as HTMLElement).setPointerCapture(e.pointerId);
           drag.current = { x: e.clientX, y: e.clientY, view: view.current };

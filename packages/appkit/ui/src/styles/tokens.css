@@ -1239,8 +1239,8 @@ body {
   width: auto;
   min-width: 28px;
   height: 28px;
-  padding: 0 6px;
-  border-radius: var(--r-md, 6px);
+  padding: 0 8px;
+  border-radius: var(--r-xs, 4px);
   color: var(--text-soft);
   font-size: 12px;
   font-weight: 500;
@@ -1248,6 +1248,35 @@ body {
   letter-spacing: 0;
   text-transform: none;
   font-variant-caps: normal;
+}
+
+/* Flush ribbon variant (Sheets toolbar): exact-fit full-height rectangular buttons with hairline borders
+   instead of rounded padded containers sitting inside containers. */
+.cagi-ribbon.cagi-ribbon-flush {
+  padding: 0;
+  gap: 0;
+  height: 100%;
+  align-items: stretch;
+}
+.cagi-ribbon.cagi-ribbon-flush .cagi-ribbon-group {
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  height: 100%;
+  align-items: stretch;
+}
+.cagi-ribbon.cagi-ribbon-flush .cagi-ribbon-tile,
+.cagi-ribbon.cagi-ribbon-flush .cagi-ribbon-group > button,
+.cagi-ribbon.cagi-ribbon-flush .cagi-ribbon-group > * > button {
+  height: 100%;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 0;
+  border-right: 1px solid var(--line);
+}
+.cagi-ribbon.cagi-ribbon-flush .cagi-ribbon-group > *:last-child > button,
+.cagi-ribbon.cagi-ribbon-flush .cagi-ribbon-group > button:last-child {
+  border-right: 1px solid var(--line);
 }
 .cagi-ribbon-friendly .cagi-ribbon-tile:hover:not(:disabled),
 .cagi-ribbon-friendly .cagi-ribbon-group > button:hover:not(:disabled),
