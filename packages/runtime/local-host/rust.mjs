@@ -103,7 +103,13 @@ function groupRss(pgid) {
                 kb += r || 0;
         }
         resolve(kb * 1024);
-    }));
+    })).catch(error => {
+        // A denied spawn can reject before ps has a callback. Keep the
+        // same unavailable reading as a callback error on these platforms.
+        if (['EPERM', 'EACCES', 'ENOENT'].includes(error.code))
+            return null;
+        throw error;
+    });
 }
 
 /**
