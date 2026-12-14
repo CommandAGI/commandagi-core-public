@@ -302,8 +302,12 @@ function placeOfficeWorkers(people,bodies,name) {
     const floor=bodies.find(b=>b.id==='floor');
     const occupied=new Map();
     const clear=(h,at)=>{
-        if(!floor || Math.abs(at[0]-floor.at[0])>floor.shape.hx-.32 ||
-            Math.abs(at[1]-floor.at[1])>floor.shape.hy-.32)return false;
+        // Reserve a turning step around the hips. A torso-only check
+        // allowed a toe to catch a chair as the worker faced a speaker.
+        // The seat transfer below deliberately starts closer to its pan.
+        const sweep=Math.max(.40,.25*(h.look.height_m??1.74));
+        if(!floor || Math.abs(at[0]-floor.at[0])>floor.shape.hx-sweep ||
+            Math.abs(at[1]-floor.at[1])>floor.shape.hy-sweep)return false;
         for(const p of occupied.values())
             if(Math.hypot(at[0]-p.at[0],at[1]-p.at[1])<.65)return false;
         for(const b of bodies){
@@ -316,8 +320,9 @@ function placeOfficeWorkers(people,bodies,name) {
             const dx=at[0]-b.at[0],dy=at[1]-b.at[1];
             const yaw=b.rot?2*Math.atan2(b.rot[2],b.rot[3]):0;
             const c=Math.cos(yaw),s=Math.sin(yaw);
-            if(Math.abs(c*dx+s*dy)<(hx??r??0)+.23 &&
-                Math.abs(-s*dx+c*dy)<(hy??r??0)+.23)return false;
+            const x=Math.max(0,Math.abs(c*dx+s*dy)-(hx??r??0));
+            const y=Math.max(0,Math.abs(-s*dx+c*dy)-(hy??r??0));
+            if(x*x+y*y<sweep*sweep)return false;
         }
         return true;
     };
