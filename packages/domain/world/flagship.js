@@ -11,6 +11,10 @@ import { tagBodyMaterial } from './physical-integrity-audit.js';
 
 export const FLAGSHIPS = Object.freeze({
     'office-1970s': ['office_1970s','simulations/office-1970s/office-1970s.3d.tsx'],
+    'office-1980s': ['office_1970s','simulations/office-1980s/office-1980s.3d.tsx'],
+    'office-1990s': ['modern_office','simulations/office-1990s/office-1990s.3d.tsx'],
+    'office-2000s': ['modern_office','simulations/office-2000s/office-2000s.3d.tsx'],
+    'office-2010s': ['modern_office','simulations/office-2010s/office-2010s.3d.tsx'],
     'office-2020s': ['modern_office','simulations/office-2020s/office-2020s.3d.tsx'],
     'office-2026': ['modern_office','simulations/office-2026/office-2026.3d.tsx'],
     warehouse: ['warehouse_dispatch','simulations/warehouse/warehouse.3d.tsx'],
@@ -264,9 +268,7 @@ export function buildFlagship(spec,opts={},resolve=null,resolveUnit=null) {
         const adjusted=people.map(h=>/sport_top|shorts/.test(h.look.outfit)?
             {...h,look:{...h.look,outfit:'fitted_tee_jeans',top:[.28,.42,.47],bottom:[.19,.22,.25]}}:h).map(h=>name==='office-2026' && h.id==='cleo' && chair ?
             {...h,at:[chair.at[0],chair.at[1]+.24*h.look.height_m,0],yaw:Math.PI/2} : h);
-        ws.humans=adjusted.filter(h=>ws.bodies.every(b=>b.id==='floor'||(name==='office-2026' && h.id==='cleo' && b.id.startsWith('chair-hall-chair-7'))||b.at[2]-(b.shape.hz??0)>1.95||
-            Math.abs(b.at[0]-h.at[0])>(b.shape.hx??b.shape.r??0)+.23 ||
-            Math.abs(b.at[1]-h.at[1])>(b.shape.hy??b.shape.r??0)+.23));
+        ws.humans=placeOfficeWorkers(adjusted,ws.bodies,name);
         ws.humanAgents=ws.humans.map((h,i)=>{
             const peer=ws.humans.filter(p=>p!==h).sort((a,b)=>distance(h,a)-distance(h,b))[0];
             if(name==='office-2026' && h.id==='cleo' && chair)
@@ -292,3 +294,48 @@ export function buildFlagship(spec,opts={},resolve=null,resolveUnit=null) {
     return ws;
 }
 function distance(a,b){return Math.hypot(a.at[0]-b.at[0],a.at[1]-b.at[1]);}
+
+// Preserve already-clear spots first. Search a deterministic sequence of
+// concentric rings only for blocked spawns, before any physics body exists.
+// A blocked seat must never make a worker disappear from the scene.
+function placeOfficeWorkers(people,bodies,name) {
+    const floor=bodies.find(b=>b.id==='floor');
+    const occupied=new Map();
+    const clear=(h,at)=>{
+        if(!floor || Math.abs(at[0]-floor.at[0])>floor.shape.hx-.32 ||
+            Math.abs(at[1]-floor.at[1])>floor.shape.hy-.32)return false;
+        for(const p of occupied.values())
+            if(Math.hypot(at[0]-p.at[0],at[1]-p.at[1])<.65)return false;
+        for(const b of bodies){
+            if(b.id==='floor'||(name==='office-2026' && h.id==='cleo' &&
+                b.id.startsWith('chair-hall-chair-7')))continue;
+            const {hx,hy,hz,r}=b.shape;
+            const halfHeight=hz??r??0;
+            if(b.at[2]-halfHeight>at[2]+Math.max(1.95,h.look.height_m??0) ||
+                b.at[2]+halfHeight<=at[2])continue;
+            const dx=at[0]-b.at[0],dy=at[1]-b.at[1];
+            const yaw=b.rot?2*Math.atan2(b.rot[2],b.rot[3]):0;
+            const c=Math.cos(yaw),s=Math.sin(yaw);
+            if(Math.abs(c*dx+s*dy)<(hx??r??0)+.23 &&
+                Math.abs(-s*dx+c*dy)<(hy??r??0)+.23)return false;
+        }
+        return true;
+    };
+    for(const h of people)if(clear(h,h.at))occupied.set(h.id,h);
+    for(const h of people){
+        if(occupied.has(h.id))continue;
+        search: for(let ring=1;ring<=32;ring++){
+            const radius=.125*ring;
+            for(let i=0;i<8*ring;i++){
+                const angle=h.yaw+Math.PI+i*Math.PI/(4*ring);
+                const at=[h.at[0]+radius*Math.cos(angle),h.at[1]+radius*Math.sin(angle),h.at[2]];
+                if(clear(h,at)){
+                    occupied.set(h.id,{...h,at});
+                    break search;
+                }
+            }
+        }
+        if(!occupied.has(h.id))throw Error('No clear floor space for '+h.id+' in '+name);
+    }
+    return people.map(h=>occupied.get(h.id));
+}
