@@ -7,6 +7,7 @@
  */
 import * as THREE from "three";
 import { skinnedLook, poseSkinned, framePoser, type SkinnedLook, type SkinnedPart, type SkinnedPbr, type SkinnedPbrSet } from "@commandagi/world/sim-mesh.js";
+import { buildDigitalHumanMaterial, updateDigitalHumanWrinkles } from "@commandagi/world/digital-human-materials.js";
 import type { CompiledPerson } from "../../sim/compile";
 
 /** A person's definition and its model's meshes, every scene of its GLB (the host's `model(device, { scenes: "all" })`). */
@@ -82,8 +83,59 @@ function hairRoughnessFactor(partName: string, personId: string): { rough: numbe
   return { rough: Math.min(0.88, Math.max(0.62, 0.74 + jitter)), sheen: 0.56, sheenRough: 0.42 };
 }
 
-function buildPartMaterial(part: SkinnedPart, look: SkinnedLook, lookColors: PersonLookColors | undefined, disposed: () => boolean, personId = ""): THREE.MeshStandardMaterial {
+function buildPartMaterial(part: SkinnedPart, look: SkinnedLook, lookColors: PersonLookColors | undefined, disposed: () => boolean, personId = ""): THREE.Material {
   const rough = part.material?.roughness ?? 0.7;
+  // Universal character backends (charbaby, CC5, MetaHuman, MHR, VRM, Mixamo, Rigify, SMPL-X):
+  // upgrade directly to Digital Human Shaders v2 (10-zone skin SSS, 4-layer eyes, Kajiya-Kay hair, dynamic wrinkles).
+  const dhCfg = part.material?.digitalHuman as Record<string, unknown> | undefined;
+  if (dhCfg) {
+    const pbrMaps = (part.material?.pbrMaps ?? {}) as { baseColor?: number; normal?: number; normalScale?: number; metallicRoughness?: number; aux?: Record<string, number> };
+    const images = look.pbr?.images ?? [];
+    const baseOrig = {
+      name: part.material?.name ?? part.name,
+      vertexColors: !Number.isInteger(pbrMaps.baseColor),
+      roughness: rough,
+      metalness: part.material?.metallic ?? 0,
+      side: THREE.DoubleSide,
+    };
+    const mat = buildDigitalHumanMaterial(THREE, baseOrig, dhCfg, {}) as THREE.MeshPhysicalMaterial;
+    const auxEntries = Object.entries(pbrMaps.aux ?? {});
+    if (Number.isInteger(pbrMaps.baseColor) || Number.isInteger(pbrMaps.normal) || Number.isInteger(pbrMaps.metallicRoughness) || auxEntries.length > 0) {
+      void Promise.all([
+        Number.isInteger(pbrMaps.baseColor) ? decodeEmbeddedTexture(images[pbrMaps.baseColor!], true) : Promise.resolve(null),
+        Number.isInteger(pbrMaps.normal) ? decodeEmbeddedTexture(images[pbrMaps.normal!], false) : Promise.resolve(null),
+        Number.isInteger(pbrMaps.metallicRoughness) ? decodeEmbeddedTexture(images[pbrMaps.metallicRoughness!], false) : Promise.resolve(null),
+        Promise.all(auxEntries.map(async ([slot, imgIdx]) => [slot, await decodeEmbeddedTexture(images[imgIdx], false)] as const)),
+      ]).then(([albedoTex, normalTex, roughTex, auxPairs]) => {
+        if (disposed()) return;
+        if (albedoTex) {
+          mat.map = albedoTex;
+          mat.vertexColors = false;
+        }
+        if (normalTex) {
+          mat.normalMap = normalTex;
+          const ns = pbrMaps.normalScale ?? 0.85;
+          mat.normalScale = new THREE.Vector2(ns, ns);
+        }
+        if (roughTex) {
+          mat.roughnessMap = roughTex;
+        }
+        const u = (mat.userData?.digitalHumanUniforms ?? mat.userData?.charbabyShaderUniforms) as Record<string, { value: unknown }> | undefined;
+        if (u) {
+          for (const [slot, tex] of auxPairs) {
+            if (!tex) continue;
+            if (slot === "sss_thickness" && u.uSssMap) { u.uSssMap.value = tex; if (u.uHasSssMap) u.uHasSssMap.value = 1.0; }
+            if (slot === "micro_normal" && u.uMicroNrm) { u.uMicroNrm.value = tex; if (u.uHasMicroNrm) u.uHasMicroNrm.value = 1.0; }
+            if (slot === "skin_zone_mask" && u.uZoneMask) { u.uZoneMask.value = tex; if (u.uHasZoneMask) u.uHasZoneMask.value = 1.0; }
+            if (slot === "cavity_ao" && u.uCavityAo) { u.uCavityAo.value = tex; if (u.uHasCavityAo) u.uHasCavityAo.value = 1.0; }
+            if (slot === "wrinkle_mask" && u.uWrinkleMask) { u.uWrinkleMask.value = tex; if (u.uHasWrinkleMask) u.uHasWrinkleMask.value = 1.0; }
+          }
+        }
+        mat.needsUpdate = true;
+      });
+    }
+    return mat;
+  }
   if (part.name === "eyes") {
     return new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.08, metalness: 0, clearcoat: 1.0, clearcoatRoughness: 0.05, side: THREE.DoubleSide });
   }
@@ -171,7 +223,7 @@ export class PersonLayer {
   readonly group = new THREE.Group();
   readonly problems: string[] = [];
   private disposed = false;
-  private readonly drawn: { id: string; look: SkinnedLook; geometries: THREE.BufferGeometry[] }[] = [];
+  private readonly drawn: { id: string; look: SkinnedLook; geometries: THREE.BufferGeometry[]; materials: THREE.Material[] }[] = [];
   /** The robots of bodies this layer draws, by id. */
   get ids(): Set<string> {
     return new Set(this.drawn.map((d) => d.id));
@@ -199,6 +251,7 @@ export class PersonLayer {
         });
       }
       const geometries: THREE.BufferGeometry[] = [];
+      const materials: THREE.Material[] = [];
       const lookColors = p.look as PersonLookColors | undefined;
       for (const part of look.meshes) {
         const g = new THREE.BufferGeometry();
@@ -214,14 +267,20 @@ export class PersonLayer {
         g.computeBoundingSphere();
         const mat = buildPartMaterial(part, look, lookColors, () => this.disposed, p.id);
         const mesh = new THREE.Mesh(g, mat);
-        mesh.castShadow = true;
+        const dhShader = (part.material?.digitalHuman as { shader?: string } | undefined)?.shader;
+        if (dhShader === "iris") mesh.renderOrder = 1;
+        else if (dhShader === "eye_occlusion") mesh.renderOrder = 2;
+        else if (dhShader === "cornea") mesh.renderOrder = 3;
+        else if (dhShader === "tearline") mesh.renderOrder = 4;
+        mesh.castShadow = dhShader !== "eye_occlusion" && dhShader !== "tearline";
         mesh.receiveShadow = true;
         mesh.name = `${p.id}/${part.name}`;
         mesh.frustumCulled = false;
         this.group.add(mesh);
         geometries.push(g);
+        materials.push(mat);
       }
-      this.drawn.push({ id: p.id, look, geometries });
+      this.drawn.push({ id: p.id, look, geometries, materials });
     }
   }
 
@@ -247,6 +306,9 @@ export class PersonLayer {
     const { poseOf, clothAt, faceOf } = framePoser(layout, frame);
     for (const d of this.drawn) {
       poseSkinned(d.look, poseOf, clothAt, faceOf);
+      if (d.look.wrinkleWeights) {
+        for (const mat of d.materials) updateDigitalHumanWrinkles(mat, d.look.wrinkleWeights);
+      }
       for (const g of d.geometries) {
         g.getAttribute("position").needsUpdate = true;
         g.getAttribute("normal").needsUpdate = true;

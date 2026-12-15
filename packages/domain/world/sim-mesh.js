@@ -15,6 +15,11 @@ import {
     resolveAnatomySpecFromLook,
     SoftTissueBodySolver,
 } from './human-anatomy.js';
+import {
+    buildUniversalSkinnedLook,
+    mapFacialExpressionToMorphs,
+    computeExpressionWrinkleWeights,
+} from './character-backends.js';
 const SEG = 20, RINGS = 8;
 const tri = (out, n, a, b, c, na, nb, nc) => { out.p.push(...a, ...b, ...c); out.n.push(...(na ?? n), ...(nb ?? n), ...(nc ?? n)); };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -750,6 +755,11 @@ function wornColour(c, tint, out, o) {
  */
 export function skinnedLook(person, meshes, bodies) {
     const P = meshes.find(m => m.person)?.person, look = person.look ?? {}, dyn = floatingDynamics(person.definition), B = P?.bodies?.[look.body];
+    // Universal multi-backend path: charbaby, MHR, Anny, CC5/CC4, MetaHuman, VRM, Mixamo, Rigify, SMPL-X, generic rigged GLBs.
+    if (!P && Array.isArray(meshes) && meshes.some(m => m?.skin && m.positions?.length) && (dyn?.look || look.backend || meshes.some(m => (m?.skin?.joints?.length ?? 0) >= 8 || m?.material?.charbaby || m?.characterMeta?.vrmVersion))) {
+        const universal = buildUniversalSkinnedLook(person, meshes, bodies);
+        if (universal) return universal;
+    }
     if (!P && !dyn?.look)
         return nodesLook(person, meshes, bodies);
     if (!P || !B || !dyn?.look)
@@ -1278,6 +1288,7 @@ const qmat = ([x, y, z, w]) => [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 
  */
 export function poseSkinned(look, poseOf, clothAt = null, faceOf = null) {
     const face = faceOf ? faceOf(look.unit) : null;
+    if (face) look.wrinkleWeights = computeExpressionWrinkleWeights(face);
     const n = look.slots.length, M = new Float64Array(n * 12);
     const boneQuats = new Array(n), boneTrans = new Array(n);
     look.slots.forEach((id, j) => {
@@ -1314,10 +1325,12 @@ export function poseSkinned(look, poseOf, clothAt = null, faceOf = null) {
             }
         }
         if (m.face && face) {
+            const srcRest = rest;
             rest = m.faced ??= new Float32Array(m.rest.length);
-            rest.set(m.rest);
+            rest.set(srcRest);
+            const mappedFace = m.targetNames ? mapFacialExpressionToMorphs(m.targetNames, face) : null;
             for (const u of m.face) {
-                const w = face[u.name];
+                const w = (mappedFace ? mappedFace[u.name] : undefined) ?? face[u.name];
                 if (!w)
                     continue;
                 for (let i = 0; i < u.idx.length; i++) {

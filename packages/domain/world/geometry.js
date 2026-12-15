@@ -162,7 +162,7 @@ export const modelNodeNames = meshes => new Set(meshes.flatMap(m => [m.name, ...
  * material's colour, sRGB) and `base` (COLOR_0 alone): how a view poses it (sim-mesh.js skinned). `scenes: 'all'`
  * reads every scene of the file, each mesh with its scene's `scene` name; else the file's own scene.
  */
-export function parseGLB(buffer, { scenes = null } = {}) {
+export function parseGLB(buffer, { scenes = null, allowAnimations = false, includeCharacterData = false } = {}) {
     const v = new DataView(buffer);
     if (v.byteLength < 20 || v.getUint32(0, true) !== 0x46546c67 || v.getUint32(4, true) !== 2 || v.getUint32(8, true) !== v.byteLength)
         throw Error('invalid GLB 2');
@@ -178,7 +178,8 @@ export function parseGLB(buffer, { scenes = null } = {}) {
             bin = b;
         p += 8 + len;
     }
-    if (!doc || !bin || doc.extensionsRequired?.length || doc.animations?.length)
+    const unsupportedMeshExt = (doc?.extensionsRequired ?? []).filter(ext => ext === 'KHR_draco_mesh_compression' || ext === 'EXT_meshopt_compression' || ext === 'KHR_mesh_quantization' || (!includeCharacterData && !allowAnimations && !ext.startsWith('KHR_materials_') && ext !== 'VRMC_vrm' && ext !== 'VRM'));
+    if (!doc || !bin || unsupportedMeshExt.length || (!allowAnimations && !includeCharacterData && doc.animations?.length))
         throw Error('GLB requires unsupported compression or animation');
     const read = (id) => { const a = doc.accessors[id], view = doc.bufferViews[a.bufferView]; if (a.sparse)
         throw Error('sparse accessor unsupported'); const sizes = { 5121: 1, 5123: 2, 5125: 4, 5126: 4 }, methods = { 5121: 'getUint8', 5123: 'getUint16', 5125: 'getUint32', 5126: 'getFloat32' }, unit = a.normalized ? { 5121: 255, 5123: 65535 }[a.componentType] ?? 1 : 1; const components = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[a.type], size = sizes[a.componentType]; if (!components || !size)
@@ -193,17 +194,41 @@ export function parseGLB(buffer, { scenes = null } = {}) {
     const nodeMatrix = n => { if (n.matrix)
         return n.matrix; const [x, y, z, w] = n.rotation ?? [0, 0, 0, 1], s = n.scale ?? [1, 1, 1], t = n.translation ?? [0, 0, 0]; return [(1 - 2 * y * y - 2 * z * z) * s[0], (2 * x * y + 2 * w * z) * s[0], (2 * x * z - 2 * w * y) * s[0], 0, (2 * x * y - 2 * w * z) * s[1], (1 - 2 * x * x - 2 * z * z) * s[1], (2 * y * z + 2 * w * x) * s[1], 0, (2 * x * z + 2 * w * y) * s[2], (2 * y * z - 2 * w * x) * s[2], (1 - 2 * x * x - 2 * y * y) * s[2], 0, ...t, 1]; };
     const result = [], active = new Set();
+    const nodeWorldPos = new Map();
+    const texImageIndex = (texRef) => {
+        if (texRef === undefined || texRef === null) return undefined;
+        const idx = typeof texRef === 'number' ? texRef : texRef.index;
+        if (typeof idx !== 'number') return undefined;
+        const src = doc.textures?.[idx]?.source;
+        return typeof src === 'number' ? src : undefined;
+    };
+    function collectWorldPositions(id, parent = identity, seen = new Set()) {
+        if (seen.has(id) || !doc.nodes?.[id]) return;
+        seen.add(id);
+        const node = doc.nodes[id];
+        const m = mul(parent, nodeMatrix(node));
+        // Convert glTF Y-up metres → CommandAGI Z-up millimetres.
+        nodeWorldPos.set(id, [m[12] * 1000, -m[14] * 1000, m[13] * 1000]);
+        for (const child of node.children ?? []) collectWorldPositions(child, m, seen);
+        seen.delete(id);
+    }
+    for (const sc of (scenes === 'all' ? doc.scenes ?? [] : [doc.scenes?.[doc.scene ?? 0]].filter(Boolean)))
+        for (const id of sc.nodes ?? []) collectWorldPositions(id, identity);
     function visit(id, parent = identity, scene = null) { if (active.has(id))
         throw Error('cyclic GLB scene'); active.add(id); const node = doc.nodes[id], skin = node.skin !== undefined ? doc.skins?.[node.skin] : null;
         // A skinned mesh's vertices are where its bind pose has them: glTF ignores its node's own transform.
-        const m = skin ? identity : mul(parent, nodeMatrix(node)); if (node.mesh !== undefined)
-        for (const prim of doc.meshes[node.mesh].primitives) {
+        const m = skin ? identity : mul(parent, nodeMatrix(node)); if (node.mesh !== undefined) {
+        const meshObj = doc.meshes[node.mesh];
+        const targetNames = Array.isArray(meshObj?.extras?.targetNames) ? meshObj.extras.targetNames : null;
+        for (const prim of meshObj.primitives) {
             if ((prim.mode ?? 4) !== 4)
                 throw Error('GLB primitive is not triangles');
             const positions = read(prim.attributes.POSITION), indices = prim.indices === undefined ? Array.from({ length: positions.length / 3 }, (_, i) => i) : read(prim.indices);
             const normals = prim.attributes.NORMAL === undefined ? null : read(prim.attributes.NORMAL);
-            const p = [], nn = normals ? [] : undefined;
-            for (const index of indices) {
+            const uvsRaw = prim.attributes.TEXCOORD_0 === undefined ? null : read(prim.attributes.TEXCOORD_0);
+            const p = [], nn = normals ? [] : undefined, uvs = uvsRaw ? new Float32Array(indices.length * 2) : undefined;
+            for (let ki = 0; ki < indices.length; ki++) {
+                const index = indices[ki];
                 const [x, y, z] = positions.slice(index * 3, index * 3 + 3);
                 const q = [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
                 p.push(q[0] * 1000, -q[2] * 1000, q[1] * 1000);
@@ -211,6 +236,10 @@ export function parseGLB(buffer, { scenes = null } = {}) {
                     // Rigid/uniform-scale node transforms only (what CAD exporters emit), so the linear part rotates normals.
                     const [a, b, d] = normals.slice(index * 3, index * 3 + 3), r = [m[0] * a + m[4] * b + m[8] * d, m[1] * a + m[5] * b + m[9] * d, m[2] * a + m[6] * b + m[10] * d], len = Math.hypot(...r) || 1;
                     nn.push(r[0] / len, -r[2] / len, r[1] / len);
+                }
+                if (uvs) {
+                    uvs[ki * 2] = uvsRaw[index * 2];
+                    uvs[ki * 2 + 1] = uvsRaw[index * 2 + 1];
                 }
             }
             const mat = doc.materials?.[prim.material], pbr = mat?.pbrMetallicRoughness ?? {};
@@ -222,16 +251,34 @@ export function parseGLB(buffer, { scenes = null } = {}) {
             const emissiveHex = hasEmissive ? '#' + ef.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, linearToSrgb(v))) * 255).toString(16).padStart(2, '0')).join('') : undefined;
             const extras = mat?.extras && typeof mat.extras === 'object' ? mat.extras : null;
             const emissiveIntensity = hasEmissive ? (mat?.extensions?.KHR_materials_emissive_strength?.emissiveStrength ?? extras?.emissiveIntensity ?? 1) : undefined;
+            const pbrMaps = mat ? {
+                ...(texImageIndex(pbr.baseColorTexture) !== undefined ? { baseColor: texImageIndex(pbr.baseColorTexture) } : {}),
+                ...(texImageIndex(mat.normalTexture) !== undefined ? { normal: texImageIndex(mat.normalTexture), normalScale: mat.normalTexture?.scale ?? 1 } : {}),
+                ...(texImageIndex(pbr.metallicRoughnessTexture) !== undefined ? { metallicRoughness: texImageIndex(pbr.metallicRoughnessTexture) } : {}),
+                ...(texImageIndex(mat.occlusionTexture) !== undefined ? { occlusion: texImageIndex(mat.occlusionTexture), occlusionStrength: mat.occlusionTexture?.strength ?? 1 } : {}),
+                ...(texImageIndex(mat.emissiveTexture) !== undefined ? { emissive: texImageIndex(mat.emissiveTexture) } : {}),
+                ...(extras?.charbaby?.aux_texture_indices ? {
+                    aux: Object.fromEntries(Object.entries(extras.charbaby.aux_texture_indices)
+                        .map(([k, texId]) => [k, texImageIndex(texId)])
+                        .filter(([, imgId]) => imgId !== undefined)),
+                } : {}),
+            } : null;
+            const hasPbrMaps = pbrMaps && Object.keys(pbrMaps).length > 0;
             const material = mat ? {
                 ...(typeof mat.name === 'string' ? { name: mat.name } : {}),
                 metallic: metalness,
                 metalness,
                 roughness: pbr.roughnessFactor ?? 1,
                 ...(typeof alpha === 'number' && alpha < 0.99 ? { opacity: alpha } : {}),
+                ...(mat.alphaMode ? { alphaMode: mat.alphaMode } : {}),
+                ...(typeof mat.alphaCutoff === 'number' ? { alphaCutoff: mat.alphaCutoff } : {}),
+                ...(mat.doubleSided ? { doubleSided: true } : {}),
                 ...(emissiveHex ? { emissive: emissiveHex, emissiveIntensity } : {}),
                 ...(typeof extras?.clearcoat === 'number' ? { clearcoat: extras.clearcoat } : {}),
                 ...(typeof extras?.clearcoatRoughness === 'number' ? { clearcoatRoughness: extras.clearcoatRoughness } : {}),
                 ...(typeof extras?.transmission === 'number' ? { transmission: extras.transmission } : {}),
+                ...(extras?.charbaby && typeof extras.charbaby === 'object' ? { charbaby: extras.charbaby } : {}),
+                ...(hasPbrMaps ? { pbrMaps } : {}),
             } : undefined;
             const color = pbr.baseColorFactor?.slice(0, 3).map(linearToSrgb);
             let skinned = {};
@@ -239,7 +286,9 @@ export function parseGLB(buffer, { scenes = null } = {}) {
                 // glTF's vertex colour is linear and multiplies the material's; a view draws sRGB.
                 const J = read(prim.attributes.JOINTS_0), W = read(prim.attributes.WEIGHTS_0), C = prim.attributes.COLOR_0 === undefined ? null : read(prim.attributes.COLOR_0);
                 const cw = C ? doc.accessors[prim.attributes.COLOR_0].type === 'VEC4' ? 4 : 3 : 0, f = pbr.baseColorFactor ?? [1, 1, 1, 1];
-                const index = new Uint8Array(indices.length * 4), weight = new Float32Array(indices.length * 4), base = new Float32Array(indices.length * 3), colors = new Float32Array(indices.length * 3);
+                // Support >255-bone rigs (MetaHuman, Rigify, CC5) with Uint16Array while preserving Uint8Array for <=255-bone rigs.
+                const IndexArray = skin.joints.length > 255 ? Uint16Array : Uint8Array;
+                const index = new IndexArray(indices.length * 4), weight = new Float32Array(indices.length * 4), base = new Float32Array(indices.length * 3), colors = new Float32Array(indices.length * 3);
                 indices.forEach((i, k) => {
                     for (let c = 0; c < 4; c++) {
                         index[k * 4 + c] = J[i * 4 + c];
@@ -251,10 +300,53 @@ export function parseGLB(buffer, { scenes = null } = {}) {
                         colors[k * 3 + c] = linearToSrgb(lin * f[c]);
                     }
                 });
-                skinned = { colors, skin: { joints: skin.joints.map(j => doc.nodes[j].name), index, weight, base } };
+                const jointWorldPositions = new Float32Array(skin.joints.length * 3);
+                for (let ji = 0; ji < skin.joints.length; ji++) {
+                    const jp = nodeWorldPos.get(skin.joints[ji]);
+                    if (jp) {
+                        jointWorldPositions[ji * 3] = jp[0];
+                        jointWorldPositions[ji * 3 + 1] = jp[1];
+                        jointWorldPositions[ji * 3 + 2] = jp[2];
+                    }
+                }
+                skinned = { colors, skin: { joints: skin.joints.map(j => doc.nodes[j]?.name ?? `joint_${j}`), jointWorldPositions, index, weight, base } };
             }
-            result.push({ ...mesh(p, color, nn), name: node.name, ...(material ? { material } : {}), ...(scene !== null ? { scene } : {}), ...skinned });
-        } for (const child of node.children ?? [])
+            let morphTargets;
+            if ((includeCharacterData || skin) && Array.isArray(prim.targets) && prim.targets.length > 0) {
+                morphTargets = [];
+                for (let ti = 0; ti < prim.targets.length; ti++) {
+                    const tPosAcc = prim.targets[ti]?.POSITION;
+                    if (tPosAcc === undefined) continue;
+                    const rawDelta = read(tPosAcc);
+                    // Store sparse non-zero deltas (vertex indices + mm Z-up dx/dy/dz) so 52+ ARKit targets stay fast & compact.
+                    const idxList = [], deltaList = [];
+                    for (let ki = 0; ki < indices.length; ki++) {
+                        const vi = indices[ki];
+                        const dx = rawDelta[vi * 3] * 1000;
+                        const dy = -rawDelta[vi * 3 + 2] * 1000;
+                        const dz = rawDelta[vi * 3 + 1] * 1000;
+                        if (Math.abs(dx) > 1e-4 || Math.abs(dy) > 1e-4 || Math.abs(dz) > 1e-4) {
+                            idxList.push(ki);
+                            deltaList.push(dx, dy, dz);
+                        }
+                    }
+                    morphTargets.push({
+                        name: targetNames?.[ti] ?? `target_${ti}`,
+                        idx: new Uint32Array(idxList),
+                        d: new Float32Array(deltaList),
+                    });
+                }
+            }
+            result.push({
+                ...mesh(p, color, nn),
+                name: node.name ?? meshObj.name ?? `mesh_${node.mesh}`,
+                ...(uvs ? { uvs } : {}),
+                ...(material ? { material } : {}),
+                ...(scene !== null ? { scene } : {}),
+                ...(morphTargets?.length ? { morphTargets } : {}),
+                ...skinned,
+            });
+        } } for (const child of node.children ?? [])
         visit(child, m, scene); active.delete(id); }
     const all = scenes === 'all';
     for (const [k, sc] of (all ? doc.scenes : [doc.scenes[doc.scene ?? 0]]).entries())
@@ -266,6 +358,36 @@ export function parseGLB(buffer, { scenes = null } = {}) {
     // wear, which a view fits to the look (sim-mesh.js skinnedLook). Read with every scene, and kept on each mesh.
     if (all && doc.extras?.makehuman) {
         result[0].person = personModel(doc, bin);
+    }
+    // Universal character metadata (images, VRM humanoid extension, generator, charbaby/CC5/MetaHuman/MHR extras).
+    const hasRigOrCharExt = includeCharacterData || result.some(r => r.skin || r.material?.charbaby) || doc.extensions?.VRMC_vrm || doc.extensions?.VRM || doc.extras?.charbaby;
+    if (hasRigOrCharExt) {
+        const images = (doc.images ?? []).map(im => {
+            const bv = doc.bufferViews?.[im.bufferView];
+            if (!bv) return null;
+            return { mimeType: im.mimeType ?? 'image/png', bytes: new Uint8Array(bin.slice(bv.byteOffset ?? 0, (bv.byteOffset ?? 0) + bv.byteLength)) };
+        });
+        const vrm1 = doc.extensions?.VRMC_vrm ?? null;
+        const vrm0 = doc.extensions?.VRM ?? null;
+        const vrmHumanBones = {};
+        if (vrm1?.humanoid?.humanBones) {
+            for (const [boneName, spec] of Object.entries(vrm1.humanoid.humanBones)) {
+                const nodeName = doc.nodes?.[spec?.node]?.name;
+                if (nodeName) vrmHumanBones[boneName] = nodeName;
+            }
+        } else if (Array.isArray(vrm0?.humanoid?.humanBones)) {
+            for (const spec of vrm0.humanoid.humanBones) {
+                const nodeName = doc.nodes?.[spec?.node]?.name;
+                if (spec?.bone && nodeName) vrmHumanBones[spec.bone] = nodeName;
+            }
+        }
+        result[0].characterMeta = {
+            generator: doc.asset?.generator ?? null,
+            extras: doc.extras ?? null,
+            vrmVersion: vrm1 ? '1.0' : vrm0 ? '0.x' : null,
+            vrmHumanBones: Object.keys(vrmHumanBones).length ? vrmHumanBones : null,
+            images,
+        };
     }
     return result;
 }
