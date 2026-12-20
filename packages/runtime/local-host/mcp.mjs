@@ -113,6 +113,7 @@ import { declareCompany, companyWriter } from './company-code.mjs';
 import { simRapier } from './sim-rapier.mjs';
 import { G1_TOOLS, createG1Sessions } from './g1-sessions.mjs';
 import { runFleetAction } from './fleet-cli.mjs';
+import { listProfiles, readProfile, writeProfile, openProfileSession } from './profiles.mjs';
 import { CODE_MODE_RUNTIMES, executeCodeMode } from './code-mode.mjs';
 import { sceneDevices } from '../adapters/sim-devices.js';
 import { sceneOf } from '../../domain/world/sim.js';
@@ -412,6 +413,15 @@ export const TOOLS = [
     { name: 'fleet_env_fork', description: 'Fork an existing cloud environment.', inputSchema: obj({ id: str('source environment id'), name: str('optional name for the forked environment') }, ['id']), principal: true },
     { name: 'fleet_env_rm', description: 'Remove (delete) a cloud environment.', inputSchema: obj({ id: str('environment id to remove') }, ['id']), principal: true },
     { name: 'fleet_harnesses', description: 'List available fleet agent harnesses. Read-only.', inputSchema: obj() },
+    // Universal call presence (./fleet-cli.mjs `call join|leave|status`).
+    { name: 'fleet_call_join', description: 'Dispatch a fleet target (computatrum:<id>, env:<id>, or env:<id>/<agent>) to join an audio/video or PSTN call via virtual devices.', inputSchema: obj({ target: str('target address: computatrum:<id>, env:<id>, or env:<id>/<agent>'), destination: str('call URL, URI scheme, or E.164 phone number'), brief: str('optional instructions for what the agent should do on the call'), audioDevice: str('optional virtual audio input/output device name'), videoDevice: str('optional virtual video/camera device name'), record: { type: 'boolean', description: 'record and transcribe the call (requires disclosure)' }, maxSeconds: { type: 'integer', minimum: 1, description: 'optional maximum call duration in seconds' }, platform: { type: 'string', enum: ['pstn', 'webrtc', 'meet', 'zoom', 'teams', 'whatsapp', 'discord', 'facetime'], description: 'optional explicit call platform (auto-detected from destination when omitted)' }, runId: str('optional CommandAGI run id to associate with transcript records'), threadId: str('optional CommandAGI thread id to associate with the call'), wait: { type: 'boolean', description: 'wait until the target reaches a terminal state or timeout' }, harness: str('optional agent harness name to select before joining') }, ['target', 'destination']), principal: true },
+    { name: 'fleet_call_leave', description: 'Gracefully leave/hang up an active call on a fleet target (computatrum:<id>, env:<id>, or env:<id>/<agent>) and stop the target.', inputSchema: obj({ target: str('target address: computatrum:<id>, env:<id>, or env:<id>/<agent>') }, ['target']), principal: true },
+    { name: 'fleet_call_status', description: 'Inspect active call/target status on a fleet target (computatrum:<id>, env:<id>, or env:<id>/<agent>). Read-only.', inputSchema: obj({ target: str('target address: computatrum:<id>, env:<id>, or env:<id>/<agent>') }, ['target']) },
+    // Identity-bound persistent profiles (./profiles.mjs): Drive-backed profiles/<slug>.profile.json records.
+    { name: 'profile_list', description: 'List and validate all identity-bound profiles under <driveDir>/profiles/*.profile.json. Read-only.', inputSchema: obj({ driveDir: str('optional Drive directory path or address containing profiles/ (defaults to the current folder)') }) },
+    { name: 'profile_read', description: 'Read and validate a single identity-bound profile (<driveDir>/profiles/<id>.profile.json). Read-only.', inputSchema: obj({ id: str('profile id (slug)'), driveDir: str('optional Drive directory path or address containing profiles/ (defaults to the current folder)') }, ['id']) },
+    { name: 'profile_write', description: 'Validate (rejecting plaintext secrets) and atomically write an identity-bound profile to <driveDir>/profiles/<id>.profile.json.', inputSchema: obj({ profile: { type: 'object', description: 'identity-bound profile object (secret keys may only hold ${secret:NAME} or ${env:NAME} references; totpSecretRef requires ${secret:NAME})' }, driveDir: str('optional Drive directory path or address containing profiles/ (defaults to the current folder)') }, ['profile']), principal: true },
+    { name: 'profile_open', description: 'Load a validated identity-bound profile, build its deterministic launch prompt, and dispatch a task to its bound fleet target.', inputSchema: obj({ id: str('profile id (slug)'), task: str('task instructions to send to the bound fleet target'), wait: { type: 'boolean', description: 'wait until the target reaches a terminal state or timeout' }, harness: str('optional agent harness name to select before sending'), driveDir: str('optional Drive directory path or address containing profiles/ (defaults to the current folder)') }, ['id', 'task']), principal: true },
     // Phone, Call & SMS proxy tools backed by the host's signed-in CommandAGI platform API client (/phone-lines).
     { name: 'phone_lines', description: 'List phone lines accessible to the signed-in CommandAGI platform account (GET /phone-lines). Read-only.', inputSchema: obj() },
     { name: 'phone_conversations', description: 'List SMS/call conversations on a phone line (GET /phone-lines/:lineId/conversations). Read-only.', inputSchema: obj({ lineId: str('phone line id') }, ['lineId']) },
@@ -2169,6 +2179,53 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
         else if (name === 'fleet_harnesses') {
             argv = ['harnesses'];
         }
+        else if (name === 'fleet_call_join') {
+            const target = String(args.target ?? '').trim();
+            const destination = String(args.destination ?? '').trim();
+            argv = ['call', 'join'];
+            if (args.platform !== undefined)
+                argv.push('--platform', String(args.platform));
+            if (args.brief !== undefined)
+                argv.push('--brief', String(args.brief));
+            if (args.audioDevice !== undefined)
+                argv.push('--audio-device', String(args.audioDevice));
+            if (args.videoDevice !== undefined)
+                argv.push('--video-device', String(args.videoDevice));
+            if (args.record === true)
+                argv.push('--record');
+            if (args.maxSeconds !== undefined)
+                argv.push('--max-seconds', String(args.maxSeconds));
+            if (args.runId !== undefined)
+                argv.push('--run-id', String(args.runId));
+            if (args.threadId !== undefined)
+                argv.push('--thread-id', String(args.threadId));
+            if (args.wait === true)
+                argv.push('--wait');
+            if (args.harness !== undefined)
+                argv.push('--harness', String(args.harness));
+            argv.push('--', String(args.target ?? ''), String(args.destination ?? ''));
+            if (target && destination) {
+                await recordWrite(who, {
+                    action: name,
+                    target,
+                    destination,
+                    ...(args.platform !== undefined ? { platform: String(args.platform) } : {}),
+                    ...(args.record === true ? { record: true } : {}),
+                    ...(args.runId !== undefined ? { runId: String(args.runId) } : {}),
+                    ...(args.threadId !== undefined ? { threadId: String(args.threadId) } : {}),
+                    ...(args.harness !== undefined ? { harness: String(args.harness) } : {}),
+                });
+            }
+        }
+        else if (name === 'fleet_call_leave') {
+            const target = String(args.target ?? '').trim();
+            argv = ['call', 'leave', '--', String(args.target ?? '')];
+            if (target)
+                await recordWrite(who, { action: name, target });
+        }
+        else if (name === 'fleet_call_status') {
+            argv = ['call', 'status', '--', String(args.target ?? '')];
+        }
         else {
             throw Error(`unknown tool ${name}`);
         }
@@ -2184,6 +2241,54 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
             };
         }
         return text(res.data);
+    }
+    /**
+     * Identity-bound profile MCP tools (./profiles.mjs): list, read, validate and atomically write
+     * Drive-backed `profiles/<slug>.profile.json` records (without logging secret refs/values in
+     * writes.jsonl), and dispatch profile sessions through the host's fleet options.
+     */
+    async function profileToolAs(name, who, args = {}) {
+        const rawDriveDir = args.driveDir ?? here.folder();
+        if (typeof rawDriveDir !== 'string' || !rawDriveDir.trim())
+            throw Error(`${name}: driveDir is required (pass driveDir or focus a folder)`);
+        const driveDir = isAddress(rawDriveDir) && typeof here?.pathOf === 'function'
+            ? here.pathOf(rawDriveDir)
+            : rawDriveDir;
+        if (name === 'profile_list') {
+            return text(await listProfiles(driveDir));
+        }
+        if (name === 'profile_read') {
+            return text(await readProfile(driveDir, String(args.id ?? '')));
+        }
+        if (name === 'profile_write') {
+            const res = await writeProfile(driveDir, args.profile);
+            await recordWrite(who, {
+                action: name,
+                id: res.profile.id,
+                target: res.profile.target,
+            });
+            return text(res);
+        }
+        if (name === 'profile_open') {
+            const id = String(args.id ?? '').trim();
+            const task = String(args.task ?? '').trim();
+            if (!id || !task)
+                return { ...text({ ok: false, error: 'bad_request', message: 'profile_open requires id and task' }), isError: true };
+            await recordWrite(who, {
+                action: name,
+                id,
+                ...(args.wait === true ? { wait: true } : {}),
+                ...(args.harness !== undefined ? { harness: String(args.harness) } : {}),
+            });
+            const res = await openProfileSession(driveDir, id, {
+                task,
+                wait: args.wait === true,
+                harness: args.harness,
+                fleetOpts: { userDir: dirs.user, ...fleetOptions },
+            });
+            return res.ok ? text(res) : { ...text(res), isError: true };
+        }
+        throw Error(`unknown tool ${name}`);
     }
     /**
      * Universal code-mode sandbox execution tool backed by ./code-mode.mjs.
@@ -2492,6 +2597,8 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 return text(await talentToolAs(who, name, args ?? {}));
             if (name.startsWith('fleet_'))
                 return await fleetToolAs(name, who, args ?? {});
+            if (name.startsWith('profile_'))
+                return await profileToolAs(name, who, args ?? {});
             if (name.startsWith('phone_'))
                 return await phoneToolAs(name, who, args ?? {});
             if (name === 'code_mode_exec')

@@ -2,6 +2,7 @@
 import { screensCli } from './screens-cli.mjs';
 import { offerCli } from './offer.mjs';
 import { fleetCli, promptCli, screenCli, replyCli, stopCli, FLEET_USAGE } from './fleet-cli.mjs';
+import { playbookCli, profileCli } from './playbooks.mjs';
 /**
  * `commandagi` — this computer's host from a terminal (docs/devices.md § the host).
  *
@@ -371,6 +372,7 @@ Targets (fleet & shortcuts):
 
 1. fleet — unified fleet orchestrator (shortcuts: prompt, screen, reply, stop)
 ${FLEET_USAGE}
+  commandagi profile [ls|show <id>|open <id> <task> [--wait] [--harness <h>] [--dir <driveDir>] [--json]]
   commandagi unit stop --world W --unit U       safing stop on every channel of a world unit held by this host
 
 2. drive — files, sync, git, sites, mail, shares & streams
@@ -386,6 +388,7 @@ ${FLEET_USAGE}
 
 3. agent — local agent CLIs, threads, tasks, web & code sandbox
   commandagi agents [list|signin|start|join|leave|tasks|supervise|usage|ask|stop|close|terminal|launch]
+  commandagi playbook [ls|show <name>|run <name> [--args '<json>'] [--dir <driveDir>] [--timeout <ms>] [--json]]
   commandagi task update <id | address> [--status S] [--priority P] [--title T] [--folder F]
   commandagi task propose --title T <file> <edited copy>… | approve|decline <proposal.task.tsx>
   commandagi judge <run folder> [--follow]
@@ -1431,6 +1434,10 @@ const COMMAND = {
     screen: rest => screenCli(rest, { userDir: userDir() }),
     reply: rest => replyCli(rest, { userDir: userDir() }),
     stop: rest => stopCli(rest, { userDir: userDir() }),
+    playbook: rest => playbookCli(rest, { driveDir: process.cwd() }),
+    playbooks: rest => playbookCli(rest, { driveDir: process.cwd() }),
+    profile: rest => profileCli(rest, { driveDir: process.cwd() }),
+    profiles: rest => profileCli(rest, { driveDir: process.cwd() }),
     host: groupRouter('host', HOST_SUBCOMMANDS),
     eng: groupRouter('eng', ENG_SUBCOMMANDS),
     run: groupRouter('run', RUN_SUBCOMMANDS),
