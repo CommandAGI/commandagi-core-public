@@ -27,8 +27,11 @@ import { evaluateCodePart } from './code.mjs';
 
 /** Where the service is, relative to an installation's root (the Dockerfile's build context is that root). */
 const SERVICE = path.join('deployments', 'workloads', 'kernels', 'slicer');
-/** The service's folder in an installation (the checkout or the staged host tree). */
-export const slicerDir = root => path.join(root, SERVICE);
+/** The service's folder in an installation (the repo root, core submodule, or staged host tree). */
+export const slicerDir = root => {
+    const nested = path.join(root, 'core', SERVICE);
+    return existsSync(nested) ? nested : path.join(root, SERVICE);
+};
 
 /** The files that make the image: its source, its Dockerfile and its config bundles. */
 const imageFiles = dir => [

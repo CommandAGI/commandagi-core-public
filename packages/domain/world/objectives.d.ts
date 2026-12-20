@@ -37,6 +37,9 @@ export interface ObjectiveInput {
     status?: ObjectiveStatus | null;
     /** `true` is `status: "met"`. */
     done?: boolean | null;
+    maxSpendDeltaUsd?: number | null;
+    maxConsecutiveHolds?: number | null;
+    roleTargets?: Partial<GraduationRoleTargetsInput> | null;
     updatedAt: TimeInput;
 }
 
@@ -212,3 +215,159 @@ export declare function objectiveEventsFrom(input?: {
     questions?: ReadonlyArray<ObjectiveQuestion>;
     ledgerEvents?: ReadonlyArray<Record<string, unknown>>;
 }): ObjectiveEvent[];
+
+export type CritiqueStatus = 'open' | 'probing' | 'confirmed' | 'refuted' | 'resolved';
+export type GraduationTargetRole = 'review_chair' | 'supervisor' | 'consumers';
+export type GraduationEventKind =
+    | 'objective.milestone_published'
+    | 'objective.report_published'
+    | 'objective.certified';
+
+export interface GraduationRoleTargetsInput {
+    review_chair?: string | null;
+    supervisor?: string | null;
+    consumers?: string | ReadonlyArray<string> | null;
+}
+
+export interface GraduationRoleTargets {
+    review_chair: string;
+    supervisor: string;
+    consumers: string[];
+}
+
+export interface CritiqueRecord {
+    id: string;
+    objectiveId: string;
+    hypothesis: string;
+    probe: string;
+    version: number;
+    status: CritiqueStatus;
+    createdAt?: TimeInput | null;
+    updatedAt?: TimeInput | null;
+    resolvedAt?: TimeInput | null;
+    author?: string | null;
+}
+
+export type ObjectiveSpendEvent =
+    | { kind: 'objective.progress' | 'objective.phase_advanced'; objectiveId: string; t: TimeInput }
+    | { kind: 'objective.spend'; objectiveId: string; t: TimeInput; amountUsd: number };
+
+export interface ObjectiveSpendStalledRecord extends StallRecordBase {
+    class: 'objective.spend_stalled';
+    data: {
+        objectiveId: string;
+        kind: ObjectiveKind;
+        title: string;
+        blocker: CounterpartyRole | null;
+        waitingOn: string | null;
+        spendDeltaUsd: number;
+        maxSpendDeltaUsd: number;
+        since: string | null;
+        spendEventCount: number;
+    };
+}
+
+export interface ObjectiveReviewEvent {
+    kind: 'objective.evaluation' | 'objective.review';
+    objectiveId: string;
+    t: TimeInput;
+    decision?: string | null;
+    verdict?: string | null;
+    outcome?: string | null;
+    scope?: string | null;
+    internalOnly?: boolean | null;
+    hold?: boolean | null;
+}
+
+export interface ObjectiveRepeatHoldRecord extends StallRecordBase {
+    class: 'objective.repeat_hold';
+    data: {
+        objectiveId: string;
+        kind: ObjectiveKind;
+        title: string;
+        blocker: CounterpartyRole | null;
+        waitingOn: string | null;
+        consecutiveHolds: number;
+        maxConsecutiveHolds: number;
+        firstHoldAt: string;
+        lastHoldAt: string;
+        lastScope: string | null;
+        lastVerdict: string | null;
+    };
+}
+
+export interface ObjectiveGraduationEvent {
+    kind: GraduationEventKind;
+    id?: string | null;
+    milestoneId?: string | null;
+    artifactId?: string | null;
+    objectiveId: string;
+    t: TimeInput;
+    artifact?: string | null;
+    version?: number | string | null;
+    targets?: Partial<GraduationRoleTargetsInput> | null;
+}
+
+export interface ObjectiveGraduatedRecord extends StallRecordBase {
+    class: 'objective.graduated';
+    data: {
+        objectiveId: string;
+        kind: ObjectiveKind;
+        title: string;
+        graduationKind: GraduationEventKind;
+        milestoneId: string;
+        artifact: string | null;
+        version: number | string | null;
+        graduatedAt: string;
+        roleTargets: GraduationRoleTargets;
+    };
+}
+
+export type ExtendedObjectiveRecord =
+    | ObjectiveSpendStalledRecord
+    | ObjectiveRepeatHoldRecord
+    | ObjectiveGraduatedRecord;
+
+export interface EvaluateSpendStalledOptions {
+    /** Keys already appended: their records are not returned again. */
+    appendedKeys?: Iterable<string>;
+    maxSpendDeltaUsd?: number;
+}
+
+export interface EvaluateRepeatHoldOptions {
+    /** Keys already appended: their records are not returned again. */
+    appendedKeys?: Iterable<string>;
+    maxConsecutiveHolds?: number;
+}
+
+export interface EvaluateObjectiveGraduationsOptions {
+    /** Keys already appended: their records are not returned again. */
+    appendedKeys?: Iterable<string>;
+    roleTargets?: Partial<GraduationRoleTargetsInput>;
+}
+
+export declare const EXTENDED_OBJECTIVE_RECORD_CLASSES: readonly ExtendedObjectiveRecord['class'][];
+export declare const CRITIQUE_STATUSES: readonly CritiqueStatus[];
+export declare const GRADUATION_TARGET_ROLES: readonly GraduationTargetRole[];
+export declare const DEFAULT_MAX_SPEND_DELTA_USD: number;
+export declare const DEFAULT_MAX_CONSECUTIVE_HOLDS: number;
+
+export declare function validateCritiqueRecord(record: unknown): { valid: boolean; errors: string[] };
+export declare function evaluateSpendStalled(
+    document: ObjectivesDocumentInput,
+    events: ReadonlyArray<ObjectiveSpendEvent | { kind: string }>,
+    now: string | number,
+    options?: EvaluateSpendStalledOptions,
+): ObjectiveSpendStalledRecord[];
+export declare function evaluateRepeatHold(
+    document: ObjectivesDocumentInput,
+    events: ReadonlyArray<ObjectiveReviewEvent | { kind: string }>,
+    now: string | number,
+    options?: EvaluateRepeatHoldOptions,
+): ObjectiveRepeatHoldRecord[];
+export declare function evaluateObjectiveGraduations(
+    document: ObjectivesDocumentInput,
+    events: ReadonlyArray<ObjectiveGraduationEvent | { kind: string }>,
+    now: string | number,
+    options?: EvaluateObjectiveGraduationsOptions,
+): ObjectiveGraduatedRecord[];

@@ -19,8 +19,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { buildImage, createKernelService, kernelTransport, ownEnv } from './kernel-service.mjs';
 
-/** The kernel's folder in an installation (the checkout or the staged host tree). */
-export const feaKernelDir = root => path.join(root, 'deployments', 'workloads', 'kernels', 'fea');
+/** Where the kernel is, relative to an installation's root. */
+const SERVICE = path.join('deployments', 'workloads', 'kernels', 'fea');
+/** The kernel's folder in an installation (the repo root, core submodule, or staged host tree). */
+export const feaKernelDir = root => {
+    const nested = path.join(root, 'core', SERVICE);
+    return existsSync(nested) ? nested : path.join(root, SERVICE);
+};
 
 /** The image's tag: a hash of the kernel's files, so a changed kernel is a new image and never a stale one. */
 export function feaImageTag(dir) {
