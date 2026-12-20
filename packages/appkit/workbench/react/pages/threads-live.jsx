@@ -4,7 +4,8 @@
  * is domain/world/thread-live.js). "My Threads" (the Threads Home) shows each one's live state in its row; this view
  * is one opened: it follows the conversation and posts into it.
  */
-import { createElement as h, useEffect, useState } from 'react';
+import { createElement as h, useCallback, useEffect, useRef, useState } from 'react';
+import { DEFAULT_DWELL_MS, prefetchThreadTail } from '../../prefetch.js';
 import { l10n } from '../../i18n.js';
 import { Checkbox } from '../../../ui/src/components/Checkbox.tsx';
 import { fieldSmall } from '../fields.js';
@@ -14,6 +15,90 @@ import { MarkLoading } from '../mark-loading.jsx';
 // Each read lists and reads every active thread in full (the cloud drive has no watch), so a few seconds is a request
 // loop (browser_signed_in § loops /app/threads). A page that is not shown reads nothing.
 const REFRESH_MS = 15000;
+const PREWARM_TOP_COUNT = 5;
+const HOVER_DWELL_MS = DEFAULT_DWELL_MS;
+const threadRevisionOf = t => t?.revision ?? t?.lastAt ?? t?.updatedAt ?? undefined;
+
+/**
+ * Returns hover-dwell (60ms) and immediate pointerDown prefetch handlers for a thread row.
+ * Cancels pending dwell timers on pointerLeave, pointerCancel, or unmount.
+ */
+export function useThreadTailPrefetch(threadId, revision) {
+    const timerRef = useRef(null);
+    const cancel = useCallback(() => {
+        if (timerRef.current !== null) {
+            clearTimeout(timerRef.current);
+            timerRef.current = null;
+        }
+    }, []);
+    useEffect(() => cancel, [cancel, threadId, revision]);
+    const onPointerEnter = useCallback(() => {
+        cancel();
+        if (!threadId) return;
+        timerRef.current = setTimeout(() => {
+            timerRef.current = null;
+            void prefetchThreadTail(threadId, { revision });
+        }, HOVER_DWELL_MS);
+    }, [cancel, threadId, revision]);
+    const onPointerDown = useCallback(() => {
+        cancel();
+        if (!threadId) return;
+        void prefetchThreadTail(threadId, { revision });
+    }, [cancel, threadId, revision]);
+    return { onPointerEnter, onPointerLeave: cancel, onPointerCancel: cancel, onPointerDown };
+}
+
+/**
+ * Idle-prewarm the top visible threads' slim tails via `requestIdleCallback`
+ * (with `setTimeout` fallback), cleaning up on unmount or list changes.
+ */
+export function useThreadTailPrewarm(threads, limit = PREWARM_TOP_COUNT) {
+    const top = (Array.isArray(threads) ? threads : [])
+        .slice(0, limit)
+        .filter(t => t && typeof t.id === 'string' && t.id);
+    const key = top.map(t => `${t.id}@${threadRevisionOf(t) ?? ''}`).join('|');
+    useEffect(() => {
+        if (!key) return undefined;
+        let cancelled = false;
+        const run = () => {
+            if (cancelled) return;
+            for (const t of top)
+                void prefetchThreadTail(t.id, { revision: threadRevisionOf(t) });
+        };
+        if (typeof globalThis.requestIdleCallback === 'function') {
+            const idleId = globalThis.requestIdleCallback(run, { timeout: 1500 });
+            return () => {
+                cancelled = true;
+                if (typeof globalThis.cancelIdleCallback === 'function')
+                    globalThis.cancelIdleCallback(idleId);
+            };
+        }
+        const timer = setTimeout(run, 150);
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
+    }, [key]);
+}
+
+/**
+ * Active-thread list row wired with 60ms hover-dwell and immediate pointerDown tail prefetching.
+ */
+export function LiveThreadRow({ item, active = false, onOpen }) {
+    const prefetch = useThreadTailPrefetch(item?.id, threadRevisionOf(item));
+    if (!item?.id)
+        return null;
+    return h('button', {
+        type: 'button',
+        className: `border-line hover:border-line-strong flex items-center justify-between gap-3 border px-3 py-1.5 text-left text-xs ${active ? 'bg-surface-2 text-text-strong border-line-strong' : 'text-muted'}`,
+        'aria-current': active ? 'page' : undefined,
+        'data-live-thread-row': item.id,
+        ...prefetch,
+        onClick: () => onOpen?.(item.id),
+    },
+    h('span', { className: 'min-w-0 truncate' }, item.title ?? item.id),
+    h('span', { className: 'text-muted shrink-0' }, clock(item.lastAt)));
+}
 const clock = iso => { try { return new Date(iso).toLocaleTimeString(); } catch { return iso; } };
 const stateWords = m => m.state === 'working' ? l10n('workbench.ui.live-member-working', 'Working')
     : m.state === 'free' ? l10n('workbench.ui.member-state-free', 'Free')
@@ -60,15 +145,24 @@ function OpenThread({ thread, workbench, onPosted }) {
  * account's home): its counts, then the thread opened, refreshed while the page is shown.
  */
 export function LiveThread({ id, workbench }) {
-    const [thread, setThread] = useState(undefined), [error, setError] = useState(null), [tick, setTick] = useState(0);
+    const [threads, setThreads] = useState(undefined), [error, setError] = useState(null), [tick, setTick] = useState(0);
     useEffect(() => {
         if (!workbench.runs?.liveThreads) return undefined;
         let alive = true;
-        const read = () => workbench.runs.liveThreads().then(v => { if (alive) { setThread(v.find(t => t.id === id) ?? null); setError(null); } }, e => { if (alive) setError(e.message); });
+        const read = () => workbench.runs.liveThreads().then(v => { if (alive) { setThreads(Array.isArray(v) ? v : []); setError(null); } }, e => { if (alive) setError(e.message); });
         void read();
         const timer = setInterval(() => { if (!document.hidden) void read(); }, REFRESH_MS);
         return () => { alive = false; clearInterval(timer); };
     }, [id, tick]);
+    useThreadTailPrewarm(threads);
+    const thread = threads === undefined ? undefined : (threads.find(t => t.id === id) ?? null);
+    const list = threads && threads.length > 1 ? h('nav', { className: 'flex flex-col gap-1', 'aria-label': l10n('workbench.ui.threads', 'Threads'), 'data-live-thread-list': true },
+        threads.map(item => h(LiveThreadRow, {
+            key: item.id,
+            item,
+            active: item.id === id,
+            onOpen: nextId => workbench.navigate?.(`/app/threads/live/${encodeURIComponent(nextId)}`),
+        }))) : null;
     const body = !workbench.runs?.liveThreads ? h('p', { className: 'text-muted text-sm' }, l10n('workbench.ui.live-no-account-drive', 'This page has no account drive to read the live threads from.'))
         : error ? h('div', { className: 'text-bad text-sm' }, error)
             : thread === undefined ? h(MarkLoading, { compact: true, ariaLabel: l10n('workbench.ui.loading', 'Loading…') })
@@ -85,5 +179,6 @@ export function LiveThread({ id, workbench }) {
     return h('div', { className: 'mx-auto flex max-w-5xl flex-col gap-3 px-4 py-6', 'data-live-threads': true },
         h('h2', { className: 'text-text-strong text-sm font-medium' }, thread?.title ?? id),
         h('p', { className: 'text-muted text-xs' }, l10n('workbench.ui.live-threads-hint', 'Every thread of your account that is not ended and wrote something in the last hours, on any of your hosts: the hosts sync their run folders to your account, so this is what they record, as it is recorded.')),
+        list,
         body);
 }

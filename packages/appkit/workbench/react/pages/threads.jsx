@@ -30,7 +30,7 @@ import { fileHref, nameOf, resolveRef } from '../../../../domain/world/addresses
 import { applyEdits, attributeText, insertChild, scanJsx, staticElements } from '../../../../domain/document/code/jsx-source.ts';
 import { Checkbox } from '../../../ui/src/components/Checkbox.tsx';
 import { useLiveSession, useLiveUnits } from '../live-session.js';
-import { LiveThread } from './threads-live.jsx';
+import { LiveThread, useThreadTailPrefetch } from './threads-live.jsx';
 import { field, fieldSmall } from '../fields.js';
 import { memberNames } from '../../member-names.js';
 
@@ -114,6 +114,7 @@ const realityName = reality => reality === 'physical' ? l10n('workbench.ui.reali
  */
 function RunInfo({ snap, workbench }) {
     const run = snap.run, standing = runStanding(run, { live: snap.live, streams: snap.streams });
+    const forkPrefetch = useThreadTailPrefetch(run.from?.run, run.from?.t);
     return h(Inspector, { label: l10n('workbench.ui.run', 'Run') },
         h('div', { className: 'cagi-section-body border-line border-b pb-2.5', 'data-run-fields': '' },
         h(FieldRow, { label: l10n('workbench.ui.run', 'Run') }, h('span', { className: 'min-w-0 truncate font-mono', title: run.id }, run.id)),
@@ -123,7 +124,7 @@ function RunInfo({ snap, workbench }) {
         h(FieldRow, { label: l10n('workbench.ui.reality', 'Reality') }, h('span', { className: `reality${run.reality ? ` reality-${run.reality}` : ''}` }, realityName(run.reality) ?? l10n('workbench.ui.reality-none-yet', 'None yet'))),
         h(FieldRow, { label: l10n('workbench.ui.standing', 'Standing') }, STANDING()[standing]),
         h(FieldRow, { label: l10n('workbench.ui.started', 'Started') }, h('span', { className: 'min-w-0 text-right' }, when(run.started), run.ended ? l10n('workbench.ui.ended-when', ' · ended {when}', { when: when(run.ended) }) : '')),
-        run.from ? h(FieldRow, { label: l10n('workbench.ui.forked-from', 'Forked from') }, h('button', { type: 'button', className: 'text-accent hover:underline', onClick: () => workbench.navigate(`/run/${encodeURIComponent(run.from.run)}`) }, l10n('workbench.ui.run-at-when', '{run} at {when}', { run: run.from.run, when: when(run.from.t) }))) : null,
+        run.from ? h(FieldRow, { label: l10n('workbench.ui.forked-from', 'Forked from') }, h('button', { type: 'button', className: 'text-accent hover:underline', ...forkPrefetch, onClick: () => workbench.navigate(`/run/${encodeURIComponent(run.from.run)}`) }, l10n('workbench.ui.run-at-when', '{run} at {when}', { run: run.from.run, when: when(run.from.t) }))) : null,
         ),
         snap.agent ? h('div', { className: 'cagi-section-body border-line border-b py-2.5 text-[11.5px]' }, h(AgentInfo, { snap, workbench })) : null,
         h(InspectorEmpty, null, snap.agent && isRealtimeRoute(snap.agent.route) ? l10n('workbench.ui.its-agent-is-a-realtime-model', 'Its agent is a realtime model, called from this computer with your own key. Talk with it live from the ⋯ menu of the prompt bar, and show it your camera or your screen; a typed message is answered in the same session. Each session is recorded in this run (what was heard and said, each tool call before it runs, its usage and its end); the sound is recorded too: what you say and what it says, in two audio streams of this run.') : snap.agent && SYSTEM_ONE_IDS.includes(snap.agent.route) ? l10n('workbench.ui.its-agent-is-a-single-task-model', 'Its agent is a model that does one task in one pass, called from this computer with your own key: each turn is recorded in this run before it decides (its prompt, then each model call and tool call before it is made, and its answer), and its CommandAGI tools act under the grants its principal holds.') : snap.agent ? l10n('workbench.ui.its-agent-is-a-cli-on', 'Its agent is a CLI on this computer, signed in with your own subscription: each turn is recorded in this run before it runs (its prompt, then its tool calls, usage and plan limits), and its CommandAGI tools act under the grants its principal holds.') : standing === 'live' ? l10n('workbench.ui.its-devices-are-driven-from-the', 'Its devices are driven from the world view, where every command is recorded before it is sent. Agents speak here through the MCP thread tools.') : l10n('workbench.ui.this-run-is-not-open-here', 'This run is not open here: its conversation is read-only. Its streams replay on the world timeline.')));

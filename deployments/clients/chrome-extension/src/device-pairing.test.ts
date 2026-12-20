@@ -19,7 +19,7 @@ import { credentialsPath, grantsPath, issueCredential, readGrants, verifyCredent
 // @ts-expect-error plain JS module of the local host
 import { clientSocketUrl } from "../../../../packages/runtime/local-host/relay-platform.mjs";
 // @ts-expect-error plain JS test fixture: the platform's side of the relay
-import { startFakeRelay } from "../../../../tests/workbench/relay-fake.mjs";
+import { startFakeRelay } from "../../../../../tests/workbench/relay-fake.mjs";
 import { fakePageTitle, fakeChrome, fakeDebugger, fakeStorage } from "./fakes.js";
 import { buildBrowserHost } from "./host.js";
 import { PAIRING_KEY, PairingError, deviceId, parseHandoff, presentCode, readStoredPairing } from "./pairing.js";

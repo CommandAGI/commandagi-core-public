@@ -488,3 +488,58 @@ export function describePool(pool, { now = Date.now() } = {}) {
     const embedding = pool.embedding ? { name: pool.embedding.name, version: pool.embedding.version ?? 1 } : null;
     return { cells: pool.cells.length, used: cells.length, ratings: pool.seen, embedding, configs, regions: cells };
 }
+
+// ── factor-productivity economics ──
+
+const posFinite = v => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 0);
+
+/**
+ * Verified capability gain per total dollar (API spend + GPU-hour cost).
+ * Returns a finite non-negative number (`0` when cost or gain is zero, missing, or non-finite),
+ * never `NaN` or `Infinity`.
+ */
+export function capabilityPerDollar({ quality = 0, verifiedOutcomes = 1, spendUsd = 0, gpuHours = 0, gpuHourUsd = 0 } = {}) {
+    const q = posFinite(quality);
+    const outcomes = verifiedOutcomes === undefined ? 1 : posFinite(verifiedOutcomes);
+    const totalCostUsd = posFinite(spendUsd) + posFinite(gpuHours) * posFinite(gpuHourUsd);
+    const gain = q * outcomes;
+    if (!(totalCostUsd > 0) || !Number.isFinite(totalCostUsd) || !(gain > 0) || !Number.isFinite(gain))
+        return 0;
+    const ratio = gain / totalCostUsd;
+    return Number.isFinite(ratio) ? ratio : 0;
+}
+
+/**
+ * Rank entries by verified capability gain per total dollar (API spend + GPU-hour cost), descending.
+ * Attaches `capabilityGain`, `totalCostUsd`, and `capabilityPerDollar` to shallow copies without
+ * mutating inputs. Ties break by higher `capabilityGain`, lower `totalCostUsd`, then input order.
+ */
+export function rankByFactorEconomics(entries = []) {
+    if (!Array.isArray(entries) || !entries.length)
+        return [];
+    return entries
+        .map((entry, index) => {
+            const src = entry && typeof entry === 'object' ? entry : {};
+            const q = posFinite(src.quality);
+            const outcomes = src.verifiedOutcomes === undefined ? 1 : posFinite(src.verifiedOutcomes);
+            const totalCostUsd = posFinite(src.spendUsd) + posFinite(src.gpuHours) * posFinite(src.gpuHourUsd);
+            const capabilityGain = q * outcomes;
+            const score = capabilityPerDollar(src);
+            return {
+                index,
+                row: {
+                    ...src,
+                    totalCostUsd: Number.isFinite(totalCostUsd) ? totalCostUsd : 0,
+                    capabilityGain: Number.isFinite(capabilityGain) ? capabilityGain : 0,
+                    capabilityPerDollar: score,
+                },
+            };
+        })
+        .sort((a, b) =>
+            b.row.capabilityPerDollar - a.row.capabilityPerDollar
+            || b.row.capabilityGain - a.row.capabilityGain
+            || a.row.totalCostUsd - b.row.totalCostUsd
+            || a.index - b.index
+        )
+        .map(x => x.row);
+}

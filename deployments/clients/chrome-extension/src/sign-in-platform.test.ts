@@ -24,13 +24,13 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 // @ts-expect-error plain JS module of the local platform's launcher
-import { startCheckoutPlatform } from "../../../../scripts/workbench/local-platform.mjs";
+import { startCheckoutPlatform } from "../../../../../scripts/workbench/local-platform.mjs";
 import { fakeDebugger, fakeIdentity } from "./fakes.js";
 import { buildBrowserHost } from "./host.js";
 import { CLIENT_ID, SCOPE, SignInError, renew, signIn, signOut } from "./sign-in.js";
 import { DebuggerTabSurface } from "./tabs.js";
 
-const root = fileURLToPath(new URL("../../../../", import.meta.url));
+const root = fileURLToPath(new URL("../../../../../", import.meta.url));
 const PERSON = "u_local";
 const b64url = (b: Buffer | string) => Buffer.from(b).toString("base64url");
 /** A session token of the person, as the web app's server signs it for the consent page's action. */
@@ -48,7 +48,7 @@ const until = async <T>(fn: () => T | Promise<T>, what: string, ms = 30_000): Pr
 };
 
 test("the extension's id is the one redirect the platform's client for it allows", async () => {
-  const manifest = JSON.parse(await readFile(path.join(root, "deployments/clients/chrome-extension/public/manifest.json"), "utf8")) as { key: string; permissions: string[] };
+  const manifest = JSON.parse(await readFile(path.join(root, "core/deployments/clients/chrome-extension/public/manifest.json"), "utf8")) as { key: string; permissions: string[] };
   const der = createPublicKey({ key: Buffer.from(manifest.key, "base64"), format: "der", type: "spki" }).export({ type: "spki", format: "der" });
   // Chrome's rule: the first 128 bits of the key's SHA-256, each hex digit read as a letter a–p.
   const id = [...createHash("sha256").update(der).digest("hex").slice(0, 32)].map((c) => String.fromCharCode(97 + parseInt(c, 16))).join("");
@@ -65,6 +65,10 @@ test("a browser signs in itself and is a Chrome machine of the account: narrow, 
   const scratch = await mkdtemp(path.join(tmpdir(), "ext-sign-in-"));
   const outbound: string[] = [];
   // Every route answers here (no cloud behind the gate), and nothing leaves the machine.
+  // wrangler's local option resolver requires a dummy connection string whenever wrangler.toml declares [[hyperdrive]],
+  // even though the local platform uses D1 (DB_BACKEND unset). Set one only if the caller didn't, and restore on exit.
+  const prevHyperdrive = process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE;
+  process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE ??= "postgres://local:local@127.0.0.1:5432/local";
   const p = await startCheckoutPlatform({
     dir: path.join(scratch, "platform"),
     cloud: "",
@@ -139,6 +143,10 @@ test("a browser signs in itself and is a Chrome machine of the account: narrow, 
     const narrow = { ...pairing, account: { ...pairing.account!, refreshToken: refreshed.body.refresh_token! } };
 
     // 4. Renewal, and a second sign-in, are the same machine: listed once.
+    // signEmbodimentToken encodes `exp` at 1-second resolution with no nonce, so wait for the next Unix second
+    // before renewing; otherwise a fast local run receives the identical token string.
+    const issuedAtSec = Math.floor(Date.now() / 1000);
+    while (Math.floor(Date.now() / 1000) <= issuedAtSec) await new Promise((r) => setTimeout(r, 50));
     const renewed = await renew(narrow, { hwid });
     assert.equal(renewed.device.id, pairing.device.id, "renewal keeps the machine");
     assert.notEqual(renewed.connect.token, pairing.connect.token, "with a new binding");
@@ -163,6 +171,8 @@ test("a browser signs in itself and is a Chrome machine of the account: narrow, 
   } finally {
     client?.stop();
     await p.stop();
+    if (prevHyperdrive === undefined) delete process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE;
+    else process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE = prevHyperdrive;
     await rm(scratch, { recursive: true, force: true });
   }
 });
