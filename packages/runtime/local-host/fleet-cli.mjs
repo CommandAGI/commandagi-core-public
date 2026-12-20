@@ -16,16 +16,21 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import {
+    validateCallSession,
+    buildCallJoinPrompt,
+} from '../../domain/world/call-presence.js';
 
 export const DEFAULT_API_BASE = 'https://computaco.ai';
 export const USER_AGENT = 'commandagi-fleet-cli/1.0';
+export const CALL_LEAVE_PROMPT = 'Leave the active call gracefully now: say a brief goodbye if appropriate, disconnect audio/video, emit final call.outcome notes (summary, participants, decisions, and follow-ups), and exit cleanly.';
 export const COMPUTATRUM_TERMINAL_STATUSES = Object.freeze(new Set(['idle', 'waiting', 'paused', 'offline', 'failed', 'stopped']));
 export const ENV_TERMINAL_STATUSES = Object.freeze(new Set(['idle', 'asking', 'stopped', 'failed', 'finished']));
 export const TERMINAL_STATUSES = COMPUTATRUM_TERMINAL_STATUSES;
 const VALID_KINDS = new Set(['computatrum', 'env', 'host']);
-const BOOLEAN_FLAGS = new Set(['json', 'wait', 'help']);
+const BOOLEAN_FLAGS = new Set(['json', 'wait', 'help', 'record']);
 const OPTIONAL_BOOLEAN_FLAGS = new Set(['approved']);
-const VALUED_FLAGS = new Set(['kind', 'timeout', 'poll-ms', 'harness', 'out', 'command', 'request', 'name', 'seed', 'place', 'idle-ttl']);
+const VALUED_FLAGS = new Set(['kind', 'timeout', 'poll-ms', 'harness', 'out', 'command', 'request', 'name', 'seed', 'place', 'idle-ttl', 'brief', 'audio-device', 'video-device', 'max-seconds', 'platform', 'run-id', 'thread-id']);
 
 export const FLEET_USAGE = `commandagi fleet [ls] [--kind computatrum|env|host] [--json]
                                                  unified inventory (computatrums, cloud environments, local host)
@@ -36,6 +41,10 @@ commandagi fleet screen <target> [--out <path>] [--json]
 commandagi fleet reply <target> <answer> [--request <id>] [--command <id>] [--approved true|false] [--json]
                                                  resolve a waiting prompt/approval (top-level shortcut: commandagi reply)
 commandagi fleet stop <target> [--json]          safing stop: halt a running agent/command (top-level shortcut: commandagi stop)
+commandagi fleet call join <target> <destination> [--brief <text>] [--audio-device <name>] [--video-device <name>] [--record] [--max-seconds <n>] [--wait] [--harness <name>] [--json]
+                                                 join an audio/video or PSTN call on a target via virtual devices
+commandagi fleet call leave <target> [--json]    gracefully leave/hang up an active call and stop the target
+commandagi fleet call status <target> [--json]   inspect active call/target status
 commandagi fleet env ls [--json]                 list cloud environments
 commandagi fleet env boot <template> [--name <n>] [--seed <s>] [--place <p>] [--idle-ttl <sec>] [--json]
                                                  boot a new cloud environment from a template
@@ -387,6 +396,94 @@ export async function fleetCli(argv = [], opts = {}) {
         throw runtimeError(`no hosted agent found in environment "${envId}"`);
     };
 
+    const dispatchPrompt = async (target, text, { wait = false, timeoutSec = 120, pollMs = 1000, harness = null } = {}) => {
+        if (target.kind === 'computatrum') {
+            const base = `/v1/computatrums/${encodeURIComponent(target.id)}`;
+            if (harness) {
+                await request('POST', `${base}/harness`, { body: { harness } });
+            }
+            const { data: initial } = await request('POST', `${base}/messages`, { body: { text } });
+            let instance = initial?.instance ?? null;
+            const command = initial?.command ?? null;
+            const commandId = command?.id;
+            let status = instance?.status ?? command?.status ?? 'queued';
+            let timedOut = false;
+
+            if (wait && !COMPUTATRUM_TERMINAL_STATUSES.has(status)) {
+                const deadline = now() + timeoutSec * 1000;
+                while (!COMPUTATRUM_TERMINAL_STATUSES.has(status)) {
+                    const remaining = deadline - now();
+                    if (remaining <= 0) {
+                        timedOut = true;
+                        break;
+                    }
+                    await sleep(Math.min(pollMs, remaining));
+                    const { data: polled } = await request('GET', base);
+                    instance = polled?.instance ?? polled ?? instance;
+                    status = instance?.status ?? status;
+                }
+            }
+
+            const ok = !timedOut && status !== 'failed' && status !== 'error';
+            return {
+                ok,
+                target: target.raw,
+                ...(commandId !== undefined ? { commandId } : {}),
+                status,
+                waitingRequest: instance?.waitingRequest ?? null,
+                ...(instance?.messages !== undefined ? { messages: instance.messages } : {}),
+                ...(timedOut ? { timedOut: true } : {}),
+            };
+        }
+
+        // Cloud environment (agent-scoped)
+        const agentId = await resolveEnvAgent(target.id, target.agent, { harness, createIfMissing: true });
+        const msgRoute = `/v1/environments/${encodeURIComponent(target.id)}/agents/${encodeURIComponent(agentId)}/messages`;
+        const { data: initial } = await request('POST', msgRoute, { body: { text } });
+        const messages = [];
+        const seenKeys = new Set();
+        appendMessages(messages, seenKeys, initial?.messages);
+        let after = extractSeq(initial, 0);
+        let state = initial?.state ?? initial?.status ?? 'running';
+        let timedOut = false;
+
+        if (wait && !ENV_TERMINAL_STATUSES.has(state)) {
+            const deadline = now() + timeoutSec * 1000;
+            while (!ENV_TERMINAL_STATUSES.has(state)) {
+                const remainingMs = deadline - now();
+                if (remainingMs <= 0) {
+                    timedOut = true;
+                    break;
+                }
+                const waitSec = Math.min(20, Math.max(1, Math.ceil(remainingMs / 1000)));
+                const { data: polled } = await request('GET', `${msgRoute}?after=${encodeURIComponent(String(after))}&wait=${waitSec}`);
+                state = polled?.state ?? polled?.status ?? state;
+                const incoming = polled?.messages;
+                appendMessages(messages, seenKeys, incoming);
+                const hasExplicitCursor = typeof polled?.lastSeq === 'number'
+                    || typeof polled?.seq === 'number'
+                    || typeof polled?.cursor === 'number'
+                    || (Array.isArray(incoming) && incoming.some(m => typeof m?.seq === 'number'));
+                if (hasExplicitCursor) {
+                    after = extractSeq(polled, after);
+                }
+                else if (Array.isArray(incoming) && incoming.length > 0) {
+                    after += incoming.length;
+                }
+            }
+        }
+
+        const ok = !timedOut && state !== 'failed' && state !== 'error';
+        return {
+            ok,
+            target: target.raw,
+            agentId,
+            status: state,
+            messages,
+            ...(timedOut ? { timedOut: true } : {}),
+        };
+    };
+
     const emit = (result) => {
         write(result);
         if (result && result.ok === false)
@@ -496,91 +593,7 @@ export async function fleetCli(argv = [], opts = {}) {
         const pollMs = parseNumberFlag(flags['poll-ms'], 'poll-ms', { defaultValue: 1000, min: 0, allowZero: true });
         const harness = flags.harness ?? null;
 
-        if (target.kind === 'computatrum') {
-            const base = `/v1/computatrums/${encodeURIComponent(target.id)}`;
-            if (harness) {
-                await request('POST', `${base}/harness`, { body: { harness } });
-            }
-            const { data: initial } = await request('POST', `${base}/messages`, { body: { text: message } });
-            let instance = initial?.instance ?? null;
-            const command = initial?.command ?? null;
-            const commandId = command?.id;
-            let status = instance?.status ?? command?.status ?? 'queued';
-            let timedOut = false;
-
-            if (wait && !COMPUTATRUM_TERMINAL_STATUSES.has(status)) {
-                const deadline = now() + timeoutSec * 1000;
-                while (!COMPUTATRUM_TERMINAL_STATUSES.has(status)) {
-                    const remaining = deadline - now();
-                    if (remaining <= 0) {
-                        timedOut = true;
-                        break;
-                    }
-                    await sleep(Math.min(pollMs, remaining));
-                    const { data: polled } = await request('GET', base);
-                    instance = polled?.instance ?? polled ?? instance;
-                    status = instance?.status ?? status;
-                }
-            }
-
-            const ok = !timedOut && status !== 'failed' && status !== 'error';
-            return emit({
-                ok,
-                target: target.raw,
-                ...(commandId !== undefined ? { commandId } : {}),
-                status,
-                waitingRequest: instance?.waitingRequest ?? null,
-                ...(instance?.messages !== undefined ? { messages: instance.messages } : {}),
-                ...(timedOut ? { timedOut: true } : {}),
-            });
-        }
-
-        // Cloud environment (agent-scoped)
-        const agentId = await resolveEnvAgent(target.id, target.agent, { harness, createIfMissing: true });
-        const msgRoute = `/v1/environments/${encodeURIComponent(target.id)}/agents/${encodeURIComponent(agentId)}/messages`;
-        const { data: initial } = await request('POST', msgRoute, { body: { text: message } });
-        const messages = [];
-        const seenKeys = new Set();
-        appendMessages(messages, seenKeys, initial?.messages);
-        let after = extractSeq(initial, 0);
-        let state = initial?.state ?? initial?.status ?? 'running';
-        let timedOut = false;
-
-        if (wait && !ENV_TERMINAL_STATUSES.has(state)) {
-            const deadline = now() + timeoutSec * 1000;
-            while (!ENV_TERMINAL_STATUSES.has(state)) {
-                const remainingMs = deadline - now();
-                if (remainingMs <= 0) {
-                    timedOut = true;
-                    break;
-                }
-                const waitSec = Math.min(20, Math.max(1, Math.ceil(remainingMs / 1000)));
-                const { data: polled } = await request('GET', `${msgRoute}?after=${encodeURIComponent(String(after))}&wait=${waitSec}`);
-                state = polled?.state ?? polled?.status ?? state;
-                const incoming = polled?.messages;
-                appendMessages(messages, seenKeys, incoming);
-                const hasExplicitCursor = typeof polled?.lastSeq === 'number'
-                    || typeof polled?.seq === 'number'
-                    || typeof polled?.cursor === 'number'
-                    || (Array.isArray(incoming) && incoming.some(m => typeof m?.seq === 'number'));
-                if (hasExplicitCursor) {
-                    after = extractSeq(polled, after);
-                }
-                else if (Array.isArray(incoming) && incoming.length > 0) {
-                    after += incoming.length;
-                }
-            }
-        }
-
-        const ok = !timedOut && state !== 'failed' && state !== 'error';
-        return emit({
-            ok,
-            target: target.raw,
-            agentId,
-            status: state,
-            messages,
-            ...(timedOut ? { timedOut: true } : {}),
-        });
+        return emit(await dispatchPrompt(target, message, { wait, timeoutSec, pollMs, harness }));
     }
 
     // 3. Screen: fleet screen <target> [--out <path>] [--json]
@@ -712,7 +725,130 @@ export async function fleetCli(argv = [], opts = {}) {
         });
     }
 
-    // 6. Environments: fleet env ls | boot <template> [--name <n>] [--seed <s>] [--place <p>] [--idle-ttl <sec>] | fork <id> [--name <n>] [--place <p>] [--idle-ttl <sec>] | rm <id> [--json]
+    // 6. Universal call presence: fleet call join | leave | status
+    if (sub === 'call') {
+        const verb = positionals[1];
+        if (verb === 'join') {
+            const targetRaw = positionals[2];
+            const destination = positionals[3];
+            if (!targetRaw || !destination)
+                throw usageError('usage: commandagi fleet call join <target> <destination> [--brief <text>] [--audio-device <name>] [--video-device <name>] [--record] [--max-seconds <n>] [--wait] [--harness <name>] [--json]');
+            const target = requireRemoteTarget(parseTarget(targetRaw));
+            const wait = Boolean(flags.wait);
+            const timeoutSec = parseNumberFlag(flags.timeout, 'timeout', { defaultValue: 120, min: 0, allowZero: false });
+            const pollMs = parseNumberFlag(flags['poll-ms'], 'poll-ms', { defaultValue: 1000, min: 0, allowZero: true });
+            const harness = flags.harness ?? null;
+            const maxSeconds = flags['max-seconds'] !== undefined
+                ? parseNumberFlag(flags['max-seconds'], 'max-seconds', { min: 0, allowZero: false })
+                : undefined;
+
+            let session;
+            try {
+                session = validateCallSession({
+                    target: target.raw,
+                    destination,
+                    ...(flags.platform !== undefined ? { platform: flags.platform } : {}),
+                    ...(flags.brief !== undefined ? { brief: flags.brief } : {}),
+                    ...(flags['audio-device'] !== undefined ? { audioDevice: flags['audio-device'] } : {}),
+                    ...(flags['video-device'] !== undefined ? { videoDevice: flags['video-device'] } : {}),
+                    record: Boolean(flags.record),
+                    ...(maxSeconds !== undefined ? { maxSeconds } : {}),
+                    ...(flags['run-id'] !== undefined ? { runId: flags['run-id'] } : {}),
+                    ...(flags['thread-id'] !== undefined ? { threadId: flags['thread-id'] } : {}),
+                });
+            }
+            catch (e) {
+                throw usageError(e?.message ?? String(e));
+            }
+
+            const prompt = buildCallJoinPrompt(session);
+            const dispatched = await dispatchPrompt(target, prompt, { wait, timeoutSec, pollMs, harness });
+            return emit({
+                ...dispatched,
+                action: 'call.join',
+                target: target.raw,
+                platform: session.platform,
+                destination: session.destination,
+                record: session.record,
+                ...(session.audioDevice !== undefined ? { audioDevice: session.audioDevice } : {}),
+                ...(session.videoDevice !== undefined ? { videoDevice: session.videoDevice } : {}),
+                ...(session.maxSeconds !== undefined ? { maxSeconds: session.maxSeconds } : {}),
+                ...(session.runId !== undefined ? { runId: session.runId } : {}),
+                ...(session.threadId !== undefined ? { threadId: session.threadId } : {}),
+            });
+        }
+        if (verb === 'leave') {
+            const targetRaw = positionals[2];
+            if (!targetRaw)
+                throw usageError('usage: commandagi fleet call leave <target> [--json]');
+            const target = requireRemoteTarget(parseTarget(targetRaw));
+
+            if (target.kind === 'computatrum') {
+                const base = `/v1/computatrums/${encodeURIComponent(target.id)}`;
+                const { data: msgData } = await request('POST', `${base}/messages`, { body: { text: CALL_LEAVE_PROMPT } });
+                const { data: stopData } = await request('POST', `${base}/stop`, { body: {} });
+                const leaveCommandId = msgData?.command?.id;
+                const stopCommandId = stopData?.command?.id;
+                const status = stopData?.instance?.status ?? msgData?.instance?.status;
+                return emit({
+                    ok: true,
+                    action: 'call.leave',
+                    target: target.raw,
+                    stopped: true,
+                    ...(leaveCommandId !== undefined ? { commandId: leaveCommandId } : {}),
+                    ...(stopCommandId !== undefined ? { stopCommandId } : {}),
+                    ...(status !== undefined ? { status } : {}),
+                });
+            }
+
+            const agentId = await resolveEnvAgent(target.id, target.agent, { createIfMissing: false });
+            const base = `/v1/environments/${encodeURIComponent(target.id)}/agents/${encodeURIComponent(agentId)}`;
+            const { data: msgData } = await request('POST', `${base}/messages`, { body: { text: CALL_LEAVE_PROMPT } });
+            const { data: stopData } = await request('POST', `${base}/stop`, { body: {} });
+            const status = stopData?.state ?? stopData?.status ?? msgData?.state ?? msgData?.status;
+            return emit({
+                ok: true,
+                action: 'call.leave',
+                target: target.raw,
+                agentId,
+                stopped: true,
+                ...(status !== undefined ? { status } : {}),
+            });
+        }
+        if (verb === 'status') {
+            const targetRaw = positionals[2];
+            if (!targetRaw)
+                throw usageError('usage: commandagi fleet call status <target> [--json]');
+            const target = requireRemoteTarget(parseTarget(targetRaw));
+
+            if (target.kind === 'computatrum') {
+                const { data } = await request('GET', `/v1/computatrums/${encodeURIComponent(target.id)}`);
+                const instance = data?.instance ?? data ?? {};
+                return emit({
+                    ok: true,
+                    action: 'call.status',
+                    target: target.raw,
+                    status: instance?.status ?? 'unknown',
+                    waitingRequest: instance?.waitingRequest ?? null,
+                    ...(instance?.messages !== undefined ? { messages: instance.messages } : {}),
+                });
+            }
+
+            const agentId = await resolveEnvAgent(target.id, target.agent, { createIfMissing: false });
+            const { data } = await request('GET', `/v1/environments/${encodeURIComponent(target.id)}/agents/${encodeURIComponent(agentId)}/messages`);
+            return emit({
+                ok: true,
+                action: 'call.status',
+                target: target.raw,
+                agentId,
+                status: data?.state ?? data?.status ?? 'unknown',
+                ...(Array.isArray(data?.messages) ? { messages: data.messages } : {}),
+            });
+        }
+        throw usageError(`unknown fleet call command "${verb ?? ''}" (expected join | leave | status)`);
+    }
+
+    // 7. Environments: fleet env ls | boot <template> [--name <n>] [--seed <s>] [--place <p>] [--idle-ttl <sec>] | fork <id> [--name <n>] [--place <p>] [--idle-ttl <sec>] | rm <id> [--json]
     if (sub === 'env') {
         const verb = positionals[1] ?? 'ls';
         if (verb === 'ls' || verb === 'list') {
@@ -792,6 +928,7 @@ export const promptCli = (argv = [], opts = {}) => fleetCli(['prompt', ...argv],
 export const screenCli = (argv = [], opts = {}) => fleetCli(['screen', ...argv], opts);
 export const replyCli = (argv = [], opts = {}) => fleetCli(['reply', ...argv], opts);
 export const stopCli = (argv = [], opts = {}) => fleetCli(['stop', ...argv], opts);
+export const callCli = (argv = [], opts = {}) => fleetCli(['call', ...argv], opts);
 
 /**
  * Programmatic wrapper around `fleetCli` that captures structured JSON output

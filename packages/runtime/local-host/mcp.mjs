@@ -113,6 +113,7 @@ import { declareCompany, companyWriter } from './company-code.mjs';
 import { simRapier } from './sim-rapier.mjs';
 import { G1_TOOLS, createG1Sessions } from './g1-sessions.mjs';
 import { runFleetAction } from './fleet-cli.mjs';
+import { CODE_MODE_RUNTIMES, executeCodeMode } from './code-mode.mjs';
 import { sceneDevices } from '../adapters/sim-devices.js';
 import { sceneOf } from '../../domain/world/sim.js';
 import { deflateSync } from 'node:zlib';
@@ -417,6 +418,8 @@ export const TOOLS = [
     { name: 'phone_read', description: 'Read messages and call records in a phone line conversation (GET /phone-lines/:lineId/conversations/:conversationId). Read-only.', inputSchema: obj({ lineId: str('phone line id'), conversationId: str('conversation correspondent/id'), after: str('optional cursor/record id to read records after') }, ['lineId', 'conversationId']) },
     { name: 'phone_send_text', description: 'Send an SMS (or MMS with media paths) from a phone line (POST /phone-lines/:lineId/messages).', inputSchema: obj({ lineId: str('phone line id'), to: str('destination E.164 phone number'), body: str('text message body'), media: { type: 'array', items: { type: 'string' }, description: 'optional account-drive paths to attach as MMS media' } }, ['lineId', 'to']), principal: true },
     { name: 'phone_place_call', description: 'Place an outbound phone call from a phone line (POST /phone-lines/:lineId/calls). Supports agent-handled calls (agent + brief) or click-to-call (bridgeTo).', inputSchema: obj({ lineId: str('phone line id'), to: str('destination E.164 phone number'), bridgeTo: str('optional E.164 number to ring first for click-to-call (omit for agent calls)'), agent: str('optional realtime agent id to conduct the call'), brief: str('optional instructions for what the agent is to do on the call'), thread: str('optional thread id the call reports to'), objective: str('optional short objective reference stored on the call record'), maxSeconds: { type: 'number', description: 'optional maximum call duration in seconds' } }, ['lineId', 'to']), principal: true },
+    // Universal code-mode sandbox runner (./code-mode.mjs).
+    { name: 'code_mode_exec', description: 'Run a bounded JavaScript (Node ESM), Python, or Bash script in an isolated scratch directory with strict timeout, output byte caps, and automatic secret redaction.', inputSchema: obj({ runtime: { type: 'string', enum: ['node', 'python', 'bash'], description: 'runtime to execute (default: node)' }, code: str('script source code to execute'), timeoutMs: { type: 'number', description: 'execution timeout in ms (1000-300000, default 30000)' } }, ['code']), principal: true },
     // The searchable tier (docs/operations-and-tools.md § the agent): the tools made from operation declarations (the
     // world's, and every editor's: threed_add_extrude, pcb_route_nets, pdf_split …) are not in tools/list; these find and
     // describe them, and they are called by name. The same search as the platform's.
@@ -2183,6 +2186,42 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
         return text(res.data);
     }
     /**
+     * Universal code-mode sandbox execution tool backed by ./code-mode.mjs.
+     * Audits every invocation to writes.jsonl and redacts configured fleet/platform keys.
+     */
+    async function codeModeExecAs(who, args = {}) {
+        const runtime = args.runtime ?? 'node';
+        const code = typeof args.code === 'string' ? args.code : '';
+        if (!CODE_MODE_RUNTIMES.includes(runtime))
+            throw Error(`unsupported runtime ${String(runtime)}; expected one of: ${CODE_MODE_RUNTIMES.join(', ')}`);
+        if (!code.trim())
+            throw Error('code_mode_exec requires non-empty code');
+        const bytes = Buffer.byteLength(code, 'utf8');
+        await recordWrite(who, { action: 'code_mode_exec', runtime, bytes });
+        const secretValues = [token];
+        if (fleetOptions?.apiKey)
+            secretValues.push(fleetOptions.apiKey);
+        if (process.env.COMPUTERWORLD_API_KEY)
+            secretValues.push(process.env.COMPUTERWORLD_API_KEY);
+        if (process.env.COMPUTACO_API_KEY)
+            secretValues.push(process.env.COMPUTACO_API_KEY);
+        if (process.env.COMMANDAGI_API_KEY)
+            secretValues.push(process.env.COMMANDAGI_API_KEY);
+        try {
+            const plat = await platform();
+            if (plat?.apiKey)
+                secretValues.push(plat.apiKey);
+        }
+        catch { /* platform credentials unavailable */ }
+        const res = await executeCodeMode({
+            runtime,
+            code,
+            timeoutMs: args.timeoutMs,
+            secretValues,
+        });
+        return res.ok ? text(res) : { ...text(res), isError: true };
+    }
+    /**
      * Phone/Call/SMS proxy tools backed by the host's signed-in CommandAGI platform API client.
      * Returns a clear structured error when this host is not signed in.
      */
@@ -2455,6 +2494,8 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 return await fleetToolAs(name, who, args ?? {});
             if (name.startsWith('phone_'))
                 return await phoneToolAs(name, who, args ?? {});
+            if (name === 'code_mode_exec')
+                return await codeModeExecAs(who, args ?? {});
             if (name === 'vpn_status') {
                 if (!vpn)
                     throw Error('the VPN is not available in this host');
