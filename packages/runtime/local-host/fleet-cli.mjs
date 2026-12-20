@@ -18,24 +18,29 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 export const DEFAULT_API_BASE = 'https://computaco.ai';
-export const TERMINAL_STATUSES = Object.freeze(new Set(['completed', 'failed', 'stopped', 'waiting']));
+export const USER_AGENT = 'commandagi-fleet-cli/1.0';
+export const COMPUTATRUM_TERMINAL_STATUSES = Object.freeze(new Set(['idle', 'waiting', 'paused', 'offline', 'failed', 'stopped']));
+export const ENV_TERMINAL_STATUSES = Object.freeze(new Set(['idle', 'asking', 'stopped', 'failed', 'finished']));
+export const TERMINAL_STATUSES = COMPUTATRUM_TERMINAL_STATUSES;
 const VALID_KINDS = new Set(['computatrum', 'env', 'host']);
 const BOOLEAN_FLAGS = new Set(['json', 'wait', 'help']);
-const VALUED_FLAGS = new Set(['kind', 'timeout', 'poll-ms', 'harness', 'out', 'command', 'name']);
+const OPTIONAL_BOOLEAN_FLAGS = new Set(['approved']);
+const VALUED_FLAGS = new Set(['kind', 'timeout', 'poll-ms', 'harness', 'out', 'command', 'request', 'name', 'seed', 'place', 'idle-ttl']);
 
 export const FLEET_USAGE = `commandagi fleet [ls] [--kind computatrum|env|host] [--json]
                                                  unified inventory (computatrums, cloud environments, local host)
 commandagi fleet prompt <target> <message> [--wait] [--timeout 120] [--poll-ms 1000] [--harness <name>] [--json]
                                                  send a message/task to a target (top-level shortcut: commandagi prompt)
 commandagi fleet screen <target> [--out <path>] [--json]
-                                                 capture a target screen PNG/JSON (top-level shortcut: commandagi screen)
-commandagi fleet reply <target> <answer> [--command <id>] [--json]
+                                                 capture a target screen PNG/JPEG/JSON (top-level shortcut: commandagi screen)
+commandagi fleet reply <target> <answer> [--request <id>] [--command <id>] [--approved true|false] [--json]
                                                  resolve a waiting prompt/approval (top-level shortcut: commandagi reply)
 commandagi fleet stop <target> [--json]          safing stop: halt a running agent/command (top-level shortcut: commandagi stop)
 commandagi fleet env ls [--json]                 list cloud environments
-commandagi fleet env boot <template> [--name <n>] [--json]
+commandagi fleet env boot <template> [--name <n>] [--seed <s>] [--place <p>] [--idle-ttl <sec>] [--json]
                                                  boot a new cloud environment from a template
-commandagi fleet env fork <id> [--json]          fork a cloud environment
+commandagi fleet env fork <id> [--name <n>] [--place <p>] [--idle-ttl <sec>] [--json]
+                                                 fork a cloud environment
 commandagi fleet env rm <id> [--json]            remove a cloud environment
 commandagi fleet harnesses [--json]              list available agent harnesses
 
@@ -136,6 +141,24 @@ function parseArgs(argv = []) {
             flags[name] = inlineVal === undefined ? true : inlineVal !== 'false' && inlineVal !== '0';
             continue;
         }
+        if (OPTIONAL_BOOLEAN_FLAGS.has(name)) {
+            const rawBool = inlineVal !== undefined
+                ? inlineVal
+                : (i + 1 < argv.length && /^(?:true|false|1|0)$/i.test(String(argv[i + 1])) ? String(argv[++i]) : undefined);
+            if (rawBool === undefined) {
+                flags[name] = true;
+            }
+            else if (/^(?:true|1)$/i.test(rawBool)) {
+                flags[name] = true;
+            }
+            else if (/^(?:false|0)$/i.test(rawBool)) {
+                flags[name] = false;
+            }
+            else {
+                throw usageError(`--${name} must be true or false, got "${rawBool}"`);
+            }
+            continue;
+        }
         if (VALUED_FLAGS.has(name)) {
             if (inlineVal !== undefined) {
                 flags[name] = inlineVal;
@@ -174,35 +197,71 @@ function extractList(data, keys) {
     return [];
 }
 
-function baseRouteFor(target) {
-    if (target.kind === 'computatrum')
-        return `/v1/computatrums/${encodeURIComponent(target.id)}`;
-    if (target.kind === 'env')
-        return `/v1/environments/${encodeURIComponent(target.id)}`;
+function requireRemoteTarget(target) {
+    if (target.kind === 'computatrum' || target.kind === 'env')
+        return target;
     throw usageError(`target "${target.raw}" is a host target; ComputaCo command routes apply only to computatrum:<id> and env:<id>[/<agent>]`);
 }
 
-function summarizeCommand(target, data, { timedOut = false } = {}) {
-    const src = data && typeof data === 'object' ? data : {};
-    const cmd = src.command && typeof src.command === 'object' ? src.command : src;
-    const commandId = src.commandId ?? src.command_id ?? cmd.commandId ?? cmd.command_id ?? cmd.id ?? src.id ?? undefined;
-    const status = String(src.status ?? cmd.status ?? (timedOut ? 'timeout' : 'queued'));
-    const output = src.output ?? cmd.output ?? src.result ?? cmd.result ?? src.response ?? cmd.response ?? undefined;
-    const actions = src.actions ?? cmd.actions ?? undefined;
-    const waitingPrompt = src.waitingPrompt ?? src.waiting_prompt ?? cmd.waitingPrompt ?? cmd.waiting_prompt ?? src.prompt ?? cmd.prompt ?? undefined;
-    const error = src.error ?? cmd.error ?? undefined;
-    const ok = !timedOut && status !== 'failed' && status !== 'error';
-    return {
-        ok,
-        target: target.raw,
-        ...(commandId !== undefined ? { commandId } : {}),
-        status,
-        ...(output !== undefined ? { output } : {}),
-        ...(actions !== undefined ? { actions } : {}),
-        ...(waitingPrompt !== undefined ? { waitingPrompt } : {}),
-        ...(error !== undefined ? { error } : {}),
-        ...(timedOut ? { timedOut: true } : {}),
+function parseScreenMeta(res) {
+    const parseVal = (raw) => {
+        if (raw === null || raw === undefined || raw === '')
+            return undefined;
+        const n = Number(raw);
+        return Number.isFinite(n) ? n : raw;
     };
+    const meta = {};
+    const screenSeq = parseVal(res?.headers?.get?.('x-screen-seq'));
+    const width = parseVal(res?.headers?.get?.('x-width'));
+    const height = parseVal(res?.headers?.get?.('x-height'));
+    if (screenSeq !== undefined)
+        meta.screenSeq = screenSeq;
+    if (width !== undefined)
+        meta.width = width;
+    if (height !== undefined)
+        meta.height = height;
+    return meta;
+}
+
+function extractSeq(payload, fallback) {
+    if (payload && typeof payload === 'object') {
+        if (typeof payload.lastSeq === 'number' && Number.isFinite(payload.lastSeq))
+            return payload.lastSeq;
+        if (typeof payload.seq === 'number' && Number.isFinite(payload.seq))
+            return payload.seq;
+        if (typeof payload.cursor === 'number' && Number.isFinite(payload.cursor))
+            return payload.cursor;
+        if (Array.isArray(payload.messages) && payload.messages.length > 0) {
+            const last = payload.messages[payload.messages.length - 1];
+            if (typeof last?.seq === 'number' && Number.isFinite(last.seq))
+                return last.seq;
+            if (typeof last?.id === 'number' && Number.isFinite(last.id))
+                return last.id;
+        }
+    }
+    return fallback;
+}
+
+function appendMessages(targetList, seenKeys, incoming) {
+    if (!Array.isArray(incoming))
+        return;
+    for (const msg of incoming) {
+        const key = msg && typeof msg === 'object'
+            ? (msg.seq !== undefined && msg.seq !== null ? `seq:${msg.seq}` : (msg.id !== undefined && msg.id !== null ? `id:${msg.id}` : null))
+            : null;
+        if (key !== null) {
+            if (seenKeys.has(key))
+                continue;
+            seenKeys.add(key);
+        }
+        targetList.push(msg);
+    }
+}
+
+function parseSeedValue(raw) {
+    if (raw === undefined)
+        return undefined;
+    return /^-?\d+$/.test(raw) ? Number(raw) : raw;
 }
 
 async function defaultProbeHost(userDir) {
@@ -257,9 +316,9 @@ export async function fleetCli(argv = [], opts = {}) {
             throw runtimeError('no fetch implementation available');
         const url = `${apiBase}${route}`;
         const headers = {
-            authorization: `Bearer ${apiKey}`,
-            'user-agent': 'commandagi-fleet/1',
-            ...(body !== undefined ? { 'content-type': 'application/json' } : {}),
+            Authorization: `Bearer ${apiKey}`,
+            'User-Agent': USER_AGENT,
+            ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         };
         let res;
         try {
@@ -308,6 +367,26 @@ export async function fleetCli(argv = [], opts = {}) {
         }
     };
 
+    const resolveEnvAgent = async (envId, explicitAgent, { harness = null, createIfMissing = false } = {}) => {
+        if (explicitAgent)
+            return explicitAgent;
+        const { data } = await request('GET', `/v1/environments/${encodeURIComponent(envId)}/agents`);
+        const agents = extractList(data, ['agents', 'items', 'data']);
+        const hosted = agents.find(a => a && a.kind === 'hosted' && (a.id ?? a.agentId)) ?? null;
+        if (hosted)
+            return String(hosted.id ?? hosted.agentId);
+        if (createIfMissing) {
+            const { data: created } = await request('POST', `/v1/environments/${encodeURIComponent(envId)}/agents`, {
+                body: { kind: 'hosted', ...(harness ? { harness } : {}) },
+            });
+            const createdId = created?.id ?? created?.agent?.id ?? created?.agentId;
+            if (!createdId)
+                throw runtimeError(`POST /v1/environments/${envId}/agents did not return an agent id`);
+            return String(createdId);
+        }
+        throw runtimeError(`no hosted agent found in environment "${envId}"`);
+    };
+
     const emit = (result) => {
         write(result);
         if (result && result.ok === false)
@@ -334,7 +413,7 @@ export async function fleetCli(argv = [], opts = {}) {
             tasks.push((async () => {
                 try {
                     const { data } = await request('GET', '/v1/computatrums');
-                    const items = extractList(data, ['computatrums', 'items', 'data']);
+                    const items = extractList(data, ['instances', 'computatrums', 'items', 'data']);
                     computatrums.items = items;
                     computatrums.count = items.length;
                 }
@@ -411,41 +490,97 @@ export async function fleetCli(argv = [], opts = {}) {
         const message = positionals.slice(2).join(' ').trim();
         if (!targetRaw || !message)
             throw usageError('usage: commandagi fleet prompt <target> <message> [--wait] [--timeout 120] [--poll-ms 1000] [--harness <name>] [--json]');
-        const target = parseTarget(targetRaw);
-        const route = baseRouteFor(target);
+        const target = requireRemoteTarget(parseTarget(targetRaw));
         const wait = Boolean(flags.wait);
         const timeoutSec = parseNumberFlag(flags.timeout, 'timeout', { defaultValue: 120, min: 0, allowZero: false });
         const pollMs = parseNumberFlag(flags['poll-ms'], 'poll-ms', { defaultValue: 1000, min: 0, allowZero: true });
         const harness = flags.harness ?? null;
 
-        const body = {
-            type: 'message',
-            message,
-            ...(target.agent ? { agent: target.agent } : {}),
-            ...(harness ? { harness } : {}),
-        };
-        const { data: initial } = await request('POST', `${route}/commands`, { body });
-        let summary = summarizeCommand(target, initial);
-
-        if (wait && summary.commandId !== undefined && !TERMINAL_STATUSES.has(summary.status)) {
-            const deadline = now() + timeoutSec * 1000;
+        if (target.kind === 'computatrum') {
+            const base = `/v1/computatrums/${encodeURIComponent(target.id)}`;
+            if (harness) {
+                await request('POST', `${base}/harness`, { body: { harness } });
+            }
+            const { data: initial } = await request('POST', `${base}/messages`, { body: { text: message } });
+            let instance = initial?.instance ?? null;
+            const command = initial?.command ?? null;
+            const commandId = command?.id;
+            let status = instance?.status ?? command?.status ?? 'queued';
             let timedOut = false;
-            while (!TERMINAL_STATUSES.has(summary.status)) {
-                const remaining = deadline - now();
-                if (remaining <= 0) {
+
+            if (wait && !COMPUTATRUM_TERMINAL_STATUSES.has(status)) {
+                const deadline = now() + timeoutSec * 1000;
+                while (!COMPUTATRUM_TERMINAL_STATUSES.has(status)) {
+                    const remaining = deadline - now();
+                    if (remaining <= 0) {
+                        timedOut = true;
+                        break;
+                    }
+                    await sleep(Math.min(pollMs, remaining));
+                    const { data: polled } = await request('GET', base);
+                    instance = polled?.instance ?? polled ?? instance;
+                    status = instance?.status ?? status;
+                }
+            }
+
+            const ok = !timedOut && status !== 'failed' && status !== 'error';
+            return emit({
+                ok,
+                target: target.raw,
+                ...(commandId !== undefined ? { commandId } : {}),
+                status,
+                waitingRequest: instance?.waitingRequest ?? null,
+                ...(instance?.messages !== undefined ? { messages: instance.messages } : {}),
+                ...(timedOut ? { timedOut: true } : {}),
+            });
+        }
+
+        // Cloud environment (agent-scoped)
+        const agentId = await resolveEnvAgent(target.id, target.agent, { harness, createIfMissing: true });
+        const msgRoute = `/v1/environments/${encodeURIComponent(target.id)}/agents/${encodeURIComponent(agentId)}/messages`;
+        const { data: initial } = await request('POST', msgRoute, { body: { text: message } });
+        const messages = [];
+        const seenKeys = new Set();
+        appendMessages(messages, seenKeys, initial?.messages);
+        let after = extractSeq(initial, 0);
+        let state = initial?.state ?? initial?.status ?? 'running';
+        let timedOut = false;
+
+        if (wait && !ENV_TERMINAL_STATUSES.has(state)) {
+            const deadline = now() + timeoutSec * 1000;
+            while (!ENV_TERMINAL_STATUSES.has(state)) {
+                const remainingMs = deadline - now();
+                if (remainingMs <= 0) {
                     timedOut = true;
                     break;
                 }
-                await sleep(Math.min(pollMs, remaining));
-                const { data: polled } = await request('GET', `${route}/commands/${encodeURIComponent(String(summary.commandId))}`);
-                summary = summarizeCommand(target, polled);
-            }
-            if (timedOut) {
-                summary = { ...summary, ok: false, timedOut: true };
+                const waitSec = Math.min(20, Math.max(1, Math.ceil(remainingMs / 1000)));
+                const { data: polled } = await request('GET', `${msgRoute}?after=${encodeURIComponent(String(after))}&wait=${waitSec}`);
+                state = polled?.state ?? polled?.status ?? state;
+                const incoming = polled?.messages;
+                appendMessages(messages, seenKeys, incoming);
+                const hasExplicitCursor = typeof polled?.lastSeq === 'number'
+                    || typeof polled?.seq === 'number'
+                    || typeof polled?.cursor === 'number'
+                    || (Array.isArray(incoming) && incoming.some(m => typeof m?.seq === 'number'));
+                if (hasExplicitCursor) {
+                    after = extractSeq(polled, after);
+                }
+                else if (Array.isArray(incoming) && incoming.length > 0) {
+                    after += incoming.length;
+                }
             }
         }
 
-        return emit(summary);
+        const ok = !timedOut && state !== 'failed' && state !== 'error';
+        return emit({
+            ok,
+            target: target.raw,
+            agentId,
+            status: state,
+            messages,
+            ...(timedOut ? { timedOut: true } : {}),
+        });
     }
 
     // 3. Screen: fleet screen <target> [--out <path>] [--json]
@@ -453,21 +588,32 @@ export async function fleetCli(argv = [], opts = {}) {
         const targetRaw = positionals[1];
         if (!targetRaw)
             throw usageError('usage: commandagi fleet screen <target> [--out <path>] [--json]');
-        const target = parseTarget(targetRaw);
-        const baseRoute = baseRouteFor(target);
-        const query = target.agent ? `?agent=${encodeURIComponent(target.agent)}` : '';
-        const { data, raw, contentType } = await request('GET', `${baseRoute}/screen${query}`, { expectRaw: true });
+        const target = requireRemoteTarget(parseTarget(targetRaw));
+        let route;
+        let agentId = null;
+        if (target.kind === 'computatrum') {
+            route = `/v1/computatrums/${encodeURIComponent(target.id)}/screen`;
+        }
+        else {
+            agentId = await resolveEnvAgent(target.id, target.agent, { createIfMissing: false });
+            route = `/v1/environments/${encodeURIComponent(target.id)}/agents/${encodeURIComponent(agentId)}/render?width=1280&height=800`;
+        }
+        const { res, data, raw, contentType } = await request('GET', route, { expectRaw: true });
+        const screenMeta = parseScreenMeta(res);
+        const agentMeta = agentId !== null ? { agentId } : {};
 
         if (raw !== null) {
             if (flags.out) {
                 const outPath = path.resolve(flags.out);
                 mkdirSync(path.dirname(outPath), { recursive: true });
                 writeFileSync(outPath, raw);
-                return emit({ ok: true, target: target.raw, out: outPath, bytes: raw.length, contentType });
+                return emit({ ok: true, target: target.raw, ...agentMeta, ...screenMeta, out: outPath, bytes: raw.length, contentType });
             }
             return emit({
                 ok: true,
                 target: target.raw,
+                ...agentMeta,
+                ...screenMeta,
                 contentType,
                 bytes: raw.length,
                 base64: raw.toString('base64'),
@@ -482,33 +628,55 @@ export async function fleetCli(argv = [], opts = {}) {
                 const outPath = path.resolve(flags.out);
                 mkdirSync(path.dirname(outPath), { recursive: true });
                 writeFileSync(outPath, buf);
-                return emit({ ok: true, target: target.raw, out: outPath, bytes: buf.length, contentType });
+                return emit({ ok: true, target: target.raw, ...agentMeta, ...screenMeta, out: outPath, bytes: buf.length, contentType });
             }
         }
-        return emit({ ok: true, target: target.raw, contentType, ...(data && typeof data === 'object' ? data : { data }) });
+        return emit({ ok: true, target: target.raw, ...agentMeta, ...screenMeta, contentType, ...(data && typeof data === 'object' ? data : { data }) });
     }
 
-    // 4. Reply: fleet reply <target> <answer> [--command <id>] [--json]
+    // 4. Reply: fleet reply <target> <answer> [--request <id>] [--command <id>] [--approved true|false] [--json]
     if (sub === 'reply') {
         const targetRaw = positionals[1];
         const answer = positionals.slice(2).join(' ').trim();
         if (!targetRaw || !answer)
-            throw usageError('usage: commandagi fleet reply <target> <answer> [--command <id>] [--json]');
-        const target = parseTarget(targetRaw);
-        const route = baseRouteFor(target);
-        const commandId = flags.command ?? null;
-        const body = {
-            type: 'resolve',
-            answer,
-            ...(commandId ? { commandId } : {}),
-            ...(target.agent ? { agent: target.agent } : {}),
-        };
-        const { data } = await request('POST', `${route}/commands`, { body });
+            throw usageError('usage: commandagi fleet reply <target> <answer> [--request <id>] [--command <id>] [--approved true|false] [--json]');
+        const target = requireRemoteTarget(parseTarget(targetRaw));
+
+        if (target.kind === 'computatrum') {
+            const base = `/v1/computatrums/${encodeURIComponent(target.id)}`;
+            let reqId = flags.request ?? flags.command ?? null;
+            if (!reqId) {
+                const { data: got } = await request('GET', base);
+                reqId = got?.instance?.waitingRequest?.id ?? null;
+                if (!reqId)
+                    throw usageError(`computatrum "${target.id}" has no waitingRequest; pass --request <id>`);
+            }
+            const approved = flags.approved !== undefined ? flags.approved : true;
+            const { data } = await request('POST', `${base}/requests/${encodeURIComponent(String(reqId))}/resolve`, {
+                body: { value: answer, approved },
+            });
+            const instance = data?.instance ?? null;
+            const command = data?.command ?? null;
+            return emit({
+                ok: true,
+                ...(data && typeof data === 'object' ? data : {}),
+                target: target.raw,
+                requestId: reqId,
+                approved,
+                ...(command?.id !== undefined ? { commandId: command.id } : {}),
+                ...(instance?.status !== undefined ? { status: instance.status } : {}),
+            });
+        }
+
+        const agentId = await resolveEnvAgent(target.id, target.agent, { createIfMissing: false });
+        const { data } = await request('POST', `/v1/environments/${encodeURIComponent(target.id)}/agents/${encodeURIComponent(agentId)}/messages`, {
+            body: { text: answer },
+        });
         return emit({
             ok: true,
             ...(data && typeof data === 'object' ? data : {}),
             target: target.raw,
-            ...(commandId ? { commandId } : {}),
+            agentId,
         });
     }
 
@@ -517,22 +685,34 @@ export async function fleetCli(argv = [], opts = {}) {
         const targetRaw = positionals[1];
         if (!targetRaw)
             throw usageError('usage: commandagi fleet stop <target> [--json]');
-        const target = parseTarget(targetRaw);
-        const route = baseRouteFor(target);
-        const body = {
-            type: 'stop',
-            ...(target.agent ? { agent: target.agent } : {}),
-        };
-        const { data } = await request('POST', `${route}/commands`, { body });
+        const target = requireRemoteTarget(parseTarget(targetRaw));
+
+        if (target.kind === 'computatrum') {
+            const { data } = await request('POST', `/v1/computatrums/${encodeURIComponent(target.id)}/stop`, { body: {} });
+            const instance = data?.instance ?? null;
+            const command = data?.command ?? null;
+            return emit({
+                ok: true,
+                stopped: true,
+                ...(data && typeof data === 'object' ? data : {}),
+                target: target.raw,
+                ...(command?.id !== undefined ? { commandId: command.id } : {}),
+                ...(instance?.status !== undefined ? { status: instance.status } : {}),
+            });
+        }
+
+        const agentId = await resolveEnvAgent(target.id, target.agent, { createIfMissing: false });
+        const { data } = await request('POST', `/v1/environments/${encodeURIComponent(target.id)}/agents/${encodeURIComponent(agentId)}/stop`, { body: {} });
         return emit({
             ok: true,
             stopped: true,
             ...(data && typeof data === 'object' ? data : {}),
             target: target.raw,
+            agentId,
         });
     }
 
-    // 6. Environments: fleet env ls | boot <template> [--name <n>] | fork <id> | rm <id> [--json]
+    // 6. Environments: fleet env ls | boot <template> [--name <n>] [--seed <s>] [--place <p>] [--idle-ttl <sec>] | fork <id> [--name <n>] [--place <p>] [--idle-ttl <sec>] | rm <id> [--json]
     if (sub === 'env') {
         const verb = positionals[1] ?? 'ls';
         if (verb === 'ls' || verb === 'list') {
@@ -543,11 +723,16 @@ export async function fleetCli(argv = [], opts = {}) {
         if (verb === 'boot') {
             const template = positionals[2];
             if (!template)
-                throw usageError('usage: commandagi fleet env boot <template> [--name <n>] [--json]');
-            const body = {
-                template,
-                ...(flags.name ? { name: flags.name } : {}),
-            };
+                throw usageError('usage: commandagi fleet env boot <template> [--name <n>] [--seed <s>] [--place <p>] [--idle-ttl <sec>] [--json]');
+            const body = { template };
+            if (flags.name !== undefined)
+                body.name = flags.name;
+            if (flags.seed !== undefined)
+                body.seed = parseSeedValue(flags.seed);
+            if (flags.place !== undefined)
+                body.place = flags.place;
+            if (flags['idle-ttl'] !== undefined)
+                body.idle_ttl = parseNumberFlag(flags['idle-ttl'], 'idle-ttl', { min: 0, allowZero: true });
             const { data } = await request('POST', '/v1/environments', { body });
             return emit({
                 ok: true,
@@ -558,8 +743,15 @@ export async function fleetCli(argv = [], opts = {}) {
         if (verb === 'fork') {
             const id = positionals[2];
             if (!id)
-                throw usageError('usage: commandagi fleet env fork <id> [--json]');
-            const { data } = await request('POST', `/v1/environments/${encodeURIComponent(id)}/fork`);
+                throw usageError('usage: commandagi fleet env fork <id> [--name <n>] [--place <p>] [--idle-ttl <sec>] [--json]');
+            const body = {};
+            if (flags.name !== undefined)
+                body.name = flags.name;
+            if (flags.place !== undefined)
+                body.place = flags.place;
+            if (flags['idle-ttl'] !== undefined)
+                body.idle_ttl = parseNumberFlag(flags['idle-ttl'], 'idle-ttl', { min: 0, allowZero: true });
+            const { data } = await request('POST', `/v1/environments/${encodeURIComponent(id)}/fork`, { body });
             return emit({
                 ok: true,
                 environment: data,
@@ -585,7 +777,12 @@ export async function fleetCli(argv = [], opts = {}) {
     if (sub === 'harnesses') {
         const { data } = await request('GET', '/v1/harnesses');
         const harnesses = extractList(data, ['harnesses', 'items', 'data']);
-        return emit({ ok: true, harnesses, count: harnesses.length });
+        return emit({
+            ok: true,
+            ...(data?.default !== undefined ? { default: data.default } : {}),
+            harnesses,
+            count: harnesses.length,
+        });
     }
 
     throw usageError(`unknown fleet command "${sub}"\n${FLEET_USAGE}`);
