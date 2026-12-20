@@ -3,6 +3,7 @@ import { screensCli } from './screens-cli.mjs';
 import { offerCli } from './offer.mjs';
 import { fleetCli, promptCli, screenCli, replyCli, stopCli, FLEET_USAGE } from './fleet-cli.mjs';
 import { playbookCli, profileCli } from './playbooks.mjs';
+import { pulseCli } from './pulse-cli.mjs';
 /**
  * `commandagi` — this computer's host from a terminal (docs/devices.md § the host).
  *
@@ -389,6 +390,7 @@ ${FLEET_USAGE}
 3. agent — local agent CLIs, threads, tasks, web & code sandbox
   commandagi agents [list|signin|start|join|leave|tasks|supervise|usage|ask|stop|close|terminal|launch]
   commandagi playbook [ls|show <name>|run <name> [--args '<json>'] [--dir <driveDir>] [--timeout <ms>] [--json]]
+  commandagi pulse [--dir <driveDir>] [--json]
   commandagi task update <id | address> [--status S] [--priority P] [--title T] [--folder F]
   commandagi task propose --title T <file> <edited copy>… | approve|decline <proposal.task.tsx>
   commandagi judge <run folder> [--follow]
@@ -1438,6 +1440,7 @@ const COMMAND = {
     playbooks: rest => playbookCli(rest, { driveDir: process.cwd() }),
     profile: rest => profileCli(rest, { driveDir: process.cwd() }),
     profiles: rest => profileCli(rest, { driveDir: process.cwd() }),
+    pulse: rest => pulseCli(rest, { driveDir: process.cwd() }),
     host: groupRouter('host', HOST_SUBCOMMANDS),
     eng: groupRouter('eng', ENG_SUBCOMMANDS),
     run: groupRouter('run', RUN_SUBCOMMANDS),

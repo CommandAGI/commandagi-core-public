@@ -114,6 +114,8 @@ import { simRapier } from './sim-rapier.mjs';
 import { G1_TOOLS, createG1Sessions } from './g1-sessions.mjs';
 import { runFleetAction } from './fleet-cli.mjs';
 import { listProfiles, readProfile, writeProfile, openProfileSession } from './profiles.mjs';
+import { listPlaybooks, readPlaybook, runPlaybook } from './playbooks.mjs';
+import { evaluateDrivePulse } from './pulse-cli.mjs';
 import { CODE_MODE_RUNTIMES, executeCodeMode } from './code-mode.mjs';
 import { sceneDevices } from '../adapters/sim-devices.js';
 import { sceneOf } from '../../domain/world/sim.js';
@@ -422,6 +424,12 @@ export const TOOLS = [
     { name: 'profile_read', description: 'Read and validate a single identity-bound profile (<driveDir>/profiles/<id>.profile.json). Read-only.', inputSchema: obj({ id: str('profile id (slug)'), driveDir: str('optional Drive directory path or address containing profiles/ (defaults to the current folder)') }, ['id']) },
     { name: 'profile_write', description: 'Validate (rejecting plaintext secrets) and atomically write an identity-bound profile to <driveDir>/profiles/<id>.profile.json.', inputSchema: obj({ profile: { type: 'object', description: 'identity-bound profile object (secret keys may only hold ${secret:NAME} or ${env:NAME} references; totpSecretRef requires ${secret:NAME})' }, driveDir: str('optional Drive directory path or address containing profiles/ (defaults to the current folder)') }, ['profile']), principal: true },
     { name: 'profile_open', description: 'Load a validated identity-bound profile, build its deterministic launch prompt, and dispatch a task to its bound fleet target.', inputSchema: obj({ id: str('profile id (slug)'), task: str('task instructions to send to the bound fleet target'), wait: { type: 'boolean', description: 'wait until the target reaches a terminal state or timeout' }, harness: str('optional agent harness name to select before sending'), driveDir: str('optional Drive directory path or address containing profiles/ (defaults to the current folder)') }, ['id', 'task']), principal: true },
+    // Drive-backed reusable playbooks (./playbooks.mjs): <driveDir>/skills/<name>/SKILL.md.
+    { name: 'playbook_list', description: 'List reusable playbooks under <driveDir>/skills/*/SKILL.md and detect executable entrypoints. Read-only.', inputSchema: obj({ driveDir: str('optional Drive directory path or address containing skills/ (defaults to the current folder)') }) },
+    { name: 'playbook_read', description: 'Read a single playbook (<driveDir>/skills/<name>/SKILL.md) with metadata and detected entrypoint. Read-only.', inputSchema: obj({ name: str('playbook name (slug)'), driveDir: str('optional Drive directory path or address containing skills/ (defaults to the current folder)') }, ['name']) },
+    { name: 'playbook_run', description: 'Execute a playbook entrypoint (run.mjs, run.py, or run.sh) inside the bounded code-mode sandbox with automatic secret redaction and audit logging.', inputSchema: obj({ name: str('playbook name (slug)'), args: { type: 'object', description: 'optional JSON arguments passed to the playbook via PLAYBOOK_ARGS_JSON' }, timeoutMs: { type: 'number', description: 'optional execution timeout in ms (1000-300000)' }, driveDir: str('optional Drive directory path or address containing skills/ (defaults to the current folder)') }, ['name']), principal: true },
+    // Autonomous business runtime pulse (./pulse-cli.mjs).
+    { name: 'business_pulse', description: 'Evaluate the unified autonomous business pulse from Drive objectives, allowances, profiles, playbooks, and optional runtime snapshots. Read-only.', inputSchema: obj({ driveDir: str('optional Drive directory path or address (defaults to the current folder)'), threads: { type: 'array', items: { type: 'object' }, description: 'optional thread runtime state entries for stagnation and stale-running checks' }, spendByAllowance: { type: 'object', description: 'optional map of allowance id to spent USD' }, agentEconomics: { type: 'array', items: { type: 'object' }, description: 'optional agent/initiative economics entries for factor ranking and sink alerts' } }) },
     // Phone, Call & SMS proxy tools backed by the host's signed-in CommandAGI platform API client (/phone-lines).
     { name: 'phone_lines', description: 'List phone lines accessible to the signed-in CommandAGI platform account (GET /phone-lines). Read-only.', inputSchema: obj() },
     { name: 'phone_conversations', description: 'List SMS/call conversations on a phone line (GET /phone-lines/:lineId/conversations). Read-only.', inputSchema: obj({ lineId: str('phone line id') }, ['lineId']) },
@@ -2290,19 +2298,7 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
         }
         throw Error(`unknown tool ${name}`);
     }
-    /**
-     * Universal code-mode sandbox execution tool backed by ./code-mode.mjs.
-     * Audits every invocation to writes.jsonl and redacts configured fleet/platform keys.
-     */
-    async function codeModeExecAs(who, args = {}) {
-        const runtime = args.runtime ?? 'node';
-        const code = typeof args.code === 'string' ? args.code : '';
-        if (!CODE_MODE_RUNTIMES.includes(runtime))
-            throw Error(`unsupported runtime ${String(runtime)}; expected one of: ${CODE_MODE_RUNTIMES.join(', ')}`);
-        if (!code.trim())
-            throw Error('code_mode_exec requires non-empty code');
-        const bytes = Buffer.byteLength(code, 'utf8');
-        await recordWrite(who, { action: 'code_mode_exec', runtime, bytes });
+    async function collectSecretValues() {
         const secretValues = [token];
         if (fleetOptions?.apiKey)
             secretValues.push(fleetOptions.apiKey);
@@ -2318,6 +2314,69 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 secretValues.push(plat.apiKey);
         }
         catch { /* platform credentials unavailable */ }
+        return secretValues;
+    }
+    function resolveDriveDirArg(name, raw) {
+        const rawDriveDir = raw ?? here.folder();
+        if (typeof rawDriveDir !== 'string' || !rawDriveDir.trim())
+            throw Error(`${name}: driveDir is required (pass driveDir or focus a folder)`);
+        return isAddress(rawDriveDir) && typeof here?.pathOf === 'function'
+            ? here.pathOf(rawDriveDir)
+            : rawDriveDir;
+    }
+    /**
+     * Drive-backed playbook MCP tools (./playbooks.mjs): list, read, and run playbooks
+     * in the bounded code-mode sandbox with secret redaction and writes.jsonl auditing.
+     */
+    async function playbookToolAs(name, who, args = {}) {
+        const driveDir = resolveDriveDirArg(name, args.driveDir);
+        if (name === 'playbook_list') {
+            return text(await listPlaybooks(driveDir));
+        }
+        if (name === 'playbook_read') {
+            return text(await readPlaybook(driveDir, String(args.name ?? '')));
+        }
+        if (name === 'playbook_run') {
+            const playbookName = String(args.name ?? '').trim();
+            if (!playbookName)
+                throw Error('playbook_run requires name');
+            await recordWrite(who, { action: 'playbook_run', name: playbookName });
+            const secretValues = await collectSecretValues();
+            const res = await runPlaybook(driveDir, playbookName, {
+                args: args.args ?? {},
+                timeoutMs: args.timeoutMs,
+                secretValues,
+            });
+            return res.ok ? text(res) : { ...text(res), isError: true };
+        }
+        throw Error(`unknown tool ${name}`);
+    }
+    /**
+     * Autonomous business runtime pulse MCP tool (./pulse-cli.mjs).
+     */
+    async function businessPulseAs(args = {}) {
+        const driveDir = resolveDriveDirArg('business_pulse', args.driveDir);
+        const res = await evaluateDrivePulse(driveDir, {
+            threads: args.threads,
+            spendByAllowance: args.spendByAllowance,
+            agentEconomics: args.agentEconomics,
+        });
+        return text(res);
+    }
+    /**
+     * Universal code-mode sandbox execution tool backed by ./code-mode.mjs.
+     * Audits every invocation to writes.jsonl and redacts configured fleet/platform keys.
+     */
+    async function codeModeExecAs(who, args = {}) {
+        const runtime = args.runtime ?? 'node';
+        const code = typeof args.code === 'string' ? args.code : '';
+        if (!CODE_MODE_RUNTIMES.includes(runtime))
+            throw Error(`unsupported runtime ${String(runtime)}; expected one of: ${CODE_MODE_RUNTIMES.join(', ')}`);
+        if (!code.trim())
+            throw Error('code_mode_exec requires non-empty code');
+        const bytes = Buffer.byteLength(code, 'utf8');
+        await recordWrite(who, { action: 'code_mode_exec', runtime, bytes });
+        const secretValues = await collectSecretValues();
         const res = await executeCodeMode({
             runtime,
             code,
@@ -2599,6 +2658,10 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 return await fleetToolAs(name, who, args ?? {});
             if (name.startsWith('profile_'))
                 return await profileToolAs(name, who, args ?? {});
+            if (name.startsWith('playbook_'))
+                return await playbookToolAs(name, who, args ?? {});
+            if (name === 'business_pulse')
+                return await businessPulseAs(args ?? {});
             if (name.startsWith('phone_'))
                 return await phoneToolAs(name, who, args ?? {});
             if (name === 'code_mode_exec')
