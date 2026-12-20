@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { screensCli } from './screens-cli.mjs';
 import { offerCli } from './offer.mjs';
+import { fleetCli, promptCli, screenCli, replyCli, stopCli, FLEET_USAGE } from './fleet-cli.mjs';
 /**
  * `commandagi` — this computer's host from a terminal (docs/devices.md § the host).
  *
@@ -360,81 +361,71 @@ import { jtCli } from './jt-import.mjs';
 import { plcopenCli } from './plcopen-import.mjs';
 import { robotProgramCli } from './robot-program.mjs';
 import { createKeyInto, listKeys, revokeKey, withdrawRequest, readFor, readInto, readExpires, readResume, readWithKey, withOneUseKey, openInBrowser, PendingAct } from './keys.mjs';
-const HELP = `commandagi --version                            the installed version (no account needed)
-commandagi daemon start|status|stop|logs|run   host this computer (workbench, files, devices, MCP, platform link)
-commandagi mcp [--credential-file F]           stdio MCP relay for a CLI agent (its credential: COMMANDAGI_CREDENTIAL)
-commandagi screens add|list|remove            private screens (--size 1920x1080, --browser, --desktop)
-commandagi offer [add <folder> [--name N] [--write] | remove <name>]   folders of this computer offered to the account: cloud://home/<account>/<device>/<folder>/
-commandagi grant add|list|revoke               standing grants for agents and people
-commandagi grant token|forget|register         a principal's host credential (registered with the platform by hash)
-commandagi grant rotate|account-key|trust|untrust|sign|revoke-credential   account credentials for agents in the cloud
-commandagi keys create|list|revoke|requests withdraw  API keys and service accounts: a key minted straight into a gitignored env file (--into <file>[:<VAR>]), never printed; --with-key <file>[:<VAR>] asks with a key you hold in place of the host's; an act neither reaches waits for the person, collected later with --resume <request>
-commandagi agents [list|signin|start|join|leave|tasks|supervise|usage|ask|stop|close|terminal|launch]   your Claude Code, Codex and Gemini CLI as agents
-commandagi testplan check|run|history|results  a test plan on one unit of a world, and a serial's history, through the running host (docs/testplans.md)
-commandagi rollout check|start|advance|retry|rollback|status|close   a staged firmware rollout through the running host (docs/firmware-updates.md)
-commandagi ship quote|validate|buy|track|void|pickup   shipping: quotes (USPS's published prices with no account; USPS, UPS, FedEx, DHL Express, EasyPost with one), labels under a shipping grant (docs/shipping.md)
-commandagi unit stop --world W --unit U        stop a unit: each channel the running host holds gets its safing verb, then the agents on it end
-commandagi vpn status|exit|up|down|offer-exit  the VPN: this computer's exit, or each agent thread's (docs/vpn.md)
-commandagi platform install|start|stop|status the platform's services on this computer (the api worker under workerd)
-commandagi sites new|templates|deploy|list|logs|rollback|domains|env|build   a folder as a site: start from a template, build here, upload, previews, rollback, domains (docs/site-hosting.md)
-commandagi signin   sign this computer in again by the browser (the only command that writes host.json's account key)
-commandagi share embed|list|revoke   an embed share: a site shows your design live in a frame; makes it (id, token, the iframe), lists, ends it (docs/site-hosting.md § embedding your own design)
-commandagi mail claim|domains|dns|import   real inboxes: an address on commandagi.email, or the account's own domain set up through its DNS token (docs/mail-domains.md); import an existing mailbox's mail (an mbox or zip file, IMAP, a connected Gmail) into one
-commandagi sync [status|now|emptied <folder>|cancel <folder>]  the folders of host.sync: where each stands, a round now, a folder emptied on purpose, a round ended now
-commandagi drive status|diff|push|pull <dev|production|url> [<folder>] [--to cloud://home/<account>/<path>] [--key <file>[:<VAR>]]   a folder as working state against a Drive: what is ahead and behind, the changes, and each direction alone (docs/sync.md § working state)
-commandagi drive write <dev|production|url> <file or folder> [--to …] [--key …]   write the path into the Drive as it is here, with no diff or merge
-commandagi threed install|status|serve         the local 3D design service (the OpenCascade kernel); serve runs it for an SDK
-commandagi threed articulate <photo> [--mesh <glb>] [--out <file.3d.tsx>]   a photo to an articulated 3D document: image to 3D (fal), a vision model proposes parts and joints, each joint kept only when its sweep passes
-commandagi threed measure|interference|export <file>   build a 3D document and measure it, check it, or write its STEP, IGES, STL or 3MF
-commandagi threed observe|sheet|bom <file>     a 3D document's bodies and mass, its drawing sheet, its bill of materials
-commandagi robot import <file> [--into DIR]   a robot's URDF, xacro or MJCF as a device definition (devices/<name>/definition.tsx)
-commandagi robot program export <world.tsx> --unit U (--run R | --plan P)   a planned motion of a KUKA or ABB arm as KRL (.src, .dat) or RAPID (.mod); robot program read reads one back
-commandagi robot drivers|trajectory|finetune|skill|diagnose   list real-robot drivers, inspect/project trajectories, fine-tune policies on collected runs, manage reusable robot skills, and diagnose run failures
-commandagi automationml import <file.aml> --kind K [--into DIR]   an AutomationML plant as a world, its links, definitions and geometry; what it does not read named
-commandagi 3dxml import <file.3dxml> [--into DIR]              a CATIA, DELMIA or 3DEXPERIENCE 3DXML as an assembly of its meshes; binary representations refused by name
-commandagi jt import <file.jt> [--into DIR]                    a JT 9 or 10 file (NX, Teamcenter, Process Simulate) as an assembly of its meshes; JT 8 shapes, B-Rep and PMI refused by name
-commandagi plcopen import <file.xml> [--into DIR]              a PLCopen XML project's POUs as .st files; ladder, function block and chart bodies refused by name
-commandagi plcopen export <file.st|dir>... --to F [--base B]    .st files as PLCopen XML; on a base file only the POUs the text names change
-commandagi flow benchmark pipe | solve <study.json>   CFD on this computer (OpenFOAM in a container), judged by its credibility checks
-commandagi optimize <file.optimize.tsx> [--api URL]   an optimization of generated media (docs/optimization.md): a model agent's candidates, evaluated, revised and selected by the file's rule, as a run beside it
-commandagi optimize replay <run folder>       a recorded optimization's selection and measured evaluations derived again; no model is called
-commandagi sim replay <run folder> [--live]   a simulated run of a design stepped again with its recorded decisions (--live: its model deciders asked again), a new run beside it, and the compare of its society aggregates
-commandagi sim forecast <name>.3d.tsx [--horizon 3d] [--set <station>.<field>=<value>]…   a factory (a flow system) run ahead by the one engine: its sizing, then series of throughput, work in process and the bottleneck; --set tries an edited copy and leaves the file
-commandagi sim cell <name>.3d.tsx <station> [--record]   a factory station's cell (its cell.design) run a level below in an engine of its own: the cycle time, failures and energy it measured, and the station's change that writes them (--record: the cell's run too)
-commandagi study check|run|results <file>      a study (<name>.study.tsx): what it lacks, its sweep (runs beside it), its verdict
-commandagi calibrate show|rezero <file> [--folder F]  a unit's calibration (<name>.calibration.tsx): its joints' zeros and gains, its cameras; a re-zero, recorded as its event
-commandagi calibrate camera <world.tsx> --camera <uid>   a camera's intrinsics, lens distortion and pose against the scene's arm, from a simulated run beside the world, with its residual
-commandagi workflow run <file.flow.tsx> --reality physical|simulation [--thread <address>]   a workflow (<name>.flow.tsx) as a run beside it: each step, what its expects observed, a surprise; --thread reaches that thread through the running host (docs/workflows.md)
-commandagi study new <part> --kind flow --inlet -x --outlet +x   a flow study of a part, and its surfaces as STL from the 3D kernel
-commandagi engineer <proposal.json> --out <folder> [--board <file.pcb.tsx>]   a product's mechanical body: a model agent writes <Stem>.3d.tsx, every gate (fit, motion, access, strength, print, price) checks it; engineering.json beside it
-commandagi fea install|status                  the local fea kernel (Gmsh and CalculiX in a container) that solves studies
-commandagi slicer install|status|slice <file>  the local slicer (PrusaSlicer in a container): G-code for a device's printer, offline
-commandagi validate <folder> [--draft] [--run] [--revise]   the validation planner: which studies a design needs; draft, run, revise
-commandagi bench gripper <folder> [--done T] | --thread R | run --agent A [--runs N]   the gripper benchmark's score of one attempt's folder, of a thread (its folder and its done event), or of N threads the harness starts on the host
-commandagi bench factory [<task> …] [--policy scripted | agent:<route> | plan:<file>] [--seeds 1,2,3] [--out DIR] [--shots]   the G1's factory tasks stepped by MuJoCo and judged (docs/engineering.md § factory tasks)
-commandagi web search|fetch|crawl|answer|providers   web search through many providers (each result names who returned it)
-commandagi judge <run folder> [--follow]       the trace judge: a small model finds errors in a thread's events and records each, citing them (docs/scripts.md)
-commandagi code eval <path> [--input k=v]…     evaluate a code part headless (its op graph and summary, as JSON)
-commandagi check <file> [<file>…] [--only C] [--json|--out F] [--watch]   the checks a 3D document, a circuit, requirements, a system, an interface or a change proposal (.task.tsx) declares, a world's units held to their definitions, a slicing setup run dry (.slice.tsx), a firmware's pins against its schematic (platformio.ini), or a definition against its firmware, offline; a compact report each (--json: all of it, an array for several files); exit 1 on a problem
-commandagi pins <schematic> --part U1 [--c F] [--rust F] | pins --hook | pins --install-hook [DIR]   a part's pins with their nets; the C header or Rust module a firmware build includes; the PlatformIO hook's path; the shim (cagi_pins.py) a project commits
-commandagi diff <file>[@<rev>] [<file>[@<rev>]]   what changed in a design between two versions: bodies, mass, faces; parts, nets, copper; a flow's steps, parameters and roll-up; budgets, requirements, sides; --image FILE.svg draws a 3D diff
-commandagi task update <id | address> [--status S] [--priority P] [--title T] [--folder F]   one task_update on this host as COMMANDAGI_CREDENTIAL's principal; an id of several files is refused with every address
-commandagi task propose --title T <file> <edited copy>… | approve|decline <proposal.task.tsx>   a change proposal, offline: propose it (and check it); approve it as the person here, typed at a terminal of their own (never from an agent's shell or key; each copy over its file while it is its base)
-commandagi release <folder> --rev <rev> [--dry-run] | status <file.release.tsx>   freeze a product's files, check verdicts and outputs (--dry-run: check and list, write nothing); or compare with now
-commandagi spice <circuit> [--kind dc|ac|transient]   a circuit's analysis (the MCP tool sch_analyze), offline, as JSON
-commandagi music render <song> [--out f.wav] | describe <song> | analyze <sound|song> | compare <target> <attempt>   a song in code as sound, and sound as numbers (the MCP tools music_*), offline
-commandagi trace <folder> [--root R] [--json]  requirement → design → verification → latest evidence; exit 1 unless every requirement is verified
-commandagi kicad footprint|symbol|copy …       find a KiCad footprint or symbol; copy it beside a circuit
-commandagi kicad check <board | schematic>     KiCad's own DRC or ERC on the export, each finding at its line in the code
-commandagi export kicad <board> [--out DIR]    the board as a KiCad project: .kicad_pcb, .kicad_sch, .kicad_pro, fp-lib-table (pcb_export_kicad)
-commandagi import kicad <file.kicad_pcb>       a KiCad file as a circuit in code beside it: .sch.tsx, .pcb.tsx, libraries (kicad_import)
-commandagi layout|route <board> [--out BOARD] [--<option> V]…   place and route the board here (pcb_layout, pcb_route_nets), written into its code (or the board file --out names, beside it); <board> --help lists the options
-commandagi fabricate <board> [--out DIR]       Gerbers, drill, BOM and positions (<stem>-*) beside the board (pcb_fabricate)
-commandagi electronics design <proposal.json> --out DIR [--envelope E.json] | part | parts | lcsc | gate | finish   a product's custom PCB from its proposal: a model agent designs the circuit, the gates and KiCad hold it, the board and its fabrication set (docs/eda-engineer.md)
-commandagi firmware prepare|gate|design <board folder>   a finished board's MicroPython firmware, written by a model agent against the board's pin map and held by MicroPython's compiler, the pin map and a stop check (docs/firmware-engineer.md)
-commandagi stream verify|prove|check           a stream's seals, a proof of a window of it, and what a proof shows
-commandagi secret set|list|rm <service>.<FIELD> [--account <name>]   this host's service accounts for the sources it reads (the value from standard input)
-commandagi git status|log|diff|commit|checkpoint|branch|switch|checkout|merge|remote|fetch|pull|push|fork|reclone [--folder F]   a folder's repository: here by git, or a cloud home's by the platform`;
+const HELP = `commandagi — agent-first CLI for CommandAGI (JSON-first output, --json, zero interactive prompts)
+commandagi --version                            the installed version (no account needed)
+
+Targets (fleet & shortcuts):
+  computatrum:<id>   real registered computer/phone via ComputaCo /v1/computatrums
+  env:<id>[/<agent>] cloud environment or hosted agent via /v1/environments
+  host:<id> | local  local or paired CommandAGI host
+
+1. fleet — unified fleet orchestrator (shortcuts: prompt, screen, reply, stop)
+${FLEET_USAGE}
+  commandagi unit stop --world W --unit U       safing stop on every channel of a world unit held by this host
+
+2. drive — files, sync, git, sites, mail, shares & streams
+  commandagi drive status|diff|push|pull <dev|production|url> [<folder>] [--to cloud://home/<account>/<path>] [--key <file>[:<VAR>]]
+  commandagi drive write <dev|production|url> <file or folder> [--to …] [--key …]
+  commandagi sync [status|now|emptied <folder>|cancel <folder>]
+  commandagi git status|log|diff|commit|checkpoint|branch|switch|checkout|merge|remote|fetch|pull|push|fork|reclone [--folder F]
+  commandagi offer [add <folder> [--name N] [--write] | remove <name>]
+  commandagi sites new|templates|deploy|list|logs|rollback|domains|env|build
+  commandagi share embed|list|revoke
+  commandagi mail claim|domains|dns|import
+  commandagi stream verify|prove|check
+
+3. agent — local agent CLIs, threads, tasks, web & code sandbox
+  commandagi agents [list|signin|start|join|leave|tasks|supervise|usage|ask|stop|close|terminal|launch]
+  commandagi task update <id | address> [--status S] [--priority P] [--title T] [--folder F]
+  commandagi task propose --title T <file> <edited copy>… | approve|decline <proposal.task.tsx>
+  commandagi judge <run folder> [--follow]
+  commandagi web search|fetch|crawl|answer|providers
+  commandagi code eval <path> [--input k=v]…
+
+4. grant — standing grants, credentials, API keys & secrets
+  commandagi grant add|list|revoke|endpoint|token|forget|register|rotate|account-key|trust|untrust|sign|revoke-credential
+  commandagi keys create|list|revoke|requests withdraw [--into <file>[:<VAR>]] [--with-key <file>[:<VAR>]]
+  commandagi secret set|list|rm <service>.<FIELD> [--account <name>]
+  commandagi signin
+
+5. host — machine host group (commandagi host <daemon|mcp|platform|vpn|screens> …; flat aliases stay supported)
+  commandagi host daemon start|status|stop|logs|run
+  commandagi host mcp [--credential-file F]
+  commandagi host platform install|start|stop|status
+  commandagi host vpn status|exit|up|down|offer-exit
+  commandagi host screens add|list|remove
+
+6. eng — engineering group (commandagi eng <threed|fea|slicer|electronics|firmware|kicad|spice|layout|route|fabricate|diff|release|testplan|rollout|3dxml|jt|plcopen|automationml> …)
+  commandagi eng threed install|status|serve|articulate|measure|interference|export|observe|sheet|bom|dfm
+  commandagi eng fea install|status | slicer install|status|slice <file>
+  commandagi eng electronics design|part|parts|lcsc|gate|finish | firmware prepare|gate|design <board folder>
+  commandagi eng kicad footprint|symbol|copy|check | spice <circuit> | layout|route <board> | fabricate <board>
+  commandagi eng diff <file>[@<rev>] [<file>[@<rev>]] | release <folder> --rev <rev> | release status <file.release.tsx>
+  commandagi eng testplan check|run|history|results | rollout check|start|advance|retry|rollback|status|close
+  commandagi eng 3dxml|jt|plcopen|automationml import|export …
+  commandagi check <file>… [--json] | pins <schematic> | export kicad | import kicad | engineer <proposal.json>
+  commandagi robot import|program|drivers|trajectory|finetune|skill|diagnose | validate <folder> | calibrate show|rezero|camera | ship quote|validate|buy|track|void|pickup
+
+7. sim — simulation, workflows, studies & benchmarks (run group: commandagi run <flow|workflow|study|judge|task|trace> …)
+  commandagi sim replay <run folder> [--live] | forecast <name>.3d.tsx | cell <name>.3d.tsx <station>
+  commandagi run flow benchmark pipe | solve <study.json>
+  commandagi run workflow run <file.flow.tsx> --reality physical|simulation [--thread <address>]
+  commandagi run study new|check|run|results <file>
+  commandagi run trace <folder> [--root R] [--json]
+  commandagi optimize <file.optimize.tsx> | replay <run folder>
+  commandagi bench gripper|factory … | music render|describe|analyze|compare
+
+Note: every flat subcommand remains registered for full backward compatibility.`;
 const print = v => process.stdout.write(JSON.stringify(v, null, 2) + '\n');
 const flag = (argv, name) => { const i = argv.indexOf(`--${name}`); return i >= 0 ? argv[i + 1] : undefined; };
 const flags = (argv, name) => argv.flatMap((a, i) => a === `--${name}` && argv[i + 1] !== undefined ? [argv[i + 1]] : []);
@@ -1419,7 +1410,30 @@ async function gitCommand(argv) {
     }
 }
 const versionCli = async () => process.stdout.write(`${await cliVersion(fileURLToPath(new URL('../../../', import.meta.url)))}\n`);
+const HOST_SUBCOMMANDS = ['daemon', 'mcp', 'platform', 'vpn', 'screens'];
+const ENG_SUBCOMMANDS = ['threed', 'fea', 'slicer', 'electronics', 'firmware', 'kicad', 'spice', 'layout', 'route', 'fabricate', 'diff', 'release', 'testplan', 'rollout', '3dxml', 'jt', 'plcopen', 'automationml'];
+const RUN_SUBCOMMANDS = ['flow', 'workflow', 'study', 'judge', 'task', 'trace'];
+function groupRouter(name, allowed) {
+    return rest => {
+        const [sub, ...more] = rest;
+        if (!sub || sub === 'help' || sub === '--help' || sub === '-h') {
+            process.stdout.write(`commandagi ${name} <${allowed.join('|')}> [args...]\n`);
+            return;
+        }
+        if (!allowed.includes(sub))
+            throw Object.assign(Error(`unknown ${name} command "${sub}" (expected: ${allowed.join(', ')})`), { exitCode: 2 });
+        return COMMAND[sub](more);
+    };
+}
 const COMMAND = {
+    fleet: rest => fleetCli(rest, { userDir: userDir() }),
+    prompt: rest => promptCli(rest, { userDir: userDir() }),
+    screen: rest => screenCli(rest, { userDir: userDir() }),
+    reply: rest => replyCli(rest, { userDir: userDir() }),
+    stop: rest => stopCli(rest, { userDir: userDir() }),
+    host: groupRouter('host', HOST_SUBCOMMANDS),
+    eng: groupRouter('eng', ENG_SUBCOMMANDS),
+    run: groupRouter('run', RUN_SUBCOMMANDS),
     screens: rest => screensCli(rest, { userDir: userDir() }),
     offer: rest => offerCli(rest, { userDir: userDir() }),
     version: versionCli, '--version': versionCli, secret: secretCli, secrets: secretCli, stream, code, check: rest => check(rest, null, { userDir: userDir() }), export: rest => exportCli(rest), import: rest => importCli(rest), layout: rest => boardCli('layout', rest), route: rest => boardCli('route', rest), fabricate: rest => boardCli('fabricate', rest), electronics: rest => electronicsCli(rest, { userDir: userDir() }), firmware: rest => firmwareCli(rest, { userDir: userDir() }), spice: rest => spice(rest), music: rest => musicCli(rest), pins: rest => pinsCli(rest), trace: rest => traceCli(rest), diff: rest => diffCli(rest, { userDir: userDir() }), release: rest => releaseCli(rest, { userDir: userDir() }), calibrate: rest => calibrateCli(rest, { write: print }), task: rest => taskCli(rest, { userDir: userDir() }), kicad, daemon, mcp: rest => relay({ argv: rest }), grant, grants: grant, keys: rest => keysCli(rest), key: rest => keysCli(rest),
@@ -1451,7 +1465,7 @@ export { HELP };
 export async function main(argv = process.argv.slice(2)) {
     const [cmd, ...rest] = argv;
     // These write runs in this process, so a person's own command is the host's record for sync (./run-records.mjs).
-    if (['study', 'fea', 'validate', 'bench', 'optimize', 'sim'].includes(cmd))
+    if (['study', 'fea', 'validate', 'bench', 'optimize', 'sim'].includes(cmd) || (cmd === 'run' && rest[0] === 'study'))
         onRunRecord((await import('./agent-writes.mjs')).createAgentWrites({ userDir: userDir() }).runWritten);
     if (Object.hasOwn(COMMAND, cmd ?? ''))
         return COMMAND[cmd](rest);
