@@ -1858,7 +1858,8 @@ export function createAgentClis({ dirs, here, files, hostName = os.hostname(), g
             const session = lane ? lane.session ?? null : lastSession(previous, principal, chosen.signIn);
             const handover = !lane && !session && history.length > 0;
             const sources = await sourcesOf(run, principal, folder);
-            const system = [contextPrompt({ principal, run: run.address, of: run.of === undefined ? null : files.addressFor(run.of, run.address), project: folder, mode, instructions: chosen.instructions, sources: sources ? sourcesSection(sources) : '' }), mounted, await questionsSection(run, principal)].filter(Boolean).join('\n\n');
+            const system = contextPrompt({ principal, run: run.address, of: run.of === undefined ? null : files.addressFor(run.of, run.address), project: folder, mode, instructions: chosen.instructions });
+            const turnContext = [sources ? sourcesSection(sources) : '', mounted, await questionsSection(run, principal)].filter(Boolean).join('\n\n');
             slot.turn = id;
             slot.agent = principal;
             slot.stream = chosen.route;
@@ -1871,7 +1872,9 @@ export function createAgentClis({ dirs, here, files, hostName = os.hostname(), g
             // What the prompt names of the thread's sources, and each connection refused to the member, before it is sent.
             if (sources) await record(run, turns, turnEvent(id, { type: 'sources', ...sourcesRecord(sources) }));
             const digest = handover ? await handoverDigest({ run, turns, turn: id, history, onEvent }) : null;
-            const stdin = contextualPrompt(cli, handover ? handoverPrompt(history, text, { digest }) : text, { system, session });
+            const promptText = handover ? handoverPrompt(history, text, { digest }) : text;
+            const turnText = turnContext ? `${turnContext}\n\n${promptText}` : promptText;
+            const stdin = contextualPrompt(cli, turnText, { system, session });
             const model = cliModel(cli, chosen.model), effort = cliEffort(cli, chosen.effort);
             const api = chosen.via ? routeAt(cli, chosen.model) : null;
             // The account a routed turn bills is read before the prompt is recorded, so the record names it: reading a

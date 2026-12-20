@@ -38,6 +38,16 @@ export const identity = networkIdentity(COMMAND_PORT);
 const refuse = (message, extra) => Object.assign(Error(message), extra);
 const LOST = 'link lost · state unknown';
 const OWN_STOP = 'stop the arm with its own external enabling device or emergency stop';
+export const DEFAULT_READ_GRACE_MS = 3000;
+const resolveReadGraceMs = (raw, baseSilentMs) => {
+    if (raw === false)
+        return 0;
+    if (raw !== undefined && raw !== null && raw !== '') {
+        const n = Number(raw);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+    return baseSilentMs >= 500 ? DEFAULT_READ_GRACE_MS : 0;
+};
 function connect(host, port, timeoutMs) {
     if (typeof host !== 'string' || !/^[A-Za-z0-9.\-:[\]]{1,253}$/.test(host))
         return Promise.reject(Error('the Control unit address must be a host name or IP address'));
@@ -64,6 +74,7 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord, onL
     if (names.length !== 7)
         throw Error(`a Franka arm has 7 joints; channel ${channel.id ?? ''} declares ${names.length}`);
     const responseMs = config.responseMs ?? 3000, stateTimeoutMs = config.stateTimeoutMs ?? 500, recordEveryMs = config.recordEveryMs ?? 250;
+    const readGraceMs = resolveReadGraceMs(config.readGraceMs ?? channel.readGraceMs, stateTimeoutMs);
     const socket = await connect(host, port, config.connectTimeoutMs ?? 5000);
     const robotAddress = socket.remoteAddress?.replace(/^::ffff:(?=\d+\.)/i, '');
     const udp = dgram.createSocket(net.isIPv6(robotAddress) ? 'udp6' : 'udp4');
@@ -75,10 +86,11 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord, onL
         socket.destroy();
         throw Error(`cannot bind a UDP port for the robot's state: ${e.message}`);
     }
-    let buffer = new Uint8Array(0), nextId = 0, lost = null, closed = false, opened = false, watchdog = null;
+    let buffer = new Uint8Array(0), nextId = 0, lost = null, closed = false, inGrace = false, opened = false, watchdog = null;
     let state = null, lastId = -1, lastAt = 0, robotPeer = null, lastKey = '', lastRecordAt = -Infinity, motion = null, firstState = null, strangers = 0;
     const pending = new Map();
-    const gate = createArming({ unitKey: unit.key ?? unit.uid, onRecord, onStatus: (s, busy) => onStatus(lost ? LOST : s, busy), idleMs: config.idleMs, label: 'arm', minGapMs: 0, perMinute: Infinity });
+    const statusOf = s => (lost ? LOST : inGrace ? `${s} · read grace` : s);
+    const gate = createArming({ unitKey: unit.key ?? unit.uid, onRecord, onStatus: (s, busy) => onStatus(statusOf(s), busy), idleMs: config.idleMs, label: 'arm', minGapMs: 0, perMinute: Infinity });
     function shut() {
         clearInterval(watchdog);
         socket.destroy();
@@ -91,6 +103,7 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord, onL
         if (lost || closed)
             return;
         lost = reason;
+        inGrace = false;
         gate.disarm(`link lost (${reason})`);
         const gone = refuse(`link lost: ${reason}; what the robot did is unknown`, { status: 502 });
         for (const p of pending.values()) {
@@ -223,6 +236,11 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord, onL
             return;
         lastId = s.message_id;
         lastAt = Date.now();
+        if (inGrace) {
+            inGrace = false;
+            onLog('RobotState resumed during read grace; outgoing motion re-enabled');
+            onStatus(statusOf(gate.status), gate.busy);
+        }
         robotPeer = { address: rinfo.address, port: rinfo.port };
         state = s;
         if (firstState) {
@@ -253,8 +271,20 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord, onL
     }
     opened = true;
     lastAt = Date.now();
-    watchdog = setInterval(() => { if (Date.now() - lastAt > stateTimeoutMs)
-        lose(`no RobotState for ${stateTimeoutMs} ms`); }, Math.max(10, stateTimeoutMs / 4));
+    watchdog = setInterval(() => {
+        const elapsed = Date.now() - lastAt;
+        if (readGraceMs > 0 && elapsed > stateTimeoutMs && elapsed <= stateTimeoutMs + readGraceMs) {
+            if (!inGrace) {
+                inGrace = true;
+                onLog(`! no RobotState for ${stateTimeoutMs} ms: entering read grace (${readGraceMs} ms); outgoing motion paused (session remains armed)`);
+                onStatus(statusOf(gate.status), gate.busy);
+            }
+        }
+        else if (elapsed > stateTimeoutMs + readGraceMs) {
+            inGrace = false;
+            lose(readGraceMs > 0 ? `no RobotState for ${stateTimeoutMs} ms (read grace ${readGraceMs} ms exceeded)` : `no RobotState for ${stateTimeoutMs} ms`);
+        }
+    }, Math.max(10, Math.min(100, stateTimeoutMs / 4)));
     watchdog.unref?.();
     onLog(`connected: ${version} · ${state.robotModeName} · disarmed`);
     report(state);
@@ -312,9 +342,10 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord, onL
         return { stopped: r.status === 0, sent: 'StopMove', status: r.statusName, ...(notDone ? { notDone } : {}) };
     }
     const session = {
-        get status() { return lost ? LOST : gate.status; },
+        get status() { return statusOf(gate.status); },
         get busy() { return gate.busy; },
         get armed() { return gate.armed; },
+        get readGrace() { return inGrace; },
         version,
         async send(record) {
             const verb = record?.verb;
@@ -339,6 +370,8 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord, onL
                     onRecord({ src: 'device', kind: r.status === 0 ? 'ack' : 'reply', text: `AutomaticErrorRecovery: ${r.statusName}`, status: r.statusName });
                     return { status: r.statusName };
                 }
+                if (inGrace && verb === 'joints')
+                    throw refuse(`read grace: no RobotState for ${stateTimeoutMs} ms; outgoing move paused while holding (session remains armed)`, { status: 409 });
                 let plan;
                 try {
                     plan = jointMoveFor(record, channel);
@@ -357,6 +390,7 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord, onL
         stop: () => safe({ verb: 'stop' }),
         async close() {
             closed = true;
+            inGrace = false;
             gate.close();
             if (motion && !motion.settled) {
                 motion.settled = true;

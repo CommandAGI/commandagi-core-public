@@ -36,6 +36,16 @@ import { closeWithin, openHostSerial } from './node-serial.mjs';
 export { serialIdentity as identity } from './identity.mjs';
 const refuse = (message, extra) => Object.assign(Error(message), extra);
 const ms = (v, fallback) => Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : fallback;
+export const DEFAULT_READ_GRACE_MS = 3000;
+const resolveReadGraceMs = (raw, baseSilentMs) => {
+    if (raw === false)
+        return 0;
+    if (raw !== undefined && raw !== null && raw !== '') {
+        const n = Number(raw);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+    return baseSilentMs >= 500 ? DEFAULT_READ_GRACE_MS : 0;
+};
 const VERB_OF = Object.fromEntries(Object.entries(link.TYPE).map(([k, v]) => [v, k]));
 const ARMED = ['holding', 'following'];
 const STOPS = ['stop', 'estop', 'emergency'];
@@ -48,14 +58,15 @@ const refusalText = r => `${r.joint ? `${r.joint} ` : ''}${r.reason}${finite(r.v
 export async function open({ channel = {}, unit = {}, config = {}, onRecord = () => { }, onLog = () => { }, onStatus = () => { }, onLink = () => { }, services = {} }) {
     const limits = link.centaurLimits(channel);
     const ackMs = ms(channel.ackMs, 250), silentMs = ms(channel.silentMs, 500), stateMs = ms(channel.stateMs, 100), identifyMs = ms(config.identifyMs, 3000);
+    const readGraceMs = resolveReadGraceMs(config.readGraceMs ?? channel.readGraceMs, silentMs);
     const port = await openHostSerial({ channel, config, services });
-    let rx = new Uint8Array(0), seq = 0, last = null, lastAt = 0, lost = null, silent = false, ended = false, closed = false;
+    let rx = new Uint8Array(0), seq = 0, last = null, lastAt = 0, lost = null, silent = false, inGrace = false, ended = false, closed = false;
     let recordedKey = null, recordedAt = -Infinity, lastTargetsAt = -Infinity, dropped = 0, droppedSaid = 0, identified = null;
     const pending = new Map();
     // The last accepted target of each joint (rad), for the unit's limits across its buses.
     const goalOf = {};
     let member = null;
-    const statusOf = gateStatus => lost ? (silent || ended ? 'link lost · state unknown' : 'link back · state recorded; commands need a new session') : `${gateStatus} · bridge ${last?.mode ?? 'unknown'}`;
+    const statusOf = gateStatus => lost ? (silent || ended ? 'link lost · state unknown' : 'link back · state recorded; commands need a new session') : `${gateStatus}${inGrace ? ' · read grace' : ''} · bridge ${last?.mode ?? 'unknown'}`;
     const gate = createArming({ unitKey: unit.key ?? unit.uid, onRecord, onStatus: (s, busy) => onStatus(statusOf(s), busy), idleMs: config.idleMs, label: 'legs', minGapMs: 0, perMinute: Infinity });
     const say = () => onStatus(statusOf(gate.status), gate.busy);
     const nextSeq = () => { const s = seq; seq = (seq + 1) & 0xffff; return s; };
@@ -85,6 +96,11 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
             return void onLog('! a STATE frame with a mode, cause or power the link does not define: not recorded');
         last = s;
         lastAt = Date.now();
+        if (inGrace) {
+            inGrace = false;
+            onLog('STATE frames resumed during read grace; outgoing targets re-enabled');
+            say();
+        }
         identified?.(s);
         if (silent && !ended) {
             silent = false;
@@ -121,6 +137,7 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         if (closed || silent)
             return;
         silent = true;
+        inGrace = false;
         lost ??= reason;
         gate.disarm(`link lost (${reason})`);
         for (const linkSeq of [...pending.keys()])
@@ -175,8 +192,21 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         await closeWithin(port, { onStuck: onLog });
         throw e;
     }
-    const watch = setInterval(() => { if (!silent && !closed && Date.now() - lastAt > silentMs)
-        lose(`no STATE frame for ${silentMs} ms`); }, Math.max(10, Math.min(100, silentMs / 4)));
+    const watch = setInterval(() => {
+        if (silent || closed)
+            return;
+        const elapsed = Date.now() - lastAt;
+        if (readGraceMs > 0 && elapsed > silentMs && elapsed <= silentMs + readGraceMs) {
+            if (!inGrace) {
+                inGrace = true;
+                onLog(`! no STATE frame for ${silentMs} ms: entering read grace (${readGraceMs} ms); outgoing targets paused (session remains armed)`);
+                say();
+            }
+        }
+        else if (elapsed > silentMs + readGraceMs) {
+            lose(readGraceMs > 0 ? `no STATE frame for ${silentMs} ms (read grace ${readGraceMs} ms exceeded)` : `no STATE frame for ${silentMs} ms`);
+        }
+    }, Math.max(10, Math.min(100, silentMs / 4)));
     watch.unref?.();
     /** Send one recorded command's frame once, and wait for what the bridge said about it. */
     async function transmit(verb, bytes, linkSeq, type) {
@@ -251,6 +281,8 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         throw failed('ZERO', o);
     }
     async function sendTargets(record) {
+        if (inGrace)
+            throw refuse(`read grace: no STATE frame for ${silentMs} ms; outgoing targets paused while holding (session remains armed)`, { status: 409 });
         if (!ARMED.includes(last.mode))
             throw refuse(`the bridge reports ${last.mode}: targets go only to a bridge that holds or follows`, { safety: true });
         const t = Date.now();
@@ -288,6 +320,7 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         get status() { return statusOf(gate.status); },
         get busy() { return gate.busy; },
         get armed() { return gate.armed; },
+        get readGrace() { return inGrace; },
         async send(record = {}) {
             const verb = record?.verb;
             if (STOPS.includes(verb))
@@ -320,6 +353,7 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         },
         async close() {
             closed = true;
+            inGrace = false;
             member?.leave();
             clearInterval(watch);
             gate.close();

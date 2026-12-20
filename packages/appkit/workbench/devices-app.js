@@ -244,6 +244,47 @@ function rentWords(rental) {
  * account's as the platform lists them. Every state is as reported, never assumed (a host that stopped reporting is
  * "unknown", not "offline").
  */
+const TELEMETRY_FRESH_MS = 60_000;
+let hostTelemetry = null, hostTelemetryAt = 0, hostTelemetryInflight = null;
+function ensureHostTelemetry() {
+    const token = ctx?.token?.();
+    if (!token || hostTelemetryInflight || (hostTelemetry && Date.now() - hostTelemetryAt < TELEMETRY_FRESH_MS))
+        return;
+    hostTelemetryInflight = fetch('/host/telemetry', { headers: { 'x-commandagi-window': token } })
+        .then(r => r.ok ? r.json() : null)
+        .then(t => { if (t && typeof t === 'object')
+        hostTelemetry = t; }, () => { /* unavailable: host row stays without telemetry */ })
+        .finally(() => {
+        hostTelemetryAt = Date.now();
+        hostTelemetryInflight = null;
+        if (ctx?.current?.()?.kind === 'devices')
+            ctx.render();
+    });
+}
+function formatHostTelemetry(t) {
+    if (!t || typeof t !== 'object')
+        return '';
+    const parts = [];
+    const gpus = Array.isArray(t.gpus) ? t.gpus : [];
+    if (gpus.length) {
+        const utils = gpus.map(g => g.utilPercent).filter(v => Number.isFinite(v));
+        if (utils.length)
+            parts.push(`GPU ${Math.round(utils.reduce((a, b) => a + b, 0) / utils.length)}%`);
+        const used = gpus.reduce((s, g) => s + (Number.isFinite(g.memoryUsedMiB) ? g.memoryUsedMiB : 0), 0);
+        const total = gpus.reduce((s, g) => s + (Number.isFinite(g.memoryTotalMiB) ? g.memoryTotalMiB : 0), 0);
+        if (total > 0) {
+            const digits = total >= 10240 ? 0 : 1;
+            parts.push(`${(used / 1024).toFixed(digits)}/${(total / 1024).toFixed(digits)} GiB VRAM`);
+        }
+    }
+    const gpuPids = Array.isArray(t.gpuPids) ? t.gpuPids.length : 0;
+    const topPids = Array.isArray(t.topPids) ? t.topPids.length : 0;
+    if (gpuPids > 0)
+        parts.push(`${gpuPids} GPU PID${gpuPids === 1 ? '' : 's'}`);
+    else if (topPids > 0)
+        parts.push(`${topPids} PID${topPids === 1 ? '' : 's'}`);
+    return parts.join(' · ');
+}
 function hostsCard() {
     const state = networkState(), card = h('section', { class: 'card devices-hosts' }, h('h3', {}, l10n('workbench.ui.hosts', 'Hosts')));
     if (!ctx.token()) {
@@ -255,14 +296,16 @@ function hostsCard() {
         card.append(h('p', { class: 'muted' }, l10n('workbench.ui.asking-the-local-host', 'Asking the local host…')));
         return card;
     }
+    ensureHostTelemetry();
     const relay = state.self.relay ?? { on: false, state: 'off' }, rent = rentWords(state.self.platform?.rental);
+    const telLine = t => { const s = formatHostTelemetry(t); return s ? h('div', { class: 'devices-telemetry muted bignumber' }, s) : null; };
     const peerState = p => { const a = peerAnswer(p.id); return a?.at ? `answered ${a.at.slice(11, 19)} UTC` : a?.error ? a.error : !p.credential ? l10n('workbench.ui.paired-not-yet-presented', 'Paired · not yet presented') : p.route === null ? l10n('workbench.ui.not-on-the-relay', 'Not on the relay') : l10n('workbench.ui.paired-state-unknown', 'Paired · state unknown'); };
-    const rows = [h('tr', {}, h('td', {}, h('span', { class: 'dot online' }), state.self.name), h('td', { class: 'muted' }, state.self.id), h('td', {}, l10n('workbench.ui.this-host', 'This host')), h('td', { class: 'muted' }, relay.state === 'live' ? l10n('workbench.ui.on-the-relay-since-since', 'On the relay since {since}', { since: since(relay.since) }) : relay.on ? l10n('workbench.ui.relay-state-reason', 'Relay: {state}{reason, select, none {} other { · {reason}}}', { state: relay.state, reason: relay.reason || 'none' }) : l10n('workbench.ui.not-on-the-relay', 'Not on the relay'), rent ? h('div', { class: 'devices-rent' }, rent) : null), h('td', {}))];
+    const rows = [h('tr', {}, h('td', {}, h('span', { class: 'dot online' }), state.self.name), h('td', { class: 'muted' }, state.self.id), h('td', {}, l10n('workbench.ui.this-host', 'This host')), h('td', { class: 'muted' }, relay.state === 'live' ? l10n('workbench.ui.on-the-relay-since-since', 'On the relay since {since}', { since: since(relay.since) }) : relay.on ? l10n('workbench.ui.relay-state-reason', 'Relay: {state}{reason, select, none {} other { · {reason}}}', { state: relay.state, reason: relay.reason || 'none' }) : l10n('workbench.ui.not-on-the-relay', 'Not on the relay'), telLine(state.self.telemetry ?? hostTelemetry), rent ? h('div', { class: 'devices-rent' }, rent) : null), h('td', {}))];
     for (const p of state.peers ?? [])
-        rows.push(h('tr', {}, h('td', {}, h('span', { class: 'dot' + (peerAnswer(p.id)?.at ? ' online' : '') }), p.name), h('td', { class: 'muted' }, p.id), h('td', {}, l10n('workbench.ui.paired', 'Paired')), h('td', { class: 'muted' }, peerState(p)), h('td', {}, button(l10n('workbench.ui.reach', 'Reach'), ctx.act(async () => { await reachPeer(p.id); forgetPeerSessions(p.id); ctx.toast(l10n('workbench.ui.name-answered-through-the-relay', '{name} answered through the relay', { name: p.name })); ctx.render(); }), { class: 'quiet', title: l10n('workbench.ui.ask-it-for-its-worlds-units', 'Ask it for its worlds, units and channels through the relay') }), button(l10n('workbench.ui.forget', 'Forget'), ctx.act(async () => { const r = await networkAction('forget', { id: p.id }); ctx.toast(r.told ? l10n('workbench.ui.name-forgotten-here-and-told-it', '{name} forgotten here, and told: it forgot this host too', { name: p.name }) : l10n('workbench.ui.name-forgotten-here-it-could-not', '{name} forgotten here (it could not be told through the relay: it forgets this host when its person forgets it)', { name: p.name })); ctx.render(); }), { class: 'quiet', title: l10n('workbench.ui.forget-this-host-it-is-told', 'Forget this host; it is told through the relay so it forgets this one too') }), peerAnswer(p.id)?.at && ctx.openPeerFiles ? button(l10n('workbench.ui.files', 'Files'), () => ctx.openPeerFiles(p.id), { class: 'quiet', title: l10n('workbench.ui.its-project-s-files-read-through', 'Its project\'s files, read through the relay (each opens in its editor; a save goes to that host under a grant there)') }) : null)));
+        rows.push(h('tr', {}, h('td', {}, h('span', { class: 'dot' + (peerAnswer(p.id)?.at ? ' online' : '') }), p.name), h('td', { class: 'muted' }, p.id), h('td', {}, l10n('workbench.ui.paired', 'Paired')), h('td', { class: 'muted' }, peerState(p), telLine(p.telemetry)), h('td', {}, button(l10n('workbench.ui.reach', 'Reach'), ctx.act(async () => { await reachPeer(p.id); forgetPeerSessions(p.id); ctx.toast(l10n('workbench.ui.name-answered-through-the-relay', '{name} answered through the relay', { name: p.name })); ctx.render(); }), { class: 'quiet', title: l10n('workbench.ui.ask-it-for-its-worlds-units', 'Ask it for its worlds, units and channels through the relay') }), button(l10n('workbench.ui.forget', 'Forget'), ctx.act(async () => { const r = await networkAction('forget', { id: p.id }); ctx.toast(r.told ? l10n('workbench.ui.name-forgotten-here-and-told-it', '{name} forgotten here, and told: it forgot this host too', { name: p.name }) : l10n('workbench.ui.name-forgotten-here-it-could-not', '{name} forgotten here (it could not be told through the relay: it forgets this host when its person forgets it)', { name: p.name })); ctx.render(); }), { class: 'quiet', title: l10n('workbench.ui.forget-this-host-it-is-told', 'Forget this host; it is told through the relay so it forgets this one too') }), peerAnswer(p.id)?.at && ctx.openPeerFiles ? button(l10n('workbench.ui.files', 'Files'), () => ctx.openPeerFiles(p.id), { class: 'quiet', title: l10n('workbench.ui.its-project-s-files-read-through', 'Its project\'s files, read through the relay (each opens in its editor; a save goes to that host under a grant there)') }) : null)));
     const account = state.account ?? { state: l10n('workbench.ui.not-asked', 'Not asked'), hosts: [] }, paired = new Set([state.self.id, ...(state.peers ?? []).map(p => p.id)]);
     for (const m of (account.hosts ?? []).filter(m => !m.hostId || !paired.has(m.hostId)))
-        rows.push(h('tr', {}, h('td', {}, h('span', { class: 'dot' + (m.link === 'live' ? ' online' : '') }), m.name), h('td', { class: 'muted' }, m.hostId ?? m.id), h('td', {}, l10n('workbench.ui.account-kind', 'Account · {kind}', { kind: m.kind })), h('td', { class: 'muted' }, l10n('workbench.ui.link-last-seen-platform', '{link} · last seen {seen}{platform, select, none {} other { · {platform}}}', { link: m.link === 'live' ? l10n('workbench.ui.live', 'Live') : m.link === 'offline' ? l10n('workbench.ui.offline', 'Offline') : m.link === 'never-connected' ? l10n('workbench.ui.never-connected', 'Never connected') : l10n('workbench.ui.state-unknown', 'State unknown'), seen: since(m.lastSeenAt), platform: m.platform || 'none' })), h('td', {}, m.hostId ? h('span', { class: 'muted', title: l10n('workbench.ui.a-commandagi-host-pair-it-a', 'A commandagi host: pair it (a link from it) to reach it') }, l10n('workbench.ui.pair-to-reach', 'Pair to reach')) : null)));
+        rows.push(h('tr', {}, h('td', {}, h('span', { class: 'dot' + (m.link === 'live' ? ' online' : '') }), m.name), h('td', { class: 'muted' }, m.hostId ?? m.id), h('td', {}, l10n('workbench.ui.account-kind', 'Account · {kind}', { kind: m.kind })), h('td', { class: 'muted' }, l10n('workbench.ui.link-last-seen-platform', '{link} · last seen {seen}{platform, select, none {} other { · {platform}}}', { link: m.link === 'live' ? l10n('workbench.ui.live', 'Live') : m.link === 'offline' ? l10n('workbench.ui.offline', 'Offline') : m.link === 'never-connected' ? l10n('workbench.ui.never-connected', 'Never connected') : l10n('workbench.ui.state-unknown', 'State unknown'), seen: since(m.lastSeenAt), platform: m.platform || 'none' }), telLine(m.telemetry)), h('td', {}, m.hostId ? h('span', { class: 'muted', title: l10n('workbench.ui.a-commandagi-host-pair-it-a', 'A commandagi host: pair it (a link from it) to reach it') }, l10n('workbench.ui.pair-to-reach', 'Pair to reach')) : null)));
     card.append(h('table', {}, h('tbody', {}, rows)),
         h('div', { class: 'toolbar' }, h('label', { title: l10n('workbench.ui.the-machines-your-account-lists-read', 'The machines your account lists (read with the account key this host holds)') }, checkbox({ checked: accountListing(), onChange: e => setAccountListing(e.target.checked) }), l10n('workbench.ui.list-my-account-s-hosts', ' list my account\'s hosts')), button(relay.on ? l10n('workbench.ui.turn-off', 'Turn off') : l10n('workbench.ui.make-this-host-reachable', 'Make this host reachable'), ctx.act(async () => { await networkAction('relay', { on: !relay.on }); ctx.render(); }), { class: 'quiet', title: l10n('workbench.ui.a-paired-host-may-list-this-folder', 'A paired host may list this folder, read its files and see its units and channels; opening a channel here also needs a standing grant on this host naming that host\'s person (commandagi grant add --principal person:<name>@<their host id> …). It uses the account key this host holds, and dials out only.') }), button(l10n('workbench.ui.offer-this-host', 'Offer this host'), () => void offerHost(), { class: 'quiet', title: l10n('workbench.ui.pair-offer-hint', 'Make a link that the other host opens') }), button(l10n('workbench.ui.accept-a-link-from-another-host-ask', 'Accept a link from another host…'), e => openPairing('', e.currentTarget), { class: 'quiet', title: l10n('workbench.ui.pair-accept-hint', 'Paste the link that the other host made'), 'data-operation-open': 'acceptPairing' }),
         // The other half of "available to rent": the machines you can borrow are the marketplace's own directory (one

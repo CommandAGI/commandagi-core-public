@@ -29,7 +29,7 @@ import {
     resolveRobotSkill,
 } from '../../domain/world/robot-skills.js';
 import { diagnoseRobotRun } from '../../domain/world/robot-diagnose.js';
-import { CUBE_PICK, startPolicy, weightsOf } from '../../domain/world/policy-loop.js';
+import { CUBE_PICK, pairedQuality, startPolicy, weightsOf } from '../../domain/world/policy-loop.js';
 import { bindEndpoint } from './endpoints.mjs';
 import { addGrant } from './grants.mjs';
 
@@ -327,6 +327,170 @@ function weightedRidgePolicyUpdate({ rows, basePolicy, ridge = 0.25, contrastive
 }
 
 /**
+ * Check a recorded or simulated episode for basic quality-control integrity before training or promotion.
+ */
+export function checkEpisodeQc(episode, {
+    minFrames = 0,
+    minDurationS = 0,
+    maxDurationS = Infinity,
+    maxTableMm = 5,
+    maxPushMm = Infinity,
+    allowRefused = false,
+    requireAction = false,
+    requireFiniteReward = false,
+} = {}) {
+    const issues = [];
+    if (!episode || typeof episode !== 'object') {
+        return { ok: false, issues: [{ code: 'invalid_episode', message: 'episode must be an object' }], runId: null, seed: null };
+    }
+    const facets = episode.facets && typeof episode.facets === 'object' ? episode.facets : null;
+    if (!allowRefused && (episode.refused || facets?.refused)) {
+        issues.push({ code: 'command_refused', message: 'episode had a refused command' });
+    }
+    if (episode.reward !== undefined) {
+        if (!finite(episode.reward))
+            issues.push({ code: 'non_finite_reward', message: 'episode reward is not finite' });
+    } else if (requireFiniteReward) {
+        issues.push({ code: 'non_finite_reward', message: 'episode reward is missing' });
+    }
+    const hasAction = episode.action !== undefined || episode.actions !== undefined;
+    if (requireAction && !hasAction) {
+        issues.push({ code: 'missing_action', message: 'episode has no recorded action' });
+    }
+    const checkFiniteNested = (val, code, label) => {
+        if (typeof val === 'number') {
+            if (!Number.isFinite(val))
+                issues.push({ code, message: `${label} contains a non-finite number` });
+        } else if (Array.isArray(val)) {
+            for (const item of val) checkFiniteNested(item, code, label);
+        } else if (val && typeof val === 'object') {
+            for (const item of Object.values(val)) checkFiniteNested(item, code, label);
+        }
+    };
+    if (episode.action !== undefined) checkFiniteNested(episode.action, 'non_finite_action', 'action');
+    if (episode.actions !== undefined) checkFiniteNested(episode.actions, 'non_finite_action', 'actions');
+    if (facets) {
+        for (const [k, v] of Object.entries(facets)) {
+            if (typeof v === 'number' && !Number.isFinite(v))
+                issues.push({ code: 'non_finite_facet', message: `facet ${k} is not finite` });
+        }
+    }
+    const frameCount = Array.isArray(episode.frames) ? episode.frames.length : (finite(episode.frameCount) ? episode.frameCount : null);
+    if (frameCount !== null && frameCount < minFrames) {
+        issues.push({ code: 'too_few_frames', message: `episode has ${frameCount} frames (< ${minFrames})` });
+    }
+    const durationS = finite(episode.durationS) ? episode.durationS : (finite(facets?.time_s) ? facets.time_s : null);
+    if (durationS !== null) {
+        if (durationS < minDurationS)
+            issues.push({ code: 'too_short', message: `episode duration ${durationS}s < ${minDurationS}s` });
+        if (durationS > maxDurationS)
+            issues.push({ code: 'too_long', message: `episode duration ${durationS}s > ${maxDurationS}s` });
+    }
+    if (finite(facets?.table_mm) && facets.table_mm > maxTableMm) {
+        issues.push({ code: 'table_strike', message: `tool struck bench by ${facets.table_mm} mm (> ${maxTableMm} mm)` });
+    }
+    if (finite(facets?.push_mm) && facets.push_mm > maxPushMm) {
+        issues.push({ code: 'excessive_push', message: `cube pushed ${facets.push_mm} mm (> ${maxPushMm} mm)` });
+    }
+    return { ok: issues.length === 0, issues, runId: episode.runId ?? episode.run ?? null, seed: episode.seed ?? null };
+}
+
+/**
+ * Paired same-seed candidate-vs-reference rollout verification with episode QC gating.
+ */
+export function verifyPairedRollouts({
+    candidateTrials = [],
+    referenceTrials = [],
+    minPairs = 1,
+    maxRegressions = 0,
+    minDeltaSuccessRate = 0,
+    maxQcFailures = 0,
+    qcOptions = {},
+} = {}) {
+    const candMap = new Map(), refMap = new Map();
+    const candidateQcFailures = [], referenceQcFailures = [];
+    for (const t of Array.isArray(candidateTrials) ? candidateTrials : []) {
+        const qc = checkEpisodeQc(t, qcOptions);
+        if (!qc.ok) candidateQcFailures.push(qc);
+        if (t && t.seed !== undefined && t.seed !== null) candMap.set(t.seed, t);
+    }
+    for (const t of Array.isArray(referenceTrials) ? referenceTrials : []) {
+        const qc = checkEpisodeQc(t, qcOptions);
+        if (!qc.ok) referenceQcFailures.push(qc);
+        if (t && t.seed !== undefined && t.seed !== null) refMap.set(t.seed, t);
+    }
+    const matchedSeeds = [...candMap.keys()].filter(s => refMap.has(s)).sort((a, b) => (a > b ? 1 : a < b ? -1 : 0));
+    const unmatchedCandidateSeeds = [...candMap.keys()].filter(s => !refMap.has(s));
+    const unmatchedReferenceSeeds = [...refMap.keys()].filter(s => !candMap.has(s));
+
+    let improved = 0, regressed = 0, bothPass = 0, bothFail = 0;
+    let refSuccesses = 0, candSuccesses = 0;
+    let deltaRewardSum = 0, deltaRewardCount = 0;
+    const perSeed = [], beforeForQuality = [], afterForQuality = [];
+
+    for (const seed of matchedSeeds) {
+        const ref = refMap.get(seed), cand = candMap.get(seed);
+        const refPass = Boolean(ref.success ?? ref.facets?.success);
+        const candPass = Boolean(cand.success ?? cand.facets?.success);
+        const refReward = finite(ref.reward) ? ref.reward : null;
+        const candReward = finite(cand.reward) ? cand.reward : null;
+        if (refPass) refSuccesses++;
+        if (candPass) candSuccesses++;
+        if (!refPass && candPass) improved++;
+        else if (refPass && !candPass) regressed++;
+        else if (refPass && candPass) bothPass++;
+        else bothFail++;
+        if (refReward !== null && candReward !== null) {
+            deltaRewardSum += candReward - refReward;
+            deltaRewardCount++;
+        }
+        const outcome = !refPass && candPass ? 'improved' : refPass && !candPass ? 'regressed' : refPass && candPass ? 'both_pass' : 'both_fail';
+        perSeed.push({ seed, reference: refPass, candidate: candPass, outcome, ...(refReward !== null && candReward !== null ? { deltaReward: round(candReward - refReward, 6) } : {}) });
+        if (ref.facets || cand.facets || finite(ref.time_s) || finite(cand.time_s)) {
+            beforeForQuality.push({ seed, success: refPass ? 1 : 0, ...(ref.facets ?? ref) });
+            afterForQuality.push({ seed, success: candPass ? 1 : 0, ...(cand.facets ?? cand) });
+        }
+    }
+
+    const pairs = matchedSeeds.length;
+    const referenceSuccessRate = pairs ? round(refSuccesses / pairs, 6) : null;
+    const candidateSuccessRate = pairs ? round(candSuccesses / pairs, 6) : null;
+    const deltaSuccessRate = pairs ? round(candidateSuccessRate - referenceSuccessRate, 6) : null;
+    const meanDeltaReward = deltaRewardCount ? round(deltaRewardSum / deltaRewardCount, 6) : null;
+    const quality = beforeForQuality.length ? pairedQuality(beforeForQuality, afterForQuality) : null;
+
+    const reasons = [];
+    if (pairs < minPairs)
+        reasons.push(`insufficient_pairs:${pairs}<${minPairs}`);
+    if (regressed > maxRegressions)
+        reasons.push(`regressions_exceeded:${regressed}>${maxRegressions}`);
+    if (deltaSuccessRate !== null && deltaSuccessRate < minDeltaSuccessRate)
+        reasons.push(`success_rate_below_threshold:${deltaSuccessRate}<${minDeltaSuccessRate}`);
+    if (candidateQcFailures.length > maxQcFailures)
+        reasons.push(`qc_failures_exceeded:${candidateQcFailures.length}>${maxQcFailures}`);
+
+    return {
+        promoted: reasons.length === 0,
+        reasons,
+        pairs,
+        improved,
+        regressed,
+        bothPass,
+        bothFail,
+        referenceSuccessRate,
+        candidateSuccessRate,
+        deltaSuccessRate,
+        meanDeltaReward,
+        unmatchedCandidateSeeds,
+        unmatchedReferenceSeeds,
+        candidateQcFailures,
+        referenceQcFailures,
+        pairedQuality: quality,
+        perSeed,
+    };
+}
+
+/**
  * Capability 3: Rapid fine-tuning on collected trajectory runs (physical or twin).
  *
  * Reads recorded runs from `runDirs` (or scans `runsDir`), extracts demonstrations (either explicit `policy`+`outcome`
@@ -347,6 +511,9 @@ export async function fineTuneFromRuns({
     holdoutFraction = 0.2,
     minReward = null,
     evalFn = null,
+    pairedEval = null,
+    pairedEvalFn = null,
+    qcOptions = {},
     now = () => new Date().toISOString(),
 } = {}) {
     if (!outDir) throw Error('fineTuneFromRuns requires outDir');
@@ -478,12 +645,17 @@ export async function fineTuneFromRuns({
     const beforeHeldOutMse = mseOf(policy0, evalRows.length ? evalRows : valRows);
     const afterHeldOutMse = mseOf(nextPolicy, evalRows.length ? evalRows : valRows);
     const customEval = typeof evalFn === 'function' ? await evalFn(nextPolicy, policy0) : null;
+    const pairedInput = typeof pairedEvalFn === 'function' ? await pairedEvalFn(nextPolicy, policy0) : pairedEval;
+    const pairedVerification = pairedInput
+        ? verifyPairedRollouts({ ...pairedInput, qcOptions: { ...qcOptions, ...(pairedInput.qcOptions ?? {}) } })
+        : null;
+    const promoted = pairedVerification ? pairedVerification.promoted : true;
     const elapsedS = round((Date.now() - t0) / 1000, 4);
 
-    // Write dataset manifest, corpus.jsonl, policy checkpoint, and metrics report
+    // Write dataset manifest, corpus.jsonl, metrics report, and (when promoted) policy checkpoint
     const corpusPath = path.join(datasetsDir, `${safeId}.v${version}.corpus.jsonl`);
     const manifestPath = path.join(datasetsDir, `${safeId}.v${version}.manifest.json`);
-    const checkpointPath = path.join(policiesDir, `${safeId}.v${version}.policy.json`);
+    const checkpointPath = promoted ? path.join(policiesDir, `${safeId}.v${version}.policy.json`) : null;
     const metricsPath = path.join(policiesDir, `${safeId}.v${version}.metrics.json`);
 
     await writeFile(corpusPath, weighted.map(r => JSON.stringify({ run: r.runId, reality: r.reality, phi: r.phi, action: r.action, weight: r.weight, success: r.success, reward: r.reward })).join('\n') + '\n');
@@ -500,7 +672,9 @@ export async function fineTuneFromRuns({
         runs: rawRows.map(r => ({ runId: r.runId, reality: r.reality, success: r.success, reward: r.reward })),
     };
     await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
-    await writeFile(checkpointPath, JSON.stringify(nextPolicy, null, 2) + '\n');
+    if (checkpointPath) {
+        await writeFile(checkpointPath, JSON.stringify(nextPolicy, null, 2) + '\n');
+    }
 
     const metrics = {
         modelId,
@@ -513,7 +687,11 @@ export async function fineTuneFromRuns({
         trainMse,
         beforeHeldOutMse,
         afterHeldOutMse,
-        improved: beforeHeldOutMse !== null && afterHeldOutMse !== null ? afterHeldOutMse < beforeHeldOutMse : true,
+        improved: pairedVerification
+            ? pairedVerification.promoted
+            : (beforeHeldOutMse !== null && afterHeldOutMse !== null ? afterHeldOutMse < beforeHeldOutMse : true),
+        promoted,
+        ...(pairedVerification ? { pairedVerification } : {}),
         ...(customEval ? { evaluation: customEval } : {}),
         checkpointPath,
         manifestPath,
@@ -521,7 +699,7 @@ export async function fineTuneFromRuns({
     };
     await writeFile(metricsPath, JSON.stringify(metrics, null, 2) + '\n');
 
-    return { policy: nextPolicy, metrics, manifest, checkpointPath, metricsPath, manifestPath, corpusPath };
+    return { policy: nextPolicy, metrics, manifest, promoted, ...(pairedVerification ? { pairedVerification } : {}), checkpointPath, metricsPath, manifestPath, corpusPath };
 }
 
 /**
@@ -579,7 +757,15 @@ export function createRobotSkillStore(skillsDir) {
             tags = [],
             promotedBy = 'operator',
             robotId = null,
+            pairedEval = null,
+            qcOptions = {},
         }) {
+            const pairedVerification = pairedEval
+                ? verifyPairedRollouts({ ...pairedEval, qcOptions: { ...qcOptions, ...(pairedEval.qcOptions ?? {}) } })
+                : null;
+            if (pairedVerification && !pairedVerification.promoted) {
+                return { promoted: false, skill: null, file: null, pairedVerification };
+            }
             const loadedRuns = [];
             let bestTraj = null, bestScore = -Infinity;
             for (const rd of runDirs) {
@@ -627,7 +813,8 @@ export function createRobotSkillStore(skillsDir) {
                     provenance: promoted.provenance,
                 })
                 : promoted;
-            return save(finalSkill);
+            const saved = await save(finalSkill);
+            return { ...saved, promoted: true, ...(pairedVerification ? { pairedVerification } : {}) };
         },
         async compose({ id = null, name, description = '', steps, compatibleRobots = null, tags = [], promotedBy = 'operator' }) {
             const all = await loadAll();

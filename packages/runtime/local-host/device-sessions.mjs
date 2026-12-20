@@ -54,8 +54,23 @@ const refuse = (message, status = 400) => Object.assign(Error(message), { status
 const identity = who => typeof who === 'string' ? { principal: who, account: null } : who ?? {};
 /** How many records a new connection hears of what the session said before it attached. */
 const RECENT = 200;
-export function createDeviceSessions({ control, catalog = DRIVERS }) {
-    /** control's session id → { id, kind, home, state, opener, at, idleMinutes, connections: Map<id, { id, by, via, deliver }>, untap, idle } */
+/** Default on-demand stream keep-warm TTL (3 min): releasing a viewer keeps a leased stream warm without holding actuator authority. */
+export const DEFAULT_KEEP_WARM_MS = 180_000;
+const resolveKeepWarmMs = (keepWarm, keepWarmMs, configVal, fallback) => {
+    if (keepWarmMs !== undefined) {
+        const n = Number(keepWarmMs);
+        return Number.isFinite(n) && n > 0 ? Math.min(DEFAULT_KEEP_WARM_MS, n) : 0;
+    }
+    if (keepWarm === true)
+        return DEFAULT_KEEP_WARM_MS;
+    if (keepWarm === false)
+        return 0;
+    const raw = configVal ?? fallback;
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? Math.min(DEFAULT_KEEP_WARM_MS, n) : 0;
+};
+export function createDeviceSessions({ control, catalog = DRIVERS, keepWarmMs: defaultKeepWarmMs = 0 }) {
+    /** control's session id → { id, kind, home, state, opener, at, idleMinutes, keepWarmMs, warmUntil, keepWarmTimer, controller, fenced, connections: Map<id, { id, by, via, role, deliver }>, untap, idle } */
     const sessions = new Map();
     function held(id) {
         const s = sessions.get(id);
@@ -63,17 +78,45 @@ export function createDeviceSessions({ control, catalog = DRIVERS }) {
             throw refuse(`no session ${id} on this host (it ended, or it was never opened here)`, 404);
         return s;
     }
-    const shown = s => ({ ...control.describeSession(s.id), kind: s.kind.id, home: s.home, state: s.state, ...(s.idleMinutes ? { idleMinutes: s.idleMinutes } : {}), connections: [...s.connections.values()].map(c => ({ connection: c.id, by: c.by, via: c.via })) });
+    const shown = s => ({
+        ...control.describeSession(s.id),
+        kind: s.kind.id,
+        home: s.home,
+        state: s.state,
+        ...(s.idleMinutes ? { idleMinutes: s.idleMinutes } : {}),
+        ...(s.keepWarmMs ? { keepWarmMs: s.keepWarmMs } : {}),
+        ...(s.warmUntil ? { warmUntil: s.warmUntil } : {}),
+        ...(s.controller ? { controller: s.controller } : {}),
+        ...(s.fenced ? { fenced: s.fenced } : {}),
+        connections: [...s.connections.values()].map(c => ({ connection: c.id, by: c.by, via: c.via, ...(c.role ? { role: c.role } : {}) }))
+    });
     function tell(c, event) {
         try {
             c.deliver?.(event);
         }
         catch { /* a connection's own failure: its door detaches it */ }
     }
+    function clearWarm(s) {
+        clearTimeout(s.keepWarmTimer);
+        s.keepWarmTimer = null;
+        s.warmUntil = null;
+    }
+    /** Revoke active actuator authority (safing a physical machine session) without ending the session. */
+    async function fenceActuator(s, who, why, connectionId = null) {
+        const safed = s.kind.letGo === 'safe' && s.at.reality === 'physical' && s.home === 'host'
+            ? await control.safe(who, { session: s.id }, why).catch(e => ({ error: e.message }))
+            : null;
+        s.fenced = { at: Date.now(), by: who.principal, reason: why };
+        const notice = { type: 'fenced', reason: why, by: who.principal, ...(connectionId ? { connection: connectionId } : {}), ...(safed ? { safed } : {}) };
+        for (const c of s.connections.values())
+            tell(c, notice);
+        return { fenced: true, reason: why, ...(safed ? { safed } : {}) };
+    }
     /** Tell every connection that the session ended, and forget it. */
     function ended(s, why) {
         s.untap?.();
         clearTimeout(s.idle);
+        clearWarm(s);
         sessions.delete(s.id);
         for (const c of s.connections.values()) {
             tell(c, { type: 'session', state: 'ended', why });
@@ -98,14 +141,27 @@ export function createDeviceSessions({ control, catalog = DRIVERS }) {
         ended(s, why);
         return { ...closed, ...(safed ? { safed } : {}) };
     }
-    /** The last connection let go: the kind's rule (above). */
-    async function letGo(s, who) {
+    /** The last connection let go: the kind's rule (above), or on-demand keep-warm with immediate disconnect fencing. */
+    async function letGo(s, who, { alreadyFenced = false } = {}) {
         if (s.home === 'page') {
             s.state = transition(s.state, 'end');
             const released = await control.closeDriver(who, { session: s.id }, { why: 'its last connection on this host let go' }).catch(e => ({ released: false, error: e.message }));
             s.state = transition(s.state, 'closed');
             ended(s, 'released: the page holds it');
             return released;
+        }
+        if (s.keepWarmMs > 0) {
+            const fenceOut = alreadyFenced || s.kind.letGo !== 'safe' || s.at.reality !== 'physical'
+                ? {}
+                : await fenceActuator(s, who, 'last connection detached; actuator fenced while stream stays warm');
+            clearWarm(s);
+            s.warmUntil = Date.now() + s.keepWarmMs;
+            s.keepWarmTimer = setTimeout(() => {
+                if (sessions.get(s.id) === s && !s.connections.size && takes(s.state, 'end'))
+                    void finish(s, s.opener, `stream keep-warm expired after ${s.keepWarmMs} ms with no viewer`);
+            }, s.keepWarmMs);
+            s.keepWarmTimer.unref?.();
+            return { ...fenceOut, keepWarm: true, keepWarmMs: s.keepWarmMs, warmUntil: s.warmUntil };
         }
         if (s.kind.letGo === 'safe' && s.at.reality === 'physical')
             return finish(s, who, 'its last connection let go; nothing watches the device now');
@@ -119,7 +175,7 @@ export function createDeviceSessions({ control, catalog = DRIVERS }) {
     /** The session open on a channel, of one reality, here. */
     const openOn = (at, address) => [...sessions.values()].find(s => s.state === 'open' && s.at.world === address && s.at.unit === at.unit && s.at.channel === at.channel && s.at.reality === at.reality);
     const api = {
-        async open(who, { world, unit, channel, reality: asked, config = {}, proposal }) {
+        async open(who, { world, unit, channel, reality: asked, config = {}, proposal, keepWarm, keepWarmMs }) {
             who = identity(who);
             const kind = sessionKindOf(await control.declaredChannelOf({ world, unit, channel }));
             const at = { world, unit, channel, reality: await control.realityAt(world, asked) };
@@ -130,7 +186,8 @@ export function createDeviceSessions({ control, catalog = DRIVERS }) {
                 if (there)
                     return shown(there);
             }
-            const s = { id: null, kind, home: 'host', state: 'opening', opener: who, at, idleMinutes: 0, connections: new Map(), untap: null, idle: null };
+            const warmMs = resolveKeepWarmMs(keepWarm, keepWarmMs, config.keepWarmMs, defaultKeepWarmMs);
+            const s = { id: null, kind, home: 'host', state: 'opening', opener: who, at, idleMinutes: 0, keepWarmMs: warmMs, warmUntil: null, keepWarmTimer: null, controller: null, fenced: null, connections: new Map(), untap: null, idle: null };
             let opened;
             try {
                 opened = await control.openDriver(who, { world, unit, channel, config, reality: at.reality, fresh: kind.many, ...(proposal !== undefined ? { proposal } : {}) });
@@ -161,21 +218,28 @@ export function createDeviceSessions({ control, catalog = DRIVERS }) {
             return shown(s);
         },
         /** Connect to a session `who` may read (control's read checks it); the answer holds what it said so far. */
-        async attach(who, { session: id }, { via = 'agent', deliver = null } = {}) {
+        async attach(who, { session: id }, { via = 'agent', deliver = null, role = null } = {}) {
             who = identity(who);
             const s = held(id);
+            if (role === 'control' && s.controller && s.connections.has(s.controller))
+                throw refuse(`session ${id} already has controlling connection ${s.controller}`, 409);
             // A page's session is read in its page: a connection here hears nothing live, and reads it when it asks.
             const { output, records } = s.home === 'page' ? await control.mayRead(who, { session: id }).then(() => ({})) : await control.read(who, { session: id, limit: RECENT, from: 0 });
-            const c = { id: `k-${randomBytes(9).toString('hex')}`, by: who.principal, via, deliver };
+            const c = { id: `k-${randomBytes(9).toString('hex')}`, by: who.principal, via, role, deliver };
             s.connections.set(c.id, c);
+            if (role === 'control') {
+                s.controller = c.id;
+                s.fenced = null;
+            }
             clearTimeout(s.idle);
             s.idle = null;
+            clearWarm(s);
             return { ...shown(s), connection: c.id, ...(output ? { output } : {}), recent: records ?? [] };
         },
-        async use(who, at, { via = 'agent' } = {}) {
-            return api.attach(who, { session: (await api.open(who, at)).session }, { via });
+        async use(who, at, { via = 'agent', role = null } = {}) {
+            return api.attach(who, { session: (await api.open(who, at)).session }, { via, role });
         },
-        /** Let go of one connection; the last one's let-go follows the kind's rule. */
+        /** Let go of one connection; dropping the controlling client fences actuator authority; the last one's let-go follows the kind's rule or keep-warm TTL. */
         async detach(who, connection) {
             who = identity(who);
             for (const s of sessions.values()) {
@@ -185,8 +249,15 @@ export function createDeviceSessions({ control, catalog = DRIVERS }) {
                 if (c.by !== who.principal)
                     throw refuse(`connection ${connection} is ${c.by}'s: only its own principal lets it go`, 403);
                 s.connections.delete(connection);
-                const after = !s.connections.size && s.state === 'open' ? await letGo(s, who) : {};
-                return { ...after, detached: true, session: s.id, state: s.state, letGo: s.kind.letGo };
+                const wasController = s.controller === connection;
+                let fencedOut = {};
+                if (wasController) {
+                    s.controller = null;
+                    if (s.state === 'open')
+                        fencedOut = await fenceActuator(s, who, 'controlling client disconnected', connection);
+                }
+                const after = !s.connections.size && s.state === 'open' ? await letGo(s, who, { alreadyFenced: wasController }) : {};
+                return { ...fencedOut, ...after, detached: true, session: s.id, state: s.state, letGo: s.kind.letGo };
             }
             return { detached: false };
         },
@@ -251,11 +322,21 @@ export function createDeviceSessions({ control, catalog = DRIVERS }) {
                     return send(200, { sessions: await api.list(who) }, 'application/json'), true;
                 if (!id && req.method === 'POST') {
                     const b = await body();
-                    return send(200, await api.open(who, { world: b.world, unit: b.unit, channel: b.channel, reality: b.reality ?? 'physical', ...(b.config && typeof b.config === 'object' ? { config: b.config } : {}) }), 'application/json'), true;
+                    return send(200, await api.open(who, {
+                        world: b.world,
+                        unit: b.unit,
+                        channel: b.channel,
+                        reality: b.reality ?? 'physical',
+                        ...(b.config && typeof b.config === 'object' ? { config: b.config } : {}),
+                        ...(b.keepWarm !== undefined ? { keepWarm: b.keepWarm } : {}),
+                        ...(b.keepWarmMs !== undefined ? { keepWarmMs: b.keepWarmMs } : {})
+                    }), 'application/json'), true;
                 }
                 if (op === 'connect' && req.method === 'GET') {
+                    const q = req.url?.includes('?') ? new URLSearchParams(req.url.slice(req.url.indexOf('?') + 1)) : null;
+                    const role = q?.get('role') || null;
                     const write = event => event === null ? res.end() : res.write(JSON.stringify(event) + '\n');
-                    const attached = await api.attach(who, { session: id }, { via: 'page', deliver: write });
+                    const attached = await api.attach(who, { session: id }, { via: 'page', deliver: write, role });
                     res.writeHead(200, { 'content-type': 'application/x-ndjson', 'cache-control': 'no-store' });
                     write({ type: 'attached', ...attached });
                     req.on('close', () => void api.detach(who, attached.connection).catch(() => { }));

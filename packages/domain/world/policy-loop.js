@@ -44,7 +44,7 @@ export const featuresOf = ([x, y]) => [1, (x + 0.08) / 0.05, (y + 0.07) / 0.05];
  */
 export function startPolicy(task = CUBE_PICK, { pixels = false } = {}) {
     const base = { task: task.id, kind: 'state', features: [...task.features], actions: [...task.actions], bounds: task.bounds.map(b => [...b]), W: task.start.map(a => [a, 0, 0]), sigma: [...task.spread] };
-    return pixels ? { ...base, kind: 'pixels', features: [...task.features, ...PIXELS.features], W: task.start.map(a => [a, 0, 0, ...PIXELS.features.map(() => 0)]), encoder: null } : base;
+    return pixels ? { ...base, kind: 'pixels', features: ['1', ...PIXELS.features], W: task.start.map(a => [a, ...PIXELS.features.map(() => 0)]), encoder: null } : base;
 }
 /**
  * What a pixel policy reads off a frame. An encoder is { crop, background, level, min_mass, mean, scale }: `crop` the
@@ -90,13 +90,13 @@ function backgroundOf(encoder) {
         backgrounds.set(encoder, encoder.background.map(b => Uint8Array.from(atob(b), ch => ch.charCodeAt(0))));
     return backgrounds.get(encoder);
 }
-/** The features a policy acts on: the state's, then (a pixel policy) the frame's. */
+/** The features a policy acts on: the state's for a state policy, or bias plus pixel features only for a pixel policy. */
 export function observationOf(policy, seen, pixels = null) {
     if (policy.kind !== 'pixels')
         return featuresOf(seen);
     if (!Array.isArray(pixels) || pixels.length !== PIXELS.features.length)
         throw Error('a pixel policy acts on a frame: no pixel features were given');
-    return [...featuresOf(seen), ...pixels];
+    return [1, ...pixels];
 }
 /** A seeded generator: mulberry32 for uniforms, Box–Muller for normals. Same seed, same draws. */
 export function rngOf(seed) {
@@ -276,8 +276,9 @@ export function actionWeightsOf(episodes, beta = 3, task = CUBE_PICK) {
  * relative to the corpus file's folder): a pixel policy's input. An LLM's `distill` reads the same lines; the `policy`
  * executor reads the numbers, and a pixel policy's frames.
  */
-export function corpusLine({ seen, action, weight, actionWeights, facets, critique, run, images = [] }) {
-    return { prompt: JSON.stringify({ task: CUBE_PICK.id, obs: featuresOf(seen) }), output: JSON.stringify({ action }), weight, ...(actionWeights ? { action_weights: actionWeights } : {}), ...(images.length ? { images } : {}), verified: facets.success === 1, critique, run };
+export function corpusLine({ seen, action, weight, actionWeights, facets, critique, run, images = [], pixelsOnly = false }) {
+    const obs = pixelsOnly ? [1] : featuresOf(seen);
+    return { prompt: JSON.stringify({ task: CUBE_PICK.id, obs }), output: JSON.stringify({ action }), weight, ...(actionWeights ? { action_weights: actionWeights } : {}), ...(images.length ? { images } : {}), verified: facets.success === 1, critique, run };
 }
 /** A generation's numbers from its episodes: the success rate and each facet's mean. */
 export function summarise(episodes) {

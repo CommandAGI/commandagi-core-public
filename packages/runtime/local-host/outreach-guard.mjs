@@ -3,12 +3,16 @@
  * opt-out links' key (docs/outreach.md § compliance; the rules are pure in packages/domain/world/outreach-compliance.js).
  *
  *   ~/.commandagi/settings.json                 `outreach.compliance` (the user level: a folder never sets it)
- *   ~/.commandagi/outreach/suppressions.jsonl   every objection this host knows, from any campaign, app or principal,
- *                                               and the ones the opt-out page recorded (pulled before each send)
+ *   <driveDir>/outreach/suppressions.jsonl      account-wide opt-outs when a Drive dir is configured (merged with the
+ *                                               legacy local ~/.commandagi/outreach/suppressions.jsonl so none are lost)
+ *   <driveDir>/outreach/consents.jsonl          account-wide consents when a Drive dir is configured (merged with the
+ *                                               legacy local ~/.commandagi/outreach/consents.jsonl)
+ *   ~/.commandagi/outreach/suppressions.jsonl   legacy local objections (read-merged with <driveDir>; write target when
+ *                                               no Drive dir is configured), and opt-out page pulls
  *   ~/.commandagi/outreach/sent.jsonl           one line per message by email this host sent: the sending domain's
- *                                               daily count and interval, over every folder and campaign
- *   ~/.commandagi/outreach/consents.jsonl       each person who asked for news by email, with the message that says so
- *                                               (the EU and UK rules write to a person's own address only with it)
+ *                                               daily count and interval, over every folder and campaign (stays per-host)
+ *   ~/.commandagi/outreach/consents.jsonl       legacy local consents (read-merged with <driveDir>; write target when
+ *                                               no Drive dir is configured)
  *   ~/.commandagi/outreach/domain-holds/<domain>/<id>  a place of the domain's day, held from the check to the count
  *                                               (./grant-holds.mjs lock; lapses as a grant's hold does)
  *
@@ -35,22 +39,45 @@ const lines = text => String(text ?? '').split('\n').filter(l => l.trim()).flatM
 /** The signature of an opt-out link: HMAC-SHA256 of the lower-cased address, base64url. The opt-out page checks the same. */
 export const optOutSignature = (secret, address) => createHmac('sha256', secret).update(String(address).toLowerCase()).digest('base64url');
 
+const cleanDir = v => (typeof v === 'string' && v.trim() ? path.resolve(v.trim()) : null);
+
 /**
- * `dirs.user`: the user level. `resolveTxt(name)` → TXT records (string[][]), `fetchImpl` for the opt-out page's list,
- * `env` for the key, `now` → ms.
+ * `dirs.user`: the user level. `driveDir` (or `dirs.drive`, or `outreach.compliance.driveDir`): optional account Drive
+ * root where `outreach/suppressions.jsonl` and `outreach/consents.jsonl` sync across hosts; reads merge both the Drive
+ * file and the legacy local `~/.commandagi/outreach/` file. `resolveTxt(name)` → TXT records (string[][]), `fetchImpl`
+ * for the opt-out page's list, `env` for the key, `now` → ms.
  */
-export function createGuard({ dirs, resolveTxt = dnsTxt, fetchImpl = fetch, env = process.env, now = () => Date.now() }) {
+export function createGuard({ dirs, driveDir = null, resolveTxt = dnsTxt, fetchImpl = fetch, env = process.env, now = () => Date.now() }) {
+    const userRoot = path.resolve(dirs.user);
+    const explicitDrive = cleanDir(driveDir ?? dirs?.drive);
     const file = name => path.join(dirs.user, 'outreach', name);
-    const read = async name => readFile(file(name), 'utf8').catch(e => { if (e.code === 'ENOENT') return ''; throw e; });
-    const add = async (name, record) => {
-        await mkdir(path.dirname(file(name)), { recursive: true });
-        await withFileLock(file(name), () => appendFile(file(name), JSON.stringify(record) + '\n'));
+    const readAt = async target => readFile(target, 'utf8').catch(e => { if (e.code === 'ENOENT') return ''; throw e; });
+    const read = name => readAt(file(name));
+    const addAt = async (target, record) => {
+        await mkdir(path.dirname(target), { recursive: true });
+        await withFileLock(target, () => appendFile(target, JSON.stringify(record) + '\n'));
     };
+    const add = (name, record) => addAt(file(name), record);
     async function policy() {
         const at = p => readFile(p, 'utf8').then(parseJsonc).catch(e => { if (e.code === 'ENOENT') return {}; throw e; });
         const merged = mergeSettings({ user: await at(path.join(dirs.user, 'settings.json')) }, { folders: [] });
         return merged.get('outreach.compliance');
     }
+    const resolveSharedDir = async p => {
+        const dir = explicitDrive ?? cleanDir((p !== undefined ? p : await policy())?.driveDir);
+        return dir && dir !== userRoot ? dir : null;
+    };
+    const sharedFile = (dir, name) => path.join(dir, 'outreach', name);
+    const readMerged = async (name, p) => {
+        const dir = await resolveSharedDir(p);
+        const local = lines(await read(name));
+        if (!dir) return local;
+        return [...local, ...lines(await readAt(sharedFile(dir, name)))];
+    };
+    const targetFor = async (name, p) => {
+        const dir = await resolveSharedDir(p);
+        return dir ? sharedFile(dir, name) : file(name);
+    };
     const txt = async name => {
         try { return (await resolveTxt(name)).map(parts => parts.join('')); }
         catch (e) { if (['ENOTFOUND', 'ENODATA'].includes(e.code)) return []; throw refuse(`the DNS did not answer for ${name} (${e.code ?? e.message}): the sending domain cannot be checked`, 503); }
@@ -77,7 +104,7 @@ export function createGuard({ dirs, resolveTxt = dnsTxt, fetchImpl = fetch, env 
         async suppressed({ pull = true } = {}) {
             const p = await policy();
             if (pull && p?.suppressionsUrl) await api.pull(p);
-            return suppressedSet(lines(await read('suppressions.jsonl')));
+            return suppressedSet(await readMerged('suppressions.jsonl', p));
         },
         /** The first of `addresses` on the list, or null. */
         async objected(addresses, options) {
@@ -89,21 +116,26 @@ export function createGuard({ dirs, resolveTxt = dnsTxt, fetchImpl = fetch, env 
             const hit = await api.objected(addresses);
             if (hit) throw refuse(`${hit} objected (the suppression list): no sender writes to them again`, 409);
         },
-        /** Record an objection (an opt-out, a reply that objects, a person's note). Idempotent per address. */
+        /** Record an objection (an opt-out, a reply that objects, a person's note). Idempotent per address in the target file. */
         async suppress({ address, way, by, note }) {
             const r = suppressionRecord({ t: new Date(now()).toISOString(), address, way, by, note });
-            if (suppressedSet(lines(await read('suppressions.jsonl'))).has(r.address)) return { address: r.address, already: true };
-            await add('suppressions.jsonl', r);
+            const target = await targetFor('suppressions.jsonl');
+            if (suppressedSet(lines(await readAt(target))).has(r.address)) return { address: r.address, already: true };
+            await addAt(target, r);
             return { address: r.address, recorded: r };
         },
         /** Record a person's consent to news by email (the caller checked its evidence). One line per consent. */
         async consent({ address, by, campaign, run, evidence, note }) {
             const r = consentRecord({ t: new Date(now()).toISOString(), address, by, campaign, run, evidence, note });
-            await add('consents.jsonl', r);
+            await addAt(await targetFor('consents.jsonl'), r);
             return r;
         },
-        async consents() { return consentsOf(lines(await read('consents.jsonl'))); },
-        /** Pull the opt-out page's list into this host's list. A page that does not answer refuses the send (fail closed). */
+        async consents() {
+            const all = await readMerged('consents.jsonl');
+            all.sort((a, b) => (Date.parse(a?.t) || 0) - (Date.parse(b?.t) || 0));
+            return consentsOf(all);
+        },
+        /** Pull the opt-out page's list into the target list (shared Drive when configured, else this host's). Fails closed. */
         async pull(p) {
             const secret = env[p.secretEnv];
             if (!secret) throw refuse(`${p.secretEnv} is not set in this host's environment: the opt-out list cannot be read, so nothing is sent`, 424);
@@ -111,11 +143,12 @@ export function createGuard({ dirs, resolveTxt = dnsTxt, fetchImpl = fetch, env 
             try { res = await fetchImpl(p.suppressionsUrl, { headers: { authorization: `Bearer ${secret}` }, signal: AbortSignal.timeout(15000) }); }
             catch (e) { throw refuse(`the opt-out list at ${p.suppressionsUrl} did not answer (${e?.cause?.code ?? e?.name}): nothing is sent until it does`, 503); }
             if (!res.ok) throw refuse(`the opt-out list at ${p.suppressionsUrl} answered ${res.status}: nothing is sent until it answers`, 503);
-            const known = suppressedSet(lines(await read('suppressions.jsonl')));
+            const target = await targetFor('suppressions.jsonl', p);
+            const known = suppressedSet(lines(await readAt(target)));
             for (const r of lines(await res.text())) {
                 const a = String(r.address ?? '').toLowerCase();
                 if (!a || known.has(a)) continue;
-                await add('suppressions.jsonl', suppressionRecord({ t: r.t ?? new Date(now()).toISOString(), address: a, way: r.way ?? 'opt-out page', note: r.note }));
+                await addAt(target, suppressionRecord({ t: r.t ?? new Date(now()).toISOString(), address: a, way: r.way ?? 'opt-out page', note: r.note }));
                 known.add(a);
             }
         },

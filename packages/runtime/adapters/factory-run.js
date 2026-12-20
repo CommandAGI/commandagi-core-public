@@ -180,7 +180,7 @@ export async function runFactoryTrial({ rapier, scene: station, task, devices, m
         const phases = pol?.states() ?? {};
         return [...st.sensors(view), ...Object.entries(phases).filter(([id, ph]) => unitOf[id]?.kind === 'skills' && ph && typeof ph === 'object').map(([id, ph]) => ({ robot: unitOf[id].unit, channel: 'program', values: { reached: ph.reached, done: ph.done } }))];
     };
-    pol = policySteps(engine, { context: { models, definitions }, sensors: around, onAct });
+    pol = policySteps(engine, { context: { models, definitions }, sensors: around, onAct, privilegedOracle: true });
     const st = createStation({ task: { ...task, machines: (task.machines ?? []).map(m => ({ ...m, cycle_s: cycles[m.id] ?? m.cycle_s })) }, scene: station, robots: units });
     const view = engineView(engine, station, units);
     const rec = sink ? await startSimRun(sink, { of, ofRef, scene: engine.source.scene, values: engine.values, principal, title: task.title, replica, now, id, agents: (scene.policies ?? []).map(p => `policy-${p.id}`) }) : null;

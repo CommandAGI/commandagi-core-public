@@ -475,3 +475,313 @@ export function objectiveEventsFrom({ document = null, documentPath = null, ques
     }
     return events;
 }
+
+// ── 5. SPEND STALLS, REPEAT HOLDS, GRADUATIONS AND CRITIQUE RECORDS ──────────────────────────────────────────────
+
+export const EXTENDED_OBJECTIVE_RECORD_CLASSES = Object.freeze([
+    'objective.spend_stalled',
+    'objective.repeat_hold',
+    'objective.graduated',
+]);
+
+export const CRITIQUE_STATUSES = Object.freeze(['open', 'probing', 'confirmed', 'refuted', 'resolved']);
+
+export const GRADUATION_TARGET_ROLES = Object.freeze(['review_chair', 'supervisor', 'consumers']);
+
+export const DEFAULT_MAX_SPEND_DELTA_USD = 50;
+export const DEFAULT_MAX_CONSECUTIVE_HOLDS = 2;
+
+const CRITIQUE_STATUS_SET = new Set(CRITIQUE_STATUSES);
+const PROGRESS_ADVANCE_KINDS = new Set(['objective.progress', 'objective.phase_advanced']);
+const HOLD_VERDICTS = new Set(['hold', 'on_hold', 'defer', 'deferred', 'internal', 'internal_only']);
+const INTERNAL_SCOPES = new Set(['internal', 'internal_only']);
+const GRADUATION_EVENT_KINDS = new Set([
+    'objective.milestone_published',
+    'objective.report_published',
+    'objective.certified',
+]);
+
+const nonNegative = n => finite(n) && n >= 0;
+const positiveInt = n => Number.isInteger(n) && n >= 1;
+
+function rawObjectiveMap(document) {
+    const map = new Map();
+    if (isObject(document) && Array.isArray(document.objectives)) {
+        for (const o of document.objectives) {
+            if (isObject(o) && nonEmptyStr(o.id)) map.set(o.id, o);
+        }
+    }
+    return map;
+}
+
+function resolveRoleTarget(value, fallback) {
+    if (nonEmptyStr(value)) return value.trim();
+    return fallback;
+}
+
+function resolveConsumersTarget(value) {
+    if (Array.isArray(value)) {
+        const list = value.filter(nonEmptyStr).map(v => v.trim());
+        if (list.length) return list;
+    }
+    if (nonEmptyStr(value)) return [value.trim()];
+    return ['role:consumers'];
+}
+
+/**
+ * Validate a first-class falsifiable critique record for an objective:
+ * `{ id, objectiveId, hypothesis, probe, version, status }`.
+ * Status must be one of `'open' | 'probing' | 'confirmed' | 'refuted' | 'resolved'`.
+ * Returns `{ valid, errors }`.
+ */
+export function validateCritiqueRecord(record) {
+    if (!isObject(record)) return { valid: false, errors: ['A critique record must be an object.'] };
+    const errors = [];
+    const bad = message => errors.push(message);
+    if (!nonEmptyStr(record.id) || !ID_RE.test(record.id)) bad('id must be an identifier (letters, digits, ., _, :, /, -).');
+    if (!nonEmptyStr(record.objectiveId) || !ID_RE.test(record.objectiveId)) bad('objectiveId must be an identifier (letters, digits, ., _, :, /, -).');
+    if (!nonEmptyStr(record.hypothesis)) bad('hypothesis must be a non-empty string.');
+    if (!nonEmptyStr(record.probe)) bad('probe must be a non-empty string.');
+    if (!positiveInt(record.version)) bad('version must be a positive integer.');
+    if (!CRITIQUE_STATUS_SET.has(record.status)) bad(`status must be one of: ${CRITIQUE_STATUSES.join(', ')}.`);
+    if (!absent(record.createdAt) && !isTime(record.createdAt)) bad('createdAt must be a time (ISO 8601 or epoch milliseconds) or null.');
+    if (!absent(record.updatedAt) && !isTime(record.updatedAt)) bad('updatedAt must be a time (ISO 8601 or epoch milliseconds) or null.');
+    if (!absent(record.resolvedAt) && !isTime(record.resolvedAt)) bad('resolvedAt must be a time (ISO 8601 or epoch milliseconds) or null.');
+    if (!absent(record.author) && !nonEmptyStr(record.author)) bad('author must be a non-empty string or null.');
+    return { valid: errors.length === 0, errors };
+}
+
+/**
+ * Evaluate `objective.spend_stalled`: fires for open, unmet objectives whose cumulative spend delta
+ * (`objective.spend` events with `amountUsd`) since the last `objective.progress` or `objective.phase_advanced`
+ * event strictly exceeds `maxSpendDeltaUsd` (per-objective override, else caller option, else default).
+ */
+export function evaluateSpendStalled(document, events, now, {
+    appendedKeys = [],
+    maxSpendDeltaUsd = DEFAULT_MAX_SPEND_DELTA_USD,
+} = {}) {
+    const nowMs = instantMs(now, 'now');
+    const at = iso(nowMs);
+    const doc = createObjectivesDocument(document);
+    const rawById = rawObjectiveMap(document);
+    if (!Array.isArray(events)) throw new Error('events must be an array.');
+    if (!positive(maxSpendDeltaUsd)) throw new Error('maxSpendDeltaUsd must be a positive number.');
+    const skip = new Set(appendedKeys);
+
+    const lastProgress = new Map();
+    const spends = [];
+    events.forEach((ev, i) => {
+        if (!isObject(ev) || (!PROGRESS_ADVANCE_KINDS.has(ev.kind) && ev.kind !== 'objective.spend')) return;
+        const errors = [];
+        if (!nonEmptyStr(ev.objectiveId)) errors.push('objectiveId is required.');
+        if (!isTime(ev.t)) errors.push('t must be a time (ISO 8601 or epoch milliseconds).');
+        if (ev.kind === 'objective.spend' && !nonNegative(ev.amountUsd)) errors.push('amountUsd must be a non-negative number.');
+        if (errors.length) throw new Error(`Invalid ${ev.kind} event at events[${i}]: ${errors.join(' ')}`);
+        const ms = msOf(ev.t);
+        if (ms > nowMs) return;
+        if (PROGRESS_ADVANCE_KINDS.has(ev.kind)) {
+            if (ms > (lastProgress.get(ev.objectiveId) ?? -Infinity)) lastProgress.set(ev.objectiveId, ms);
+        } else {
+            spends.push({ objectiveId: ev.objectiveId, ms, amountUsd: ev.amountUsd });
+        }
+    });
+
+    const records = [];
+    for (const o of doc.objectives) {
+        if (o.status !== 'open' || reached(o)) continue;
+        const raw = rawById.get(o.id);
+        const limit = positive(raw?.maxSpendDeltaUsd) ? raw.maxSpendDeltaUsd : maxSpendDeltaUsd;
+        const sinceMs = lastProgress.get(o.id) ?? -Infinity;
+        let spendTotal = 0;
+        let spendEventCount = 0;
+        for (const s of spends) {
+            if (s.objectiveId === o.id && s.ms > sinceMs) {
+                spendTotal += s.amountUsd;
+                spendEventCount++;
+            }
+        }
+        const spendDeltaUsd = round4(spendTotal);
+        if (spendDeltaUsd <= limit) continue;
+        const since = sinceMs === -Infinity ? null : iso(sinceMs);
+        const key = `objective.spend_stalled:${o.id}:${since ?? 'origin'}:${limit}`;
+        if (skip.has(key)) continue;
+        skip.add(key);
+        records.push({
+            key,
+            class: 'objective.spend_stalled',
+            at,
+            title: `Objective spend stalled: ${shown(o.title)} ($${spendDeltaUsd} spent without progress, limit $${limit})`,
+            about: `objective:${o.id}`,
+            data: {
+                objectiveId: o.id,
+                kind: o.kind,
+                title: o.title,
+                blocker: o.blocker,
+                waitingOn: o.waitingOn,
+                spendDeltaUsd,
+                maxSpendDeltaUsd: limit,
+                since,
+                spendEventCount,
+            },
+        });
+    }
+    return records;
+}
+
+/**
+ * Evaluate `objective.repeat_hold`: fires for open, unmet objectives when at least `maxConsecutiveHolds`
+ * consecutive evaluations/reviews (`objective.evaluation` or `objective.review`) remain on hold or
+ * internal-only scope. An evaluation/review that advances or opens external scope resets the streak.
+ */
+export function evaluateRepeatHold(document, events, now, {
+    appendedKeys = [],
+    maxConsecutiveHolds = DEFAULT_MAX_CONSECUTIVE_HOLDS,
+} = {}) {
+    const nowMs = instantMs(now, 'now');
+    const at = iso(nowMs);
+    const doc = createObjectivesDocument(document);
+    const rawById = rawObjectiveMap(document);
+    if (!Array.isArray(events)) throw new Error('events must be an array.');
+    if (!positiveInt(maxConsecutiveHolds)) throw new Error('maxConsecutiveHolds must be a positive integer.');
+    const skip = new Set(appendedKeys);
+
+    const reviews = [];
+    events.forEach((ev, i) => {
+        if (!isObject(ev) || (ev.kind !== 'objective.evaluation' && ev.kind !== 'objective.review')) return;
+        const errors = [];
+        if (!nonEmptyStr(ev.objectiveId)) errors.push('objectiveId is required.');
+        if (!isTime(ev.t)) errors.push('t must be a time (ISO 8601 or epoch milliseconds).');
+        if (errors.length) throw new Error(`Invalid ${ev.kind} event at events[${i}]: ${errors.join(' ')}`);
+        const ms = msOf(ev.t);
+        if (ms <= nowMs) reviews.push({ ev, ms, i });
+    });
+    reviews.sort((a, b) => a.ms - b.ms || a.i - b.i);
+
+    const isHoldEvent = ev => {
+        const verdict = ev.decision ?? ev.verdict ?? ev.outcome ?? null;
+        if (typeof verdict === 'string' && HOLD_VERDICTS.has(verdict.toLowerCase())) return true;
+        if (typeof ev.scope === 'string' && INTERNAL_SCOPES.has(ev.scope.toLowerCase())) return true;
+        return ev.internalOnly === true || ev.hold === true;
+    };
+
+    const records = [];
+    for (const o of doc.objectives) {
+        if (o.status !== 'open' || reached(o)) continue;
+        const raw = rawById.get(o.id);
+        const limit = positiveInt(raw?.maxConsecutiveHolds) ? raw.maxConsecutiveHolds : maxConsecutiveHolds;
+        let consecutiveHolds = 0;
+        let firstHoldMs = null;
+        let lastHoldMs = null;
+        let lastScope = null;
+        let lastVerdict = null;
+        for (const { ev, ms } of reviews) {
+            if (ev.objectiveId !== o.id) continue;
+            if (isHoldEvent(ev)) {
+                if (consecutiveHolds === 0) firstHoldMs = ms;
+                consecutiveHolds++;
+                lastHoldMs = ms;
+                lastScope = typeof ev.scope === 'string' ? ev.scope : (ev.internalOnly === true ? 'internal_only' : null);
+                const verdict = ev.decision ?? ev.verdict ?? ev.outcome ?? null;
+                lastVerdict = typeof verdict === 'string' ? verdict : (ev.hold === true ? 'hold' : null);
+            } else {
+                consecutiveHolds = 0;
+                firstHoldMs = null;
+                lastHoldMs = null;
+                lastScope = null;
+                lastVerdict = null;
+            }
+        }
+        if (consecutiveHolds < limit) continue;
+        const firstHoldAt = iso(firstHoldMs);
+        const lastHoldAt = iso(lastHoldMs);
+        const key = `objective.repeat_hold:${o.id}:${firstHoldAt}:${consecutiveHolds}`;
+        if (skip.has(key)) continue;
+        skip.add(key);
+        records.push({
+            key,
+            class: 'objective.repeat_hold',
+            at,
+            title: `Objective repeated hold: ${shown(o.title)} (${consecutiveHolds} consecutive holds)`,
+            about: `objective:${o.id}`,
+            data: {
+                objectiveId: o.id,
+                kind: o.kind,
+                title: o.title,
+                blocker: o.blocker,
+                waitingOn: o.waitingOn,
+                consecutiveHolds,
+                maxConsecutiveHolds: limit,
+                firstHoldAt,
+                lastHoldAt,
+                lastScope,
+                lastVerdict,
+            },
+        });
+    }
+    return records;
+}
+
+/**
+ * Evaluate `objective.graduated`: fires when an objective publishes or certifies a milestone or report
+ * (`objective.milestone_published`, `objective.report_published`, `objective.certified`), returning
+ * structured role targets (`review_chair`, `supervisor`, `consumers`) inside `data.roleTargets`.
+ */
+export function evaluateObjectiveGraduations(document, events, now, {
+    appendedKeys = [],
+    roleTargets = {},
+} = {}) {
+    const nowMs = instantMs(now, 'now');
+    const at = iso(nowMs);
+    const doc = createObjectivesDocument(document);
+    const rawById = rawObjectiveMap(document);
+    const byId = new Map(doc.objectives.map(o => [o.id, o]));
+    if (!Array.isArray(events)) throw new Error('events must be an array.');
+    const skip = new Set(appendedKeys);
+
+    const records = [];
+    events.forEach((ev, i) => {
+        if (!isObject(ev) || !GRADUATION_EVENT_KINDS.has(ev.kind)) return;
+        const eventId = nonEmptyStr(ev.id) ? ev.id : (nonEmptyStr(ev.milestoneId) ? ev.milestoneId : (nonEmptyStr(ev.artifactId) ? ev.artifactId : null));
+        const errors = [];
+        if (!eventId) errors.push('id (or milestoneId/artifactId) is required.');
+        if (!nonEmptyStr(ev.objectiveId)) errors.push('objectiveId is required.');
+        if (!isTime(ev.t)) errors.push('t must be a time (ISO 8601 or epoch milliseconds).');
+        if (errors.length) throw new Error(`Invalid ${ev.kind} event at events[${i}]: ${errors.join(' ')}`);
+        const ms = msOf(ev.t);
+        if (ms > nowMs) return;
+        const objective = byId.get(ev.objectiveId);
+        if (!objective) return;
+        const raw = rawById.get(objective.id);
+        const evTargets = isObject(ev.targets) ? ev.targets : {};
+        const objTargets = isObject(raw?.roleTargets) ? raw.roleTargets : {};
+        const baseTargets = isObject(roleTargets) ? roleTargets : {};
+        const resolvedTargets = {
+            review_chair: resolveRoleTarget(evTargets.review_chair ?? objTargets.review_chair ?? baseTargets.review_chair, 'role:review_chair'),
+            supervisor: resolveRoleTarget(evTargets.supervisor ?? objTargets.supervisor ?? baseTargets.supervisor, 'role:supervisor'),
+            consumers: resolveConsumersTarget(evTargets.consumers ?? objTargets.consumers ?? baseTargets.consumers),
+        };
+        const graduatedAt = iso(ms);
+        const key = `objective.graduated:${objective.id}:${eventId}:${ev.kind}`;
+        if (skip.has(key)) return;
+        skip.add(key);
+        records.push({
+            key,
+            class: 'objective.graduated',
+            at,
+            title: `Objective graduated: ${shown(objective.title)} (${ev.kind.replace('objective.', '')})`,
+            about: `objective:${objective.id}`,
+            data: {
+                objectiveId: objective.id,
+                kind: objective.kind,
+                title: objective.title,
+                graduationKind: ev.kind,
+                milestoneId: eventId,
+                artifact: nonEmptyStr(ev.artifact) ? ev.artifact.trim() : null,
+                version: (finite(ev.version) || nonEmptyStr(ev.version)) ? ev.version : null,
+                graduatedAt,
+                roleTargets: resolvedTargets,
+            },
+        });
+    });
+    return records;
+}

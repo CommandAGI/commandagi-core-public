@@ -95,7 +95,7 @@ export function createSimHost({ post, importModule = url => import(url) }) {
     // The scene's policies, stepped with the engine (sim-policy-step.js), and the decisions not yet posted.
     let pol = null, acted = [];
     // A policy reads the files its spec names (a G1's walking policy: `models`), sent with the world.
-    const policiesOf = e => (e.scene.policies?.length ? policySteps(e, { context: { models: built?.files ?? {} } }) : null);
+    const policiesOf = e => (e.scene.policies?.length ? policySteps(e, { context: { models: built?.files ?? {} }, privilegedOracle: true }) : null);
     /** The decisions made since the last post, each with its commands together: the session records them. */
     function flushActed() {
         if (acted.length)

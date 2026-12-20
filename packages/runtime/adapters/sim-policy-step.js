@@ -29,7 +29,7 @@ import { admitCommand } from '../../domain/world/sim-agents.js';
  * the scene's surroundings report beside the engine's sensors (a factory station's machines, movers and zones, another
  * robot's program: factory-run.js), read once a tick with them.
  */
-export function policySteps(engine, { admit = admitCommand, onAct = null, context = {}, sensors: around = null } = {}) {
+export function policySteps(engine, { admit = admitCommand, onAct = null, context = {}, sensors: around = null, privilegedOracle = false } = {}) {
     const robots = Object.fromEntries((engine.robots ?? []).map(r => [r.id, { model: r.model, place: r.place }]));
     // Each robot of bodies by its definition (a G1's controller reads its joints by name, g1.js g1Model).
     const definitions = Object.fromEntries((engine.people ?? []).map(p => [p.id, p.definition]));
@@ -38,7 +38,7 @@ export function policySteps(engine, { admit = admitCommand, onAct = null, contex
         try {
             // `grounds()`: the ground sets the session gave the engine now (a person's walk map reads them).
             const p = createPolicy(spec, { scene: engine.scene, layout: engine.layout, robots, devices: engine.devices, definitions, grounds: () => engine.groundBodies?.() ?? null, ...context });
-            list.push({ p, n: Math.ceil(engine.t * p.hz - 1e-9), last: null });
+            list.push({ p, n: Math.ceil(engine.t * p.hz - 1e-9), last: null, privilegedOracle: spec.privilegedOracle === true });
         }
         catch (e) {
             // A policy the scene cannot run (a robot's model it needs is not there) says why, and the others run.
@@ -62,11 +62,14 @@ export function policySteps(engine, { admit = admitCommand, onAct = null, contex
                 if (stopped[x.p.id] || t < x.n / x.p.hz - 1e-9)
                     continue;
                 x.n++;
-                frame ??= engine.frame();
+                const allowOracle = Boolean(privilegedOracle || x.privilegedOracle || x.p.privilegedOracle === true || x.p.observation === 'ground-truth');
+                if (allowOracle)
+                    frame ??= engine.frame();
                 sensors ??= around ? [...engine.sensors(), ...around(t)] : engine.sensors();
+                const input = allowOracle ? { t, frame, sensors } : { t, sensors };
                 let r;
                 try {
-                    r = x.p.act({ t, frame, sensors });
+                    r = x.p.act(input);
                 }
                 catch (e) {
                     stopped[x.p.id] = e instanceof Error ? e.message : String(e);

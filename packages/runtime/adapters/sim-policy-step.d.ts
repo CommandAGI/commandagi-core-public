@@ -14,4 +14,4 @@ export interface PolicySteps {
   save(): unknown;
   load(state: unknown): void;
 }
-export function policySteps(engine: unknown, options?: { context?: Record<string, unknown>; admit?: (scene: unknown, by: string, cmd: Record<string, unknown>) => string | null; onAct?: (policy: { id: string; by: string; hz: number }, out: { commands: unknown[]; phase: string; predict: unknown }, t: number) => void; sensors?: (t: number) => unknown[] }): PolicySteps;
+export function policySteps(engine: unknown, options?: { context?: Record<string, unknown>; admit?: (scene: unknown, by: string, cmd: Record<string, unknown>) => string | null; onAct?: (policy: { id: string; by: string; hz: number }, out: { commands: unknown[]; phase: string; predict: unknown }, t: number) => void; sensors?: (t: number) => unknown[]; privilegedOracle?: boolean }): PolicySteps;

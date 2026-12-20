@@ -8,7 +8,7 @@
  */
 import { parseRecords, validateRecord, openStream } from '../../domain/world/streams.js';
 import { CHAT } from '../../domain/world/runs.js';
-import { mergeStrands, strandOf, strandFolder, latestClock, tick } from '../../domain/world/sync.js';
+import { mergeStrands, strandOf, strandFolder, latestClock, tick, clockOf, eventRef } from '../../domain/world/sync.js';
 import { replicaId } from './replica.js';
 import { nextSeq } from './review.js';
 import { l10n } from './i18n.js';
@@ -35,6 +35,21 @@ export async function readChat(source, runDir, self = replicaId()) {
     }
     const merged = mergeStrands(strands)[0];
     return { records: merged?.records ?? [], order: merged?.order ?? [], erased: merged?.erased ?? [], clock: latestClock(Object.fromEntries(strands.map(x => [x.dir, x.records]))), own };
+}
+/**
+ * Read only the tail window of the run's merged conversation.
+ * → { entries, total, hasMore, beforeSeq }
+ */
+export async function readChatTail(source, runDir, self = replicaId(), { tail = 30 } = {}) {
+    const chat = await readChat(source, runDir, self);
+    const total = chat.records.length;
+    const rawTail = Number(tail);
+    const limit = Number.isFinite(rawTail) && rawTail > 0 ? Math.floor(rawTail) : 30;
+    const start = Math.max(0, total - limit);
+    const entries = chat.records.slice(start);
+    const hasMore = start > 0;
+    const beforeSeq = hasMore ? (chat.order[start]?.seq ?? entries[0]?.seq ?? null) : null;
+    return { entries, total, hasMore, beforeSeq };
 }
 /**
  * Erase one record of the run's conversation (docs/integrity.md § erasing one record): `ref` is its identity in its
@@ -68,7 +83,17 @@ export async function appendNote(source, runDir, run, build) {
         const record = validateRecord({ t, seq, hlc: tick(chat.clock, Date.now()), ...rest });
         try {
             await source.append(file, encode((chat.own.endsLine ? '' : '\n') + JSON.stringify(record) + '\n'), { expectSize: chat.own.size ?? 0 });
-            return (await readChat(source, runDir, self)).records;
+            const entry = { ref: eventRef(self, record.seq), replica: self, seq: record.seq, hlc: clockOf(record), record };
+            const prev = chat.order.at(-1);
+            const inOrder = !prev
+                || entry.hlc > prev.hlc
+                || (entry.hlc === prev.hlc && (entry.replica > prev.replica || (entry.replica === prev.replica && entry.seq > prev.seq)));
+            if (inOrder)
+                return [...chat.records, record];
+            const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+            return [...chat.order, entry]
+                .sort((a, b) => cmp(a.hlc, b.hlc) || cmp(a.replica, b.replica) || a.seq - b.seq)
+                .map(e => e.record);
         }
         catch (e) {
             // Another tab of this browser wrote to the strand since it was read: read it again and number the note after.

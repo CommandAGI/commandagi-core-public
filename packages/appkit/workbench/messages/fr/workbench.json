@@ -8408,7 +8408,9 @@
       "relgraph-sibling-events": "Events read from events.jsonl beside this file",
       "relgraph-sibling-problems": "{count, plural, one {# line} other {# lines}} of events.jsonl could not be read and {count, plural, one {is} other {are}} left out. The first is line {line}.",
       "relgraph-col-channels": "Contact channels",
-      "relgraph-show-channels": "Show channels"
+      "relgraph-show-channels": "Show channels",
+      "deployed-short": "Deployed {short}",
+      "deployed-short-latest-latest": "Deployed {short} · latest {latest}"
     },
     "keys": {
       "view": "Affichage",

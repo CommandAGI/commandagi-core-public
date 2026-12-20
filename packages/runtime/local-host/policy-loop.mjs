@@ -43,6 +43,99 @@ const GENERATIONS = Object.freeze({ id: 'generations', dir: 'out', medium: 'reco
 export const JUDGE = 'agent:feedback-judge';
 const DOWN = Object.freeze({ axis: '-z', along: [0, 0, -1] });
 
+/** Deterministic SHA-256 hex digest of an episode's executed action sequence. */
+export function actionSequenceSha256(actions) {
+    const normalize = v => {
+        if (typeof v === 'number' && Number.isFinite(v)) {
+            const r = Number(v.toFixed(6));
+            return r === 0 ? 0 : r;
+        }
+        if (Array.isArray(v))
+            return v.map(normalize);
+        if (v && typeof v === 'object')
+            return Object.fromEntries(Object.keys(v).sort().map(k => [k, normalize(v[k])]));
+        return v;
+    };
+    return createHash('sha256').update(JSON.stringify(normalize(Array.isArray(actions) ? actions : [actions]))).digest('hex');
+}
+
+/**
+ * Detect constant/seed-invariant action collapse across a batch of episodes.
+ * Flags collapse when at least `minDistinctSeeds` distinct seeds emit identical `actionSha256`
+ * (or exceed `duplicateThreshold`) or exhibit zero variance across action dimensions.
+ */
+export function detectActionCollapse(episodes, { minDistinctSeeds = 2, duplicateThreshold = 1, varianceEpsilon = 1e-12 } = {}) {
+    const list = Array.isArray(episodes) ? episodes : [];
+    const distinctSeeds = new Set(list.map(e => e?.seed).filter(s => s !== undefined && s !== null)).size;
+    const hashes = new Map();
+    const vectors = [];
+    for (const ep of list) {
+        const seq = Array.isArray(ep?.actions) ? ep.actions : ep?.action !== undefined ? [ep.action] : [];
+        const h = typeof ep?.actionSha256 === 'string' && ep.actionSha256
+            ? ep.actionSha256
+            : actionSequenceSha256(seq);
+        hashes.set(h, (hashes.get(h) ?? 0) + 1);
+        if (Array.isArray(ep?.action) && ep.action.every(v => typeof v === 'number' && Number.isFinite(v)))
+            vectors.push(ep.action);
+    }
+    let topActionSha256 = null, maxCount = 0;
+    for (const [h, c] of hashes.entries()) {
+        if (c > maxCount) {
+            maxCount = c;
+            topActionSha256 = h;
+        }
+    }
+    const uniqueActionHashes = hashes.size;
+    const maxDuplicateRatio = list.length ? maxCount / list.length : 0;
+    let variance = [], constantDims = [], zeroVariance = false;
+    if (vectors.length >= 2) {
+        const dim = vectors[0].length;
+        const uniform = vectors.every(v => v.length === dim);
+        if (uniform && dim > 0) {
+            variance = Array.from({ length: dim }, (_, k) => {
+                const mean = vectors.reduce((s, v) => s + v[k], 0) / vectors.length;
+                return vectors.reduce((s, v) => s + (v[k] - mean) ** 2, 0) / vectors.length;
+            });
+            constantDims = variance.flatMap((v, k) => v <= varianceEpsilon ? [k] : []);
+            zeroVariance = constantDims.length === dim;
+        }
+    }
+    if (list.length < minDistinctSeeds || distinctSeeds < minDistinctSeeds) {
+        return {
+            collapsed: false,
+            reason: 'insufficient_distinct_seeds',
+            episodes: list.length,
+            distinctSeeds,
+            uniqueActionHashes,
+            maxDuplicateRatio,
+            topActionSha256,
+            zeroVariance,
+            variance,
+            constantDims,
+        };
+    }
+    const allIdentical = uniqueActionHashes === 1;
+    const reason = allIdentical
+        ? 'identical_action_sha256'
+        : zeroVariance
+            ? 'zero_action_variance'
+            : maxDuplicateRatio >= duplicateThreshold
+                ? 'duplicate_action_ratio'
+                : null;
+    return {
+        collapsed: reason !== null,
+        reason,
+        episodes: list.length,
+        distinctSeeds,
+        uniqueActionHashes,
+        maxDuplicateRatio,
+        topActionSha256,
+        zeroVariance,
+        variance,
+        constantDims,
+    };
+}
+
 /** The cube-pick scene for one seed: the world's scene with the cube placed, weighed and given friction as drawn. */
 function sceneFor(scene, ep) {
     const s = structuredClone(scene), cube = s.bodies.find(b => b.id === 'cube');
@@ -127,6 +220,7 @@ export async function runEpisode(ctx, { policy, seed, explore, id, title, settin
         frame = { unit: cameras[0].cam.unit.uid, channel: cameras[0].cam.channel.id, t, sha256: createHash('sha256').update(bytes).digest('hex'), ...(cameras[0].cam.calibration ? { calibration: { ref: cameras[0].cam.calibration.ref, rms_px: cameras[0].cam.calibration.residual.rms_px, reality: cameras[0].cam.calibration.reality } } : {}) };
     }
     const action = act(policy, ep.seen, explore ? rngOf(seed ^ 0x9e3779b9) : null, pixels);
+    const actionSha256 = actionSequenceSha256([action]);
     const [gap, side, graspDz, approachDz, descendS, placeDz, carryS, settleS, smooth] = action;
     const run = async seconds => {
         for (let i = 0, n = Math.round(seconds * e.hz); i < n; i++) {
@@ -188,9 +282,9 @@ export async function runEpisode(ctx, { policy, seed, explore, id, title, settin
         const verdict = judge(facets), reward = rewardOf(facets);
         await rec.frames(frames);
         const out = await rec.run.open(null, OUTCOME);
-        out.append({ src: 'sim', kind: 'event', event: 'outcome', data: { criterion: CUBE_PICK.criterion, success: facets.success, facets, reward, tags: verdict.tags, ...(refused ? { refused } : {}) } });
+        out.append({ src: 'sim', kind: 'event', event: 'outcome', data: { criterion: CUBE_PICK.criterion, success: facets.success, facets, reward, tags: verdict.tags, action_sha256: actionSha256, ...(refused ? { refused } : {}) } });
         await rec.run.say({ from: JUDGE, text: verdict.critique || 'No remark.' });
-        return { run: rec.run.run.id, seed, seen: ep.seen, action, facets, reward, tags: verdict.tags, critique: verdict.critique, camera_frames: cameras.map(c => c.frames), ...(frame ? { frame, pixels } : {}) };
+        return { run: rec.run.run.id, seed, seen: ep.seen, action, actionSha256, facets, reward, tags: verdict.tags, critique: verdict.critique, camera_frames: cameras.map(c => c.frames), ...(frame ? { frame, pixels } : {}) };
     }
     finally {
         await rec.close({ reason: 'episode done' });
@@ -246,9 +340,9 @@ export async function facetsFromRecording(root, runId, { benchTop, cubeMass, gra
  * The corpus lines of a dataset, weighted by its feedback, each action by the facets it serves. Each line's `images` are
  * its row's frames, each ref relative to `folder` (the corpus file's folder under the root, `datasets`).
  */
-export function corpusOf(rows, beta, folder = 'datasets') {
+export function corpusOf(rows, beta, folder = 'datasets', { pixelsOnly = false } = {}) {
     const w = weightsOf(rows, beta), aw = actionWeightsOf(rows, beta);
-    return rows.map((r, i) => corpusLine({ seen: r.seen, action: r.action, weight: w[i], actionWeights: aw[i], facets: r.facets, critique: r.critique, run: r.run, images: (r.images ?? []).map(({ video, ...im }) => ({ ref: path.posix.relative(folder, video), ...im })) }));
+    return rows.map((r, i) => corpusLine({ seen: r.seen, action: r.action, weight: w[i], actionWeights: aw[i], facets: r.facets, critique: r.critique, run: r.run, images: (r.images ?? []).map(({ video, ...im }) => ({ ref: path.posix.relative(folder, video), ...im })), pixelsOnly }));
 }
 /**
  * Fine-tune through the model-training app: its bundle (run.sh, policy.py, pixels.py) and corpus.jsonl in a scratch
@@ -306,14 +400,14 @@ async function evalSweep(ctx, { id, title, episodes, generation, summary }) {
  * `policies/`, recorded as the generation's `model` ({ id, kind, artifactRef }), and read back from that file to act.
  * Returns { loop, generations: [{ generation, eval, trials, … }], policy }: `trials` holds each held-out cube's facets.
  */
-export async function runLoop({ root, world, worldRef, scene, readDevice, readModel, readCalibration = null, rapier, generations = 5, train = 64, heldOut = 50, beta = 2, ridge = 1, motionRidge = 0.4, cameras = true, pixels = false, start = startPolicy(CUBE_PICK, { pixels }), principal = 'agent:policy-loop', replica = 'policy-loop', log = () => { } }) {
+export async function runLoop({ root, world, worldRef, scene, readDevice, readModel, readCalibration = null, rapier, generations = 5, train = 64, heldOut = 50, beta = 2, ridge = 1, motionRidge = 0.4, cameras = true, pixels = false, plateauGenerations = null, start = startPolicy(CUBE_PICK, { pixels }), principal = 'agent:policy-loop', replica = 'policy-loop', log = () => { } }) {
     if (start.kind === 'pixels' && !cameras)
         throw Error('a pixel policy reads the camera: run it with cameras');
     const sink = folderSink(root), benchTop = (() => { const b = scene.bodies.find(x => x.id === 'bench'); return b.at[2] + b.shape.hz; })();
     const cell = await cellOf({ world, scene, readDevice, readModel, readCalibration });
     const ctx = { world, worldRef, scene, ...cell, ...(cameras ? {} : { cameras: [] }), rapier, sink, principal, replica, benchTop };
     const kind = start.kind ?? 'state', loopId = `loop-${new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14)}${kind === 'pixels' ? '-pixels' : ''}`;
-    const loop = await RunWriter.start(sink, { of: world, ofRef: worldRef, reality: 'simulation', kind: 'recipe', id: loopId, title: `Cube pick: ${generations} generations of fine-tuning${kind === 'pixels' ? ', a policy that reads the camera' : ''}`, replica, simulator: { driver: 'policy-loop', settings: { task: CUBE_PICK.id, policy: kind, generations, train, heldOut, beta, ridge, motionRidge, cameras, executor: 'policy' } } });
+    const loop = await RunWriter.start(sink, { of: world, ofRef: worldRef, reality: 'simulation', kind: 'recipe', id: loopId, title: `Cube pick: ${generations} generations of fine-tuning${kind === 'pixels' ? ', a policy that reads the camera' : ''}`, replica, simulator: { driver: 'policy-loop', settings: { task: CUBE_PICK.id, policy: kind, generations, train, heldOut, beta, ridge, motionRidge, cameras, ...(plateauGenerations !== null ? { plateauGenerations } : {}), executor: 'policy' } } });
     const genStream = await loop.open(null, GENERATIONS);
     await mkdir(path.join(root, 'datasets'), { recursive: true });
     await mkdir(path.join(root, 'policies'), { recursive: true });
@@ -325,23 +419,30 @@ export async function runLoop({ root, world, worldRef, scene, readDevice, readMo
         for (const [i, seed] of heldOutSeeds.entries())
             eps.push(await runEpisode(ctx, { policy, seed, explore: false, title: `Cube pick · generation ${g} · held-out ${i + 1}`, settings: { generation: g, split: 'held-out', loop: loopId } }));
         const summary = summarise(eps);
+        const actionCollapse = detectActionCollapse(eps);
         await evalSweep(ctx, { id: `${loopId}-g${String(g).padStart(2, '0')}-eval`, title: `Cube pick · generation ${g} · evaluation`, episodes: eps, generation: g, summary });
-        return { eps, summary };
+        return { eps, summary, actionCollapse };
     };
     // Each held-out attempt's seed and facets, so a reader compares one cube across generations.
-    const trialsOf = eps => eps.map(e => ({ seed: e.seed, ...e.facets }));
+    const trialsOf = eps => eps.map(e => ({ seed: e.seed, actionSha256: e.actionSha256, ...e.facets }));
+    let bestPolicy = structuredClone(policy), bestPolicyFile = `policies/${loopId}-g00.policy.json`, bestGeneration = 0, bestSuccessRate = -Infinity, bestReward = -Infinity;
+    let staleGenerations = 0, plateaued = false, stoppedReason = null;
     try {
-        await writeFile(path.join(root, 'policies', `${loopId}-g00.policy.json`), JSON.stringify(policy, null, 1));
+        await writeFile(path.join(root, bestPolicyFile), JSON.stringify(policy, null, 1));
         let ev = await evaluate(0);
+        bestSuccessRate = ev.summary.success_rate;
+        bestReward = ev.summary.reward;
         log(`generation 0: held-out success ${(ev.summary.success_rate * 100).toFixed(0)}% (${ev.summary.successes}/${heldOut})`);
-        genStream.append({ src: 'sim', kind: 'event', event: 'generation', data: { generation: 0, policy: `policies/${loopId}-g00.policy.json`, eval: ev.summary, evalSeeds: heldOutSeeds, dataset: { rows: 0 } } });
-        record.push({ generation: 0, eval: ev.summary, trials: trialsOf(ev.eps) });
+        if (ev.actionCollapse.collapsed)
+            log(`generation 0: warning — action collapse detected (${ev.actionCollapse.reason})`);
+        genStream.append({ src: 'sim', kind: 'event', event: 'generation', data: { generation: 0, policy: bestPolicyFile, eval: ev.summary, actionCollapse: ev.actionCollapse, bestGeneration, bestSuccessRate, staleGenerations, evalSeeds: heldOutSeeds, dataset: { rows: 0 } } });
+        record.push({ generation: 0, eval: ev.summary, actionCollapse: ev.actionCollapse, bestGeneration, bestSuccessRate, staleGenerations, trials: trialsOf(ev.eps) });
         for (let g = 1; g <= generations; g++) {
             const tag = `g${String(g).padStart(2, '0')}`, eps = [];
             for (let i = 0; i < train; i++)
                 eps.push(await runEpisode(ctx, { policy, seed: g * 10000 + i, explore: true, title: `Cube pick · generation ${g} · attempt ${i + 1}`, settings: { generation: g, split: 'train', loop: loopId } }));
             trainRuns.push(...eps.map(e => e.run));
-            const rows = await datasetFromRuns(root, trainRuns), corpus = corpusOf(rows, beta);
+            const rows = await datasetFromRuns(root, trainRuns), corpus = corpusOf(rows, beta, 'datasets', { pixelsOnly: kind === 'pixels' });
             const corpusFile = `datasets/${loopId}-${tag}.corpus.jsonl`;
             await writeFile(path.join(root, corpusFile), corpus.map(l => JSON.stringify(l)).join('\n') + '\n');
             const modelId = `policy/cube-pick-${loopId}-${tag}`;
@@ -353,16 +454,43 @@ export async function runLoop({ root, world, worldRef, scene, readDevice, readMo
             const model = { id: modelId, kind, artifactRef: tuned.artifactRef ?? policyFile };
             const trainSummary = summarise(eps);
             ev = await evaluate(g);
-            const data = { generation: g, train: trainSummary, dataset: { rows: rows.length, successes: rows.filter(r => r.facets.success).length, file: corpusFile, images: corpus.reduce((n, l) => n + (l.images?.length ?? 0), 0) }, training: { executor: 'policy', seconds: tuned.seconds, metrics: tuned.metrics }, policy: policyFile, model, eval: ev.summary };
+            const improvedSuccess = ev.summary.success_rate > bestSuccessRate;
+            const tiedBetterReward = ev.summary.success_rate === bestSuccessRate && ev.summary.reward > bestReward;
+            if (improvedSuccess) {
+                bestPolicy = structuredClone(policy);
+                bestPolicyFile = policyFile;
+                bestGeneration = g;
+                bestSuccessRate = ev.summary.success_rate;
+                bestReward = ev.summary.reward;
+                staleGenerations = 0;
+            }
+            else {
+                staleGenerations++;
+                if (tiedBetterReward) {
+                    bestPolicy = structuredClone(policy);
+                    bestPolicyFile = policyFile;
+                    bestGeneration = g;
+                    bestReward = ev.summary.reward;
+                }
+            }
+            const data = { generation: g, train: trainSummary, dataset: { rows: rows.length, successes: rows.filter(r => r.facets.success).length, file: corpusFile, images: corpus.reduce((n, l) => n + (l.images?.length ?? 0), 0) }, training: { executor: 'policy', seconds: tuned.seconds, metrics: tuned.metrics }, policy: policyFile, model, eval: ev.summary, actionCollapse: ev.actionCollapse, bestGeneration, bestSuccessRate, staleGenerations };
             genStream.append({ src: 'sim', kind: 'event', event: 'generation', data });
             record.push({ ...data, trials: trialsOf(ev.eps) });
             log(`generation ${g}: ${rows.length} rows (${data.dataset.successes} successes) → fine-tuned in ${tuned.seconds.toFixed(1)} s → held-out success ${(ev.summary.success_rate * 100).toFixed(0)}% (${ev.summary.successes}/${heldOut})`);
+            if (ev.actionCollapse.collapsed)
+                log(`generation ${g}: warning — action collapse detected (${ev.actionCollapse.reason})`);
+            if (Number.isInteger(plateauGenerations) && plateauGenerations > 0 && staleGenerations >= plateauGenerations) {
+                plateaued = true;
+                stoppedReason = `plateau:${plateauGenerations}`;
+                log(`generation ${g}: plateau detected (${staleGenerations} consecutive generations without held-out success improvement); stopping early and retaining generation ${bestGeneration} (${(bestSuccessRate * 100).toFixed(0)}%)`);
+                break;
+            }
         }
     }
     finally {
-        await loop.close({ reason: 'loop done' });
+        await loop.close({ reason: stoppedReason ?? 'loop done' });
     }
-    return { loop: loopId, generations: record, policy };
+    return { loop: loopId, generations: record, policy: bestPolicy, bestPolicy, bestPolicyFile, bestGeneration, bestSuccessRate, plateaued, staleGenerations, stoppedReason };
 }
 
 export { fineTuneFromRuns } from './robot-ops.mjs';

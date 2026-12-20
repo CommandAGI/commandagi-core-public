@@ -69,6 +69,7 @@ import { createBackend } from './backend.mjs';
 import { createTerrainTiles } from './terrain-tiles.mjs';
 import { createGroundTiles } from './ground-tiles.mjs';
 import { runningVersion } from './version.mjs';
+import { collectHostTelemetry } from './host-telemetry.mjs';
 import { validateVersionInfo } from '../../domain/world/version.js';
 import { createAccount, foreignRequest, gitCredentials } from './account.mjs';
 import { createSyncRunner } from './sync-runner.mjs';
@@ -150,6 +151,17 @@ function writeGuard(req, token) {
     if (req.headers['x-commandagi-window'] !== token)
         return [401, 'missing or wrong page token'];
     return null;
+}
+const IMMUTABLE_DIGEST = /^[0-9a-f]{64}$/i;
+function maybeImmutableCacheControl(reqUrl, etag) {
+    const idx = (reqUrl ?? '').indexOf('?');
+    if (idx < 0 || !etag)
+        return null;
+    const v = new URLSearchParams(reqUrl.slice(idx + 1)).get('v');
+    if (!v || !IMMUTABLE_DIGEST.test(v))
+        return null;
+    const clean = String(etag).replace(/^W\//, '').replace(/^"|"$/g, '');
+    return clean.toLowerCase() === v.toLowerCase() ? 'private, max-age=31536000, immutable' : null;
 }
 async function readBody(req, limit) {
     const chunks = [];
@@ -1172,6 +1184,9 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
             try {
                 const got = await connectorDrives.read(driveMatch[1], driveMatch[2], range);
                 const headers = { 'Content-Type': got.contentType, 'Accept-Ranges': 'bytes', ETag: got.etag };
+                const cc = maybeImmutableCacheControl(req.url, got.etag);
+                if (cc)
+                    headers['Cache-Control'] = cc;
                 if (part)
                     headers['Content-Range'] = `bytes ${got.offset}-${got.offset + got.length - 1}/${got.size}`;
                 if (got.length >= 0)
@@ -1205,7 +1220,11 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
                 bytes = await readFile(await driveTarget(driveDir, driveMatch[2], { forbidden }));
             }
             catch { }
-            return bytes === null ? send(404, 'no such folder file') : send(200, bytes.toString('utf8'), 'application/json', { ETag: etagOf(versionOf(bytes)) });
+            if (bytes === null)
+                return send(404, 'no such folder file');
+            const etag = etagOf(versionOf(bytes));
+            const cc = maybeImmutableCacheControl(req.url, etag);
+            return send(200, bytes.toString('utf8'), 'application/json', cc ? { ETag: etag, 'Cache-Control': cc } : { ETag: etag });
         }
         if (driveMatch && (req.method === 'GET' || req.method === 'HEAD')) {
             try {
@@ -1252,7 +1271,11 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
                 res.setHeader('Content-Type', type);
                 res.setHeader('Accept-Ranges', 'bytes');
                 res.setHeader('Content-Length', bytes.length);
-                res.setHeader('ETag', etagOf(versionOf(bytes)));
+                const etag = etagOf(versionOf(bytes));
+                res.setHeader('ETag', etag);
+                const cc = maybeImmutableCacheControl(req.url, etag);
+                if (cc)
+                    res.setHeader('Cache-Control', cc);
                 res.writeHead(200);
                 return res.end(req.method === 'HEAD' ? undefined : bytes);
             }
@@ -1281,7 +1304,7 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
                 return send(e.status ?? (e instanceof SyntaxError ? 400 : 500), { error: e.message }, 'application/json');
             }
         }
-        const writeRoute = (['PUT', 'POST'].includes(req.method) && pathname.startsWith('/user/')) || (driveMatch && ['PUT', 'POST', 'DELETE'].includes(req.method)) || (req.method === 'POST' && pathname === '/fs/rename') || (req.method === 'POST' && pathname === '/fs/remove-folder') || (req.method === 'POST' && pathname === '/fs/make-folder') || (req.method === 'POST' && pathname === '/fs/erase') || (req.method === 'POST' && pathname === '/fs/home') || pathname.startsWith('/devices/') || (req.method === 'POST' && pathname === '/fs/focus') || (req.method === 'GET' && pathname === '/fs/watch') || (req.method === 'GET' && pathname === '/fs/address') || pathname.startsWith('/fs/git/') || (req.method === 'GET' && (pathname === '/fs/design-diff' || pathname === '/fs/change-review' || pathname === '/fs/release-status')) || (req.method === 'POST' && (pathname === '/fs/release' || pathname === '/fs/design-rollups' || pathname === '/fs/robot-import' || pathname === '/fs/automationml-import' || pathname === '/fs/3dxml-import' || pathname === '/fs/jt-import' || pathname === '/fs/robot-program-export' || pathname === '/fs/surrogate-run')) || pathname.startsWith('/network/') || pathname.startsWith('/market/') || pathname.startsWith('/ship/') || pathname.startsWith('/testplans/') || pathname.startsWith('/rollouts/') || (req.method === 'POST' && (pathname === '/code/rust' || pathname === '/code/host'));
+        const writeRoute = (['PUT', 'POST'].includes(req.method) && pathname.startsWith('/user/')) || (driveMatch && ['PUT', 'POST', 'DELETE'].includes(req.method)) || (req.method === 'POST' && pathname === '/fs/rename') || (req.method === 'POST' && pathname === '/fs/remove-folder') || (req.method === 'POST' && pathname === '/fs/make-folder') || (req.method === 'POST' && pathname === '/fs/erase') || (req.method === 'POST' && pathname === '/fs/home') || pathname.startsWith('/devices/') || (req.method === 'POST' && pathname === '/fs/focus') || (req.method === 'GET' && pathname === '/fs/watch') || (req.method === 'GET' && pathname === '/fs/address') || pathname.startsWith('/fs/git/') || (req.method === 'GET' && (pathname === '/fs/design-diff' || pathname === '/fs/change-review' || pathname === '/fs/release-status')) || (req.method === 'POST' && (pathname === '/fs/release' || pathname === '/fs/design-rollups' || pathname === '/fs/robot-import' || pathname === '/fs/automationml-import' || pathname === '/fs/3dxml-import' || pathname === '/fs/jt-import' || pathname === '/fs/robot-program-export' || pathname === '/fs/surrogate-run')) || pathname === '/host/telemetry' || pathname.startsWith('/network/') || pathname.startsWith('/market/') || pathname.startsWith('/ship/') || pathname.startsWith('/testplans/') || pathname.startsWith('/rollouts/') || (req.method === 'POST' && (pathname === '/code/rust' || pathname === '/code/host'));
         if (writeRoute) {
             // Test plans and rollouts also answer `commandagi testplan|rollout` with this machine's host token, as its person.
             const hostCall = /^\/(testplans|rollouts)\//.test(pathname) && req.headers.authorization && hostControl && !req.headers.origin;
@@ -1552,6 +1575,8 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
                         return send(e.status ?? 400, { error: e.message, ...(e.checks ? { checks: e.checks } : {}), ...(e.status === 403 ? { grant: true, principal: pagePrincipal } : {}) }, 'application/json');
                     }
                 }
+                if (pathname === '/host/telemetry')
+                    return req.method === 'GET' ? send(200, await collectHostTelemetry(), 'application/json') : send(405, { error: 'GET only' }, 'application/json');
                 // The device network (./network.mjs): state, and pairing by link.
                 if (pathname === '/network/state' && req.method === 'GET')
                     return send(200, await network.state({ account: q.get('account') === '1' }), 'application/json');
@@ -1961,8 +1986,13 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
             const bytes = await readFile(target);
             res.setHeader('Content-Length', bytes.length);
             // A file of a folder (global, user, examples) carries its version, the ETag a write names (versions.mjs).
-            if (typeof resolved !== 'string')
-                res.setHeader('ETag', etagOf(versionOf(bytes)));
+            if (typeof resolved !== 'string') {
+                const etag = etagOf(versionOf(bytes));
+                res.setHeader('ETag', etag);
+                const cc = maybeImmutableCacheControl(req.url, etag);
+                if (cc)
+                    res.setHeader('Cache-Control', cc);
+            }
             res.writeHead(200);
             res.end(req.method === 'HEAD' ? undefined : bytes);
         }

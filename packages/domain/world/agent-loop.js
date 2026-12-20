@@ -22,26 +22,71 @@ export const DROPPED = '{"dropped":"read in an earlier turn and dropped to keep 
  */
 export const DROP_AT = 100_000;
 
+/** Return the index of the latest append-only compaction checkpoint in `convo`, or -1. */
+function latestCompactionIndex(convo) {
+    for (let i = convo.length - 1; i >= 0; i--) {
+        const m = convo[i];
+        if (m && m.role === 'system' && m.kind === 'compaction')
+            return i;
+    }
+    return -1;
+}
+
 /**
- * Drop the answers of `drop` tools that the model has answered after (every tool answer before the last assistant
- * turn, longer than 1,000 characters) once together they are `at` characters or more: all of them at once, so the
- * prefix the cache holds stays the same between drops. → how many were dropped.
+ * Slice the active window sent to the model from the latest append-only compaction checkpoint onward while keeping
+ * any leading standing system message and preserving every entry of `convo` untouched.
+ */
+export function activeWindow(convo) {
+    const cpIdx = latestCompactionIndex(convo);
+    if (cpIdx === -1)
+        return convo;
+    const cp = convo[cpIdx];
+    const hasLeadingSystem = cpIdx > 0 && convo[0]?.role === 'system' && convo[0]?.kind !== 'compaction';
+    const after = Number.isInteger(cp.compactsThroughIdx)
+        ? Math.max(0, Math.min(cp.compactsThroughIdx + 1, cpIdx))
+        : cpIdx + 1;
+    return [
+        ...(hasLeadingSystem ? [convo[0]] : []),
+        cp,
+        ...convo.slice(after, cpIdx),
+        ...convo.slice(cpIdx + 1),
+    ];
+}
+
+/**
+ * Append a compaction checkpoint once the answered `drop` tool results after the latest checkpoint (every tool answer
+ * before the last assistant turn, longer than 1,000 characters) together reach `at` characters or more. Earlier
+ * entries in `convo` are never mutated in place, so the full history stays intact and the provider's prefix cache
+ * stays stable between checkpoints. → how many tool results were compacted.
  */
 export function dropRead(convo, drop, at = DROP_AT) {
     if (!drop.size)
         return 0;
+    const cpIdx = latestCompactionIndex(convo);
+    const start = cpIdx === -1
+        ? 0
+        : Number.isInteger(convo[cpIdx].compactsThroughIdx)
+            ? convo[cpIdx].compactsThroughIdx + 1
+            : cpIdx + 1;
     const names = new Map(convo.flatMap(m => (m.tool_calls ?? []).map(c => [c.id, c.function?.name])));
     const last = convo.map(m => m.role).lastIndexOf('assistant');
     const old = [];
-    for (let i = 0; i < last; i++) {
+    for (let i = start; i < last; i++) {
         const m = convo[i];
         if (m.role === 'tool' && drop.has(names.get(m.tool_call_id)) && String(m.content).length > 1000)
             old.push(i);
     }
     if (old.reduce((n, i) => n + String(convo[i].content).length, 0) < at)
         return 0;
-    for (const i of old)
-        convo[i] = { ...convo[i], content: DROPPED };
+    const compactsThroughIdx = last - 1;
+    const toolNames = [...new Set(old.map(i => names.get(convo[i].tool_call_id)).filter(Boolean))];
+    convo.push({
+        role: 'system',
+        kind: 'compaction',
+        compactsThroughIdx,
+        droppedCount: old.length,
+        content: `Compacted ${old.length} earlier tool result(s) (${toolNames.join(', ') || 'tool'}) through message index ${compactsThroughIdx} to keep the conversation short. ${DROPPED}`,
+    });
     return old.length;
 }
 
@@ -83,7 +128,7 @@ export async function runAgent({ chat, system, task, tools, messages = null, ste
         }
         turns++;
         dropRead(convo, new Set(drop));
-        const answer = await edge.step(`${step} model`, () => chat({ messages: convo, tools: specs, maxTokens, step }));
+        const answer = await edge.step(`${step} model`, () => chat({ messages: activeWindow(convo), tools: specs, maxTokens, step }));
         usd += typeof answer.usage?.cost === 'number' ? answer.usage.cost : 0;
         const choice = answer.choices?.[0] ?? {};
         const msg = choice.message ?? {};

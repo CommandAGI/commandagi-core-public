@@ -301,7 +301,7 @@ export async function stepDesign(file: string, { seconds = 60, log = console.log
   // The engine's typing (adapters/sim-engine.d.ts) names less than the engine has: its devices, sensors and commands.
   type Body = { id: string; type?: string; unit?: string; sensor?: boolean };
   const Engine = SimEngine as unknown as new (scene: unknown, o: unknown) => { hz: number; t: number; steps: number; scene: { bodies: Body[] }; layout: { bodies: { id: string; at: number }[] }; frame(): Float64Array; step(): void };
-  const engine = new Engine(compiled.scene, { rapier: RAPIER, devices }), pol = policySteps(engine as never, { context: { models } });
+  const engine = new Engine(compiled.scene, { rapier: RAPIER, devices }), pol = policySteps(engine as never, { context: { models }, privilegedOracle: true });
   for (const [id, why] of Object.entries(pol.view().stopped)) throw Error(`policy ${id} does not run: ${why}`);
   const policies = ((compiled.scene as { policies?: { id: string }[] }).policies ?? []).map((spec) => ({ p: { id: spec.id }, phases: [] as string[], last: "", sitFrom: null as number | null, sits: [] as number[] }));
   // The furniture that can move (not fixed, not a person's): where it starts, to see one pushed or knocked over.

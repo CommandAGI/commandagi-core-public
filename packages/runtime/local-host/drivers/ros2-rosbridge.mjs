@@ -41,6 +41,16 @@ const conflict = p => p.catch(e => { if (e.safety && e.status === undefined)
     e.status = 409; throw e; });
 const finite = v => typeof v === 'number' && Number.isFinite(v);
 const ms = (v, fallback) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : fallback);
+export const DEFAULT_READ_GRACE_MS = 3000;
+const resolveReadGraceMs = (raw, baseSilentMs) => {
+    if (raw === false)
+        return 0;
+    if (raw !== undefined && raw !== null && raw !== '') {
+        const n = Number(raw);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+    return baseSilentMs >= 500 ? DEFAULT_READ_GRACE_MS : 0;
+};
 /** twist_mux's input timeout (0.5 s) is the slowest a drive may repeat; 10 Hz sends five Twists inside it. */
 export const DEFAULT_RATE_HZ = 10;
 const MIN_RATE_HZ = 2;
@@ -54,9 +64,10 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
     const ns = String(config.namespace ?? '').trim();
     const topic = Object.fromEntries(Object.entries(rel).map(([k, v]) => [k, topicName(ns, v)]));
     const identifyMs = ms(config.identifyMs, 3000), silentMs = ms(config.silentMs, 1000), stateMs = ms(config.stateMs, 100);
+    const readGraceMs = resolveReadGraceMs(config.readGraceMs ?? channel.readGraceMs, silentMs);
     const names = (channel.joints ?? []).map(j => j.name);
-    let lost = null, closed = false, last = null, lastKey = null, lastAt = -Infinity, estop = null, drive = null, identified = null, said = false;
-    const statusOf = s => (lost ? 'link lost · state unknown' : `${s}${estop ? ' · e-stop' : ''}`);
+    let lost = null, closed = false, inGrace = false, graceTimer = null, lastRxAt = 0, last = null, lastKey = null, lastAt = -Infinity, estop = null, drive = null, identified = null, said = false;
+    const statusOf = s => (lost ? 'link lost · state unknown' : `${s}${estop ? ' · e-stop' : ''}${inGrace ? ' · read grace' : ''}`);
     const gate = createArming({ unitKey: unit.key ?? unit.uid, onRecord, onStatus: (s, busy) => onStatus(statusOf(s), busy), idleMs: config.idleMs, label: 'base', minGapMs: 0, perMinute: Infinity });
     const link = await openRosbridge({
         url: config.url, connectMs: ms(config.connectMs, 5000), onLog,
@@ -67,6 +78,9 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         if (lost || closed)
             return;
         lost = reason;
+        inGrace = false;
+        clearInterval(graceTimer);
+        graceTimer = null;
         drive?.end('the link was lost');
         gate.disarm(`link lost (${reason})`);
         identified?.(null);
@@ -105,6 +119,12 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         link.subscribe(topic.joint_states, 'sensor_msgs/msg/JointState', msg => {
             if (!Array.isArray(msg.name))
                 return;
+            lastRxAt = Date.now();
+            if (inGrace) {
+                inGrace = false;
+                onLog(`JointState resumed during read grace; outgoing motion re-enabled`);
+                onStatus(statusOf(gate.status), gate.busy);
+            }
             last = wheels(msg);
             identified?.(true);
             record();
@@ -145,7 +165,26 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         link.close();
         throw Error(lost ? `the rosbridge link was lost before the first JointState: ${lost}` : `no JointState on ${topic.joint_states} within ${identifyMs} ms through ${link.address}: check the namespace (the robot's serial, j100_xxxx); nothing was sent`);
     }
-    link.watch(topic.joint_states, silentMs);
+    lastRxAt = Date.now();
+    link.watch(topic.joint_states, silentMs + readGraceMs);
+    if (readGraceMs > 0) {
+        graceTimer = setInterval(() => {
+            if (lost || closed)
+                return;
+            const elapsed = Date.now() - lastRxAt;
+            if (elapsed > silentMs && elapsed <= silentMs + readGraceMs) {
+                if (!inGrace) {
+                    inGrace = true;
+                    onLog(`! nothing on ${topic.joint_states} for ${silentMs} ms: entering read grace (${readGraceMs} ms); outgoing motion paused (session remains armed)`);
+                    onStatus(statusOf(gate.status), gate.busy);
+                }
+            }
+            else if (elapsed > silentMs + readGraceMs) {
+                lose(`nothing on ${topic.joint_states} for ${silentMs} ms (read grace ${readGraceMs} ms exceeded)`);
+            }
+        }, Math.max(10, Math.min(100, Math.floor(silentMs / 4))));
+        graceTimer.unref?.();
+    }
     onLog(`identified: a ROS 2 base on ${topic.joint_states} through ${link.address} · disarmed`);
     record(true);
 
@@ -199,6 +238,11 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
             const tick = () => {
                 if (Date.now() - started >= durationMs)
                     return end('its duration', true);
+                if (inGrace) {
+                    timer = setTimeout(tick, Math.min(period, Math.max(10, durationMs - (Date.now() - started))));
+                    timer.unref?.();
+                    return;
+                }
                 try {
                     link.publish(topic.cmd_vel, twist(linear, angular));
                     sent++;
@@ -230,6 +274,7 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         get status() { return statusOf(gate.status); },
         get busy() { return gate.busy; },
         get armed() { return gate.armed; },
+        get readGrace() { return inGrace; },
         async send(r = {}) {
             const verb = r?.verb;
             if (verb === 'stop')
@@ -247,6 +292,8 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
             if (verb !== 'drive')
                 throw refuse(`${verb ?? 'a record with no verb'} is not a verb of this base (drive, stop, protective-stop)`, { status: 422 });
             return conflict(gate.act(async () => {
+                if (inGrace)
+                    throw refuse(`read grace: no JointState on ${topic.joint_states} for ${silentMs} ms; outgoing drive paused while holding (session remains armed)`, { status: 409 });
                 if (estop)
                     throw refuse('the robot reports its emergency stop: release it there first; not sent', { status: 409 });
                 const d = checkDrive(r);
@@ -260,6 +307,9 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         },
         async close() {
             closed = true;
+            inGrace = false;
+            clearInterval(graceTimer);
+            graceTimer = null;
             drive?.end('the session closed');
             gate.close();
             link.close();

@@ -11,6 +11,9 @@
 export const DEFAULT_FRESH_MS = 30_000;
 export const DEFAULT_MAX_STALE_MS = 300_000;
 export const DEFAULT_DWELL_MS = 60;
+export const DEFAULT_THREAD_TAIL = 30;
+const THREAD_TAIL_DB_NAME = 'commandagi-thread-tail-v1';
+const THREAD_TAIL_STORE_NAME = 'tails';
 const DEFAULT_MAX_ENTRIES = 48;
 const DEFAULT_MAX_ENTRY_BYTES = 256 * 1024;
 const DEFAULT_MAX_TOTAL_BYTES = 2 * 1024 * 1024;
@@ -588,6 +591,190 @@ export function prefetchAppData(appId, {
         const init = !isPublicCatalogUrl(url) && headers && Object.keys(headers).length ? { headers } : undefined;
         return cache.fetchResponse(url, { fetchImpl, init }).catch(() => null);
     });
+}
+
+const threadTailRevisions = new WeakMap();
+
+function revisionMapFor(cache) {
+    let map = threadTailRevisions.get(cache);
+    if (!map) {
+        map = new Map();
+        threadTailRevisions.set(cache, map);
+    }
+    return map;
+}
+
+function openThreadTailDb(idb = globalThis.indexedDB) {
+    if (!idb || typeof idb.open !== 'function')
+        return Promise.resolve(null);
+    return new Promise(resolve => {
+        let settled = false;
+        const done = value => {
+            if (settled)
+                return;
+            settled = true;
+            resolve(value);
+        };
+        try {
+            const req = idb.open(THREAD_TAIL_DB_NAME, 1);
+            req.onupgradeneeded = () => {
+                try {
+                    const db = req.result;
+                    if (db && !db.objectStoreNames?.contains?.(THREAD_TAIL_STORE_NAME))
+                        db.createObjectStore(THREAD_TAIL_STORE_NAME);
+                }
+                catch {
+                    // Best-effort schema creation.
+                }
+            };
+            req.onsuccess = () => done(req.result ?? null);
+            req.onerror = () => done(null);
+            req.onblocked = () => done(null);
+        }
+        catch {
+            done(null);
+        }
+    });
+}
+
+function readThreadTailIdb(key, idb) {
+    return openThreadTailDb(idb).then(db => {
+        if (!db)
+            return null;
+        return new Promise(resolve => {
+            let settled = false;
+            const finish = value => {
+                if (settled)
+                    return;
+                settled = true;
+                try {
+                    db.close?.();
+                }
+                catch {
+                    // ignore
+                }
+                resolve(value);
+            };
+            try {
+                const tx = db.transaction(THREAD_TAIL_STORE_NAME, 'readonly');
+                const store = tx.objectStore(THREAD_TAIL_STORE_NAME);
+                const req = store.get(key);
+                req.onsuccess = () => finish(req.result ?? null);
+                req.onerror = () => finish(null);
+                tx.onerror = () => finish(null);
+                tx.onabort = () => finish(null);
+            }
+            catch {
+                finish(null);
+            }
+        });
+    });
+}
+
+function writeThreadTailIdb(key, entry, idb) {
+    return openThreadTailDb(idb).then(db => {
+        if (!db)
+            return false;
+        return new Promise(resolve => {
+            let settled = false;
+            const finish = ok => {
+                if (settled)
+                    return;
+                settled = true;
+                try {
+                    db.close?.();
+                }
+                catch {
+                    // ignore
+                }
+                resolve(ok);
+            };
+            try {
+                const tx = db.transaction(THREAD_TAIL_STORE_NAME, 'readwrite');
+                const store = tx.objectStore(THREAD_TAIL_STORE_NAME);
+                const req = store.put(entry, key);
+                tx.oncomplete = () => finish(true);
+                req.onerror = () => finish(false);
+                tx.onerror = () => finish(false);
+                tx.onabort = () => finish(false);
+            }
+            catch {
+                finish(false);
+            }
+        });
+    });
+}
+
+/**
+ * Prefetch the slim tail of a thread's chat transcript into an IndexedDB-backed cache,
+ * falling back cleanly to the in-memory/SWR cache when `indexedDB` is unavailable.
+ * Respects `navigator.connection?.saveData`.
+ */
+export async function prefetchThreadTail(threadId, {
+    revision = undefined,
+    tail = DEFAULT_THREAD_TAIL,
+    headers = undefined,
+    fetchImpl = globalThis.fetch,
+    cache = getSharedSwrCache(),
+    nav = globalThis.navigator,
+    idb = globalThis.indexedDB,
+    scope = undefined,
+    maxStaleMs = DEFAULT_MAX_STALE_MS,
+    now = () => Date.now(),
+} = {}) {
+    if (typeof threadId !== 'string' || !threadId || isSaveData(nav))
+        return null;
+    const rawTail = Number(tail);
+    const tailCount = Number.isFinite(rawTail) && rawTail > 0 ? Math.floor(rawTail) : DEFAULT_THREAD_TAIL;
+    const url = `/platform/v1/threads/${encodeURIComponent(threadId)}/chat?slim=1&tail=${tailCount}`;
+    const key = cache.keyFor(url, scope);
+    const revisions = revisionMapFor(cache);
+    const swrHit = cache.peek(url, { scope, maxStaleMs });
+    const cachedRevision = revisions.get(key);
+    const revisionMatches = rev => revision === undefined || rev === revision;
+
+    if (swrHit && swrHit.fresh && revisionMatches(cachedRevision))
+        return swrHit.data;
+
+    // Try IndexedDB before hitting the network when available.
+    const idbEntry = await readThreadTailIdb(key, idb);
+    if (idbEntry && typeof idbEntry.savedAt === 'number' && Math.max(0, now() - idbEntry.savedAt) <= maxStaleMs && revisionMatches(idbEntry.revision)) {
+        const data = idbEntry.data !== undefined ? idbEntry.data : (() => {
+            try { return JSON.parse(idbEntry.raw); } catch { return idbEntry.raw; }
+        })();
+        cache.set(url, { raw: idbEntry.raw, data, status: 200, contentType: 'application/json', savedAt: idbEntry.savedAt }, { scope });
+        if (idbEntry.revision !== undefined)
+            revisions.set(key, idbEntry.revision);
+        return data;
+    }
+
+    if (typeof fetchImpl !== 'function')
+        return null;
+    const force = revision !== undefined && swrHit !== null && cachedRevision !== revision;
+    const init = headers && Object.keys(headers).length ? { headers } : undefined;
+    try {
+        const res = await cache.fetchResponse(url, { fetchImpl, init, scope, force });
+        if (!res.ok)
+            return null;
+        const raw = await res.text();
+        let data;
+        try {
+            data = JSON.parse(raw);
+        }
+        catch {
+            data = raw;
+        }
+        const savedAt = now();
+        if (revision !== undefined)
+            revisions.set(key, revision);
+        else
+            revisions.delete(key);
+        await writeThreadTailIdb(key, { raw, data, revision, savedAt }, idb);
+        return data;
+    }
+    catch {
+        return null;
+    }
 }
 
 /**

@@ -73,7 +73,7 @@ export async function openSimDriver({
     // Lower floating-base robots (people, G1s, vehicles) into bodies & constraints if not already lowered.
     const lowered = validateSim(placeBodyRobots(scene, devices).scene);
     const engine = new SimEngine(lowered, { rapier, devices, values });
-    const policies = policySteps(engine, { admit, context: { models: files }, sensors });
+    const policies = policySteps(engine, { admit, context: { models: files }, sensors, privilegedOracle: true });
 
     // `run` may be an already-open `SimRunRecorder`, or run-start options (`{ sink, of, ofRef, replica, … }`)
     // opened right here against the lowered scene so the `sim` stream layout always matches `engine.frame()`.

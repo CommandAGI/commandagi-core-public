@@ -35,6 +35,16 @@ const refuse = (message, extra) => Object.assign(Error(message), extra);
 const conflict = p => p.catch(e => { if (e.safety && e.status === undefined)
     e.status = 409; throw e; });
 const ms = (v, fallback) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : fallback);
+export const DEFAULT_READ_GRACE_MS = 3000;
+const resolveReadGraceMs = (raw, baseSilentMs) => {
+    if (raw === false)
+        return 0;
+    if (raw !== undefined && raw !== null && raw !== '') {
+        const n = Number(raw);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+    return baseSilentMs >= 500 ? DEFAULT_READ_GRACE_MS : 0;
+};
 const round = v => Math.round(v * 1e4) / 1e4;
 const SAFE_ADVICE = 'use the robot\'s own damping from its wireless controller, or cut its power with the robot supported';
 
@@ -46,9 +56,10 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
     const rel = { lowcmd: 'lowcmd', lowstate: 'lowstate', ...(channel.topics ?? {}) };
     const topic = { lowcmd: topicName('', rel.lowcmd), lowstate: topicName('', rel.lowstate) };
     const identifyMs = ms(config.identifyMs, 3000), silentMs = ms(config.silentMs, 1000), stateMs = ms(config.stateMs, 100);
+    const readGraceMs = resolveReadGraceMs(config.readGraceMs ?? channel.readGraceMs, silentMs);
     const kdLimit = Number.isFinite(channel.limits?.kd) ? channel.limits.kd : Infinity;
-    let lost = null, closed = false, modeMachine = 0, lastKey = null, lastAt = -Infinity, identified = null;
-    const statusOf = s => (lost ? 'link lost · state unknown' : s);
+    let lost = null, closed = false, inGrace = false, graceTimer = null, lastRxAt = 0, modeMachine = 0, lastKey = null, lastAt = -Infinity, identified = null;
+    const statusOf = s => (lost ? 'link lost · state unknown' : inGrace ? `${s} · read grace` : s);
     const gate = createArming({ unitKey: unit.key ?? unit.uid, onRecord, onStatus: (s, busy) => onStatus(statusOf(s), busy), idleMs: config.idleMs, label: 'motors', minGapMs: 0, perMinute: Infinity });
     const link = await openRosbridge({
         url: config.url, connectMs: ms(config.connectMs, 5000), onLog,
@@ -59,6 +70,9 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         if (lost || closed)
             return;
         lost = reason;
+        inGrace = false;
+        clearInterval(graceTimer);
+        graceTimer = null;
         gate.disarm(`link lost (${reason})`);
         identified?.(null);
         onRecord({ src: 'device', kind: 'state', status: 'unknown' });
@@ -73,6 +87,12 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         }
         catch (e) {
             return void onLog(`! ${e.message}: not recorded`);
+        }
+        lastRxAt = Date.now();
+        if (inGrace) {
+            inGrace = false;
+            onLog(`${d.lowState} resumed during read grace; outgoing targets re-enabled`);
+            onStatus(statusOf(gate.status), gate.busy);
         }
         if (d.id === 'unitree-hg' && s.modeMachine && s.modeMachine !== modeMachine) {
             if (modeMachine)
@@ -115,7 +135,26 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         link.close();
         throw Error(lost ? `the rosbridge link was lost before the first LowState: ${lost}` : `no ${d.lowState} on ${topic.lowstate} within ${identifyMs} ms through ${link.address}: is unitree_ros2's ${d.id === 'unitree-go' ? 'unitree_go' : 'unitree_hg'} built on that computer, and is it on the robot's network? Nothing was sent`);
     }
-    link.watch(topic.lowstate, silentMs);
+    lastRxAt = Date.now();
+    link.watch(topic.lowstate, silentMs + readGraceMs);
+    if (readGraceMs > 0) {
+        graceTimer = setInterval(() => {
+            if (lost || closed)
+                return;
+            const elapsed = Date.now() - lastRxAt;
+            if (elapsed > silentMs && elapsed <= silentMs + readGraceMs) {
+                if (!inGrace) {
+                    inGrace = true;
+                    onLog(`! nothing on ${topic.lowstate} for ${silentMs} ms: entering read grace (${readGraceMs} ms); outgoing targets paused (session remains armed)`);
+                    onStatus(statusOf(gate.status), gate.busy);
+                }
+            }
+            else if (elapsed > silentMs + readGraceMs) {
+                lose(`nothing on ${topic.lowstate} for ${silentMs} ms (read grace ${readGraceMs} ms exceeded)`);
+            }
+        }, Math.max(10, Math.min(100, Math.floor(silentMs / 4))));
+        graceTimer.unref?.();
+    }
     onLog(`identified: ${d.robot} low-level state (${d.lowState}) on ${topic.lowstate} through ${link.address}${d.id === 'unitree-hg' ? ` · mode_machine ${modeMachine || 'not yet known'}` : ''}${extra.length ? ` · not commanded here: ${extra.length} joints that are no LowCmd motor (${extra.slice(0, 3).join(', ')}${extra.length > 3 ? ' …' : ''})` : ''} · disarmed`);
 
     /** Record first, then publish once. A safing command is sent even before mode_machine is known (it says so). */
@@ -142,6 +181,7 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         get status() { return statusOf(gate.status); },
         get busy() { return gate.busy; },
         get armed() { return gate.armed; },
+        get readGrace() { return inGrace; },
         dialect: d.id,
         get modeMachine() { return modeMachine; },
         async send(r = {}) {
@@ -163,6 +203,8 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
             if (verb !== 'targets')
                 throw refuse(`${verb === 'torque' ? 'torque on' : verb ?? 'a record with no verb'} is not a verb of this channel (targets, stop, protective-stop, torque off)`, { status: 422 });
             return conflict(gate.act(async () => {
+                if (inGrace)
+                    throw refuse(`read grace: no ${d.lowState} on ${topic.lowstate} for ${silentMs} ms; outgoing targets paused while holding (session remains armed)`, { status: 409 });
                 if (d.id === 'unitree-hg' && !modeMachine)
                     throw refuse('the G1\'s mode_machine is not known yet (no LowState has named it): its LowCmd must repeat it; not sent', { status: 409 });
                 const a = admitTargets(d.id, channel, r.targets);
@@ -180,6 +222,9 @@ export async function open({ channel = {}, unit = {}, config = {}, onRecord = ()
         },
         async close() {
             closed = true;
+            inGrace = false;
+            clearInterval(graceTimer);
+            graceTimer = null;
             gate.close();
             link.close();
         }

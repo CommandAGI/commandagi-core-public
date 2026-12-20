@@ -26,7 +26,7 @@ export async function openG1Sim(sink, { of, ofRef, scene, devices = {}, models =
     // the scene's policies on the one runner (sim-policy-step.js): each decision's commands applied at its step, then
     // recorded together with the policy as their principal
     const definitions = Object.fromEntries((scene.robots ?? []).map(r => [r.id, devices[r.device]]));
-    const pol = policySteps(engine, { context: { models, definitions } });
+    const pol = policySteps(engine, { context: { models, definitions }, privilegedOracle: true });
     // A G1 no controller of the scene senses for still has its senses: one sensing model each, read on request.
     const own = new Map(engine.people.map(person => [person.id, { model: g1Model(person.definition, person.id), sensing: createSensing(), person }]));
     const depthNoise = gaussian(SENSING.seed + 7);

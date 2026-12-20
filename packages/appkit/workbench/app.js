@@ -8,6 +8,7 @@ import { openMenu, justClosed } from './menu.js';
 import { accountIdentityNote } from './account-identity.js';
 import { noteOneClickReturn } from './mail-domains.js';
 import { openSettings, updateButton, configureSettings, themes, currentTheme, setTheme, sectionOfRoute, accountSettingsAnswered } from './settings.js';
+import { updateState, onUpdates } from './updates.js';
 import { showSettingsModal, hideSettingsModal, settingsModalOpen, settingsModalSection, configureSettingsModal, settingsFromMenu } from './settings-modal.js';
 import { configureEditors, holdFocus, openFile, openWith, paneEditor, viewAsGraph, paneShowsGraph, editorsFor, warmFile, openUntitled, mountEditor, createSurface, setNodeKinds, nodeKindOf, seatLive, parkLive, unparkLive, placeLive, registry as editorRegistry } from './editors/registry.js';
 import { createBackendClient } from './backend.js';
@@ -2554,6 +2555,37 @@ function toggleCinema(on = !cinema.on) {
  * The foot of the left rail (owner 2026-11-07): under every tab, the update offer while there is one, then + (always),
  * then the account, each a circle. + opens the New menu; the account its menu. Both open beside the rail.
  */
+/**
+ * The build this page runs, as its short commit, under the account at the rail's foot. Its look is `.rail-sha`
+ * (style.css): text only, no box. It takes the warn colour while a newer build is offered. A press opens Updates.
+ */
+function deployedShaIndicator() {
+    const el = h('button', { type: 'button', class: 'rail-sha', hidden: true, onClick: () => openSettings('updates') });
+    const shortOf = c => typeof c === 'string' ? c.trim().slice(0, 7) : '';
+    const paint = () => {
+        const s = updateState(), short = shortOf(s.commit), latest = shortOf(s.latest?.commit);
+        el.hidden = !short;
+        el.textContent = short;
+        if (!short)
+            return;
+        const drifted = !!latest && latest !== short;
+        el.dataset.deployedSha = short;
+        el.dataset.shaDrift = String(drifted);
+        const label = drifted ? l10n('workbench.ui.deployed-short-latest-latest', 'Deployed {short} · latest {latest}', { short, latest }) : l10n('workbench.ui.deployed-short', 'Deployed {short}', { short });
+        el.title = label;
+        el.setAttribute('aria-label', label);
+    };
+    paint();
+    let seen = false;
+    const off = onUpdates(() => {
+        if (el.isConnected)
+            seen = true;
+        else if (seen)
+            return off();
+        paint();
+    });
+    return el;
+}
 function railFoot({ phone = false } = {}) {
     const who = accountName(), name = who ?? (site ? 'guest' : hostInfo ? l10n('workbench.ui.this-computer', 'This computer') : l10n('workbench.ui.this-browser', 'This browser'));
     const newLabel = l10n('workbench.ui.new-anchor', 'New'), warm = () => void preloadApp('new-menu').catch(() => { });
@@ -2568,8 +2600,8 @@ function railFoot({ phone = false } = {}) {
     // account is a full row at the drawer's foot: the face, the name a touch has no tooltip for, and the gear.
     const person = button(phone ? [h('span', { class: 'drawer-account-face' }, face), h('span', { class: 'drawer-account-name' }, name), icon('gear', 18)] : face, e => openAccountMenu(person, { focus: e.detail === 0 }), { class: phone ? 'rail-account drawer-account' : 'rail-button rail-account', title: l10n('workbench.ui.account-name-settings-account', '{name}: settings and account', { name }), 'aria-label': l10n('workbench.ui.account-name', 'Account: {name}', { name }), 'aria-haspopup': 'menu', 'aria-expanded': 'false' });
     if (phone)
-        return { create, foot: h('div', { class: 'rail-foot drawer-foot' }, updateButton(), person) };
-    return h('div', { class: 'rail-foot' }, updateButton(), create, settingsBtn, person);
+        return { create, foot: h('div', { class: 'rail-foot drawer-foot' }, updateButton(), person, deployedShaIndicator()) };
+    return h('div', { class: 'rail-foot' }, updateButton(), create, settingsBtn, person, deployedShaIndicator());
 }
 /** The account's menu: one list, no group headings. The desktop app is offered in a desktop browser only (client.js). */
 function accountMenuItems() {

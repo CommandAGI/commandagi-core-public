@@ -14,6 +14,8 @@
  *   a code grant      { folder, code, secrets? }                                 programs in the folder, run by the host in
  *                                                                                 the folder's own environment (docs/code-sandbox.md
  *                                                                                 § a host code part)
+ *   a spend grant     { allowance, thread?, perMonthMilli, perDayMilli?, mayBuy? }  monthly (and optional daily) credit
+ *                                                                                 spend ceiling in millicredits (1 USD = 100,000 milli)
  */
 import { VENUES } from './venues.js';
 import { PROVIDER_IDS } from './shipping.js';
@@ -63,8 +65,47 @@ export const isFilePrefix = p => typeof p === 'string' && p.length > 0 && p.leng
 export const hoursRefusal = hours => hours === undefined || hours === null || (typeof hours === 'number' && hours > 0 && hours <= MAX_HOURS) ? null : 'hours must be a positive number (at most a year), or absent for no expiry';
 /** The languages a code grant may name: what the local host runs in a folder's own environment. */
 export const CODE_RUNTIMES = ['python'];
-/** The kind of grant a scope is: 'money' | 'market' | 'shipping' | 'outreach' | 'code' | 'files' | 'unit'. */
-export const grantKind = g => g.accounts !== undefined ? 'money' : g.venues !== undefined ? 'market' : g.carriers !== undefined ? 'shipping' : g.apps !== undefined ? 'outreach' : g.code !== undefined ? 'code' : g.files !== undefined || g.folder !== undefined ? 'files' : 'unit';
+/** Millicredits per USD (1 credit = 1,000 millicredits; 100 credits = 1 USD = 100,000 millicredits). */
+export const SPEND_MILLI_PER_USD = 100_000;
+/** The fields of a spend grant's bounds. */
+export const SPEND_BOUND_KEYS = Object.freeze(['allowance', 'thread', 'perMonthMilli', 'perDayMilli', 'mayBuy']);
+const ALLOWANCE_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+/**
+ * Validate a spend grant's bounds:
+ *   { allowance, thread?, perMonthMilli, perDayMilli?, mayBuy? }
+ * Amounts are non-negative finite safe integer millicredits (1 USD = 100,000 milli).
+ */
+export function validateSpendBounds(raw, what = 'spend') {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw))
+        throw Error(`${what}: spend is { allowance, thread?, perMonthMilli, perDayMilli?, mayBuy? }`);
+    for (const k of Object.keys(raw))
+        if (!SPEND_BOUND_KEYS.includes(k)) throw Error(`${what}: spend has no bound ${k}`);
+    if (typeof raw.allowance !== 'string' || !ALLOWANCE_ID.test(raw.allowance))
+        throw Error(`${what}: spend.allowance must be a non-empty allowance id`);
+    if (raw.thread !== undefined && raw.thread !== null && (typeof raw.thread !== 'string' || !raw.thread.trim() || raw.thread.length > 512))
+        throw Error(`${what}: spend.thread must be a non-empty string`);
+    if (!(typeof raw.perMonthMilli === 'number' && Number.isSafeInteger(raw.perMonthMilli) && raw.perMonthMilli >= 0))
+        throw Error(`${what}: spend.perMonthMilli must be a non-negative integer`);
+    if (raw.perDayMilli !== undefined && raw.perDayMilli !== null) {
+        if (!(typeof raw.perDayMilli === 'number' && Number.isSafeInteger(raw.perDayMilli) && raw.perDayMilli >= 0))
+            throw Error(`${what}: spend.perDayMilli must be a non-negative integer`);
+        if (raw.perDayMilli > raw.perMonthMilli)
+            throw Error(`${what}: spend.perDayMilli must be at most spend.perMonthMilli`);
+    }
+    if (raw.mayBuy !== undefined && raw.mayBuy !== null) {
+        if (!Array.isArray(raw.mayBuy) || raw.mayBuy.length > 100 || !raw.mayBuy.every(x => typeof x === 'string' && x.trim().length > 0 && x.length <= 128))
+            throw Error(`${what}: spend.mayBuy must be a list of non-empty strings`);
+    }
+    return {
+        allowance: raw.allowance,
+        ...(raw.thread !== undefined && raw.thread !== null ? { thread: raw.thread.trim() } : {}),
+        perMonthMilli: raw.perMonthMilli,
+        ...(raw.perDayMilli !== undefined && raw.perDayMilli !== null ? { perDayMilli: raw.perDayMilli } : {}),
+        ...(raw.mayBuy !== undefined && raw.mayBuy !== null ? { mayBuy: [...new Set(raw.mayBuy.map(x => x.trim()))] } : {}),
+    };
+}
+/** The kind of grant a scope is: 'money' | 'spend' | 'market' | 'shipping' | 'outreach' | 'code' | 'files' | 'unit'. */
+export const grantKind = g => g.accounts !== undefined ? 'money' : g.allowance !== undefined || g.perMonthMilli !== undefined ? 'spend' : g.venues !== undefined ? 'market' : g.carriers !== undefined ? 'shipping' : g.apps !== undefined ? 'outreach' : g.code !== undefined ? 'code' : g.files !== undefined || g.folder !== undefined ? 'files' : 'unit';
 function checkFolder(g, what) {
     if (typeof g.folder !== 'string' || g.folder.length > 1024 || !isCleanAddress(g.folder))
         throw Error(`${what}: folder must be a folder's absolute address (local://<host>/<drive>/<path>, cloud://home/<account>/<path>)`);
@@ -79,7 +120,7 @@ export function validateGrantScope(g, what = 'grant') {
     const kind = grantKind(g);
     if (kind === 'money') {
         // A money grant names money files by address; it reaches no folder, world or app.
-        for (const k of ['world', 'units', 'channels', 'verbs', 'files', 'apps', 'folder', 'venues', 'carriers', 'code'])
+        for (const k of ['world', 'units', 'channels', 'verbs', 'files', 'apps', 'folder', 'venues', 'carriers', 'code', 'allowance', 'thread', 'perMonthMilli', 'perDayMilli', 'mayBuy'])
             if (g[k] !== undefined) throw Error(`${what}: a money grant names accounts and its bounds, not ${k}`);
         try {
             validateMoneyBounds(Object.fromEntries(MONEY_BOUND_KEYS.filter(k => g[k] !== undefined).map(k => [k, g[k]])));
@@ -87,6 +128,12 @@ export function validateGrantScope(g, what = 'grant') {
         catch (e) {
             throw Error(`${what}: ${e.message}`);
         }
+        return g;
+    }
+    if (kind === 'spend') {
+        for (const k of ['world', 'units', 'channels', 'verbs', 'files', 'apps', 'folder', 'venues', 'carriers', 'code', 'accounts'])
+            if (g[k] !== undefined) throw Error(`${what}: a spend grant names an allowance and its bounds, not ${k}`);
+        validateSpendBounds(Object.fromEntries(SPEND_BOUND_KEYS.filter(k => g[k] !== undefined).map(k => [k, g[k]])), what);
         return g;
     }
     if (kind === 'market') {

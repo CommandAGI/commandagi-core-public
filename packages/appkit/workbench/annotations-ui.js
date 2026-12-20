@@ -259,9 +259,24 @@ export function createPaneAnnotationManager({ adapters, me = () => 'person:local
             videoSettings: media ? { width: media.width, height: media.height, fps: media.fps } : null,
             still,
         });
-        window.dispatchEvent(new CustomEvent(ASK_AGENT_EVENT, { detail: { text, request, annotation, file, paneId: st.paneId } }));
-        openAgent?.(st.paneId);
-        toast(l10n('workbench.ui.ann-sent-to-agent', 'Sent annotation to agent'));
+        const detail = {
+            text,
+            request,
+            annotation,
+            still,
+            file,
+            paneId: st.paneId,
+            handled: false,
+        };
+        const event = new CustomEvent(ASK_AGENT_EVENT, { detail, cancelable: true });
+        window.dispatchEvent(event);
+        if (detail.handled === true || event.defaultPrevented) {
+            openAgent?.(st.paneId);
+            toast(l10n('workbench.ui.ann-sent-to-agent', 'Sent annotation to agent'));
+        }
+        else {
+            toast(l10n('workbench.ui.ann-no-agent-pane', 'No linked agent pane is open for this view — annotation saved'));
+        }
     }
 
     function jumpTo(st, item) {
