@@ -26,10 +26,13 @@
      discord    a message to a channel the contact is in (a DM channel id): POST /channels/<id>/messages
      x          a direct message: POST /dm_conversations/with/<user id>/messages (X grants it only with the dm.write scope);
                 its replies are the conversation's dm_events, which need dm.read
+     phone-line an SMS from a phone line owned by the account: POST /v1/phone-lines/<lineId>/messages; its replies and
+                STOP/START opt-out events are read from GET /v1/phone-lines/<lineId>/conversations/<to>
 
-   What old commandagi had that is NOT a connector here, and why: LinkedIn (no member messaging API), SMS (the platform
-   texts only its own users who opted in, never a contact), WhatsApp, Telegram and Signal (old commandagi listed them as
-   channels to come; WhatsApp only through notification, share-sheet and browser bindings, with no send API). */
+   What old commandagi had that is NOT a connector here, and why: LinkedIn (no member messaging API), SMS (the legacy
+   /me/sms/send path texts only opted-in platform users; use phone-line for contact SMS), WhatsApp, Telegram and Signal
+   (old commandagi listed them as channels to come; WhatsApp only through notification, share-sheet and browser bindings,
+   with no send API). */
 
 export const CONNECTOR_KINDS = Object.freeze({
     http: { label: 'a bridge you run (HTTP POST)', address: 'email', platform: false },
@@ -38,10 +41,11 @@ export const CONNECTOR_KINDS = Object.freeze({
     'microsoft-teams': { label: 'Microsoft Teams one-on-one chat', address: 'teams', integration: 'microsoft-teams', platform: true },
     discord: { label: 'Discord channel message', address: 'discord', integration: 'discord', platform: true },
     x: { label: 'X direct message', address: 'x', integration: 'x', platform: true },
+    'phone-line': { label: 'SMS from a CommandAGI phone line', address: 'phone', platform: true },
 });
 export const NOT_CONNECTORS = Object.freeze([
     { id: 'linkedin', why: 'LinkedIn offers no messaging API to members; its integration can post, not message a person' },
-    { id: 'sms', why: 'the platform texts only its own users who opted in (/me/sms/send), never a contact' },
+    { id: 'sms', why: 'the platform texts only its own users who opted in (/me/sms/send), never a contact; use kind "phone-line" to message contacts by SMS from a phone line' },
     { id: 'whatsapp', why: 'no send API: old commandagi reached consumer WhatsApp only through notification, share-sheet and browser bindings' },
     { id: 'telegram', why: 'listed by old commandagi as a channel to come; never built' },
     { id: 'signal', why: 'listed by old commandagi as a channel to come; never built' },
@@ -74,6 +78,7 @@ export function validateConnector(c) {
         if (c.tokenEnv !== undefined && !/^[A-Z_][A-Z0-9_]{0,63}$/.test(c.tokenEnv)) throw Error(`connector ${c.id}: tokenEnv names an environment variable`);
     }
     if (c.kind === 'mailbox' && !(typeof c.address === 'string' && /^[A-Za-z0-9._:@+-]{1,200}$/.test(c.address))) throw Error(`connector ${c.id}: a mailbox names the address (its id, as the mail app lists it) messages are sent from`);
+    if (c.kind === 'phone-line' && !(typeof c.lineId === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(c.lineId))) throw Error(`connector ${c.id}: a phone-line names lineId (its id from the phone lines API)`);
     // The From of a mail connection: what the outbound guard checks the sending domain of (docs/outreach.md § compliance).
     if (c.from !== undefined && !(CONNECTOR_KINDS[c.kind].address === 'email' && typeof c.from === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.from))) throw Error(`connector ${c.id}: from is the mail address a mail connection sends as`);
     if (c.account !== undefined && !(typeof c.account === 'string' && c.account.length <= 200)) throw Error(`connector ${c.id}: account names which connected account to act as`);
@@ -97,6 +102,15 @@ export function addressFor(kind, node) {
         const bare = String(node?.id ?? '').replace(/^person:/, '');
         return /^[^\s@]+@[^\s@]+$/.test(bare) ? bare : null;
     }
+    if (want === 'phone') {
+        const direct = [d.phone, d.mobile, d.tel].find((v) => typeof v === 'string' && ADDRESS.phone.test(v.trim()));
+        if (direct) return direct.trim();
+        const phones = Array.isArray(d.phones) ? d.phones.map((p) => (typeof p === 'string' ? p : p?.number ?? p?.value)).filter((v) => typeof v === 'string').map((v) => v.trim()) : [];
+        const fromList = phones.find((v) => ADDRESS.phone.test(v));
+        if (fromList) return fromList;
+        const fromSocial = social(d, ['phone', 'sms', 'tel']).map((u) => u.replace(/^(phone|sms|tel):/i, ''));
+        return fromSocial.find((u) => ADDRESS.phone.test(u)) ?? null;
+    }
     const direct = { slack: d.slack, teams: d.teams ?? d['microsoft-teams'], discord: d.discord, x: d.x ?? d.twitter }[want];
     if (typeof direct === 'string' && direct.trim()) return direct.trim();
     const fromSocial = social(d, { slack: ['slack'], teams: ['teams', 'msteams', 'microsoft-teams'], discord: ['discord'], x: ['x', 'twitter'] }[want] ?? []).map((u) => u.replace(/^(slack|msteams|teams|discord|x|twitter):/i, ''));
@@ -104,12 +118,12 @@ export function addressFor(kind, node) {
     return id ?? null;
 }
 /** What an address of each kind looks like (an id the provider uses, not a name or a profile URL). */
-const ADDRESS = { slack: /^[UW][A-Z0-9]{6,20}$/, teams: /^([0-9a-f-]{36}|[^\s@]+@[^\s@]+)$/i, discord: /^\d{15,22}$/, x: /^\d{1,25}$/ };
+const ADDRESS = { slack: /^[UW][A-Z0-9]{6,20}$/, teams: /^([0-9a-f-]{36}|[^\s@]+@[^\s@]+)$/i, discord: /^\d{15,22}$/, x: /^\d{1,25}$/, phone: /^\+[1-9]\d{6,14}$/ };
 export function checkAddress(kind, address) {
     const want = CONNECTOR_KINDS[kind]?.address;
     if (!want) throw Error(`no connector kind ${kind}`);
     const ok = want === 'email' ? /^[^\s@]+@[^\s@]+$/.test(address ?? '') : ADDRESS[want].test(address ?? '');
-    if (!ok) throw Error(`${address} is not a ${{ email: 'mail address', slack: 'Slack user id (U…)', teams: 'Microsoft 365 user id or address', discord: 'Discord channel id', x: 'X user id (digits)' }[want]}`);
+    if (!ok) throw Error(`${address} is not a ${{ email: 'mail address', slack: 'Slack user id (U…)', teams: 'Microsoft 365 user id or address', discord: 'Discord channel id', x: 'X user id (digits)', phone: 'phone number (E.164, e.g. +15125550111)' }[want]}`);
     return address;
 }
 /**
@@ -122,6 +136,11 @@ export function addressesOf(node, kind = null) {
     for (const k of kind ? [kind] : Object.keys(CONNECTOR_KINDS)) {
         const named = [addressFor(k, node)];
         if (CONNECTOR_KINDS[k]?.address === 'email') named.push(...(Array.isArray(node?.data?.emails) ? node.data.emails : []), String(node?.id ?? '').replace(/^person:/, ''));
+        if (CONNECTOR_KINDS[k]?.address === 'phone') {
+            const d = node?.data ?? {};
+            named.push(d.phone, d.mobile, d.tel);
+            if (Array.isArray(d.phones)) named.push(...d.phones.map((p) => (typeof p === 'string' ? p : p?.number ?? p?.value)));
+        }
         for (const a of named) {
             try { checkAddress(k, a); } catch { continue; }
             if (!seen.has(a.toLowerCase())) seen.set(a.toLowerCase(), a);
@@ -159,6 +178,8 @@ export function sendSteps(connector, { to, subject, body, thread, actionId, prin
             return [() => ({ ...call('discord', 'POST', `/channels/${encodeURIComponent(to)}/messages`, { content: text.slice(0, 2000) }), read: readIntegration((b) => ({ ok: true, value: { ref: `${to}/${b?.id ?? ''}` } })) })];
         case 'x':
             return [() => ({ ...call('x', 'POST', `/dm_conversations/with/${encodeURIComponent(to)}/messages`, { text: text.slice(0, 10000) }), read: readIntegration((b) => ({ ok: true, value: { ref: b?.data?.dm_event_id ?? b?.data?.dm_conversation_id ?? '' } })) })];
+        case 'phone-line':
+            return [() => ({ method: 'POST', path: `/v1/phone-lines/${encodeURIComponent(connector.lineId)}/messages`, body: { to, body: text }, read: readPhoneLine })];
         default:
             throw Error(`no connector kind ${connector.kind}`);
     }
@@ -172,6 +193,25 @@ const tell = (json, text) => String(json?.error ?? json?.reason ?? json?.message
 export function readHttp(status, json, _state, text) {
     if (status >= 200 && status < 300) return { ok: true, value: { ref: json?.ref ?? '' } };
     return { ok: false, definitive: !maybe(status), error: `refused it (${status}): ${tell(json, text)}` };
+}
+/**
+ * A platform phone line's message send (POST /v1/phone-lines/:id/messages). 2xx means the provider took it
+ * (`{ record, status }`). The route answers 502 for both a definitive refusal (`provider_refused` /
+ * `status.status === 'failed'`) and a lost answer (`provider_outcome_unknown` / `status.status === 'unknown'`),
+ * so check those before falling back to the HTTP status.
+ */
+export function readPhoneLine(status, json, _state, text) {
+    if (status >= 200 && status < 300) {
+        const st = json?.status?.status;
+        if (st === 'failed') return { ok: false, definitive: true, error: `the phone line did not send it (${json?.status?.reason ?? 'failed'})` };
+        if (st === 'unknown') return { ok: false, definitive: false, error: `the phone line outcome is unknown (${json?.status?.reason ?? 'unknown'})` };
+        return { ok: true, value: { ref: json?.status?.providerRef ?? json?.record?.id ?? '' } };
+    }
+    if (json?.error === 'provider_refused' || json?.status?.status === 'failed')
+        return { ok: false, definitive: true, error: `the phone line refused it (${json?.reason ?? json?.status?.reason ?? tell(json, text)})` };
+    if (json?.error === 'provider_outcome_unknown' || json?.status?.status === 'unknown')
+        return { ok: false, definitive: false, error: `the phone line outcome is unknown (${json?.reason ?? json?.status?.reason ?? tell(json, text)})` };
+    return { ok: false, definitive: !maybe(status), error: `the phone line refused it (${status}): ${tell(json, text)}` };
 }
 /**
  * The platform mailbox's compose. A CommandAGI address answers 200 `{ sent, reason }` even when the transport said no:
@@ -318,6 +358,24 @@ export function inboxSteps(connector, { since = 0, to = null } = {}) {
                 return { ok: true, value: { messages: v.messages.filter((m) => !(m.createdAt > 0) || m.createdAt >= from) } };
             } })];
         }
+        case 'phone-line':
+            // Read inbound SMS/MMS and opt-out/opt-in events from the line's conversation file.
+            return [() => {
+                const after = from > 0 ? `?after=${encodeURIComponent(new Date(Math.max(0, from - 1000)).toISOString())}` : '';
+                return {
+                    method: 'GET',
+                    path: `/v1/phone-lines/${encodeURIComponent(connector.lineId)}/conversations/${encodeURIComponent(String(to ?? ''))}${after}`,
+                    read: (status, json, _state, text) => {
+                        if (!to) return { ok: false, definitive: true, error: 'phone-line: correspondent number (to) is required to read replies' };
+                        if (status !== 200 || !Array.isArray(json?.records))
+                            return { ok: false, definitive: true, error: `the phone line answered ${status}: ${tell(json, text)}` };
+                        const messages = json.records
+                            .filter((r) => r && (r.kind === 'sms' || r.kind === 'mms' || r.kind === 'opt-out' || r.kind === 'opt-in') && r.direction === 'in' && Date.parse(r.at ?? '') >= from)
+                            .map((r) => ({ id: String(r.id ?? ''), from: String(r.from ?? to), body: String(r.body ?? (r.kind === 'opt-out' ? 'STOP' : r.kind === 'opt-in' ? 'START' : '')), createdAt: Date.parse(r.at ?? '') || 0 }));
+                        return { ok: true, value: { messages } };
+                    },
+                };
+            }];
         default:
             return null;
     }

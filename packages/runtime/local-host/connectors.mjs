@@ -3,13 +3,14 @@
  * and not a driver: it is a file of its own format, one per connection, in this host's user folder:
  *
  *   ~/.commandagi/connections/mail.connection.json     { "kind": "mailbox", "address": "<address id from the mail app>", "from": "<that address>" }
+ *   ~/.commandagi/connections/sms.connection.json      { "kind": "phone-line", "lineId": "<phone line id>" }
  *   ~/.commandagi/connections/slack.connection.json    { "kind": "slack" }
  *   ~/.commandagi/connections/teams.connection.json    { "kind": "microsoft-teams", "account": "<which connected account>" }
  *   ~/.commandagi/connections/bridge.connection.json   { "kind": "http", "url": "https://mail.example/send", "readUrl": "https://mail.example/inbox", "tokenEnv": "MAIL_APP_TOKEN" }
  *
  * The file's name is the connection's id (what a campaign and an outreach grant name). What each kind sends, how its
  * answers read, and what its replies are read as are pure (packages/domain/world/connected-apps.js `sendSteps`,
- * `inboxSteps`). This module makes the calls: a platform kind (mailbox,
+ * `inboxSteps`). This module makes the calls: a platform kind (mailbox, phone-line,
  * slack, microsoft-teams, discord, x) calls the CommandAGI API as the account this host is signed in as (`platform()` →
  * { api, apiKey }, ./account.mjs: the key in host.json). An http kind POSTs to its URL with `Authorization: Bearer
  * $<tokenEnv>`, read from the environment at send time. Neither secret is ever in a connection file, a record or a
@@ -52,7 +53,7 @@ export function makeConnector(spec, { platform = async () => ({ api: null, apiKe
         }
         else {
             const { api, apiKey } = await platform();
-            if (!api || !apiKey) throw fail(`connector ${c.id}: this host is not signed in to the platform (sign in), so the account's ${c.kind === 'mailbox' ? 'mailbox' : kind.integration} cannot be reached`, true);
+            if (!api || !apiKey) throw fail(`connector ${c.id}: this host is not signed in to the platform (sign in), so the account's ${c.kind === 'mailbox' ? 'mailbox' : c.kind === 'phone-line' ? 'phone line' : kind.integration} cannot be reached`, true);
             url = new URL(req.path, api);
             secrets.push(apiKey);
             headers.authorization = `Bearer ${apiKey}`;
@@ -97,6 +98,7 @@ export function makeConnector(spec, { platform = async () => ({ api: null, apiKe
          */
         ...(inboxSteps(c, { since: 0 }) ? {
             async read({ since = 0, to = null } = {}) {
+                if (c.kind === 'phone-line' && !to) throw fail(`${c.id}: correspondent number (to) is required to read SMS replies`, true);
                 const steps = inboxSteps(c, { since, to });
                 let state = {};
                 for (const step of steps) {

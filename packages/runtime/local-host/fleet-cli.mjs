@@ -792,3 +792,70 @@ export const promptCli = (argv = [], opts = {}) => fleetCli(['prompt', ...argv],
 export const screenCli = (argv = [], opts = {}) => fleetCli(['screen', ...argv], opts);
 export const replyCli = (argv = [], opts = {}) => fleetCli(['reply', ...argv], opts);
 export const stopCli = (argv = [], opts = {}) => fleetCli(['stop', ...argv], opts);
+
+/**
+ * Programmatic wrapper around `fleetCli` that captures structured JSON output
+ * (and raw screen image payload + metadata for `screen`) without writing to
+ * stdout/stderr or mutating `process.exitCode`.
+ *
+ * Returns `{ ok, exitCode, data, image?: { base64, mimeType, bytes, meta } }`.
+ */
+export async function runFleetAction(argv = [], opts = {}) {
+    let captured;
+    let capturedText = '';
+    let exitCode = 0;
+    let returned;
+    try {
+        returned = await fleetCli(argv, {
+            ...opts,
+            write: v => { captured = v; },
+            writeText: t => { capturedText += String(t); },
+            setExitCode: code => { exitCode = code; },
+        });
+    }
+    catch (e) {
+        const code = Number.isInteger(e?.exitCode) ? e.exitCode : 1;
+        return {
+            ok: false,
+            exitCode: code,
+            data: {
+                ok: false,
+                error: e?.message ?? String(e),
+                ...(e?.status !== undefined ? { status: e.status } : {}),
+            },
+        };
+    }
+
+    const data = captured !== undefined
+        ? captured
+        : (returned !== undefined
+            ? returned
+            : (capturedText ? { ok: exitCode === 0, text: capturedText.trimEnd() } : { ok: exitCode === 0 }));
+    const ok = Boolean(data && typeof data === 'object' && 'ok' in data ? data.ok : exitCode === 0);
+    const finalExitCode = exitCode !== 0 ? exitCode : (ok ? 0 : 1);
+
+    let image;
+    if (String(argv?.[0] ?? '') === 'screen' && ok && data && typeof data === 'object') {
+        const rawCt = String(data.contentType ?? '').split(';')[0].trim().toLowerCase();
+        const encoded = typeof data.base64 === 'string' && data.base64.length > 0 ? data.base64
+            : typeof data.png === 'string' && data.png.length > 0 ? data.png
+            : typeof data.image === 'string' && data.image.length > 0 ? data.image
+            : null;
+        if (encoded) {
+            const dataUrlMatch = /^data:([^;,]+);base64,(.+)$/is.exec(encoded);
+            const base64 = dataUrlMatch ? dataUrlMatch[2] : encoded;
+            const mimeType = dataUrlMatch
+                ? dataUrlMatch[1].trim().toLowerCase()
+                : (rawCt.startsWith('image/') ? rawCt : 'image/png');
+            const bytes = typeof data.bytes === 'number' && Number.isFinite(data.bytes)
+                ? data.bytes
+                : Buffer.from(base64, 'base64').length;
+            const { base64: _b64, png: _png, image: _img, ...meta } = data;
+            image = { base64, mimeType, bytes, meta };
+        }
+    }
+
+    return image
+        ? { ok, exitCode: finalExitCode, data, image }
+        : { ok, exitCode: finalExitCode, data };
+}

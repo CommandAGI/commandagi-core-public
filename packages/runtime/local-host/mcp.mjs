@@ -112,6 +112,7 @@ import { jurisdictionChain } from '../../domain/world/jurisdictions.js';
 import { declareCompany, companyWriter } from './company-code.mjs';
 import { simRapier } from './sim-rapier.mjs';
 import { G1_TOOLS, createG1Sessions } from './g1-sessions.mjs';
+import { runFleetAction } from './fleet-cli.mjs';
 import { sceneDevices } from '../adapters/sim-devices.js';
 import { sceneOf } from '../../domain/world/sim.js';
 import { deflateSync } from 'node:zlib';
@@ -399,6 +400,23 @@ export const TOOLS = [
     structuredClone(CHARACTER_ART_TOOL),
     // Talent marketplace & company hiring bridge (domain/world/talent-operations.js).
     ...TALENT_MCP_TOOLS.map(({ operationId: _opId, ...t }) => ({ ...t, inputSchema: structuredClone(t.inputSchema) })),
+    // Fleet orchestrator (./fleet-cli.mjs): ComputaCo computatrums, cloud environments, and local/paired hosts.
+    { name: 'fleet_list', description: 'List unified fleet inventory: registered computers/phones (computatrum:<id>), cloud environments (env:<id>), and local/paired CommandAGI hosts (host:local). Read-only.', inputSchema: obj({ kind: { type: 'string', enum: ['computatrum', 'env', 'host'], description: 'optional filter by target kind' } }) },
+    { name: 'fleet_prompt', description: 'Send a message/task to a fleet target (computatrum:<id>, env:<id>, or env:<id>/<agent>), optionally switching its harness and waiting for completion.', inputSchema: obj({ target: str('target address: computatrum:<id>, env:<id>, or env:<id>/<agent>'), message: str('message or task to send'), wait: { type: 'boolean', description: 'wait until the target reaches a terminal state or timeout' }, timeout: { type: 'number', description: 'timeout in seconds when wait is true (default 120)' }, harness: str('optional agent harness name to select before sending') }, ['target', 'message']), principal: true },
+    { name: 'fleet_screen', description: 'Capture a target screen image (computatrum:<id>, env:<id>, or env:<id>/<agent>). Returns metadata text plus an MCP image block when binary/base64 image data is returned. Read-only.', inputSchema: obj({ target: str('target address: computatrum:<id>, env:<id>, or env:<id>/<agent>') }, ['target']) },
+    { name: 'fleet_reply', description: 'Resolve a waiting prompt or approval request on a fleet target (computatrum:<id>, env:<id>, or env:<id>/<agent>).', inputSchema: obj({ target: str('target address: computatrum:<id>, env:<id>, or env:<id>/<agent>'), answer: str('answer text to send'), request: str('optional waiting request id (for computatrum targets; defaults to current waitingRequest)'), approved: { type: 'boolean', description: 'optional approval decision (default true for computatrum targets)' } }, ['target', 'answer']), principal: true },
+    { name: 'fleet_stop', description: 'Safing stop: halt a running agent or command on a fleet target (computatrum:<id>, env:<id>, or env:<id>/<agent>).', inputSchema: obj({ target: str('target address: computatrum:<id>, env:<id>, or env:<id>/<agent>') }, ['target']), principal: true },
+    { name: 'fleet_env_list', description: 'List cloud environments available via the fleet orchestrator. Read-only.', inputSchema: obj() },
+    { name: 'fleet_env_boot', description: 'Boot a new cloud environment from a template.', inputSchema: obj({ template: str('environment template id or name'), name: str('optional display name for the environment'), place: str('optional placement region/location') }, ['template']), principal: true },
+    { name: 'fleet_env_fork', description: 'Fork an existing cloud environment.', inputSchema: obj({ id: str('source environment id'), name: str('optional name for the forked environment') }, ['id']), principal: true },
+    { name: 'fleet_env_rm', description: 'Remove (delete) a cloud environment.', inputSchema: obj({ id: str('environment id to remove') }, ['id']), principal: true },
+    { name: 'fleet_harnesses', description: 'List available fleet agent harnesses. Read-only.', inputSchema: obj() },
+    // Phone, Call & SMS proxy tools backed by the host's signed-in CommandAGI platform API client (/phone-lines).
+    { name: 'phone_lines', description: 'List phone lines accessible to the signed-in CommandAGI platform account (GET /phone-lines). Read-only.', inputSchema: obj() },
+    { name: 'phone_conversations', description: 'List SMS/call conversations on a phone line (GET /phone-lines/:lineId/conversations). Read-only.', inputSchema: obj({ lineId: str('phone line id') }, ['lineId']) },
+    { name: 'phone_read', description: 'Read messages and call records in a phone line conversation (GET /phone-lines/:lineId/conversations/:conversationId). Read-only.', inputSchema: obj({ lineId: str('phone line id'), conversationId: str('conversation correspondent/id'), after: str('optional cursor/record id to read records after') }, ['lineId', 'conversationId']) },
+    { name: 'phone_send_text', description: 'Send an SMS (or MMS with media paths) from a phone line (POST /phone-lines/:lineId/messages).', inputSchema: obj({ lineId: str('phone line id'), to: str('destination E.164 phone number'), body: str('text message body'), media: { type: 'array', items: { type: 'string' }, description: 'optional account-drive paths to attach as MMS media' } }, ['lineId', 'to']), principal: true },
+    { name: 'phone_place_call', description: 'Place an outbound phone call from a phone line (POST /phone-lines/:lineId/calls). Supports agent-handled calls (agent + brief) or click-to-call (bridgeTo).', inputSchema: obj({ lineId: str('phone line id'), to: str('destination E.164 phone number'), bridgeTo: str('optional E.164 number to ring first for click-to-call (omit for agent calls)'), agent: str('optional realtime agent id to conduct the call'), brief: str('optional instructions for what the agent is to do on the call'), thread: str('optional thread id the call reports to'), objective: str('optional short objective reference stored on the call record'), maxSeconds: { type: 'number', description: 'optional maximum call duration in seconds' } }, ['lineId', 'to']), principal: true },
     // The searchable tier (docs/operations-and-tools.md § the agent): the tools made from operation declarations (the
     // world's, and every editor's: threed_add_extrude, pcb_route_nets, pdf_split …) are not in tools/list; these find and
     // describe them, and they are called by name. The same search as the platform's.
@@ -624,7 +642,7 @@ async function loadGraph(here, addr) {
  * agent CLI (./agent-clis.mjs verify). `threads`: this host's threads of its own agents (./agent-clis.mjs: mounts, mount,
  * unmount), which the self-thread tools act on.
  */
-export function createMcp({ dirs, here, files, windows, control, seal = null, readRunRecord = runRecordReader(),testplans = null, rollouts = null, credentials, web = null, models = null, search = null, reach = () => null, vpn = null, kernel = async () => { throw Error('the local 3D design service is not available in this host'); }, fea = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the fea kernel is not available in this host' } }), slicer = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the slicer is not available in this host' } }), flow = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the flow kernel is not available in this host' } }), platform = async () => ({ api: null, apiKey: null }), connectors = () => loadConnectors(dirs.user, { platform }), threads = null, questions = null, follow = null, workflows = null, outreach: outreachOptions = {}, opportunities: opportunityOptions = {}, surrogates: surrogateOptions = {}, articulate: articulateOptions = {} }) {
+export function createMcp({ dirs, here, files, windows, control, seal = null, readRunRecord = runRecordReader(),testplans = null, rollouts = null, credentials, web = null, models = null, search = null, reach = () => null, vpn = null, kernel = async () => { throw Error('the local 3D design service is not available in this host'); }, fea = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the fea kernel is not available in this host' } }), slicer = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the slicer is not available in this host' } }), flow = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the flow kernel is not available in this host' } }), platform = async () => ({ api: null, apiKey: null }), connectors = () => loadConnectors(dirs.user, { platform }), threads = null, questions = null, follow = null, workflows = null, outreach: outreachOptions = {}, opportunities: opportunityOptions = {}, surrogates: surrogateOptions = {}, articulate: articulateOptions = {}, fleet: fleetOptions = {} }) {
     const outreach = createOutreach({ dirs, here, graph: rel => loadGraph(here, files.addressFor(rel, here.need())), connectors, seal, guard: createGuard({ dirs, ...outreachOptions }) });
     const market = createMarket({ dirs, here, files, grantsFile: grantsPath(dirs.user), platform });
     const opportunities = createOpportunities({ dirs, here, seal, ...opportunityOptions });
@@ -2070,6 +2088,205 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
             throw Error(`${name}: the platform answered ${res.status}${reply?.error?.message ? `: ${reply.error.message}` : ''}`);
         return reply.result;
     }
+    /**
+     * Fleet MCP tools (./fleet-cli.mjs `runFleetAction`): unified inventory, prompting, screen capture (with MCP image
+     * content block), replies, safing stop, cloud environments, and harnesses.
+     */
+    async function fleetToolAs(name, who, args = {}) {
+        let argv;
+        if (name === 'fleet_list') {
+            argv = ['ls'];
+            if (args.kind !== undefined)
+                argv.push('--kind', String(args.kind));
+        }
+        else if (name === 'fleet_prompt') {
+            const target = String(args.target ?? '').trim();
+            const message = String(args.message ?? '').trim();
+            argv = ['prompt'];
+            if (args.wait === true)
+                argv.push('--wait');
+            if (args.timeout !== undefined)
+                argv.push('--timeout', String(args.timeout));
+            if (args.harness !== undefined)
+                argv.push('--harness', String(args.harness));
+            argv.push('--', String(args.target ?? ''), String(args.message ?? ''));
+            if (target && message)
+                await recordWrite(who, { action: name, target, ...(args.harness ? { harness: String(args.harness) } : {}) });
+        }
+        else if (name === 'fleet_screen') {
+            argv = ['screen', '--', String(args.target ?? '')];
+        }
+        else if (name === 'fleet_reply') {
+            const target = String(args.target ?? '').trim();
+            const answer = String(args.answer ?? '').trim();
+            argv = ['reply'];
+            if (args.request !== undefined)
+                argv.push('--request', String(args.request));
+            if (args.approved !== undefined)
+                argv.push(`--approved=${args.approved ? 'true' : 'false'}`);
+            argv.push('--', String(args.target ?? ''), String(args.answer ?? ''));
+            if (target && answer)
+                await recordWrite(who, { action: name, target, ...(args.request !== undefined ? { request: String(args.request) } : {}), ...(args.approved !== undefined ? { approved: Boolean(args.approved) } : {}) });
+        }
+        else if (name === 'fleet_stop') {
+            const target = String(args.target ?? '').trim();
+            argv = ['stop', '--', String(args.target ?? '')];
+            if (target)
+                await recordWrite(who, { action: name, target });
+        }
+        else if (name === 'fleet_env_list') {
+            argv = ['env', 'ls'];
+        }
+        else if (name === 'fleet_env_boot') {
+            const template = String(args.template ?? '').trim();
+            argv = ['env', 'boot'];
+            if (args.name !== undefined)
+                argv.push('--name', String(args.name));
+            if (args.place !== undefined)
+                argv.push('--place', String(args.place));
+            argv.push('--', String(args.template ?? ''));
+            if (template)
+                await recordWrite(who, { action: name, template, ...(args.name !== undefined ? { name: String(args.name) } : {}), ...(args.place !== undefined ? { place: String(args.place) } : {}) });
+        }
+        else if (name === 'fleet_env_fork') {
+            const id = String(args.id ?? '').trim();
+            argv = ['env', 'fork'];
+            if (args.name !== undefined)
+                argv.push('--name', String(args.name));
+            argv.push('--', String(args.id ?? ''));
+            if (id)
+                await recordWrite(who, { action: name, id, ...(args.name !== undefined ? { name: String(args.name) } : {}) });
+        }
+        else if (name === 'fleet_env_rm') {
+            const id = String(args.id ?? '').trim();
+            argv = ['env', 'rm', '--', String(args.id ?? '')];
+            if (id)
+                await recordWrite(who, { action: name, id });
+        }
+        else if (name === 'fleet_harnesses') {
+            argv = ['harnesses'];
+        }
+        else {
+            throw Error(`unknown tool ${name}`);
+        }
+        const res = await runFleetAction(argv, { userDir: dirs.user, ...fleetOptions });
+        if (!res.ok)
+            return { ...text(res.data), isError: true };
+        if (name === 'fleet_screen' && res.image) {
+            return {
+                content: [
+                    ...text(res.image.meta).content,
+                    { type: 'image', data: res.image.base64, mimeType: res.image.mimeType },
+                ],
+            };
+        }
+        return text(res.data);
+    }
+    /**
+     * Phone/Call/SMS proxy tools backed by the host's signed-in CommandAGI platform API client.
+     * Returns a clear structured error when this host is not signed in.
+     */
+    async function phoneToolAs(name, who, args = {}) {
+        const { api, apiKey } = await platform();
+        if (!api || !apiKey) {
+            return {
+                ...text({
+                    ok: false,
+                    error: 'not_signed_in',
+                    message: `${name}: this host is not signed in to a CommandAGI platform account; run \`commandagi login\` (or set COMMANDAGI_API_KEY)`,
+                }),
+                isError: true,
+            };
+        }
+        const base = String(api).replace(/\/+$/, '');
+        let method = 'GET';
+        let route;
+        let body;
+        if (name === 'phone_lines') {
+            route = '/phone-lines';
+        }
+        else if (name === 'phone_conversations') {
+            const lineId = String(args.lineId ?? '').trim();
+            if (!lineId)
+                return { ...text({ ok: false, error: 'bad_request', field: 'lineId', message: 'phone_conversations requires lineId' }), isError: true };
+            route = `/phone-lines/${encodeURIComponent(lineId)}/conversations`;
+        }
+        else if (name === 'phone_read') {
+            const lineId = String(args.lineId ?? '').trim();
+            const conversationId = String(args.conversationId ?? '').trim();
+            if (!lineId || !conversationId)
+                return { ...text({ ok: false, error: 'bad_request', message: 'phone_read requires lineId and conversationId' }), isError: true };
+            const qs = args.after !== undefined && args.after !== null && String(args.after) !== '' ? `?after=${encodeURIComponent(String(args.after))}` : '';
+            route = `/phone-lines/${encodeURIComponent(lineId)}/conversations/${encodeURIComponent(conversationId)}${qs}`;
+        }
+        else if (name === 'phone_send_text') {
+            const lineId = String(args.lineId ?? '').trim();
+            const to = String(args.to ?? '').trim();
+            const msgBody = typeof args.body === 'string' ? args.body : '';
+            const media = Array.isArray(args.media) ? args.media.filter(m => typeof m === 'string' && m.length > 0) : [];
+            if (!lineId || !to)
+                return { ...text({ ok: false, error: 'bad_request', message: 'phone_send_text requires lineId and to' }), isError: true };
+            if (!msgBody.trim() && !media.length)
+                return { ...text({ ok: false, error: 'body_required', message: 'phone_send_text requires body or media' }), isError: true };
+            method = 'POST';
+            route = `/phone-lines/${encodeURIComponent(lineId)}/messages`;
+            body = { to, body: msgBody, ...(media.length ? { media } : {}) };
+            await recordWrite(who, { action: name, lineId, to, ...(media.length ? { hasMedia: true } : {}) });
+        }
+        else if (name === 'phone_place_call') {
+            const lineId = String(args.lineId ?? '').trim();
+            const to = String(args.to ?? '').trim();
+            if (!lineId || !to)
+                return { ...text({ ok: false, error: 'bad_request', message: 'phone_place_call requires lineId and to' }), isError: true };
+            method = 'POST';
+            route = `/phone-lines/${encodeURIComponent(lineId)}/calls`;
+            body = {
+                to,
+                ...(args.bridgeTo !== undefined ? { bridgeTo: args.bridgeTo } : {}),
+                ...(args.agent !== undefined ? { agent: args.agent } : {}),
+                ...(args.brief !== undefined ? { brief: args.brief } : {}),
+                ...(args.thread !== undefined ? { thread: args.thread } : {}),
+                ...(args.objective !== undefined ? { objective: args.objective } : {}),
+                ...(args.maxSeconds !== undefined ? { maxSeconds: args.maxSeconds } : {}),
+            };
+            await recordWrite(who, { action: name, lineId, to, ...(args.agent !== undefined ? { agent: args.agent } : {}), ...(args.thread !== undefined ? { thread: args.thread } : {}) });
+        }
+        else {
+            throw Error(`unknown tool ${name}`);
+        }
+        let res;
+        try {
+            res = await fetch(`${base}${route}`, {
+                method,
+                headers: {
+                    accept: 'application/json',
+                    authorization: `Bearer ${apiKey}`,
+                    ...(body !== undefined ? { 'content-type': 'application/json' } : {}),
+                },
+                ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+            });
+        }
+        catch (e) {
+            return { ...text({ ok: false, error: 'network_error', message: `${name}: ${e?.message ?? e}` }), isError: true };
+        }
+        const rawText = await res.text();
+        let parsed = null;
+        if (rawText) {
+            try {
+                parsed = JSON.parse(rawText);
+            }
+            catch {
+                parsed = null;
+            }
+        }
+        if (!res.ok) {
+            const payload = parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+                ? { ok: false, status: res.status, ...parsed }
+                : { ok: false, status: res.status, error: parsed ?? (rawText ? rawText.slice(0, 300) : `HTTP ${res.status}`) };
+            return { ...text(payload), isError: true };
+        }
+        return text(parsed !== null ? parsed : { ok: true });
+    }
     async function answer(tool, name, args, who) {
         try {
             if (tool.control && !control)
@@ -2234,6 +2451,10 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 return text(await gitToolAs(who, name, args ?? {}));
             if (TALENT_OP_BY_TOOL.has(name))
                 return text(await talentToolAs(who, name, args ?? {}));
+            if (name.startsWith('fleet_'))
+                return await fleetToolAs(name, who, args ?? {});
+            if (name.startsWith('phone_'))
+                return await phoneToolAs(name, who, args ?? {});
             if (name === 'vpn_status') {
                 if (!vpn)
                     throw Error('the VPN is not available in this host');

@@ -1,9 +1,11 @@
 /**
  * The objectives family (docs/records.md § 2, docs/objectives.md § the stall evaluator): what has stopped moving in
- * the objectives document of a business. The stall evaluator (objectives.js `evaluateObjectiveStalls`) makes the three
- * classes; the `objectives` source appends them to the business's thread, and a record wakes its agent.
+ * the objectives document of a business, plus spend stalls, repeat holds, and milestone graduations. The evaluators
+ * in objectives.js (`evaluateObjectiveStalls`, `evaluateSpendStalled`, `evaluateRepeatHold`,
+ * `evaluateObjectiveGraduations`) make these classes; the `objectives` source appends them to the business's thread,
+ * and a record wakes its agent.
  *
- * Each record is derived by a rule from the document, the thread's questions and the actor event ledger: nobody
+ * Each record is derived by a rule from the document, the thread's questions and the event ledgers: nobody
  * measured it and no person stated it, so it carries no `assertion`. `hours` and the other durations are exact
  * arithmetic on the recorded times.
  */
@@ -62,6 +64,60 @@ export default {
             askedAt: time('when the ask was sent'),
             dueAt: time('when the answer was due: the ask\'s dueAt (a day holds until it ends, UTC), else counterpartyOverdueHours after the ask'),
             hoursOverdue: hours('how long past due'),
+        },
+    },
+    'objective.spend_stalled': {
+        describe: 'An open objective whose cumulative spend since its last progress or phase advance exceeds its spend-delta limit',
+        subject: 'the objective (`objective:<its id in the document>`)',
+        at: 'the time of the sweep that found it',
+        key: 'objective.spend_stalled:<id>:<since|origin>:<maxSpendDeltaUsd>',
+        currency: 'USD',
+        fields: {
+            objectiveId: id('the objective\'s id in its document'),
+            kind: { type: ['quantified', 'semantic'], u: 'exact', semantic: 'code' },
+            title: { type: 'string', u: 'exact', semantic: 'text', describe: 'the objective\'s one line, as the document says it' },
+            blocker: { type: [...ROLES, null], u: 'exact', semantic: 'code', describe: 'the counterparty role that blocks it' },
+            waitingOn: idOrNull('who it waits on now: a role, or an actor id of the relationship graph'),
+            spendDeltaUsd: { type: 'number', u: 'exact', semantic: 'money', unit: 'money', describe: 'cumulative spend since the last progress or phase advance, in USD' },
+            maxSpendDeltaUsd: { type: 'number', u: 'exact', semantic: 'money', unit: 'money', describe: 'the threshold: the objective\'s, else the source\'s, else 50' },
+            since: { type: 'time?', u: 'exact', semantic: 'time', describe: 'the last progress or phase advance, or null when counted from origin' },
+            spendEventCount: { type: 'integer', u: 'exact', semantic: 'count', describe: 'how many spend events contributed to spendDeltaUsd' },
+        },
+    },
+    'objective.repeat_hold': {
+        describe: 'An open objective whose consecutive evaluations or reviews remain on hold or internal-only scope',
+        subject: 'the objective (`objective:<its id in the document>`)',
+        at: 'the time of the sweep that found it',
+        key: 'objective.repeat_hold:<id>:<firstHoldAt>:<consecutiveHolds>',
+        fields: {
+            objectiveId: id('the objective\'s id in its document'),
+            kind: { type: ['quantified', 'semantic'], u: 'exact', semantic: 'code' },
+            title: { type: 'string', u: 'exact', semantic: 'text', describe: 'the objective\'s one line, as the document says it' },
+            blocker: { type: [...ROLES, null], u: 'exact', semantic: 'code', describe: 'the counterparty role that blocks it' },
+            waitingOn: idOrNull('who it waits on now: a role, or an actor id of the relationship graph'),
+            consecutiveHolds: { type: 'integer', u: 'exact', semantic: 'count', describe: 'number of consecutive hold or internal-only evaluations' },
+            maxConsecutiveHolds: { type: 'integer', u: 'exact', semantic: 'count', describe: 'the threshold: the objective\'s, else the source\'s, else 2' },
+            firstHoldAt: time('when the current hold streak began'),
+            lastHoldAt: time('when the latest hold evaluation occurred'),
+            lastScope: textOrNull('scope of the latest hold evaluation, when stated'),
+            lastVerdict: textOrNull('verdict, decision, or outcome of the latest hold evaluation, when stated'),
+        },
+    },
+    'objective.graduated': {
+        describe: 'An objective that published or certified a milestone or report, with structured target roles',
+        subject: 'the objective (`objective:<its id in the document>`)',
+        at: 'the time of the sweep that found it',
+        key: 'objective.graduated:<id>:<milestoneId>:<graduationKind>',
+        fields: {
+            objectiveId: id('the objective\'s id in its document'),
+            kind: { type: ['quantified', 'semantic'], u: 'exact', semantic: 'code' },
+            title: { type: 'string', u: 'exact', semantic: 'text', describe: 'the objective\'s one line, as the document says it' },
+            graduationKind: { type: ['objective.milestone_published', 'objective.report_published', 'objective.certified'], u: 'exact', semantic: 'code' },
+            milestoneId: id('the milestone, report or certification event id'),
+            artifact: textOrNull('path or reference to the graduated artifact, when named'),
+            version: { type: 'number?', u: 'exact', semantic: 'count', describe: 'version of the graduated milestone or artifact, when named' },
+            graduatedAt: time('when the milestone, report or certification happened'),
+            roleTargets: { type: 'object', u: 'exact', describe: 'structured target roles ({ review_chair, supervisor, consumers }) for the graduated milestone' },
         },
     },
 };
