@@ -1,6 +1,13 @@
 /** Types for grants.js (the shape of one standing grant: what it may cover, checked by one validator). */
 export type GrantVerb = 'open' | 'arm' | 'run' | 'send';
-export type GrantKind = 'unit' | 'files' | 'outreach' | 'market' | 'shipping' | 'code' | 'money';
+export type GrantKind = 'unit' | 'files' | 'outreach' | 'market' | 'shipping' | 'code' | 'money' | 'spend';
+export interface SpendBounds {
+    allowance: string;
+    thread?: string;
+    perMonthMilli: number;
+    perDayMilli?: number;
+    mayBuy?: string[];
+}
 export interface GrantScope {
     world?: string; units?: string[]; channels?: string[]; verbs?: GrantVerb[];
     folder?: string; files?: string[]; apps?: string[];
@@ -22,6 +29,9 @@ export const GRANT_ID: RegExp;
 export const HHMM: RegExp;
 export const MAX_HOURS: number;
 export const CODE_RUNTIMES: string[];
+export const SPEND_MILLI_PER_USD: number;
+export const SPEND_BOUND_KEYS: string[];
+export function validateSpendBounds(raw: unknown, what?: string): SpendBounds;
 export function isCleanAddress(a: unknown): boolean;
 export function isWorldAddress(a: unknown): boolean;
 export function isFilePrefix(p: unknown): boolean;

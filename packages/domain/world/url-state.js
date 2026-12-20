@@ -469,7 +469,14 @@ function normalizeView(view) {
             const channel = normalizeStr(rawChan);
             if (channel) out.channel = channel;
             const domain = normalizeStr(view.domain);
-            if (domain) out.domain = domain;
+            if (domain && domain !== 'all') out.domain = domain;
+            const definition = normalizeStr(view.definition);
+            if (definition && definition !== 'all') out.definition = definition;
+            const worldKind = normalizeStr(view.worldKind);
+            if (worldKind && worldKind !== 'all') out.worldKind = worldKind;
+            const host = normalizeStr(view.host);
+            if (host && host !== 'all') out.host = host;
+            if (view.hosts === true || view.hosts === '1' || view.hosts === 'true') out.hosts = true;
             const route = normalizeStr(view.route);
             if (route) out.route = route;
             return out;
@@ -618,6 +625,10 @@ function encodeViewCore(view, opts = {}) {
             if (view.selected) params.push(['unit', encodeVal(view.selected)]);
             if (view.channel) params.push(['channel', encodeVal(view.channel)]);
             if (view.domain) params.push(['domain', encodeVal(view.domain)]);
+            if (view.definition) params.push(['definition', encodeVal(view.definition)]);
+            if (view.worldKind) params.push(['worldKind', encodeVal(view.worldKind)]);
+            if (view.host) params.push(['host', encodeVal(view.host)]);
+            if (view.hosts) params.push(['hosts', '1']);
             if (view.route) params.push(['route', encodeVal(view.route)]);
             return { path: 'devices', params };
         case 'settings':
@@ -953,7 +964,15 @@ function decodeRoute(pathPart, entries, allowBg, opts = {}) {
         const channel = normalizeStr(getParam(entries, 'channel'));
         if (channel) view.channel = channel;
         const domain = normalizeStr(getParam(entries, 'domain'));
-        if (domain) view.domain = domain;
+        if (domain && domain !== 'all') view.domain = domain;
+        const definition = normalizeStr(getParam(entries, 'definition'));
+        if (definition && definition !== 'all') view.definition = definition;
+        const worldKind = normalizeStr(getParam(entries, 'worldKind'));
+        if (worldKind && worldKind !== 'all') view.worldKind = worldKind;
+        const host = normalizeStr(getParam(entries, 'host'));
+        if (host && host !== 'all') view.host = host;
+        const hosts = getParam(entries, 'hosts');
+        if (hosts === '1' || hosts === 'true') view.hosts = true;
         const route = normalizeStr(getParam(entries, 'route'));
         if (route) view.route = route;
         return { overlay: null, view };

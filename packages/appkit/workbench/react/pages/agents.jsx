@@ -18,6 +18,7 @@
  * linked.
  */
 import { createElement as h, useEffect, useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { pageApp, NotLinked } from '../pages.jsx';
 import { MarkLoading } from '../mark-loading.jsx';
 import { bucketThreads, lastActive, localAgents, BUCKETS } from '../../../../domain/world/command-center.js';
@@ -40,6 +41,8 @@ const section = (title, ...children) => h('section', { className: 'flex flex-col
 const muted = text => h('p', { className: 'text-muted text-sm' }, text);
 // i18n-ignore: the key of the tab that shows every bucket, not a word
 const ALL_TAB = 'all';
+const VALID_TABS = new Set([ALL_TAB, ...BUCKETS]);
+const normalizeTab = value => (VALID_TABS.has(value) ? value : ALL_TAB);
 /** Whether a thread's or a run's member is this agent: by its id, or by its principal (`agent:<id>@<host>`). */
 const isMe = (me, id) => !!id && (id === me.id || `agent:${id}` === me.principal || id === me.principal);
 /** A link that opens a file by its address, or null when there is none. */
@@ -59,7 +62,24 @@ const MEANS = () => ({
  * that hold a thread, so an empty section has none.
  */
 function AgentThreads({ me, platform, workbench, starting }) {
-    const [threads, setThreads] = useState(null), [error, setError] = useState(null), [tab, setTab] = useState(ALL_TAB), [now, setNow] = useState(Date.now());
+    const router = useRouter(), pathname = usePathname(), searchParams = useSearchParams();
+    const urlTab = normalizeTab(searchParams?.get('tab'));
+    const [threads, setThreads] = useState(null), [error, setError] = useState(null), [tab, setTabState] = useState(urlTab), [now, setNow] = useState(Date.now());
+    useEffect(() => { setTabState(urlTab); }, [urlTab]);
+    const setTab = next => {
+        const value = normalizeTab(next);
+        setTabState(value);
+        if (!router?.replace)
+            return;
+        const params = new URLSearchParams(searchParams?.toString?.() ?? '');
+        if (value === ALL_TAB)
+            params.delete('tab');
+        else
+            params.set('tab', value);
+        const qs = params.toString();
+        const base = pathname || '/';
+        router.replace(qs ? `${base}?${qs}` : base, { scroll: false });
+    };
     const [runs, setRuns] = useState(null), [signingIn, setSigningIn] = useState(false);
     useEffect(() => {
         if (platform?.state !== 'linked')

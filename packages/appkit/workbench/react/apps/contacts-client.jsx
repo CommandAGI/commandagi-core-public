@@ -5,8 +5,8 @@
  * it (only the file goes).
  * Old commandagi drew `RefIndexView` over the account's index; this draws the files that index came from.
  */
-import { createElement as h, useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { createElement as h, useEffect, useMemo, useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Button, Icons, Input } from '../../../ui/src/index.ts';
 import { l10n } from '../../i18n.js';
 
@@ -14,7 +14,30 @@ const initials = c => (c.name || c.email).split(/[\s@.]+/).filter(Boolean).slice
 
 export function ContactsList({ contacts, open, edit, remove, writable }) {
     const router = useRouter();
-    const [q, setQ] = useState('');
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+    const urlQ = searchParams?.get('q') ?? '';
+    const [q, setQ] = useState(urlQ);
+    useEffect(() => { setQ(urlQ); }, [urlQ]);
+    useEffect(() => {
+        if (!router?.replace)
+            return;
+        const cur = searchParams?.get('q') ?? '';
+        const normalized = q.trim() ? q : '';
+        if (normalized === cur)
+            return;
+        const timer = setTimeout(() => {
+            const params = new URLSearchParams(searchParams?.toString?.() ?? '');
+            if (q.trim())
+                params.set('q', q);
+            else
+                params.delete('q');
+            const qs = params.toString();
+            const base = pathname || '/';
+            router.replace(qs ? `${base}?${qs}` : base, { scroll: false });
+        }, 250);
+        return () => clearTimeout(timer);
+    }, [q, urlQ, pathname, router, searchParams]);
     const [busy, setBusy] = useState(null);
     const [error, setError] = useState(null);
     const shown = useMemo(() => {

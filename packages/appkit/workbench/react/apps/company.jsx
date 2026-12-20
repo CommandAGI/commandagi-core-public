@@ -30,9 +30,9 @@
  * Inference over a company's own documents is an agent's work: "infer from documents" starts a thread with a
  * directive; nothing here guesses.
  */
-import { createElement as h, isValidElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createElement as h, isValidElement, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { MarkLoading } from '../mark-loading.jsx';
-import { navigateTo } from 'next/navigation';
+import { RouteContext, navigateTo, usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
     validateCompany, newCompany, companyStem, resolveRef, deadlines, readJournal, bookSummary, periodicEntries,
     formatAmount, formatQuantity, amountText, newJournal, readCapTable, newCapTable, ocfIssuer, readPeople, registrationStates,
@@ -1207,13 +1207,70 @@ function CompanyPart({ props, files, company: declared, save, part, changed }) {
     const [view, setView] = useState(null);
     const [error, setError] = useState(null);
     const [editing, setEditing] = useState(false);
-    // The section shown and the thing selected: the pane's own state, so a reload and the dashboard keep them.
+    // The section shown and the thing selected: URL query params when mounted with router support,
+    // falling back cleanly to the pane's own state.
     const bridge = useWorkbenchBridge();
-    const [section, setSection] = useState(() => { const s = bridge?.live().paneState?.()?.part; return PARTS.includes(s) ? s : part; });
-    const [selected, setSelected] = useState(null);
+    const route = useContext(RouteContext);
+    const hasRouter = !!route?.navigate;
+    const router = useRouter();
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+    const parseSelected = raw => {
+        if (!raw) return null;
+        const cut = String(raw).indexOf(':');
+        return cut > 0 ? { kind: raw.slice(0, cut), id: raw.slice(cut + 1) } : null;
+    };
+    const [section, setSection] = useState(() => {
+        if (hasRouter) {
+            const urlSec = searchParams?.get('section');
+            if (PARTS.includes(urlSec)) return urlSec;
+        }
+        const s = bridge?.live().paneState?.()?.part;
+        return PARTS.includes(s) ? s : part;
+    });
+    const [selected, setSelected] = useState(() => {
+        if (hasRouter) {
+            const parsed = parseSelected(searchParams?.get('selected'));
+            if (parsed) return parsed;
+        }
+        const saved = bridge?.live().paneState?.()?.selected;
+        return saved?.kind && saved?.id ? saved : null;
+    });
     const [exit, setExit] = useState('');
-    const go = useCallback(id => { setSection(id); setSelected(null); setEditing(false); bridge?.live().setPaneState?.({ ...(bridge.live().paneState?.() ?? {}), part: id }); }, [bridge]);
-    const select = useCallback((kind, id) => setSelected(kind ? { kind, id } : null), []);
+    useEffect(() => {
+        if (!hasRouter) return;
+        const urlSec = searchParams?.get('section');
+        if (PARTS.includes(urlSec)) setSection(urlSec);
+        const parsed = parseSelected(searchParams?.get('selected'));
+        setSelected(parsed);
+    }, [hasRouter, searchParams]);
+    const syncUrl = useCallback((nextSection, nextSelected) => {
+        if (!hasRouter || !router?.replace) return;
+        const params = new URLSearchParams(searchParams?.toString?.() ?? '');
+        if (nextSection && nextSection !== 'overview') params.set('section', nextSection);
+        else params.delete('section');
+        if (nextSelected?.kind && nextSelected?.id) params.set('selected', `${nextSelected.kind}:${nextSelected.id}`);
+        else params.delete('selected');
+        const qs = params.toString();
+        const base = pathname || '/';
+        router.replace(qs ? `${base}?${qs}` : base, { scroll: false });
+    }, [hasRouter, router, pathname, searchParams]);
+    const go = useCallback(id => {
+        setSection(id);
+        setSelected(null);
+        setEditing(false);
+        const { selected: _dropped, ...rest } = bridge?.live().paneState?.() ?? {};
+        bridge?.live().setPaneState?.({ ...rest, part: id });
+        syncUrl(id, null);
+    }, [bridge, syncUrl]);
+    const select = useCallback((kind, id) => {
+        const next = kind ? { kind, id } : null;
+        setSelected(next);
+        const prev = bridge?.live().paneState?.() ?? {};
+        if (next) bridge?.live().setPaneState?.({ ...prev, selected: next });
+        else { const { selected: _dropped, ...rest } = prev; bridge?.live().setPaneState?.(rest); }
+        syncUrl(section, next);
+    }, [bridge, section, syncUrl]);
     // Two reads in flight (an operation's, then a save's) settle in any order: only the latest one shows, so a slower
     // earlier read never puts a stale view over a newer one (a deal moved from the Details stayed in its old column).
     const reading = useRef(0);

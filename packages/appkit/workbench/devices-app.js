@@ -195,7 +195,7 @@ function home(detail, rows, units, tree, pane, missing = null) {
     // A link to a machine that the account lists (`/devices/machine/<id>`) but that is not among the rows: say so here.
     if (missing)
         body.append(missing);
-    const set = key => v => { pane[key] = v; ctx.render(); };
+    const set = key => v => { pane[key] = v; ctx.onUrlChange?.(); ctx.render(); };
     const controls = h('div', { class: 'devices-controls' },
         chips(l10n('workbench.ui.device', 'Device'), chipsOf(rows, 'device').sort((a, b) => defName(a).localeCompare(defName(b))), filters.device, set('definition'), v => h('span', {}, shortName(v))), // a definition's name is data, not chrome
         chips(l10n('workbench.ui.world-kind', 'World kind'), chipsOf(rows, 'worldKind'), filters.worldKind, set('worldKind'), v => v === 'physical' ? l10n('workbench.ui.physical', 'Physical') : l10n('workbench.ui.design', 'Design')),
@@ -206,7 +206,7 @@ function home(detail, rows, units, tree, pane, missing = null) {
     if (lead)
         body.append(h('div', { class: 'devices-try', 'data-devices-try': lead.key }, icon('bot', 18), h('p', {}, l10n('workbench.ui.devices-try-agent', 'New here? Open {name} in {world} and type "pick up the red cube": a model agent of this computer plans the pick and moves the arm in the simulation while you watch. Nothing reaches hardware.', { name: lead.name, world: lead.worldName })),
             button(l10n('workbench.ui.devices-try-open', 'Open it'), () => ctx.showUnit?.(lead.key), { class: 'primary', title: l10n('workbench.ui.devices-try-open-title', 'Its world, with the unit selected and its card open') })));
-    const rail = h('section', { class: 'devices-rail' }, h('div', { class: 'toolbar' }, h('h3', {}, l10n('workbench.ui.your-devices', 'Your devices '), h('span', { class: 'muted' }, String(rows.length))), button(l10n('workbench.ui.hosts', 'Hosts'), () => { pane.hosts = !pane.hosts; ctx.render(); }, { class: 'quiet' + (pane.hosts ? ' selected' : ''), 'aria-pressed': String(!!pane.hosts) }),
+    const rail = h('section', { class: 'devices-rail' }, h('div', { class: 'toolbar' }, h('h3', {}, l10n('workbench.ui.your-devices', 'Your devices '), h('span', { class: 'muted' }, String(rows.length))), button(l10n('workbench.ui.hosts', 'Hosts'), () => { pane.hosts = !pane.hosts; ctx.onUrlChange?.(); ctx.render(); }, { class: 'quiet' + (pane.hosts ? ' selected' : ''), 'aria-pressed': String(!!pane.hosts) }),
         // A definition starts here, as code in this folder's devices/ (domain/world/device-operations.js newDefinition).
         button(l10n('workbench.ui.new-device-definition', 'New device definition…'), e => ctx.newDefinition(e.currentTarget), { class: 'quiet', title: l10n('workbench.ui.start-a-device-definition-in-this-folder', 'Start a device definition in this folder (devices/<name>/definition.tsx), then add its channels'), 'data-operation-open': 'newDefinition' })), controls);
     if (!rows.length)

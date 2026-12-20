@@ -9763,7 +9763,16 @@ function readUrlState() {
             view = { kind: 'simulator', world: p.world || undefined, domain: p.domain && p.domain !== 'all' ? p.domain : undefined, run: p.run?.run || undefined, selected: p.selected || undefined };
         }
         else if (p.kind === 'devices') {
-            view = { kind: 'devices', selected: p.selected || undefined, channel: p.channel?.id || undefined, domain: p.domain && p.domain !== 'all' ? p.domain : undefined };
+            view = {
+                kind: 'devices',
+                selected: p.selected || undefined,
+                channel: p.channel?.id || undefined,
+                domain: p.domain && p.domain !== 'all' ? p.domain : undefined,
+                definition: p.definition && p.definition !== 'all' ? p.definition : undefined,
+                worldKind: p.worldKind && p.worldKind !== 'all' ? p.worldKind : undefined,
+                host: p.host && p.host !== 'all' ? p.host : undefined,
+                hosts: p.hosts ? true : undefined,
+            };
         }
         else if (p.kind === 'settings') {
             view = { kind: 'settings', section: p.section || undefined };
@@ -9864,7 +9873,14 @@ function applyUrlState(state, { source } = {}) {
         else if (v.kind === 'simulator')
             show('simulator', { ...(v.world ? { world: v.world } : {}), ...(v.domain ? { domain: v.domain } : {}), ...(v.selected ? { selected: v.selected } : {}) });
         else if (v.kind === 'devices')
-            show('devices', { ...(v.selected ? { selected: v.selected } : {}), ...(v.domain ? { domain: v.domain } : {}) });
+            show('devices', {
+                ...(v.selected ? { selected: v.selected } : {}),
+                ...(v.domain ? { domain: v.domain } : {}),
+                ...(v.definition ? { definition: v.definition } : {}),
+                ...(v.worldKind ? { worldKind: v.worldKind } : {}),
+                ...(v.host ? { host: v.host } : {}),
+                ...(v.hosts ? { hosts: true } : {}),
+            });
         else if (v.kind === 'settings')
             openSettingsPage(v.section ?? 'appearance');
         else if (['wiring', 'workflows', 'computer', 'postal', 'questions', 'share-links', 'keybindings', 'terminal'].includes(v.kind))
@@ -10317,7 +10333,7 @@ try {
         openHandedShare();
     }
     // The devices app and the network tab: a unit opens selected in a devices pane, a channel in a devices pane of its own.
-    configureDevicesApp({ panel: (paneId, p) => p ? panels.contribute(`view:${paneId}`, p) : panels.withdraw(`view:${paneId}`, 'channel'), platformSignedIn: () => !!account?.signedIn, openPeerFiles, renderDefinition, newDefinition: anchor => newDefinitionIn(focusedPane(), anchor), token: () => pageToken ?? null,worldSet: () => worldSet(current()), defs: () => defsHere(current()), current, tab: activeTab, openChannel, openMenu: (anchor, items, options) => openMenu(anchor, items, options), render: () => render(), toast, act, header, empty, runRoots: world => runRootsOf(world, current()), openFile: path => openProjectFile(path), openWorld: id => id && openWorld(id), onRun, reveal: region => revealState(region), openApp: id => appRegistry.has(id) ? (show(id), true) : false, show: () => { if (current().kind !== 'devices')
+    configureDevicesApp({ panel: (paneId, p) => p ? panels.contribute(`view:${paneId}`, p) : panels.withdraw(`view:${paneId}`, 'channel'), platformSignedIn: () => !!account?.signedIn, openPeerFiles, renderDefinition, newDefinition: anchor => newDefinitionIn(focusedPane(), anchor), token: () => pageToken ?? null,worldSet: () => worldSet(current()), defs: () => defsHere(current()), current, tab: activeTab, openChannel, openMenu: (anchor, items, options) => openMenu(anchor, items, options), render: () => render(), onUrlChange: () => urlSync?.sync(), toast, act, header, empty, runRoots: world => runRootsOf(world, current()), openFile: path => openProjectFile(path), openWorld: id => id && openWorld(id), onRun, reveal: region => revealState(region), openApp: id => appRegistry.has(id) ? (show(id), true) : false, show: () => { if (current().kind !== 'devices')
             show('devices'); }, showUnit: key => { const { world: w, uid } = parseUnitKey(key); if (!worldsHere().some(x => x.id === w))
             return false; openWorld(w); current().unitCard = true; pickUnit(uid); return true; }, openGrants: () => openSettings('grants'), lead: () => setting('suggestions.lead'),
         calibrate: key => { const { world: w, uid } = parseUnitKey(key); return calibrationOf(current(), w, uid); },
