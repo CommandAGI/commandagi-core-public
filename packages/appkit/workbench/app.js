@@ -13,7 +13,7 @@ import { showSettingsModal, hideSettingsModal, settingsModalOpen, settingsModalS
 import { configureEditors, holdFocus, openFile, openWith, paneEditor, viewAsGraph, paneShowsGraph, editorsFor, warmFile, openUntitled, mountEditor, createSurface, setNodeKinds, nodeKindOf, seatLive, parkLive, unparkLive, placeLive, registry as editorRegistry } from './editors/registry.js';
 import { createBackendClient } from './backend.js';
 import { createAppRegistry, newTabTarget, untitledExts, settingsFromJson, loadNodeKinds, loadCodeReaders, loadAppIndex, lastAppIndexError, preloadApp, preloadStyles, codeDocuments, importPreview, wasmBase } from './apps.js';
-import { createHoverPrefetcher, getSharedSwrCache, isCacheableTopOfFoldUrl, normalizeAppId, prefetchAppData } from './prefetch.js';
+import { DEFAULT_PREWARM_COUNT, createHoverPrefetcher, getSharedSwrCache, isCacheableTopOfFoldUrl, normalizeAppId, prefetchAppData, prefetchThreadTail, readPrefetchedThreadTail, scheduleThreadTailPrewarm, threadTailTarget } from './prefetch.js';
 import { catalogFile, codeFile, CODE_EXTENSIONS, DESIGN_FILE, WORLD_FILE, isDesign, realWorld, simulatedOnly } from '../../domain/world/catalogs.js';
 import { ditherAvatar } from '../../domain/world/avatars.js';
 import { registerBundled, setPageNavigator, mountPart } from './bundled.js';
@@ -7629,6 +7629,37 @@ function renderAppHome({ detail, paneId, right }, id) {
     const paint = () => view?.paint();
     const list = homeList(home, pane, paint);
     const { folder } = placeOf(pane);
+    const isThreadsHome = home.list === 'threads';
+    const threadHover = isThreadsHome ? createHoverPrefetcher() : null;
+    const seenPrewarmKeys = isThreadsHome ? new Set() : null;
+    let lastPrewarmKey = null;
+    let cancelPrewarm = null;
+    const threadHeaders = () => (pageToken ? { 'x-commandagi-window': pageToken } : undefined);
+    const hoverThreadRow = isThreadsHome ? r => {
+        if (!accountSignedIn)
+            return null;
+        const target = threadTailTarget(r);
+        if (!target)
+            return null;
+        return threadHover.attrs(target.id, {
+            prefetch: () => void prefetchThreadTail(target.id, { revision: target.revision, headers: threadHeaders() }),
+        });
+    } : undefined;
+    const prewarmThreadRows = isThreadsHome ? rows => {
+        if (!accountSignedIn)
+            return;
+        const targets = rows.map(threadTailTarget).filter(Boolean).slice(0, DEFAULT_PREWARM_COUNT);
+        const nextKey = targets.map(t => `${t.id}@${t.revision ?? ''}`).join('|');
+        if (!nextKey || nextKey === lastPrewarmKey)
+            return;
+        cancelPrewarm?.();
+        lastPrewarmKey = nextKey;
+        cancelPrewarm = scheduleThreadTailPrewarm(targets, {
+            limit: DEFAULT_PREWARM_COUNT,
+            seenKeys: seenPrewarmKeys,
+            prefetchOpts: { headers: threadHeaders() },
+        });
+    } : undefined;
     view = renderHome(body, {
         key: pane,
         app: { id, name: appLabel(id, e?.name ?? id), icon: appIcon(e?.icon), things: home.things },
@@ -7644,10 +7675,22 @@ function renderAppHome({ detail, paneId, right }, id) {
         listOpen: () => pane.homeRecents !== 'collapsed',
         setListOpen: open => { pane.homeRecents = open ? 'open' : 'collapsed'; persistUI(); },
         retry: list.retry,
+        hoverRow: hoverThreadRow,
+        onRows: prewarmThreadRows,
         // A file opens in a new tab (or the tab that shows it), as every open does (openFileAt).
-        openRow: r => { if (r.route)
-            return void navigatePage(paneId, r.route); if (!r.ref)
-            return; openFileAt(joinPath(list.look.root, r.ref), () => { }, { source: list.look.drive }); },
+        openRow: r => {
+            if (isThreadsHome) {
+                threadHover?.cancel();
+                const target = accountSignedIn ? threadTailTarget(r) : null;
+                if (target)
+                    void readPrefetchedThreadTail(target.id, { revision: target.revision });
+            }
+            if (r.route)
+                return void navigatePage(paneId, r.route);
+            if (!r.ref)
+                return;
+            openFileAt(joinPath(list.look.root, r.ref), () => { }, { source: list.look.drive });
+        },
         go: t => void runHomeTile(paneId, pane, t).catch(err => toast(err, true)),
         act: (r, action) => action === SPLIT_ACTION ? openFileAt(joinPath(list.look.root, r.ref), () => { }, { source: list.look.drive, split: true }) : void homeAct(paneId, pane, home, r, action, list).catch(err => toast(err, true)),
         fileMenu: r => r.ref && !r.route && list.look?.drive ? fileMenuRows(list.look.drive, joinPath(list.look.root, r.ref)) : [],
@@ -7655,10 +7698,16 @@ function renderAppHome({ detail, paneId, right }, id) {
         ask: text => openPage(`/app/new?${new URLSearchParams({ intent: text, ...(folder ? { about: folder } : {}), app: id })}`)
     });
     // A list of live things is read again while it is shown: a live thread's row shows its state as it is now.
-    if (home.list === 'threads') {
+    if (isThreadsHome) {
         const timer = setInterval(() => { if (!body.isConnected)
             return clearInterval(timer); if (!document.hidden)
             list.refresh(); }, 15_000);
+        onCleanup(() => {
+            clearInterval(timer);
+            cancelPrewarm?.();
+            cancelPrewarm = null;
+            threadHover?.cancel();
+        });
     }
 }
 /**

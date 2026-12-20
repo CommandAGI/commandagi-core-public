@@ -12,6 +12,7 @@ export const DEFAULT_FRESH_MS = 30_000;
 export const DEFAULT_MAX_STALE_MS = 300_000;
 export const DEFAULT_DWELL_MS = 60;
 export const DEFAULT_THREAD_TAIL = 30;
+export const DEFAULT_PREWARM_COUNT = 5;
 const THREAD_TAIL_DB_NAME = 'commandagi-thread-tail-v1';
 const THREAD_TAIL_STORE_NAME = 'tails';
 const DEFAULT_MAX_ENTRIES = 48;
@@ -706,6 +707,77 @@ function writeThreadTailIdb(key, entry, idb) {
 }
 
 /**
+ * Build the canonical slim thread-tail URL shared across prefetch and cache reads.
+ */
+export function threadTailUrl(threadId, tail = DEFAULT_THREAD_TAIL) {
+    const rawTail = Number(tail);
+    const tailCount = Number.isFinite(rawTail) && rawTail > 0 ? Math.floor(rawTail) : DEFAULT_THREAD_TAIL;
+    return `/platform/v1/threads/${encodeURIComponent(threadId)}/chat?slim=1&tail=${tailCount}`;
+}
+
+/**
+ * Normalize a thread row or raw thread id (`thread:<id>` → `<id>`).
+ */
+export function threadIdOfRow(row) {
+    if (!row || typeof row.id !== 'string' || !row.id)
+        return null;
+    return row.id.startsWith('thread:') ? (row.id.slice(7) || null) : row.id;
+}
+
+/**
+ * Extract the cloud/live thread-tail prefetch target (`{ id, revision }`) from a
+ * "My Threads" Home row, or `null` for local-only runs with no platform chat tail.
+ */
+export function threadTailTarget(row) {
+    if (!row || typeof row.id !== 'string' || !row.id)
+        return null;
+    const id = row.id.startsWith('thread:')
+        ? (row.id.slice(7) || null)
+        : row.live
+            ? row.id
+            : null;
+    if (!id)
+        return null;
+    const revision = row.revision ?? row.lastAt ?? row.updatedAt ?? row.updated ?? row.t ?? undefined;
+    return { id, revision };
+}
+
+/**
+ * Read a previously prefetched slim thread tail from the SWR cache (or IndexedDB if cold),
+ * returning `null` when absent, expired, or mismatched on `revision`.
+ */
+export async function readPrefetchedThreadTail(threadId, {
+    revision = undefined,
+    tail = DEFAULT_THREAD_TAIL,
+    cache = getSharedSwrCache(),
+    idb = globalThis.indexedDB,
+    scope = undefined,
+    maxStaleMs = DEFAULT_MAX_STALE_MS,
+    now = () => Date.now(),
+} = {}) {
+    if (typeof threadId !== 'string' || !threadId)
+        return null;
+    const url = threadTailUrl(threadId, tail);
+    const key = cache.keyFor(url, scope);
+    const revisions = revisionMapFor(cache);
+    const revisionMatches = rev => revision === undefined || rev === revision;
+    const swrHit = cache.peek(url, { scope, maxStaleMs });
+    if (swrHit && revisionMatches(revisions.get(key)))
+        return swrHit.data;
+    const idbEntry = await readThreadTailIdb(key, idb);
+    if (idbEntry && typeof idbEntry.savedAt === 'number' && Math.max(0, now() - idbEntry.savedAt) <= maxStaleMs && revisionMatches(idbEntry.revision)) {
+        const data = idbEntry.data !== undefined ? idbEntry.data : (() => {
+            try { return JSON.parse(idbEntry.raw); } catch { return idbEntry.raw; }
+        })();
+        cache.set(url, { raw: idbEntry.raw, data, status: 200, contentType: 'application/json', savedAt: idbEntry.savedAt }, { scope });
+        if (idbEntry.revision !== undefined)
+            revisions.set(key, idbEntry.revision);
+        return data;
+    }
+    return null;
+}
+
+/**
  * Prefetch the slim tail of a thread's chat transcript into an IndexedDB-backed cache,
  * falling back cleanly to the in-memory/SWR cache when `indexedDB` is unavailable.
  * Respects `navigator.connection?.saveData`.
@@ -724,9 +796,7 @@ export async function prefetchThreadTail(threadId, {
 } = {}) {
     if (typeof threadId !== 'string' || !threadId || isSaveData(nav))
         return null;
-    const rawTail = Number(tail);
-    const tailCount = Number.isFinite(rawTail) && rawTail > 0 ? Math.floor(rawTail) : DEFAULT_THREAD_TAIL;
-    const url = `/platform/v1/threads/${encodeURIComponent(threadId)}/chat?slim=1&tail=${tailCount}`;
+    const url = threadTailUrl(threadId, tail);
     const key = cache.keyFor(url, scope);
     const revisions = revisionMapFor(cache);
     const swrHit = cache.peek(url, { scope, maxStaleMs });
@@ -778,6 +848,74 @@ export async function prefetchThreadTail(threadId, {
 }
 
 /**
+ * Schedule an idle prewarm of the top `limit` (default 5) threads' slim tails.
+ * Uses `requestIdleCallback` when available with a `setTimeout` fallback,
+ * skips when `Save-Data` is active, dedups per list snapshot when `seenKeys` is provided,
+ * and returns a `cancel()` function.
+ */
+export function scheduleThreadTailPrewarm(threads, {
+    limit = DEFAULT_PREWARM_COUNT,
+    timeoutMs = 1500,
+    fallbackDelayMs = 150,
+    nav = globalThis.navigator,
+    seenKeys = null,
+    prefetch = (id, opts) => prefetchThreadTail(id, opts),
+    requestIdle = typeof globalThis.requestIdleCallback === 'function'
+        ? (cb, opts) => globalThis.requestIdleCallback(cb, opts)
+        : null,
+    cancelIdle = typeof globalThis.cancelIdleCallback === 'function'
+        ? id => globalThis.cancelIdleCallback(id)
+        : null,
+    setTimer = (fn, ms) => setTimeout(fn, ms),
+    clearTimer = id => clearTimeout(id),
+    prefetchOpts = undefined,
+} = {}) {
+    const noop = () => { };
+    if (isSaveData(nav))
+        return noop;
+    const rawLimit = Number(limit);
+    const cap = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.floor(rawLimit) : DEFAULT_PREWARM_COUNT;
+    const seen = new Set();
+    const targets = [];
+    for (const t of Array.isArray(threads) ? threads : []) {
+        if (targets.length >= cap)
+            break;
+        const id = threadIdOfRow(t);
+        if (!id || seen.has(id))
+            continue;
+        seen.add(id);
+        targets.push({ id, revision: t.revision ?? t.lastAt ?? t.updatedAt ?? t.updated ?? t.t ?? undefined });
+    }
+    if (!targets.length)
+        return noop;
+    const snapshotKey = targets.map(t => `${t.id}@${t.revision ?? ''}`).join('|');
+    if (seenKeys) {
+        if (seenKeys.has(snapshotKey))
+            return noop;
+        seenKeys.add(snapshotKey);
+    }
+    let cancelled = false;
+    const run = () => {
+        if (cancelled || isSaveData(nav))
+            return;
+        for (const t of targets)
+            void prefetch(t.id, { ...prefetchOpts, revision: t.revision });
+    };
+    if (requestIdle) {
+        const idleId = requestIdle(run, { timeout: timeoutMs });
+        return () => {
+            cancelled = true;
+            cancelIdle?.(idleId);
+        };
+    }
+    const timer = setTimer(run, fallbackDelayMs);
+    return () => {
+        cancelled = true;
+        clearTimer(timer);
+    };
+}
+
+/**
  * Hover/focus intent controller:
  * - On `enter(id)`: immediately calls `preload()` (modulepreload JS closure + CSS), cancels any
  *   prior button's dwell timer, and schedules `prefetch()` after `dwellMs` (default 60 ms) unless
@@ -805,7 +943,7 @@ export function createHoverPrefetcher({
     }
 
     function enter(id, { preload, prefetch } = {}) {
-        if (!id)
+        if (!id || (activeId === id && timer !== null))
             return;
         try {
             preload?.();
@@ -840,6 +978,8 @@ export function createHoverPrefetcher({
             onPointerenter: onEnter,
             onPointerleave: onLeave,
             onPointercancel: onLeave,
+            onMouseenter: onEnter,
+            onMouseleave: onLeave,
             onFocus: onEnter,
             onBlur: onLeave,
         };

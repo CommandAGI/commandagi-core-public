@@ -22,6 +22,7 @@ import {
     executeCodeMode,
 } from './code-mode.mjs';
 import { listProfiles, openProfileSession, readProfile } from './profiles.mjs';
+import { resolveSecretRefs } from './secret-refs.mjs';
 
 const SKILLS_SUBDIR = 'skills';
 const SKILL_FILENAME = 'SKILL.md';
@@ -501,6 +502,10 @@ export async function runPlaybook(driveDir, name, {
     args = {},
     env = {},
     secretValues = [],
+    secrets,
+    secretEnv,
+    secretsFile,
+    allowMissingSecrets = false,
     timeoutMs,
     maxOutputBytes = DEFAULT_MAX_OUTPUT_BYTES,
     cwd = null,
@@ -511,7 +516,19 @@ export async function runPlaybook(driveDir, name, {
         throw new Error(`playbook "${name}" has no executable entrypoint (expected run.mjs, run.py, or run.sh)`);
 
     const code = await readFile(playbook.entrypoint, 'utf8');
-    const serializedArgs = JSON.stringify(args ?? {});
+    const resolved = resolveSecretRefs(
+        {
+            args: args ?? {},
+            env: env && typeof env === 'object' ? env : {},
+        },
+        {
+            ...(secrets !== undefined ? { secrets } : {}),
+            env: secretEnv !== undefined ? secretEnv : process.env,
+            ...(secretsFile !== undefined ? { secretsFile } : {}),
+            allowMissing: allowMissingSecrets,
+        },
+    );
+    const serializedArgs = JSON.stringify(resolved.value.args);
     const effectiveTimeoutMs = typeof timeoutMs === 'number' && Number.isFinite(timeoutMs)
         ? timeoutMs
         : (typeof playbook.meta?.timeoutMs === 'number' && Number.isFinite(playbook.meta.timeoutMs)
@@ -519,11 +536,16 @@ export async function runPlaybook(driveDir, name, {
             : DEFAULT_TIMEOUT_MS);
 
     const childEnv = {
-        ...env,
+        ...resolved.value.env,
         PLAYBOOK_NAME: playbook.name,
         PLAYBOOK_DIR: playbook.dir,
         PLAYBOOK_ARGS_JSON: serializedArgs,
     };
+
+    const mergedSecretValues = [...new Set([
+        ...(Array.isArray(secretValues) ? secretValues : []),
+        ...resolved.secretValues,
+    ])];
 
     const result = await execute({
         runtime: playbook.runtime,
@@ -532,7 +554,7 @@ export async function runPlaybook(driveDir, name, {
         timeoutMs: effectiveTimeoutMs,
         maxOutputBytes,
         env: childEnv,
-        secretValues,
+        secretValues: mergedSecretValues,
     });
 
     return {
@@ -600,6 +622,10 @@ export async function playbookCli(argv = [], opts = {}) {
         setExitCode = defaultSetExitCode,
         execute = executeCodeMode,
         secretValues = [],
+        secrets,
+        secretEnv,
+        secretsFile,
+        allowMissingSecrets,
         env = {},
     } = opts;
 
@@ -653,6 +679,10 @@ export async function playbookCli(argv = [], opts = {}) {
             args: parsedArgs,
             env,
             secretValues,
+            secrets,
+            secretEnv,
+            secretsFile,
+            allowMissingSecrets,
             timeoutMs,
             execute,
         });

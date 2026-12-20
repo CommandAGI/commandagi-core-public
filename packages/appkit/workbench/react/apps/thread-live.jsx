@@ -20,6 +20,7 @@ import { threadsApi } from '@/lib/api';
 import { pageApp, Notice } from '../pages.jsx';
 import { pageToken } from '../platform.js';
 import { l10n } from '../../i18n.js';
+import { readPrefetchedThreadTail } from '../../prefetch.js';
 
 const LAUNCHABLE = new Set(['computer', 'simulation']);
 
@@ -40,7 +41,9 @@ async function liveThread({ id, platform }) {
     const [launchables, sources, transcript] = await Promise.all([
         me ? threadsApi.launchableSnapshots(me).then(r => r.snapshots.filter(s => LAUNCHABLE.has(s.kind)), () => []) : [],
         me ? threadsApi.librarySources(me, 'snapshot').then(r => r.sources, () => []) : [],
-        threadsApi.chat(me ?? undefined, id).then(r => r.messages, () => []),
+        readPrefetchedThreadTail(id)
+            .then(cached => (Array.isArray(cached?.messages) ? cached.messages : null), () => null)
+            .then(messages => messages ?? threadsApi.chat(me ?? undefined, id).then(r => r.messages, () => [])),
     ]);
     return h('div', { className: 'h-full min-h-0', 'data-thread-live': id },
         // In the shell, the thread's tab is a tab of the dock, as a run of this computer's folder has it.

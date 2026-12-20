@@ -203,7 +203,7 @@ export function renderHome(el, ctx) {
                 : rows.length
                     ? h('ul', { class: 'start-recent' }, grouped(shown).flatMap(g => [
                         g.label ? h('li', { class: 'start-group-head', 'data-group': g.label, role: 'presentation' }, g.label) : null,
-                        ...g.rows.map(r => h('li', { class: r.actions?.length ? 'home-row has-actions' : 'home-row' }, h('button', { type: 'button', class: 'recent-row', title: r.title ?? r.name, 'data-row': r.id, ...(app ? {} : { 'data-recent': r.id }), ...(r.state ? { 'data-row-state': r.state } : {}), onClick: () => ctx.openRow(r) }, h('span', { class: 'recent-name' }, isFileRow(r) ? fileName(r.ref, { among: shown.filter(isFileRow).map(x => x.ref) }) : r.name), h('small', { class: 'recent-dir' }, r.hint ?? ''), rowNeeds(r), Number.isFinite(r.t) ? h('time', { class: 'recent-when', datetime: new Date(r.t).toISOString() }, ago(r.t)) : null), rowMenu(r, ctx))),
+                        ...g.rows.map(r => h('li', { class: r.actions?.length ? 'home-row has-actions' : 'home-row' }, h('button', { type: 'button', class: 'recent-row', title: r.title ?? r.name, 'data-row': r.id, ...(app ? {} : { 'data-recent': r.id }), ...(r.state ? { 'data-row-state': r.state } : {}), ...(ctx.hoverRow?.(r) ?? {}), onClick: () => ctx.openRow(r) }, h('span', { class: 'recent-name' }, isFileRow(r) ? fileName(r.ref, { among: shown.filter(isFileRow).map(x => x.ref) }) : r.name), h('small', { class: 'recent-dir' }, r.hint ?? ''), rowNeeds(r), Number.isFinite(r.t) ? h('time', { class: 'recent-when', datetime: new Date(r.t).toISOString() }, ago(r.t)) : null), rowMenu(r, ctx))),
                     ]))
                     : h('p', { class: 'start-none' }, app ? l10n('workbench.ui.home-none-of-things', 'None here yet. What you make shows here.') : l10n('workbench.ui.nothing-opened-yet-files-you-open', 'Nothing opened yet. Files you open show here, newest first.'));
         el.replaceChildren(h('div', { class: 'start', 'data-home': app?.id ?? '' },
@@ -215,6 +215,7 @@ export function renderHome(el, ctx) {
             h('section', { class: 'start-group home-list' + (listOpen ? '' : ' folded') }, h('h3', {}, head, note ? h('span', { class: 'start-note' }, note) : null, listOpen ? sort : null), listOpen && status === 'ready' && error ? h('p', { class: 'start-fail', role: 'status', 'data-home-partial': '' }, l10n('workbench.ui.home-list-part-failed', 'A part of the list did not load: {reason}', { reason: String(error) })) : null, listOpen ? body : null, listOpen && fold ? h('div', { class: 'start-more-foot' }, fold) : null),
             ctx.openFolder ? h('button', { type: 'button', class: 'start-open', 'data-start': 'open-folder', onClick: () => ctx.openFolder() }, icon('folder', 14), l10n('workbench.ui.open-folder', 'Open folder…')) : null,
             ctx.failure ? h('p', { class: 'start-fail' }, ctx.failure) : null));
+        ctx.onRows?.(rows);
     };
     paint();
     return { paint };

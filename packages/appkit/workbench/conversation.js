@@ -12,6 +12,7 @@ import { mergeStrands, strandOf, strandFolder, latestClock, tick, clockOf, event
 import { replicaId } from './replica.js';
 import { nextSeq } from './review.js';
 import { l10n } from './i18n.js';
+import { readPrefetchedThreadTail } from './prefetch.js';
 const decode = b => new TextDecoder().decode(b), encode = s => new TextEncoder().encode(s);
 const join = (dir, name) => dir ? `${dir}/${name}` : name;
 
@@ -38,9 +39,29 @@ export async function readChat(source, runDir, self = replicaId()) {
 }
 /**
  * Read only the tail window of the run's merged conversation.
+ * When `threadId` is given and a fresh prefetched tail exists in SWR/IndexedDB, serves it directly.
  * → { entries, total, hasMore, beforeSeq }
  */
-export async function readChatTail(source, runDir, self = replicaId(), { tail = 30 } = {}) {
+export async function readChatTail(source, runDir, self = replicaId(), { tail = 30, threadId = undefined, revision = undefined, cache = undefined, idb = undefined, scope = undefined, maxStaleMs = undefined, now = undefined } = {}) {
+    if (threadId) {
+        const cached = await readPrefetchedThreadTail(threadId, {
+            revision,
+            tail,
+            ...(cache ? { cache } : {}),
+            ...(idb !== undefined ? { idb } : {}),
+            ...(scope !== undefined ? { scope } : {}),
+            ...(maxStaleMs !== undefined ? { maxStaleMs } : {}),
+            ...(now ? { now } : {}),
+        }).catch(() => null);
+        const list = Array.isArray(cached?.entries) ? cached.entries : Array.isArray(cached?.messages) ? cached.messages : null;
+        if (list)
+            return {
+                entries: list,
+                total: Number.isFinite(cached.total) ? cached.total : list.length,
+                hasMore: Boolean(cached.hasMore),
+                beforeSeq: cached.beforeSeq ?? null,
+            };
+    }
     const chat = await readChat(source, runDir, self);
     const total = chat.records.length;
     const rawTail = Number(tail);

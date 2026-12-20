@@ -15,6 +15,7 @@ import {
     validateProfile,
 } from '../../domain/world/profiles.js';
 import { runFleetAction as defaultRunFleetAction } from './fleet-cli.mjs';
+import { resolveSecretRefs } from './secret-refs.mjs';
 
 const PROFILES_SUBDIR = 'profiles';
 const PROFILE_EXT = '.profile.json';
@@ -109,6 +110,38 @@ export async function writeProfile(driveDir, profile) {
     }
 
     return { path: finalPath, profile: validated };
+}
+
+/**
+ * Resolve `${secret:NAME}` references in a profile's `secretRefs` and `envRefs`
+ * at dispatch time without persisting plaintext secrets to disk.
+ * Returns `{ env, resolvedNames, secretValues }`.
+ */
+export function resolveProfileEnv(profile, opts = {}) {
+    if (!profile || typeof profile !== 'object' || Array.isArray(profile))
+        throw new Error('profile must be a plain object');
+    assertNoPlaintextSecrets(profile);
+
+    const merged = {};
+    if (profile.envRefs !== undefined && profile.envRefs !== null) {
+        if (typeof profile.envRefs !== 'object' || Array.isArray(profile.envRefs))
+            throw new Error('envRefs must be a plain object');
+        for (const [key, value] of Object.entries(profile.envRefs))
+            merged[key] = value;
+    }
+    if (profile.secretRefs !== undefined && profile.secretRefs !== null) {
+        if (typeof profile.secretRefs !== 'object' || Array.isArray(profile.secretRefs))
+            throw new Error('secretRefs must be a plain object');
+        for (const [key, value] of Object.entries(profile.secretRefs))
+            merged[key] = value;
+    }
+
+    const resolved = resolveSecretRefs(merged, opts);
+    return {
+        env: resolved.value,
+        resolvedNames: resolved.resolvedNames,
+        secretValues: resolved.secretValues,
+    };
 }
 
 /**

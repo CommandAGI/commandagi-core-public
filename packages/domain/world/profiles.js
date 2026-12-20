@@ -13,6 +13,8 @@ export const PROFILE_TARGET_KINDS = Object.freeze(['computatrum', 'env', 'host']
 export const SECRET_REF_PATTERN = /^\$\{(?:secret|env):[A-Z0-9_]+\}$/;
 
 const SECRET_ONLY_REF_PATTERN = /^\$\{secret:[A-Z0-9_]+\}$/;
+const STRICT_SECRET_REF_PATTERN = /^\$\{secret:[A-Z][A-Z0-9_]{0,127}\}$/;
+const REF_KEY_PATTERN = /^[A-Za-z_][A-Za-z0-9_]{0,127}$/;
 const PROFILE_ID_PATTERN = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const SECRET_KEY_PATTERN = /token|secret|password|cookie|apikey|api_key|private_key/i;
 const GRANT_SCOPE_KEYS = Object.freeze(['world', 'folder', 'allowance']);
@@ -175,6 +177,38 @@ export function validateProfile(raw) {
                 grantScope[key] = assertNonEmptyString(val, `grantScope.${key}`, 1024);
         }
         profile.grantScope = grantScope;
+    }
+
+    if (raw.secretRefs !== undefined && raw.secretRefs !== null) {
+        if (!isPlainObject(raw.secretRefs))
+            throw new Error('secretRefs must be a plain object');
+        const secretRefs = {};
+        for (const [key, val] of Object.entries(raw.secretRefs)) {
+            if (!REF_KEY_PATTERN.test(key))
+                throw new Error(`secretRefs key "${key}" must match /^[A-Za-z_][A-Za-z0-9_]{0,127}$/`);
+            if (typeof val !== 'string' || !STRICT_SECRET_REF_PATTERN.test(val))
+                throw new Error(`secretRefs.${key} must be a \${secret:NAME} reference`);
+            secretRefs[key] = val;
+        }
+        profile.secretRefs = secretRefs;
+    }
+
+    if (raw.envRefs !== undefined && raw.envRefs !== null) {
+        if (!isPlainObject(raw.envRefs))
+            throw new Error('envRefs must be a plain object');
+        const envRefs = {};
+        for (const [key, val] of Object.entries(raw.envRefs)) {
+            if (!REF_KEY_PATTERN.test(key))
+                throw new Error(`envRefs key "${key}" must match /^[A-Za-z_][A-Za-z0-9_]{0,127}$/`);
+            if (typeof val !== 'string')
+                throw new Error(`envRefs.${key} must be a string`);
+            if (val.length > 4096)
+                throw new Error(`envRefs.${key} must be at most 4096 characters`);
+            if (CONTROL_CHAR_PATTERN.test(val))
+                throw new Error(`envRefs.${key} must not contain control characters`);
+            envRefs[key] = val;
+        }
+        profile.envRefs = envRefs;
     }
 
     if (raw.notes !== undefined && raw.notes !== null) {
