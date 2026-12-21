@@ -16,8 +16,8 @@ export const PULSE_USAGE = 'commandagi pulse [--dir <driveDir>] [--json]';
 const BOOLEAN_FLAGS = new Set(['json', 'help']);
 const VALUED_FLAGS = new Set(['dir']);
 
-function usageError(message) {
-    return Object.assign(new Error(message), { exitCode: 2 });
+function usageError(message, code = 'usage_error') {
+    return Object.assign(new Error(message), { exitCode: 2, code });
 }
 
 function defaultWrite(value) {
@@ -282,6 +282,13 @@ export async function evaluateDrivePulse(driveDir, {
     return {
         ok: true,
         driveDir: resolvedDir,
+        sourcesFound: {
+            allowances: allowancesText !== null,
+            objectives: objectivesFile !== null,
+            objectiveEvents: eventsFile !== null,
+            profiles: profileIds.length,
+            playbooks: playbookNames.length,
+        },
         pulse,
         profiles: { count: profileIds.length, ids: profileIds },
         playbooks: { count: playbookNames.length, names: playbookNames },

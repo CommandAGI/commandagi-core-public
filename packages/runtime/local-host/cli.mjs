@@ -368,6 +368,7 @@ import { jtCli } from './jt-import.mjs';
 import { plcopenCli } from './plcopen-import.mjs';
 import { robotProgramCli } from './robot-program.mjs';
 import { createKeyInto, listKeys, revokeKey, withdrawRequest, readFor, readInto, readExpires, readResume, readWithKey, withOneUseKey, openInBrowser, PendingAct } from './keys.mjs';
+const FLEET_HELP_SECTION = FLEET_USAGE.replace(/\n\nTargets:[\s\S]*?(?=\n\nEnvironment:|$)/, '');
 const HELP = `commandagi — agent-first CLI for CommandAGI (JSON-first output, --json, zero interactive prompts)
 commandagi --version                            the installed version (no account needed)
 
@@ -377,7 +378,7 @@ Targets (fleet & shortcuts):
   host:<id> | local  local or paired CommandAGI host
 
 1. fleet — unified fleet orchestrator (shortcuts: prompt, screen, reply, stop)
-${FLEET_USAGE}
+${FLEET_HELP_SECTION}
   commandagi profile [ls|show <id>|open <id> <task> [--wait] [--harness <h>] [--dir <driveDir>] [--json]]
   commandagi unit stop --world W --unit U       safing stop on every channel of a world unit held by this host
 
@@ -418,7 +419,8 @@ ${FLEET_USAGE}
   commandagi gpu [ls|acquire|release|stuck] [--dir <path>] [--json]
   commandagi workload [ls|register|remove|probe] [--dir <path>] [--json]
   commandagi capacity plan --file <path|-> [--remaining-grant-usd <n>] [--json]
-  commandagi hardware [probe|bench] [--driver <id>] [--json]
+  commandagi hardware probe [--port <port>]... [--device <path>]... [--dev-dir <path>] [--json]
+  commandagi hardware bench --driver <id> [--rate <hz>] [--publish-hz <hz>] [--duration-ms <ms>] [--deadman-ms <ms>] [--stall-ms <ms>] [--json]
 
 6. eng — engineering group (commandagi eng <threed|fea|slicer|electronics|firmware|kicad|spice|layout|route|fabricate|diff|release|testplan|rollout|3dxml|jt|plcopen|automationml> …)
   commandagi eng threed install|status|serve|articulate|measure|interference|export|observe|sheet|bom|dfm
@@ -1499,4 +1501,13 @@ export async function main(argv = process.argv.slice(2)) {
         process.exitCode = 1;
 }
 if (process.argv[1] && realpathSync(path.resolve(process.argv[1])) === fileURLToPath(import.meta.url))
-    await main().catch(e => { process.stderr.write(`commandagi: ${e.message}\n`); process.exit(e.exitCode ?? 1); });
+    await main().catch(e => {
+        const exitCode = e?.exitCode ?? 1;
+        if (process.argv.slice(2).includes('--json')) {
+            process.stdout.write(JSON.stringify({ ok: false, error: e?.message ?? String(e), code: e?.code ?? 'error' }, null, 2) + '\n');
+        }
+        else {
+            process.stderr.write(`commandagi: ${e?.message ?? String(e)}\n`);
+        }
+        process.exit(exitCode);
+    });

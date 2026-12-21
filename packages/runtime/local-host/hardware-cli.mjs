@@ -52,8 +52,8 @@ const BOOLEAN_FLAGS = new Set(['json', 'help']);
 const VALUED_FLAGS = new Set(['driver', 'rate', 'publish-hz', 'duration-ms', 'deadman-ms', 'stall-ms', 'dev-dir', 'port', 'device']);
 const REPEATABLE_FLAGS = new Set(['port', 'device']);
 
-function usageError(message) {
-    return Object.assign(new Error(message), { exitCode: 2 });
+function usageError(message, code = 'usage_error') {
+    return Object.assign(new Error(message), { exitCode: 2, code });
 }
 
 function defaultWrite(text) {
@@ -251,6 +251,8 @@ export async function probeHardwareInterfaces(opts = {}) {
         procRoot,
         procNetTcp,
         selfPid,
+        platform = process.platform,
+        arch = process.arch,
         now = Date.now,
     } = opts;
 
@@ -359,10 +361,20 @@ export async function probeHardwareInterfaces(opts = {}) {
         gpus = parseNvidiaSmiOutput(stdout);
     }
     catch (err) {
-        gpuProbe = {
-            available: false,
-            error: err?.message ? String(err.message) : String(err),
-        };
+        const isEnoent = err?.code === 'ENOENT' || /\bENOENT\b/.test(String(err?.message ?? ''));
+        if (platform === 'darwin' && arch === 'arm64' && isEnoent) {
+            gpuProbe = {
+                available: true,
+                backend: 'metal',
+                note: 'Apple Silicon unified GPU (Metal)',
+            };
+        }
+        else {
+            gpuProbe = {
+                available: false,
+                error: err?.message ? String(err.message) : String(err),
+            };
+        }
     }
 
     const busyDeviceCount = busyDevices.filter(d => d.busy).length;
@@ -370,8 +382,8 @@ export async function probeHardwareInterfaces(opts = {}) {
 
     return {
         ok: true,
-        platform: process.platform,
-        arch: process.arch,
+        platform,
+        arch,
         devDir,
         serial,
         serialProbe,
@@ -638,7 +650,7 @@ function formatHumanProbe(report) {
         lines.push(`  gpus: unavailable (${report.gpuProbe.error})`);
     }
     else if (report.gpus.length === 0) {
-        lines.push('  gpus: none detected');
+        lines.push(report.gpuProbe.note ? `  gpus: ${report.gpuProbe.note}` : '  gpus: none detected');
     }
     else {
         lines.push(`  gpus (${report.gpus.length}):`);
@@ -723,6 +735,8 @@ export async function hardwareCli(argv = [], opts = {}) {
         case 'probe': {
             if (positionals.length > 1)
                 throw usageError(`unexpected argument "${positionals[1]}"\n${HARDWARE_USAGE}`);
+            if (flags.driver !== undefined)
+                throw usageError(`--driver only applies to "hardware bench", not "hardware probe"\n${HARDWARE_USAGE}`);
             const ports = Array.isArray(flags.port)
                 ? flags.port.map(raw => parseNumberFlag(raw, 'port', { min: 1, integer: true }))
                 : [];

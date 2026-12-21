@@ -11,10 +11,11 @@
  *   - Zero interactive prompts, zero external dependencies
  *
  * Environment variables:
- *   COMPUTERWORLD_API_KEY || COMPUTACO_API_KEY  bearer token for ComputaCo API routes
+ *   COMPUTERWORLD_API_KEY || COMPUTACO_API_KEY || SVC__COMPUTACO__COMMANDAGI__API_KEY  bearer token for ComputaCo API routes
+ *   (falls back to .env.api in the current or ancestor directory when env has none)
  *   COMPUTACO_API_BASE                          override base URL (default: https://computaco.ai)
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
     validateCallSession,
@@ -23,6 +24,11 @@ import {
 
 export const DEFAULT_API_BASE = 'https://computaco.ai';
 export const USER_AGENT = 'commandagi-fleet-cli/1.0';
+export const API_KEY_ENV_NAMES = Object.freeze([
+    'COMPUTERWORLD_API_KEY',
+    'COMPUTACO_API_KEY',
+    'SVC__COMPUTACO__COMMANDAGI__API_KEY',
+]);
 export const CALL_LEAVE_PROMPT = 'Leave the active call gracefully now: say a brief goodbye if appropriate, disconnect audio/video, emit final call.outcome notes (summary, participants, decisions, and follow-ups), and exit cleanly.';
 export const COMPUTATRUM_TERMINAL_STATUSES = Object.freeze(new Set(['idle', 'waiting', 'paused', 'offline', 'failed', 'stopped']));
 export const ENV_TERMINAL_STATUSES = Object.freeze(new Set(['idle', 'asking', 'stopped', 'failed', 'finished']));
@@ -60,15 +66,76 @@ Targets:
   host:<id> | local      local or paired CommandAGI host
 
 Environment:
-  COMPUTERWORLD_API_KEY (or COMPUTACO_API_KEY)   API bearer key for ComputaCo
+  COMPUTERWORLD_API_KEY (or COMPUTACO_API_KEY, SVC__COMPUTACO__COMMANDAGI__API_KEY)
+                                                 API bearer key for ComputaCo (also read from .env.api)
   COMPUTACO_API_BASE                             API base URL (default: ${DEFAULT_API_BASE})`;
 
-function usageError(message) {
-    return Object.assign(Error(message), { exitCode: 2 });
+function usageError(message, code = 'usage_error') {
+    return Object.assign(Error(message), { exitCode: 2, code });
 }
 
 function runtimeError(message, extra = {}) {
-    return Object.assign(Error(message), { exitCode: 1, ...extra });
+    return Object.assign(Error(message), { exitCode: 1, code: extra.code ?? 'error', ...extra });
+}
+
+function parseDotEnvValue(raw) {
+    const trimmed = raw.trim();
+    if (trimmed.length >= 2 && ((trimmed.startsWith('"') && trimmed.endsWith('"')) || (trimmed.startsWith("'") && trimmed.endsWith("'"))))
+        return trimmed.slice(1, -1);
+    const commentIdx = trimmed.search(/\s+#/);
+    return (commentIdx >= 0 ? trimmed.slice(0, commentIdx) : trimmed).trim();
+}
+
+function readKeyFromEnvFile(filePath) {
+    let text;
+    try {
+        text = readFileSync(filePath, 'utf8');
+    }
+    catch {
+        return null;
+    }
+    const found = {};
+    for (const rawLine of text.split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith('#'))
+            continue;
+        const normalized = line.startsWith('export ') ? line.slice(7).trim() : line;
+        const eq = normalized.indexOf('=');
+        if (eq <= 0)
+            continue;
+        const name = normalized.slice(0, eq).trim();
+        if (!API_KEY_ENV_NAMES.includes(name))
+            continue;
+        const value = parseDotEnvValue(normalized.slice(eq + 1));
+        if (value)
+            found[name] = value;
+    }
+    for (const name of API_KEY_ENV_NAMES) {
+        if (found[name])
+            return found[name];
+    }
+    return null;
+}
+
+function findEnvApiKey({ envFile, cwd = process.cwd() } = {}) {
+    if (envFile === false)
+        return null;
+    if (typeof envFile === 'string' && envFile)
+        return readKeyFromEnvFile(envFile);
+    let dir = path.resolve(cwd);
+    for (let depth = 0; depth < 8; depth++) {
+        const candidate = path.join(dir, '.env.api');
+        if (existsSync(candidate)) {
+            const key = readKeyFromEnvFile(candidate);
+            if (key)
+                return key;
+        }
+        const parent = path.dirname(dir);
+        if (parent === dir)
+            break;
+        dir = parent;
+    }
+    return null;
 }
 
 /**
@@ -298,7 +365,12 @@ export async function fleetCli(argv = [], opts = {}) {
     const now = opts.now ?? Date.now;
     const setExitCode = opts.setExitCode ?? (code => { process.exitCode = code; });
     const apiBase = String(opts.apiBase ?? env.COMPUTACO_API_BASE ?? DEFAULT_API_BASE).replace(/\/+$/, '');
-    const apiKey = opts.apiKey !== undefined ? opts.apiKey : (env.COMPUTERWORLD_API_KEY || env.COMPUTACO_API_KEY || null);
+    const envApiKey = env.COMPUTERWORLD_API_KEY || env.COMPUTACO_API_KEY || env.SVC__COMPUTACO__COMMANDAGI__API_KEY || null;
+    const apiKey = opts.apiKey !== undefined
+        ? opts.apiKey
+        : (envApiKey || ((opts.envFile !== undefined || opts.env === undefined)
+            ? findEnvApiKey({ envFile: opts.envFile, cwd: opts.cwd })
+            : null));
 
     const { positionals, flags } = parseArgs(argv);
     const sub = positionals[0];
@@ -315,7 +387,7 @@ export async function fleetCli(argv = [], opts = {}) {
 
     const requireKey = () => {
         if (!apiKey) {
-            throw runtimeError('ComputaCo API key is not configured: set COMPUTERWORLD_API_KEY or COMPUTACO_API_KEY');
+            throw runtimeError('ComputaCo API key is not configured: set COMPUTERWORLD_API_KEY, COMPUTACO_API_KEY, or SVC__COMPUTACO__COMMANDAGI__API_KEY', { code: 'missing_api_key' });
         }
     };
 
@@ -958,6 +1030,7 @@ export async function runFleetAction(argv = [], opts = {}) {
             data: {
                 ok: false,
                 error: e?.message ?? String(e),
+                code: e?.code ?? 'error',
                 ...(e?.status !== undefined ? { status: e.status } : {}),
             },
         };
