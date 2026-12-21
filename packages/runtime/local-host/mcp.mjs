@@ -120,6 +120,7 @@ import { selectCapacityPool } from '../../domain/world/agent-routing.js';
 import { planFourTierDispatch } from '../../domain/world/workloads.js';
 import { acquireGpuLease, releaseGpuLease, listGpuLeases } from './gpu-leases.mjs';
 import { registerWorkload, listWorkloads, getWorkload, removeWorkload, probeWorkload } from './inference-broker.mjs';
+import { probeHardwareInterfaces, runHardwareBench } from './hardware-cli.mjs';
 import { collectHostTelemetry, detectStuckGpuJobs } from './host-telemetry.mjs';
 import { CODE_MODE_RUNTIMES, executeCodeMode } from './code-mode.mjs';
 import { sceneDevices } from '../adapters/sim-devices.js';
@@ -445,6 +446,9 @@ export const TOOLS = [
     { name: 'workload_register', description: 'Validate and register an llm_inference workload on this host. Refuses plaintext secrets (use ${secret:NAME} or secretRef) and insecure non-localhost HTTP endpoints.', inputSchema: obj({ workload: { type: 'object', description: 'llm_inference workload specification (id, backend, model, endpoint?, engine?, hostId?, sshTarget?, gpuCount?, maxConcurrency?, capacityClass?, billing?, reserved?, owned?, marginalUsdPerMtok?, healthy?, tags?, secretRef?, headers?)' } }, ['workload']), principal: true },
     { name: 'workload_remove', description: 'Idempotently remove a registered llm_inference workload by id.', inputSchema: obj({ id: str('registered workload id to remove') }, ['id']), principal: true },
     { name: 'workload_probe', description: 'Probe a registered llm_inference workload OpenAI-compatible <endpoint>/models URL with strict timeout, redirect rejection, bounded reads, and edge-only ${secret:NAME} resolution. Read-only.', inputSchema: obj({ id: str('registered workload id to probe'), timeoutMs: { type: 'number', exclusiveMinimum: 0, maximum: 60000, description: 'optional probe timeout in ms (default 5000, max 60000)' } }, ['id']) },
+    // Honest local hardware discovery and bench bringup verification (./hardware-cli.mjs).
+    { name: 'hardware_probe', description: 'Honestly discover attached serial devices, GPUs, and busy-guard port/device conflicts on this host. Read-only.', inputSchema: obj({ ports: { type: 'array', items: { type: 'integer', minimum: 1, maximum: 65535 }, description: 'optional TCP ports to check for exclusive busy-guard conflicts' }, devicePaths: { type: 'array', items: { type: 'string' }, description: 'optional explicit device paths to check for exclusive busy-guard conflicts' } }) },
+    { name: 'hardware_bench', description: 'Run an isolated worker_threads telemetry soak and deadman-halt latch verification for a driver on this host (durationMs clamped to <= 2000 ms). Read-only.', inputSchema: obj({ driver: str('driver identifier to benchmark'), pollHz: { type: 'number', exclusiveMinimum: 0, description: 'optional telemetry polling rate in Hz' }, publishHz: { type: 'number', exclusiveMinimum: 0, description: 'optional telemetry publish rate in Hz' }, durationMs: { type: 'number', exclusiveMinimum: 0, maximum: 2000, description: 'optional soak duration in ms (clamped to <= 2000 ms)' }, deadmanMs: { type: 'number', exclusiveMinimum: 0, description: 'optional deadman timeout in ms (default 400)' }, stallMs: { type: 'number', minimum: 0, description: 'optional watchdog stall threshold in ms' } }, ['driver']) },
     // Phone, Call & SMS proxy tools backed by the host's signed-in CommandAGI platform API client (/phone-lines).
     { name: 'phone_lines', description: 'List phone lines accessible to the signed-in CommandAGI platform account (GET /phone-lines). Read-only.', inputSchema: obj() },
     { name: 'phone_conversations', description: 'List SMS/call conversations on a phone line (GET /phone-lines/:lineId/conversations). Read-only.', inputSchema: obj({ lineId: str('phone line id') }, ['lineId']) },
@@ -2500,6 +2504,58 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
         throw Error(`unknown tool ${name}`);
     }
     /**
+     * Honest hardware commissioning and bench bringup MCP tools (./hardware-cli.mjs).
+     */
+    async function hardwareToolAs(name, args = {}) {
+        if (name === 'hardware_probe') {
+            try {
+                const res = await probeHardwareInterfaces({
+                    ...(args.ports !== undefined ? { ports: args.ports } : {}),
+                    ...(args.devicePaths !== undefined ? { devicePaths: args.devicePaths } : {}),
+                });
+                return text(res);
+            }
+            catch (err) {
+                return {
+                    ...text({
+                        ok: false,
+                        code: err?.exitCode === 2 ? 'invalid_args' : (err?.code ?? 'hardware_probe_failed'),
+                        error: err?.message ?? String(err),
+                    }),
+                    isError: true,
+                };
+            }
+        }
+        if (name === 'hardware_bench') {
+            const rawDuration = args.durationMs;
+            const durationMs = typeof rawDuration === 'number' && Number.isFinite(rawDuration) && rawDuration > 0
+                ? Math.min(rawDuration, 2000)
+                : rawDuration;
+            try {
+                const res = await runHardwareBench({
+                    driver: args.driver,
+                    ...(args.pollHz !== undefined ? { pollHz: args.pollHz } : {}),
+                    ...(args.publishHz !== undefined ? { publishHz: args.publishHz } : {}),
+                    ...(durationMs !== undefined ? { durationMs } : {}),
+                    ...(args.deadmanMs !== undefined ? { deadmanMs: args.deadmanMs } : {}),
+                    ...(args.stallMs !== undefined ? { stallMs: args.stallMs } : {}),
+                });
+                return text(res);
+            }
+            catch (err) {
+                return {
+                    ...text({
+                        ok: false,
+                        code: err?.exitCode === 2 ? 'invalid_args' : (err?.code ?? 'hardware_bench_failed'),
+                        error: err?.message ?? String(err),
+                    }),
+                    isError: true,
+                };
+            }
+        }
+        throw Error(`unknown tool ${name}`);
+    }
+    /**
      * Perishable-first capacity planning MCP tool (planFourTierDispatch / selectCapacityPool).
      */
     async function capacityPlanAs(args = {}) {
@@ -2835,6 +2891,8 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 return await gpuLeaseToolAs(name, who, args ?? {});
             if (name.startsWith('workload_'))
                 return await workloadToolAs(name, who, args ?? {});
+            if (name === 'hardware_probe' || name === 'hardware_bench')
+                return await hardwareToolAs(name, args ?? {});
             if (name === 'capacity_plan')
                 return await capacityPlanAs(args ?? {});
             if (name.startsWith('phone_'))

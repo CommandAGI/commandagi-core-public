@@ -484,6 +484,15 @@ export const Icons = {
       <path d="M20.5 3.5V9H15" />
     </Base>
   ),
+  /** Recurrence / repeat — two opposing arrows in a rounded loop (subscriptions, repeating schedules). */
+  Repeat: (p: IconProps) => (
+    <Base {...p}>
+      <path d="m17 3 3.5 3.5L17 10" />
+      <path d="M3.5 11.5v-1a4 4 0 0 1 4-4h13" />
+      <path d="m7 21-3.5-3.5L7 14" />
+      <path d="M20.5 12.5v1a4 4 0 0 1-4 4h-13" />
+    </Base>
+  ),
   Scale: (p: IconProps) => (
     <Base {...p}>
       <path d="M5 19V9a4 4 0 0 1 4-4h10" />
@@ -527,6 +536,14 @@ export const Icons = {
     <Base {...p}>
       <circle cx="12" cy="8" r="3.5" />
       <path d="M5 20a7 7 0 0 1 14 0" />
+    </Base>
+  ),
+  Users: (p: IconProps) => (
+    <Base {...p}>
+      <circle cx="9.5" cy="8.5" r="3.25" />
+      <path d="M3 20a6.5 6.5 0 0 1 13 0" />
+      <path d="M15.5 5.25a3.25 3.25 0 0 1 0 6.5" />
+      <path d="M17.5 14.2a6.5 6.5 0 0 1 3.5 5.8" />
     </Base>
   ),
   /**
