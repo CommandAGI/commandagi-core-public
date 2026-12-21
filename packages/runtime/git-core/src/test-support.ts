@@ -19,6 +19,17 @@ export const env = {
   GIT_COMMITTER_NAME: "T",
   GIT_COMMITTER_EMAIL: "t@commandagi.com",
   GIT_CONFIG_NOSYSTEM: "1",
+  // Prevent git from spawning a detached `git maintenance run --auto` / `git gc --auto`
+  // that repacks and unlinks packfiles while a test's own `git fsck` reads them.
+  GIT_CONFIG_COUNT: "4",
+  GIT_CONFIG_KEY_0: "gc.auto",
+  GIT_CONFIG_VALUE_0: "0",
+  GIT_CONFIG_KEY_1: "gc.autoDetach",
+  GIT_CONFIG_VALUE_1: "false",
+  GIT_CONFIG_KEY_2: "maintenance.auto",
+  GIT_CONFIG_VALUE_2: "false",
+  GIT_CONFIG_KEY_3: "maintenance.autoDetach",
+  GIT_CONFIG_VALUE_3: "false",
   HOME: os.tmpdir(),
 };
 
