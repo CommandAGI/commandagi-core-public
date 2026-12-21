@@ -118,6 +118,26 @@ function byteLengthOf(text) {
     return text.length * 2;
 }
 
+function cloneSnapshot(value) {
+    if (value === null || typeof value !== 'object')
+        return value;
+    if (typeof structuredClone === 'function') {
+        try {
+            return structuredClone(value);
+        }
+        catch {
+            // Fall through for non-structured-cloneable values.
+        }
+    }
+    if (Array.isArray(value))
+        return value.slice();
+    return { ...value };
+}
+
+function cloneEntry(entry) {
+    return entry ? { ...entry, data: cloneSnapshot(entry.data) } : entry;
+}
+
 /**
  * Create an account-scoped SWR cache with in-memory LRU, optional `localStorage` persistence,
  * in-flight Promise coalescing, silent background revalidation, and generation-guarded mutation
@@ -293,7 +313,7 @@ export function createSwrCache({
             return;
         for (const fn of [...subs]) {
             try {
-                fn(entry);
+                fn(cloneEntry(entry));
             }
             catch {
                 // Listener errors never break cache updates.
@@ -323,7 +343,7 @@ export function createSwrCache({
             return null;
         }
         return {
-            ...entry,
+            ...cloneEntry(entry),
             key,
             ageMs,
             fresh: ageMs <= effFresh,
@@ -335,7 +355,7 @@ export function createSwrCache({
     function set(url, { raw, data, status = 200, contentType = 'application/json', savedAt = now() }, opts = {}) {
         const key = keyFor(url, opts.scope);
         const serialized = typeof raw === 'string' ? raw : JSON.stringify(data);
-        const parsed = data !== undefined ? data : (() => { try { return JSON.parse(serialized); } catch { return serialized; } })();
+        const parsed = data !== undefined ? cloneSnapshot(data) : (() => { try { return JSON.parse(serialized); } catch { return serialized; } })();
         const prevRaw = memory.get(key)?.raw;
         const entry = {
             raw: serialized,
@@ -349,7 +369,7 @@ export function createSwrCache({
         persistEntry(key, entry);
         if (prevRaw !== serialized)
             notify(key, entry);
-        return entry;
+        return cloneEntry(entry);
     }
 
     function makeResponse(entry) {
@@ -434,7 +454,7 @@ export function createSwrCache({
             void startNetworkFetch(url, { ...opts, prevRaw: hit.raw })
                 .then(fresh => {
                     if (fresh.ok && fresh.raw !== hit.raw)
-                        opts.onRevalidate?.(fresh);
+                        opts.onRevalidate?.(cloneEntry(fresh));
                 })
                 .catch(() => { });
             return makeResponse(hit);
@@ -458,7 +478,7 @@ export function createSwrCache({
             void startNetworkFetch(url, { ...opts, prevRaw: hit.raw })
                 .then(fresh => {
                     if (fresh.ok && fresh.raw !== hit.raw)
-                        opts.onUpdate?.(fresh.data);
+                        opts.onUpdate?.(cloneSnapshot(fresh.data));
                 })
                 .catch(() => { });
             return hit.data;
@@ -466,7 +486,7 @@ export function createSwrCache({
         const entry = await startNetworkFetch(url, opts);
         if (!entry.ok)
             throw Error(`${entry.status} ${String(entry.raw ?? '').slice(0, 200)}`);
-        return entry.data;
+        return cloneSnapshot(entry.data);
     }
 
     /** Subscribe to background revalidation updates for `url`. Returns an unsubscribe callback. */
@@ -693,7 +713,7 @@ function writeThreadTailIdb(key, entry, idb) {
             try {
                 const tx = db.transaction(THREAD_TAIL_STORE_NAME, 'readwrite');
                 const store = tx.objectStore(THREAD_TAIL_STORE_NAME);
-                const req = store.put(entry, key);
+                const req = store.put({ ...entry, data: cloneSnapshot(entry?.data) }, key);
                 tx.oncomplete = () => finish(true);
                 req.onerror = () => finish(false);
                 tx.onerror = () => finish(false);
@@ -772,7 +792,7 @@ export async function readPrefetchedThreadTail(threadId, {
         cache.set(url, { raw: idbEntry.raw, data, status: 200, contentType: 'application/json', savedAt: idbEntry.savedAt }, { scope });
         if (idbEntry.revision !== undefined)
             revisions.set(key, idbEntry.revision);
-        return data;
+        return cloneSnapshot(data);
     }
     return null;
 }
@@ -815,7 +835,7 @@ export async function prefetchThreadTail(threadId, {
         cache.set(url, { raw: idbEntry.raw, data, status: 200, contentType: 'application/json', savedAt: idbEntry.savedAt }, { scope });
         if (idbEntry.revision !== undefined)
             revisions.set(key, idbEntry.revision);
-        return data;
+        return cloneSnapshot(data);
     }
 
     if (typeof fetchImpl !== 'function')

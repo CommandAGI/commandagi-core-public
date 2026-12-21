@@ -543,3 +543,297 @@ export function rankByFactorEconomics(entries = []) {
         )
         .map(x => x.row);
 }
+
+// ── perishable continuous capacity vs. marginal cash spend ──
+
+/** Capacity pool classes: fixed-cost decaying windows/hardware vs. metered marginal cash. */
+export const CAPACITY_CLASSES = Object.freeze({ PERISHABLE: 'perishable', MARGINAL: 'marginal' });
+
+const PERISHABLE_MARKERS = new Set(['perishable', 'subscription', 'owned', 'reserved', 'fixed', 'fixed-capacity', 'local', 'lab-gpu', 'cli']);
+const MARGINAL_MARKERS = new Set(['marginal', 'pay-per-token', 'on-demand', 'api', 'cloud-api', 'usage', 'metered', 'payg', 'spot']);
+const BACKGROUND_WORKLOAD_KINDS = new Set(['eval', 'audit', 'fanout', 'indexing']);
+const PERISHABLE_HALF_DECAY_MS = 6 * 3600_000;
+const CONTINUOUS_PERISHABLE_TIME_FACTOR = 0.5;
+
+const clamp01 = (v, fallback = 0) => {
+    if (typeof v !== 'number' || !Number.isFinite(v)) return fallback;
+    if (v <= 0) return 0;
+    if (v >= 1) return 1;
+    return v;
+};
+
+const normalizeTags = raw => {
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    for (const item of raw) {
+        const tag = String(item ?? '').trim().toLowerCase();
+        if (tag) seen.add(tag);
+    }
+    return [...seen];
+};
+
+const hasMarker = (values, set) => values.some(v => v && set.has(v));
+
+/**
+ * Classify and normalize a provider/account/device capacity pool as `'perishable'`
+ * (subscription window, owned GPU, reserved host) or `'marginal'` (pay-per-token API,
+ * on-demand cloud). Pure and non-mutating.
+ */
+export function classifyCapacityPool(pool) {
+    const src = pool && typeof pool === 'object' ? pool : {};
+    const id = String(src.id ?? src.name ?? src.config ?? 'unknown');
+    const tags = normalizeTags(src.tags);
+    const explicitClass = typeof src.capacityClass === 'string' ? src.capacityClass.trim().toLowerCase() : '';
+
+    const rawCost = typeof src.marginalUsdPerUnit === 'number' && Number.isFinite(src.marginalUsdPerUnit) && src.marginalUsdPerUnit >= 0
+        ? src.marginalUsdPerUnit
+        : (typeof src.costPerUnit === 'number' && Number.isFinite(src.costPerUnit) && src.costPerUnit >= 0
+            ? src.costPerUnit
+            : (typeof src.usdPerUnit === 'number' && Number.isFinite(src.usdPerUnit) && src.usdPerUnit >= 0 ? src.usdPerUnit : null));
+
+    const resetsAtMs = typeof src.resetsAtMs === 'number' && Number.isFinite(src.resetsAtMs) && src.resetsAtMs >= 0
+        ? src.resetsAtMs
+        : null;
+
+    const descriptors = [src.billing, src.kind, src.type, src.channel]
+        .filter(v => typeof v === 'string')
+        .map(v => v.trim().toLowerCase())
+        .concat(tags);
+
+    let capacityClass;
+    if (explicitClass === CAPACITY_CLASSES.PERISHABLE || explicitClass === CAPACITY_CLASSES.MARGINAL) {
+        capacityClass = explicitClass;
+    } else if (src.subscription === true || src.owned === true || src.reserved === true || hasMarker(descriptors, PERISHABLE_MARKERS)) {
+        capacityClass = CAPACITY_CLASSES.PERISHABLE;
+    } else if (hasMarker(descriptors, MARGINAL_MARKERS)) {
+        capacityClass = CAPACITY_CLASSES.MARGINAL;
+    } else if (resetsAtMs !== null && !(rawCost > 0)) {
+        capacityClass = CAPACITY_CLASSES.PERISHABLE;
+    } else {
+        capacityClass = CAPACITY_CLASSES.MARGINAL;
+    }
+
+    const hasRemaining = typeof src.remainingRatio === 'number' && Number.isFinite(src.remainingRatio);
+    const hasUtilization = typeof src.utilizationRatio === 'number' && Number.isFinite(src.utilizationRatio);
+    const remainingRatio = hasRemaining
+        ? clamp01(src.remainingRatio, 1)
+        : (hasUtilization ? clamp01(1 - clamp01(src.utilizationRatio, 0), 1) : 1);
+    const utilizationRatio = hasUtilization
+        ? clamp01(src.utilizationRatio, 0)
+        : clamp01(1 - remainingRatio, 0);
+
+    const marginalUsdPerUnit = rawCost !== null ? rawCost : 0;
+    const capabilityScore = typeof src.capabilityScore === 'number' && Number.isFinite(src.capabilityScore)
+        ? clamp01(src.capabilityScore, 0.5)
+        : (typeof src.quality === 'number' && Number.isFinite(src.quality) ? clamp01(src.quality, 0.5) : 0.5);
+    const healthy = src.healthy === undefined ? true : Boolean(src.healthy);
+
+    return {
+        id,
+        capacityClass,
+        remainingRatio,
+        resetsAtMs,
+        utilizationRatio,
+        marginalUsdPerUnit,
+        capabilityScore,
+        healthy,
+        tags,
+    };
+}
+
+/**
+ * Bounded urgency score in `[0, 1]` for utilizing a perishable capacity pool before it decays.
+ * High remaining capacity combined with a near-term reset produces high urgency; owned/reserved
+ * pools with no reset timestamp receive a steady mid-range time factor scaled by idle capacity.
+ * Returns `0` for marginal, unhealthy, exhausted, or already-expired pools.
+ */
+export function scorePerishableUrgency(pool, nowMs = Date.now()) {
+    const norm = classifyCapacityPool(pool);
+    if (norm.capacityClass !== CAPACITY_CLASSES.PERISHABLE) return 0;
+    if (!norm.healthy || !(norm.remainingRatio > 0)) return 0;
+
+    let timeFactor;
+    if (norm.resetsAtMs === null) {
+        timeFactor = CONTINUOUS_PERISHABLE_TIME_FACTOR;
+    } else {
+        const now = typeof nowMs === 'number' && Number.isFinite(nowMs) ? nowMs : Date.now();
+        const remainingMs = norm.resetsAtMs - now;
+        if (!(remainingMs > 0)) return 0;
+        timeFactor = 1 / (1 + remainingMs / PERISHABLE_HALF_DECAY_MS);
+    }
+
+    return clamp01(norm.remainingRatio * timeFactor, 0);
+}
+
+/**
+ * Select the best capacity pool for a workload, balancing decaying perishable capacity against
+ * metered marginal cash spend gated by `opts.remainingGrantUsd`.
+ *
+ * - Background/elastic workloads (`eval`, `audit`, `fanout`, `indexing`) strongly prefer healthy
+ *   perishable pools with remaining capacity (ordered by urgency + capability), falling back to
+ *   marginal pools ranked by `capabilityPerDollar` only when perishable pools are unavailable and
+ *   spend stays within `remainingGrantUsd`.
+ * - Interactive workloads balance capability and perishable availability, using perishable pools
+ *   when `capabilityScore >= task.minCapability` and falling back to marginal pools within grant.
+ *
+ * Never throws on empty pools; returns `{ selected: null, reason: 'no_eligible_pool', capacityClass: null, candidates: [] }`.
+ */
+export function selectCapacityPool(pools, task = {}, opts = {}) {
+    if (!Array.isArray(pools) || !pools.length) {
+        return { selected: null, reason: 'no_eligible_pool', capacityClass: null, candidates: [] };
+    }
+
+    const t = task && typeof task === 'object' ? task : {};
+    const o = opts && typeof opts === 'object' ? opts : {};
+    const kind = typeof t.kind === 'string' && t.kind.trim() ? t.kind.trim().toLowerCase() : 'general';
+    const requiredTags = normalizeTags(t.requiredTags);
+    const minCapability = typeof t.minCapability === 'number' && Number.isFinite(t.minCapability) && t.minCapability >= 0
+        ? t.minCapability
+        : 0;
+    const estimatedUnits = posFinite(t.estimatedUnits) || 1;
+    const verifiedOutcomes = posFinite(t.verifiedOutcomes) || 1;
+    const nowMs = typeof o.nowMs === 'number' && Number.isFinite(o.nowMs) ? o.nowMs : Date.now();
+    const hasGrantCap = typeof o.remainingGrantUsd === 'number' && Number.isFinite(o.remainingGrantUsd);
+    const remainingGrantUsd = hasGrantCap ? o.remainingGrantUsd : Infinity;
+    const isBackground = BACKGROUND_WORKLOAD_KINDS.has(kind);
+    const isInteractive = kind === 'interactive';
+
+    const evaluated = pools.map((raw, index) => {
+        const pool = classifyCapacityPool(raw);
+        const urgency = scorePerishableUrgency(pool, nowMs);
+        const isMarginal = pool.capacityClass === CAPACITY_CLASSES.MARGINAL;
+        const estimatedCostUsd = isMarginal ? pool.marginalUsdPerUnit * estimatedUnits : 0;
+        const capPerDollar = isMarginal
+            ? capabilityPerDollar({
+                quality: pool.capabilityScore,
+                verifiedOutcomes,
+                spendUsd: pool.marginalUsdPerUnit,
+            })
+            : 0;
+        const meetsMinCapability = pool.capabilityScore >= minCapability;
+
+        let ineligibleReason = null;
+        if (!pool.healthy) {
+            ineligibleReason = 'unhealthy';
+        } else if (!(pool.remainingRatio > 0)) {
+            ineligibleReason = 'exhausted';
+        } else if (requiredTags.length && !requiredTags.every(tag => pool.tags.includes(tag))) {
+            ineligibleReason = 'missing_required_tags';
+        } else if (isMarginal && hasGrantCap && (!(remainingGrantUsd > 0) || estimatedCostUsd > remainingGrantUsd)) {
+            ineligibleReason = 'grant_exhausted';
+        }
+
+        const eligible = ineligibleReason === null;
+        let score = 0;
+        if (eligible) {
+            if (!isMarginal) {
+                if (isBackground) score = 0.7 * urgency + 0.3 * pool.capabilityScore;
+                else if (isInteractive) score = 0.7 * pool.capabilityScore + 0.3 * urgency;
+                else score = 0.5 * urgency + 0.5 * pool.capabilityScore;
+            } else {
+                score = capPerDollar;
+            }
+        }
+
+        return {
+            index,
+            pool,
+            eligible,
+            ineligibleReason,
+            urgency,
+            capPerDollar,
+            estimatedCostUsd,
+            meetsMinCapability,
+            score,
+        };
+    });
+
+    const sortPerishable = (a, b) =>
+        b.score - a.score
+        || (isInteractive
+            ? b.pool.capabilityScore - a.pool.capabilityScore || b.urgency - a.urgency
+            : b.urgency - a.urgency || b.pool.capabilityScore - a.pool.capabilityScore)
+        || b.pool.remainingRatio - a.pool.remainingRatio
+        || a.index - b.index;
+
+    const sortMarginal = (a, b) =>
+        (isInteractive && minCapability > 0
+            ? b.pool.capabilityScore - a.pool.capabilityScore || b.capPerDollar - a.capPerDollar
+            : b.capPerDollar - a.capPerDollar || b.pool.capabilityScore - a.pool.capabilityScore)
+        || a.pool.marginalUsdPerUnit - b.pool.marginalUsdPerUnit
+        || a.index - b.index;
+
+    const eligiblePerishable = evaluated.filter(e => e.eligible && e.pool.capacityClass === CAPACITY_CLASSES.PERISHABLE);
+    const eligibleMarginal = evaluated.filter(e => e.eligible && e.pool.capacityClass === CAPACITY_CLASSES.MARGINAL);
+    const capPerishable = eligiblePerishable.filter(e => e.meetsMinCapability).sort(sortPerishable);
+    const capMarginal = eligibleMarginal.filter(e => e.meetsMinCapability).sort(sortMarginal);
+    const grantBlocked = evaluated.some(e => e.ineligibleReason === 'grant_exhausted' && e.meetsMinCapability);
+
+    let chosen = null;
+    let reason = 'no_eligible_pool';
+
+    if (isBackground) {
+        if (capPerishable.length) {
+            chosen = capPerishable[0];
+            reason = 'perishable_urgency';
+        } else if (capMarginal.length) {
+            chosen = capMarginal[0];
+            reason = 'marginal_fallback_perishable_exhausted';
+        } else if (grantBlocked) {
+            reason = 'grant_exhausted';
+        } else if (minCapability > 0 && (eligiblePerishable.length || eligibleMarginal.length)) {
+            reason = 'below_min_capability';
+        }
+    } else if (isInteractive) {
+        if (capPerishable.length) {
+            chosen = capPerishable[0];
+            reason = 'perishable_meets_capability';
+        } else if (capMarginal.length) {
+            chosen = capMarginal[0];
+            reason = eligiblePerishable.length > 0 ? 'marginal_for_capability_threshold' : 'marginal_interactive';
+        } else if (grantBlocked) {
+            reason = 'grant_exhausted';
+        } else if (minCapability > 0 && (eligiblePerishable.length || eligibleMarginal.length)) {
+            reason = 'below_min_capability';
+        }
+    } else {
+        if (capPerishable.length) {
+            chosen = capPerishable[0];
+            reason = 'perishable_preferred';
+        } else if (capMarginal.length) {
+            chosen = capMarginal[0];
+            reason = 'marginal_fallback';
+        } else if (grantBlocked) {
+            reason = 'grant_exhausted';
+        } else if (minCapability > 0 && (eligiblePerishable.length || eligibleMarginal.length)) {
+            reason = 'below_min_capability';
+        }
+    }
+
+    const orderedCandidates = [
+        ...capPerishable,
+        ...capMarginal,
+        ...evaluated.filter(e => e.eligible && !e.meetsMinCapability).sort((a, b) => b.pool.capabilityScore - a.pool.capabilityScore || a.index - b.index),
+        ...evaluated.filter(e => !e.eligible).sort((a, b) => a.index - b.index),
+    ].map(e => ({
+        id: e.pool.id,
+        capacityClass: e.pool.capacityClass,
+        eligible: e.eligible,
+        ineligibleReason: e.ineligibleReason,
+        urgency: e.urgency,
+        capabilityScore: e.pool.capabilityScore,
+        capabilityPerDollar: e.capPerDollar,
+        remainingRatio: e.pool.remainingRatio,
+        marginalUsdPerUnit: e.pool.marginalUsdPerUnit,
+        estimatedCostUsd: e.estimatedCostUsd,
+        meetsMinCapability: e.meetsMinCapability,
+        score: e.score,
+    }));
+
+    return {
+        selected: chosen ? chosen.pool : null,
+        reason,
+        capacityClass: chosen ? chosen.pool.capacityClass : null,
+        candidates: orderedCandidates,
+    };
+}
