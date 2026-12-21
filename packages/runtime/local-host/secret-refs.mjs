@@ -6,12 +6,15 @@
  *
  * Zero external dependencies.
  */
-import { closeSync, fstatSync, openSync, readFileSync } from 'node:fs';
+import { closeSync, constants as fsConstants, fstatSync, openSync, readFileSync } from 'node:fs';
 
 export const SECRET_NAME_PATTERN = /^[A-Z][A-Z0-9_]{0,127}$/;
 
 const SECRET_REF_TEST_RE = /\$\{secret:([A-Z][A-Z0-9_]{0,127})\}/;
-const SECRET_REF_GLOBAL_RE = /\$\{secret:([A-Z][A-Z0-9_]{0,127})\}/g;
+const SECRET_REF_SOURCE = SECRET_REF_TEST_RE.source;
+const OPEN_NOFOLLOW_FLAGS = process.platform !== 'win32'
+    ? fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW
+    : fsConstants.O_RDONLY;
 
 function isPlainObject(value) {
     if (!value || typeof value !== 'object' || Array.isArray(value))
@@ -50,9 +53,8 @@ export function findSecretRefs(input) {
 
     const walk = node => {
         if (typeof node === 'string') {
-            SECRET_REF_GLOBAL_RE.lastIndex = 0;
-            let match;
-            while ((match = SECRET_REF_GLOBAL_RE.exec(node)) !== null) {
+            const re = new RegExp(SECRET_REF_SOURCE, 'g');
+            for (const match of node.matchAll(re)) {
                 names.add(match[1]);
             }
             return;
@@ -85,7 +87,7 @@ function readSecretsFile(file) {
     let fd;
     let raw;
     try {
-        fd = openSync(file, 'r');
+        fd = openSync(file, OPEN_NOFOLLOW_FLAGS);
         const st = fstatSync(fd);
         if (!st.isFile())
             throw new Error(`secretsFile "${file}" must be a regular file`);
@@ -98,6 +100,8 @@ function readSecretsFile(file) {
     catch (err) {
         if (err && err.code === 'ENOENT')
             return {};
+        if (err && err.code === 'ELOOP')
+            throw new Error(`secretsFile "${file}" must not be a symlink`);
         if (err instanceof Error && err.message.startsWith('secretsFile "'))
             throw err;
         throw new Error(`failed to read secretsFile "${file}": ${err?.code ?? 'unknown error'}`);
@@ -228,7 +232,8 @@ export function resolveSecretRefs(input, opts = {}) {
         if (typeof node === 'string') {
             if (!hasSecretRef(node))
                 return node;
-            return node.replace(SECRET_REF_GLOBAL_RE, (match, name) => {
+            const re = new RegExp(SECRET_REF_SOURCE, 'g');
+            return node.replace(re, (match, name) => {
                 const resolved = lookupCached(name);
                 if (resolved === undefined) {
                     missingNames.add(name);

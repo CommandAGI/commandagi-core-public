@@ -1,6 +1,7 @@
 import { createScreens } from './screens.mjs';
 import { closeOrphanStreams } from './orphan-streams.mjs';
 import { watchMemory } from './memory-line.mjs';
+import { timingSafeEqual } from 'node:crypto';
 import http from 'node:http';
 import { createReadStream } from 'node:fs';
 import { stat, readFile, readdir, mkdir, mkdtemp, writeFile, rename, realpath, appendFile, rm } from 'node:fs/promises';
@@ -149,7 +150,12 @@ async function ensureUserDir(dir) {
 function writeGuard(req, token) {
     if (req.headers.origin && req.headers.origin !== `http://${req.headers.host}`)
         return [403, 'writes must come from the commandagi page'];
-    if (req.headers['x-commandagi-window'] !== token)
+    const presented = req.headers['x-commandagi-window'];
+    if (typeof presented !== 'string' || typeof token !== 'string')
+        return [401, 'missing or wrong page token'];
+    const a = Buffer.from(presented, 'utf8');
+    const b = Buffer.from(token, 'utf8');
+    if (a.length !== b.length || !timingSafeEqual(a, b))
         return [401, 'missing or wrong page token'];
     return null;
 }
@@ -1616,9 +1622,14 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
                         return send(400, { ok: false, reason: 'invalid_args', error: 'gpuIndex must be a non-negative integer' }, 'application/json');
                     try {
                         const body = await json();
+                        if (!body || typeof body !== 'object' || Array.isArray(body))
+                            return send(400, { ok: false, reason: 'invalid_args', error: 'request body must be a JSON object' }, 'application/json');
+                        const force = body.force === true;
+                        if (!force && (typeof body.owner !== 'string' || !body.owner.trim()))
+                            return send(400, { ok: false, reason: 'invalid_args', error: 'owner must be a non-empty string unless force is true' }, 'application/json');
                         const result = releaseGpuLease(dirs.user, {
                             gpuIndex: Number(rawIndex),
-                            ...(body.owner !== undefined ? { owner: body.owner } : {}),
+                            owner: force ? undefined : body.owner,
                             jobId: body.jobId ?? null,
                         });
                         if (result.ok)

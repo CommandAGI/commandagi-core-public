@@ -13,20 +13,26 @@
  *
  * Also exports `playbookCli` and `profileCli` for CommandAGI's agent-first CLI.
  */
-import { readdir, readFile, realpath } from 'node:fs/promises';
+import { constants as fsConstants } from 'node:fs';
+import { open, readdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import {
     CODE_MODE_RUNTIMES,
     DEFAULT_MAX_OUTPUT_BYTES,
     DEFAULT_TIMEOUT_MS,
     executeCodeMode,
+    stripDangerousEnvKeys,
 } from './code-mode.mjs';
 import { listProfiles, openProfileSession, readProfile } from './profiles.mjs';
 import { resolveSecretRefs } from './secret-refs.mjs';
 
 const SKILLS_SUBDIR = 'skills';
 const SKILL_FILENAME = 'SKILL.md';
-const PLAYBOOK_NAME_PATTERN = /^[a-z0-9][a-z0-9._-]{0,63}$/;
+export const PLAYBOOK_NAME_PATTERN = /^[a-z0-9][a-z0-9._-]{0,63}$/;
+const FORBIDDEN_FRONTMATTER_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const OPEN_NOFOLLOW_FLAGS = process.platform !== 'win32'
+    ? fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW
+    : fsConstants.O_RDONLY;
 
 const ENTRYPOINTS = Object.freeze([
     { file: 'run.mjs', runtime: 'node' },
@@ -185,6 +191,27 @@ function splitInlineArrayItems(inner) {
     return items;
 }
 
+function assertSafeFrontmatterKey(key) {
+    if (FORBIDDEN_FRONTMATTER_KEYS.has(key))
+        throw new Error(`forbidden frontmatter key "${key}"`);
+    return key;
+}
+
+function assertNoForbiddenKeys(value) {
+    if (!value || typeof value !== 'object')
+        return value;
+    if (Array.isArray(value)) {
+        for (const item of value)
+            assertNoForbiddenKeys(item);
+        return value;
+    }
+    for (const key of Object.keys(value)) {
+        assertSafeFrontmatterKey(key);
+        assertNoForbiddenKeys(value[key]);
+    }
+    return value;
+}
+
 function parseScalar(raw) {
     const value = stripInlineComment(raw);
     if (value === '')
@@ -209,18 +236,22 @@ function parseScalar(raw) {
         return Number(value);
     if (value.startsWith('[') && value.endsWith(']')) {
         try {
-            return JSON.parse(value);
+            return assertNoForbiddenKeys(JSON.parse(value));
         }
-        catch {
+        catch (err) {
+            if (err instanceof Error && err.message.startsWith('forbidden frontmatter key'))
+                throw err;
             const inner = value.slice(1, -1).trim();
             return inner ? splitInlineArrayItems(inner) : [];
         }
     }
     if (value.startsWith('{') && value.endsWith('}')) {
         try {
-            return JSON.parse(value);
+            return assertNoForbiddenKeys(JSON.parse(value));
         }
-        catch {
+        catch (err) {
+            if (err instanceof Error && err.message.startsWith('forbidden frontmatter key'))
+                throw err;
             return value;
         }
     }
@@ -259,7 +290,7 @@ function parseIndentedBlock(lines, startIndex, parentIndent) {
             const kvMatch = rest ? /^([A-Za-z_][A-Za-z0-9_-]*):(?:\s*(.*))?$/.exec(rest) : null;
             if (kvMatch) {
                 const obj = {};
-                obj[kvMatch[1]] = kvMatch[2] !== undefined && kvMatch[2].trim() !== ''
+                obj[assertSafeFrontmatterKey(kvMatch[1])] = kvMatch[2] !== undefined && kvMatch[2].trim() !== ''
                     ? parseScalar(kvMatch[2])
                     : null;
                 while (i < lines.length) {
@@ -274,7 +305,7 @@ function parseIndentedBlock(lines, startIndex, parentIndent) {
                     const subKv = /^([A-Za-z_][A-Za-z0-9_-]*):(?:\s*(.*))?$/.exec(sub.trim());
                     if (!subKv)
                         break;
-                    obj[subKv[1]] = subKv[2] !== undefined && subKv[2].trim() !== ''
+                    obj[assertSafeFrontmatterKey(subKv[1])] = subKv[2] !== undefined && subKv[2].trim() !== ''
                         ? parseScalar(subKv[2])
                         : null;
                     i++;
@@ -303,7 +334,7 @@ function parseIndentedBlock(lines, startIndex, parentIndent) {
             i++;
             continue;
         }
-        const key = kv[1];
+        const key = assertSafeFrontmatterKey(kv[1]);
         const rawVal = kv[2] ?? '';
         if (rawVal.trim() === '') {
             const nested = parseIndentedBlock(lines, i + 1, indent);
@@ -347,7 +378,7 @@ export function parseFrontmatter(md) {
             i++;
             continue;
         }
-        const key = kv[1];
+        const key = assertSafeFrontmatterKey(kv[1]);
         const rawVal = kv[2] ?? '';
         if (rawVal.trim() === '') {
             const nested = parseIndentedBlock(lines, i + 1, indent);
@@ -408,6 +439,22 @@ async function assertContainedRealpath(parentDir, childPath, label) {
     return childReal;
 }
 
+async function readContainedFile(parentReal, filePath, label) {
+    await assertContainedRealpath(parentReal, filePath, label);
+    const safePath = path.join(parentReal, path.basename(filePath));
+    let fh;
+    try {
+        fh = await open(safePath, OPEN_NOFOLLOW_FLAGS);
+        const st = await fh.stat();
+        if (!st.isFile())
+            throw new Error(`invalid ${label}: must be a regular file`);
+        return await fh.readFile('utf8');
+    }
+    finally {
+        await fh?.close();
+    }
+}
+
 /**
  * Scan `<driveDir>/skills/*\/SKILL.md`, detect optional executable entrypoints
  * (`run.mjs` → `node`, `run.py` → `python`, `run.sh` → `bash`), and return
@@ -435,11 +482,11 @@ export async function listPlaybooks(driveDir) {
         const skillPath = path.join(dir, SKILL_FILENAME);
         try {
             assertValidPlaybookName(dirName);
-            const raw = await readFile(skillPath, 'utf8');
             const dirReal = await assertContainedRealpath(skillsDir, dir, `playbook "${dirName}"`);
-            await assertContainedRealpath(dirReal, skillPath, `playbook "${dirName}" SKILL.md`);
+            const raw = await readContainedFile(dirReal, skillPath, `playbook "${dirName}" SKILL.md`);
             const { meta, body } = parseFrontmatter(raw);
-            const { entrypoint, runtime } = await detectEntrypoint(dir, meta);
+            const { entrypoint, runtime } = await detectEntrypoint(dirReal, meta);
+            const publicEntrypoint = entrypoint ? path.join(dir, path.basename(entrypoint)) : null;
             if (entrypoint)
                 await assertContainedRealpath(dirReal, entrypoint, `playbook "${dirName}" entrypoint`);
             playbooks.push({
@@ -448,7 +495,7 @@ export async function listPlaybooks(driveDir) {
                 skillPath,
                 meta,
                 body,
-                entrypoint,
+                entrypoint: publicEntrypoint,
                 runtime,
             });
         }
@@ -468,35 +515,62 @@ export async function listPlaybooks(driveDir) {
  * Returns `{ name, dir, skillPath, meta, body, entrypoint, runtime }`.
  */
 export async function readPlaybook(driveDir, name) {
+    const { playbook } = await readPlaybookInternal(driveDir, name, false);
+    return playbook;
+}
+
+/**
+ * Read a single playbook and its entrypoint source (if any) under one verified
+ * containment check and `O_NOFOLLOW` open, eliminating TOCTOU between inspection
+ * and execution.
+ */
+export async function readPlaybookWithCode(driveDir, name) {
+    return readPlaybookInternal(driveDir, name, true);
+}
+
+async function readPlaybookInternal(driveDir, name, loadCode) {
     const { skillsDir, dir } = playbookDirOf(driveDir, name);
     const skillPath = path.join(dir, SKILL_FILENAME);
     if (path.dirname(skillPath) !== dir)
         throw new Error(`invalid playbook name "${name}": escapes playbook directory`);
 
-    const raw = await readFile(skillPath, 'utf8');
     const dirReal = await assertContainedRealpath(skillsDir, dir, `playbook "${name}"`);
-    await assertContainedRealpath(dirReal, skillPath, `playbook "${name}" SKILL.md`);
+    const raw = await readContainedFile(dirReal, skillPath, `playbook "${name}" SKILL.md`);
 
     const { meta, body } = parseFrontmatter(raw);
-    const { entrypoint, runtime } = await detectEntrypoint(dir, meta);
-    if (entrypoint)
-        await assertContainedRealpath(dirReal, entrypoint, `playbook "${name}" entrypoint`);
+    const { entrypoint, runtime } = await detectEntrypoint(dirReal, meta);
+    const publicEntrypoint = entrypoint ? path.join(dir, path.basename(entrypoint)) : null;
+    let entrypointCode = null;
+    if (entrypoint) {
+        if (loadCode) {
+            entrypointCode = await readContainedFile(dirReal, entrypoint, `playbook "${name}" entrypoint`);
+        }
+        else {
+            await assertContainedRealpath(dirReal, entrypoint, `playbook "${name}" entrypoint`);
+        }
+    }
 
     return {
-        name,
-        dir,
-        skillPath,
-        meta,
-        body,
-        entrypoint,
-        runtime,
+        playbook: {
+            name,
+            dir,
+            skillPath,
+            meta,
+            body,
+            entrypoint: publicEntrypoint,
+            runtime,
+        },
+        entrypointCode,
     };
 }
 
 /**
  * Read and execute a playbook's entrypoint script (`run.mjs`, `run.py`, or `run.sh`)
- * via `executeCodeMode`, passing `PLAYBOOK_ARGS_JSON` in `env` with timeout clamping,
+ * via `executeCodeMode`, passing `PLAYBOOK_ARGS_JSON` in `internalEnv` with timeout clamping,
  * output byte caps, and automatic secret redaction.
+ *
+ * Accepts optional `playbook` and `entrypointCode` from `readPlaybookWithCode` to avoid
+ * re-reading the entrypoint from disk (eliminating TOCTOU).
  */
 export async function runPlaybook(driveDir, name, {
     args = {},
@@ -510,16 +584,29 @@ export async function runPlaybook(driveDir, name, {
     maxOutputBytes = DEFAULT_MAX_OUTPUT_BYTES,
     cwd = null,
     execute = executeCodeMode,
+    playbook: preloadedPlaybook = null,
+    entrypointCode: preloadedCode = null,
 } = {}) {
-    const playbook = await readPlaybook(driveDir, name);
-    if (!playbook.entrypoint || !playbook.runtime)
+    let playbook = preloadedPlaybook;
+    let code = typeof preloadedCode === 'string' ? preloadedCode : null;
+
+    if (!playbook || code === null) {
+        const loaded = await readPlaybookInternal(driveDir, name, true);
+        playbook = loaded.playbook;
+        code = loaded.entrypointCode;
+    }
+    else {
+        assertValidPlaybookName(playbook.name);
+    }
+
+    if (!playbook.entrypoint || !playbook.runtime || code === null)
         throw new Error(`playbook "${name}" has no executable entrypoint (expected run.mjs, run.py, or run.sh)`);
 
-    const code = await readFile(playbook.entrypoint, 'utf8');
+    const safeInputEnv = stripDangerousEnvKeys(env);
     const resolved = resolveSecretRefs(
         {
             args: args ?? {},
-            env: env && typeof env === 'object' ? env : {},
+            env: safeInputEnv,
         },
         {
             ...(secrets !== undefined ? { secrets } : {}),
@@ -535,8 +622,8 @@ export async function runPlaybook(driveDir, name, {
             ? playbook.meta.timeoutMs
             : DEFAULT_TIMEOUT_MS);
 
-    const childEnv = {
-        ...resolved.value.env,
+    const safeEnv = stripDangerousEnvKeys(resolved.value.env);
+    const internalEnv = {
         PLAYBOOK_NAME: playbook.name,
         PLAYBOOK_DIR: playbook.dir,
         PLAYBOOK_ARGS_JSON: serializedArgs,
@@ -553,7 +640,8 @@ export async function runPlaybook(driveDir, name, {
         cwd,
         timeoutMs: effectiveTimeoutMs,
         maxOutputBytes,
-        env: childEnv,
+        env: safeEnv,
+        internalEnv,
         secretValues: mergedSecretValues,
     });
 
