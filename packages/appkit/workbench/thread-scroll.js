@@ -19,7 +19,7 @@ export function createScrollPinState(opts = {}) {
     const src = opts && typeof opts === 'object' ? opts : {};
     const pinned = typeof src.pinned === 'boolean' ? src.pinned : true;
     const unreadCount = Number.isFinite(src.unreadCount) && src.unreadCount > 0
-        ? Math.floor(src.unreadCount)
+        ? Math.min(Number.MAX_SAFE_INTEGER, Math.floor(src.unreadCount))
         : 0;
     const bottomThresholdPx = Number.isFinite(src.bottomThresholdPx) && src.bottomThresholdPx >= 0
         ? src.bottomThresholdPx
@@ -47,6 +47,8 @@ export function onUserScroll(state, metrics) {
         !Number.isFinite(scrollTop)
         || !Number.isFinite(scrollHeight)
         || !Number.isFinite(clientHeight)
+        || scrollHeight < 0
+        || clientHeight <= 0
     ) {
         return base;
     }
@@ -98,7 +100,7 @@ export function onNewMessages(state, count = 1) {
     return {
         state: {
             pinned: false,
-            unreadCount: base.unreadCount + delta,
+            unreadCount: Math.min(Number.MAX_SAFE_INTEGER, base.unreadCount + delta),
             bottomThresholdPx: base.bottomThresholdPx,
         },
         shouldScrollToBottom: false,
@@ -135,10 +137,11 @@ export function jumpToBottom(state) {
  * @returns {number}
  */
 export function resolveMessageJumpIndex(currentIndex, totalMessages, direction) {
-    if (!Number.isFinite(totalMessages) || totalMessages <= 0)
+    const count = Math.floor(totalMessages);
+    if (!Number.isFinite(totalMessages) || count <= 0)
         return -1;
 
-    const last = Math.floor(totalMessages) - 1;
+    const last = count - 1;
     const hasCurrent = Number.isFinite(currentIndex) && currentIndex >= 0;
 
     if (direction === 'prev') {

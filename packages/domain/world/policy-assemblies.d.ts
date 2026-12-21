@@ -185,6 +185,7 @@ export interface SlotStepOutput {
 export interface DispatchAssemblyOptions {
     requireObservationDigest?: boolean;
     standalone?: boolean;
+    registry?: PolicyAssemblyRegistry;
 }
 
 export interface DispatchAssemblyResult {

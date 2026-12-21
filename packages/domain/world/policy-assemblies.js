@@ -32,8 +32,10 @@ export const MORPHOLOGY_INTERFACES = Object.freeze([
 export const BASE_VELOCITY_AXES = Object.freeze(['vx', 'vy', 'vyaw']);
 
 const MORPHOLOGY_SET = new Set(MORPHOLOGY_INTERFACES);
+const BASE_VELOCITY_AXIS_SET = new Set(BASE_VELOCITY_AXES);
 const MOBILE_BASE_TYPES = new Set(['mobile', 'legged', 'wheeled', 'quadruped', 'humanoid']);
 const DEFAULT_BASE_ACTUATORS = Object.freeze(['base.vx', 'base.vy', 'base.vyaw']);
+const FORBIDDEN_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
 
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isNonEmptyString = v => typeof v === 'string' && v.trim().length > 0;
@@ -95,6 +97,10 @@ function normalizeSlots(slotsInput) {
                 continue;
             }
             const name = nameCandidate.trim();
+            if (FORBIDDEN_KEYS.has(name)) {
+                errors.push(makeIssue('invalid_slot_name', `Slot name "${name}" is forbidden.`, { slot: name, index: i }));
+                continue;
+            }
             if (seen.has(name)) {
                 errors.push(makeIssue('duplicate_slot', `Duplicate slot name "${name}".`, { slot: name }));
                 continue;
@@ -105,12 +111,22 @@ function normalizeSlots(slotsInput) {
         return { entries, errors };
     }
     if (isObject(slotsInput)) {
+        const seen = new Set();
         for (const [rawName, raw] of Object.entries(slotsInput)) {
             if (!isNonEmptyString(rawName)) {
                 errors.push(makeIssue('invalid_slot_name', 'Slot name must be a non-empty string.', { slot: rawName }));
                 continue;
             }
             const name = rawName.trim();
+            if (FORBIDDEN_KEYS.has(name)) {
+                errors.push(makeIssue('invalid_slot_name', `Slot name "${name}" is forbidden.`, { slot: name }));
+                continue;
+            }
+            if (seen.has(name)) {
+                errors.push(makeIssue('duplicate_slot', `Duplicate slot name "${name}".`, { slot: name }));
+                continue;
+            }
+            seen.add(name);
             if (!isObject(raw)) {
                 errors.push(makeIssue('invalid_slot', `Slot "${name}" must be an object.`, { slot: name }));
                 continue;
@@ -283,9 +299,18 @@ export function policyToNativeJoint(binding, pos, vel = 0) {
         err.code = 'non_finite_joint_value';
         throw err;
     }
+    const outPos = scale * pos + offset;
+    const outVel = scale * vel;
+    if (!isFiniteNumber(outPos) || !isFiniteNumber(outVel)) {
+        const err = new RangeError(
+            `policyToNativeJoint: calibrated output overflowed to non-finite value (pos=${String(outPos)}, vel=${String(outVel)}).`,
+        );
+        err.code = 'non_finite_joint_value';
+        throw err;
+    }
     return {
-        pos: normZero(scale * pos + offset),
-        vel: normZero(scale * vel),
+        pos: normZero(outPos),
+        vel: normZero(outVel),
     };
 }
 
@@ -310,9 +335,18 @@ export function nativeToPolicyJoint(binding, nativePos, nativeVel = 0) {
         err.code = 'non_finite_joint_value';
         throw err;
     }
+    const outPos = (nativePos - offset) / scale;
+    const outVel = nativeVel / scale;
+    if (!isFiniteNumber(outPos) || !isFiniteNumber(outVel)) {
+        const err = new RangeError(
+            `nativeToPolicyJoint: calibrated output overflowed to non-finite value (pos=${String(outPos)}, vel=${String(outVel)}).`,
+        );
+        err.code = 'non_finite_joint_value';
+        throw err;
+    }
     return {
-        pos: normZero((nativePos - offset) / scale),
-        vel: normZero(nativeVel / scale),
+        pos: normZero(outPos),
+        vel: normZero(outVel),
     };
 }
 
@@ -405,7 +439,10 @@ function resolveSlotSpec(slotName, rawSlot, policyMap, errors) {
         }
     }
 
-    const merged = { ...base, ...rawSlot };
+    const merged = { ...base };
+    for (const [k, v] of Object.entries(rawSlot)) {
+        if (v !== undefined) merged[k] = v;
+    }
     const iface = merged.interface;
     const validInterface = isNonEmptyString(iface) && MORPHOLOGY_SET.has(iface.trim());
     const normalizedInterface = validInterface ? iface.trim() : null;
@@ -523,18 +560,18 @@ export function validatePolicyAssembly(assembly, registry = {}, options = {}) {
         return {
             ok: false,
             errors: [makeIssue('invalid_assembly', 'Assembly must be a plain object.')],
-            slots: {},
+            slots: Object.create(null),
             componentOnlySlots: [],
             hasComponentOnly: false,
             claimedActuators: [],
-            actuatorOwners: {},
+            actuatorOwners: Object.create(null),
             compatibleDevices: [],
             compatibleProfiles: [],
             incompatibleDevices: [],
             requiredSensors: [],
             requiredInputs: [],
             hasBaseVelocity: false,
-            velocityLimitsByDevice: {},
+            velocityLimitsByDevice: Object.create(null),
         };
     }
 
@@ -548,7 +585,7 @@ export function validatePolicyAssembly(assembly, registry = {}, options = {}) {
     const policyMap = normalizeRegistryMap(reg.policies);
     const deviceMap = normalizeRegistryMap(reg.devices);
 
-    const resolvedSlots = {};
+    const resolvedSlots = Object.create(null);
     const slotList = [];
     const componentOnlySlots = [];
     const requiredSensorsSet = new Set();
@@ -636,8 +673,9 @@ export function validatePolicyAssembly(assembly, registry = {}, options = {}) {
 
         for (const slot of slotList) {
             const matching = new Set();
+            const compatibleDeviceSet = slot.compatibleDevices !== null ? new Set(slot.compatibleDevices) : null;
             for (const [devId, device] of deviceMap.entries()) {
-                if (slot.compatibleDevices !== null && !slot.compatibleDevices.includes(devId)) {
+                if (compatibleDeviceSet !== null && !compatibleDeviceSet.has(devId)) {
                     continue;
                 }
                 if (slot.compatibleProfiles !== null) {
@@ -723,7 +761,7 @@ export function validatePolicyAssembly(assembly, registry = {}, options = {}) {
         }
     }
 
-    const actuatorOwners = {};
+    const actuatorOwners = Object.create(null);
     for (const key of [...actuatorOwnersMap.keys()].sort()) {
         actuatorOwners[key] = actuatorOwnersMap.get(key);
     }
@@ -802,7 +840,7 @@ function validateSlotActionValues(slot, rawAction, errors) {
                 range = velLimits[BASE_VELOCITY_AXES[i]];
             } else if (Array.isArray(limits)) {
                 range = limits[i];
-            } else if (isObject(limits) && keys && keys[i] !== undefined) {
+            } else if (isObject(limits) && keys && keys[i] !== undefined && Object.prototype.hasOwnProperty.call(limits, keys[i])) {
                 range = parseLimitEntry(limits[keys[i]]);
             }
 
@@ -868,9 +906,37 @@ function validateSlotActionValues(slot, rawAction, errors) {
             }
         }
 
-        const out = {};
+        const out = Object.create(null);
+        const allowedActuators = !isVelSlot && slot.hasExplicitActuators ? new Set(slot.actuators) : null;
         let slotFailed = false;
         for (const [key, v] of entries) {
+            if (FORBIDDEN_KEYS.has(key)) {
+                slotFailed = true;
+                errors.push(makeIssue(
+                    'invalid_action_key',
+                    `Slot "${slotName}" emitted forbidden action key "${key}".`,
+                    { slot: slotName, key },
+                ));
+                continue;
+            }
+            if (isVelSlot && !BASE_VELOCITY_AXIS_SET.has(key)) {
+                slotFailed = true;
+                errors.push(makeIssue(
+                    'undeclared_actuator',
+                    `Slot "${slotName}" (base.velocity) emitted unexpected action key "${key}".`,
+                    { slot: slotName, key },
+                ));
+                continue;
+            }
+            if (allowedActuators !== null && !allowedActuators.has(key)) {
+                slotFailed = true;
+                errors.push(makeIssue(
+                    'undeclared_actuator',
+                    `Slot "${slotName}" emitted action key "${key}" outside declared actuators.`,
+                    { slot: slotName, key },
+                ));
+                continue;
+            }
             if (!isFiniteNumber(v)) {
                 slotFailed = true;
                 errors.push(makeIssue(
@@ -951,7 +1017,7 @@ export function dispatchAssemblyStep(assembly, observation, outputsBySlot, optio
         ? observation.digest.trim()
         : null;
 
-    const structural = validatePolicyAssembly(assembly, {}, opts);
+    const structural = validatePolicyAssembly(assembly, opts.registry ?? {}, opts);
     if (!structural.ok) {
         return abort(structural.errors, expectedDigest);
     }
@@ -973,6 +1039,7 @@ export function dispatchAssemblyStep(assembly, observation, outputsBySlot, optio
 
     const validatedBySlot = {};
     const observedDigests = new Set();
+    const slotsWithoutDigest = [];
     if (expectedDigest !== null) observedDigests.add(expectedDigest);
     let allDone = slotNames.length > 0;
 
@@ -1040,6 +1107,8 @@ export function dispatchAssemblyStep(assembly, observation, outputsBySlot, optio
                 `Slot "${slotName}" is missing required observation digest.`,
                 { slot: slotName, expected: expectedDigest, actual: null },
             ));
+        } else if (expectedDigest === null) {
+            slotsWithoutDigest.push(slotName);
         }
 
         const validatedAction = validateSlotActionValues(slot, slotOutput.action, errors);
@@ -1054,13 +1123,45 @@ export function dispatchAssemblyStep(assembly, observation, outputsBySlot, optio
         }
     }
 
+    // When observation has no digest, partial attestation is forbidden: if any slot
+    // supplied a digest, every other slot must also supply the matching digest.
+    if (expectedDigest === null && observedDigests.size > 0 && slotsWithoutDigest.length > 0) {
+        const expected = [...observedDigests][0];
+        allDone = false;
+        for (const slotName of slotsWithoutDigest) {
+            errors.push(makeIssue(
+                'observation_digest_mismatch',
+                `Slot "${slotName}" is missing observation digest matching peer digest "${expected}".`,
+                { slot: slotName, expected, actual: null },
+            ));
+        }
+    }
+
     // Strict all-or-nothing abort: never emit a partial combined action.
     if (errors.length > 0) {
         return abort(errors, expectedDigest);
     }
 
     // Combine only after EVERY component slot passed validation.
-    const combinedAction = {};
+    const combinedAction = Object.create(null);
+    const writtenActuators = new Set();
+    const actuatorWriter = new Map();
+    const writeErrors = [];
+    const writeActuator = (targetKey, value, slotName) => {
+        if (writtenActuators.has(targetKey)) {
+            const existingOwner = actuatorWriter.get(targetKey);
+            writeErrors.push(makeIssue(
+                'overlapping_actuators',
+                `Actuator "${targetKey}" collided between slots "${existingOwner}" and "${slotName}" during dispatch.`,
+                { actuator: targetKey, slots: [existingOwner, slotName] },
+            ));
+            return;
+        }
+        writtenActuators.add(targetKey);
+        actuatorWriter.set(targetKey, slotName);
+        combinedAction[targetKey] = value;
+    };
+
     for (const slotName of slotNames) {
         const slot = structural.slots[slotName];
         const act = validatedBySlot[slotName];
@@ -1070,20 +1171,32 @@ export function dispatchAssemblyStep(assembly, observation, outputsBySlot, optio
                     const targetKey = slot.hasExplicitActuators && slot.actuators.length === 3
                         ? slot.actuators[i]
                         : DEFAULT_BASE_ACTUATORS[i];
-                    combinedAction[targetKey] = act[i];
+                    writeActuator(targetKey, act[i], slotName);
                 }
             } else if (slot.hasExplicitActuators && slot.actuators.length === act.length) {
                 for (let i = 0; i < act.length; i++) {
-                    combinedAction[slot.actuators[i]] = act[i];
+                    writeActuator(slot.actuators[i], act[i], slotName);
                 }
             } else {
-                combinedAction[slotName] = [...act];
+                writeActuator(slotName, [...act], slotName);
+            }
+        } else if (slot.interface === 'base.velocity') {
+            for (let i = 0; i < 3; i++) {
+                const axis = BASE_VELOCITY_AXES[i];
+                const targetKey = slot.hasExplicitActuators && slot.actuators.length === 3
+                    ? slot.actuators[i]
+                    : DEFAULT_BASE_ACTUATORS[i];
+                writeActuator(targetKey, act[axis], slotName);
             }
         } else {
             for (const [k, v] of Object.entries(act)) {
-                combinedAction[k] = v;
+                writeActuator(k, v, slotName);
             }
         }
+    }
+
+    if (writeErrors.length > 0) {
+        return abort(writeErrors, expectedDigest);
     }
 
     const resolvedDigest = expectedDigest ?? (observedDigests.size === 1 ? [...observedDigests][0] : null);

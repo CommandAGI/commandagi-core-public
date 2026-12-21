@@ -11,7 +11,7 @@
  * `sample_rate`, `frame_rate`, or `refresh_rate`) are never heuristically
  * converted to percentages.
  */
-export const PERCENT_METRIC_KEYS = Object.freeze(new Set([
+const PERCENT_METRIC_KEY_SET = new Set([
     'success_rate',
     'pass_rate',
     'failure_rate',
@@ -20,7 +20,22 @@ export const PERCENT_METRIC_KEYS = Object.freeze(new Set([
     'hit_rate',
     'conversion_rate',
     'completion_rate',
-]));
+]);
+
+export const PERCENT_METRIC_KEYS = Object.freeze({
+    has(key) {
+        return PERCENT_METRIC_KEY_SET.has(key);
+    },
+    values() {
+        return PERCENT_METRIC_KEY_SET.values();
+    },
+    [Symbol.iterator]() {
+        return PERCENT_METRIC_KEY_SET.values();
+    },
+    get size() {
+        return PERCENT_METRIC_KEY_SET.size;
+    },
+});
 
 const STATUS_COLUMN_KEY_RE = /(?:^|[_-])(?:status|state|health|phase)$/i;
 
@@ -28,8 +43,21 @@ function normalizeKey(key) {
     return typeof key === 'string' ? key.trim().toLowerCase() : '';
 }
 
+function safeToString(value) {
+    if (typeof value === 'string')
+        return value;
+    try {
+        return String(value);
+    }
+    catch {
+        return Object.prototype.toString.call(value);
+    }
+}
+
 function isEmptyCell(value) {
     if (value === null || value === undefined)
+        return true;
+    if (typeof value === 'number' && !Number.isFinite(value))
         return true;
     if (typeof value === 'string')
         return value.trim().length === 0;
@@ -55,11 +83,13 @@ function isStatusColumn(col) {
 export function formatMetricValue(key, value) {
     if (value === null || value === undefined || value === '')
         return '';
+    if (typeof value === 'number' && !Number.isFinite(value))
+        return '';
     const normKey = normalizeKey(key);
-    if (PERCENT_METRIC_KEYS.has(normKey) && typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1) {
+    if (PERCENT_METRIC_KEY_SET.has(normKey) && typeof value === 'number' && value >= 0 && value <= 1) {
         return `${(value * 100).toFixed(1)}%`;
     }
-    return String(value);
+    return safeToString(value);
 }
 
 /**
@@ -91,7 +121,11 @@ export function groupRowsWithMinSize(rows, keyFn, minGroupSize = 3) {
             ungrouped.push(row);
             continue;
         }
-        const key = String(raw).trim();
+        const key = safeToString(raw).trim();
+        if (!key) {
+            ungrouped.push(row);
+            continue;
+        }
         let list = buckets.get(key);
         if (!list) {
             list = [];
@@ -136,7 +170,7 @@ export function dropConstantStatusColumns(columns, rows) {
     const headerSummaries = [];
 
     for (const col of columns) {
-        if (!isStatusColumn(col)) {
+        if (!isStatusColumn(col) || typeof col.key !== 'string' || col.key.length === 0) {
             visibleColumns.push(col);
             continue;
         }
@@ -145,7 +179,10 @@ export function dropConstantStatusColumns(columns, rows) {
         let hasConstant = true;
 
         for (let i = 0; i < rows.length; i++) {
-            const raw = rows[i]?.[key];
+            const row = rows[i];
+            const raw = row != null && typeof row === 'object' && Object.prototype.hasOwnProperty.call(row, key)
+                ? row[key]
+                : undefined;
             if (isEmptyCell(raw)) {
                 hasConstant = false;
                 break;
