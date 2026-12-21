@@ -8440,7 +8440,13 @@
       "pulse-check": "Pulse check",
       "status-update": "Status update",
       "routine-telemetry": "Routine telemetry",
-      "label-all-clear": "{label} · All clear"
+      "label-all-clear": "{label} · All clear",
+      "inference-runtimes": "بيئات تشغيل الاستدلال",
+      "runtime-ready": "جاهز",
+      "runtime-installable": "قابل للتثبيت",
+      "runtime-unsupported": "غير مدعوم",
+      "runtime-badge": "{runtime} · {state}",
+      "live-threads-paused": "متوقف مؤقتًا أو مؤرشف"
     },
     "keys": {
       "view": "عرض",

@@ -346,6 +346,46 @@ function workloadsStrip(list) {
                 h('span', { class: cap === 'perishable' ? 'badge ok' : 'badge neutral' }, cap));
         }));
 }
+let hostWorkloadRuntimes = null, hostWorkloadRuntimesAt = 0, hostWorkloadRuntimesInflight = null;
+function ensureHostWorkloadRuntimes() {
+    const token = ctx?.token?.();
+    if (!token || hostWorkloadRuntimesInflight || (hostWorkloadRuntimesAt && Date.now() - hostWorkloadRuntimesAt < TELEMETRY_FRESH_MS))
+        return;
+    const had = Boolean(hostWorkloadRuntimes?.length);
+    hostWorkloadRuntimesInflight = fetch('/host/workloads/runtimes', { headers: { 'x-commandagi-window': token } })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+        if (d && Array.isArray(d.runtimes))
+            hostWorkloadRuntimes = d.runtimes;
+    }, () => { /* unavailable: hosts card stays without runtime capabilities */ })
+        .finally(() => {
+        hostWorkloadRuntimesAt = Date.now();
+        hostWorkloadRuntimesInflight = null;
+        if ((had || hostWorkloadRuntimes?.length) && ctx?.current?.()?.kind === 'devices')
+            ctx.render();
+    });
+}
+function runtimesStrip(runtimes) {
+    if (!Array.isArray(runtimes))
+        return null;
+    const entries = runtimes.filter(r => r && typeof r.runtime === 'string' && r.runtime.trim());
+    if (!entries.length)
+        return null;
+    const stateLabel = state => state === 'ready'
+        ? l10n('workbench.ui.runtime-ready', 'Ready')
+        : state === 'installable'
+            ? l10n('workbench.ui.runtime-installable', 'Installable')
+            : l10n('workbench.ui.runtime-unsupported', 'Unsupported');
+    const stateClass = state => state === 'ready' ? 'ok' : state === 'installable' ? 'warn' : 'neutral';
+    return h('div', { class: 'devices-telemetry-wrap devices-runtimes' },
+        h('div', { class: 'devices-telemetry muted' }, l10n('workbench.ui.inference-runtimes', 'Inference runtimes')),
+        h('div', { class: 'devices-gpu-alerts' }, entries.map(r => {
+            const name = r.runtime.trim();
+            const title = [r.binary, r.reason].filter(Boolean).join(' · ');
+            return h('span', { class: `badge ${stateClass(r.state)}`, ...(title ? { title } : {}), 'data-runtime': name, 'data-runtime-state': r.state || 'unsupported' },
+                l10n('workbench.ui.runtime-badge', '{runtime} · {state}', { runtime: name, state: stateLabel(r.state) }));
+        })));
+}
 function hostsCard() {
     const state = networkState(), card = h('section', { class: 'card devices-hosts' }, h('h3', {}, l10n('workbench.ui.hosts', 'Hosts')));
     if (!ctx.token()) {
@@ -359,6 +399,7 @@ function hostsCard() {
     }
     ensureHostTelemetry();
     ensureHostWorkloads();
+    ensureHostWorkloadRuntimes();
     const relay = state.self.relay ?? { on: false, state: 'off' }, rent = rentWords(state.self.platform?.rental);
     const telLine = t => {
         const s = formatHostTelemetry(t);
@@ -377,8 +418,10 @@ function hostsCard() {
     for (const m of (account.hosts ?? []).filter(m => !m.hostId || !paired.has(m.hostId)))
         rows.push(h('tr', {}, h('td', {}, h('span', { class: 'dot' + (m.link === 'live' ? ' online' : '') }), m.name), h('td', { class: 'muted' }, m.hostId ?? m.id), h('td', {}, l10n('workbench.ui.account-kind', 'Account · {kind}', { kind: m.kind })), h('td', { class: 'muted' }, l10n('workbench.ui.link-last-seen-platform', '{link} · last seen {seen}{platform, select, none {} other { · {platform}}}', { link: m.link === 'live' ? l10n('workbench.ui.live', 'Live') : m.link === 'offline' ? l10n('workbench.ui.offline', 'Offline') : m.link === 'never-connected' ? l10n('workbench.ui.never-connected', 'Never connected') : l10n('workbench.ui.state-unknown', 'State unknown'), seen: since(m.lastSeenAt), platform: m.platform || 'none' }), telLine(m.telemetry)), h('td', {}, m.hostId ? h('span', { class: 'muted', title: l10n('workbench.ui.a-commandagi-host-pair-it-a', 'A commandagi host: pair it (a link from it) to reach it') }, l10n('workbench.ui.pair-to-reach', 'Pair to reach')) : null)));
     const workloads = workloadsStrip(hostWorkloads);
+    const runtimes = runtimesStrip(hostWorkloadRuntimes);
     card.append(h('table', {}, h('tbody', {}, rows)),
         ...(workloads ? [workloads] : []),
+        ...(runtimes ? [runtimes] : []),
         h('div', { class: 'toolbar' }, h('label', { title: l10n('workbench.ui.the-machines-your-account-lists-read', 'The machines your account lists (read with the account key this host holds)') }, checkbox({ checked: accountListing(), onChange: e => setAccountListing(e.target.checked) }), l10n('workbench.ui.list-my-account-s-hosts', ' list my account\'s hosts')), button(relay.on ? l10n('workbench.ui.turn-off', 'Turn off') : l10n('workbench.ui.make-this-host-reachable', 'Make this host reachable'), ctx.act(async () => { await networkAction('relay', { on: !relay.on }); ctx.render(); }), { class: 'quiet', title: l10n('workbench.ui.a-paired-host-may-list-this-folder', 'A paired host may list this folder, read its files and see its units and channels; opening a channel here also needs a standing grant on this host naming that host\'s person (commandagi grant add --principal person:<name>@<their host id> …). It uses the account key this host holds, and dials out only.') }), button(l10n('workbench.ui.offer-this-host', 'Offer this host'), () => void offerHost(), { class: 'quiet', title: l10n('workbench.ui.pair-offer-hint', 'Make a link that the other host opens') }), button(l10n('workbench.ui.accept-a-link-from-another-host-ask', 'Accept a link from another host…'), e => openPairing('', e.currentTarget), { class: 'quiet', title: l10n('workbench.ui.pair-accept-hint', 'Paste the link that the other host made'), 'data-operation-open': 'acceptPairing' }),
         // The other half of "available to rent": the machines you can borrow are the marketplace's own directory (one
         // surface, owner decision 2026-09-18), so this opens it rather than drawing a second grid of the same offers here.

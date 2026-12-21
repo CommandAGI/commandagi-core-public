@@ -8440,7 +8440,13 @@
       "pulse-check": "Pulse check",
       "status-update": "Status update",
       "routine-telemetry": "Routine telemetry",
-      "label-all-clear": "{label} · All clear"
+      "label-all-clear": "{label} · All clear",
+      "inference-runtimes": "Inferenz-Laufzeiten",
+      "runtime-ready": "Bereit",
+      "runtime-installable": "Installierbar",
+      "runtime-unsupported": "Nicht unterstützt",
+      "runtime-badge": "{runtime} · {state}",
+      "live-threads-paused": "Pausiert oder archiviert"
     },
     "keys": {
       "view": "Ansicht",

@@ -9327,7 +9327,13 @@
       "pulse-check": "Pulse check",
       "status-update": "Status update",
       "routine-telemetry": "Routine telemetry",
-      "label-all-clear": "{label} · All clear"
+      "label-all-clear": "{label} · All clear",
+      "inference-runtimes": "推理运行时",
+      "runtime-ready": "就绪",
+      "runtime-installable": "可安装",
+      "runtime-unsupported": "不支持",
+      "runtime-badge": "{runtime} · {state}",
+      "live-threads-paused": "已暂停或已归档"
     },
     "paramValues": {
       "file": {

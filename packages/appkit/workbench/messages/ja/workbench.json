@@ -8440,7 +8440,13 @@
       "pulse-check": "Pulse check",
       "status-update": "Status update",
       "routine-telemetry": "Routine telemetry",
-      "label-all-clear": "{label} · All clear"
+      "label-all-clear": "{label} · All clear",
+      "inference-runtimes": "推論ランタイム",
+      "runtime-ready": "利用可能",
+      "runtime-installable": "インストール可能",
+      "runtime-unsupported": "非対応",
+      "runtime-badge": "{runtime} · {state}",
+      "live-threads-paused": "一時停止またはアーカイブ済み"
     },
     "keys": {
       "view": "表示",

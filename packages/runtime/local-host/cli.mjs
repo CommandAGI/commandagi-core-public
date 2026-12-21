@@ -8,6 +8,7 @@ import { gpuCli } from './gpu-cli.mjs';
 import { workloadCli } from './workload-cli.mjs';
 import { hardwareCli } from './hardware-cli.mjs';
 import { capacityCli } from './capacity-cli.mjs';
+import { replayCli } from './replay-cli.mjs';
 /**
  * `commandagi` — this computer's host from a terminal (docs/devices.md § the host).
  *
@@ -393,6 +394,7 @@ ${FLEET_USAGE}
 
 3. agent — local agent CLIs, threads, tasks, web & code sandbox
   commandagi agents [list|signin|start|join|leave|tasks|supervise|usage|ask|stop|close|terminal|launch]
+  commandagi replay --from <sourceThreadId> --to <targetThreadId> --file <path|-> [--operator <name>] [--note <text>] [--json]
   commandagi playbook [ls|show <name>|run <name> [--args '<json>'] [--dir <driveDir>] [--timeout <ms>] [--json]]
   commandagi pulse [--dir <driveDir>] [--json]
   commandagi task update <id | address> [--status S] [--priority P] [--title T] [--folder F]
@@ -1452,6 +1454,7 @@ const COMMAND = {
     gpu: rest => gpuCli(rest, { userDir: userDir() }),
     workload: rest => workloadCli(rest, { userDir: userDir() }),
     capacity: rest => capacityCli(rest),
+    replay: rest => replayCli(rest),
     hardware: rest => hardwareCli(rest),
     host: groupRouter('host', HOST_SUBCOMMANDS),
     eng: groupRouter('eng', ENG_SUBCOMMANDS),

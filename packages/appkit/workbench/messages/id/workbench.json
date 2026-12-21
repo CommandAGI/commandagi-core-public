@@ -8440,7 +8440,13 @@
       "pulse-check": "Pulse check",
       "status-update": "Status update",
       "routine-telemetry": "Routine telemetry",
-      "label-all-clear": "{label} · All clear"
+      "label-all-clear": "{label} · All clear",
+      "inference-runtimes": "Runtime inferensi",
+      "runtime-ready": "Siap",
+      "runtime-installable": "Dapat diinstal",
+      "runtime-unsupported": "Tidak didukung",
+      "runtime-badge": "{runtime} · {state}",
+      "live-threads-paused": "Dijeda atau diarsipkan"
     },
     "keys": {
       "view": "Lihat",
