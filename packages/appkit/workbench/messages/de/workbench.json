@@ -8417,7 +8417,18 @@
       "pulse-escalate": "escalate",
       "pulse-warn": "warn",
       "pulse-info": "info",
-      "showing-top-count-of-total": "Showing top {shown} of {total}"
+      "showing-top-count-of-total": "Showing top {shown} of {total}",
+      "ann-no-agent-pane": "Für diese Ansicht ist kein verknüpfter Agentenbereich geöffnet — Anmerkung gespeichert",
+      "hide-sidebar": "Seitenleiste ausblenden",
+      "hide-details": "Details ausblenden",
+      "ops-factory-design": "Fabrikdesign-Modus",
+      "mandate-rollup": "Mandate",
+      "mandates-summary-counts": "{mandates, plural, one {# Mandat} other {# Mandate}} · {objectives, plural, one {# Ziel} other {# Ziele}}",
+      "mandates-need-attention": "{count} brauchen Aufmerksamkeit",
+      "healthy-items-folded": "+{count} unauffällige eingeklappt",
+      "mandate-attention-count": "{count} markiert",
+      "mandate-clear": "In Ordnung",
+      "more-mandates-count": "+{count} weitere Mandate"
     },
     "keys": {
       "view": "Ansicht",

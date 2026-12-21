@@ -8417,7 +8417,18 @@
       "pulse-escalate": "escalate",
       "pulse-warn": "warn",
       "pulse-info": "info",
-      "showing-top-count-of-total": "Showing top {shown} of {total}"
+      "showing-top-count-of-total": "Showing top {shown} of {total}",
+      "ann-no-agent-pane": "Aucun volet d'agent lié n'est ouvert pour cette vue — annotation enregistrée",
+      "hide-sidebar": "Masquer la barre latérale",
+      "hide-details": "Masquer les détails",
+      "ops-factory-design": "Mode conception d'usine",
+      "mandate-rollup": "Mandats",
+      "mandates-summary-counts": "{mandates, plural, one {# mandat} other {# mandats}} · {objectives, plural, one {# objectif} other {# objectifs}}",
+      "mandates-need-attention": "{count} à traiter",
+      "healthy-items-folded": "+{count} conformes repliés",
+      "mandate-attention-count": "{count} signalés",
+      "mandate-clear": "Aucun problème",
+      "more-mandates-count": "+{count} mandats supplémentaires"
     },
     "keys": {
       "view": "Affichage",

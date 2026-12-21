@@ -9304,7 +9304,18 @@
       "pulse-escalate": "escalate",
       "pulse-warn": "warn",
       "pulse-info": "info",
-      "showing-top-count-of-total": "Showing top {shown} of {total}"
+      "showing-top-count-of-total": "Showing top {shown} of {total}",
+      "ann-no-agent-pane": "No hay un panel de agente vinculado abierto para esta vista — anotación guardada",
+      "hide-sidebar": "Ocultar barra lateral",
+      "hide-details": "Ocultar detalles",
+      "ops-factory-design": "Modo de diseño de fábrica",
+      "mandate-rollup": "Mandatos",
+      "mandates-summary-counts": "{mandates, plural, one {# mandato} other {# mandatos}} · {objectives, plural, one {# objetivo} other {# objetivos}}",
+      "mandates-need-attention": "{count} requieren atención",
+      "healthy-items-folded": "+{count} en buen estado ocultos",
+      "mandate-attention-count": "{count} señalados",
+      "mandate-clear": "Sin incidencias",
+      "more-mandates-count": "+{count} mandatos más"
     },
     "paramValues": {
       "file": {

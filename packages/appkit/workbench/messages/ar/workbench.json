@@ -8417,7 +8417,18 @@
       "pulse-escalate": "escalate",
       "pulse-warn": "warn",
       "pulse-info": "info",
-      "showing-top-count-of-total": "Showing top {shown} of {total}"
+      "showing-top-count-of-total": "Showing top {shown} of {total}",
+      "ann-no-agent-pane": "لا توجد لوحة وكيل مرتبطة مفتوحة لهذا العرض — تم حفظ التعليق التوضيحي",
+      "hide-sidebar": "إخفاء الشريط الجانبي",
+      "hide-details": "إخفاء التفاصيل",
+      "ops-factory-design": "وضع تصميم المصنع",
+      "mandate-rollup": "التكليفات",
+      "mandates-summary-counts": "{mandates, plural, one {تكليف واحد} two {تكليفان} other {# تكليفات}} · {objectives, plural, one {هدف واحد} two {هدفان} other {# أهداف}}",
+      "mandates-need-attention": "{count} تحتاج إلى انتباه",
+      "healthy-items-folded": "+{count} سليمة مطوية",
+      "mandate-attention-count": "{count} مُعلَّمة",
+      "mandate-clear": "سليم",
+      "more-mandates-count": "+{count} تكليفات إضافية"
     },
     "keys": {
       "view": "عرض",

@@ -8417,7 +8417,18 @@
       "pulse-escalate": "escalate",
       "pulse-warn": "warn",
       "pulse-info": "info",
-      "showing-top-count-of-total": "Showing top {shown} of {total}"
+      "showing-top-count-of-total": "Showing top {shown} of {total}",
+      "ann-no-agent-pane": "このビューに連携されたエージェントペインが開いていません — 注釈を保存しました",
+      "hide-sidebar": "サイドバーを隠す",
+      "hide-details": "詳細を隠す",
+      "ops-factory-design": "ファクトリー設計モード",
+      "mandate-rollup": "委任事項",
+      "mandates-summary-counts": "{mandates, plural, other {# 件の委任事項}} · {objectives, plural, other {# 件の目標}}",
+      "mandates-need-attention": "{count} 件が要対応",
+      "healthy-items-folded": "+{count} 件の正常項目を折りたたみ済み",
+      "mandate-attention-count": "{count} 件にフラグ",
+      "mandate-clear": "問題なし",
+      "more-mandates-count": "ほか +{count} 件の委任事項"
     },
     "keys": {
       "view": "表示",

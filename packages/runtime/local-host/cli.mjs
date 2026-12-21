@@ -7,6 +7,7 @@ import { pulseCli } from './pulse-cli.mjs';
 import { gpuCli } from './gpu-cli.mjs';
 import { workloadCli } from './workload-cli.mjs';
 import { hardwareCli } from './hardware-cli.mjs';
+import { capacityCli } from './capacity-cli.mjs';
 /**
  * `commandagi` — this computer's host from a terminal (docs/devices.md § the host).
  *
@@ -414,6 +415,7 @@ ${FLEET_USAGE}
   commandagi host screens add|list|remove
   commandagi gpu [ls|acquire|release|stuck] [--dir <path>] [--json]
   commandagi workload [ls|register|remove|probe] [--dir <path>] [--json]
+  commandagi capacity plan --file <path|-> [--remaining-grant-usd <n>] [--json]
   commandagi hardware [probe|bench] [--driver <id>] [--json]
 
 6. eng — engineering group (commandagi eng <threed|fea|slicer|electronics|firmware|kicad|spice|layout|route|fabricate|diff|release|testplan|rollout|3dxml|jt|plcopen|automationml> …)
@@ -1449,6 +1451,7 @@ const COMMAND = {
     pulse: rest => pulseCli(rest, { driveDir: process.cwd() }),
     gpu: rest => gpuCli(rest, { userDir: userDir() }),
     workload: rest => workloadCli(rest, { userDir: userDir() }),
+    capacity: rest => capacityCli(rest),
     hardware: rest => hardwareCli(rest),
     host: groupRouter('host', HOST_SUBCOMMANDS),
     eng: groupRouter('eng', ENG_SUBCOMMANDS),

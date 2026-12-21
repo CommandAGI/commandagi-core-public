@@ -8417,7 +8417,18 @@
       "pulse-escalate": "escalate",
       "pulse-warn": "warn",
       "pulse-info": "info",
-      "showing-top-count-of-total": "Showing top {shown} of {total}"
+      "showing-top-count-of-total": "Showing top {shown} of {total}",
+      "ann-no-agent-pane": "Tidak ada panel agen tertaut yang terbuka untuk tampilan ini — anotasi disimpan",
+      "hide-sidebar": "Sembunyikan bilah samping",
+      "hide-details": "Sembunyikan detail",
+      "ops-factory-design": "Mode desain pabrik",
+      "mandate-rollup": "Mandat",
+      "mandates-summary-counts": "{mandates, plural, other {# mandat}} · {objectives, plural, other {# tujuan}}",
+      "mandates-need-attention": "{count} perlu perhatian",
+      "healthy-items-folded": "+{count} sehat dilipat",
+      "mandate-attention-count": "{count} ditandai",
+      "mandate-clear": "Aman",
+      "more-mandates-count": "+{count} mandat lainnya"
     },
     "keys": {
       "view": "Lihat",
