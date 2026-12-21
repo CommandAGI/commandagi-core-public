@@ -200,12 +200,16 @@ export function createTelemetryBus(opts = {}) {
         lastFrameAt = timestamp;
         setLatestForTopic(topic, frame);
 
-        if (isFirst)
+        if (isFirst) {
             resetBuckets(timestamp);
-        else
+            buckets[bucketIndex]++;
+            windowTotal++;
+        }
+        else if (timestamp >= bucketStartMs - rateWindowMs) {
             advanceBuckets(timestamp);
-        buckets[bucketIndex]++;
-        windowTotal++;
+            buckets[bucketIndex]++;
+            windowTotal++;
+        }
 
         notifySubscribers(frame);
         return frame;
@@ -406,6 +410,7 @@ const { parentPort, workerData } = require('node:worker_threads');
 
 const pollHz = Math.max(1, Math.min(${MAX_POLL_HZ}, Number(workerData.pollHz) || ${DEFAULT_POLL_HZ}));
 const publishHz = Math.max(1, Math.min(${MAX_POLL_HZ}, Number(workerData.publishHz) || ${DEFAULT_PUBLISH_HZ}));
+const maxTopics = Math.max(1, Math.floor(Number(workerData.maxTopics) || ${DEFAULT_MAX_TOPICS}));
 const defaultTopic = workerData.topic ? String(workerData.topic) : 'telemetry';
 const userData = workerData.userData;
 const pollIntervalMs = Math.max(1, Math.round(1000 / pollHz));
@@ -438,8 +443,17 @@ function recordSample(sample, tsMs) {
     }
     const frame = { seq: ++seq, tsMs: frameTs, topic, payload };
     lastFrame = frame;
-    if (pendingByTopic.has(topic))
+    if (pendingByTopic.has(topic)) {
         dropped++;
+        pendingByTopic.delete(topic);
+    }
+    else if (pendingByTopic.size >= maxTopics) {
+        const oldestKey = pendingByTopic.keys().next().value;
+        if (oldestKey !== undefined) {
+            pendingByTopic.delete(oldestKey);
+            dropped++;
+        }
+    }
     pendingByTopic.set(topic, frame);
     pendingCount++;
 }
@@ -532,12 +546,14 @@ runPollTick();
 export function createIsolatedTelemetryWorker(opts = {}) {
     const pollHz = boundedHz(opts.pollHz, DEFAULT_POLL_HZ, MAX_POLL_HZ, 'pollHz');
     const publishHz = boundedHz(opts.publishHz, DEFAULT_PUBLISH_HZ, MAX_POLL_HZ, 'publishHz');
+    const maxTopics = positiveInt(opts.maxTopics, DEFAULT_MAX_TOPICS, 'maxTopics');
     const topic = opts.topic === undefined || opts.topic === null ? 'telemetry' : String(opts.topic);
     const ownsBus = !opts.bus;
     const bus = opts.bus ?? createTelemetryBus({
         capacity: opts.capacity,
         stallMs: opts.stallMs,
         rateWindowMs: opts.rateWindowMs,
+        maxTopics,
         now: opts.now
     });
     const onSnapshot = typeof opts.onSnapshot === 'function' ? opts.onSnapshot : null;
@@ -550,6 +566,7 @@ export function createIsolatedTelemetryWorker(opts = {}) {
             workerData: {
                 pollHz,
                 publishHz,
+                maxTopics,
                 topic,
                 userData: opts.workerData
             }
@@ -564,11 +581,13 @@ export function createIsolatedTelemetryWorker(opts = {}) {
             workerData: {
                 pollHz,
                 publishHz,
+                maxTopics,
                 topic,
                 userData: opts.workerData
             }
         });
     }
+    worker.unref();
 
     let running = true;
     let terminated = false;

@@ -445,7 +445,7 @@ export const TOOLS = [
     { name: 'workload_list', description: 'List all registered llm_inference workloads on this host with capacityClass and sanitized endpoint metadata. Read-only.', inputSchema: obj() },
     { name: 'workload_register', description: 'Validate and register an llm_inference workload on this host. Refuses plaintext secrets (use ${secret:NAME} or secretRef) and insecure non-localhost HTTP endpoints.', inputSchema: obj({ workload: { type: 'object', description: 'llm_inference workload specification (id, backend, model, endpoint?, engine?, hostId?, sshTarget?, gpuCount?, maxConcurrency?, capacityClass?, billing?, reserved?, owned?, marginalUsdPerMtok?, healthy?, tags?, secretRef?, headers?)' } }, ['workload']), principal: true },
     { name: 'workload_remove', description: 'Idempotently remove a registered llm_inference workload by id.', inputSchema: obj({ id: str('registered workload id to remove') }, ['id']), principal: true },
-    { name: 'workload_probe', description: 'Probe a registered llm_inference workload OpenAI-compatible <endpoint>/models URL with strict timeout, redirect rejection, bounded reads, and edge-only ${secret:NAME} resolution. Read-only.', inputSchema: obj({ id: str('registered workload id to probe'), timeoutMs: { type: 'number', exclusiveMinimum: 0, maximum: 60000, description: 'optional probe timeout in ms (default 5000, max 60000)' } }, ['id']) },
+    { name: 'workload_probe', description: 'Probe a registered llm_inference workload OpenAI-compatible <endpoint>/models URL with strict timeout, redirect rejection, bounded reads, and edge-only ${secret:NAME} resolution. Read-only; requires a verified principal when the workload has a secretRef.', inputSchema: obj({ id: str('registered workload id to probe'), timeoutMs: { type: 'number', exclusiveMinimum: 0, maximum: 60000, description: 'optional probe timeout in ms (default 5000, max 60000)' } }, ['id']) },
     // Honest local hardware discovery and bench bringup verification (./hardware-cli.mjs).
     { name: 'hardware_probe', description: 'Honestly discover attached serial devices, GPUs, and busy-guard port/device conflicts on this host. Read-only.', inputSchema: obj({ ports: { type: 'array', items: { type: 'integer', minimum: 1, maximum: 65535 }, description: 'optional TCP ports to check for exclusive busy-guard conflicts' }, devicePaths: { type: 'array', items: { type: 'string' }, description: 'optional explicit device paths to check for exclusive busy-guard conflicts' } }) },
     { name: 'hardware_bench', description: 'Run an isolated worker_threads telemetry soak and deadman-halt latch verification for a driver on this host (durationMs clamped to <= 2000 ms). Read-only.', inputSchema: obj({ driver: str('driver identifier to benchmark'), pollHz: { type: 'number', exclusiveMinimum: 0, description: 'optional telemetry polling rate in Hz' }, publishHz: { type: 'number', exclusiveMinimum: 0, description: 'optional telemetry publish rate in Hz' }, durationMs: { type: 'number', exclusiveMinimum: 0, maximum: 2000, description: 'optional soak duration in ms (clamped to <= 2000 ms)' }, deadmanMs: { type: 'number', exclusiveMinimum: 0, description: 'optional deadman timeout in ms (default 400)' }, stallMs: { type: 'number', minimum: 0, description: 'optional watchdog stall threshold in ms' } }, ['driver']) },
@@ -535,6 +535,8 @@ const unlisted = async () => [...(await declared().catch(() => ({ tools: [] })))
 const listed = async () => [...TOOLS, ...(await operationTools().catch(() => [])).filter(t => LISTED_OPERATIONS.has(t.name))];
 const NO_PRINCIPAL = 'this connection has no principal credential, so it can read but not act. An account grants a principal with `commandagi grant add` (which issues its credential once) or `commandagi grant token`; give it to the agent as COMMANDAGI_CREDENTIAL (the relay sends it), or sign an account credential for an agent in the cloud';
 const GRAPH_MAX_NODES = 200;
+const MAX_CONCURRENT_HARDWARE_BENCH = 2;
+let activeHardwareBench = 0;
 /** Folders a folder listing for a graph does not go into, and how many files it names at most. */
 const HEAVY = new Set(['node_modules', '.git']), LIST_MAX = 5000;
 const refusal = (message, status = 422) => Object.assign(Error(message), { status });
@@ -2496,6 +2498,8 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
             const workload = getWorkload(dirs.user, args.id);
             if (!workload)
                 return { ...text({ ok: false, code: 'not_found', error: `unknown workload "${args.id}"` }), isError: true };
+            if ((workload.secretRef || workload.endpointInfo?.secretRef) && !who)
+                throw Error(NO_PRINCIPAL);
             const res = await probeWorkload(workload, {
                 ...(args.timeoutMs !== undefined ? { timeoutMs: args.timeoutMs } : {}),
             });
@@ -2508,6 +2512,30 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
      */
     async function hardwareToolAs(name, args = {}) {
         if (name === 'hardware_probe') {
+            if (args.devicePaths !== undefined) {
+                if (!Array.isArray(args.devicePaths)) {
+                    return {
+                        ...text({
+                            ok: false,
+                            code: 'invalid_args',
+                            error: 'devicePaths must be an array of /dev/ paths',
+                        }),
+                        isError: true,
+                    };
+                }
+                for (const raw of args.devicePaths) {
+                    if (typeof raw !== 'string' || !raw.startsWith('/dev/') || raw.includes('\0') || raw.includes('..')) {
+                        return {
+                            ...text({
+                                ok: false,
+                                code: 'invalid_args',
+                                error: `devicePath must start with /dev/ and contain no ".." or null bytes (got ${JSON.stringify(raw)})`,
+                            }),
+                            isError: true,
+                        };
+                    }
+                }
+            }
             try {
                 const res = await probeHardwareInterfaces({
                     ...(args.ports !== undefined ? { ports: args.ports } : {}),
@@ -2527,10 +2555,21 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
             }
         }
         if (name === 'hardware_bench') {
+            if (activeHardwareBench >= MAX_CONCURRENT_HARDWARE_BENCH) {
+                return {
+                    ...text({
+                        ok: false,
+                        code: 'busy',
+                        error: `too many concurrent hardware_bench runs (max ${MAX_CONCURRENT_HARDWARE_BENCH})`,
+                    }),
+                    isError: true,
+                };
+            }
             const rawDuration = args.durationMs;
             const durationMs = typeof rawDuration === 'number' && Number.isFinite(rawDuration) && rawDuration > 0
                 ? Math.min(rawDuration, 2000)
                 : rawDuration;
+            activeHardwareBench++;
             try {
                 const res = await runHardwareBench({
                     driver: args.driver,
@@ -2551,6 +2590,9 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                     }),
                     isError: true,
                 };
+            }
+            finally {
+                activeHardwareBench--;
             }
         }
         throw Error(`unknown tool ${name}`);

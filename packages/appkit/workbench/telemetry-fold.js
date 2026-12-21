@@ -66,7 +66,9 @@ const ALERT_STATUSES = new Set([
 ]);
 
 const ALERT_JSON_KEY_RE = /^(?:error|errors|err|fatal|halt|halted|escalate|escalated|escalation|critical|alert|alerts|failed|failure|failures|panic|oom|crash|crashed|breach|warning|warnings)$/i;
+const BOOLEAN_HEALTH_JSON_KEY_RE = /^(?:ok|healthy|allClear|all_clear|passed)$/i;
 const STATUS_JSON_KEY_RE = /^(?:status|state|level|severity|verdict|health)$/i;
+const PROSE_JSON_KEY_RE = /^(?:message|detail|reason|title|summary|error)$/i;
 
 const BENIGN_PAIR_RE = /\b(?:errors?|err|failures?|failed|halts?|halted|escalations?|escalated|alerts?|warnings?|critical|fatal|crashes?)\s*[:=]\s*(?:0|false|null|none|ok)\b/gi;
 const BENIGN_COUNT_RE = /\b(?:0|no)\s+(?:errors?|failures?|alerts?|warnings?|halts?|escalations?|crashes?)\b/gi;
@@ -205,6 +207,15 @@ function isBenignAlertValue(value) {
     return false;
 }
 
+function stringContainsAlert(value) {
+    if (typeof value !== 'string' || !value)
+        return false;
+    const scrubbed = value
+        .replace(BENIGN_PAIR_RE, ' ')
+        .replace(BENIGN_COUNT_RE, ' ');
+    return ALERT_TEXT_RE.test(scrubbed);
+}
+
 function jsonContainsAlert(node, depth = 0) {
     if (depth > MAX_JSON_DEPTH || node === null || typeof node !== 'object')
         return false;
@@ -213,7 +224,11 @@ function jsonContainsAlert(node, depth = 0) {
     for (const [key, value] of Object.entries(node)) {
         if (ALERT_JSON_KEY_RE.test(key) && !isBenignAlertValue(value))
             return true;
-        if (STATUS_JSON_KEY_RE.test(key) && typeof value === 'string' && ALERT_STATUSES.has(normLower(value)))
+        if (BOOLEAN_HEALTH_JSON_KEY_RE.test(key) && value === false)
+            return true;
+        if (STATUS_JSON_KEY_RE.test(key) && typeof value === 'string' && (ALERT_STATUSES.has(normLower(value)) || stringContainsAlert(value)))
+            return true;
+        if (PROSE_JSON_KEY_RE.test(key) && stringContainsAlert(value))
             return true;
         if (value !== null && typeof value === 'object' && jsonContainsAlert(value, depth + 1))
             return true;
@@ -226,10 +241,7 @@ function textContainsAlert(rawText, parsedJson) {
         return false;
     if (parsedJson !== null)
         return jsonContainsAlert(parsedJson);
-    const scrubbed = rawText
-        .replace(BENIGN_PAIR_RE, ' ')
-        .replace(BENIGN_COUNT_RE, ' ');
-    return ALERT_TEXT_RE.test(scrubbed);
+    return stringContainsAlert(rawText);
 }
 
 function collectTelemetryKeyHits(node, hits, depth = 0) {

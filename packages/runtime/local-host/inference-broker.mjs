@@ -38,6 +38,7 @@ export const MAX_PROBE_TIMEOUT_MS = 60_000;
 export const MAX_PROBE_RESPONSE_BYTES = 256 * 1024;
 
 const STORE_VERSION = 1;
+const INFERENCE_ENV_SECRET_PREFIX = 'COMMANDAGI_INFERENCE_';
 const LOCK_STALE_MS = 10_000;
 const LOCK_MAX_WAIT_MS = 5_000;
 const LOCK_MAX_ATTEMPTS = 250;
@@ -150,7 +151,7 @@ function writeStoreAtomic(dir, store, nowMs) {
     mkdirSync(dir, { recursive: true });
     const file = workloadsPath(dir);
     const tmp = `${file}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
-    const serializable = {};
+    const serializable = Object.create(null);
     for (const id of Object.keys(store.workloads).sort())
         serializable[id] = store.workloads[id];
     const payload = JSON.stringify({
@@ -186,10 +187,14 @@ function formatWorkload(record) {
 }
 
 function scrubSecret(text, secretValue) {
-    const s = String(text ?? '');
+    let s = String(text ?? '');
     if (!secretValue || typeof secretValue !== 'string')
         return s;
-    return s.split(secretValue).join('[REDACTED]');
+    s = s.split(secretValue).join('[REDACTED]');
+    const stripped = secretValue.replace(/^bearer\s+/i, '').trim();
+    if (stripped && stripped !== secretValue)
+        s = s.split(stripped).join('[REDACTED]');
+    return s;
 }
 
 function normalizeTimeoutMs(raw) {
@@ -374,10 +379,22 @@ export async function probeWorkload(workload, opts = {}) {
     let secretValue = null;
     if (endpointInfo.secretRef) {
         const secretName = endpointInfo.secretRef;
+        const hasExplicitSecrets = opts?.secrets !== undefined || opts?.secretsFile !== undefined;
+        const isAllowedEnvSecret = secretName.startsWith(INFERENCE_ENV_SECRET_PREFIX);
+        if (!hasExplicitSecrets && !isAllowedEnvSecret) {
+            return {
+                ok: false,
+                status: null,
+                latencyMs: elapsedMs(),
+                models: [],
+                capacityClass,
+                error: `secret reference "${secretName}" is not permitted from environment; use ${INFERENCE_ENV_SECRET_PREFIX}* or pass secrets/secretsFile`,
+            };
+        }
         let resolved;
         try {
             resolved = resolveSecretValue(secretName, {
-                env: opts?.env,
+                env: isAllowedEnvSecret ? opts?.env : {},
                 secrets: opts?.secrets,
                 secretsFile: opts?.secretsFile,
             });

@@ -113,7 +113,7 @@ const HELD_ASK_MS = 1500;
 /** How long a host waits for the cloud to take the word of a post that says now. */
 const CLOUD_WORD_MS = 10000;
 const SEALS_ANCHORED = 'seals-anchored.json';
-const HOST_PRIVATE = ['mcp.json', 'host.json', 'principals.json', 'focus.json', SEALS_ANCHORED, MOVES_FILE];
+const HOST_PRIVATE = ['mcp.json', 'host.json', 'principals.json', 'focus.json', SEALS_ANCHORED, MOVES_FILE, 'workloads.json', 'workloads.json.lock', 'gpu-leases.json', 'gpu-leases.json.lock'];
 /**
  * The host's own state under the user folder: the files above (`moves.json`: the moves its rename made, ./moves.mjs),
  * the sync journals (`sync/`, ./sync.mjs), the agent

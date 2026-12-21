@@ -304,6 +304,8 @@ function evaluateAllowanceSignals(allowances, spendByAllowance, at, t, actions) 
     const spendMap = isObject(spendByAllowance) ? spendByAllowance : {};
     for (const al of allowances) {
         if (!isObject(al)) continue;
+        const status = nonEmptyStr(al.state) ? al.state.trim().toLowerCase() : null;
+        if (status === 'paused') continue;
         const allowanceId = nonEmptyStr(al.id) ? al.id.trim() : (nonEmptyStr(al.allowanceId) ? al.allowanceId.trim() : null);
         if (!allowanceId) continue;
         const usdPerMonth = al.usdPerMonth;

@@ -45,7 +45,7 @@ function normalizeObjectivesDoc(state) {
     return null;
 }
 
-function normalizeAllowances(raw) {
+export function normalizeAllowances(raw) {
     if (!Array.isArray(raw)) return [];
     const out = [];
     for (const row of raw) {
@@ -68,20 +68,26 @@ function normalizeAllowances(raw) {
             : nonEmptyStr(row.thread)
                 ? row.thread.trim()
                 : undefined;
+        const threadId = nonEmptyStr(row.threadId) ? row.threadId.trim() : undefined;
+        const threadIds = Array.isArray(row.threadIds)
+            ? row.threadIds.filter(nonEmptyStr).map(t => t.trim())
+            : undefined;
         out.push({
             id,
             usdPerMonth,
             ...(spentUsd !== null && spentUsd >= 0 ? { spentUsd } : {}),
             ...(owner ? { owner } : {}),
             ...(label ? { label } : {}),
+            ...(threadId ? { threadId } : {}),
+            ...(threadIds && threadIds.length > 0 ? { threadIds } : {}),
         });
     }
     return out;
 }
 
 function normalizeSpendMap(raw) {
-    if (!isObject(raw)) return {};
-    const out = {};
+    const out = Object.create(null);
+    if (!isObject(raw)) return out;
     for (const [k, v] of Object.entries(raw)) {
         const n = finiteNumber(v);
         if (n !== null && n >= 0) out[k] = n;
@@ -163,7 +169,10 @@ function extractPulseAttentionByObjectiveId(pulse) {
         if (!id) continue;
         const prev = byId.get(id);
         if (!prev || PULSE_SEVERITY_RANK[sev] < PULSE_SEVERITY_RANK[prev.severity]) {
-            byId.set(id, { severity: sev, title: nonEmptyStr(action.title) ? action.title.trim() : null });
+            const title = nonEmptyStr(action.title)
+                ? action.title.trim()
+                : (nonEmptyStr(action.reason) ? action.reason.trim() : null);
+            byId.set(id, { severity: sev, title });
         }
     }
     return byId.size > 0 ? byId : null;
@@ -183,15 +192,20 @@ function overlayPulseAttention(items, pulse) {
         const existingRank = Object.prototype.hasOwnProperty.call(PULSE_SEVERITY_RANK, existingSev)
             ? PULSE_SEVERITY_RANK[existingSev]
             : 4;
-        const nextSeverity = PULSE_SEVERITY_RANK[flag.severity] < existingRank
+        const upgraded = PULSE_SEVERITY_RANK[flag.severity] < existingRank;
+        const nextSeverity = upgraded
             ? flag.severity
             : (existingSev || flag.severity);
+        const existingReason = item.attentionReason ?? item.attention_reason;
+        const nextReason = upgraded
+            ? (flag.title ?? existingReason ?? null)
+            : (existingReason ?? flag.title);
         changed = true;
         return {
             ...item,
             needsAttention: true,
             attentionSeverity: nextSeverity,
-            attentionReason: item.attentionReason ?? item.attention_reason ?? flag.title,
+            attentionReason: nextReason,
         };
     });
     return changed ? out : items;
@@ -222,7 +236,7 @@ function resolveMandateTitles(src, options = {}) {
     if (raw instanceof Map || isObject(raw)) return raw;
     const mandates = options.mandates ?? pickField(src, 'mandates');
     if (!Array.isArray(mandates) || mandates.length === 0) return undefined;
-    const map = {};
+    const map = Object.create(null);
     for (const m of mandates) {
         if (!isObject(m) || !nonEmptyStr(m.id)) continue;
         const title = nonEmptyStr(m.title)

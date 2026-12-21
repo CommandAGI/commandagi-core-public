@@ -23,9 +23,10 @@ const BACKEND_SET = new Set(INFERENCE_BACKENDS);
 
 const PERISHABLE_BACKENDS = new Set(['local', 'ssh', 'cli_subscription']);
 
-const SECRET_PLACEHOLDER_RE = /^\$\{secret:([A-Za-z_][A-Za-z0-9_.-]*)\}$/;
-const SECRET_REF_NAME_RE = /^[A-Za-z_][A-Za-z0-9_.:/-]*$/;
+const SECRET_PLACEHOLDER_RE = /^\$\{secret:([A-Z][A-Z0-9_]{0,127})\}$/;
+const SECRET_REF_NAME_RE = /^[A-Z][A-Z0-9_]{0,127}$/;
 const RAW_SECRET_PREFIX_RE = /^(?:sk-|pk_live_|rk_live_|ghp_|gho_|github_pat_|aiza|akia|xox[abp]-|bearer\s+)/i;
+const FORBIDDEN_IDS = new Set(['__proto__', 'constructor', 'prototype']);
 
 const FORBIDDEN_SECRET_KEYS = new Set([
     'apikey',
@@ -88,13 +89,53 @@ const parseSecretPlaceholder = value => {
     return match ? match[1] : null;
 };
 
+const stripBrackets = hostname => String(hostname ?? '').toLowerCase().replace(/^\[|\]$/g, '');
+
+const parseIpv4Octets = host => {
+    const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
+    if (!m) return null;
+    const octets = m.slice(1).map(Number);
+    return octets.every(n => n >= 0 && n <= 255) ? octets : null;
+};
+
+const isAlwaysBlockedHost = hostname => {
+    const h = stripBrackets(hostname).replace(/\.+$/, '');
+    if (!h) return true;
+    const v4 = parseIpv4Octets(h);
+    if (v4) {
+        const [a, b] = v4;
+        if (a === 0) return true;                              // 0.0.0.0/8 unspecified
+        if (a === 169 && b === 254) return true;               // 169.254.0.0/16 link-local / cloud metadata
+        if (a >= 224) return true;                             // 224.0.0.0/4 multicast + 240.0.0.0/4 reserved
+        return false;
+    }
+    if (h === '::' || h === '0:0:0:0:0:0:0:0') return true;    // unspecified IPv6
+    if (h.startsWith('::ffff:')) return true;                  // IPv4-mapped IPv6 bypass
+    if (/^fe[89ab][0-9a-f]:/.test(h)) return true;             // fe80::/10 link-local IPv6
+    if (/^ff[0-9a-f]{2}:/.test(h)) return true;                // ff00::/8 multicast IPv6
+    if (h === 'metadata.google.internal' || h.endsWith('.metadata.google.internal')) return true;
+    return false;
+};
+
 const isLocalhostHost = hostname => {
-    const h = String(hostname ?? '').toLowerCase().replace(/^\[|\]$/g, '');
-    return h === 'localhost'
-        || h === '127.0.0.1'
-        || h === '::1'
-        || h === '0.0.0.0'
-        || h.endsWith('.localhost');
+    const h = stripBrackets(hostname).replace(/\.+$/, '');
+    if (h === 'localhost' || h.endsWith('.localhost') || h === '::1') return true;
+    const v4 = parseIpv4Octets(h);
+    return Boolean(v4 && v4[0] === 127);                       // 127.0.0.0/8 loopback
+};
+
+const isPrivateRfc1918Host = hostname => {
+    const h = stripBrackets(hostname).replace(/\.+$/, '');
+    const v4 = parseIpv4Octets(h);
+    if (v4) {
+        const [a, b] = v4;
+        if (a === 10) return true;                             // 10.0.0.0/8
+        if (a === 172 && b >= 16 && b <= 31) return true;      // 172.16.0.0/12
+        if (a === 192 && b === 168) return true;               // 192.168.0.0/16
+        return false;
+    }
+    if (/^f[cd][0-9a-f]{2}:/.test(h)) return true;             // fc00::/7 unique local IPv6
+    return false;
 };
 
 function scanForPlaintextSecrets(obj, pathPrefix, foundRefs) {
@@ -138,7 +179,7 @@ function validateSecretRef(raw) {
     return trimmed;
 }
 
-function validateAndParseEndpoint(raw) {
+function validateAndParseEndpoint(raw, backend = null) {
     if (raw === undefined || raw === null) return null;
     if (typeof raw !== 'string') {
         throw badRequest('workload field "endpoint" must be a URL string', 'invalid_endpoint');
@@ -157,7 +198,18 @@ function validateAndParseEndpoint(raw) {
         throw badRequest('workload endpoint must not embed credentials in the URL', 'plaintext_secret');
     }
 
+    if (isAlwaysBlockedHost(url.hostname)) {
+        throw badRequest(
+            `workload endpoint host "${url.hostname}" is not allowed (unspecified, link-local, IPv4-mapped IPv6, and multicast addresses are blocked)`,
+            'insecure_endpoint',
+        );
+    }
+
     const isLocal = isLocalhostHost(url.hostname);
+    const isPrivate = isPrivateRfc1918Host(url.hostname);
+    const allowLoopback = backend === 'local' || backend === 'ssh';
+    const allowPrivate = backend === 'local' || backend === 'ssh';
+
     if (url.protocol === 'http:') {
         if (!isLocal) {
             throw badRequest(
@@ -165,9 +217,29 @@ function validateAndParseEndpoint(raw) {
                 'insecure_endpoint',
             );
         }
+        if (!allowLoopback) {
+            throw badRequest(
+                `loopback http:// endpoint "${url.origin}" is not allowed for backend "${backend}"`,
+                'insecure_endpoint',
+            );
+        }
     } else if (url.protocol !== 'https:') {
         throw badRequest(
             `workload endpoint protocol "${url.protocol}" is not allowed; use https:// (or http:// for localhost)`,
+            'insecure_endpoint',
+        );
+    }
+
+    if (isLocal && !allowLoopback) {
+        throw badRequest(
+            `loopback endpoint "${url.origin}" is not allowed for backend "${backend}"`,
+            'insecure_endpoint',
+        );
+    }
+
+    if (isPrivate && !allowPrivate) {
+        throw badRequest(
+            `private network endpoint "${url.origin}" is not allowed for backend "${backend}"`,
             'insecure_endpoint',
         );
     }
@@ -260,6 +332,9 @@ export function validateInferenceWorkload(spec) {
     if (!id) {
         throw badRequest('workload requires a non-empty "id"', 'missing_id');
     }
+    if (FORBIDDEN_IDS.has(id)) {
+        throw badRequest(`workload id "${id}" is reserved`, 'invalid_id');
+    }
 
     const kind = spec.kind === undefined || spec.kind === null
         ? 'llm_inference'
@@ -286,7 +361,7 @@ export function validateInferenceWorkload(spec) {
     }
     const engine = trimOrNull(spec.engine);
 
-    const parsedEndpoint = validateAndParseEndpoint(spec.endpoint);
+    const parsedEndpoint = validateAndParseEndpoint(spec.endpoint, backend);
 
     if (spec.hostId !== undefined && spec.hostId !== null && typeof spec.hostId !== 'string') {
         throw badRequest('workload field "hostId" must be a string when provided', 'invalid_host_id');
@@ -369,7 +444,7 @@ export function validateInferenceWorkload(spec) {
  */
 export function inferenceEndpointOf(workload) {
     const normalized = validateInferenceWorkload(workload);
-    const parsed = validateAndParseEndpoint(normalized.endpoint);
+    const parsed = validateAndParseEndpoint(normalized.endpoint, normalized.backend);
     const secretRef = normalized.secretRef ?? null;
 
     return {
