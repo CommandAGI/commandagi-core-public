@@ -7,6 +7,7 @@
 import { createElement as h, useCallback, useEffect, useRef, useState } from 'react';
 import { DEFAULT_DWELL_MS, prefetchThreadTail } from '../../prefetch.js';
 import { clearComposerDraft, loadComposerDraft, saveComposerDraft } from '../../composer-draft.js';
+import { isRoutineTelemetryMessage, summarizeTelemetryMessage } from '../../telemetry-fold.js';
 import { l10n } from '../../i18n.js';
 import { Checkbox } from '../../../ui/src/components/Checkbox.tsx';
 import { fieldSmall } from '../fields.js';
@@ -130,6 +131,36 @@ const safeDraftStorage = () => {
     }
 };
 
+/**
+ * One message row inside a live thread's transcript. Routine telemetry, heartbeat,
+ * pulse, and verbose tool-status dumps are wrapped in a default-collapsed native
+ * `<details>` with a crisp one-line `<summary>`; human messages, alerts, and normal
+ * replies always render inline.
+ */
+export function LiveChatMessage({ entry }) {
+    const rawText = String(entry?.text ?? '');
+    // i18n-ignore: who spoke and what was said, as recorded
+    const prefix = `${clock(entry?.t)} ${entry?.from ?? ''}${entry?.to ? ` → ${entry.to.join(', ')}` : ''}: `;
+    if (isRoutineTelemetryMessage(entry)) {
+        return h('li', { className: 'py-0.5', 'data-telemetry-folded': '' },
+            h('details', { className: 'group' },
+                h('summary', {
+                    className: 'text-muted hover:text-text-soft flex cursor-pointer list-none items-center gap-1.5 select-none',
+                    'data-telemetry-summary': '',
+                },
+                    h('span', { className: 'inline-block text-[10px] transition-transform group-open:rotate-90', 'aria-hidden': true }, '▸'),
+                    h('span', { className: 'shrink-0' }, prefix),
+                    h('span', { className: 'min-w-0 truncate' }, summarizeTelemetryMessage(entry))),
+                h('pre', {
+                    className: 'border-line bg-surface-2 text-muted mt-1 max-h-48 overflow-auto border p-2 font-mono text-[11px] whitespace-pre-wrap break-words',
+                    'data-telemetry-body': '',
+                }, rawText)));
+    }
+    return h('li', { className: 'py-0.5' },
+        h('span', { className: 'text-muted' }, prefix),
+        rawText.slice(0, 600));
+}
+
 /** One thread opened: its members, its tasks, its conversation as it grows, and a box that posts into it. */
 function OpenThread({ thread, workbench, onPosted }) {
     const lastSentMessageId = lastSentIdOf(thread);
@@ -158,9 +189,7 @@ function OpenThread({ thread, workbench, onPosted }) {
                 id: m.id, state: stateWords(m), task: m.task ? l10n('workbench.ui.member-on-task', ' · on "{task}"', { task: taskName(m.task) }) : '',
                 who: m.via ? m.via : m.signIn ? l10n('workbench.ui.sign-in-name', 'Sign-in {name}', { name: m.signIn }) : l10n('workbench.ui.default-sign-in', 'Default sign-in'), cost: m.costUsd === null ? '' : ` · ${moneyWords(m.costUsd)}`
             })))),
-        h('ol', { className: 'border-line max-h-64 overflow-auto border p-2', 'data-live-chat': thread.id }, thread.last.map((r, i) => h('li', { key: `${r.t}-${i}`, className: 'py-0.5' },
-            // i18n-ignore: who spoke and what was said, as recorded
-            h('span', { className: 'text-muted' }, `${clock(r.t)} ${r.from ?? ''}${r.to ? ` → ${r.to.join(', ')}` : ''}: `), String(r.text ?? '').slice(0, 600)))),
+        h('ol', { className: 'border-line max-h-64 overflow-auto border p-2', 'data-live-chat': thread.id }, thread.last.map((r, i) => h(LiveChatMessage, { key: `${r.t}-${i}`, entry: r }))),
         h('div', { className: 'flex flex-wrap items-center gap-2' },
             h('select', { className: fieldSmall, value: to, 'aria-label': l10n('workbench.ui.live-post-to', 'Post to'), onChange: e => setTo(e.target.value) },
                 h('option', { value: 'members' }, l10n('workbench.ui.live-to-every-member', 'Every member')),

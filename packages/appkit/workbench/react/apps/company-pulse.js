@@ -6,11 +6,17 @@
  * alongside `company.jsx`.
  */
 import { PULSE_SEVERITIES, evaluateBusinessPulse } from '../../../../domain/world/business-runtime.js';
+import { groupByMandate, summarizeAttentionQueue } from '../../../../domain/world/artifacts.js';
 
 export { PULSE_SEVERITIES };
 
 /** Maximum number of actions shown in the compact Business Pulse summary strip. */
 export const MAX_VISIBLE_PULSE_ACTIONS = 5;
+
+/** Maximum number of mandate groups shown in the compact Mandate Rollup strip. */
+export const MAX_VISIBLE_MANDATES = 6;
+
+const PULSE_SEVERITY_RANK = Object.freeze({ halt: 0, escalate: 1, warn: 2, info: 3 });
 
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nonEmptyStr = s => typeof s === 'string' && s.trim().length > 0;
@@ -139,4 +145,129 @@ export function pulseSeverityCounts(pulse) {
 export function topPulseActions(pulse, limit = MAX_VISIBLE_PULSE_ACTIONS) {
     const actions = Array.isArray(pulse?.actions) ? pulse.actions : [];
     return actions.slice(0, Math.max(0, limit));
+}
+
+function extractPulseAttentionByObjectiveId(pulse) {
+    const actions = Array.isArray(pulse?.actions) ? pulse.actions : [];
+    if (actions.length === 0) return null;
+    const byId = new Map();
+    for (const action of actions) {
+        if (!isObject(action) || action.category !== 'objective') continue;
+        const sev = typeof action.severity === 'string' ? action.severity.toLowerCase() : '';
+        if (sev !== 'halt' && sev !== 'escalate' && sev !== 'warn') continue;
+        const id = nonEmptyStr(action.data?.objectiveId)
+            ? action.data.objectiveId.trim()
+            : (typeof action.subject === 'string' && action.subject.startsWith('objective:')
+                ? action.subject.slice('objective:'.length).trim()
+                : '');
+        if (!id) continue;
+        const prev = byId.get(id);
+        if (!prev || PULSE_SEVERITY_RANK[sev] < PULSE_SEVERITY_RANK[prev.severity]) {
+            byId.set(id, { severity: sev, title: nonEmptyStr(action.title) ? action.title.trim() : null });
+        }
+    }
+    return byId.size > 0 ? byId : null;
+}
+
+function overlayPulseAttention(items, pulse) {
+    const byId = extractPulseAttentionByObjectiveId(pulse);
+    if (!byId || items.length === 0) return items;
+    let changed = false;
+    const out = items.map(item => {
+        const id = nonEmptyStr(item.id) ? item.id.trim() : '';
+        const flag = id ? byId.get(id) : undefined;
+        if (!flag) return item;
+        const existingSev = typeof item.attentionSeverity === 'string'
+            ? item.attentionSeverity.toLowerCase()
+            : (typeof item.attention_severity === 'string' ? item.attention_severity.toLowerCase() : '');
+        const existingRank = Object.prototype.hasOwnProperty.call(PULSE_SEVERITY_RANK, existingSev)
+            ? PULSE_SEVERITY_RANK[existingSev]
+            : 4;
+        const nextSeverity = PULSE_SEVERITY_RANK[flag.severity] < existingRank
+            ? flag.severity
+            : (existingSev || flag.severity);
+        changed = true;
+        return {
+            ...item,
+            needsAttention: true,
+            attentionSeverity: nextSeverity,
+            attentionReason: item.attentionReason ?? item.attention_reason ?? flag.title,
+        };
+    });
+    return changed ? out : items;
+}
+
+function collectCompanyItems(src, options = {}) {
+    let rawItems;
+    if (Array.isArray(options.items)) {
+        rawItems = options.items;
+    } else if (Array.isArray(options.objectives)) {
+        rawItems = options.objectives;
+    } else {
+        const doc = normalizeObjectivesDoc(src);
+        const objectives = doc ? doc.objectives : [];
+        const rawInitiatives = pickField(src, 'initiatives');
+        const initiatives = Array.isArray(rawInitiatives) ? rawInitiatives : [];
+        rawItems = initiatives.length > 0 ? objectives.concat(initiatives) : objectives;
+    }
+    const items = [];
+    for (const item of rawItems) {
+        if (isObject(item)) items.push(item);
+    }
+    return overlayPulseAttention(items, options.pulse);
+}
+
+function resolveMandateTitles(src, options = {}) {
+    const raw = options.mandateTitles ?? pickField(src, 'mandateTitles');
+    if (raw instanceof Map || isObject(raw)) return raw;
+    const mandates = options.mandates ?? pickField(src, 'mandates');
+    if (!Array.isArray(mandates) || mandates.length === 0) return undefined;
+    const map = {};
+    for (const m of mandates) {
+        if (!isObject(m) || !nonEmptyStr(m.id)) continue;
+        const title = nonEmptyStr(m.title)
+            ? m.title.trim()
+            : (nonEmptyStr(m.name) ? m.name.trim() : '');
+        if (title) map[m.id.trim()] = title;
+    }
+    return Object.keys(map).length > 0 ? map : undefined;
+}
+
+/**
+ * Roll up a company's objectives and initiatives under their parent mandates,
+ * ordering mandates with `needsAttentionCount > 0` first and items within each
+ * mandate by "needs a look" severity/recency.
+ *
+ * Accepts either a flat state object or a `{ view, company }` pair from `company.jsx`.
+ * Pass `opts.pulse` (already computed by `deriveCompanyPulse`) to reflect pulse-detected
+ * stalls/escalations without re-evaluating the pulse.
+ */
+export function deriveCompanyMandateRollup(state, opts = {}) {
+    const src = isObject(state) ? state : {};
+    const options = isObject(opts) ? opts : {};
+    const items = collectCompanyItems(src, options);
+    if (items.length === 0) return [];
+    const mandateTitles = resolveMandateTitles(src, options);
+    return groupByMandate(items, {
+        ...(mandateTitles ? { mandateTitles } : {}),
+        ...(nonEmptyStr(options.unassignedTitle) ? { unassignedTitle: options.unassignedTitle } : {}),
+    });
+}
+
+/**
+ * Summarize a company's attention queue across objectives and initiatives so
+ * healthy/idle items fold cleanly when a company has 50-500 live objectives.
+ *
+ * Accepts either a flat state object or a `{ view, company }` pair from `company.jsx`.
+ * Pass `opts.pulse` to include pulse-detected stalls/escalations without extra work.
+ */
+export function deriveCompanyAttentionSummary(state, opts = {}) {
+    const src = isObject(state) ? state : {};
+    const options = isObject(opts) ? opts : {};
+    const items = collectCompanyItems(src, options);
+    return summarizeAttentionQueue(items, {
+        ...(options.maxHealthy !== undefined ? { maxHealthy: options.maxHealthy } : {}),
+        ...(options.maxVisible !== undefined ? { maxVisible: options.maxVisible } : {}),
+        ...(options.includeArchived !== undefined ? { includeArchived: options.includeArchived } : {}),
+    });
 }

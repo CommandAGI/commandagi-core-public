@@ -90,11 +90,19 @@ import { pipeline, dealDeadlines, relationshipsByRole, relationshipsFile } from 
 import { addDealOperation, moveDealOperation, setDealProbabilityOperation } from '../../../../domain/world/company-deals-operations.js';
 import { waterfall, exitPresets } from '../../../../domain/world/company-waterfall.js';
 import { Outline, OrgChart, Ownership, Classes, Waterfall, PipelineBoard, Forecast, Conversion, stageWord, Relationships, Ledger, Timeline, Tiles, Tile, Pill, Empty, Block as ViewBlock } from './company-views.jsx';
-import { deriveCompanyPulse, pulseSeverityCounts, topPulseActions, MAX_VISIBLE_PULSE_ACTIONS } from './company-pulse.js';
+import {
+    deriveCompanyPulse,
+    deriveCompanyMandateRollup,
+    deriveCompanyAttentionSummary,
+    pulseSeverityCounts,
+    topPulseActions,
+    MAX_VISIBLE_PULSE_ACTIONS,
+    MAX_VISIBLE_MANDATES,
+} from './company-pulse.js';
 import { useDockPanels, Details } from './company-docks.jsx';
 import { field as input, pillButton as btn, pillButtonSmall as small, pillButtonPrimary as primary, area } from '../fields.js';
 
-export { deriveCompanyPulse };
+export { deriveCompanyPulse, deriveCompanyMandateRollup };
 
 const dec = new TextDecoder(), enc = new TextEncoder();
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -694,6 +702,51 @@ function BusinessPulseStrip({ pulse }) {
                 h(PulseBadge, { severity: action.severity }),
                 h('span', { className: 'text-muted shrink-0 font-mono text-[11px]' }, action.kind),
                 h('span', { className: 'text-text-soft min-w-0 truncate', title: action.title }, action.title)))) : null);
+}
+
+/** Compact mandate rollup summary rendered purely from already-loaded company objectives/initiatives. */
+function MandateRollupStrip({ rollup, attentionSummary }) {
+    const groups = Array.isArray(rollup) ? rollup : [];
+    const totalCount = attentionSummary?.totalCount ?? groups.reduce((sum, g) => sum + (g.totalCount ?? 0), 0);
+    if (groups.length === 0 || (groups.length === 1 && totalCount <= 1)) return null;
+    const attentionMandates = groups.filter(g => g.needsAttentionCount > 0).length;
+    const foldedCount = attentionSummary?.foldedCount ?? 0;
+    const visible = groups.slice(0, MAX_VISIBLE_MANDATES);
+    const hiddenMandates = groups.length - visible.length;
+    return h('section', {
+        'aria-label': l10n('workbench.ui.mandate-rollup', 'Mandates'),
+        'data-mandate-rollup': '',
+        className: 'border-line bg-panel/50 flex flex-col gap-2 rounded-lg border px-4 py-2.5 text-xs',
+    },
+        h('div', { className: 'flex flex-wrap items-center gap-2' },
+            h('span', { className: 'text-text-strong font-semibold' }, l10n('workbench.ui.mandate-rollup', 'Mandates')),
+            h('span', { className: 'text-muted tabular-nums' },
+                l10n('workbench.ui.mandates-summary-counts', '{mandates, plural, one {# mandate} other {# mandates}} · {objectives, plural, one {# objective} other {# objectives}}', { mandates: groups.length, objectives: totalCount })),
+            attentionMandates > 0
+                ? h('span', { className: 'rounded-pill bg-warn/15 text-warn inline-flex items-center px-2 py-0.5 text-[10px] font-medium tabular-nums', 'data-mandates-needing-attention': attentionMandates },
+                    l10n('workbench.ui.mandates-need-attention', '{count} need attention', { count: attentionMandates }))
+                : h(Pill, { tone: 'ok' }, l10n('workbench.ui.all-clear', 'All clear')),
+            foldedCount > 0
+                ? h('span', { className: 'text-muted ml-auto tabular-nums', 'data-mandates-folded': foldedCount },
+                    l10n('workbench.ui.healthy-items-folded', '+{count} healthy folded', { count: foldedCount }))
+                : null),
+        h('ul', { className: 'divide-line-soft flex flex-col divide-y', 'data-mandate-rows': '' },
+            visible.map(group => h('li', {
+                key: group.mandateId ?? '__unassigned__',
+                className: 'flex min-w-0 items-center gap-2 py-1.5',
+                'data-mandate-id': group.mandateId ?? 'unassigned',
+                'data-mandate-attention': group.needsAttentionCount,
+            },
+                h('span', { className: 'text-text-strong min-w-0 truncate font-medium', title: group.mandateTitle }, group.mandateTitle),
+                group.needsAttentionCount > 0
+                    ? h('span', { className: 'rounded-pill bg-warn/15 text-warn ml-auto shrink-0 px-2 py-0.5 text-[10px] font-medium tabular-nums' },
+                        l10n('workbench.ui.mandate-attention-count', '{count} flagged', { count: group.needsAttentionCount }))
+                    : h('span', { className: 'text-muted ml-auto shrink-0 tabular-nums' },
+                        l10n('workbench.ui.mandate-clear', 'Clear')),
+                h('span', { className: 'text-muted shrink-0 tabular-nums' },
+                    `${group.totalCount}`)))),
+        hiddenMandates > 0 ? h('p', { className: 'text-muted tabular-nums' },
+            l10n('workbench.ui.more-mandates-count', '+{count} more mandates', { count: hiddenMandates })) : null);
 }
 
 const tone = { warn: 'text-warn', bad: 'text-bad' };
@@ -1380,6 +1433,8 @@ function CompanyPart({ props, files, company: declared, save, part, changed }) {
     // The waterfall at the exit shown, for the cap table and the selected holder's details.
     const shown = useMemo(() => (view?.cap?.holders && exit ? { ...view, waterfall: waterfall(view.cap, { exit }) } : view), [view, exit]);
     const pulse = useMemo(() => (shown ? deriveCompanyPulse({ view: shown, company }) : null), [shown, company]);
+    const mandateRollup = useMemo(() => (shown ? deriveCompanyMandateRollup({ view: shown, company }, { pulse }) : []), [shown, company, pulse]);
+    const attentionSummary = useMemo(() => (shown ? deriveCompanyAttentionSummary({ view: shown, company }, { pulse }) : null), [shown, company, pulse]);
     const outline = useMemo(() => (shown ? outlineOf(shown, company) : []), [shown, company]);
     const words = SECTION_WORDS();
     const summary = shown ? h('div', { className: 'flex flex-col gap-1' }, h('h2', { className: 'text-text-strong text-sm font-medium' }, words[section] ?? section), h('p', { className: 'text-muted' }, l10n('workbench.ui.select-a-row-of-the-company', 'Select a row of the company to see its details here.'))) : null;
@@ -1420,6 +1475,7 @@ function CompanyPart({ props, files, company: declared, save, part, changed }) {
         error ? h('p', { role: 'alert', className: 'text-bad text-sm' }, error) : null,
         section !== 'overview' ? h('h1', { className: 'text-text-strong flex items-baseline gap-2 text-base font-semibold' }, company.name, h('span', { className: 'text-muted text-sm font-normal' }, words[section] ?? section)) : null,
         shown ? h(BusinessPulseStrip, { pulse }) : null,
+        shown ? h(MandateRollupStrip, { rollup: mandateRollup, attentionSummary }) : null,
         body);
 }
 
