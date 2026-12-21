@@ -155,28 +155,45 @@ function findEnvFileValues({ envFile, cwd = process.cwd() } = {}) {
 
 function resolveDistributorCredentials({ env = process.env, envFile, cwd = process.cwd(), loadEnvFile = false } = {}) {
     const fileEnv = loadEnvFile ? findEnvFileValues({ envFile, cwd }) : {};
-    const get = name => {
-        const direct = typeof env?.[name] === 'string' ? env[name].trim() : '';
-        if (direct)
-            return direct;
-        const fromFile = typeof fileEnv?.[name] === 'string' ? fileEnv[name].trim() : '';
-        return fromFile || null;
+    const getFrom = (source, name) => {
+        const val = typeof source?.[name] === 'string' ? source[name].trim() : '';
+        return val || null;
     };
+    const get = name => getFrom(env, name) ?? getFrom(fileEnv, name);
+    const resolvePair = (source, idKey, secretKey) => {
+        const clientId = getFrom(source, idKey);
+        const clientSecret = getFrom(source, secretKey);
+        return clientId && clientSecret ? { clientId, clientSecret } : null;
+    };
+
     const mouserKey = get('MOUSER_SEARCH_API_KEY') ?? get('SVC__MOUSER__MAIN__API_KEY');
-    const digikeyId = get('DIGIKEY_CLIENT_ID') ?? get('SVC__DIGIKEY__MAIN__CLIENT_ID');
-    const digikeySecret = get('DIGIKEY_CLIENT_SECRET') ?? get('SVC__DIGIKEY__MAIN__CLIENT_SECRET');
+    // Resolve DigiKey (clientId, clientSecret) strictly as an atomic pair from the same source & key family.
+    const digikeyPair = resolvePair(env, 'DIGIKEY_CLIENT_ID', 'DIGIKEY_CLIENT_SECRET')
+        ?? resolvePair(env, 'SVC__DIGIKEY__MAIN__CLIENT_ID', 'SVC__DIGIKEY__MAIN__CLIENT_SECRET')
+        ?? resolvePair(fileEnv, 'DIGIKEY_CLIENT_ID', 'DIGIKEY_CLIENT_SECRET')
+        ?? resolvePair(fileEnv, 'SVC__DIGIKEY__MAIN__CLIENT_ID', 'SVC__DIGIKEY__MAIN__CLIENT_SECRET');
     const sandboxRaw = (get('DIGIKEY_SANDBOX') ?? '').toLowerCase();
     const digikeySandbox = sandboxRaw === '1' || sandboxRaw === 'true';
     const secrets = [];
-    if (mouserKey)
-        secrets.push(mouserKey);
-    if (digikeyId)
-        secrets.push(digikeyId);
-    if (digikeySecret)
-        secrets.push(digikeySecret);
+    for (const secret of [
+        mouserKey,
+        digikeyPair?.clientId,
+        digikeyPair?.clientSecret,
+        getFrom(env, 'DIGIKEY_CLIENT_ID'),
+        getFrom(env, 'DIGIKEY_CLIENT_SECRET'),
+        getFrom(env, 'SVC__DIGIKEY__MAIN__CLIENT_ID'),
+        getFrom(env, 'SVC__DIGIKEY__MAIN__CLIENT_SECRET'),
+        getFrom(fileEnv, 'DIGIKEY_CLIENT_ID'),
+        getFrom(fileEnv, 'DIGIKEY_CLIENT_SECRET'),
+        getFrom(fileEnv, 'SVC__DIGIKEY__MAIN__CLIENT_ID'),
+        getFrom(fileEnv, 'SVC__DIGIKEY__MAIN__CLIENT_SECRET'),
+    ]) {
+        if (secret && !secrets.includes(secret))
+            secrets.push(secret);
+    }
     return {
         mouser: mouserKey ? { apiKey: mouserKey } : null,
-        digikey: digikeyId && digikeySecret ? { clientId: digikeyId, clientSecret: digikeySecret, sandbox: digikeySandbox } : null,
+        digikey: digikeyPair ? { clientId: digikeyPair.clientId, clientSecret: digikeyPair.clientSecret, sandbox: digikeySandbox } : null,
         secrets,
     };
 }
@@ -214,11 +231,75 @@ function parseStock(raw) {
         return Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : null;
     if (typeof raw !== 'string')
         return null;
-    const match = /\d+/.exec(raw.replace(/,/g, ''));
-    if (!match)
+    const trimmed = raw.trim();
+    if (!trimmed)
         return null;
-    const n = Number(match[0]);
-    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+
+    // Pure non-negative integer (with optional thousands commas): "50000", "1,250", "0"
+    if (/^\d{1,3}(?:,\d{3})*$|^\d+$/.test(trimmed)) {
+        const n = Number(trimmed.replace(/,/g, ''));
+        return Number.isSafeInteger(n) && n >= 0 ? n : null;
+    }
+
+    // Explicit out-of-stock, backorder, none, or lead-time-only phrases must return 0,
+    // never extract a lead-time or order-quantity integer as available stock.
+    if (/\b(?:out\s+of\s+stock|no\s+stock|non[- ]?stocked|none|back[- ]?order(?:ed)?|on\s+order|lead\s*time|discontinued|obsolete|unavailable|not\s+available)\b/i.test(trimmed))
+        return 0;
+
+    // Explicit count with stock qualifier: "25,000 In Stock", "0 In Stock", "500 Available", "250 pcs"
+    const leadingCount = /^(\d{1,3}(?:,\d{3})*|\d+)\s*(?:in\s+stock|available|on\s+hand|pcs?|pieces?|units?|ea|each)\b/i.exec(trimmed);
+    if (leadingCount) {
+        const n = Number(leadingCount[1].replace(/,/g, ''));
+        return Number.isSafeInteger(n) && n >= 0 ? n : null;
+    }
+
+    const trailingCount = /^(?:in\s+stock|available|stock|qty)\s*[:=-]?\s*(\d{1,3}(?:,\d{3})*|\d+)\b/i.exec(trimmed);
+    if (trailingCount) {
+        const n = Number(trailingCount[1].replace(/,/g, ''));
+        return Number.isSafeInteger(n) && n >= 0 ? n : null;
+    }
+
+    return null;
+}
+
+function isValidMpn(mpn) {
+    if (typeof mpn !== 'string')
+        return false;
+    const trimmed = mpn.trim();
+    if (!trimmed || trimmed.length > 256)
+        return false;
+    if (/[\x00-\x1f\x7f\\]/.test(trimmed))
+        return false;
+    if (trimmed === '.' || trimmed === '..')
+        return false;
+    const hasDotSegment = value => value.split('/').some(seg => seg === '.' || seg === '..');
+    if (hasDotSegment(trimmed))
+        return false;
+    if (/%2e|%2f|%5c/i.test(trimmed)) {
+        try {
+            const decoded = decodeURIComponent(trimmed);
+            if (decoded === '.' || decoded === '..' || decoded.includes('\\') || hasDotSegment(decoded))
+                return false;
+        }
+        catch {
+            return false;
+        }
+    }
+    return true;
+}
+
+function inferCurrency(explicitCurrency, rawPrice) {
+    if (typeof explicitCurrency === 'string' && explicitCurrency.trim())
+        return explicitCurrency.trim().toUpperCase();
+    if (typeof rawPrice === 'string') {
+        if (rawPrice.includes('€'))
+            return 'EUR';
+        if (rawPrice.includes('£'))
+            return 'GBP';
+        if (rawPrice.includes('¥'))
+            return 'JPY';
+    }
+    return 'USD';
 }
 
 function normalizeHeader(raw) {
@@ -242,6 +323,7 @@ function parseCsvRows(csvText) {
     let row = [];
     let field = '';
     let inQuotes = false;
+    let fieldStart = true;
 
     for (let i = 0; i < text.length; i++) {
         const ch = text[i];
@@ -260,13 +342,15 @@ function parseCsvRows(csvText) {
             }
             continue;
         }
-        if (ch === '"') {
+        if (ch === '"' && fieldStart) {
             inQuotes = true;
+            fieldStart = false;
             continue;
         }
         if (ch === ',') {
             row.push(field);
             field = '';
+            fieldStart = true;
             continue;
         }
         if (ch === '\r' || ch === '\n') {
@@ -274,12 +358,14 @@ function parseCsvRows(csvText) {
                 i++;
             row.push(field);
             field = '';
+            fieldStart = true;
             if (row.some(cell => cell.trim() !== ''))
                 rows.push(row);
             row = [];
             continue;
         }
         field += ch;
+        fieldStart = false;
     }
     if (inQuotes)
         throw usageError('unterminated quoted field in CSV input', 'invalid_csv');
@@ -422,11 +508,11 @@ function normalizeMouserPart(part, requiredQty, requestedMpn) {
         .map(b => ({
             quantity: parseNumeric(b?.Quantity),
             unitPrice: parseNumeric(b?.Price),
-            currency: typeof b?.Currency === 'string' && b.Currency.trim() ? b.Currency.trim().toUpperCase() : 'USD',
+            currency: inferCurrency(b?.Currency, b?.Price),
         }))
         .filter(b => b.quantity !== null && b.unitPrice !== null);
     const chosen = selectPriceBreak(breaks, requiredQty);
-    const stock = parseStock(part?.AvailabilityInStock ?? part?.Availability ?? null);
+    const stock = parseStock(part?.AvailabilityInStock) ?? parseStock(part?.Availability);
     const unitPrice = chosen ? chosen.unitPrice : null;
     const currency = chosen?.currency ?? 'USD';
     const inStock = stock !== null ? stock >= requiredQty : false;
@@ -448,6 +534,8 @@ function normalizeMouserPart(part, requiredQty, requestedMpn) {
 }
 
 async function fetchMouserQuote({ mpn, requiredQty, apiKey, fetchImpl, timeoutMs, secrets, onCall }) {
+    if (!isValidMpn(mpn))
+        throw new Error('invalid_mpn');
     const url = `${MOUSER_PART_SEARCH_URL}?apiKey=${encodeURIComponent(apiKey)}`;
     onCall();
     const res = await fetchImpl(url, {
@@ -495,9 +583,10 @@ async function fetchMouserQuote({ mpn, requiredQty, apiKey, fetchImpl, timeoutMs
     return candidates[0];
 }
 
-function normalizeDigiKeyProduct(product, requiredQty, requestedMpn) {
+function normalizeDigiKeyProduct(product, requiredQty, requestedMpn, responseCurrency) {
     const variations = Array.isArray(product?.ProductVariations) ? product.ProductVariations : [];
     const productStock = parseStock(product?.QuantityAvailable ?? null);
+    const currency = inferCurrency(responseCurrency ?? product?.Currency, null);
     const candidates = [];
 
     for (const v of variations) {
@@ -519,7 +608,7 @@ function normalizeDigiKeyProduct(product, requiredQty, requestedMpn) {
             description: typeof product?.Description?.ProductDescription === 'string' ? product.Description.ProductDescription : null,
             stock,
             inStock,
-            currency: 'USD',
+            currency,
             unitPrice,
             breakQty: chosen?.quantity ?? null,
             extendedPrice: unitPrice !== null ? roundMoney(unitPrice * requiredQty) : null,
@@ -539,7 +628,7 @@ function normalizeDigiKeyProduct(product, requiredQty, requestedMpn) {
             description: typeof product?.Description?.ProductDescription === 'string' ? product.Description.ProductDescription : null,
             stock: productStock,
             inStock,
-            currency: 'USD',
+            currency,
             unitPrice,
             breakQty: unitPrice !== null ? 1 : null,
             extendedPrice: unitPrice !== null ? roundMoney(unitPrice * requiredQty) : null,
@@ -589,6 +678,8 @@ async function fetchDigiKeyToken({ host, clientId, clientSecret, fetchImpl, time
 }
 
 async function fetchDigiKeyQuote({ host, mpn, requiredQty, clientId, clientSecret, token, fetchImpl, timeoutMs, onCall }) {
+    if (!isValidMpn(mpn))
+        throw new Error('invalid_mpn');
     const url = `${host}/products/v4/search/${encodeURIComponent(mpn)}/productdetails`;
     onCall();
     const res = await fetchImpl(url, {
@@ -614,7 +705,7 @@ async function fetchDigiKeyQuote({ host, mpn, requiredQty, clientId, clientSecre
     const product = body?.Product;
     if (!product || typeof product !== 'object')
         return null;
-    return normalizeDigiKeyProduct(product, requiredQty, mpn);
+    return normalizeDigiKeyProduct(product, requiredQty, mpn, body?.SearchLocaleUsed?.Currency);
 }
 
 function selectBestQuote(quotes, requiredQty) {
@@ -622,26 +713,33 @@ function selectBestQuote(quotes, requiredQty) {
     if (priced.length === 0)
         return { best: null, flags: ['unquoted'] };
 
-    const inStock = priced
+    const usdPriced = priced.filter(q => (q.currency ?? 'USD').toUpperCase() === 'USD');
+    const hasCurrencyMismatch = usdPriced.length < priced.length;
+    const extraFlags = hasCurrencyMismatch ? ['currency_mismatch'] : [];
+
+    if (usdPriced.length === 0)
+        return { best: null, flags: [...extraFlags, 'unquoted'] };
+
+    const inStock = usdPriced
         .filter(q => q.stock !== null && q.stock >= requiredQty)
         .sort((a, b) => a.unitPrice - b.unitPrice);
     if (inStock.length > 0)
-        return { best: inStock[0], flags: [] };
+        return { best: inStock[0], flags: extraFlags };
 
-    const partialStock = priced
+    const partialStock = usdPriced
         .filter(q => q.stock !== null && q.stock > 0)
         .sort((a, b) => a.unitPrice - b.unitPrice);
     if (partialStock.length > 0)
-        return { best: partialStock[0], flags: ['insufficient_stock'] };
+        return { best: partialStock[0], flags: [...extraFlags, 'insufficient_stock'] };
 
-    const unknownStock = priced
+    const unknownStock = usdPriced
         .filter(q => q.stock === null)
         .sort((a, b) => a.unitPrice - b.unitPrice);
     if (unknownStock.length > 0)
-        return { best: unknownStock[0], flags: [] };
+        return { best: unknownStock[0], flags: extraFlags };
 
-    const zeroStock = [...priced].sort((a, b) => a.unitPrice - b.unitPrice);
-    return { best: zeroStock[0], flags: ['out_of_stock'] };
+    const zeroStock = [...usdPriced].sort((a, b) => a.unitPrice - b.unitPrice);
+    return { best: zeroStock[0], flags: [...extraFlags, 'out_of_stock'] };
 }
 
 /**
@@ -687,7 +785,7 @@ export async function quoteBomLines(lines = [], opts = {}) {
     let digikeyToken = null;
     let digikeyTokenError = null;
     const digikeyHost = creds.digikey?.sandbox ? DIGIKEY_SANDBOX_HOST : DIGIKEY_PROD_HOST;
-    if (!isOffline && creds.digikey && targetLines.some(l => l?.mpn)) {
+    if (!isOffline && creds.digikey && targetLines.some(l => isValidMpn(l?.mpn))) {
         if (typeof fetchImpl !== 'function') {
             digikeyTokenError = 'no fetch implementation available';
         }
@@ -716,6 +814,8 @@ export async function quoteBomLines(lines = [], opts = {}) {
         insufficient_stock: 0,
         unquoted: 0,
         missing_mpn: 0,
+        invalid_mpn: 0,
+        currency_mismatch: 0,
     };
 
     let quotedCount = 0;
@@ -727,6 +827,7 @@ export async function quoteBomLines(lines = [], opts = {}) {
         const lineQty = Number.isFinite(raw?.qty) && raw.qty > 0 ? raw.qty : 1;
         const requiredQty = lineQty * units;
         const mpn = typeof raw?.mpn === 'string' && raw.mpn.trim() ? raw.mpn.trim() : null;
+        const mpnValid = mpn !== null && isValidMpn(mpn);
         const localUnitPrice = typeof raw?.unitPrice === 'number' && Number.isFinite(raw.unitPrice) && raw.unitPrice >= 0
             ? raw.unitPrice
             : null;
@@ -743,9 +844,13 @@ export async function quoteBomLines(lines = [], opts = {}) {
 
         if (!mpn)
             lineFlags.push('missing_mpn');
+        else if (!mpnValid) {
+            lineFlags.push('invalid_mpn');
+            errors.push({ distributor: 'all', error: 'invalid_mpn' });
+        }
 
         if (isOffline) {
-            if (localUnitPrice !== null) {
+            if (localUnitPrice !== null && (mpn === null || mpnValid)) {
                 const inStock = localStock !== null ? localStock >= requiredQty : true;
                 quotes.push({
                     distributor: 'local',
@@ -764,7 +869,7 @@ export async function quoteBomLines(lines = [], opts = {}) {
                 });
             }
         }
-        else if (mpn) {
+        else if (mpnValid) {
             if (typeof fetchImpl !== 'function') {
                 errors.push({ distributor: 'all', error: 'no fetch implementation available' });
             }
@@ -843,7 +948,7 @@ export async function quoteBomLines(lines = [], opts = {}) {
         }
 
         const bestQuote = selection.best;
-        if (bestQuote) {
+        if (bestQuote && (bestQuote.currency ?? 'USD').toUpperCase() === 'USD') {
             quotedCount++;
             totalCost += bestQuote.extendedPrice ?? (bestQuote.unitPrice * requiredQty);
             if (!lineFlags.includes('insufficient_stock') && !lineFlags.includes('out_of_stock'))
@@ -880,6 +985,8 @@ export async function quoteBomLines(lines = [], opts = {}) {
         outOfStockLines: flagCounts.out_of_stock,
         insufficientStockLines: flagCounts.insufficient_stock,
         unquotedLines: flagCounts.unquoted,
+        currencyMismatchLines: flagCounts.currency_mismatch,
+        invalidMpnLines: flagCounts.invalid_mpn,
         coveragePct: totalLines > 0 ? roundPct((quotedCount / totalLines) * 100) : 0,
         inStockCoveragePct: totalLines > 0 ? roundPct((inStockCount / totalLines) * 100) : 0,
         totalCost: roundedTotalCost,

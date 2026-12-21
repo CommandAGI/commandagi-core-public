@@ -106,6 +106,7 @@ export interface GrantRecord {
     status: GrantStatus;
     requester: string;
     approver: string;
+    approverIsHuman?: boolean;
     reason: string | null;
     createdAt: string;
     updatedAt: string;
@@ -255,6 +256,7 @@ export interface ApproveDirectGrantInput {
     amountMicros: number;
     requester?: string;
     actor: string;
+    approverIsHuman?: boolean;
     reason?: string | null;
     requestId?: string | null;
     expectedRevision?: number;
@@ -272,6 +274,7 @@ export interface ApprovePeriodicGrantInput {
     paymentCount: number;
     requester?: string;
     actor: string;
+    approverIsHuman?: boolean;
     reason?: string | null;
     reserveTotal?: boolean;
     requestId?: string | null;
@@ -283,7 +286,7 @@ export interface ReleasePeriodicTrancheInput {
     grantId: string;
     actor: string;
     expectedRevision?: number;
-    now?: string | null;
+    now: string;
 }
 
 export interface CancelPeriodicGrantInput {

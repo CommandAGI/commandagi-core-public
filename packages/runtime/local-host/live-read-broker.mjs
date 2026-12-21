@@ -26,6 +26,8 @@ export const RATE_LIMIT_BACKOFF_MS = 15 * 60_000;
 const LEDGER_VERSION = 1;
 const MAX_EPOCH_MS = 8.64e15;
 const MAX_PROVIDER_LENGTH = 128;
+const PROVIDER_PATTERN = /^[a-z0-9][a-z0-9._:-]{0,127}$/;
+const FORBIDDEN_PROVIDER_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const LOCK_STALE_MS = 10_000;
 const LOCK_MAX_WAIT_MS = 5_000;
 const LOCK_MAX_ATTEMPTS = 250;
@@ -125,34 +127,75 @@ function isPlainObject(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-function nonNegativeInt(value) {
-    return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : 0;
+function isNonNegativeSafeInt(value) {
+    return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
+function corruptLedgerError(message) {
+    return Object.assign(new Error(`corrupt live-read ledger: ${message}`), { code: 'corrupt_ledger' });
 }
 
 function normalizeProvider(provider) {
     if (typeof provider !== 'string')
         return null;
-    const trimmed = provider.trim();
-    if (!trimmed || trimmed.length > MAX_PROVIDER_LENGTH)
+    const normalized = provider.trim().toLowerCase();
+    if (!normalized || normalized.length > MAX_PROVIDER_LENGTH)
         return null;
-    return trimmed.toLowerCase();
+    if (FORBIDDEN_PROVIDER_KEYS.has(normalized) || !PROVIDER_PATTERN.test(normalized))
+        return null;
+    return normalized;
+}
+
+function toNullProtoMap(raw) {
+    const map = Object.create(null);
+    if (!isPlainObject(raw))
+        return map;
+    for (const [key, value] of Object.entries(raw)) {
+        if (FORBIDDEN_PROVIDER_KEYS.has(key))
+            continue;
+        map[key] = value;
+    }
+    return map;
 }
 
 function normalizeDayEntry(raw) {
-    const providers = {};
-    if (isPlainObject(raw?.providers)) {
+    if (raw === undefined) {
+        return {
+            reservedCents: 0,
+            requestsCount: 0,
+            providers: Object.create(null),
+        };
+    }
+    if (!isPlainObject(raw))
+        throw corruptLedgerError('day entry must be an object');
+    if (!isNonNegativeSafeInt(raw.reservedCents))
+        throw corruptLedgerError('day reservedCents must be a non-negative safe integer');
+    if (raw.requestsCount !== undefined && !isNonNegativeSafeInt(raw.requestsCount))
+        throw corruptLedgerError('day requestsCount must be a non-negative safe integer');
+    if (raw.providers !== undefined && !isPlainObject(raw.providers))
+        throw corruptLedgerError('day providers must be an object');
+
+    const providers = Object.create(null);
+    if (isPlainObject(raw.providers)) {
         for (const [key, entry] of Object.entries(raw.providers)) {
-            if (isPlainObject(entry)) {
-                providers[key] = {
-                    reservedCents: nonNegativeInt(entry.reservedCents),
-                    requestsCount: nonNegativeInt(entry.requestsCount),
-                };
-            }
+            const normalizedKey = normalizeProvider(key);
+            if (!normalizedKey)
+                continue;
+            if (!isPlainObject(entry))
+                throw corruptLedgerError(`provider entry "${normalizedKey}" must be an object`);
+            if (!isNonNegativeSafeInt(entry.reservedCents))
+                throw corruptLedgerError(`provider "${normalizedKey}" reservedCents must be a non-negative safe integer`);
+            if (entry.requestsCount !== undefined && !isNonNegativeSafeInt(entry.requestsCount))
+                throw corruptLedgerError(`provider "${normalizedKey}" requestsCount must be a non-negative safe integer`);
+            providers[normalizedKey] = {
+                reservedCents: entry.reservedCents,
+                requestsCount: entry.requestsCount ?? 0,
+            };
         }
     }
     return {
-        reservedCents: nonNegativeInt(raw?.reservedCents),
-        requestsCount: nonNegativeInt(raw?.requestsCount),
+        reservedCents: raw.reservedCents,
+        requestsCount: raw.requestsCount ?? 0,
         providers,
     };
 }
@@ -165,15 +208,27 @@ function readLedger(dir) {
     }
     catch (err) {
         if (err && err.code === 'ENOENT')
-            return { version: LEDGER_VERSION, updatedAt: null, days: {}, pauses: {} };
+            return { version: LEDGER_VERSION, updatedAt: null, days: Object.create(null), pauses: Object.create(null) };
         throw err;
     }
-    const parsed = JSON.parse(raw);
+    let parsed;
+    try {
+        parsed = JSON.parse(raw);
+    }
+    catch (err) {
+        throw corruptLedgerError(`invalid JSON (${err?.message ?? String(err)})`);
+    }
+    if (!isPlainObject(parsed))
+        throw corruptLedgerError('root value must be an object');
+    if (parsed.days !== undefined && !isPlainObject(parsed.days))
+        throw corruptLedgerError('days must be an object');
+    if (parsed.pauses !== undefined && !isPlainObject(parsed.pauses))
+        throw corruptLedgerError('pauses must be an object');
     return {
         version: LEDGER_VERSION,
-        updatedAt: typeof parsed?.updatedAt === 'string' ? parsed.updatedAt : null,
-        days: isPlainObject(parsed?.days) ? { ...parsed.days } : {},
-        pauses: isPlainObject(parsed?.pauses) ? { ...parsed.pauses } : {},
+        updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : null,
+        days: toNullProtoMap(parsed.days),
+        pauses: toNullProtoMap(parsed.pauses),
     };
 }
 
@@ -213,17 +268,22 @@ function extractHttpStatus(value) {
     return null;
 }
 
-function recordProviderPause(dir, providerKey, status, nowMs) {
-    const nextUntilMs = status === 402 ? nextUtcMidnightMs(nowMs) : nowMs + RATE_LIMIT_BACKOFF_MS;
+function recordProviderPause(dir, providerKey, status, readClock) {
     const nextReason = status === 402 ? 'payment_required' : 'rate_limited';
     return withLedgerLock(dir, () => {
+        const pauseNowMs = readClock();
+        if (!isValidEpochMs(pauseNowMs))
+            throw new RangeError('clock must return a valid finite timestamp');
+        const nextUntilMs = status === 402 ? nextUtcMidnightMs(pauseNowMs) : pauseNowMs + RATE_LIMIT_BACKOFF_MS;
         const ledger = readLedger(dir);
-        const existing = ledger.pauses[providerKey];
-        if (isPauseActive(existing, nowMs) && existing.pausedUntilMs >= nextUntilMs) {
+        const existing = Object.prototype.hasOwnProperty.call(ledger.pauses, providerKey)
+            ? ledger.pauses[providerKey]
+            : undefined;
+        if (isPauseActive(existing, pauseNowMs) && existing.pausedUntilMs >= nextUntilMs) {
             return {
                 status: existing.status ?? status,
                 reason: existing.reason ?? nextReason,
-                pausedAt: existing.pausedAt ?? new Date(nowMs).toISOString(),
+                pausedAt: existing.pausedAt ?? new Date(pauseNowMs).toISOString(),
                 pausedUntilMs: existing.pausedUntilMs,
                 pausedUntil: existing.pausedUntil ?? new Date(existing.pausedUntilMs).toISOString(),
             };
@@ -231,12 +291,12 @@ function recordProviderPause(dir, providerKey, status, nowMs) {
         const pause = {
             status,
             reason: nextReason,
-            pausedAt: new Date(nowMs).toISOString(),
+            pausedAt: new Date(pauseNowMs).toISOString(),
             pausedUntilMs: nextUntilMs,
             pausedUntil: new Date(nextUntilMs).toISOString(),
         };
         ledger.pauses[providerKey] = pause;
-        writeLedgerAtomic(dir, ledger, nowMs);
+        writeLedgerAtomic(dir, ledger, pauseNowMs);
         return { ...pause };
     });
 }
@@ -273,7 +333,8 @@ export async function executeLiveRead(dir, {
     live = false,
     estimatedCents = 0,
     dailyLimitCents = 0,
-    nowMs = Date.now(),
+    nowMs,
+    clock,
     localSearch,
     liveFetch,
 } = {}) {
@@ -297,19 +358,60 @@ export async function executeLiveRead(dir, {
 
     const providerKey = normalizeProvider(provider);
     if (!providerKey)
-        return { ok: false, mode: 'live', code: 'invalid_args', error: `provider must be a non-empty string up to ${MAX_PROVIDER_LENGTH} characters`, reservedCents: 0 };
-    if (!isValidEpochMs(nowMs))
+        return { ok: false, mode: 'live', code: 'invalid_args', error: `provider must match ${PROVIDER_PATTERN} and not be a reserved key`, reservedCents: 0 };
+    if (clock !== undefined && typeof clock !== 'function')
+        return { ok: false, mode: 'live', code: 'invalid_args', error: 'clock must be a function', reservedCents: 0 };
+    if (clock === undefined && nowMs !== undefined && !isValidEpochMs(nowMs))
         return { ok: false, mode: 'live', code: 'invalid_args', error: 'nowMs must be a valid finite timestamp', reservedCents: 0 };
     if (typeof estimatedCents !== 'number' || !Number.isSafeInteger(estimatedCents) || estimatedCents < 0)
         return { ok: false, mode: 'live', code: 'invalid_args', error: 'estimatedCents must be a non-negative safe integer', reservedCents: 0 };
     if (typeof liveFetch !== 'function')
         return { ok: false, mode: 'live', code: 'invalid_args', error: 'liveFetch must be a function', reservedCents: 0 };
 
-    const dayKey = utcDayKey(nowMs);
+    const readClock = typeof clock === 'function'
+        ? clock
+        : (nowMs !== undefined ? () => nowMs : () => Date.now());
+
     const reservation = withLedgerLock(dir, () => {
-        const ledger = readLedger(dir);
-        const existingPause = ledger.pauses[providerKey];
-        if (isPauseActive(existingPause, nowMs)) {
+        const reserveNowMs = readClock();
+        if (!isValidEpochMs(reserveNowMs)) {
+            return {
+                ok: false,
+                mode: 'live',
+                code: 'invalid_args',
+                error: 'clock must return a valid finite timestamp',
+                reservedCents: 0,
+            };
+        }
+        const dayKey = utcDayKey(reserveNowMs);
+        let ledger;
+        let dayEntry;
+        try {
+            ledger = readLedger(dir);
+            const rawDayEntry = Object.prototype.hasOwnProperty.call(ledger.days, dayKey)
+                ? ledger.days[dayKey]
+                : undefined;
+            dayEntry = normalizeDayEntry(rawDayEntry);
+        }
+        catch (err) {
+            if (err && err.code === 'corrupt_ledger') {
+                return {
+                    ok: false,
+                    mode: 'live',
+                    code: 'corrupt_ledger',
+                    provider: providerKey,
+                    date: dayKey,
+                    error: err.message,
+                    reservedCents: 0,
+                };
+            }
+            throw err;
+        }
+
+        const existingPause = Object.prototype.hasOwnProperty.call(ledger.pauses, providerKey)
+            ? ledger.pauses[providerKey]
+            : undefined;
+        if (isPauseActive(existingPause, reserveNowMs)) {
             return {
                 ok: false,
                 mode: 'live',
@@ -323,8 +425,7 @@ export async function executeLiveRead(dir, {
             };
         }
 
-        const dayEntry = normalizeDayEntry(ledger.days[dayKey]);
-        if (dayEntry.reservedCents + estimatedCents > limitCents) {
+        if (limitCents - dayEntry.reservedCents < estimatedCents) {
             return {
                 ok: false,
                 mode: 'live',
@@ -339,20 +440,35 @@ export async function executeLiveRead(dir, {
             };
         }
 
+        const providerEntry = Object.prototype.hasOwnProperty.call(dayEntry.providers, providerKey)
+            ? dayEntry.providers[providerKey]
+            : { reservedCents: 0, requestsCount: 0 };
+        if (Number.MAX_SAFE_INTEGER - providerEntry.reservedCents < estimatedCents) {
+            return {
+                ok: false,
+                mode: 'live',
+                code: 'corrupt_ledger',
+                provider: providerKey,
+                date: dayKey,
+                error: 'corrupt live-read ledger: provider reservedCents overflow',
+                reservedCents: 0,
+            };
+        }
+
         dayEntry.reservedCents += estimatedCents;
         dayEntry.requestsCount += 1;
-        const providerEntry = dayEntry.providers[providerKey] ?? { reservedCents: 0, requestsCount: 0 };
         providerEntry.reservedCents += estimatedCents;
         providerEntry.requestsCount += 1;
         dayEntry.providers[providerKey] = providerEntry;
         ledger.days[dayKey] = dayEntry;
 
-        if (existingPause && !isPauseActive(existingPause, nowMs))
+        if (existingPause && !isPauseActive(existingPause, reserveNowMs))
             delete ledger.pauses[providerKey];
 
-        writeLedgerAtomic(dir, ledger, nowMs);
+        writeLedgerAtomic(dir, ledger, reserveNowMs);
         return {
             ok: true,
+            date: dayKey,
             dayReservedCents: dayEntry.reservedCents,
             requestsCount: dayEntry.requestsCount,
         };
@@ -361,6 +477,7 @@ export async function executeLiveRead(dir, {
     if (!reservation.ok)
         return reservation;
 
+    const dayKey = reservation.date;
     const remainingCents = Math.max(0, limitCents - reservation.dayReservedCents);
     let result;
     try {
@@ -369,7 +486,7 @@ export async function executeLiveRead(dir, {
     catch (err) {
         const status = extractHttpStatus(err);
         const paused = (status === 402 || status === 429)
-            ? recordProviderPause(dir, providerKey, status, nowMs)
+            ? recordProviderPause(dir, providerKey, status, readClock)
             : null;
         return {
             ok: false,
@@ -392,7 +509,7 @@ export async function executeLiveRead(dir, {
 
     const status = extractHttpStatus(result);
     if (status === 402 || status === 429) {
-        const paused = recordProviderPause(dir, providerKey, status, nowMs);
+        const paused = recordProviderPause(dir, providerKey, status, readClock);
         return {
             ok: false,
             mode: 'live',
@@ -433,10 +550,21 @@ export function liveReadStats(dir, { dailyLimitCents = 0, nowMs = Date.now() } =
     const limitCents = parseDailyLimitCents(dailyLimitCents);
     const ledger = readLedger(dir);
     const date = utcDayKey(nowMs);
-    const dayEntry = normalizeDayEntry(ledger.days[date]);
+    const rawDayEntry = Object.prototype.hasOwnProperty.call(ledger.days, date)
+        ? ledger.days[date]
+        : undefined;
+    const dayEntry = normalizeDayEntry(rawDayEntry);
+    const providers = {};
+    for (const [provider, entry] of Object.entries(dayEntry.providers)) {
+        if (FORBIDDEN_PROVIDER_KEYS.has(provider))
+            continue;
+        providers[provider] = { ...entry };
+    }
     const pauses = {};
 
     for (const [provider, pause] of Object.entries(ledger.pauses)) {
+        if (FORBIDDEN_PROVIDER_KEYS.has(provider))
+            continue;
         if (isPauseActive(pause, nowMs)) {
             pauses[provider] = {
                 status: pause.status ?? null,
@@ -455,7 +583,7 @@ export function liveReadStats(dir, { dailyLimitCents = 0, nowMs = Date.now() } =
         reservedCents: dayEntry.reservedCents,
         remainingCents: Math.max(0, limitCents - dayEntry.reservedCents),
         requestsCount: dayEntry.requestsCount,
-        providers: dayEntry.providers,
+        providers,
         pauses,
     };
 }

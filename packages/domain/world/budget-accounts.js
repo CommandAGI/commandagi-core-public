@@ -77,6 +77,10 @@ export class BudgetLedgerError extends Error {
     }
 }
 
+function canonicalActor(value) {
+    return typeof value === 'string' ? value.trim().toLowerCase() : '';
+}
+
 function assertNonEmptyString(value, label) {
     if (typeof value !== 'string' || value.trim().length === 0) {
         throw new BudgetLedgerError('INVALID_ARG', `${label} must be a non-empty string`);
@@ -263,7 +267,7 @@ function appendEvent(ledger, type, actor, at, payload) {
     };
 }
 
-function markRequestApprovedIfProvided(ledger, requestId, grantId, actor, at) {
+function markRequestApprovedIfProvided(ledger, requestId, grant, actor, at) {
     if (requestId === undefined || requestId === null) return ledger.requests;
     const reqId = assertNonEmptyString(requestId, 'requestId');
     if (!Object.hasOwn(ledger.requests, reqId)) {
@@ -277,12 +281,49 @@ function markRequestApprovedIfProvided(ledger, requestId, grantId, actor, at) {
             { requestId: reqId, status: existing.status },
         );
     }
+
+    if (canonicalActor(actor) === canonicalActor(existing.requester)) {
+        throw new BudgetLedgerError(
+            'INDEPENDENT_REVIEW_REQUIRED',
+            `Actor "${actor}" cannot self-approve funding request "${reqId}" submitted by "${existing.requester}"`,
+            { requestId: reqId, approver: actor, requester: existing.requester },
+        );
+    }
+
+    const mismatches = [];
+    if (grant.parentId !== existing.parentId) mismatches.push('parentId');
+    if (grant.childId !== existing.childId) mismatches.push('childId');
+    if (grant.basis !== existing.basis) mismatches.push('basis');
+    if (canonicalActor(grant.requester) !== canonicalActor(existing.requester)) mismatches.push('requester');
+
+    const grantAmountMicros =
+        grant.basis === 'periodic' ? grant.amountPerReleaseMicros : grant.authorizedMicros;
+    if (grantAmountMicros !== existing.amountMicros) mismatches.push('amountMicros');
+
+    if (existing.basis === 'milestone' && grant.criterion !== existing.criterion) {
+        mismatches.push('criterion');
+    }
+    if (existing.basis === 'periodic') {
+        if (grant.cadence !== existing.cadence) mismatches.push('cadence');
+        if (grant.interval !== existing.interval) mismatches.push('interval');
+        if (grant.startIso !== existing.startIso) mismatches.push('startIso');
+        if (grant.paymentCount !== existing.paymentCount) mismatches.push('paymentCount');
+    }
+
+    if (mismatches.length > 0) {
+        throw new BudgetLedgerError(
+            'REQUEST_MISMATCH',
+            `Grant does not match pending funding request "${reqId}" (${mismatches.join(', ')})`,
+            { requestId: reqId, mismatches },
+        );
+    }
+
     return {
         ...ledger.requests,
         [reqId]: {
             ...existing,
             status: 'approved',
-            grantId,
+            grantId: grant.id,
             decidedBy: actor,
             decidedAt: at,
         },
@@ -303,7 +344,7 @@ function buildRequestIdempotencyKey({
     reason,
 }) {
     return JSON.stringify([
-        requester,
+        canonicalActor(requester),
         parentId,
         childId,
         basis,
@@ -889,7 +930,19 @@ export function requestFunding(
  */
 export function approveDirectGrant(
     ledger,
-    { id, parentId, childId, amountMicros, requester, actor, reason, requestId, expectedRevision, now } = {},
+    {
+        id,
+        parentId,
+        childId,
+        amountMicros,
+        requester,
+        actor,
+        approverIsHuman = false,
+        reason,
+        requestId,
+        expectedRevision,
+        now,
+    } = {},
 ) {
     assertLedger(ledger);
     assertExpectedRevision(ledger, expectedRevision);
@@ -899,6 +952,14 @@ export function approveDirectGrant(
     const approver = assertNonEmptyString(actor, 'actor');
     const reqActor = assertOptionalString(requester, 'requester') ?? approver;
     const at = resolveTimestamp(now);
+
+    if (parent.id === ledger.rootId && approverIsHuman !== true) {
+        throw new BudgetLedgerError(
+            'HUMAN_REVIEW_REQUIRED',
+            `Root direct grant from "${parent.id}" requires a human approver (approverIsHuman === true)`,
+            { parentId: parent.id, childId: child.id, approver },
+        );
+    }
 
     assertNotPaused(ledger, parent.id);
     assertNotPaused(ledger, child.id);
@@ -935,12 +996,13 @@ export function approveDirectGrant(
         status: 'completed',
         requester: reqActor,
         approver,
+        approverIsHuman: Boolean(approverIsHuman),
         reason: assertOptionalString(reason, 'reason'),
         createdAt: at,
         updatedAt: at,
     };
 
-    const requests = markRequestApprovedIfProvided(ledger, requestId, grantId, approver, at);
+    const requests = markRequestApprovedIfProvided(ledger, requestId, grant, approver, at);
 
     const { revision, events } = appendEvent(ledger, 'grant.direct.approved', approver, at, {
         grantId,
@@ -985,6 +1047,7 @@ export function approvePeriodicGrant(
         paymentCount,
         requester,
         actor,
+        approverIsHuman = false,
         reason,
         reserveTotal = false,
         requestId,
@@ -1005,6 +1068,14 @@ export function approvePeriodicGrant(
     const approver = assertNonEmptyString(actor, 'actor');
     const reqActor = assertOptionalString(requester, 'requester') ?? approver;
     const at = resolveTimestamp(now);
+
+    if (parent.id === ledger.rootId && approverIsHuman !== true) {
+        throw new BudgetLedgerError(
+            'HUMAN_REVIEW_REQUIRED',
+            `Root periodic grant from "${parent.id}" requires a human approver (approverIsHuman === true)`,
+            { parentId: parent.id, childId: child.id, approver },
+        );
+    }
 
     assertNotPaused(ledger, parent.id);
     assertNotPaused(ledger, child.id);
@@ -1046,12 +1117,13 @@ export function approvePeriodicGrant(
         status: 'active',
         requester: reqActor,
         approver,
+        approverIsHuman: Boolean(approverIsHuman),
         reason: assertOptionalString(reason, 'reason'),
         createdAt: at,
         updatedAt: at,
     };
 
-    const requests = markRequestApprovedIfProvided(ledger, requestId, grantId, approver, at);
+    const requests = markRequestApprovedIfProvided(ledger, requestId, grant, approver, at);
 
     const { revision, events } = appendEvent(ledger, 'grant.periodic.approved', approver, at, {
         grantId,
@@ -1111,7 +1183,7 @@ export function releasePeriodicTranche(
     }
 
     const by = assertNonEmptyString(actor, 'actor');
-    const at = now !== undefined && now !== null ? parseUtcIso(now, 'now').iso : grant.nextReleaseAt;
+    const at = parseUtcIso(now, 'now').iso;
     if (Date.parse(at) < Date.parse(grant.nextReleaseAt)) {
         throw new BudgetLedgerError(
             'NOT_DUE',
@@ -1306,6 +1378,14 @@ export function approveMilestoneGrant(
 
     const isRootMilestone = parent.id === ledger.rootId;
 
+    if (isRootMilestone && approverIsHuman !== true) {
+        throw new BudgetLedgerError(
+            'HUMAN_REVIEW_REQUIRED',
+            `Root milestone grant from "${parent.id}" requires a human approver (approverIsHuman === true)`,
+            { parentId: parent.id, childId: child.id, approver: appActor },
+        );
+    }
+
     const milestone = {
         id: milestoneId,
         parentId: parent.id,
@@ -1341,13 +1421,14 @@ export function approveMilestoneGrant(
         criterion: testableCriterion,
         requester: reqActor,
         approver: appActor,
+        approverIsHuman: Boolean(approverIsHuman),
         isRootMilestone,
         reason: milestone.reason,
         createdAt: at,
         updatedAt: at,
     };
 
-    const requests = markRequestApprovedIfProvided(ledger, requestId, milestoneId, appActor, at);
+    const requests = markRequestApprovedIfProvided(ledger, requestId, grant, appActor, at);
 
     const { revision, events } = appendEvent(ledger, 'milestone.approved', appActor, at, {
         milestoneId,
@@ -1599,15 +1680,28 @@ export function decideMilestoneRelease(
         );
     }
 
-    if (by === milestone.requester || by === matchedEvidence.submitter) {
+    const canonicalReviewer = canonicalActor(by);
+    const submitters = new Set();
+    for (const item of milestone.evidence) {
+        if (item && typeof item.submitter === 'string' && item.submitter.trim().length > 0) {
+            submitters.add(item.submitter);
+        }
+    }
+    if (typeof milestone.latestSubmitter === 'string' && milestone.latestSubmitter.trim().length > 0) {
+        submitters.add(milestone.latestSubmitter);
+    }
+
+    const conflictedSubmitter = [...submitters].find(s => canonicalActor(s) === canonicalReviewer);
+    if (canonicalReviewer === canonicalActor(milestone.requester) || conflictedSubmitter !== undefined) {
         throw new BudgetLedgerError(
             'INDEPENDENT_REVIEW_REQUIRED',
-            `Reviewer "${by}" cannot approve milestone "${mId}" requested by "${milestone.requester}" and submitted by "${matchedEvidence.submitter}"`,
+            `Reviewer "${by}" cannot approve milestone "${mId}" requested by "${milestone.requester}" with submitters [${[...submitters].join(', ')}]`,
             {
                 milestoneId: mId,
                 reviewer: by,
                 requester: milestone.requester,
-                submitter: matchedEvidence.submitter,
+                submitter: conflictedSubmitter ?? matchedEvidence.submitter,
+                submitters: [...submitters],
             },
         );
     }
