@@ -72,6 +72,7 @@ import { createGroundTiles } from './ground-tiles.mjs';
 import { runningVersion } from './version.mjs';
 import { collectHostTelemetry, detectStuckGpuJobs } from './host-telemetry.mjs';
 import { acquireGpuLease, releaseGpuLease, listGpuLeases } from './gpu-leases.mjs';
+import { registerWorkload, listWorkloads, getWorkload, removeWorkload, probeWorkload } from './inference-broker.mjs';
 import { validateVersionInfo } from '../../domain/world/version.js';
 import { createAccount, foreignRequest, gitCredentials } from './account.mjs';
 import { createSyncRunner } from './sync-runner.mjs';
@@ -1311,7 +1312,7 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
                 return send(e.status ?? (e instanceof SyntaxError ? 400 : 500), { error: e.message }, 'application/json');
             }
         }
-        const writeRoute = (['PUT', 'POST'].includes(req.method) && pathname.startsWith('/user/')) || (driveMatch && ['PUT', 'POST', 'DELETE'].includes(req.method)) || (req.method === 'POST' && pathname === '/fs/rename') || (req.method === 'POST' && pathname === '/fs/remove-folder') || (req.method === 'POST' && pathname === '/fs/make-folder') || (req.method === 'POST' && pathname === '/fs/erase') || (req.method === 'POST' && pathname === '/fs/home') || pathname.startsWith('/devices/') || (req.method === 'POST' && pathname === '/fs/focus') || (req.method === 'GET' && pathname === '/fs/watch') || (req.method === 'GET' && pathname === '/fs/address') || pathname.startsWith('/fs/git/') || (req.method === 'GET' && (pathname === '/fs/design-diff' || pathname === '/fs/change-review' || pathname === '/fs/release-status')) || (req.method === 'POST' && (pathname === '/fs/release' || pathname === '/fs/design-rollups' || pathname === '/fs/robot-import' || pathname === '/fs/automationml-import' || pathname === '/fs/3dxml-import' || pathname === '/fs/jt-import' || pathname === '/fs/robot-program-export' || pathname === '/fs/surrogate-run')) || pathname === '/host/telemetry' || pathname === '/host/gpu-leases' || pathname.startsWith('/host/gpu-leases/') || pathname.startsWith('/network/') || pathname.startsWith('/market/') || pathname.startsWith('/ship/') || pathname.startsWith('/testplans/') || pathname.startsWith('/rollouts/') || (req.method === 'POST' && (pathname === '/code/rust' || pathname === '/code/host'));
+        const writeRoute = (['PUT', 'POST'].includes(req.method) && pathname.startsWith('/user/')) || (driveMatch && ['PUT', 'POST', 'DELETE'].includes(req.method)) || (req.method === 'POST' && pathname === '/fs/rename') || (req.method === 'POST' && pathname === '/fs/remove-folder') || (req.method === 'POST' && pathname === '/fs/make-folder') || (req.method === 'POST' && pathname === '/fs/erase') || (req.method === 'POST' && pathname === '/fs/home') || pathname.startsWith('/devices/') || (req.method === 'POST' && pathname === '/fs/focus') || (req.method === 'GET' && pathname === '/fs/watch') || (req.method === 'GET' && pathname === '/fs/address') || pathname.startsWith('/fs/git/') || (req.method === 'GET' && (pathname === '/fs/design-diff' || pathname === '/fs/change-review' || pathname === '/fs/release-status')) || (req.method === 'POST' && (pathname === '/fs/release' || pathname === '/fs/design-rollups' || pathname === '/fs/robot-import' || pathname === '/fs/automationml-import' || pathname === '/fs/3dxml-import' || pathname === '/fs/jt-import' || pathname === '/fs/robot-program-export' || pathname === '/fs/surrogate-run')) || pathname === '/host/telemetry' || pathname === '/host/gpu-leases' || pathname.startsWith('/host/gpu-leases/') || pathname === '/host/workloads' || pathname.startsWith('/host/workloads/') || pathname.startsWith('/network/') || pathname.startsWith('/market/') || pathname.startsWith('/ship/') || pathname.startsWith('/testplans/') || pathname.startsWith('/rollouts/') || (req.method === 'POST' && (pathname === '/code/rust' || pathname === '/code/host'));
         if (writeRoute) {
             // Test plans and rollouts also answer `commandagi testplan|rollout` with this machine's host token, as its person.
             const hostCall = /^\/(testplans|rollouts)\//.test(pathname) && req.headers.authorization && hostControl && !req.headers.origin;
@@ -1638,6 +1639,67 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
                     }
                     catch (e) {
                         return send(e.status ?? (e instanceof SyntaxError ? 400 : 500), { error: e.message }, 'application/json');
+                    }
+                }
+                if (pathname === '/host/workloads') {
+                    if (req.method === 'GET')
+                        return send(200, listWorkloads(dirs.user), 'application/json');
+                    if (req.method === 'POST') {
+                        try {
+                            const body = await json();
+                            const result = registerWorkload(dirs.user, body);
+                            return send(200, result, 'application/json');
+                        }
+                        catch (e) {
+                            return send(e.status ?? (e instanceof SyntaxError ? 400 : 500), { ok: false, ...(e.code ? { code: e.code } : {}), error: e.message }, 'application/json');
+                        }
+                    }
+                    return send(405, { error: 'GET or POST only' }, 'application/json');
+                }
+                const workloadProbeMatch = /^\/host\/workloads\/([^/]+)\/probe$/.exec(pathname);
+                if (workloadProbeMatch) {
+                    if (req.method !== 'POST')
+                        return send(405, { error: 'POST only' }, 'application/json');
+                    let id;
+                    try {
+                        id = decodeURIComponent(workloadProbeMatch[1]);
+                    }
+                    catch {
+                        return send(400, { ok: false, code: 'invalid_id', error: 'malformed workload id' }, 'application/json');
+                    }
+                    const workload = getWorkload(dirs.user, id);
+                    if (!workload)
+                        return send(404, { ok: false, code: 'not_found', error: `unknown workload "${id}"` }, 'application/json');
+                    try {
+                        const body = await json();
+                        if (!body || typeof body !== 'object' || Array.isArray(body))
+                            return send(400, { ok: false, code: 'invalid_argument', error: 'request body must be a JSON object' }, 'application/json');
+                        if (body.timeoutMs !== undefined && (typeof body.timeoutMs !== 'number' || !Number.isFinite(body.timeoutMs) || body.timeoutMs <= 0))
+                            return send(400, { ok: false, code: 'invalid_timeout', error: 'timeoutMs must be a positive finite number' }, 'application/json');
+                        const result = await probeWorkload(workload, { ...(body.timeoutMs !== undefined ? { timeoutMs: body.timeoutMs } : {}) });
+                        return send(200, result, 'application/json');
+                    }
+                    catch (e) {
+                        return send(e.status ?? (e instanceof SyntaxError ? 400 : 500), { ok: false, ...(e.code ? { code: e.code } : {}), error: e.message }, 'application/json');
+                    }
+                }
+                const workloadMatch = /^\/host\/workloads\/([^/]+)$/.exec(pathname);
+                if (workloadMatch) {
+                    if (req.method !== 'DELETE')
+                        return send(405, { error: 'DELETE only' }, 'application/json');
+                    let id;
+                    try {
+                        id = decodeURIComponent(workloadMatch[1]);
+                    }
+                    catch {
+                        return send(400, { ok: false, code: 'invalid_id', error: 'malformed workload id' }, 'application/json');
+                    }
+                    try {
+                        const result = removeWorkload(dirs.user, id);
+                        return send(200, result, 'application/json');
+                    }
+                    catch (e) {
+                        return send(e.status ?? 500, { ok: false, ...(e.code ? { code: e.code } : {}), error: e.message }, 'application/json');
                     }
                 }
                 // The device network (./network.mjs): state, and pairing by link.

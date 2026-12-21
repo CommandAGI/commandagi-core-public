@@ -119,6 +119,7 @@ import { evaluateDrivePulse } from './pulse-cli.mjs';
 import { selectCapacityPool } from '../../domain/world/agent-routing.js';
 import { planFourTierDispatch } from '../../domain/world/workloads.js';
 import { acquireGpuLease, releaseGpuLease, listGpuLeases } from './gpu-leases.mjs';
+import { registerWorkload, listWorkloads, getWorkload, removeWorkload, probeWorkload } from './inference-broker.mjs';
 import { collectHostTelemetry, detectStuckGpuJobs } from './host-telemetry.mjs';
 import { CODE_MODE_RUNTIMES, executeCodeMode } from './code-mode.mjs';
 import { sceneDevices } from '../adapters/sim-devices.js';
@@ -439,6 +440,11 @@ export const TOOLS = [
     { name: 'gpu_lease_acquire', description: 'Acquire a cooperative lease on a GPU index, or renew it in place when already held by the same owner and jobId.', inputSchema: obj({ gpuIndex: { type: 'integer', minimum: 0, description: 'zero-based GPU index to lease' }, owner: str('lease owner identifier'), jobId: { type: ['string', 'null'], description: 'optional job identifier bound to the lease' }, purpose: str('optional short description of why the GPU is leased'), ttlMs: { type: 'number', exclusiveMinimum: 0, description: 'optional lease TTL in milliseconds (default 1800000)' } }, ['gpuIndex', 'owner']), principal: true },
     { name: 'gpu_lease_release', description: 'Release a cooperative GPU lease on a GPU index. Idempotent when absent or expired; refuses if held by a different live owner/jobId.', inputSchema: obj({ gpuIndex: { type: 'integer', minimum: 0, description: 'zero-based GPU index to release' }, owner: str('lease owner identifier (must match the live holder)'), jobId: { type: ['string', 'null'], description: 'optional job identifier bound to the lease' } }, ['gpuIndex', 'owner']), principal: true },
     { name: 'capacity_plan', description: 'Compute a perishable-first capacity dispatch plan using either a 4-tier org spec (planFourTierDispatch) or a single task spec (selectCapacityPool). Read-only.', inputSchema: obj({ org: { type: 'object', description: 'optional 4-tier org spec ({ portfolioCoordinator, lanes }) to plan via planFourTierDispatch' }, task: { type: 'object', description: 'optional single task spec ({ kind, minCapability, requiredTags, estimatedUnits, verifiedOutcomes }) to route via selectCapacityPool when org is omitted' }, pools: { type: 'array', items: { type: 'object' }, description: 'capacity pools to evaluate (perishable subscriptions/owned hardware and marginal pay-per-token/on-demand pools)' }, remainingGrantUsd: { type: 'number', minimum: 0, description: 'optional remaining marginal cash grant budget in USD' }, reserveMarginalForCritical: { type: 'boolean', description: 'for 4-tier org planning: reserve marginal cash pools for critical-path work (default true)' } }, ['pools']) },
+    // Unified llm_inference runtime broker (./inference-broker.mjs).
+    { name: 'workload_list', description: 'List all registered llm_inference workloads on this host with capacityClass and sanitized endpoint metadata. Read-only.', inputSchema: obj() },
+    { name: 'workload_register', description: 'Validate and register an llm_inference workload on this host. Refuses plaintext secrets (use ${secret:NAME} or secretRef) and insecure non-localhost HTTP endpoints.', inputSchema: obj({ workload: { type: 'object', description: 'llm_inference workload specification (id, backend, model, endpoint?, engine?, hostId?, sshTarget?, gpuCount?, maxConcurrency?, capacityClass?, billing?, reserved?, owned?, marginalUsdPerMtok?, healthy?, tags?, secretRef?, headers?)' } }, ['workload']), principal: true },
+    { name: 'workload_remove', description: 'Idempotently remove a registered llm_inference workload by id.', inputSchema: obj({ id: str('registered workload id to remove') }, ['id']), principal: true },
+    { name: 'workload_probe', description: 'Probe a registered llm_inference workload OpenAI-compatible <endpoint>/models URL with strict timeout, redirect rejection, bounded reads, and edge-only ${secret:NAME} resolution. Read-only.', inputSchema: obj({ id: str('registered workload id to probe'), timeoutMs: { type: 'number', exclusiveMinimum: 0, maximum: 60000, description: 'optional probe timeout in ms (default 5000, max 60000)' } }, ['id']) },
     // Phone, Call & SMS proxy tools backed by the host's signed-in CommandAGI platform API client (/phone-lines).
     { name: 'phone_lines', description: 'List phone lines accessible to the signed-in CommandAGI platform account (GET /phone-lines). Read-only.', inputSchema: obj() },
     { name: 'phone_conversations', description: 'List SMS/call conversations on a phone line (GET /phone-lines/:lineId/conversations). Read-only.', inputSchema: obj({ lineId: str('phone line id') }, ['lineId']) },
@@ -2432,6 +2438,68 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
         throw Error(`unknown tool ${name}`);
     }
     /**
+     * Unified llm_inference runtime broker MCP tools (./inference-broker.mjs).
+     */
+    async function workloadToolAs(name, who, args = {}) {
+        if (name === 'workload_list')
+            return text(listWorkloads(dirs.user));
+        if (name === 'workload_register') {
+            try {
+                const res = registerWorkload(dirs.user, args.workload);
+                await recordWrite(who, {
+                    action: name,
+                    id: res.workload.id,
+                    backend: res.workload.backend,
+                    model: res.workload.model,
+                    capacityClass: res.workload.capacityClass,
+                    replaced: res.replaced,
+                });
+                return text(res);
+            }
+            catch (err) {
+                return {
+                    ...text({
+                        ok: false,
+                        code: err?.code ?? 'invalid_workload',
+                        error: err?.message ?? String(err),
+                    }),
+                    isError: true,
+                };
+            }
+        }
+        if (name === 'workload_remove') {
+            try {
+                const res = removeWorkload(dirs.user, args.id);
+                await recordWrite(who, {
+                    action: name,
+                    id: res.id,
+                    removed: res.removed,
+                });
+                return text(res);
+            }
+            catch (err) {
+                return {
+                    ...text({
+                        ok: false,
+                        code: err?.code ?? 'invalid_id',
+                        error: err?.message ?? String(err),
+                    }),
+                    isError: true,
+                };
+            }
+        }
+        if (name === 'workload_probe') {
+            const workload = getWorkload(dirs.user, args.id);
+            if (!workload)
+                return { ...text({ ok: false, code: 'not_found', error: `unknown workload "${args.id}"` }), isError: true };
+            const res = await probeWorkload(workload, {
+                ...(args.timeoutMs !== undefined ? { timeoutMs: args.timeoutMs } : {}),
+            });
+            return text(res);
+        }
+        throw Error(`unknown tool ${name}`);
+    }
+    /**
      * Perishable-first capacity planning MCP tool (planFourTierDispatch / selectCapacityPool).
      */
     async function capacityPlanAs(args = {}) {
@@ -2765,6 +2833,8 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 return await businessPulseAs(args ?? {});
             if (name.startsWith('gpu_lease_'))
                 return await gpuLeaseToolAs(name, who, args ?? {});
+            if (name.startsWith('workload_'))
+                return await workloadToolAs(name, who, args ?? {});
             if (name === 'capacity_plan')
                 return await capacityPlanAs(args ?? {});
             if (name.startsWith('phone_'))
