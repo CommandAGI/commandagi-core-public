@@ -190,3 +190,135 @@ export function collectHostTelemetry({ ttlMs = DEFAULT_TTL_MS, exec = defaultExe
     inflight = { exec, promise };
     return promise;
 }
+
+const DEFAULT_STUCK_MS = 10 * 60_000;
+const DEFAULT_MAX_IDLE_UTIL_PERCENT = 2;
+const DEFAULT_MIN_MEMORY_MIB = 512;
+
+function toEpochMs(value) {
+    if (typeof value === 'number')
+        return Number.isFinite(value) ? value : null;
+    if (value instanceof Date) {
+        const ms = value.getTime();
+        return Number.isFinite(ms) ? ms : null;
+    }
+    if (typeof value === 'string' && value.trim()) {
+        const ms = Date.parse(value);
+        return Number.isFinite(ms) ? ms : null;
+    }
+    return null;
+}
+
+function normalizeLeaseList(leases) {
+    if (Array.isArray(leases))
+        return leases;
+    if (leases && typeof leases === 'object' && Array.isArray(leases.active))
+        return leases.active;
+    return [];
+}
+
+/**
+ * Pure detector that cross-references a telemetry snapshot against active GPU leases
+ * (and optional `snapshot.gpuApps` / `snapshot.gpuPids` entries holding significant VRAM)
+ * to flag idle/stuck GPU jobs. Never throws on empty or missing arrays.
+ */
+export function detectStuckGpuJobs(snapshot, leases, opts = {}) {
+    const gpus = Array.isArray(snapshot?.gpus) ? snapshot.gpus : [];
+    if (gpus.length === 0)
+        return [];
+
+    const nowMs = Number.isFinite(opts?.nowMs)
+        ? opts.nowMs
+        : (toEpochMs(snapshot?.collectedAt) ?? Date.now());
+    const stuckMs = Number.isFinite(opts?.stuckMs) && opts.stuckMs >= 0
+        ? opts.stuckMs
+        : DEFAULT_STUCK_MS;
+    const maxIdleUtilPercent = Number.isFinite(opts?.maxIdleUtilPercent) && opts.maxIdleUtilPercent >= 0
+        ? opts.maxIdleUtilPercent
+        : DEFAULT_MAX_IDLE_UTIL_PERCENT;
+    const minMemoryMiB = Number.isFinite(opts?.minMemoryMiB) && opts.minMemoryMiB >= 0
+        ? opts.minMemoryMiB
+        : DEFAULT_MIN_MEMORY_MIB;
+
+    const gpuByIndex = new Map();
+    for (const gpu of gpus) {
+        if (gpu && typeof gpu.index === 'number' && Number.isFinite(gpu.index))
+            gpuByIndex.set(gpu.index, gpu);
+    }
+
+    const stuck = [];
+    const leasedIndices = new Set();
+
+    for (const lease of normalizeLeaseList(leases)) {
+        if (!lease || typeof lease.gpuIndex !== 'number' || !Number.isFinite(lease.gpuIndex))
+            continue;
+        const expiresAtMs = toEpochMs(lease.expiresAt);
+        if (expiresAtMs !== null && nowMs >= expiresAtMs)
+            continue;
+
+        leasedIndices.add(lease.gpuIndex);
+        const gpu = gpuByIndex.get(lease.gpuIndex);
+        if (!gpu)
+            continue;
+        if (typeof gpu.utilPercent !== 'number' || !Number.isFinite(gpu.utilPercent))
+            continue;
+        if (gpu.utilPercent > maxIdleUtilPercent)
+            continue;
+
+        const anchorMs = toEpochMs(lease.lastActiveAt) ?? toEpochMs(lease.acquiredAt);
+        if (anchorMs === null)
+            continue;
+        const idleMs = nowMs - anchorMs;
+        if (idleMs <= stuckMs)
+            continue;
+
+        stuck.push({
+            gpuIndex: gpu.index,
+            owner: lease.owner ?? null,
+            jobId: lease.jobId ?? null,
+            utilPercent: gpu.utilPercent,
+            memoryUsedMiB: gpu.memoryUsedMiB ?? null,
+            idleMs,
+            reason: 'zero_util_stuck_lease',
+        });
+    }
+
+    const apps = Array.isArray(snapshot?.gpuApps)
+        ? snapshot.gpuApps
+        : (Array.isArray(snapshot?.gpuPids) ? snapshot.gpuPids : []);
+
+    for (const app of apps) {
+        if (!app || typeof app.memoryUsedMiB !== 'number' || !Number.isFinite(app.memoryUsedMiB))
+            continue;
+        if (app.memoryUsedMiB < minMemoryMiB)
+            continue;
+
+        let targetGpu = null;
+        if (typeof app.gpuIndex === 'number' && Number.isFinite(app.gpuIndex))
+            targetGpu = gpuByIndex.get(app.gpuIndex) ?? null;
+        else if (gpus.length === 1)
+            targetGpu = gpus[0];
+
+        if (!targetGpu || leasedIndices.has(targetGpu.index))
+            continue;
+        if (typeof targetGpu.utilPercent !== 'number' || !Number.isFinite(targetGpu.utilPercent))
+            continue;
+        if (targetGpu.utilPercent > maxIdleUtilPercent)
+            continue;
+
+        stuck.push({
+            gpuIndex: targetGpu.index,
+            owner: null,
+            jobId: null,
+            pid: app.pid ?? null,
+            processName: app.name ?? null,
+            utilPercent: targetGpu.utilPercent,
+            memoryUsedMiB: app.memoryUsedMiB,
+            idleMs: null,
+            reason: 'unleased_idle_vram',
+        });
+    }
+
+    stuck.sort((a, b) => a.gpuIndex - b.gpuIndex);
+    return stuck;
+}
