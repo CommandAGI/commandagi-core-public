@@ -24,6 +24,7 @@ const COMPLETED_STATUSES = new Set([
     'finished',
 ]);
 
+// i18n-ignore: canonical wire status tokens matched against thread.status/state, not UI copy
 const ATTENTION_STATUSES = new Set([
     'waiting',
     'blocked',
