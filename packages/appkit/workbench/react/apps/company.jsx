@@ -653,16 +653,16 @@ function attentionOf(view, company) {
 }
 const PULSE_SEVERITY_ORDER = ['halt', 'escalate', 'warn', 'info'];
 const PULSE_BADGE_CLASSES = {
-    halt: 'bg-bad/20 text-bad font-semibold',
+    halt: 'bg-bad/20 text-bad font-semibold', // i18n-ignore: Tailwind classes
     escalate: 'bg-bad/10 text-bad',
     warn: 'bg-warn/15 text-warn',
     info: 'bg-accent/15 text-accent',
-}; // i18n-ignore: Tailwind classes
+};
 const pulseSeverityWord = s => ({
-    halt: l10n('workbench.ui.pulse-halt', 'halt'),
-    escalate: l10n('workbench.ui.pulse-escalate', 'escalate'),
-    warn: l10n('workbench.ui.pulse-warn', 'warn'),
-    info: l10n('workbench.ui.pulse-info', 'info'),
+    halt: l10n('workbench.ui.pulse-halt', 'Halt'),
+    escalate: l10n('workbench.ui.pulse-escalate', 'Escalate'),
+    warn: l10n('workbench.ui.pulse-warn', 'Warn'),
+    info: l10n('workbench.ui.pulse-info', 'Info'),
 }[s] ?? s);
 const PulseBadge = ({ severity }) => h('span', {
     className: `rounded-pill shrink-0 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${PULSE_BADGE_CLASSES[severity] ?? 'bg-panel-2 text-text-soft'}`,

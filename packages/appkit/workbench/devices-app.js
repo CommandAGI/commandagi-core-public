@@ -274,15 +274,15 @@ function formatHostTelemetry(t) {
         const total = gpus.reduce((s, g) => s + (Number.isFinite(g.memoryTotalMiB) ? g.memoryTotalMiB : 0), 0);
         if (total > 0) {
             const digits = total >= 10240 ? 0 : 1;
-            parts.push(`${(used / 1024).toFixed(digits)}/${(total / 1024).toFixed(digits)} GiB VRAM`);
+            parts.push(l10n('workbench.ui.used-total-gib-vram', '{used}/{total} GiB VRAM', { used: (used / 1024).toFixed(digits), total: (total / 1024).toFixed(digits) }));
         }
     }
     const gpuPids = Array.isArray(t.gpuPids) ? t.gpuPids.length : 0;
     const topPids = Array.isArray(t.topPids) ? t.topPids.length : 0;
     if (gpuPids > 0)
-        parts.push(`${gpuPids} GPU PID${gpuPids === 1 ? '' : 's'}`);
+        parts.push(l10n('workbench.ui.count-gpu-pids', '{count, plural, one {# GPU PID} other {# GPU PIDs}}', { count: gpuPids }));
     else if (topPids > 0)
-        parts.push(`${topPids} PID${topPids === 1 ? '' : 's'}`);
+        parts.push(l10n('workbench.ui.count-pids', '{count, plural, one {# PID} other {# PIDs}}', { count: topPids }));
     return parts.join(' · ');
 }
 function telemetryExtras(t) {
@@ -298,6 +298,7 @@ function telemetryExtras(t) {
             const idx = Number.isFinite(l?.gpuIndex) ? `GPU ${l.gpuIndex}` : 'GPU ?';
             const who = l?.owner || 'unknown';
             const purpose = l?.purpose ? ` · ${l.purpose}` : '';
+            // i18n-ignore: GPU index, owner and purpose data
             return h('div', { class: 'devices-gpu-lease' }, `${idx}: ${who}${purpose}`);
         })));
     if (stuck.length)
@@ -306,9 +307,9 @@ function telemetryExtras(t) {
             const util = Number.isFinite(s?.utilPercent) ? `${Math.round(s.utilPercent)}% util` : 'idle';
             const who = s?.owner ? ` · ${s.owner}` : (Number.isFinite(s?.pid) ? ` · PID ${s.pid}` : '');
             const title = s?.reason === 'zero_util_stuck_lease'
-                ? `GPU lease held by ${s.owner ?? 'unknown'} at ${util}`
-                : `Unleased process holding VRAM at ${util}`;
-            return h('span', { class: 'badge warn devices-gpu-stuck', title }, `${idx} · ${util} stuck${who}`);
+                ? l10n('workbench.ui.gpu-lease-held-by-owner-at-util', 'GPU lease held by {owner} at {util}', { owner: s.owner ?? l10n('workbench.ui.unknown', 'Unknown'), util })
+                : l10n('workbench.ui.unleased-process-holding-vram-at-util', 'Unleased process holding VRAM at {util}', { util });
+            return h('span', { class: 'badge warn devices-gpu-stuck', title }, l10n('workbench.ui.idx-util-stuck-who', '{idx} · {util} stuck{who}', { idx, util, who }));
         })));
     return nodes;
 }
@@ -335,7 +336,7 @@ function workloadsStrip(list) {
     if (!Array.isArray(list) || !list.length)
         return null;
     return h('div', { class: 'devices-telemetry-wrap' },
-        h('div', { class: 'devices-telemetry muted' }, 'Inference workloads'),
+        h('div', { class: 'devices-telemetry muted' }, l10n('workbench.ui.inference-workloads', 'Inference workloads')),
         list.map(w => {
             const cap = w?.capacityClass === 'perishable' ? 'perishable' : 'marginal';
             const label = [w?.id, w?.backend, w?.model].filter(Boolean).join(' · ');

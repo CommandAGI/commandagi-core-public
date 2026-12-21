@@ -5,6 +5,7 @@
  *
  * Zero DOM, zero network, zero framework dependencies.
  */
+import { l10n } from './i18n.js';
 
 export const DEFAULT_MAX_INLINE_CHARS = 280;
 
@@ -319,10 +320,10 @@ function detectCategory(msg, meta, text) {
 }
 
 function labelForCategory(category) {
-    if (category === 'heartbeat') return 'Heartbeat';
-    if (category === 'pulse') return 'Pulse check';
-    if (category === 'status') return 'Status update';
-    return 'Routine telemetry';
+    if (category === 'heartbeat') return l10n('workbench.ui.heartbeat', 'Heartbeat');
+    if (category === 'pulse') return l10n('workbench.ui.pulse-check', 'Pulse check');
+    if (category === 'status') return l10n('workbench.ui.status-update', 'Status update');
+    return l10n('workbench.ui.routine-telemetry', 'Routine telemetry');
 }
 
 function isAllClear(category, parsedJson, text) {
@@ -386,7 +387,7 @@ export function isRoutineTelemetryMessage(msg, options = {}) {
  */
 export function summarizeTelemetryMessage(msg) {
     if (!isPlainObject(msg))
-        return 'Routine telemetry';
+        return l10n('workbench.ui.routine-telemetry', 'Routine telemetry');
     const meta = extractMeta(msg);
     const text = extractText(msg);
     const trimmed = text.trim();
@@ -395,7 +396,7 @@ export function summarizeTelemetryMessage(msg) {
     const label = labelForCategory(category);
 
     if (isAllClear(category, parsedJson, trimmed))
-        return `${label} · All clear`;
+        return l10n('workbench.ui.label-all-clear', '{label} · All clear', { label });
 
     if (!trimmed)
         return label;
