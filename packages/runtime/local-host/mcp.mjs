@@ -27,6 +27,7 @@
 import { pickPoints } from '../../domain/world/robot-tasks.js';
 import { endpointsPath } from './endpoints.mjs';
 import { SUPPORTED_ROBOT_DRIVERS, connectRobot, sendRobotCommand, inspectRunTrajectory, fineTuneFromRuns, createRobotSkillStore, diagnoseRunDir } from './robot-ops.mjs';
+import { closeSync, constants as fsConstants, fstatSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { lstat, readFile, readdir, realpath, rm, stat } from 'node:fs/promises';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { createComputerRouting } from './computer-routing.mjs';
@@ -119,7 +120,8 @@ import { evaluateDrivePulse } from './pulse-cli.mjs';
 import { selectCapacityPool } from '../../domain/world/agent-routing.js';
 import { planFourTierDispatch } from '../../domain/world/workloads.js';
 import { acquireGpuLease, releaseGpuLease, listGpuLeases } from './gpu-leases.mjs';
-import { registerWorkload, listWorkloads, getWorkload, removeWorkload, probeWorkload } from './inference-broker.mjs';
+import { registerWorkload, listWorkloads, getWorkload, removeWorkload, probeWorkload, probeInferenceRuntimes } from './inference-broker.mjs';
+import { SECRET_NAME_PATTERN } from './secret-refs.mjs';
 import { probeHardwareInterfaces, runHardwareBench } from './hardware-cli.mjs';
 import { collectHostTelemetry, detectStuckGpuJobs } from './host-telemetry.mjs';
 import { CODE_MODE_RUNTIMES, executeCodeMode } from './code-mode.mjs';
@@ -443,9 +445,13 @@ export const TOOLS = [
     { name: 'capacity_plan', description: 'Compute a perishable-first capacity dispatch plan using either a 4-tier org spec (planFourTierDispatch) or a single task spec (selectCapacityPool). Read-only.', inputSchema: obj({ org: { type: 'object', description: 'optional 4-tier org spec ({ portfolioCoordinator, lanes }) to plan via planFourTierDispatch' }, task: { type: 'object', description: 'optional single task spec ({ kind, minCapability, requiredTags, estimatedUnits, verifiedOutcomes }) to route via selectCapacityPool when org is omitted' }, pools: { type: 'array', items: { type: 'object' }, description: 'capacity pools to evaluate (perishable subscriptions/owned hardware and marginal pay-per-token/on-demand pools)' }, remainingGrantUsd: { type: 'number', minimum: 0, description: 'optional remaining marginal cash grant budget in USD' }, reserveMarginalForCritical: { type: 'boolean', description: 'for 4-tier org planning: reserve marginal cash pools for critical-path work (default true)' } }, ['pools']) },
     // Unified llm_inference runtime broker (./inference-broker.mjs).
     { name: 'workload_list', description: 'List all registered llm_inference workloads on this host with capacityClass and sanitized endpoint metadata. Read-only.', inputSchema: obj() },
-    { name: 'workload_register', description: 'Validate and register an llm_inference workload on this host. Refuses plaintext secrets (use ${secret:NAME} or secretRef) and insecure non-localhost HTTP endpoints.', inputSchema: obj({ workload: { type: 'object', description: 'llm_inference workload specification (id, backend, model, endpoint?, engine?, hostId?, sshTarget?, gpuCount?, maxConcurrency?, capacityClass?, billing?, reserved?, owned?, marginalUsdPerMtok?, healthy?, tags?, secretRef?, headers?)' } }, ['workload']), principal: true },
-    { name: 'workload_remove', description: 'Idempotently remove a registered llm_inference workload by id.', inputSchema: obj({ id: str('registered workload id to remove') }, ['id']), principal: true },
+    { name: 'workload_register', description: 'Validate and register an llm_inference workload on this host. Refuses plaintext secrets (use ${secret:NAME} or secretRef) and insecure non-localhost HTTP endpoints. When reserveGpuIndex is set, reserves that GPU slot via the cooperative GPU lease board and fails cleanly on gpu_lease_conflict.', inputSchema: obj({ workload: { type: 'object', description: 'llm_inference workload specification (id, backend, model, endpoint?, engine?, hostId?, sshTarget?, gpuCount?, reserveGpuIndex?, leaseTtlMs?, maxConcurrency?, capacityClass?, billing?, reserved?, owned?, marginalUsdPerMtok?, healthy?, tags?, secretRef?, headers?)' } }, ['workload']), principal: true },
+    { name: 'workload_remove', description: 'Idempotently remove a registered llm_inference workload by id and release any GPU lease reserved for it.', inputSchema: obj({ id: str('registered workload id to remove') }, ['id']), principal: true },
     { name: 'workload_probe', description: 'Probe a registered llm_inference workload OpenAI-compatible <endpoint>/models URL with strict timeout, redirect rejection, bounded reads, and edge-only ${secret:NAME} resolution. Read-only; requires a verified principal when the workload has a secretRef.', inputSchema: obj({ id: str('registered workload id to probe'), timeoutMs: { type: 'number', exclusiveMinimum: 0, maximum: 60000, description: 'optional probe timeout in ms (default 5000, max 60000)' } }, ['id']) },
+    { name: 'workload_runtimes', description: 'Probe host availability of standard inference runtimes (vllm, sglang, mlx, llama.cpp, ollama) and report ready, installable, or unsupported status. Read-only.', inputSchema: obj() },
+    // Secret-safe credential discovery and operator request tools (never return or store plaintext values).
+    { name: 'credentials_list', description: 'List available inference secret names (from COMMANDAGI_INFERENCE_* env vars and optional configured secretsFile keys) with scope and configured status. Never returns plaintext secret values. Read-only.', inputSchema: obj() },
+    { name: 'credentials_request', description: 'File a structured operator request for a missing or ungranted secret name. Persists atomically to <userDir>/credential-requests.jsonl and audits to writes.jsonl. Never accepts or stores plaintext secret values.', inputSchema: obj({ name: str('secret reference name to request (uppercase letters, digits, underscores, e.g. COMMANDAGI_INFERENCE_PROVIDER_KEY)'), scope: str('credential scope (e.g. inference)'), reason: str('short explanation of why the credential is needed'), targetHost: str('optional target host id or hostname where the credential is needed') }, ['name', 'scope', 'reason']), principal: true },
     // Honest local hardware discovery and bench bringup verification (./hardware-cli.mjs).
     { name: 'hardware_probe', description: 'Honestly discover attached serial devices, GPUs, and busy-guard port/device conflicts on this host. Read-only.', inputSchema: obj({ ports: { type: 'array', items: { type: 'integer', minimum: 1, maximum: 65535 }, description: 'optional TCP ports to check for exclusive busy-guard conflicts' }, devicePaths: { type: 'array', items: { type: 'string' }, description: 'optional explicit device paths to check for exclusive busy-guard conflicts' } }) },
     { name: 'hardware_bench', description: 'Run an isolated worker_threads telemetry soak and deadman-halt latch verification for a driver on this host (durationMs clamped to <= 2000 ms). Read-only.', inputSchema: obj({ driver: str('driver identifier to benchmark'), pollHz: { type: 'number', exclusiveMinimum: 0, description: 'optional telemetry polling rate in Hz' }, publishHz: { type: 'number', exclusiveMinimum: 0, description: 'optional telemetry publish rate in Hz' }, durationMs: { type: 'number', exclusiveMinimum: 0, maximum: 2000, description: 'optional soak duration in ms (clamped to <= 2000 ms)' }, deadmanMs: { type: 'number', exclusiveMinimum: 0, description: 'optional deadman timeout in ms (default 400)' }, stallMs: { type: 'number', minimum: 0, description: 'optional watchdog stall threshold in ms' } }, ['driver']) },
@@ -684,7 +690,7 @@ async function loadGraph(here, addr) {
  * agent CLI (./agent-clis.mjs verify). `threads`: this host's threads of its own agents (./agent-clis.mjs: mounts, mount,
  * unmount), which the self-thread tools act on.
  */
-export function createMcp({ dirs, here, files, windows, control, seal = null, readRunRecord = runRecordReader(),testplans = null, rollouts = null, credentials, web = null, models = null, search = null, reach = () => null, vpn = null, kernel = async () => { throw Error('the local 3D design service is not available in this host'); }, fea = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the fea kernel is not available in this host' } }), slicer = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the slicer is not available in this host' } }), flow = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the flow kernel is not available in this host' } }), platform = async () => ({ api: null, apiKey: null }), connectors = () => loadConnectors(dirs.user, { platform }), threads = null, questions = null, follow = null, workflows = null, outreach: outreachOptions = {}, opportunities: opportunityOptions = {}, surrogates: surrogateOptions = {}, articulate: articulateOptions = {}, fleet: fleetOptions = {}, telemetry: collectTelemetry = collectHostTelemetry }) {
+export function createMcp({ dirs, here, files, windows, control, seal = null, readRunRecord = runRecordReader(),testplans = null, rollouts = null, credentials, web = null, models = null, search = null, reach = () => null, vpn = null, kernel = async () => { throw Error('the local 3D design service is not available in this host'); }, fea = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the fea kernel is not available in this host' } }), slicer = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the slicer is not available in this host' } }), flow = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the flow kernel is not available in this host' } }), platform = async () => ({ api: null, apiKey: null }), connectors = () => loadConnectors(dirs.user, { platform }), threads = null, questions = null, follow = null, workflows = null, outreach: outreachOptions = {}, opportunities: opportunityOptions = {}, surrogates: surrogateOptions = {}, articulate: articulateOptions = {}, fleet: fleetOptions = {}, telemetry: collectTelemetry = collectHostTelemetry, secretsFile = null }) {
     const outreach = createOutreach({ dirs, here, graph: rel => loadGraph(here, files.addressFor(rel, here.need())), connectors, seal, guard: createGuard({ dirs, ...outreachOptions }) });
     const market = createMarket({ dirs, here, files, grantsFile: grantsPath(dirs.user), platform });
     const opportunities = createOpportunities({ dirs, here, seal, ...opportunityOptions });
@@ -2452,6 +2458,8 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
         if (name === 'workload_register') {
             try {
                 const res = registerWorkload(dirs.user, args.workload);
+                if (!res.ok)
+                    return { ...text(res), isError: true };
                 await recordWrite(who, {
                     action: name,
                     id: res.workload.id,
@@ -2459,6 +2467,7 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                     model: res.workload.model,
                     capacityClass: res.workload.capacityClass,
                     replaced: res.replaced,
+                    ...(res.workload.reservedGpuIndex !== undefined ? { reservedGpuIndex: res.workload.reservedGpuIndex } : {}),
                 });
                 return text(res);
             }
@@ -2504,6 +2513,274 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 ...(args.timeoutMs !== undefined ? { timeoutMs: args.timeoutMs } : {}),
             });
             return text(res);
+        }
+        if (name === 'workload_runtimes')
+            return text(probeInferenceRuntimes());
+        throw Error(`unknown tool ${name}`);
+    }
+    /**
+     * Secret-safe credential discovery and operator request MCP tools.
+     * Never returns or persists plaintext secret values.
+     */
+    const CREDENTIAL_REQUESTS_FILENAME = 'credential-requests.jsonl';
+    const CREDENTIAL_LOCK_STALE_MS = 10_000;
+    const CREDENTIAL_LOCK_MAX_WAIT_MS = 5_000;
+    const CREDENTIAL_LOCK_MAX_ATTEMPTS = 250;
+    const CREDENTIAL_SLEEP_CELL = new Int32Array(new SharedArrayBuffer(4));
+    const CREDENTIAL_NOFOLLOW_FLAGS = process.platform !== 'win32'
+        ? fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW
+        : fsConstants.O_RDONLY;
+    function readSecretFileKeysOnly(file) {
+        if (typeof file !== 'string' || !file.trim())
+            return [];
+        let fd;
+        let raw;
+        try {
+            fd = openSync(file, CREDENTIAL_NOFOLLOW_FLAGS);
+            const st = fstatSync(fd);
+            if (!st.isFile())
+                throw Error(`secretsFile "${file}" must be a regular file`);
+            if (process.platform !== 'win32' && (st.mode & 0o077) !== 0) {
+                const modeStr = (st.mode & 0o777).toString(8).padStart(4, '0');
+                throw Error(`secretsFile "${file}" has insecure permissions (${modeStr}); expected owner-only (0600)`);
+            }
+            raw = readFileSync(fd, 'utf8');
+        }
+        catch (err) {
+            if (err && err.code === 'ENOENT')
+                return [];
+            if (err && err.code === 'ELOOP')
+                throw Error(`secretsFile "${file}" must not be a symlink`);
+            if (err instanceof Error && err.message.startsWith('secretsFile "'))
+                throw err;
+            throw Error(`failed to read secretsFile "${file}": ${err?.code ?? 'unknown error'}`);
+        }
+        finally {
+            if (fd !== undefined) {
+                try { closeSync(fd); } catch { /* ignore close errors */ }
+            }
+        }
+        let parsed;
+        try {
+            parsed = JSON.parse(raw);
+        }
+        catch {
+            throw Error(`secretsFile "${file}" is not valid JSON`);
+        }
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
+            throw Error(`secretsFile "${file}" must contain a JSON object`);
+        const proto = Object.getPrototypeOf(parsed);
+        if (proto !== Object.prototype && proto !== null)
+            throw Error(`secretsFile "${file}" must contain a plain JSON object`);
+        const keys = [];
+        for (const [key, val] of Object.entries(parsed)) {
+            if (SECRET_NAME_PATTERN.test(key) && typeof val === 'string' && val.length > 0)
+                keys.push(key);
+        }
+        return keys;
+    }
+    function appendJsonlAtomic(filePath, entry) {
+        const dir = path.dirname(filePath);
+        mkdirSync(dir, { recursive: true });
+        const lockPath = `${filePath}.lock`;
+        const deadline = Date.now() + CREDENTIAL_LOCK_MAX_WAIT_MS;
+        const openFlags = fsConstants.O_CREAT | fsConstants.O_EXCL | fsConstants.O_WRONLY;
+        let lockIno = null;
+        let acquired = false;
+        for (let attempt = 0; attempt < CREDENTIAL_LOCK_MAX_ATTEMPTS; attempt++) {
+            let fd;
+            try {
+                fd = openSync(lockPath, openFlags, 0o600);
+                acquired = true;
+            }
+            catch (err) {
+                if (!err || err.code !== 'EEXIST')
+                    throw err;
+                try {
+                    const st = statSync(lockPath);
+                    if (Date.now() - st.mtimeMs > CREDENTIAL_LOCK_STALE_MS) {
+                        try { unlinkSync(lockPath); }
+                        catch (unlinkErr) {
+                            if (!unlinkErr || unlinkErr.code !== 'ENOENT')
+                                throw unlinkErr;
+                        }
+                        continue;
+                    }
+                }
+                catch (statErr) {
+                    if (statErr && statErr.code === 'ENOENT')
+                        continue;
+                    throw statErr;
+                }
+                if (Date.now() >= deadline)
+                    break;
+                Atomics.wait(CREDENTIAL_SLEEP_CELL, 0, 0, Math.min(50, 5 + attempt * 5));
+                continue;
+            }
+            try {
+                lockIno = fstatSync(fd).ino;
+                writeFileSync(fd, `${process.pid} ${Date.now()}\n`, 'utf8');
+            }
+            finally {
+                try { closeSync(fd); } catch { /* ignore close errors */ }
+            }
+            break;
+        }
+        if (!acquired)
+            throw Object.assign(Error(`timed out waiting for lock: ${lockPath}`), { code: 'ELOCKTIMEOUT' });
+        try {
+            let existing = '';
+            try {
+                existing = readFileSync(filePath, 'utf8');
+            }
+            catch (err) {
+                if (!err || err.code !== 'ENOENT')
+                    throw err;
+            }
+            const prefix = existing && !existing.endsWith('\n') ? `${existing}\n` : existing;
+            const next = `${prefix}${JSON.stringify(entry)}\n`;
+            const tmp = `${filePath}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
+            try {
+                writeFileSync(tmp, next, { encoding: 'utf8', mode: 0o600 });
+                renameSync(tmp, filePath);
+            }
+            catch (err) {
+                try { rmSync(tmp, { force: true }); } catch { /* ignore cleanup failure */ }
+                throw err;
+            }
+        }
+        finally {
+            try {
+                if (lockIno === null || statSync(lockPath).ino === lockIno)
+                    unlinkSync(lockPath);
+            }
+            catch { /* lock already removed or replaced */ }
+        }
+    }
+    async function credentialsToolAs(name, who, args = {}) {
+        if (name === 'credentials_list') {
+            const byName = new Map();
+            for (const [envName, envValue] of Object.entries(process.env)) {
+                if (envName.startsWith('COMMANDAGI_INFERENCE_')
+                    && SECRET_NAME_PATTERN.test(envName)
+                    && typeof envValue === 'string'
+                    && envValue.length > 0) {
+                    byName.set(envName, {
+                        name: envName,
+                        scope: 'inference',
+                        configured: true,
+                        source: 'env',
+                    });
+                }
+            }
+            const storeFile = secretsFile ?? secretsPath(dirs.user);
+            let fileKeys;
+            try {
+                fileKeys = readSecretFileKeysOnly(storeFile);
+            }
+            catch (err) {
+                return {
+                    ...text({
+                        ok: false,
+                        code: 'secrets_file_error',
+                        error: err?.message ?? 'failed to read configured secrets file',
+                    }),
+                    isError: true,
+                };
+            }
+            for (const key of fileKeys) {
+                if (!byName.has(key)) {
+                    byName.set(key, {
+                        name: key,
+                        scope: 'inference',
+                        configured: true,
+                        source: 'secretsFile',
+                    });
+                }
+            }
+            const credentials = [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
+            return text({ credentials });
+        }
+        if (name === 'credentials_request') {
+            const secretName = typeof args.name === 'string' ? args.name.trim() : '';
+            if (!SECRET_NAME_PATTERN.test(secretName)) {
+                return {
+                    ...text({
+                        ok: false,
+                        code: 'invalid_secret_name',
+                        error: 'credential name must match /^[A-Z][A-Z0-9_]{0,127}$/ and must not be a secret value',
+                    }),
+                    isError: true,
+                };
+            }
+            const scope = typeof args.scope === 'string' ? args.scope.trim() : '';
+            if (!scope || scope.length > 64 || /[\r\n\0]/.test(scope)) {
+                return {
+                    ...text({
+                        ok: false,
+                        code: 'invalid_scope',
+                        error: 'scope must be a non-empty string up to 64 characters without control characters',
+                    }),
+                    isError: true,
+                };
+            }
+            const reason = typeof args.reason === 'string' ? args.reason.trim() : '';
+            if (!reason || reason.length > 1024) {
+                return {
+                    ...text({
+                        ok: false,
+                        code: 'invalid_reason',
+                        error: 'reason must be a non-empty string up to 1024 characters',
+                    }),
+                    isError: true,
+                };
+            }
+            let targetHost = null;
+            if (args.targetHost !== undefined && args.targetHost !== null && String(args.targetHost).trim() !== '') {
+                const trimmedHost = String(args.targetHost).trim();
+                if (trimmedHost.length > 256 || /[\r\n\0]/.test(trimmedHost)) {
+                    return {
+                        ...text({
+                            ok: false,
+                            code: 'invalid_target_host',
+                            error: 'targetHost must be at most 256 characters without control characters',
+                        }),
+                        isError: true,
+                    };
+                }
+                targetHost = trimmedHost;
+            }
+            else {
+                try {
+                    const resolvedHost = typeof here?.hostId === 'function' ? await here.hostId() : here?.hostId;
+                    targetHost = typeof resolvedHost === 'string' && resolvedHost.trim() ? resolvedHost.trim() : null;
+                }
+                catch {
+                    targetHost = null;
+                }
+            }
+            const entry = {
+                name: secretName,
+                scope,
+                reason,
+                targetHost,
+                requestedBy: who.principal,
+                requestedAt: new Date().toISOString(),
+            };
+            const requestsFile = path.join(dirs.user, CREDENTIAL_REQUESTS_FILENAME);
+            appendJsonlAtomic(requestsFile, entry);
+            await recordWrite(who, {
+                action: name,
+                name: entry.name,
+                scope: entry.scope,
+                targetHost: entry.targetHost,
+                reason: entry.reason,
+            });
+            return text({
+                ok: true,
+                request: entry,
+                file: CREDENTIAL_REQUESTS_FILENAME,
+            });
         }
         throw Error(`unknown tool ${name}`);
     }
@@ -2933,6 +3210,8 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 return await gpuLeaseToolAs(name, who, args ?? {});
             if (name.startsWith('workload_'))
                 return await workloadToolAs(name, who, args ?? {});
+            if (name === 'credentials_list' || name === 'credentials_request')
+                return await credentialsToolAs(name, who, args ?? {});
             if (name === 'hardware_probe' || name === 'hardware_bench')
                 return await hardwareToolAs(name, args ?? {});
             if (name === 'capacity_plan')

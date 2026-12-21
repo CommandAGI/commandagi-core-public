@@ -10,8 +10,10 @@
  *
  * Zero external dependencies.
  */
+import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import {
+    accessSync,
     closeSync,
     constants as fsConstants,
     fstatSync,
@@ -30,12 +32,15 @@ import {
     inferenceEndpointOf,
     workloadCapacityClass,
 } from '../../domain/world/workloads.js';
+import { acquireGpuLease, releaseGpuLease, listGpuLeases } from './gpu-leases.mjs';
 import { resolveSecretValue } from './secret-refs.mjs';
 
 export const WORKLOADS_FILENAME = 'workloads.json';
 export const DEFAULT_PROBE_TIMEOUT_MS = 5_000;
 export const MAX_PROBE_TIMEOUT_MS = 60_000;
 export const MAX_PROBE_RESPONSE_BYTES = 256 * 1024;
+export const INFERENCE_RUNTIMES = Object.freeze(['vllm', 'sglang', 'mlx', 'llama.cpp', 'ollama']);
+export const INFERENCE_BROKER_OWNER = 'inference-broker';
 
 const STORE_VERSION = 1;
 const INFERENCE_ENV_SECRET_PREFIX = 'COMMANDAGI_INFERENCE_';
@@ -173,6 +178,11 @@ function formatWorkload(record) {
     const normalized = validateInferenceWorkload(record);
     const capacityClass = workloadCapacityClass(normalized);
     const endpointInfo = inferenceEndpointOf(normalized);
+    const reservedGpuIndex = typeof record.reservedGpuIndex === 'number'
+        && Number.isInteger(record.reservedGpuIndex)
+        && record.reservedGpuIndex >= 0
+        ? record.reservedGpuIndex
+        : null;
     return {
         ...endpointInfo,
         endpoint: endpointInfo.baseUrl,
@@ -181,9 +191,157 @@ function formatWorkload(record) {
         gpuCount: normalized.gpuCount,
         maxConcurrency: normalized.maxConcurrency,
         marginalUsdPerMtok: normalized.marginalUsdPerMtok,
+        ...(reservedGpuIndex !== null ? { reservedGpuIndex } : {}),
         ...(typeof record.registeredAt === 'string' ? { registeredAt: record.registeredAt } : {}),
         ...(typeof record.updatedAt === 'string' ? { updatedAt: record.updatedAt } : {}),
     };
+}
+
+function defaultWhich(bin) {
+    if (typeof bin !== 'string' || !bin)
+        return null;
+    const rawPath = process.env.PATH ?? '';
+    if (!rawPath)
+        return null;
+    const dirs = rawPath.split(path.delimiter).filter(Boolean);
+    const isWin = process.platform === 'win32';
+    const exts = isWin
+        ? (process.env.PATHEXT || '.EXE;.CMD;.BAT;.COM').split(';').filter(Boolean)
+        : [''];
+    for (const dir of dirs) {
+        for (const ext of exts) {
+            const candidate = path.join(dir, bin + ext);
+            try {
+                const st = statSync(candidate);
+                if (!st.isFile())
+                    continue;
+                if (!isWin)
+                    accessSync(candidate, fsConstants.X_OK);
+                return candidate;
+            }
+            catch {
+                // continue searching PATH
+            }
+        }
+    }
+    return null;
+}
+
+function defaultExec(cmd, args = []) {
+    try {
+        return execFileSync(cmd, args, {
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'ignore'],
+            timeout: 2_500,
+        });
+    }
+    catch {
+        return null;
+    }
+}
+
+/**
+ * Probe host availability of standard inference runtimes (`vllm`, `sglang`, `mlx`,
+ * `llama.cpp`, `ollama`) without throwing on missing binaries.
+ *
+ * Accepts injectable `{ which, exec, platform, arch }` for deterministic testing.
+ * Returns `{ platform, arch, runtimes }` where each entry has
+ * `{ runtime, state: 'ready' | 'installable' | 'unsupported', binary?, reason? }`.
+ */
+export function probeInferenceRuntimes(opts = {}) {
+    const platform = opts?.platform ?? process.platform;
+    const arch = opts?.arch ?? process.arch;
+    const whichFn = typeof opts?.which === 'function' ? opts.which : defaultWhich;
+    const execFn = typeof opts?.exec === 'function' ? opts.exec : defaultExec;
+
+    const safeWhich = bin => {
+        try {
+            const res = whichFn(bin);
+            return typeof res === 'string' && res.trim() ? res.trim() : null;
+        }
+        catch {
+            return null;
+        }
+    };
+
+    const safeExecOk = (cmd, args) => {
+        try {
+            const res = execFn(cmd, args);
+            if (res === true || typeof res === 'string')
+                return true;
+            if (res && typeof res === 'object')
+                return res.ok === true || res.status === 0;
+            return false;
+        }
+        catch {
+            return false;
+        }
+    };
+
+    const pyBin = safeWhich('python3') || safeWhich('python');
+    const uvBin = safeWhich('uv');
+    const hasPyModule = mod => Boolean(
+        pyBin && safeExecOk(pyBin, ['-c', `import importlib.util, sys; sys.exit(0 if importlib.util.find_spec(${JSON.stringify(mod)}) else 1)`]),
+    );
+
+    const probePythonRuntime = (runtime, binName, modName) => {
+        const bin = safeWhich(binName);
+        if (bin)
+            return { runtime, state: 'ready', binary: bin };
+        if (hasPyModule(modName))
+            return { runtime, state: 'ready', binary: pyBin, reason: `python module ${modName} installed` };
+        if (uvBin || pyBin)
+            return { runtime, state: 'installable', reason: `${uvBin ? 'uv' : 'python3'} available; ${runtime} not installed` };
+        return { runtime, state: 'unsupported', reason: `neither ${runtime} nor python3/uv found` };
+    };
+
+    const probeMlx = () => {
+        if (platform !== 'darwin' || arch !== 'arm64') {
+            return {
+                runtime: 'mlx',
+                state: 'unsupported',
+                reason: `mlx requires darwin/arm64 (got ${platform}/${arch})`,
+            };
+        }
+        const bin = safeWhich('mlx_lm.server') || safeWhich('mlx_lm');
+        if (bin)
+            return { runtime: 'mlx', state: 'ready', binary: bin };
+        if (hasPyModule('mlx_lm'))
+            return { runtime: 'mlx', state: 'ready', binary: pyBin, reason: 'python module mlx_lm installed' };
+        if (uvBin || pyBin)
+            return { runtime: 'mlx', state: 'installable', reason: `${uvBin ? 'uv' : 'python3'} available; mlx_lm not installed` };
+        return { runtime: 'mlx', state: 'unsupported', reason: 'neither mlx_lm nor python3/uv found' };
+    };
+
+    const probeLlamaCpp = () => {
+        const bin = safeWhich('llama-server') || safeWhich('llama-cli');
+        if (bin)
+            return { runtime: 'llama.cpp', state: 'ready', binary: bin };
+        const installer = safeWhich('brew') || safeWhich('cmake') || safeWhich('git');
+        if (installer)
+            return { runtime: 'llama.cpp', state: 'installable', reason: `${path.basename(installer)} available; llama-server not installed` };
+        return { runtime: 'llama.cpp', state: 'unsupported', reason: 'llama-server not found and no build/install tool (brew/cmake/git) available' };
+    };
+
+    const probeOllama = () => {
+        const bin = safeWhich('ollama');
+        if (bin)
+            return { runtime: 'ollama', state: 'ready', binary: bin };
+        const installer = safeWhich('brew') || safeWhich('curl');
+        if (installer)
+            return { runtime: 'ollama', state: 'installable', reason: `${path.basename(installer)} available; ollama not installed` };
+        return { runtime: 'ollama', state: 'unsupported', reason: 'ollama not found and no install tool (brew/curl) available' };
+    };
+
+    const runtimes = [
+        probePythonRuntime('vllm', 'vllm', 'vllm'),
+        probePythonRuntime('sglang', 'sglang', 'sglang'),
+        probeMlx(),
+        probeLlamaCpp(),
+        probeOllama(),
+    ];
+
+    return { platform, arch, runtimes };
 }
 
 function scrubSecret(text, secretValue) {
@@ -248,25 +406,91 @@ async function readBoundedText(response, maxBytes) {
 /**
  * Validate and atomically register an `llm_inference` workload in `<dir>/workloads.json`.
  * Refuses plaintext secrets, invalid endpoints, and malformed specs without writing to disk.
+ * When `spec.reserveGpuIndex` is a non-negative integer, reserves that GPU slot via
+ * `acquireGpuLease` and fails cleanly with `{ ok: false, code: 'gpu_lease_conflict', holder }`
+ * if another live job already holds the GPU.
  */
 export function registerWorkload(dir, spec, { nowMs = Date.now() } = {}) {
     const normalized = validateInferenceWorkload(spec);
+    let reserveGpuIndex = null;
+    if (spec?.reserveGpuIndex !== undefined && spec?.reserveGpuIndex !== null) {
+        if (typeof spec.reserveGpuIndex !== 'number' || !Number.isInteger(spec.reserveGpuIndex) || spec.reserveGpuIndex < 0) {
+            const err = new Error('reserveGpuIndex must be a non-negative integer');
+            err.status = 400;
+            err.code = 'invalid_gpu_index';
+            throw err;
+        }
+        reserveGpuIndex = spec.reserveGpuIndex;
+    }
     const nowIso = new Date(nowMs).toISOString();
+    const jobId = `workload:${normalized.id}`;
 
     return withStoreLock(dir, () => {
         const store = readStore(dir);
         const existing = Object.hasOwn(store.workloads, normalized.id) ? store.workloads[normalized.id] : null;
+        let acquiredLease = null;
+        let acquiredNewSlot = false;
+
+        if (reserveGpuIndex !== null) {
+            const leaseRes = acquireGpuLease(dir, {
+                gpuIndex: reserveGpuIndex,
+                owner: INFERENCE_BROKER_OWNER,
+                jobId,
+                purpose: `llm_inference:${normalized.model}`,
+                ...(spec.leaseTtlMs !== undefined ? { ttlMs: spec.leaseTtlMs } : {}),
+                nowMs,
+            });
+            if (!leaseRes.ok) {
+                if (leaseRes.reason === 'already_leased') {
+                    return {
+                        ok: false,
+                        code: 'gpu_lease_conflict',
+                        holder: leaseRes.holder,
+                    };
+                }
+                return {
+                    ok: false,
+                    code: leaseRes.reason ?? 'gpu_lease_failed',
+                    error: leaseRes.error ?? 'failed to acquire GPU lease',
+                };
+            }
+            acquiredLease = leaseRes.lease;
+            acquiredNewSlot = !leaseRes.renewed;
+        }
+
         const record = {
             ...normalized,
+            ...(reserveGpuIndex !== null ? { reservedGpuIndex: reserveGpuIndex } : {}),
             registeredAt: typeof existing?.registeredAt === 'string' ? existing.registeredAt : nowIso,
             updatedAt: nowIso,
         };
         store.workloads[normalized.id] = record;
-        writeStoreAtomic(dir, store, nowMs);
+        try {
+            writeStoreAtomic(dir, store, nowMs);
+        }
+        catch (err) {
+            if (acquiredNewSlot) {
+                try {
+                    releaseGpuLease(dir, { gpuIndex: reserveGpuIndex, owner: INFERENCE_BROKER_OWNER, jobId, nowMs });
+                }
+                catch { /* preserve original write error */ }
+            }
+            throw err;
+        }
+
+        const prevGpuIndex = typeof existing?.reservedGpuIndex === 'number' ? existing.reservedGpuIndex : null;
+        if (prevGpuIndex !== null && prevGpuIndex !== reserveGpuIndex) {
+            try {
+                releaseGpuLease(dir, { gpuIndex: prevGpuIndex, owner: INFERENCE_BROKER_OWNER, jobId, nowMs });
+            }
+            catch { /* ignore old lease cleanup failure */ }
+        }
+
         return {
             ok: true,
             replaced: Boolean(existing),
             workload: formatWorkload(record),
+            ...(acquiredLease ? { lease: acquiredLease } : {}),
         };
     });
 }
@@ -295,7 +519,8 @@ export function getWorkload(dir, id) {
 }
 
 /**
- * Idempotently remove a registered workload by id from `<dir>/workloads.json`.
+ * Idempotently remove a registered workload by id from `<dir>/workloads.json`,
+ * releasing any matching `workload:<id>` GPU lease held by `inference-broker`.
  */
 export function removeWorkload(dir, id, { nowMs = Date.now() } = {}) {
     const trimmed = typeof id === 'string' ? id.trim() : '';
@@ -305,14 +530,41 @@ export function removeWorkload(dir, id, { nowMs = Date.now() } = {}) {
         err.code = 'missing_id';
         throw err;
     }
+    const jobId = `workload:${trimmed}`;
 
     return withStoreLock(dir, () => {
         const store = readStore(dir);
-        if (!Object.hasOwn(store.workloads, trimmed))
-            return { ok: true, removed: false, id: trimmed };
-        delete store.workloads[trimmed];
-        writeStoreAtomic(dir, store, nowMs);
-        return { ok: true, removed: true, id: trimmed };
+        const existing = Object.hasOwn(store.workloads, trimmed) ? store.workloads[trimmed] : null;
+        const gpuIndices = new Set();
+        if (typeof existing?.reservedGpuIndex === 'number' && Number.isInteger(existing.reservedGpuIndex) && existing.reservedGpuIndex >= 0)
+            gpuIndices.add(existing.reservedGpuIndex);
+        try {
+            const { active } = listGpuLeases(dir, { nowMs });
+            for (const lease of active) {
+                if (lease.owner === INFERENCE_BROKER_OWNER && lease.jobId === jobId && typeof lease.gpuIndex === 'number')
+                    gpuIndices.add(lease.gpuIndex);
+            }
+        }
+        catch { /* ignore unreadable lease board on removal */ }
+
+        if (existing) {
+            delete store.workloads[trimmed];
+            writeStoreAtomic(dir, store, nowMs);
+        }
+
+        const releasedLeases = [];
+        for (const gpuIndex of gpuIndices) {
+            const rel = releaseGpuLease(dir, { gpuIndex, owner: INFERENCE_BROKER_OWNER, jobId, nowMs });
+            if (rel.ok && rel.released && rel.lease)
+                releasedLeases.push(rel.lease);
+        }
+
+        return {
+            ok: true,
+            removed: Boolean(existing),
+            id: trimmed,
+            ...(releasedLeases.length ? { releasedLeases } : {}),
+        };
     });
 }
 

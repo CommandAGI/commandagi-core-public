@@ -1,0 +1,377 @@
+/**
+ * Pinned active thread trees with clear status dot tokens.
+ *
+ * Pure, zero-dependency workbench module. Groups non-paused child threads
+ * (`parentId` / `parentThreadId`) strictly under their parent in the active
+ * tree so idle-but-non-paused children are NEVER demoted into a flat "Recent"
+ * list. Paused and archived threads are separated cleanly.
+ *
+ * Cycle-safe and iterative so 50+ (or 5,000+) deep or cyclic hierarchies
+ * never infinite-loop or overflow the call stack.
+ */
+
+const PAUSED_STATUSES = new Set([
+    'paused',
+    'archived',
+    'archive',
+    'suspended',
+]);
+
+const ATTENTION_STATUSES = new Set([
+    'waiting',
+    'blocked',
+    'failed',
+    'fail',
+    'error',
+    'errored',
+    'halt',
+    'halted',
+    'escalate',
+    'escalated',
+    'needs_attention',
+    'needs-attention',
+    'attention',
+    'stalled',
+    'backing_off',
+    'backing off',
+    'at_limit',
+    'at its limit',
+    'over_cap',
+    'over its cap',
+    'warn',
+    'warning',
+]);
+
+const RUNNING_STATUSES = new Set([
+    'running',
+    'active',
+    'working',
+    'live',
+    'streaming',
+    'executing',
+    'busy',
+    'in_progress',
+    'in-progress',
+]);
+
+const ATTENTION_SEVERITIES = new Set(['halt', 'escalate', 'warn']);
+
+const STATUS_DOT_COLOR = Object.freeze({
+    running: 'green',
+    attention: 'yellow',
+    idle: 'grey',
+    paused: 'grey',
+});
+
+const ACTIVE_STATUS_RANK = Object.freeze({
+    attention: 0,
+    running: 1,
+    idle: 2,
+});
+
+function nonEmptyString(value) {
+    if (typeof value !== 'string')
+        return '';
+    const trimmed = value.trim();
+    return trimmed;
+}
+
+function firstText(...values) {
+    for (const v of values) {
+        const s = nonEmptyString(v);
+        if (s)
+            return s;
+    }
+    return '';
+}
+
+function toEpochMs(value) {
+    if (typeof value === 'number' && Number.isFinite(value))
+        return value;
+    if (typeof value === 'string' && value.trim()) {
+        const parsed = Date.parse(value);
+        if (Number.isFinite(parsed))
+            return parsed;
+    }
+    return 0;
+}
+
+function threadIdOf(raw) {
+    const id = firstText(raw.id, raw.threadId, raw.thread_id);
+    if (id)
+        return id;
+    if (typeof raw.id === 'number' && Number.isFinite(raw.id))
+        return String(raw.id);
+    return '';
+}
+
+function parentIdOf(raw, ownId) {
+    const parent = firstText(
+        raw.parentId,
+        raw.parentThreadId,
+        raw.parent_thread_id,
+        raw.parent_id,
+        raw.parent?.id,
+    );
+    if (!parent || parent === ownId)
+        return null;
+    return parent;
+}
+
+function isThreadPaused(raw, status) {
+    const archivedFlag = raw.archived ?? raw.isArchived ?? raw.is_archived;
+    const pausedFlag = raw.paused ?? raw.isPaused ?? raw.is_paused;
+
+    if (archivedFlag === true || pausedFlag === true)
+        return true;
+    if (raw.archivedAt || raw.archived_at || raw.pausedAt || raw.paused_at)
+        return true;
+
+    if (status === 'paused' || status === 'suspended')
+        return pausedFlag !== false;
+    if (status === 'archived' || status === 'archive')
+        return archivedFlag !== false;
+
+    return PAUSED_STATUSES.has(status) && pausedFlag !== false && archivedFlag !== false;
+}
+
+/**
+ * Determine a thread's canonical status dot token (`'running'`, `'attention'`,
+ * `'idle'`, or `'paused'`) and color token (`'green'`, `'yellow'`, or `'grey'`).
+ */
+export function threadStatusDot(thread) {
+    if (!thread || typeof thread !== 'object')
+        return 'idle';
+    const status = firstText(thread.status, thread.state).toLowerCase();
+    if (isThreadPaused(thread, status))
+        return 'paused';
+
+    const severity = firstText(thread.attentionSeverity, thread.attention_severity, thread.severity).toLowerCase();
+    if (
+        thread.needsAttention === true
+        || thread.needs_attention === true
+        || thread.blocked === true
+        || thread.hasError === true
+        || ATTENTION_SEVERITIES.has(severity)
+        || ATTENTION_STATUSES.has(status)
+    ) {
+        return 'attention';
+    }
+
+    if (
+        RUNNING_STATUSES.has(status)
+        || thread.running === true
+        || thread.isRunning === true
+        || thread.live === true
+    ) {
+        return 'running';
+    }
+
+    return 'idle';
+}
+
+function compareIds(a, b) {
+    if (a === b)
+        return 0;
+    return a < b ? -1 : 1;
+}
+
+function compareActiveEntries(a, b) {
+    const rankDiff = ACTIVE_STATUS_RANK[a.statusDot] - ACTIVE_STATUS_RANK[b.statusDot];
+    if (rankDiff !== 0)
+        return rankDiff;
+    if (a.updatedAt !== b.updatedAt)
+        return b.updatedAt - a.updatedAt;
+    return compareIds(a.id, b.id);
+}
+
+function comparePausedEntries(a, b) {
+    if (a.updatedAt !== b.updatedAt)
+        return b.updatedAt - a.updatedAt;
+    return compareIds(a.id, b.id);
+}
+
+function makeNode(entry, depth, cycleBroken) {
+    return {
+        id: entry.id,
+        parentId: entry.parentId,
+        title: entry.title,
+        status: entry.status,
+        statusDot: entry.statusDot,
+        statusColor: STATUS_DOT_COLOR[entry.statusDot],
+        paused: entry.paused,
+        archived: entry.archived,
+        pinned: !entry.paused,
+        depth,
+        ...(cycleBroken ? { cycleBroken: true } : {}),
+        updatedAt: entry.updatedAt,
+        thread: entry.raw,
+        children: [],
+        subtreeCounts: {
+            total: 0,
+            running: 0,
+            attention: 0,
+            idle: 0,
+        },
+    };
+}
+
+function addSubtreeCounts(parentNode, childNode) {
+    parentNode.subtreeCounts.total += 1 + childNode.subtreeCounts.total;
+    parentNode.subtreeCounts.running += (childNode.statusDot === 'running' ? 1 : 0) + childNode.subtreeCounts.running;
+    parentNode.subtreeCounts.attention += (childNode.statusDot === 'attention' ? 1 : 0) + childNode.subtreeCounts.attention;
+    parentNode.subtreeCounts.idle += (childNode.statusDot === 'idle' ? 1 : 0) + childNode.subtreeCounts.idle;
+}
+
+/**
+ * Build a cycle-safe pinned active thread tree and separated paused/archived list.
+ *
+ * Non-paused children (`parentId` / `parentThreadId`) remain strictly pinned under
+ * their active parent regardless of whether the child is running, waiting/blocked/failed,
+ * or idle/held. Active children whose parent is missing or paused are promoted to
+ * top-level `active` roots so no active work is ever hidden or demoted to a flat
+ * "Recent" list.
+ *
+ * @param {Array<object>} threads
+ * @returns {{
+ *   active: Array<object>,
+ *   paused: Array<object>,
+ *   counts: { total: number, active: number, running: number, attention: number, idle: number, paused: number },
+ * }}
+ */
+export function buildPinnedThreadTree(threads) {
+    const counts = { total: 0, active: 0, running: 0, attention: 0, idle: 0, paused: 0 };
+    if (!Array.isArray(threads) || threads.length === 0)
+        return { active: [], paused: [], counts };
+
+    const activeById = new Map();
+    const pausedEntries = [];
+    const seenIds = new Set();
+
+    for (const raw of threads) {
+        if (!raw || typeof raw !== 'object')
+            continue;
+        const id = threadIdOf(raw);
+        if (!id || seenIds.has(id))
+            continue;
+        seenIds.add(id);
+
+        const status = firstText(raw.status, raw.state).toLowerCase();
+        const statusDot = threadStatusDot(raw);
+        const paused = statusDot === 'paused';
+        const archived = Boolean(
+            raw.archived === true
+            || raw.isArchived === true
+            || raw.is_archived === true
+            || raw.archivedAt
+            || raw.archived_at
+            || ((status === 'archived' || status === 'archive') && raw.archived !== false),
+        );
+        const entry = {
+            id,
+            parentId: parentIdOf(raw, id),
+            title: firstText(raw.displayName, raw.display_name, raw.title, raw.name, id),
+            status: status || (paused ? 'paused' : 'idle'),
+            statusDot,
+            paused,
+            archived,
+            updatedAt: toEpochMs(
+                raw.updatedAt ?? raw.updated_at ?? raw.lastAt ?? raw.last_at ?? raw.updated ?? raw.createdAt ?? raw.created_at ?? raw.t,
+            ),
+            raw,
+        };
+
+        counts.total++;
+        counts[statusDot]++;
+        if (paused) {
+            pausedEntries.push(entry);
+        }
+        else {
+            counts.active++;
+            activeById.set(id, entry);
+        }
+    }
+
+    const childrenByParent = new Map();
+    const rootEntries = [];
+
+    for (const entry of activeById.values()) {
+        if (entry.parentId && activeById.has(entry.parentId)) {
+            let list = childrenByParent.get(entry.parentId);
+            if (!list) {
+                list = [];
+                childrenByParent.set(entry.parentId, list);
+            }
+            list.push(entry);
+        }
+        else {
+            rootEntries.push(entry);
+        }
+    }
+
+    rootEntries.sort(compareActiveEntries);
+    for (const list of childrenByParent.values())
+        list.sort(compareActiveEntries);
+
+    const visited = new Set();
+    const active = [];
+
+    const materializeSubtree = (rootEntry, cycleBroken) => {
+        if (visited.has(rootEntry.id))
+            return null;
+        const rootNode = makeNode(rootEntry, 0, cycleBroken);
+        visited.add(rootEntry.id);
+
+        /** Post-order iterative build so `subtreeCounts` aggregate bottom-up without recursion limits. */
+        const stack = [{ node: rootNode, entry: rootEntry, childIndex: 0 }];
+        while (stack.length > 0) {
+            const frame = stack[stack.length - 1];
+            const kids = childrenByParent.get(frame.entry.id);
+            if (!kids || frame.childIndex >= kids.length) {
+                stack.pop();
+                if (stack.length > 0)
+                    addSubtreeCounts(stack[stack.length - 1].node, frame.node);
+                continue;
+            }
+            const nextEntry = kids[frame.childIndex++];
+            if (visited.has(nextEntry.id)) {
+                frame.node.cycleBroken = true;
+                continue;
+            }
+            visited.add(nextEntry.id);
+            const childNode = makeNode(nextEntry, frame.node.depth + 1, false);
+            frame.node.children.push(childNode);
+            stack.push({ node: childNode, entry: nextEntry, childIndex: 0 });
+        }
+
+        return rootNode;
+    };
+
+    for (const rootEntry of rootEntries) {
+        const node = materializeSubtree(rootEntry, false);
+        if (node)
+            active.push(node);
+    }
+
+    // Any remaining unvisited active thread participates in (or hangs off) a cycle.
+    if (visited.size < activeById.size) {
+        const remaining = [];
+        for (const entry of activeById.values()) {
+            if (!visited.has(entry.id))
+                remaining.push(entry);
+        }
+        remaining.sort(compareActiveEntries);
+        for (const entry of remaining) {
+            if (visited.has(entry.id))
+                continue;
+            const node = materializeSubtree(entry, true);
+            if (node)
+                active.push(node);
+        }
+    }
+
+    pausedEntries.sort(comparePausedEntries);
+    const paused = pausedEntries.map(entry => makeNode(entry, 0, false));
+
+    return { active, paused, counts };
+}
