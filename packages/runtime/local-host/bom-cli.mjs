@@ -1,0 +1,1069 @@
+#!/usr/bin/env node
+/**
+ * `commandagi bom quote` — JSON-first multi-distributor BOM quoting CLI.
+ *
+ * Zero external dependencies:
+ *   - RFC-4180 CSV parser (`parseBomCsv`) with flexible header normalization
+ *   - Read-only Mouser Search V1 & DigiKey Product Information V4 quoting
+ *   - Offline / dry-run mode (0 network calls) using local BOM unit prices & stock
+ *   - Automatic `.env.api` lookup for distributor keys (never leaked in output or errors)
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+
+export const BOM_USAGE = `commandagi bom quote --file <bom.csv> [--units <n>] [--limit <n>] [--offline] [--json]
+                                                 quote a CSV bill of materials via Mouser Search V1 & DigiKey Prod V4
+                                                 (or parse and price locally with --offline / --dry-run; exit 2 on invalid args or missing file)`;
+
+const MOUSER_PART_SEARCH_URL = 'https://api.mouser.com/api/v1/search/partnumber';
+const DIGIKEY_PROD_HOST = 'https://api.digikey.com';
+const DIGIKEY_SANDBOX_HOST = 'https://sandbox-api.digikey.com';
+const DEFAULT_TIMEOUT_MS = 15_000;
+const USER_AGENT = 'commandagi-bom-cli/1.0';
+
+const ENV_KEY_NAMES = Object.freeze([
+    'MOUSER_SEARCH_API_KEY',
+    'SVC__MOUSER__MAIN__API_KEY',
+    'DIGIKEY_CLIENT_ID',
+    'DIGIKEY_CLIENT_SECRET',
+    'SVC__DIGIKEY__MAIN__CLIENT_ID',
+    'SVC__DIGIKEY__MAIN__CLIENT_SECRET',
+    'DIGIKEY_SANDBOX',
+]);
+
+const BOOLEAN_FLAGS = new Set(['json', 'offline', 'dry-run', 'help']);
+const VALUED_FLAGS = new Set(['file', 'units', 'limit', 'distributor', 'timeout-ms']);
+
+const HEADER_ALIASES = Object.freeze({
+    mpn: 'mpn',
+    part_number: 'mpn',
+    manufacturer_part_number: 'mpn',
+    mfr_part_number: 'mpn',
+    mfg_part_number: 'mpn',
+    mfr_pn: 'mpn',
+    part_no: 'mpn',
+    qty: 'qty',
+    quantity: 'qty',
+    count: 'qty',
+    qty_order: 'qtyOrder',
+    ref: 'ref',
+    designator: 'ref',
+    designators: 'ref',
+    reference: 'ref',
+    references: 'ref',
+    refdes: 'ref',
+    description: 'description',
+    desc: 'description',
+    value: 'description',
+    manufacturer: 'manufacturer',
+    mfr: 'manufacturer',
+    mfg: 'manufacturer',
+    brand: 'manufacturer',
+    lcsc: 'lcsc',
+    jlc: 'lcsc',
+    jlcpcb: 'lcsc',
+    lcsc_part: 'lcsc',
+    lcsc_part_number: 'lcsc',
+    unit_price: 'unitPrice',
+    price: 'unitPrice',
+    unit_usd: 'unitPrice',
+    cost: 'unitPrice',
+    stock: 'stock',
+    available: 'stock',
+    qty_available: 'stock',
+    supplier: 'supplier',
+    vendor: 'supplier',
+    category: 'category',
+    id: 'id',
+    line_id: 'id',
+    url: 'url',
+});
+
+function usageError(message, code = 'usage_error') {
+    return Object.assign(new Error(message), { exitCode: 2, code });
+}
+
+function defaultWrite(text) {
+    process.stdout.write(text);
+}
+
+function defaultSetExitCode(code) {
+    process.exitCode = code;
+}
+
+function roundMoney(n) {
+    return Math.round((n + Number.EPSILON) * 10_000) / 10_000;
+}
+
+function roundPct(n) {
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+function parseDotEnvValue(raw) {
+    const trimmed = raw.trim();
+    if (trimmed.length >= 2 && ((trimmed.startsWith('"') && trimmed.endsWith('"')) || (trimmed.startsWith("'") && trimmed.endsWith("'"))))
+        return trimmed.slice(1, -1);
+    const commentIdx = trimmed.search(/\s+#/);
+    return (commentIdx >= 0 ? trimmed.slice(0, commentIdx) : trimmed).trim();
+}
+
+function readKeysFromEnvFile(filePath) {
+    let text;
+    try {
+        text = readFileSync(filePath, 'utf8');
+    }
+    catch {
+        return {};
+    }
+    const found = {};
+    for (const rawLine of text.split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith('#'))
+            continue;
+        const normalized = line.startsWith('export ') ? line.slice(7).trim() : line;
+        const eq = normalized.indexOf('=');
+        if (eq <= 0)
+            continue;
+        const name = normalized.slice(0, eq).trim();
+        if (!ENV_KEY_NAMES.includes(name))
+            continue;
+        const value = parseDotEnvValue(normalized.slice(eq + 1));
+        if (value)
+            found[name] = value;
+    }
+    return found;
+}
+
+function findEnvFileValues({ envFile, cwd = process.cwd() } = {}) {
+    if (envFile === false)
+        return {};
+    if (typeof envFile === 'string' && envFile)
+        return readKeysFromEnvFile(envFile);
+    let dir = path.resolve(cwd);
+    for (let depth = 0; depth < 8; depth++) {
+        const candidate = path.join(dir, '.env.api');
+        if (existsSync(candidate))
+            return readKeysFromEnvFile(candidate);
+        const parent = path.dirname(dir);
+        if (parent === dir)
+            break;
+        dir = parent;
+    }
+    return {};
+}
+
+function resolveDistributorCredentials({ env = process.env, envFile, cwd = process.cwd(), loadEnvFile = false } = {}) {
+    const fileEnv = loadEnvFile ? findEnvFileValues({ envFile, cwd }) : {};
+    const get = name => {
+        const direct = typeof env?.[name] === 'string' ? env[name].trim() : '';
+        if (direct)
+            return direct;
+        const fromFile = typeof fileEnv?.[name] === 'string' ? fileEnv[name].trim() : '';
+        return fromFile || null;
+    };
+    const mouserKey = get('MOUSER_SEARCH_API_KEY') ?? get('SVC__MOUSER__MAIN__API_KEY');
+    const digikeyId = get('DIGIKEY_CLIENT_ID') ?? get('SVC__DIGIKEY__MAIN__CLIENT_ID');
+    const digikeySecret = get('DIGIKEY_CLIENT_SECRET') ?? get('SVC__DIGIKEY__MAIN__CLIENT_SECRET');
+    const sandboxRaw = (get('DIGIKEY_SANDBOX') ?? '').toLowerCase();
+    const digikeySandbox = sandboxRaw === '1' || sandboxRaw === 'true';
+    const secrets = [];
+    if (mouserKey)
+        secrets.push(mouserKey);
+    if (digikeyId)
+        secrets.push(digikeyId);
+    if (digikeySecret)
+        secrets.push(digikeySecret);
+    return {
+        mouser: mouserKey ? { apiKey: mouserKey } : null,
+        digikey: digikeyId && digikeySecret ? { clientId: digikeyId, clientSecret: digikeySecret, sandbox: digikeySandbox } : null,
+        secrets,
+    };
+}
+
+function redactSecrets(text, secrets = []) {
+    let out = String(text ?? '');
+    for (const secret of secrets) {
+        if (!secret)
+            continue;
+        out = out.split(secret).join('[REDACTED]');
+        const encoded = encodeURIComponent(secret);
+        if (encoded && encoded !== secret)
+            out = out.split(encoded).join('[REDACTED]');
+    }
+    // Also scrub query-param apiKey values defensively.
+    out = out.replace(/([?&]apiKey=)[^&\s"']+/gi, '$1[REDACTED]');
+    out = out.replace(/(Bearer\s+)[A-Za-z0-9._~+/=-]+/gi, '$1[REDACTED]');
+    return out;
+}
+
+function parseNumeric(raw) {
+    if (typeof raw === 'number')
+        return Number.isFinite(raw) ? raw : null;
+    if (typeof raw !== 'string')
+        return null;
+    const cleaned = raw.replace(/[$,\s]/g, '').replace(/[^0-9.+-eE]/g, '');
+    if (!cleaned || !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(cleaned))
+        return null;
+    const n = Number(cleaned);
+    return Number.isFinite(n) ? n : null;
+}
+
+function parseStock(raw) {
+    if (typeof raw === 'number')
+        return Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : null;
+    if (typeof raw !== 'string')
+        return null;
+    const match = /\d+/.exec(raw.replace(/,/g, ''));
+    if (!match)
+        return null;
+    const n = Number(match[0]);
+    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+}
+
+function normalizeHeader(raw) {
+    return String(raw ?? '')
+        .replace(/^\uFEFF/, '')
+        .trim()
+        .toLowerCase()
+        .replace(/[\s-]+/g, '_')
+        .replace(/[^a-z0-9_]/g, '')
+        .replace(/_+/g, '_')
+        .replace(/^_|_$/g, '');
+}
+
+/**
+ * RFC-4180-safe CSV parser. Handles quoted fields with embedded commas,
+ * escaped double quotes (`""`), and CRLF/LF/CR line endings.
+ */
+function parseCsvRows(csvText) {
+    const text = String(csvText ?? '').replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+            if (ch === '"') {
+                if (text[i + 1] === '"') {
+                    field += '"';
+                    i++;
+                }
+                else {
+                    inQuotes = false;
+                }
+            }
+            else {
+                field += ch;
+            }
+            continue;
+        }
+        if (ch === '"') {
+            inQuotes = true;
+            continue;
+        }
+        if (ch === ',') {
+            row.push(field);
+            field = '';
+            continue;
+        }
+        if (ch === '\r' || ch === '\n') {
+            if (ch === '\r' && text[i + 1] === '\n')
+                i++;
+            row.push(field);
+            field = '';
+            if (row.some(cell => cell.trim() !== ''))
+                rows.push(row);
+            row = [];
+            continue;
+        }
+        field += ch;
+    }
+    if (inQuotes)
+        throw usageError('unterminated quoted field in CSV input', 'invalid_csv');
+    if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        if (row.some(cell => cell.trim() !== ''))
+            rows.push(row);
+    }
+    return rows;
+}
+
+/**
+ * Parse a BOM CSV string into normalized line objects.
+ *
+ * Recognizes flexible headers including:
+ *   mpn | part_number | manufacturer_part_number
+ *   qty | quantity
+ *   ref | designator | reference
+ *   description | value
+ *   manufacturer
+ *   lcsc | jlc
+ *   unit_price | price | unit_usd
+ */
+export function parseBomCsv(csvText) {
+    const rows = parseCsvRows(csvText);
+    if (rows.length === 0)
+        return [];
+    const rawHeaders = rows[0];
+    const mapped = rawHeaders.map(header => {
+        const norm = normalizeHeader(header);
+        return { norm, canonical: HEADER_ALIASES[norm] ?? null };
+    });
+
+    // When both `description` and `value` exist, prefer `description` over `value`.
+    const hasExplicitDescription = mapped.some(h => h.norm === 'description' || h.norm === 'desc');
+    const lines = [];
+    for (let r = 1; r < rows.length; r++) {
+        const cells = rows[r];
+        const line = {
+            line: r,
+            id: null,
+            mpn: null,
+            qty: 1,
+            ref: null,
+            description: null,
+            manufacturer: null,
+            lcsc: null,
+            unitPrice: null,
+            stock: null,
+            supplier: null,
+            category: null,
+            url: null,
+        };
+        let qtySeen = false;
+        for (let c = 0; c < mapped.length; c++) {
+            const { norm, canonical } = mapped[c];
+            if (!canonical)
+                continue;
+            const rawVal = cells[c] === undefined ? '' : String(cells[c]).trim();
+            if (!rawVal)
+                continue;
+            if (canonical === 'mpn' && !line.mpn) {
+                line.mpn = rawVal;
+            }
+            else if (canonical === 'qty' && !qtySeen) {
+                const n = parseNumeric(rawVal);
+                if (n !== null && n > 0) {
+                    line.qty = n;
+                    qtySeen = true;
+                }
+            }
+            else if (canonical === 'ref' && !line.ref) {
+                line.ref = rawVal;
+            }
+            else if (canonical === 'description') {
+                if (!line.description || (hasExplicitDescription && (norm === 'description' || norm === 'desc')))
+                    line.description = rawVal;
+            }
+            else if (canonical === 'manufacturer' && !line.manufacturer) {
+                line.manufacturer = rawVal;
+            }
+            else if (canonical === 'lcsc' && !line.lcsc) {
+                line.lcsc = rawVal;
+            }
+            else if (canonical === 'unitPrice' && line.unitPrice === null) {
+                const n = parseNumeric(rawVal);
+                if (n !== null && n >= 0)
+                    line.unitPrice = n;
+            }
+            else if (canonical === 'stock' && line.stock === null) {
+                const s = parseStock(rawVal);
+                if (s !== null)
+                    line.stock = s;
+            }
+            else if (canonical === 'supplier' && !line.supplier) {
+                line.supplier = rawVal;
+            }
+            else if (canonical === 'category' && !line.category) {
+                line.category = rawVal;
+            }
+            else if (canonical === 'id' && !line.id) {
+                line.id = rawVal;
+            }
+            else if (canonical === 'url' && !line.url) {
+                line.url = rawVal;
+            }
+        }
+        // Skip rows that have neither an MPN, an LCSC code, nor a description.
+        if (!line.mpn && !line.lcsc && !line.description)
+            continue;
+        lines.push(line);
+    }
+    return lines;
+}
+
+function selectPriceBreak(breaks, requiredQty) {
+    if (!Array.isArray(breaks) || breaks.length === 0)
+        return null;
+    const valid = breaks
+        .filter(b => Number.isFinite(b.quantity) && b.quantity > 0 && Number.isFinite(b.unitPrice) && b.unitPrice >= 0)
+        .sort((a, b) => a.quantity - b.quantity);
+    if (valid.length === 0)
+        return null;
+    let chosen = valid[0];
+    for (const brk of valid) {
+        if (brk.quantity <= requiredQty)
+            chosen = brk;
+        else
+            break;
+    }
+    return chosen;
+}
+
+function isRedirectStatus(status) {
+    return status >= 300 && status < 400;
+}
+
+function normalizeMouserPart(part, requiredQty, requestedMpn) {
+    const breaks = (Array.isArray(part?.PriceBreaks) ? part.PriceBreaks : [])
+        .map(b => ({
+            quantity: parseNumeric(b?.Quantity),
+            unitPrice: parseNumeric(b?.Price),
+            currency: typeof b?.Currency === 'string' && b.Currency.trim() ? b.Currency.trim().toUpperCase() : 'USD',
+        }))
+        .filter(b => b.quantity !== null && b.unitPrice !== null);
+    const chosen = selectPriceBreak(breaks, requiredQty);
+    const stock = parseStock(part?.AvailabilityInStock ?? part?.Availability ?? null);
+    const unitPrice = chosen ? chosen.unitPrice : null;
+    const currency = chosen?.currency ?? 'USD';
+    const inStock = stock !== null ? stock >= requiredQty : false;
+    return {
+        distributor: 'mouser',
+        sku: typeof part?.MouserPartNumber === 'string' ? part.MouserPartNumber : null,
+        mpn: typeof part?.ManufacturerPartNumber === 'string' ? part.ManufacturerPartNumber : requestedMpn,
+        manufacturer: typeof part?.Manufacturer === 'string' ? part.Manufacturer : null,
+        description: typeof part?.Description === 'string' ? part.Description : null,
+        stock,
+        inStock,
+        currency,
+        unitPrice,
+        breakQty: chosen?.quantity ?? null,
+        extendedPrice: unitPrice !== null ? roundMoney(unitPrice * requiredQty) : null,
+        priceBreaks: breaks.map(b => ({ qty: b.quantity, unitPrice: b.unitPrice })),
+        url: typeof part?.ProductDetailUrl === 'string' ? part.ProductDetailUrl : null,
+    };
+}
+
+async function fetchMouserQuote({ mpn, requiredQty, apiKey, fetchImpl, timeoutMs, secrets, onCall }) {
+    const url = `${MOUSER_PART_SEARCH_URL}?apiKey=${encodeURIComponent(apiKey)}`;
+    onCall();
+    const res = await fetchImpl(url, {
+        method: 'POST',
+        headers: {
+            accept: 'application/json',
+            'content-type': 'application/json',
+            'user-agent': USER_AGENT,
+        },
+        body: JSON.stringify({
+            SearchByPartRequest: {
+                mouserPartNumber: mpn,
+                partSearchOptions: 'Exact',
+            },
+        }),
+        redirect: 'manual',
+        signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (isRedirectStatus(res.status))
+        throw new Error(`mouser_redirect_refused:${res.status}`);
+    const body = await res.json().catch(() => null);
+    if (!res.ok)
+        throw new Error(`mouser_http_${res.status}`);
+    const errors = Array.isArray(body?.Errors) ? body.Errors : [];
+    if (errors.length > 0) {
+        const msg = errors.map(e => e?.Code ?? e?.Message ?? 'api_error').join('; ');
+        throw new Error(`mouser_api_error:${redactSecrets(msg, secrets)}`);
+    }
+    const parts = Array.isArray(body?.SearchResults?.Parts) ? body.SearchResults.Parts : [];
+    if (parts.length === 0)
+        return null;
+    const targetLower = mpn.toLowerCase();
+    const exactMatches = parts.filter(p => String(p?.ManufacturerPartNumber ?? '').trim().toLowerCase() === targetLower);
+    const candidates = (exactMatches.length > 0 ? exactMatches : parts)
+        .map(p => normalizeMouserPart(p, requiredQty, mpn));
+    candidates.sort((a, b) => {
+        if (a.inStock !== b.inStock)
+            return a.inStock ? -1 : 1;
+        const ap = a.unitPrice ?? Infinity;
+        const bp = b.unitPrice ?? Infinity;
+        if (ap !== bp)
+            return ap - bp;
+        return (b.stock ?? -1) - (a.stock ?? -1);
+    });
+    return candidates[0];
+}
+
+function normalizeDigiKeyProduct(product, requiredQty, requestedMpn) {
+    const variations = Array.isArray(product?.ProductVariations) ? product.ProductVariations : [];
+    const productStock = parseStock(product?.QuantityAvailable ?? null);
+    const candidates = [];
+
+    for (const v of variations) {
+        const breaks = (Array.isArray(v?.StandardPricing) ? v.StandardPricing : [])
+            .map(b => ({
+                quantity: parseNumeric(b?.BreakQuantity),
+                unitPrice: parseNumeric(b?.UnitPrice),
+            }))
+            .filter(b => b.quantity !== null && b.unitPrice !== null);
+        const chosen = selectPriceBreak(breaks, requiredQty);
+        const stock = parseStock(v?.QuantityAvailableforPackageType ?? v?.QuantityAvailable ?? productStock);
+        const unitPrice = chosen ? chosen.unitPrice : parseNumeric(product?.UnitPrice);
+        const inStock = stock !== null ? stock >= requiredQty : false;
+        candidates.push({
+            distributor: 'digikey',
+            sku: typeof v?.DigiKeyProductNumber === 'string' ? v.DigiKeyProductNumber : null,
+            mpn: typeof product?.ManufacturerProductNumber === 'string' ? product.ManufacturerProductNumber : requestedMpn,
+            manufacturer: typeof product?.Manufacturer?.Name === 'string' ? product.Manufacturer.Name : null,
+            description: typeof product?.Description?.ProductDescription === 'string' ? product.Description.ProductDescription : null,
+            stock,
+            inStock,
+            currency: 'USD',
+            unitPrice,
+            breakQty: chosen?.quantity ?? null,
+            extendedPrice: unitPrice !== null ? roundMoney(unitPrice * requiredQty) : null,
+            priceBreaks: breaks.map(b => ({ qty: b.quantity, unitPrice: b.unitPrice })),
+            url: typeof product?.ProductUrl === 'string' ? product.ProductUrl : null,
+        });
+    }
+
+    if (candidates.length === 0) {
+        const unitPrice = parseNumeric(product?.UnitPrice);
+        const inStock = productStock !== null ? productStock >= requiredQty : false;
+        return {
+            distributor: 'digikey',
+            sku: null,
+            mpn: typeof product?.ManufacturerProductNumber === 'string' ? product.ManufacturerProductNumber : requestedMpn,
+            manufacturer: typeof product?.Manufacturer?.Name === 'string' ? product.Manufacturer.Name : null,
+            description: typeof product?.Description?.ProductDescription === 'string' ? product.Description.ProductDescription : null,
+            stock: productStock,
+            inStock,
+            currency: 'USD',
+            unitPrice,
+            breakQty: unitPrice !== null ? 1 : null,
+            extendedPrice: unitPrice !== null ? roundMoney(unitPrice * requiredQty) : null,
+            priceBreaks: unitPrice !== null ? [{ qty: 1, unitPrice }] : [],
+            url: typeof product?.ProductUrl === 'string' ? product.ProductUrl : null,
+        };
+    }
+
+    candidates.sort((a, b) => {
+        if (a.inStock !== b.inStock)
+            return a.inStock ? -1 : 1;
+        const ap = a.unitPrice ?? Infinity;
+        const bp = b.unitPrice ?? Infinity;
+        if (ap !== bp)
+            return ap - bp;
+        return (b.stock ?? -1) - (a.stock ?? -1);
+    });
+    return candidates[0];
+}
+
+async function fetchDigiKeyToken({ host, clientId, clientSecret, fetchImpl, timeoutMs, secrets, onCall }) {
+    onCall();
+    const res = await fetchImpl(`${host}/v1/oauth2/token`, {
+        method: 'POST',
+        headers: {
+            accept: 'application/json',
+            'content-type': 'application/x-www-form-urlencoded',
+            'user-agent': USER_AGENT,
+        },
+        body: new URLSearchParams({
+            client_id: clientId,
+            client_secret: clientSecret,
+            grant_type: 'client_credentials',
+        }).toString(),
+        redirect: 'manual',
+        signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (isRedirectStatus(res.status))
+        throw new Error(`digikey_token_redirect_refused:${res.status}`);
+    const body = await res.json().catch(() => null);
+    if (!res.ok || typeof body?.access_token !== 'string' || !body.access_token) {
+        const detail = typeof body?.detail === 'string' ? body.detail : '';
+        throw new Error(`digikey_token_failed:${res.status}${detail ? `:${redactSecrets(detail, secrets)}` : ''}`);
+    }
+    secrets.push(body.access_token);
+    return body.access_token;
+}
+
+async function fetchDigiKeyQuote({ host, mpn, requiredQty, clientId, clientSecret, token, fetchImpl, timeoutMs, onCall }) {
+    const url = `${host}/products/v4/search/${encodeURIComponent(mpn)}/productdetails`;
+    onCall();
+    const res = await fetchImpl(url, {
+        method: 'GET',
+        headers: {
+            Authorization: `Bearer ${token}`,
+            'X-DIGIKEY-Client-Id': clientId,
+            'X-DIGIKEY-Locale-Currency': 'USD',
+            'X-DIGIKEY-Locale-Site': 'US',
+            accept: 'application/json',
+            'user-agent': USER_AGENT,
+        },
+        redirect: 'manual',
+        signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (isRedirectStatus(res.status))
+        throw new Error(`digikey_redirect_refused:${res.status}`);
+    if (res.status === 404)
+        return null;
+    const body = await res.json().catch(() => null);
+    if (!res.ok)
+        throw new Error(`digikey_http_${res.status}`);
+    const product = body?.Product;
+    if (!product || typeof product !== 'object')
+        return null;
+    return normalizeDigiKeyProduct(product, requiredQty, mpn);
+}
+
+function selectBestQuote(quotes, requiredQty) {
+    const priced = quotes.filter(q => q && typeof q.unitPrice === 'number' && Number.isFinite(q.unitPrice));
+    if (priced.length === 0)
+        return { best: null, flags: ['unquoted'] };
+
+    const inStock = priced
+        .filter(q => q.stock !== null && q.stock >= requiredQty)
+        .sort((a, b) => a.unitPrice - b.unitPrice);
+    if (inStock.length > 0)
+        return { best: inStock[0], flags: [] };
+
+    const partialStock = priced
+        .filter(q => q.stock !== null && q.stock > 0)
+        .sort((a, b) => a.unitPrice - b.unitPrice);
+    if (partialStock.length > 0)
+        return { best: partialStock[0], flags: ['insufficient_stock'] };
+
+    const unknownStock = priced
+        .filter(q => q.stock === null)
+        .sort((a, b) => a.unitPrice - b.unitPrice);
+    if (unknownStock.length > 0)
+        return { best: unknownStock[0], flags: [] };
+
+    const zeroStock = [...priced].sort((a, b) => a.unitPrice - b.unitPrice);
+    return { best: zeroStock[0], flags: ['out_of_stock'] };
+}
+
+/**
+ * Quote parsed BOM lines against live Mouser Search V1 and DigiKey Prod V4 APIs
+ * (or locally when `offline` / `dryRun` is true).
+ */
+export async function quoteBomLines(lines = [], opts = {}) {
+    const {
+        units = 1,
+        limit,
+        offline = false,
+        dryRun = false,
+        fetchImpl = globalThis.fetch,
+        env = process.env,
+        envFile,
+        cwd = process.cwd(),
+        timeoutMs = DEFAULT_TIMEOUT_MS,
+        now,
+    } = opts;
+
+    const isOffline = Boolean(offline || dryRun);
+    if (!Number.isFinite(units) || units <= 0)
+        throw usageError(`units must be a positive number, got "${units}"`);
+    if (limit !== undefined && (!Number.isInteger(limit) || limit < 0))
+        throw usageError(`limit must be a non-negative integer, got "${limit}"`);
+
+    const sourceLines = Array.isArray(lines) ? lines : [];
+    const targetLines = limit !== undefined ? sourceLines.slice(0, limit) : sourceLines;
+
+    const loadEnvFile = !isOffline && (opts.envFile !== undefined || opts.env === undefined);
+    const creds = isOffline
+        ? { mouser: null, digikey: null, secrets: [] }
+        : resolveDistributorCredentials({ env, envFile, cwd, loadEnvFile });
+
+    let networkCalls = 0;
+    const onCall = () => { networkCalls++; };
+
+    const distributorStats = {
+        mouser: { configured: Boolean(creds.mouser), queried: 0, errors: 0 },
+        digikey: { configured: Boolean(creds.digikey), queried: 0, errors: 0 },
+    };
+
+    let digikeyToken = null;
+    let digikeyTokenError = null;
+    const digikeyHost = creds.digikey?.sandbox ? DIGIKEY_SANDBOX_HOST : DIGIKEY_PROD_HOST;
+    if (!isOffline && creds.digikey && targetLines.some(l => l?.mpn)) {
+        if (typeof fetchImpl !== 'function') {
+            digikeyTokenError = 'no fetch implementation available';
+        }
+        else {
+            try {
+                digikeyToken = await fetchDigiKeyToken({
+                    host: digikeyHost,
+                    clientId: creds.digikey.clientId,
+                    clientSecret: creds.digikey.clientSecret,
+                    fetchImpl,
+                    timeoutMs,
+                    secrets: creds.secrets,
+                    onCall,
+                });
+            }
+            catch (err) {
+                digikeyTokenError = redactSecrets(err?.message ?? String(err), creds.secrets);
+                distributorStats.digikey.errors++;
+            }
+        }
+    }
+
+    const quotedLines = [];
+    const flagCounts = {
+        out_of_stock: 0,
+        insufficient_stock: 0,
+        unquoted: 0,
+        missing_mpn: 0,
+    };
+
+    let quotedCount = 0;
+    let inStockCount = 0;
+    let totalCost = 0;
+    let localBaselineTotal = 0;
+
+    for (const raw of targetLines) {
+        const lineQty = Number.isFinite(raw?.qty) && raw.qty > 0 ? raw.qty : 1;
+        const requiredQty = lineQty * units;
+        const mpn = typeof raw?.mpn === 'string' && raw.mpn.trim() ? raw.mpn.trim() : null;
+        const localUnitPrice = typeof raw?.unitPrice === 'number' && Number.isFinite(raw.unitPrice) && raw.unitPrice >= 0
+            ? raw.unitPrice
+            : null;
+        const localStock = typeof raw?.stock === 'number' && Number.isFinite(raw.stock) && raw.stock >= 0
+            ? Math.floor(raw.stock)
+            : null;
+
+        if (localUnitPrice !== null)
+            localBaselineTotal += localUnitPrice * requiredQty;
+
+        const quotes = [];
+        const errors = [];
+        const lineFlags = [];
+
+        if (!mpn)
+            lineFlags.push('missing_mpn');
+
+        if (isOffline) {
+            if (localUnitPrice !== null) {
+                const inStock = localStock !== null ? localStock >= requiredQty : true;
+                quotes.push({
+                    distributor: 'local',
+                    sku: raw?.lcsc ?? null,
+                    mpn,
+                    manufacturer: raw?.manufacturer ?? null,
+                    description: raw?.description ?? null,
+                    stock: localStock,
+                    inStock,
+                    currency: 'USD',
+                    unitPrice: localUnitPrice,
+                    breakQty: 1,
+                    extendedPrice: roundMoney(localUnitPrice * requiredQty),
+                    priceBreaks: [{ qty: 1, unitPrice: localUnitPrice }],
+                    url: raw?.url ?? null,
+                });
+            }
+        }
+        else if (mpn) {
+            if (typeof fetchImpl !== 'function') {
+                errors.push({ distributor: 'all', error: 'no fetch implementation available' });
+            }
+            else {
+                const tasks = [];
+                if (creds.mouser) {
+                    distributorStats.mouser.queried++;
+                    tasks.push((async () => {
+                        try {
+                            const q = await fetchMouserQuote({
+                                mpn,
+                                requiredQty,
+                                apiKey: creds.mouser.apiKey,
+                                fetchImpl,
+                                timeoutMs,
+                                secrets: creds.secrets,
+                                onCall,
+                            });
+                            if (q)
+                                quotes.push(q);
+                        }
+                        catch (err) {
+                            distributorStats.mouser.errors++;
+                            errors.push({
+                                distributor: 'mouser',
+                                error: redactSecrets(err?.message ?? String(err), creds.secrets),
+                            });
+                        }
+                    })());
+                }
+                if (creds.digikey) {
+                    if (digikeyToken) {
+                        distributorStats.digikey.queried++;
+                        tasks.push((async () => {
+                            try {
+                                const q = await fetchDigiKeyQuote({
+                                    host: digikeyHost,
+                                    mpn,
+                                    requiredQty,
+                                    clientId: creds.digikey.clientId,
+                                    clientSecret: creds.digikey.clientSecret,
+                                    token: digikeyToken,
+                                    fetchImpl,
+                                    timeoutMs,
+                                    onCall,
+                                });
+                                if (q)
+                                    quotes.push(q);
+                            }
+                            catch (err) {
+                                distributorStats.digikey.errors++;
+                                errors.push({
+                                    distributor: 'digikey',
+                                    error: redactSecrets(err?.message ?? String(err), creds.secrets),
+                                });
+                            }
+                        })());
+                    }
+                    else if (digikeyTokenError) {
+                        errors.push({ distributor: 'digikey', error: digikeyTokenError });
+                    }
+                }
+                await Promise.all(tasks);
+            }
+        }
+
+        const selection = selectBestQuote(quotes, requiredQty);
+        for (const f of selection.flags) {
+            if (!lineFlags.includes(f))
+                lineFlags.push(f);
+        }
+
+        for (const f of lineFlags) {
+            if (Object.hasOwn(flagCounts, f))
+                flagCounts[f]++;
+        }
+
+        const bestQuote = selection.best;
+        if (bestQuote) {
+            quotedCount++;
+            totalCost += bestQuote.extendedPrice ?? (bestQuote.unitPrice * requiredQty);
+            if (!lineFlags.includes('insufficient_stock') && !lineFlags.includes('out_of_stock'))
+                inStockCount++;
+        }
+
+        quotedLines.push({
+            line: raw?.line ?? quotedLines.length + 1,
+            ...(raw?.id ? { id: raw.id } : {}),
+            mpn,
+            qty: lineQty,
+            requiredQty,
+            ...(raw?.ref ? { ref: raw.ref } : {}),
+            ...(raw?.description ? { description: raw.description } : {}),
+            ...(raw?.manufacturer ? { manufacturer: raw.manufacturer } : {}),
+            ...(raw?.lcsc ? { lcsc: raw.lcsc } : {}),
+            ...(localUnitPrice !== null ? { localUnitPrice } : {}),
+            ...(localStock !== null ? { localStock } : {}),
+            bestQuote,
+            quotes,
+            flags: lineFlags,
+            ...(errors.length > 0 ? { errors } : {}),
+        });
+    }
+
+    const totalLines = quotedLines.length;
+    const roundedTotalCost = roundMoney(totalCost);
+    const summary = {
+        units,
+        parsedLines: sourceLines.length,
+        totalLines,
+        quotedLines: quotedCount,
+        inStockLines: inStockCount,
+        outOfStockLines: flagCounts.out_of_stock,
+        insufficientStockLines: flagCounts.insufficient_stock,
+        unquotedLines: flagCounts.unquoted,
+        coveragePct: totalLines > 0 ? roundPct((quotedCount / totalLines) * 100) : 0,
+        inStockCoveragePct: totalLines > 0 ? roundPct((inStockCount / totalLines) * 100) : 0,
+        totalCost: roundedTotalCost,
+        totalPerUnitCost: units > 0 ? roundMoney(roundedTotalCost / units) : 0,
+        localBaselineTotal: roundMoney(localBaselineTotal),
+        currency: 'USD',
+        flags: flagCounts,
+    };
+
+    return {
+        ok: true,
+        quotedAt: now ?? new Date().toISOString(),
+        offline: isOffline,
+        networkCalls,
+        distributors: distributorStats,
+        summary,
+        lines: quotedLines,
+    };
+}
+
+function parseCliArgs(argv) {
+    const positionals = [];
+    const flags = {};
+    let endOfFlags = false;
+    for (let i = 0; i < argv.length; i++) {
+        const arg = String(argv[i]);
+        if (endOfFlags || !arg.startsWith('-') || arg === '-') {
+            positionals.push(arg);
+            continue;
+        }
+        if (arg === '--') {
+            endOfFlags = true;
+            continue;
+        }
+        if (arg === '-h') {
+            flags.help = true;
+            continue;
+        }
+        if (!arg.startsWith('--'))
+            throw usageError(`unknown option: ${arg}\n${BOM_USAGE}`);
+        const eq = arg.indexOf('=');
+        const name = eq >= 0 ? arg.slice(2, eq) : arg.slice(2);
+        const inlineVal = eq >= 0 ? arg.slice(eq + 1) : undefined;
+        if (BOOLEAN_FLAGS.has(name)) {
+            flags[name] = inlineVal === undefined ? true : inlineVal !== 'false' && inlineVal !== '0';
+            continue;
+        }
+        if (VALUED_FLAGS.has(name)) {
+            if (inlineVal !== undefined)
+                flags[name] = inlineVal;
+            else if (i + 1 < argv.length)
+                flags[name] = String(argv[++i]);
+            else
+                throw usageError(`option --${name} requires a value\n${BOM_USAGE}`);
+            continue;
+        }
+        throw usageError(`unknown option: --${name}\n${BOM_USAGE}`);
+    }
+    return { positionals, flags };
+}
+
+function formatHumanSummary(result) {
+    const s = result.summary;
+    const mode = result.offline ? 'offline' : 'live';
+    const lines = [
+        `BOM Quote (${mode}, units=${s.units}): ${s.quotedLines}/${s.totalLines} quoted (${s.coveragePct}%), total $${s.totalCost.toFixed(4)} ${s.currency} ($${s.totalPerUnitCost.toFixed(4)}/unit)`,
+        `Stock: ${s.inStockLines} in-stock, ${s.insufficientStockLines} insufficient_stock, ${s.outOfStockLines} out_of_stock, ${s.unquotedLines} unquoted`,
+    ];
+    for (const item of result.lines) {
+        const label = item.mpn ?? item.lcsc ?? `line-${item.line}`;
+        const price = item.bestQuote
+            ? `${item.bestQuote.distributor} $${item.bestQuote.unitPrice.toFixed(4)} x ${item.requiredQty} = $${item.bestQuote.extendedPrice.toFixed(4)}`
+            : 'unquoted';
+        const flagSuffix = item.flags.length > 0 ? ` [${item.flags.join(', ')}]` : '';
+        lines.push(`  ${label}: ${price}${flagSuffix}`);
+    }
+    return `${lines.join('\n')}\n`;
+}
+
+function formatHumanError(out) {
+    return `Failed to quote BOM (${out.code ?? 'error'}): ${out.error ?? 'unknown error'}\n`;
+}
+
+function emit(write, asJson, payload, formatHuman) {
+    if (asJson)
+        write(`${JSON.stringify(payload, null, 2)}\n`);
+    else
+        write(formatHuman(payload));
+    return payload;
+}
+
+/**
+ * `commandagi bom` CLI handler.
+ *
+ * Supports:
+ *   commandagi bom quote --file <bom.csv> [--units <n>] [--limit <n>] [--offline] [--json]
+ */
+export async function bomCli(argv = [], opts = {}) {
+    const {
+        write = defaultWrite,
+        setExitCode = defaultSetExitCode,
+        fetchImpl,
+        env,
+        envFile,
+        cwd,
+        now,
+    } = opts;
+
+    const { positionals, flags } = parseCliArgs(argv);
+    const asJson = Boolean(flags.json);
+    const sub = positionals[0];
+
+    if (flags.help || !sub || sub === 'help') {
+        const out = { ok: true, usage: BOM_USAGE };
+        return emit(write, asJson, out, () => `${BOM_USAGE}\n`);
+    }
+
+    if (sub !== 'quote')
+        throw usageError(`unknown bom command "${sub}" (expected: quote)\n${BOM_USAGE}`);
+
+    if (positionals.length > 1)
+        throw usageError(`unexpected argument "${positionals[1]}"\n${BOM_USAGE}`);
+
+    if (typeof flags.file !== 'string' || !flags.file.trim())
+        throw usageError(`bom quote requires --file <bom.csv>\n${BOM_USAGE}`);
+
+    let units = 1;
+    if (flags.units !== undefined) {
+        units = Number(flags.units);
+        if (!Number.isFinite(units) || units <= 0)
+            throw usageError(`--units must be a positive number, got "${flags.units}"`);
+    }
+
+    let limit;
+    if (flags.limit !== undefined) {
+        limit = Number(flags.limit);
+        if (!Number.isInteger(limit) || limit < 0)
+            throw usageError(`--limit must be a non-negative integer, got "${flags.limit}"`);
+    }
+
+    let timeoutMs = DEFAULT_TIMEOUT_MS;
+    if (flags['timeout-ms'] !== undefined) {
+        timeoutMs = Number(flags['timeout-ms']);
+        if (!Number.isInteger(timeoutMs) || timeoutMs <= 0)
+            throw usageError(`--timeout-ms must be a positive integer, got "${flags['timeout-ms']}"`);
+    }
+
+    const fail = (code, error) => {
+        setExitCode(2);
+        return emit(write, asJson, { ok: false, code, error }, formatHumanError);
+    };
+
+    const filePath = path.resolve(flags.file.trim());
+    let csvText;
+    try {
+        csvText = await readFile(filePath, 'utf8');
+    }
+    catch (err) {
+        return fail('read_error', err?.message ?? `failed to read "${flags.file}"`);
+    }
+
+    let parsedLines;
+    try {
+        parsedLines = parseBomCsv(csvText);
+    }
+    catch (err) {
+        return fail(err?.code ?? 'invalid_csv', err?.message ?? String(err));
+    }
+
+    if (parsedLines.length === 0)
+        return fail('empty_bom', `no valid BOM rows found in "${flags.file}"`);
+
+    const result = await quoteBomLines(parsedLines, {
+        units,
+        ...(limit !== undefined ? { limit } : {}),
+        offline: Boolean(flags.offline || flags['dry-run']),
+        timeoutMs,
+        ...(fetchImpl !== undefined ? { fetchImpl } : {}),
+        ...(env !== undefined ? { env } : {}),
+        ...(envFile !== undefined ? { envFile } : {}),
+        ...(cwd !== undefined ? { cwd } : {}),
+        ...(now !== undefined ? { now } : {}),
+    });
+
+    const out = { ...result, file: filePath };
+    return emit(write, asJson, out, formatHumanSummary);
+}

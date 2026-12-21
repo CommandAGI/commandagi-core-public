@@ -9,6 +9,7 @@ import { workloadCli } from './workload-cli.mjs';
 import { hardwareCli } from './hardware-cli.mjs';
 import { capacityCli } from './capacity-cli.mjs';
 import { replayCli } from './replay-cli.mjs';
+import { bomCli } from './bom-cli.mjs';
 /**
  * `commandagi` — this computer's host from a terminal (docs/devices.md § the host).
  *
@@ -430,6 +431,7 @@ ${FLEET_HELP_SECTION}
   commandagi eng diff <file>[@<rev>] [<file>[@<rev>]] | release <folder> --rev <rev> | release status <file.release.tsx>
   commandagi eng testplan check|run|history|results | rollout check|start|advance|retry|rollback|status|close
   commandagi eng 3dxml|jt|plcopen|automationml import|export …
+  commandagi bom quote --file <bom.csv> [--units <n>] [--limit <n>] [--offline] [--json]
   commandagi check <file>… [--json] | pins <schematic> | export kicad | import kicad | engineer <proposal.json>
   commandagi robot import|program|drivers|trajectory|finetune|skill|diagnose | validate <folder> | calibrate show|rezero|camera | ship quote|validate|buy|track|void|pickup
 
@@ -1457,6 +1459,7 @@ const COMMAND = {
     workload: rest => workloadCli(rest, { userDir: userDir() }),
     capacity: rest => capacityCli(rest),
     replay: rest => replayCli(rest),
+    bom: rest => bomCli(rest),
     hardware: rest => hardwareCli(rest),
     host: groupRouter('host', HOST_SUBCOMMANDS),
     eng: groupRouter('eng', ENG_SUBCOMMANDS),
