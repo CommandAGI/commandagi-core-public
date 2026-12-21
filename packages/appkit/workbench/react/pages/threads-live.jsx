@@ -6,6 +6,7 @@
  */
 import { createElement as h, useCallback, useEffect, useRef, useState } from 'react';
 import { DEFAULT_DWELL_MS, prefetchThreadTail } from '../../prefetch.js';
+import { clearComposerDraft, loadComposerDraft, saveComposerDraft } from '../../composer-draft.js';
 import { l10n } from '../../i18n.js';
 import { Checkbox } from '../../../ui/src/components/Checkbox.tsx';
 import { fieldSmall } from '../fields.js';
@@ -111,14 +112,45 @@ const stateWords = m => m.state === 'working' ? l10n('workbench.ui.live-member-w
 const taskName = t => String(t ?? '').split('/').pop().replace(/\.task\.tsx$|\.md$/, '');
 const moneyWords = usd => usd === null || usd === undefined ? l10n('workbench.ui.live-cost-unknown', 'Cost unknown') : `$${usd.toFixed(2)}`;
 
+const lastSentIdOf = thread => {
+    const last = Array.isArray(thread?.last) ? thread.last : [];
+    const entry = last.length ? last[last.length - 1] : null;
+    if (!entry)
+        return '';
+    if (typeof entry.id === 'string' || typeof entry.id === 'number')
+        return String(entry.id);
+    return `${entry.t ?? ''}:${last.length}`;
+};
+const safeDraftStorage = () => {
+    try {
+        return globalThis.localStorage ?? null;
+    }
+    catch {
+        return null;
+    }
+};
+
 /** One thread opened: its members, its tasks, its conversation as it grows, and a box that posts into it. */
 function OpenThread({ thread, workbench, onPosted }) {
-    const [text, setText] = useState(''), [to, setTo] = useState('members'), [now, setNow] = useState(false), [note, setNote] = useState(null);
+    const lastSentMessageId = lastSentIdOf(thread);
+    const [text, setText] = useState(() => loadComposerDraft(safeDraftStorage(), thread.id, lastSentMessageId));
+    const [to, setTo] = useState('members'), [now, setNow] = useState(false), [note, setNote] = useState(null);
+    const threadIdRef = useRef(thread.id);
+    useEffect(() => {
+        if (threadIdRef.current !== thread.id) {
+            threadIdRef.current = thread.id;
+            setText(loadComposerDraft(safeDraftStorage(), thread.id, lastSentMessageId));
+        }
+    }, [thread.id, lastSentMessageId]);
+    const updateText = value => {
+        setText(value);
+        saveComposerDraft(safeDraftStorage(), thread.id, lastSentMessageId, value);
+    };
     const working = thread.members.filter(m => m.task).map(m => m.task);
     const post = () => {
         if (!text.trim()) return;
         const target = to === 'members' ? ['members'] : to.startsWith('task:') ? [to] : [`agent:${to}`];
-        void workbench.runs.postLive(thread.id, { text, to: target, now }).then(() => { setText(''); setNote(l10n('workbench.ui.live-post-sent', 'Posted')); onPosted(); }, e => setNote(e.message));
+        void workbench.runs.postLive(thread.id, { text, to: target, now }).then(() => { clearComposerDraft(safeDraftStorage(), thread.id); setText(''); setNote(l10n('workbench.ui.live-post-sent', 'Posted')); onPosted(); }, e => setNote(e.message));
     };
     return h('div', { className: 'border-line flex flex-col gap-2 border-t px-3 py-2 text-xs', 'data-live-open': thread.id },
         h('div', { className: 'flex flex-col gap-1' }, thread.members.map(m => h('div', { key: m.id, 'data-live-member': m.id, 'data-member-state': m.state },
@@ -134,7 +166,7 @@ function OpenThread({ thread, workbench, onPosted }) {
                 h('option', { value: 'members' }, l10n('workbench.ui.live-to-every-member', 'Every member')),
                 [...new Set(working)].map(t => h('option', { key: t, value: `task:${t}` }, l10n('workbench.ui.live-to-task', 'Task {task}', { task: taskName(t) }))),
                 thread.members.map(m => h('option', { key: m.id, value: m.id }, l10n('workbench.ui.live-to-member', 'Member {id}', { id: m.id })))),
-            h('input', { className: `${fieldSmall} min-w-[10rem] flex-1`, value: text, placeholder: l10n('workbench.ui.live-post-placeholder', 'A post into this thread'), 'aria-label': l10n('workbench.ui.live-post-text', 'Post text'), onChange: e => setText(e.target.value), onKeyDown: e => { if (e.key === 'Enter') post(); } }),
+            h('input', { className: `${fieldSmall} min-w-[10rem] flex-1`, value: text, placeholder: l10n('workbench.ui.live-post-placeholder', 'A post into this thread'), 'aria-label': l10n('workbench.ui.live-post-text', 'Post text'), onChange: e => updateText(e.target.value), onKeyDown: e => { if (e.key === 'Enter') post(); } }),
             h('label', { className: 'flex items-center gap-1' }, h(Checkbox, { checked: now, onChange: e => setNow(e.target.checked) }), l10n('workbench.ui.interrupt-now', 'Interrupt now')),
             h(SendButton, { disabled: !text.trim(), onClick: post })),
         note ? h('div', { className: 'text-muted', 'data-live-note': true }, note) : null);

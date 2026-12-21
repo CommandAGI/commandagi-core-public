@@ -285,6 +285,33 @@ function formatHostTelemetry(t) {
         parts.push(`${topPids} PID${topPids === 1 ? '' : 's'}`);
     return parts.join(' · ');
 }
+function telemetryExtras(t) {
+    if (!t || typeof t !== 'object')
+        return null;
+    const leases = Array.isArray(t.gpuLeases) ? t.gpuLeases : [];
+    const stuck = Array.isArray(t.stuckGpuJobs) ? t.stuckGpuJobs : [];
+    if (!leases.length && !stuck.length)
+        return null;
+    const nodes = [];
+    if (leases.length)
+        nodes.push(h('div', { class: 'devices-telemetry muted bignumber' }, leases.map(l => {
+            const idx = Number.isFinite(l?.gpuIndex) ? `GPU ${l.gpuIndex}` : 'GPU ?';
+            const who = l?.owner || 'unknown';
+            const purpose = l?.purpose ? ` · ${l.purpose}` : '';
+            return h('div', { class: 'devices-gpu-lease' }, `${idx}: ${who}${purpose}`);
+        })));
+    if (stuck.length)
+        nodes.push(h('div', { class: 'devices-gpu-alerts' }, stuck.map(s => {
+            const idx = Number.isFinite(s?.gpuIndex) ? `GPU ${s.gpuIndex}` : 'GPU ?';
+            const util = Number.isFinite(s?.utilPercent) ? `${Math.round(s.utilPercent)}% util` : 'idle';
+            const who = s?.owner ? ` · ${s.owner}` : (Number.isFinite(s?.pid) ? ` · PID ${s.pid}` : '');
+            const title = s?.reason === 'zero_util_stuck_lease'
+                ? `GPU lease held by ${s.owner ?? 'unknown'} at ${util}`
+                : `Unleased process holding VRAM at ${util}`;
+            return h('span', { class: 'badge warn devices-gpu-stuck', title }, `${idx} · ${util} stuck${who}`);
+        })));
+    return nodes;
+}
 function hostsCard() {
     const state = networkState(), card = h('section', { class: 'card devices-hosts' }, h('h3', {}, l10n('workbench.ui.hosts', 'Hosts')));
     if (!ctx.token()) {
@@ -298,7 +325,15 @@ function hostsCard() {
     }
     ensureHostTelemetry();
     const relay = state.self.relay ?? { on: false, state: 'off' }, rent = rentWords(state.self.platform?.rental);
-    const telLine = t => { const s = formatHostTelemetry(t); return s ? h('div', { class: 'devices-telemetry muted bignumber' }, s) : null; };
+    const telLine = t => {
+        const s = formatHostTelemetry(t);
+        const extras = telemetryExtras(t);
+        if (!s && !extras)
+            return null;
+        if (!extras)
+            return h('div', { class: 'devices-telemetry muted bignumber' }, s);
+        return h('div', { class: 'devices-telemetry-wrap' }, s ? h('div', { class: 'devices-telemetry muted bignumber' }, s) : null, ...extras);
+    };
     const peerState = p => { const a = peerAnswer(p.id); return a?.at ? `answered ${a.at.slice(11, 19)} UTC` : a?.error ? a.error : !p.credential ? l10n('workbench.ui.paired-not-yet-presented', 'Paired · not yet presented') : p.route === null ? l10n('workbench.ui.not-on-the-relay', 'Not on the relay') : l10n('workbench.ui.paired-state-unknown', 'Paired · state unknown'); };
     const rows = [h('tr', {}, h('td', {}, h('span', { class: 'dot online' }), state.self.name), h('td', { class: 'muted' }, state.self.id), h('td', {}, l10n('workbench.ui.this-host', 'This host')), h('td', { class: 'muted' }, relay.state === 'live' ? l10n('workbench.ui.on-the-relay-since-since', 'On the relay since {since}', { since: since(relay.since) }) : relay.on ? l10n('workbench.ui.relay-state-reason', 'Relay: {state}{reason, select, none {} other { · {reason}}}', { state: relay.state, reason: relay.reason || 'none' }) : l10n('workbench.ui.not-on-the-relay', 'Not on the relay'), telLine(state.self.telemetry ?? hostTelemetry), rent ? h('div', { class: 'devices-rent' }, rent) : null), h('td', {}))];
     for (const p of state.peers ?? [])

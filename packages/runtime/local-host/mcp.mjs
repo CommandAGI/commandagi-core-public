@@ -116,6 +116,10 @@ import { runFleetAction } from './fleet-cli.mjs';
 import { listProfiles, readProfile, writeProfile, openProfileSession } from './profiles.mjs';
 import { listPlaybooks, readPlaybook, runPlaybook } from './playbooks.mjs';
 import { evaluateDrivePulse } from './pulse-cli.mjs';
+import { selectCapacityPool } from '../../domain/world/agent-routing.js';
+import { planFourTierDispatch } from '../../domain/world/workloads.js';
+import { acquireGpuLease, releaseGpuLease, listGpuLeases } from './gpu-leases.mjs';
+import { collectHostTelemetry, detectStuckGpuJobs } from './host-telemetry.mjs';
 import { CODE_MODE_RUNTIMES, executeCodeMode } from './code-mode.mjs';
 import { sceneDevices } from '../adapters/sim-devices.js';
 import { sceneOf } from '../../domain/world/sim.js';
@@ -430,6 +434,11 @@ export const TOOLS = [
     { name: 'playbook_run', description: 'Execute a playbook entrypoint (run.mjs, run.py, or run.sh) inside the bounded code-mode sandbox with automatic secret redaction and audit logging.', inputSchema: obj({ name: str('playbook name (slug)'), args: { type: 'object', description: 'optional JSON arguments passed to the playbook via PLAYBOOK_ARGS_JSON' }, timeoutMs: { type: 'number', description: 'optional execution timeout in ms (1000-300000)' }, driveDir: str('optional Drive directory path or address containing skills/ (defaults to the current folder)') }, ['name']), principal: true },
     // Autonomous business runtime pulse (./pulse-cli.mjs).
     { name: 'business_pulse', description: 'Evaluate the unified autonomous business pulse from Drive objectives, allowances, profiles, playbooks, and optional runtime snapshots. Read-only.', inputSchema: obj({ driveDir: str('optional Drive directory path or address (defaults to the current folder)'), threads: { type: 'array', items: { type: 'object' }, description: 'optional thread runtime state entries for stagnation and stale-running checks' }, spendByAllowance: { type: 'object', description: 'optional map of allowance id to spent USD' }, agentEconomics: { type: 'array', items: { type: 'object' }, description: 'optional agent/initiative economics entries for factor ranking and sink alerts' } }) },
+    // Cooperative GPU lease board (./gpu-leases.mjs + ./host-telemetry.mjs) and perishable-first capacity planning.
+    { name: 'gpu_lease_list', description: 'List active and expired cooperative GPU leases on this host, cross-referenced with live host telemetry for stuck/idle GPU jobs. Read-only.', inputSchema: obj({ stuckMs: { type: 'number', minimum: 0, description: 'optional idle duration threshold in ms for stuck GPU job detection (default 600000)' }, maxIdleUtilPercent: { type: 'number', minimum: 0, description: 'optional GPU utilization percent threshold considered idle (default 2)' }, minMemoryMiB: { type: 'number', minimum: 0, description: 'optional VRAM threshold in MiB for unleased idle GPU detection (default 512)' } }) },
+    { name: 'gpu_lease_acquire', description: 'Acquire a cooperative lease on a GPU index, or renew it in place when already held by the same owner and jobId.', inputSchema: obj({ gpuIndex: { type: 'integer', minimum: 0, description: 'zero-based GPU index to lease' }, owner: str('lease owner identifier'), jobId: { type: ['string', 'null'], description: 'optional job identifier bound to the lease' }, purpose: str('optional short description of why the GPU is leased'), ttlMs: { type: 'number', exclusiveMinimum: 0, description: 'optional lease TTL in milliseconds (default 1800000)' } }, ['gpuIndex', 'owner']), principal: true },
+    { name: 'gpu_lease_release', description: 'Release a cooperative GPU lease on a GPU index. Idempotent when absent or expired; refuses if held by a different live owner/jobId.', inputSchema: obj({ gpuIndex: { type: 'integer', minimum: 0, description: 'zero-based GPU index to release' }, owner: str('lease owner identifier (must match the live holder)'), jobId: { type: ['string', 'null'], description: 'optional job identifier bound to the lease' } }, ['gpuIndex', 'owner']), principal: true },
+    { name: 'capacity_plan', description: 'Compute a perishable-first capacity dispatch plan using either a 4-tier org spec (planFourTierDispatch) or a single task spec (selectCapacityPool). Read-only.', inputSchema: obj({ org: { type: 'object', description: 'optional 4-tier org spec ({ portfolioCoordinator, lanes }) to plan via planFourTierDispatch' }, task: { type: 'object', description: 'optional single task spec ({ kind, minCapability, requiredTags, estimatedUnits, verifiedOutcomes }) to route via selectCapacityPool when org is omitted' }, pools: { type: 'array', items: { type: 'object' }, description: 'capacity pools to evaluate (perishable subscriptions/owned hardware and marginal pay-per-token/on-demand pools)' }, remainingGrantUsd: { type: 'number', minimum: 0, description: 'optional remaining marginal cash grant budget in USD' }, reserveMarginalForCritical: { type: 'boolean', description: 'for 4-tier org planning: reserve marginal cash pools for critical-path work (default true)' } }, ['pools']) },
     // Phone, Call & SMS proxy tools backed by the host's signed-in CommandAGI platform API client (/phone-lines).
     { name: 'phone_lines', description: 'List phone lines accessible to the signed-in CommandAGI platform account (GET /phone-lines). Read-only.', inputSchema: obj() },
     { name: 'phone_conversations', description: 'List SMS/call conversations on a phone line (GET /phone-lines/:lineId/conversations). Read-only.', inputSchema: obj({ lineId: str('phone line id') }, ['lineId']) },
@@ -663,7 +672,7 @@ async function loadGraph(here, addr) {
  * agent CLI (./agent-clis.mjs verify). `threads`: this host's threads of its own agents (./agent-clis.mjs: mounts, mount,
  * unmount), which the self-thread tools act on.
  */
-export function createMcp({ dirs, here, files, windows, control, seal = null, readRunRecord = runRecordReader(),testplans = null, rollouts = null, credentials, web = null, models = null, search = null, reach = () => null, vpn = null, kernel = async () => { throw Error('the local 3D design service is not available in this host'); }, fea = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the fea kernel is not available in this host' } }), slicer = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the slicer is not available in this host' } }), flow = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the flow kernel is not available in this host' } }), platform = async () => ({ api: null, apiKey: null }), connectors = () => loadConnectors(dirs.user, { platform }), threads = null, questions = null, follow = null, workflows = null, outreach: outreachOptions = {}, opportunities: opportunityOptions = {}, surrogates: surrogateOptions = {}, articulate: articulateOptions = {}, fleet: fleetOptions = {} }) {
+export function createMcp({ dirs, here, files, windows, control, seal = null, readRunRecord = runRecordReader(),testplans = null, rollouts = null, credentials, web = null, models = null, search = null, reach = () => null, vpn = null, kernel = async () => { throw Error('the local 3D design service is not available in this host'); }, fea = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the fea kernel is not available in this host' } }), slicer = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the slicer is not available in this host' } }), flow = async () => ({ status: 503, body: { error: 'kernel_unavailable', reason: 'the flow kernel is not available in this host' } }), platform = async () => ({ api: null, apiKey: null }), connectors = () => loadConnectors(dirs.user, { platform }), threads = null, questions = null, follow = null, workflows = null, outreach: outreachOptions = {}, opportunities: opportunityOptions = {}, surrogates: surrogateOptions = {}, articulate: articulateOptions = {}, fleet: fleetOptions = {}, telemetry: collectTelemetry = collectHostTelemetry }) {
     const outreach = createOutreach({ dirs, here, graph: rel => loadGraph(here, files.addressFor(rel, here.need())), connectors, seal, guard: createGuard({ dirs, ...outreachOptions }) });
     const market = createMarket({ dirs, here, files, grantsFile: grantsPath(dirs.user), platform });
     const opportunities = createOpportunities({ dirs, here, seal, ...opportunityOptions });
@@ -2364,6 +2373,98 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
         return text(res);
     }
     /**
+     * Cooperative GPU lease board MCP tools (./gpu-leases.mjs + ./host-telemetry.mjs).
+     */
+    async function gpuLeaseToolAs(name, who, args = {}) {
+        if (name === 'gpu_lease_list') {
+            const { active, expired } = listGpuLeases(dirs.user);
+            let snapshot = null;
+            try {
+                snapshot = await collectTelemetry();
+            }
+            catch {
+                snapshot = null;
+            }
+            const stuckOpts = {
+                ...(args.stuckMs !== undefined ? { stuckMs: args.stuckMs } : {}),
+                ...(args.maxIdleUtilPercent !== undefined ? { maxIdleUtilPercent: args.maxIdleUtilPercent } : {}),
+                ...(args.minMemoryMiB !== undefined ? { minMemoryMiB: args.minMemoryMiB } : {}),
+            };
+            const stuckGpuJobs = detectStuckGpuJobs(snapshot, active, stuckOpts);
+            return text({ active, expired, stuckGpuJobs });
+        }
+        if (name === 'gpu_lease_acquire') {
+            const res = acquireGpuLease(dirs.user, {
+                gpuIndex: args.gpuIndex,
+                owner: args.owner,
+                jobId: args.jobId ?? null,
+                purpose: args.purpose ?? '',
+                ...(args.ttlMs !== undefined ? { ttlMs: args.ttlMs } : {}),
+            });
+            if (res.ok) {
+                await recordWrite(who, {
+                    action: name,
+                    gpuIndex: res.lease.gpuIndex,
+                    owner: res.lease.owner,
+                    jobId: res.lease.jobId,
+                    renewed: res.renewed,
+                });
+            }
+            return res.ok ? text(res) : { ...text(res), isError: true };
+        }
+        if (name === 'gpu_lease_release') {
+            const res = releaseGpuLease(dirs.user, {
+                gpuIndex: args.gpuIndex,
+                owner: args.owner,
+                jobId: args.jobId ?? null,
+            });
+            if (res.ok) {
+                await recordWrite(who, {
+                    action: name,
+                    gpuIndex: args.gpuIndex,
+                    owner: args.owner ?? null,
+                    jobId: args.jobId ?? null,
+                    released: res.released,
+                });
+            }
+            return res.ok ? text(res) : { ...text(res), isError: true };
+        }
+        throw Error(`unknown tool ${name}`);
+    }
+    /**
+     * Perishable-first capacity planning MCP tool (planFourTierDispatch / selectCapacityPool).
+     */
+    async function capacityPlanAs(args = {}) {
+        if (!Array.isArray(args.pools))
+            return { ...text({ ok: false, error: 'bad_request', message: 'capacity_plan requires pools array' }), isError: true };
+        if (args.org !== undefined) {
+            const opts = {
+                ...(args.remainingGrantUsd !== undefined ? { remainingGrantUsd: args.remainingGrantUsd } : {}),
+                ...(args.reserveMarginalForCritical !== undefined ? { reserveMarginalForCritical: args.reserveMarginalForCritical } : {}),
+            };
+            try {
+                const plan = planFourTierDispatch(args.org, args.pools, opts);
+                return text({ ok: true, mode: 'four_tier', ...plan });
+            }
+            catch (err) {
+                return {
+                    ...text({
+                        ok: false,
+                        error: err?.code ?? 'invalid_org',
+                        message: err?.message ?? String(err),
+                        ...(Array.isArray(err?.errors) ? { errors: err.errors } : {}),
+                    }),
+                    isError: true,
+                };
+            }
+        }
+        const opts = {
+            ...(args.remainingGrantUsd !== undefined ? { remainingGrantUsd: args.remainingGrantUsd } : {}),
+        };
+        const selection = selectCapacityPool(args.pools, args.task ?? {}, opts);
+        return text({ ok: true, mode: 'single_task', ...selection });
+    }
+    /**
      * Universal code-mode sandbox execution tool backed by ./code-mode.mjs.
      * Audits every invocation to writes.jsonl and redacts configured fleet/platform keys.
      */
@@ -2662,6 +2763,10 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 return await playbookToolAs(name, who, args ?? {});
             if (name === 'business_pulse')
                 return await businessPulseAs(args ?? {});
+            if (name.startsWith('gpu_lease_'))
+                return await gpuLeaseToolAs(name, who, args ?? {});
+            if (name === 'capacity_plan')
+                return await capacityPlanAs(args ?? {});
             if (name.startsWith('phone_'))
                 return await phoneToolAs(name, who, args ?? {});
             if (name === 'code_mode_exec')

@@ -1643,6 +1643,8 @@ html:not(.developer-mode) .cagi-title-mark [data-code-part] { display: none; }
 .devices-hosts td:last-child button:last-child { margin-inline-end: -9px; }
 /* under a host's state: its telemetry, then its rental, as captions on the state's column */
 .devices-telemetry, .devices-rent { margin-top: 2px; font-size: var(--fs-caption); line-height: 1.4; }
+.devices-gpu-lease { margin-top: 1px; }
+.devices-gpu-alerts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
 /* a pane never takes the width of its widest content (a row of filter chips grew the devices pane past the window) */
 .main > *, .centre > *, section.pane { min-width: 0; }
 

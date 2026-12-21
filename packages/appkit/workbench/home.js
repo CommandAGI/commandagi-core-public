@@ -19,6 +19,7 @@ import { kindOf } from '../../domain/world/document-kinds.js';
 /** A row that is one file (its ref a path or an address of a file), shown by the shell's one name rule. */
 const isFileRow = r => typeof r.ref === 'string' && !r.route && !String(r.ref).startsWith('page:') && kindOf(r.ref).id !== null;
 import { HOME_FIRST, HOME_SORTS } from '../../domain/world/home.js';
+import { sortNeedsALookFirst } from '../../domain/world/artifacts.js';
 import { h, markLoading } from './dom.js';
 import { icon } from './icons.js';
 import { l10n } from './i18n.js';
@@ -123,6 +124,85 @@ const sortWords = () => ({ name: l10n('workbench.ui.home-sort-a-z', 'A–Z'), cr
 /** The hosts a row needs (`needs`: `desktop`, `phone`, `this-computer`; docs/capabilities.md § hosts), each its glyph with its tooltip. */
 const HOST_GLYPH = { desktop: 'laptop', phone: 'phone', 'this-computer': 'monitor' };
 const rowNeeds = r => (r.needs?.length ? h('span', { class: 'recent-needs' }, r.needs.map(host => h('span', { title: hostNeeds(host), 'aria-label': hostNeeds(host), role: 'img', 'data-needs': host }, icon(HOST_GLYPH[host] ?? 'monitor', 12)))) : null);
+const ATTENTION_SEVERITIES = new Set(['halt', 'escalate', 'warn', 'info']);
+const ATTENTION_STATUSES = new Set([
+    'blocked',
+    'waiting',
+    'failed',
+    'halted',
+    'escalated',
+    'needs_attention',
+    'needs-attention',
+    'attention',
+    'error',
+    'stalled',
+]);
+const rowStatus = r => typeof r?.status === 'string' ? r.status.trim().toLowerCase() : '';
+const rowSeverity = r => {
+    const raw = r?.attentionSeverity ?? r?.attention_severity ?? r?.severity;
+    return typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+};
+/** Whether a row carries an explicit attention signal that activates "needs a look" ordering. */
+export function hasAttentionSignal(r) {
+    if (!r || typeof r !== 'object')
+        return false;
+    if (r.needsAttention === false || r.needs_attention === false)
+        return false;
+    if (r.needsAttention === true || r.needs_attention === true || r.blocked === true)
+        return true;
+    const sev = rowSeverity(r);
+    if (sev && ATTENTION_SEVERITIES.has(sev))
+        return true;
+    return ATTENTION_STATUSES.has(rowStatus(r));
+}
+function rowNeedsAttention(r) {
+    if (!r || typeof r !== 'object')
+        return false;
+    if (r.needsAttention === false || r.needs_attention === false)
+        return false;
+    if (r.needsAttention === true || r.needs_attention === true || r.blocked === true)
+        return true;
+    const sev = rowSeverity(r);
+    if (sev === 'halt' || sev === 'escalate' || sev === 'warn')
+        return true;
+    return ATTENTION_STATUSES.has(rowStatus(r));
+}
+/**
+ * Order Home list rows using `sortNeedsALookFirst` when any row carries an
+ * attention signal (`needsAttention`, `attentionSeverity`, or an attention
+ * status such as `blocked`, `waiting`, or `failed`). When no row carries an
+ * attention signal, preserves the exact original row order.
+ */
+export function orderHomeRows(rows) {
+    if (!Array.isArray(rows) || rows.length <= 1)
+        return Array.isArray(rows) ? rows : [];
+    if (!rows.some(hasAttentionSignal))
+        return rows;
+    const original = new WeakMap();
+    const keyed = rows.map(r => {
+        if (!r || typeof r !== 'object')
+            return r;
+        const needs = rowNeedsAttention(r);
+        if (!needs || typeof r.needsAttention === 'boolean' || typeof r.needs_attention === 'boolean')
+            return r;
+        const clone = { ...r, needsAttention: true };
+        original.set(clone, r);
+        return clone;
+    });
+    return sortNeedsALookFirst(keyed).map(item => original.get(item) ?? item);
+}
+/** Minimal attention indicator pill when a row needs a look, using existing `.badge` tokens. */
+function rowAttention(r) {
+    if (!rowNeedsAttention(r))
+        return null;
+    const sev = rowSeverity(r);
+    const tone = sev === 'halt' || sev === 'escalate' ? 'bad' : 'warn';
+    const label = l10n('workbench.ui.needs-attention', 'Needs attention');
+    const title = (typeof r.attentionReason === 'string' && r.attentionReason.trim())
+        || (typeof r.attention_reason === 'string' && r.attention_reason.trim())
+        || label;
+    return h('span', { class: `badge ${tone}`, 'data-needs-attention': sev || 'true', title }, label);
+}
 /**
  * Rows grouped by `group` (a category of the capabilities' vocabulary, docs/capabilities.md), in its order, rows with
  * none last: each group's heading, then its rows in the order given. Rows that carry no group are one list as given.
@@ -193,7 +273,8 @@ export function renderHome(el, ctx) {
         const foldable = typeof ctx.setListOpen === 'function', listOpen = !foldable || ctx.listOpen?.() !== false;
         const head = foldable ? h('button', { type: 'button', class: 'home-list-fold', 'data-home-fold': '', 'aria-expanded': String(listOpen), title: listOpen ? l10n('workbench.ui.home-list-fold', 'Fold {title}', { title }) : l10n('workbench.ui.home-list-unfold', 'Unfold {title}', { title }), onClick: () => { ctx.setListOpen(!listOpen); paint(); } }, title, icon('chevron-down', 12)) : title;
         const note = !app && ctx.where ? l10n('workbench.ui.kept-in-where', 'Kept in {where}', { where: ctx.where }) : null;
-        const shown = kept.more ? rows : rows.slice(0, HOME_FIRST);
+        const ordered = orderHomeRows(rows);
+        const shown = kept.more ? ordered : ordered.slice(0, HOME_FIRST);
         // A list that did not load says so, with a retry, in the list's place: never the empty words, which would
         // say that there is nothing (a failed sites load once read "No sites yet").
         const body = status === 'error'
@@ -203,7 +284,7 @@ export function renderHome(el, ctx) {
                 : rows.length
                     ? h('ul', { class: 'start-recent' }, grouped(shown).flatMap(g => [
                         g.label ? h('li', { class: 'start-group-head', 'data-group': g.label, role: 'presentation' }, g.label) : null,
-                        ...g.rows.map(r => h('li', { class: r.actions?.length ? 'home-row has-actions' : 'home-row' }, h('button', { type: 'button', class: 'recent-row', title: r.title ?? r.name, 'data-row': r.id, ...(app ? {} : { 'data-recent': r.id }), ...(r.state ? { 'data-row-state': r.state } : {}), ...(ctx.hoverRow?.(r) ?? {}), onClick: () => ctx.openRow(r) }, h('span', { class: 'recent-name' }, isFileRow(r) ? fileName(r.ref, { among: shown.filter(isFileRow).map(x => x.ref) }) : r.name), h('small', { class: 'recent-dir' }, r.hint ?? ''), rowNeeds(r), Number.isFinite(r.t) ? h('time', { class: 'recent-when', datetime: new Date(r.t).toISOString() }, ago(r.t)) : null), rowMenu(r, ctx))),
+                        ...g.rows.map(r => h('li', { class: r.actions?.length ? 'home-row has-actions' : 'home-row' }, h('button', { type: 'button', class: 'recent-row', title: r.title ?? r.name, 'data-row': r.id, ...(app ? {} : { 'data-recent': r.id }), ...(r.state ? { 'data-row-state': r.state } : {}), ...(ctx.hoverRow?.(r) ?? {}), onClick: () => ctx.openRow(r) }, h('span', { class: 'recent-name' }, isFileRow(r) ? fileName(r.ref, { among: shown.filter(isFileRow).map(x => x.ref) }) : r.name), h('small', { class: 'recent-dir' }, r.hint ?? ''), rowAttention(r), rowNeeds(r), Number.isFinite(r.t) ? h('time', { class: 'recent-when', datetime: new Date(r.t).toISOString() }, ago(r.t)) : null), rowMenu(r, ctx))),
                     ]))
                     : h('p', { class: 'start-none' }, app ? l10n('workbench.ui.home-none-of-things', 'None here yet. What you make shows here.') : l10n('workbench.ui.nothing-opened-yet-files-you-open', 'Nothing opened yet. Files you open show here, newest first.'));
         el.replaceChildren(h('div', { class: 'start', 'data-home': app?.id ?? '' },
@@ -215,7 +296,7 @@ export function renderHome(el, ctx) {
             h('section', { class: 'start-group home-list' + (listOpen ? '' : ' folded') }, h('h3', {}, head, note ? h('span', { class: 'start-note' }, note) : null, listOpen ? sort : null), listOpen && status === 'ready' && error ? h('p', { class: 'start-fail', role: 'status', 'data-home-partial': '' }, l10n('workbench.ui.home-list-part-failed', 'A part of the list did not load: {reason}', { reason: String(error) })) : null, listOpen ? body : null, listOpen && fold ? h('div', { class: 'start-more-foot' }, fold) : null),
             ctx.openFolder ? h('button', { type: 'button', class: 'start-open', 'data-start': 'open-folder', onClick: () => ctx.openFolder() }, icon('folder', 14), l10n('workbench.ui.open-folder', 'Open folder…')) : null,
             ctx.failure ? h('p', { class: 'start-fail' }, ctx.failure) : null));
-        ctx.onRows?.(rows);
+        ctx.onRows?.(ordered);
     };
     paint();
     return { paint };

@@ -69,7 +69,8 @@ import { createBackend } from './backend.mjs';
 import { createTerrainTiles } from './terrain-tiles.mjs';
 import { createGroundTiles } from './ground-tiles.mjs';
 import { runningVersion } from './version.mjs';
-import { collectHostTelemetry } from './host-telemetry.mjs';
+import { collectHostTelemetry, detectStuckGpuJobs } from './host-telemetry.mjs';
+import { acquireGpuLease, releaseGpuLease, listGpuLeases } from './gpu-leases.mjs';
 import { validateVersionInfo } from '../../domain/world/version.js';
 import { createAccount, foreignRequest, gitCredentials } from './account.mjs';
 import { createSyncRunner } from './sync-runner.mjs';
@@ -1304,7 +1305,7 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
                 return send(e.status ?? (e instanceof SyntaxError ? 400 : 500), { error: e.message }, 'application/json');
             }
         }
-        const writeRoute = (['PUT', 'POST'].includes(req.method) && pathname.startsWith('/user/')) || (driveMatch && ['PUT', 'POST', 'DELETE'].includes(req.method)) || (req.method === 'POST' && pathname === '/fs/rename') || (req.method === 'POST' && pathname === '/fs/remove-folder') || (req.method === 'POST' && pathname === '/fs/make-folder') || (req.method === 'POST' && pathname === '/fs/erase') || (req.method === 'POST' && pathname === '/fs/home') || pathname.startsWith('/devices/') || (req.method === 'POST' && pathname === '/fs/focus') || (req.method === 'GET' && pathname === '/fs/watch') || (req.method === 'GET' && pathname === '/fs/address') || pathname.startsWith('/fs/git/') || (req.method === 'GET' && (pathname === '/fs/design-diff' || pathname === '/fs/change-review' || pathname === '/fs/release-status')) || (req.method === 'POST' && (pathname === '/fs/release' || pathname === '/fs/design-rollups' || pathname === '/fs/robot-import' || pathname === '/fs/automationml-import' || pathname === '/fs/3dxml-import' || pathname === '/fs/jt-import' || pathname === '/fs/robot-program-export' || pathname === '/fs/surrogate-run')) || pathname === '/host/telemetry' || pathname.startsWith('/network/') || pathname.startsWith('/market/') || pathname.startsWith('/ship/') || pathname.startsWith('/testplans/') || pathname.startsWith('/rollouts/') || (req.method === 'POST' && (pathname === '/code/rust' || pathname === '/code/host'));
+        const writeRoute = (['PUT', 'POST'].includes(req.method) && pathname.startsWith('/user/')) || (driveMatch && ['PUT', 'POST', 'DELETE'].includes(req.method)) || (req.method === 'POST' && pathname === '/fs/rename') || (req.method === 'POST' && pathname === '/fs/remove-folder') || (req.method === 'POST' && pathname === '/fs/make-folder') || (req.method === 'POST' && pathname === '/fs/erase') || (req.method === 'POST' && pathname === '/fs/home') || pathname.startsWith('/devices/') || (req.method === 'POST' && pathname === '/fs/focus') || (req.method === 'GET' && pathname === '/fs/watch') || (req.method === 'GET' && pathname === '/fs/address') || pathname.startsWith('/fs/git/') || (req.method === 'GET' && (pathname === '/fs/design-diff' || pathname === '/fs/change-review' || pathname === '/fs/release-status')) || (req.method === 'POST' && (pathname === '/fs/release' || pathname === '/fs/design-rollups' || pathname === '/fs/robot-import' || pathname === '/fs/automationml-import' || pathname === '/fs/3dxml-import' || pathname === '/fs/jt-import' || pathname === '/fs/robot-program-export' || pathname === '/fs/surrogate-run')) || pathname === '/host/telemetry' || pathname === '/host/gpu-leases' || pathname.startsWith('/host/gpu-leases/') || pathname.startsWith('/network/') || pathname.startsWith('/market/') || pathname.startsWith('/ship/') || pathname.startsWith('/testplans/') || pathname.startsWith('/rollouts/') || (req.method === 'POST' && (pathname === '/code/rust' || pathname === '/code/host'));
         if (writeRoute) {
             // Test plans and rollouts also answer `commandagi testplan|rollout` with this machine's host token, as its person.
             const hostCall = /^\/(testplans|rollouts)\//.test(pathname) && req.headers.authorization && hostControl && !req.headers.origin;
@@ -1575,8 +1576,59 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
                         return send(e.status ?? 400, { error: e.message, ...(e.checks ? { checks: e.checks } : {}), ...(e.status === 403 ? { grant: true, principal: pagePrincipal } : {}) }, 'application/json');
                     }
                 }
-                if (pathname === '/host/telemetry')
-                    return req.method === 'GET' ? send(200, await collectHostTelemetry(), 'application/json') : send(405, { error: 'GET only' }, 'application/json');
+                if (pathname === '/host/telemetry') {
+                    if (req.method !== 'GET')
+                        return send(405, { error: 'GET only' }, 'application/json');
+                    const snapshot = await collectHostTelemetry();
+                    const gpuLeases = listGpuLeases(dirs.user).active;
+                    const stuckGpuJobs = detectStuckGpuJobs(snapshot, gpuLeases);
+                    return send(200, { ...snapshot, gpuLeases, stuckGpuJobs }, 'application/json');
+                }
+                if (pathname === '/host/gpu-leases') {
+                    if (req.method === 'GET')
+                        return send(200, listGpuLeases(dirs.user), 'application/json');
+                    if (req.method === 'POST') {
+                        try {
+                            const body = await json();
+                            const result = acquireGpuLease(dirs.user, {
+                                gpuIndex: body.gpuIndex,
+                                owner: body.owner,
+                                jobId: body.jobId ?? null,
+                                purpose: body.purpose ?? '',
+                                ...(body.ttlMs !== undefined ? { ttlMs: body.ttlMs } : {}),
+                            });
+                            if (result.ok)
+                                return send(200, result, 'application/json');
+                            return send(result.reason === 'already_leased' ? 409 : 400, result, 'application/json');
+                        }
+                        catch (e) {
+                            return send(e.status ?? (e instanceof SyntaxError ? 400 : 500), { error: e.message }, 'application/json');
+                        }
+                    }
+                    return send(405, { error: 'GET or POST only' }, 'application/json');
+                }
+                const gpuLeaseMatch = /^\/host\/gpu-leases\/([^/]+)$/.exec(pathname);
+                if (gpuLeaseMatch) {
+                    if (req.method !== 'DELETE')
+                        return send(405, { error: 'DELETE only' }, 'application/json');
+                    const rawIndex = gpuLeaseMatch[1];
+                    if (!/^\d+$/.test(rawIndex))
+                        return send(400, { ok: false, reason: 'invalid_args', error: 'gpuIndex must be a non-negative integer' }, 'application/json');
+                    try {
+                        const body = await json();
+                        const result = releaseGpuLease(dirs.user, {
+                            gpuIndex: Number(rawIndex),
+                            ...(body.owner !== undefined ? { owner: body.owner } : {}),
+                            jobId: body.jobId ?? null,
+                        });
+                        if (result.ok)
+                            return send(200, result, 'application/json');
+                        return send(result.reason === 'not_owner' ? 409 : 400, result, 'application/json');
+                    }
+                    catch (e) {
+                        return send(e.status ?? (e instanceof SyntaxError ? 400 : 500), { error: e.message }, 'application/json');
+                    }
+                }
                 // The device network (./network.mjs): state, and pairing by link.
                 if (pathname === '/network/state' && req.method === 'GET')
                     return send(200, await network.state({ account: q.get('account') === '1' }), 'application/json');
