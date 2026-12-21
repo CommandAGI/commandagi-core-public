@@ -2,12 +2,13 @@
  * Autonomous business pulse evaluator and CLI (zero external dependencies).
  *
  * Reads optional Drive state (`objectives.json`, `objectives.events.jsonl`,
- * `allowances.csv`), lists validated profiles and playbooks, and evaluates the
- * unified governance pulse via `evaluateBusinessPulse`.
+ * `allowances.csv`, `usage.jsonl`), lists validated profiles and playbooks, and
+ * evaluates the unified governance pulse via `evaluateBusinessPulse` (plus
+ * optional per-thread cost-driver attribution via `attributeThreadCostDrivers`).
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { evaluateBusinessPulse } from '../../domain/world/business-runtime.js';
+import { attributeThreadCostDrivers, evaluateBusinessPulse } from '../../domain/world/business-runtime.js';
 import { listPlaybooks } from './playbooks.mjs';
 import { listProfiles } from './profiles.mjs';
 
@@ -223,17 +224,19 @@ function parseCliArgs(argv) {
  * `listProfiles(driveDir)`, and `listPlaybooks(driveDir)`.
  */
 export async function evaluateDrivePulse(driveDir, {
+    turns = null,
     threads = [],
     spendByAllowance = {},
     agentEconomics = [],
     now = Date.now(),
     thresholds = {},
+    costDriverOptions = {},
 } = {}) {
     if (typeof driveDir !== 'string' || !driveDir.trim())
         throw new Error('driveDir must be a non-empty string');
     const resolvedDir = path.resolve(driveDir);
 
-    const [objectivesFile, eventsFile, allowancesText, profilesRes, playbooksRes] = await Promise.all([
+    const [objectivesFile, eventsFile, allowancesText, usageFile, profilesRes, playbooksRes] = await Promise.all([
         readFirstOptional([
             path.join(resolvedDir, 'objectives.json'),
             path.join(resolvedDir, 'objectives', 'objectives.json'),
@@ -243,6 +246,11 @@ export async function evaluateDrivePulse(driveDir, {
             path.join(resolvedDir, 'objectives', 'objectives.events.jsonl'),
         ]),
         readOptionalFile(path.join(resolvedDir, 'allowances.csv')),
+        readFirstOptional([
+            path.join(resolvedDir, 'usage.jsonl'),
+            path.join(resolvedDir, 'usage', 'usage.jsonl'),
+            path.join(resolvedDir, 'turns.jsonl'),
+        ]),
         listProfiles(resolvedDir),
         listPlaybooks(resolvedDir),
     ]);
@@ -264,6 +272,13 @@ export async function evaluateDrivePulse(driveDir, {
         ? parseAllowancesCsv(allowancesText)
         : [];
     const activeAllowances = parsedAllowances.filter(row => row.state !== 'paused');
+    const hasTurnsOverride = Array.isArray(turns);
+    const usageTurns = hasTurnsOverride
+        ? turns
+        : (usageFile !== null ? parseJsonlEvents(usageFile.text, usageFile.path) : null);
+    const costDrivers = usageTurns !== null
+        ? attributeThreadCostDrivers(usageTurns, costDriverOptions)
+        : undefined;
 
     const pulse = evaluateBusinessPulse({
         objectivesDoc,
@@ -286,10 +301,12 @@ export async function evaluateDrivePulse(driveDir, {
             allowances: allowancesText !== null,
             objectives: objectivesFile !== null,
             objectiveEvents: eventsFile !== null,
+            usage: usageFile !== null,
             profiles: profileIds.length,
             playbooks: playbookNames.length,
         },
         pulse,
+        ...(costDrivers !== undefined ? { costDrivers } : {}),
         profiles: { count: profileIds.length, ids: profileIds },
         playbooks: { count: playbookNames.length, names: playbookNames },
     };
@@ -303,11 +320,13 @@ export async function pulseCli(argv = [], opts = {}) {
         driveDir: defaultDriveDir = process.cwd(),
         write = defaultWrite,
         setExitCode = defaultSetExitCode,
+        turns,
         threads,
         spendByAllowance,
         agentEconomics,
         now,
         thresholds,
+        costDriverOptions,
     } = opts;
 
     const { positionals, flags } = parseCliArgs(argv);
@@ -321,11 +340,13 @@ export async function pulseCli(argv = [], opts = {}) {
 
     const driveDir = path.resolve(flags.dir ?? defaultDriveDir);
     const out = await evaluateDrivePulse(driveDir, {
+        ...(turns !== undefined ? { turns } : {}),
         ...(threads !== undefined ? { threads } : {}),
         ...(spendByAllowance !== undefined ? { spendByAllowance } : {}),
         ...(agentEconomics !== undefined ? { agentEconomics } : {}),
         ...(now !== undefined ? { now } : {}),
         ...(thresholds !== undefined ? { thresholds } : {}),
+        ...(costDriverOptions !== undefined ? { costDriverOptions } : {}),
     });
     write(out);
     if (!out.ok)

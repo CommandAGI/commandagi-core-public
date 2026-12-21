@@ -774,13 +774,36 @@ export async function probeWorkload(workload, opts = {}) {
                 latencyMs: elapsedMs(),
                 models: [],
                 capacityClass,
-                error: 'probe response was not valid JSON',
+                error: 'endpoint did not return an OpenAI-compatible JSON model list',
             };
         }
 
-        const rawModels = Array.isArray(parsed?.data) ? parsed.data : [];
+        const hasData = Boolean(parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.hasOwn(parsed, 'data') && Array.isArray(parsed.data));
+        const hasModels = Boolean(parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.hasOwn(parsed, 'models') && Array.isArray(parsed.models));
+        if (!hasData && !hasModels) {
+            return {
+                ok: false,
+                status: res.status,
+                latencyMs: elapsedMs(),
+                models: [],
+                capacityClass,
+                error: 'endpoint did not return an OpenAI-compatible JSON model list',
+            };
+        }
+
+        const rawModels = hasData ? parsed.data : parsed.models;
         const models = rawModels
-            .map(entry => (typeof entry === 'string' ? entry : (entry && typeof entry.id === 'string' ? entry.id : null)))
+            .map(entry => {
+                if (typeof entry === 'string')
+                    return entry;
+                if (entry && typeof entry === 'object') {
+                    if (typeof entry.id === 'string')
+                        return entry.id;
+                    if (typeof entry.name === 'string')
+                        return entry.name;
+                }
+                return null;
+            })
             .filter(Boolean)
             .map(id => scrubSecret(id, secretValue));
 

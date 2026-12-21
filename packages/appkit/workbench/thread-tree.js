@@ -17,6 +17,13 @@ const PAUSED_STATUSES = new Set([
     'suspended',
 ]);
 
+const COMPLETED_STATUSES = new Set([
+    'completed',
+    'complete',
+    'done',
+    'finished',
+]);
+
 const ATTENTION_STATUSES = new Set([
     'waiting',
     'blocked',
@@ -199,6 +206,20 @@ function comparePausedEntries(a, b) {
     return compareIds(a.id, b.id);
 }
 
+function isDemotableFanoutWorker(node) {
+    if (node.coordinatorDepth < 3)
+        return false;
+    if (node.statusDot !== 'idle')
+        return false;
+    const raw = node.thread;
+    const isEphemeral = Boolean(raw?.ephemeral === true || raw?.isEphemeral === true || raw?.is_ephemeral === true);
+    const isCompleted = COMPLETED_STATUSES.has(node.status)
+        || raw?.completed === true
+        || raw?.done === true
+        || raw?.finished === true;
+    return isEphemeral || isCompleted;
+}
+
 function makeNode(entry, depth, cycleBroken) {
     return {
         id: entry.id,
@@ -211,6 +232,7 @@ function makeNode(entry, depth, cycleBroken) {
         archived: entry.archived,
         pinned: !entry.paused,
         depth,
+        coordinatorDepth: depth,
         ...(cycleBroken ? { cycleBroken: true } : {}),
         updatedAt: entry.updatedAt,
         thread: entry.raw,
@@ -243,6 +265,7 @@ function addSubtreeCounts(parentNode, childNode) {
  * @param {Array<object>} threads
  * @returns {{
  *   active: Array<object>,
+ *   recent: Array<object>,
  *   paused: Array<object>,
  *   counts: { total: number, active: number, running: number, attention: number, idle: number, paused: number },
  * }}
@@ -250,7 +273,7 @@ function addSubtreeCounts(parentNode, childNode) {
 export function buildPinnedThreadTree(threads) {
     const counts = { total: 0, active: 0, running: 0, attention: 0, idle: 0, paused: 0 };
     if (!Array.isArray(threads) || threads.length === 0)
-        return { active: [], paused: [], counts };
+        return { active: [], recent: [], paused: [], counts };
 
     const activeById = new Map();
     const pausedEntries = [];
@@ -325,6 +348,7 @@ export function buildPinnedThreadTree(threads) {
 
     const visited = new Set();
     const active = [];
+    const recent = [];
 
     const materializeSubtree = (rootEntry, cycleBroken) => {
         if (visited.has(rootEntry.id))
@@ -339,8 +363,23 @@ export function buildPinnedThreadTree(threads) {
             const kids = childrenByParent.get(frame.entry.id);
             if (!kids || frame.childIndex >= kids.length) {
                 stack.pop();
-                if (stack.length > 0)
-                    addSubtreeCounts(stack[stack.length - 1].node, frame.node);
+                if (stack.length > 0) {
+                    const parentNode = stack[stack.length - 1].node;
+                    const childNode = frame.node;
+                    if (
+                        isDemotableFanoutWorker(childNode)
+                        && childNode.subtreeCounts.running === 0
+                        && childNode.subtreeCounts.attention === 0
+                    ) {
+                        childNode.pinned = false;
+                        recent.push(childNode);
+                        counts.active -= 1 + childNode.subtreeCounts.total;
+                    }
+                    else {
+                        parentNode.children.push(childNode);
+                        addSubtreeCounts(parentNode, childNode);
+                    }
+                }
                 continue;
             }
             const nextEntry = kids[frame.childIndex++];
@@ -350,7 +389,6 @@ export function buildPinnedThreadTree(threads) {
             }
             visited.add(nextEntry.id);
             const childNode = makeNode(nextEntry, frame.node.depth + 1, false);
-            frame.node.children.push(childNode);
             stack.push({ node: childNode, entry: nextEntry, childIndex: 0 });
         }
 
@@ -411,8 +449,9 @@ export function buildPinnedThreadTree(threads) {
         }
     }
 
+    recent.sort(comparePausedEntries);
     pausedEntries.sort(comparePausedEntries);
     const paused = pausedEntries.map(entry => makeNode(entry, 0, false));
 
-    return { active, paused, counts };
+    return { active, recent, paused, counts };
 }

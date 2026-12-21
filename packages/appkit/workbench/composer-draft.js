@@ -99,3 +99,31 @@ export function clearComposerDraft(storage, threadId) {
         return 0;
     }
 }
+
+function normalizeDraftText(value) {
+    if (typeof value !== 'string')
+        return '';
+    return value.trim().replace(/\s+/g, ' ');
+}
+
+/**
+ * Return `true` only when `draft` matches a sent or queued message exactly
+ * after whitespace normalization (`draft.trim().replace(/\s+/g, ' ')`).
+ * Never uses substring matching so short drafts like "ok", "yes", or "check"
+ * are never wiped when a longer message happens to contain them.
+ */
+export function shouldPurgeComposerDraft(draft, sentOrQueuedMessages) {
+    const normalizedDraft = normalizeDraftText(draft);
+    if (!normalizedDraft || !Array.isArray(sentOrQueuedMessages) || sentOrQueuedMessages.length === 0)
+        return false;
+    for (const entry of sentOrQueuedMessages) {
+        const msg = typeof entry === 'string'
+            ? entry
+            : (entry && typeof entry === 'object' && typeof entry.text === 'string' ? entry.text : null);
+        if (msg === null)
+            continue;
+        if (normalizeDraftText(msg) === normalizedDraft)
+            return true;
+    }
+    return false;
+}

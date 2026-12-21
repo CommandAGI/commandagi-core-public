@@ -443,3 +443,148 @@ export function evaluateBusinessPulse({
 
     return { at, summary, actions, rankedEconomics };
 }
+
+/**
+ * Attribute per-thread cost drivers ("What's burning the most?") from turn/usage records.
+ *
+ * Pure and zero-dependency. Aggregates LLM, tool, and GPU spend per `threadId`,
+ * breaks down spend by `(model, reasoningEffort)`, computes token averages and
+ * cache-hit ratio (flagging `cacheMissRegression` when `avgInputTokens >= 1000`
+ * and `cacheHitRatio < cacheHitWarnThreshold`), and reports `outcomesPerDollar`.
+ */
+export function attributeThreadCostDrivers(turns, opts = {}) {
+    if (!Array.isArray(turns) || turns.length === 0) {
+        return { threads: [], totalUsd: 0, topBurners: [] };
+    }
+
+    const options = isObject(opts) ? opts : {};
+    const cacheHitWarnThreshold =
+        finite(options.cacheHitWarnThreshold) &&
+        options.cacheHitWarnThreshold >= 0 &&
+        options.cacheHitWarnThreshold <= 1
+            ? options.cacheHitWarnThreshold
+            : 0.25;
+    const topN = Number.isInteger(options.topN) && options.topN >= 0 ? options.topN : 10;
+
+    const byThread = new Map();
+    let grandTotalUsd = 0;
+
+    for (const rec of turns) {
+        if (!isObject(rec)) continue;
+        const threadId = nonEmptyStr(rec.threadId) ? rec.threadId.trim() : null;
+        if (!threadId) continue;
+
+        const model = nonEmptyStr(rec.model) ? rec.model.trim() : 'unknown';
+        const reasoningEffort = nonEmptyStr(rec.reasoningEffort) ? rec.reasoningEffort.trim() : null;
+
+        const inputTokens = nonNegative(rec.inputTokens) ? rec.inputTokens : 0;
+        const outputTokens = nonNegative(rec.outputTokens) ? rec.outputTokens : 0;
+        const cachedTokens = nonNegative(rec.cachedTokens) ? rec.cachedTokens : 0;
+        const llmUsd = nonNegative(rec.llmUsd) ? rec.llmUsd : 0;
+        const toolUsd = nonNegative(rec.toolUsd) ? rec.toolUsd : 0;
+        const gpuHours = nonNegative(rec.gpuHours) ? rec.gpuHours : 0;
+        const gpuUsd = nonNegative(rec.gpuUsd) ? rec.gpuUsd : 0;
+        const verifiedOutcomes = nonNegative(rec.verifiedOutcomes) ? rec.verifiedOutcomes : 0;
+        const turnUsd = llmUsd + toolUsd + gpuUsd;
+
+        let bucket = byThread.get(threadId);
+        if (!bucket) {
+            bucket = {
+                threadId,
+                turns: 0,
+                llmUsd: 0,
+                toolUsd: 0,
+                gpuUsd: 0,
+                gpuHours: 0,
+                inputTokens: 0,
+                outputTokens: 0,
+                cachedTokens: 0,
+                verifiedOutcomes: 0,
+                byModel: new Map(),
+            };
+            byThread.set(threadId, bucket);
+        }
+
+        bucket.turns += 1;
+        bucket.llmUsd += llmUsd;
+        bucket.toolUsd += toolUsd;
+        bucket.gpuUsd += gpuUsd;
+        bucket.gpuHours += gpuHours;
+        bucket.inputTokens += inputTokens;
+        bucket.outputTokens += outputTokens;
+        bucket.cachedTokens += cachedTokens;
+        bucket.verifiedOutcomes += verifiedOutcomes;
+        grandTotalUsd += turnUsd;
+
+        const modelKey = JSON.stringify([model, reasoningEffort]);
+        let modelBucket = bucket.byModel.get(modelKey);
+        if (!modelBucket) {
+            modelBucket = { model, reasoningEffort, turns: 0, usd: 0 };
+            bucket.byModel.set(modelKey, modelBucket);
+        }
+        modelBucket.turns += 1;
+        modelBucket.usd += turnUsd;
+    }
+
+    const compareStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+    const threadRows = [];
+    for (const bucket of byThread.values()) {
+        const rawTotalUsd = bucket.llmUsd + bucket.toolUsd + bucket.gpuUsd;
+        const rawAvgInputTokens = bucket.inputTokens / bucket.turns;
+        const rawAvgOutputTokens = bucket.outputTokens / bucket.turns;
+        const rawAvgCachedTokens = bucket.cachedTokens / bucket.turns;
+        const rawCacheHitRatio = bucket.inputTokens > 0
+            ? Math.min(1, bucket.cachedTokens / bucket.inputTokens)
+            : 0;
+        const cacheMissRegression =
+            rawAvgInputTokens >= 1000 && rawCacheHitRatio < cacheHitWarnThreshold;
+
+        const byModel = Array.from(bucket.byModel.values())
+            .sort((a, b) =>
+                b.usd - a.usd ||
+                compareStr(a.model, b.model) ||
+                compareStr(a.reasoningEffort ?? '', b.reasoningEffort ?? ''),
+            )
+            .map(m => ({
+                model: m.model,
+                reasoningEffort: m.reasoningEffort,
+                turns: m.turns,
+                usd: round4(m.usd),
+            }));
+
+        threadRows.push({
+            _rawTotalUsd: rawTotalUsd,
+            entry: {
+                threadId: bucket.threadId,
+                turns: bucket.turns,
+                totalUsd: round4(rawTotalUsd),
+                llmUsd: round4(bucket.llmUsd),
+                toolUsd: round4(bucket.toolUsd),
+                gpuUsd: round4(bucket.gpuUsd),
+                gpuHours: round4(bucket.gpuHours),
+                byModel,
+                avgInputTokens: round2(rawAvgInputTokens),
+                avgOutputTokens: round2(rawAvgOutputTokens),
+                avgCachedTokens: round2(rawAvgCachedTokens),
+                cacheHitRatio: round4(rawCacheHitRatio),
+                cacheMissRegression,
+                verifiedOutcomes: round4(bucket.verifiedOutcomes),
+                outcomesPerDollar: rawTotalUsd > 0 ? round4(bucket.verifiedOutcomes / rawTotalUsd) : null,
+            },
+        });
+    }
+
+    threadRows.sort((a, b) =>
+        b._rawTotalUsd - a._rawTotalUsd || compareStr(a.entry.threadId, b.entry.threadId),
+    );
+
+    const threads = threadRows.map(r => r.entry);
+    const topBurners = threads.slice(0, topN);
+
+    return {
+        threads,
+        totalUsd: round4(grandTotalUsd),
+        topBurners,
+    };
+}
