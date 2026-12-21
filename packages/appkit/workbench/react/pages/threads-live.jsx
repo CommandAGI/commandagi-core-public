@@ -8,6 +8,8 @@ import { createElement as h, useCallback, useEffect, useRef, useState } from 're
 import { DEFAULT_DWELL_MS, prefetchThreadTail } from '../../prefetch.js';
 import { clearComposerDraft, loadComposerDraft, saveComposerDraft } from '../../composer-draft.js';
 import { isRoutineTelemetryMessage, summarizeTelemetryMessage } from '../../telemetry-fold.js';
+import { parseEntityLinks } from '../../entity-links.js';
+import { buildPinnedThreadTree } from '../../thread-tree.js';
 import { l10n } from '../../i18n.js';
 import { Checkbox } from '../../../ui/src/components/Checkbox.tsx';
 import { fieldSmall } from '../fields.js';
@@ -83,22 +85,85 @@ export function useThreadTailPrewarm(threads, limit = PREWARM_TOP_COUNT) {
     }, [key]);
 }
 
+const STATUS_DOT_CLASS = {
+    running: 'bg-good',
+    attention: 'bg-warn',
+    idle: 'bg-muted',
+    paused: 'bg-muted/60',
+}; // i18n-ignore: Tailwind classes
+
+const toThreadTreeInput = t => {
+    if (!t || typeof t !== 'object')
+        return t;
+    const hasExplicitStatus = typeof t.status === 'string' || typeof t.state === 'string' || t.paused === true || t.archived === true;
+    if (hasExplicitStatus)
+        return t;
+    const members = Array.isArray(t.members) ? t.members : [];
+    const blocked = (t.tasks?.blocked ?? 0) > 0
+        || members.some(m => m.state === 'at its limit' || m.state === 'over its cap' || m.state === 'backing off' || m.state === 'no files grant');
+    const working = members.some(m => m.state === 'working');
+    const status = t.ended ? 'archived' : blocked ? 'blocked' : working ? 'running' : 'idle';
+    return { ...t, status };
+};
+
+const flattenThreadNodes = (nodes, out = []) => {
+    const stack = [];
+    for (let i = nodes.length - 1; i >= 0; i--)
+        stack.push(nodes[i]);
+    while (stack.length > 0) {
+        const node = stack.pop();
+        out.push(node);
+        const children = node.children ?? [];
+        for (let i = children.length - 1; i >= 0; i--)
+            stack.push(children[i]);
+    }
+    return out;
+};
+
+const buildEntityDisplayLookup = (threads, currentThread) => {
+    const names = new Map();
+    if (Array.isArray(threads)) {
+        for (const t of threads) {
+            if (t?.id && t?.title)
+                names.set(`thread:${t.id}`, t.title);
+            if (t?.home)
+                names.set(`computer:${t.home}`, t.home);
+        }
+    }
+    if (currentThread?.id && currentThread?.title)
+        names.set(`thread:${currentThread.id}`, currentThread.title);
+    if (currentThread?.home)
+        names.set(`computer:${currentThread.home}`, currentThread.home);
+    return (kind, id, raw) => names.get(`${kind}:${id}`) ?? names.get(raw) ?? null;
+};
+
 /**
  * Active-thread list row wired with 60ms hover-dwell and immediate pointerDown tail prefetching.
  */
-export function LiveThreadRow({ item, active = false, onOpen }) {
+export function LiveThreadRow({ item, active = false, onOpen, statusDot = 'idle', depth = 0, paused = false }) {
     const prefetch = useThreadTailPrefetch(item?.id, threadRevisionOf(item));
     if (!item?.id)
         return null;
+    const dotClass = STATUS_DOT_CLASS[statusDot] ?? STATUS_DOT_CLASS.idle;
+    const indentRem = Math.min(Math.max(0, depth), 6) * 0.875;
     return h('button', {
         type: 'button',
-        className: `border-line hover:border-line-strong flex items-center justify-between gap-3 border px-3 py-1.5 text-left text-xs ${active ? 'bg-surface-2 text-text-strong border-line-strong' : 'text-muted'}`,
+        className: `border-line hover:border-line-strong flex items-center justify-between gap-3 border px-3 py-1.5 text-left text-xs ${active ? 'bg-surface-2 text-text-strong border-line-strong' : 'text-muted'} ${paused ? 'opacity-70' : ''}`,
+        style: indentRem > 0 ? { marginLeft: `${indentRem}rem` } : undefined,
         'aria-current': active ? 'page' : undefined,
         'data-live-thread-row': item.id,
+        'data-thread-status-dot': statusDot,
+        'data-thread-depth': depth,
         ...prefetch,
         onClick: () => onOpen?.(item.id),
     },
-    h('span', { className: 'min-w-0 truncate' }, item.title ?? item.id),
+    h('span', { className: 'flex min-w-0 items-center gap-2' },
+        h('span', {
+            className: `inline-block h-2 w-2 shrink-0 rounded-full ${dotClass}`,
+            'aria-hidden': true,
+            'data-status-dot': statusDot,
+        }),
+        h('span', { className: 'min-w-0 truncate' }, item.title ?? item.id)),
     h('span', { className: 'text-muted shrink-0' }, clock(item.lastAt)));
 }
 const clock = iso => { try { return new Date(iso).toLocaleTimeString(); } catch { return iso; } };
@@ -137,7 +202,7 @@ const safeDraftStorage = () => {
  * `<details>` with a crisp one-line `<summary>`; human messages, alerts, and normal
  * replies always render inline.
  */
-export function LiveChatMessage({ entry }) {
+export function LiveChatMessage({ entry, lookupDisplayName, onNavigate }) {
     const rawText = String(entry?.text ?? '');
     // i18n-ignore: who spoke and what was said, as recorded
     const prefix = `${clock(entry?.t)} ${entry?.from ?? ''}${entry?.to ? ` → ${entry.to.join(', ')}` : ''}: `;
@@ -156,13 +221,30 @@ export function LiveChatMessage({ entry }) {
                     'data-telemetry-body': '',
                 }, rawText)));
     }
+    const tokens = parseEntityLinks(rawText.slice(0, 600), lookupDisplayName);
+    const body = tokens.map((tok, idx) => tok.type === 'entity'
+        ? h('a', {
+            key: `${idx}-${tok.raw}`,
+            href: tok.href,
+            title: tok.raw,
+            className: 'bg-accent-soft text-accent border-line hover:border-line-strong mx-0.5 inline-flex items-center rounded-pill border px-1.5 py-0 text-[11px] font-medium no-underline hover:underline',
+            'data-entity-pill': tok.kind,
+            'data-entity-id': tok.id,
+            onClick: onNavigate ? e => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+                    return;
+                e.preventDefault();
+                onNavigate(tok.href);
+            } : undefined,
+        }, tok.displayName)
+        : tok.text);
     return h('li', { className: 'py-0.5' },
         h('span', { className: 'text-muted' }, prefix),
-        rawText.slice(0, 600));
+        body);
 }
 
 /** One thread opened: its members, its tasks, its conversation as it grows, and a box that posts into it. */
-function OpenThread({ thread, workbench, onPosted }) {
+function OpenThread({ thread, workbench, lookupDisplayName, onPosted }) {
     const lastSentMessageId = lastSentIdOf(thread);
     const [text, setText] = useState(() => loadComposerDraft(safeDraftStorage(), thread.id, lastSentMessageId));
     const [to, setTo] = useState('members'), [now, setNow] = useState(false), [note, setNote] = useState(null);
@@ -189,7 +271,12 @@ function OpenThread({ thread, workbench, onPosted }) {
                 id: m.id, state: stateWords(m), task: m.task ? l10n('workbench.ui.member-on-task', ' · on "{task}"', { task: taskName(m.task) }) : '',
                 who: m.via ? m.via : m.signIn ? l10n('workbench.ui.sign-in-name', 'Sign-in {name}', { name: m.signIn }) : l10n('workbench.ui.default-sign-in', 'Default sign-in'), cost: m.costUsd === null ? '' : ` · ${moneyWords(m.costUsd)}`
             })))),
-        h('ol', { className: 'border-line max-h-64 overflow-auto border p-2', 'data-live-chat': thread.id }, thread.last.map((r, i) => h(LiveChatMessage, { key: `${r.t}-${i}`, entry: r }))),
+        h('ol', { className: 'border-line max-h-64 overflow-auto border p-2', 'data-live-chat': thread.id }, thread.last.map((r, i) => h(LiveChatMessage, {
+            key: `${r.t}-${i}`,
+            entry: r,
+            lookupDisplayName,
+            onNavigate: workbench.navigate ? href => workbench.navigate(href) : undefined,
+        }))),
         h('div', { className: 'flex flex-wrap items-center gap-2' },
             h('select', { className: fieldSmall, value: to, 'aria-label': l10n('workbench.ui.live-post-to', 'Post to'), onChange: e => setTo(e.target.value) },
                 h('option', { value: 'members' }, l10n('workbench.ui.live-to-every-member', 'Every member')),
@@ -217,13 +304,32 @@ export function LiveThread({ id, workbench }) {
     }, [id, tick]);
     useThreadTailPrewarm(threads);
     const thread = threads === undefined ? undefined : (threads.find(t => t.id === id) ?? null);
-    const list = threads && threads.length > 1 ? h('nav', { className: 'flex flex-col gap-1', 'aria-label': l10n('workbench.ui.threads', 'Threads'), 'data-live-thread-list': true },
-        threads.map(item => h(LiveThreadRow, {
-            key: item.id,
-            item,
-            active: item.id === id,
-            onOpen: nextId => workbench.navigate?.(`/app/threads/live/${encodeURIComponent(nextId)}`),
-        }))) : null;
+    const lookupDisplayName = buildEntityDisplayLookup(threads, thread);
+    const threadTree = threads && threads.length > 1 ? buildPinnedThreadTree(threads.map(toThreadTreeInput)) : null;
+    const activeNodes = threadTree ? flattenThreadNodes(threadTree.active) : [];
+    const pausedNodes = threadTree ? threadTree.paused : [];
+    const openLiveThread = nextId => workbench.navigate?.(`/app/threads/live/${encodeURIComponent(nextId)}`);
+    const list = threadTree ? h('nav', { className: 'flex flex-col gap-2', 'aria-label': l10n('workbench.ui.threads', 'Threads'), 'data-live-thread-list': true },
+        activeNodes.length ? h('div', { className: 'flex flex-col gap-1', 'data-live-thread-active-tree': true },
+            activeNodes.map(node => h(LiveThreadRow, {
+                key: node.id,
+                item: node.thread,
+                active: node.id === id,
+                statusDot: node.statusDot,
+                depth: node.depth,
+                onOpen: openLiveThread,
+            }))) : null,
+        pausedNodes.length ? h('div', { className: 'flex flex-col gap-1', 'data-live-thread-paused-list': true },
+            h('div', { className: 'text-muted px-1 text-[11px]' }, l10n('workbench.ui.live-threads-paused', 'Paused or archived')),
+            pausedNodes.map(node => h(LiveThreadRow, {
+                key: node.id,
+                item: node.thread,
+                active: node.id === id,
+                statusDot: node.statusDot,
+                depth: 0,
+                paused: true,
+                onOpen: openLiveThread,
+            }))) : null) : null;
     const body = !workbench.runs?.liveThreads ? h('p', { className: 'text-muted text-sm' }, l10n('workbench.ui.live-no-account-drive', 'This page has no account drive to read the live threads from.'))
         : error ? h('div', { className: 'text-bad text-sm' }, error)
             : thread === undefined ? h(MarkLoading, { compact: true, ariaLabel: l10n('workbench.ui.loading', 'Loading…') })
@@ -236,7 +342,7 @@ export function LiveThread({ id, workbench }) {
                             thread.tasks.unclaimed ? h('span', { className: 'text-muted shrink-0 text-xs' }, l10n('workbench.ui.live-tasks-unclaimed', '{count} unclaimed', { count: thread.tasks.unclaimed })) : null,
                             h('span', { className: 'text-muted shrink-0 text-xs' }, moneyWords(thread.costUsd)),
                             h('span', { className: 'text-muted shrink-0 text-xs' }, clock(thread.lastAt))),
-                        h(OpenThread, { thread, workbench, onPosted: () => setTick(n => n + 1) }));
+                        h(OpenThread, { thread, workbench, lookupDisplayName, onPosted: () => setTick(n => n + 1) }));
     return h('div', { className: 'mx-auto flex max-w-5xl flex-col gap-3 px-4 py-6', 'data-live-threads': true },
         h('h2', { className: 'text-text-strong text-sm font-medium' }, thread?.title ?? id),
         h('p', { className: 'text-muted text-xs' }, l10n('workbench.ui.live-threads-hint', 'Every thread of your account that is not ended and wrote something in the last hours, on any of your hosts: the hosts sync their run folders to your account, so this is what they record, as it is recorded.')),

@@ -72,7 +72,7 @@ import { createGroundTiles } from './ground-tiles.mjs';
 import { runningVersion } from './version.mjs';
 import { collectHostTelemetry, detectStuckGpuJobs } from './host-telemetry.mjs';
 import { acquireGpuLease, releaseGpuLease, listGpuLeases } from './gpu-leases.mjs';
-import { registerWorkload, listWorkloads, getWorkload, removeWorkload, probeWorkload } from './inference-broker.mjs';
+import { registerWorkload, listWorkloads, getWorkload, removeWorkload, probeWorkload, probeInferenceRuntimes } from './inference-broker.mjs';
 import { validateVersionInfo } from '../../domain/world/version.js';
 import { createAccount, foreignRequest, gitCredentials } from './account.mjs';
 import { createSyncRunner } from './sync-runner.mjs';
@@ -113,7 +113,7 @@ const HELD_ASK_MS = 1500;
 /** How long a host waits for the cloud to take the word of a post that says now. */
 const CLOUD_WORD_MS = 10000;
 const SEALS_ANCHORED = 'seals-anchored.json';
-const HOST_PRIVATE = ['mcp.json', 'host.json', 'principals.json', 'focus.json', SEALS_ANCHORED, MOVES_FILE, 'workloads.json', 'workloads.json.lock', 'gpu-leases.json', 'gpu-leases.json.lock'];
+const HOST_PRIVATE = ['mcp.json', 'host.json', 'principals.json', 'focus.json', SEALS_ANCHORED, MOVES_FILE, 'workloads.json', 'workloads.json.lock', 'gpu-leases.json', 'gpu-leases.json.lock', 'credential-requests.jsonl', 'credential-requests.jsonl.lock'];
 /**
  * The host's own state under the user folder: the files above (`moves.json`: the moves its rename made, ./moves.mjs),
  * the sync journals (`sync/`, ./sync.mjs), the agent
@@ -1648,13 +1648,20 @@ export async function startServer({ port = 4173, dirs = {}, home = os.homedir(),
                         try {
                             const body = await json();
                             const result = registerWorkload(dirs.user, body);
-                            return send(200, result, 'application/json');
+                            if (result.ok)
+                                return send(200, result, 'application/json');
+                            return send(result.code === 'gpu_lease_conflict' ? 409 : 400, result, 'application/json');
                         }
                         catch (e) {
                             return send(e.status ?? (e instanceof SyntaxError ? 400 : 500), { ok: false, ...(e.code ? { code: e.code } : {}), error: e.message }, 'application/json');
                         }
                     }
                     return send(405, { error: 'GET or POST only' }, 'application/json');
+                }
+                if (pathname === '/host/workloads/runtimes') {
+                    if (req.method !== 'GET')
+                        return send(405, { error: 'GET only' }, 'application/json');
+                    return send(200, probeInferenceRuntimes(), 'application/json');
                 }
                 const workloadProbeMatch = /^\/host\/workloads\/([^/]+)\/probe$/.exec(pathname);
                 if (workloadProbeMatch) {
