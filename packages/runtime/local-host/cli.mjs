@@ -4,6 +4,7 @@ import { offerCli } from './offer.mjs';
 import { fleetCli, promptCli, screenCli, replyCli, stopCli, FLEET_USAGE } from './fleet-cli.mjs';
 import { playbookCli, profileCli } from './playbooks.mjs';
 import { pulseCli } from './pulse-cli.mjs';
+import { gpuCli } from './gpu-cli.mjs';
 /**
  * `commandagi` — this computer's host from a terminal (docs/devices.md § the host).
  *
@@ -409,6 +410,7 @@ ${FLEET_USAGE}
   commandagi host platform install|start|stop|status
   commandagi host vpn status|exit|up|down|offer-exit
   commandagi host screens add|list|remove
+  commandagi gpu [ls|acquire|release|stuck] [--dir <path>] [--json]
 
 6. eng — engineering group (commandagi eng <threed|fea|slicer|electronics|firmware|kicad|spice|layout|route|fabricate|diff|release|testplan|rollout|3dxml|jt|plcopen|automationml> …)
   commandagi eng threed install|status|serve|articulate|measure|interference|export|observe|sheet|bom|dfm
@@ -1441,6 +1443,7 @@ const COMMAND = {
     profile: rest => profileCli(rest, { driveDir: process.cwd() }),
     profiles: rest => profileCli(rest, { driveDir: process.cwd() }),
     pulse: rest => pulseCli(rest, { driveDir: process.cwd() }),
+    gpu: rest => gpuCli(rest, { userDir: userDir() }),
     host: groupRouter('host', HOST_SUBCOMMANDS),
     eng: groupRouter('eng', ENG_SUBCOMMANDS),
     run: groupRouter('run', RUN_SUBCOMMANDS),
