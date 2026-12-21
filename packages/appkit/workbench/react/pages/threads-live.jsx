@@ -10,6 +10,13 @@ import { clearComposerDraft, loadComposerDraft, saveComposerDraft } from '../../
 import { isRoutineTelemetryMessage, summarizeTelemetryMessage } from '../../telemetry-fold.js';
 import { parseEntityLinks } from '../../entity-links.js';
 import { buildPinnedThreadTree } from '../../thread-tree.js';
+import {
+    createScrollPinState,
+    jumpToBottom,
+    onNewMessages,
+    onUserScroll,
+    resolveMessageJumpIndex,
+} from '../../thread-scroll.js';
 import { l10n } from '../../i18n.js';
 import { Checkbox } from '../../../ui/src/components/Checkbox.tsx';
 import { fieldSmall } from '../fields.js';
@@ -202,12 +209,17 @@ const safeDraftStorage = () => {
  * `<details>` with a crisp one-line `<summary>`; human messages, alerts, and normal
  * replies always render inline.
  */
-export function LiveChatMessage({ entry, lookupDisplayName, onNavigate }) {
+export function LiveChatMessage({ entry, lookupDisplayName, onNavigate, index, focused = false }) {
     const rawText = String(entry?.text ?? '');
     // i18n-ignore: who spoke and what was said, as recorded
     const prefix = `${clock(entry?.t)} ${entry?.from ?? ''}${entry?.to ? ` → ${entry.to.join(', ')}` : ''}: `;
+    const itemProps = {
+        className: focused ? 'bg-surface-2/60 rounded-xs py-0.5 outline-none' : 'py-0.5',
+        ...(typeof index === 'number' ? { 'data-message-index': index, tabIndex: -1 } : {}),
+        ...(focused ? { 'data-message-focused': '' } : {}),
+    };
     if (isRoutineTelemetryMessage(entry)) {
-        return h('li', { className: 'py-0.5', 'data-telemetry-folded': '' },
+        return h('li', { ...itemProps, 'data-telemetry-folded': '' },
             h('details', { className: 'group' },
                 h('summary', {
                     className: 'text-muted hover:text-text-soft flex cursor-pointer list-none items-center gap-1.5 select-none',
@@ -238,23 +250,101 @@ export function LiveChatMessage({ entry, lookupDisplayName, onNavigate }) {
             } : undefined,
         }, tok.displayName)
         : tok.text);
-    return h('li', { className: 'py-0.5' },
+    return h('li', itemProps,
         h('span', { className: 'text-muted' }, prefix),
         body);
 }
 
 /** One thread opened: its members, its tasks, its conversation as it grows, and a box that posts into it. */
 function OpenThread({ thread, workbench, lookupDisplayName, onPosted }) {
+    const messages = Array.isArray(thread.last) ? thread.last : [];
     const lastSentMessageId = lastSentIdOf(thread);
     const [text, setText] = useState(() => loadComposerDraft(safeDraftStorage(), thread.id, lastSentMessageId));
     const [to, setTo] = useState('members'), [now, setNow] = useState(false), [note, setNote] = useState(null);
+    const [scrollPin, setScrollPin] = useState(() => createScrollPinState());
+    const [focusedIndex, setFocusedIndex] = useState(-1);
     const threadIdRef = useRef(thread.id);
+    const listRef = useRef(null);
+    const scrollPinRef = useRef(scrollPin);
+    const focusedIndexRef = useRef(-1);
+    const prevCountRef = useRef(messages.length);
+    const prevLastIdRef = useRef(lastSentMessageId);
+
+    const updateScrollPin = useCallback(next => {
+        scrollPinRef.current = next;
+        setScrollPin(next);
+    }, []);
+    const scrollListToBottom = useCallback(() => {
+        const el = listRef.current;
+        if (!el)
+            return;
+        el.scrollTop = el.scrollHeight;
+    }, []);
+
     useEffect(() => {
         if (threadIdRef.current !== thread.id) {
             threadIdRef.current = thread.id;
+            prevCountRef.current = messages.length;
+            prevLastIdRef.current = lastSentMessageId;
+            focusedIndexRef.current = -1;
+            setFocusedIndex(-1);
+            updateScrollPin(createScrollPinState());
             setText(loadComposerDraft(safeDraftStorage(), thread.id, lastSentMessageId));
+            scrollListToBottom();
+            return;
         }
-    }, [thread.id, lastSentMessageId]);
+        const prevCount = prevCountRef.current;
+        const prevLastId = prevLastIdRef.current;
+        const delta = messages.length > prevCount
+            ? messages.length - prevCount
+            : (messages.length > 0 && lastSentMessageId && lastSentMessageId !== prevLastId ? 1 : 0);
+        prevCountRef.current = messages.length;
+        prevLastIdRef.current = lastSentMessageId;
+        if (delta > 0) {
+            const res = onNewMessages(scrollPinRef.current, delta);
+            updateScrollPin(res.state);
+            if (res.shouldScrollToBottom)
+                scrollListToBottom();
+        }
+    }, [thread.id, messages.length, lastSentMessageId, updateScrollPin, scrollListToBottom]);
+
+    const handleScroll = useCallback(e => {
+        const el = e.currentTarget;
+        const next = onUserScroll(scrollPinRef.current, {
+            scrollTop: el.scrollTop,
+            scrollHeight: el.scrollHeight,
+            clientHeight: el.clientHeight,
+        });
+        if (next.pinned !== scrollPinRef.current.pinned || next.unreadCount !== scrollPinRef.current.unreadCount)
+            updateScrollPin(next);
+    }, [updateScrollPin]);
+
+    const handleJumpToBottom = useCallback(() => {
+        const res = jumpToBottom(scrollPinRef.current);
+        updateScrollPin(res.state);
+        if (res.shouldScrollToBottom)
+            scrollListToBottom();
+    }, [scrollListToBottom, updateScrollPin]);
+
+    const handleKeyDown = useCallback(e => {
+        if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)
+            return;
+        if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')
+            return;
+        const direction = e.key === 'ArrowUp' ? 'prev' : 'next';
+        const nextIndex = resolveMessageJumpIndex(focusedIndexRef.current, messages.length, direction);
+        if (nextIndex < 0)
+            return;
+        e.preventDefault();
+        focusedIndexRef.current = nextIndex;
+        setFocusedIndex(nextIndex);
+        const itemEl = listRef.current?.querySelector(`[data-message-index="${nextIndex}"]`);
+        if (itemEl) {
+            itemEl.scrollIntoView?.({ block: 'nearest' });
+            itemEl.focus?.({ preventScroll: true });
+        }
+    }, [messages.length]);
+
     const updateText = value => {
         setText(value);
         saveComposerDraft(safeDraftStorage(), thread.id, lastSentMessageId, value);
@@ -265,18 +355,40 @@ function OpenThread({ thread, workbench, lookupDisplayName, onPosted }) {
         const target = to === 'members' ? ['members'] : to.startsWith('task:') ? [to] : [`agent:${to}`];
         void workbench.runs.postLive(thread.id, { text, to: target, now }).then(() => { clearComposerDraft(safeDraftStorage(), thread.id); setText(''); setNote(l10n('workbench.ui.live-post-sent', 'Posted')); onPosted(); }, e => setNote(e.message));
     };
-    return h('div', { className: 'border-line flex flex-col gap-2 border-t px-3 py-2 text-xs', 'data-live-open': thread.id },
+    return h('div', { className: 'border-line flex flex-col gap-2 border-t px-3 py-2 text-xs', 'data-live-open': thread.id, onKeyDown: handleKeyDown },
         h('div', { className: 'flex flex-col gap-1' }, thread.members.map(m => h('div', { key: m.id, 'data-live-member': m.id, 'data-member-state': m.state },
             l10n('workbench.ui.live-member-line', '{id} · {state}{task} · {who}{cost}', {
                 id: m.id, state: stateWords(m), task: m.task ? l10n('workbench.ui.member-on-task', ' · on "{task}"', { task: taskName(m.task) }) : '',
                 who: m.via ? m.via : m.signIn ? l10n('workbench.ui.sign-in-name', 'Sign-in {name}', { name: m.signIn }) : l10n('workbench.ui.default-sign-in', 'Default sign-in'), cost: m.costUsd === null ? '' : ` · ${moneyWords(m.costUsd)}`
             })))),
-        h('ol', { className: 'border-line max-h-64 overflow-auto border p-2', 'data-live-chat': thread.id }, thread.last.map((r, i) => h(LiveChatMessage, {
-            key: `${r.t}-${i}`,
-            entry: r,
-            lookupDisplayName,
-            onNavigate: workbench.navigate ? href => workbench.navigate(href) : undefined,
-        }))),
+        h('div', { className: 'relative' },
+            h('ol', {
+                ref: listRef,
+                className: 'border-line max-h-64 overflow-auto border p-2',
+                'data-live-chat': thread.id,
+                'data-scroll-pinned': scrollPin.pinned ? 'true' : 'false',
+                onScroll: handleScroll,
+            }, messages.map((r, i) => h(LiveChatMessage, {
+                key: `${r.t}-${i}`,
+                entry: r,
+                index: i,
+                focused: focusedIndex === i,
+                lookupDisplayName,
+                onNavigate: workbench.navigate ? href => workbench.navigate(href) : undefined,
+            }))),
+            !scrollPin.pinned && scrollPin.unreadCount > 0
+                ? h('button', {
+                    type: 'button',
+                    className: 'bg-surface-2 text-text-strong border-line-strong hover:bg-surface absolute right-3 bottom-2 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium shadow-sm',
+                    'data-jump-to-latest': true,
+                    'data-unread-count': scrollPin.unreadCount,
+                    title: l10n('workbench.ui.jump-to-the-newest-moment', 'Jump to the newest moment'),
+                    onClick: handleJumpToBottom,
+                },
+                h('span', { 'aria-hidden': true }, '↓'),
+                h('span', null, l10n('workbench.ui.latest', 'Latest')),
+                h('span', { className: 'bg-accent-soft text-accent rounded-full px-1.5 text-[10px]' }, String(scrollPin.unreadCount)))
+                : null),
         h('div', { className: 'flex flex-wrap items-center gap-2' },
             h('select', { className: fieldSmall, value: to, 'aria-label': l10n('workbench.ui.live-post-to', 'Post to'), onChange: e => setTo(e.target.value) },
                 h('option', { value: 'members' }, l10n('workbench.ui.live-to-every-member', 'Every member')),

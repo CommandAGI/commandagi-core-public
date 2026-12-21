@@ -12,7 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-export const BOM_USAGE = `commandagi bom quote --file <bom.csv> [--units <n>] [--limit <n>] [--offline] [--json]
+export const BOM_USAGE = `commandagi bom quote [--file] <bom.csv> [--units <n>] [--limit <n>] [--offline] [--json]
                                                  quote a CSV bill of materials via Mouser Search V1 & DigiKey Prod V4
                                                  (or parse and price locally with --offline / --dry-run; exit 2 on invalid args or missing file)`;
 
@@ -481,7 +481,14 @@ export function parseBomCsv(csvText) {
     return lines;
 }
 
-function selectPriceBreak(breaks, requiredQty) {
+function parsePositiveInt(raw) {
+    const n = parseNumeric(raw);
+    if (n === null || n <= 0)
+        return null;
+    return Math.ceil(n);
+}
+
+function selectPriceBreak(breaks, orderQty) {
     if (!Array.isArray(breaks) || breaks.length === 0)
         return null;
     const valid = breaks
@@ -491,12 +498,66 @@ function selectPriceBreak(breaks, requiredQty) {
         return null;
     let chosen = valid[0];
     for (const brk of valid) {
-        if (brk.quantity <= requiredQty)
+        if (brk.quantity <= orderQty)
             chosen = brk;
         else
             break;
     }
     return chosen;
+}
+
+function computeMoqPricing(breaks, requiredQty, explicitMoq = null) {
+    const valid = (Array.isArray(breaks) ? breaks : [])
+        .filter(b => Number.isFinite(b.quantity) && b.quantity > 0 && Number.isFinite(b.unitPrice) && b.unitPrice >= 0)
+        .sort((a, b) => a.quantity - b.quantity);
+    const lowestBreakQty = valid.length > 0 ? valid[0].quantity : null;
+    const minOrderQty = parsePositiveInt(explicitMoq);
+    const moq = Math.max(1, minOrderQty ?? 1, lowestBreakQty ?? 1);
+    const orderQty = Math.max(requiredQty, moq);
+    const moqExcessQty = Math.max(0, orderQty - requiredQty);
+    const chosen = selectPriceBreak(valid, orderQty);
+    return {
+        validBreaks: valid,
+        moq,
+        orderQty,
+        moqExcessQty,
+        chosen,
+    };
+}
+
+function compareQuotesByPrice(a, b) {
+    const aExt = a.extendedPrice ?? Infinity;
+    const bExt = b.extendedPrice ?? Infinity;
+    if (aExt !== bExt)
+        return aExt - bExt;
+    const aUnit = a.unitPrice ?? Infinity;
+    const bUnit = b.unitPrice ?? Infinity;
+    if (aUnit !== bUnit)
+        return aUnit - bUnit;
+    const aExcess = a.moqExcessQty ?? 0;
+    const bExcess = b.moqExcessQty ?? 0;
+    if (aExcess !== bExcess)
+        return aExcess - bExcess;
+    return (b.stock ?? -1) - (a.stock ?? -1);
+}
+
+function packageTypeRank(name) {
+    if (typeof name !== 'string' || !name.trim())
+        return 2;
+    const lower = name.toLowerCase();
+    if (lower.includes('cut tape') || /\(ct\)/i.test(name))
+        return 0;
+    if (lower.includes('digi-reel') || lower.includes('digireel'))
+        return 2;
+    if (lower.includes('tape & reel') || lower.includes('tape and reel') || /\(tr\)/i.test(name))
+        return 3;
+    return 1;
+}
+
+function quoteOrderQty(q, requiredQty) {
+    return Number.isFinite(q?.orderQty) && q.orderQty >= requiredQty
+        ? q.orderQty
+        : Math.max(requiredQty, parsePositiveInt(q?.moq) ?? 1);
 }
 
 function isRedirectStatus(status) {
@@ -511,11 +572,12 @@ function normalizeMouserPart(part, requiredQty, requestedMpn) {
             currency: inferCurrency(b?.Currency, b?.Price),
         }))
         .filter(b => b.quantity !== null && b.unitPrice !== null);
-    const chosen = selectPriceBreak(breaks, requiredQty);
+    const explicitMoq = parsePositiveInt(part?.Min ?? part?.MinOrderQty ?? part?.MinimumOrderQuantity);
+    const pricing = computeMoqPricing(breaks, requiredQty, explicitMoq);
     const stock = parseStock(part?.AvailabilityInStock) ?? parseStock(part?.Availability);
-    const unitPrice = chosen ? chosen.unitPrice : null;
-    const currency = chosen?.currency ?? 'USD';
-    const inStock = stock !== null ? stock >= requiredQty : false;
+    const unitPrice = pricing.chosen ? pricing.chosen.unitPrice : null;
+    const currency = pricing.chosen?.currency ?? 'USD';
+    const inStock = stock !== null ? stock >= pricing.orderQty : false;
     return {
         distributor: 'mouser',
         sku: typeof part?.MouserPartNumber === 'string' ? part.MouserPartNumber : null,
@@ -526,9 +588,12 @@ function normalizeMouserPart(part, requiredQty, requestedMpn) {
         inStock,
         currency,
         unitPrice,
-        breakQty: chosen?.quantity ?? null,
-        extendedPrice: unitPrice !== null ? roundMoney(unitPrice * requiredQty) : null,
-        priceBreaks: breaks.map(b => ({ qty: b.quantity, unitPrice: b.unitPrice })),
+        breakQty: pricing.chosen?.quantity ?? null,
+        moq: pricing.moq,
+        orderQty: pricing.orderQty,
+        moqExcessQty: pricing.moqExcessQty,
+        extendedPrice: unitPrice !== null ? roundMoney(unitPrice * pricing.orderQty) : null,
+        priceBreaks: pricing.validBreaks.map(b => ({ qty: b.quantity, unitPrice: b.unitPrice })),
         url: typeof part?.ProductDetailUrl === 'string' ? part.ProductDetailUrl : null,
     };
 }
@@ -574,11 +639,7 @@ async function fetchMouserQuote({ mpn, requiredQty, apiKey, fetchImpl, timeoutMs
     candidates.sort((a, b) => {
         if (a.inStock !== b.inStock)
             return a.inStock ? -1 : 1;
-        const ap = a.unitPrice ?? Infinity;
-        const bp = b.unitPrice ?? Infinity;
-        if (ap !== bp)
-            return ap - bp;
-        return (b.stock ?? -1) - (a.stock ?? -1);
+        return compareQuotesByPrice(a, b);
     });
     return candidates[0];
 }
@@ -586,6 +647,13 @@ async function fetchMouserQuote({ mpn, requiredQty, apiKey, fetchImpl, timeoutMs
 function normalizeDigiKeyProduct(product, requiredQty, requestedMpn, responseCurrency) {
     const variations = Array.isArray(product?.ProductVariations) ? product.ProductVariations : [];
     const productStock = parseStock(product?.QuantityAvailable ?? null);
+    const variationStocks = variations
+        .map(v => parseStock(v?.QuantityAvailableforPackageType ?? v?.QuantityAvailable ?? null))
+        .filter(s => s !== null);
+    const maxVariationStock = variationStocks.length > 0 ? Math.max(...variationStocks) : null;
+    const totalStock = productStock !== null
+        ? Math.max(productStock, maxVariationStock ?? 0)
+        : (variationStocks.length > 0 ? variationStocks.reduce((sum, s) => sum + s, 0) : null);
     const currency = inferCurrency(responseCurrency ?? product?.Currency, null);
     const candidates = [];
 
@@ -596,30 +664,44 @@ function normalizeDigiKeyProduct(product, requiredQty, requestedMpn, responseCur
                 unitPrice: parseNumeric(b?.UnitPrice),
             }))
             .filter(b => b.quantity !== null && b.unitPrice !== null);
-        const chosen = selectPriceBreak(breaks, requiredQty);
-        const stock = parseStock(v?.QuantityAvailableforPackageType ?? v?.QuantityAvailable ?? productStock);
-        const unitPrice = chosen ? chosen.unitPrice : parseNumeric(product?.UnitPrice);
-        const inStock = stock !== null ? stock >= requiredQty : false;
+        const explicitMoq = parsePositiveInt(v?.MinimumOrderQuantity ?? product?.MinimumOrderQuantity);
+        const pricing = computeMoqPricing(breaks, requiredQty, explicitMoq);
+        const varStock = parseStock(v?.QuantityAvailableforPackageType ?? v?.QuantityAvailable ?? null);
+        const stock = varStock ?? productStock;
+        const unitPrice = pricing.chosen ? pricing.chosen.unitPrice : parseNumeric(product?.UnitPrice);
+        const inStock = stock !== null ? stock >= pricing.orderQty : false;
+        const packageType = typeof v?.PackageType?.Name === 'string' && v.PackageType.Name.trim()
+            ? v.PackageType.Name.trim()
+            : null;
         candidates.push({
             distributor: 'digikey',
             sku: typeof v?.DigiKeyProductNumber === 'string' ? v.DigiKeyProductNumber : null,
             mpn: typeof product?.ManufacturerProductNumber === 'string' ? product.ManufacturerProductNumber : requestedMpn,
             manufacturer: typeof product?.Manufacturer?.Name === 'string' ? product.Manufacturer.Name : null,
             description: typeof product?.Description?.ProductDescription === 'string' ? product.Description.ProductDescription : null,
+            ...(packageType ? { packageType } : {}),
             stock,
+            totalStock,
             inStock,
             currency,
             unitPrice,
-            breakQty: chosen?.quantity ?? null,
-            extendedPrice: unitPrice !== null ? roundMoney(unitPrice * requiredQty) : null,
-            priceBreaks: breaks.map(b => ({ qty: b.quantity, unitPrice: b.unitPrice })),
+            breakQty: pricing.chosen?.quantity ?? null,
+            moq: pricing.moq,
+            orderQty: pricing.orderQty,
+            moqExcessQty: pricing.moqExcessQty,
+            extendedPrice: unitPrice !== null ? roundMoney(unitPrice * pricing.orderQty) : null,
+            priceBreaks: pricing.validBreaks.map(b => ({ qty: b.quantity, unitPrice: b.unitPrice })),
             url: typeof product?.ProductUrl === 'string' ? product.ProductUrl : null,
         });
     }
 
     if (candidates.length === 0) {
         const unitPrice = parseNumeric(product?.UnitPrice);
-        const inStock = productStock !== null ? productStock >= requiredQty : false;
+        const explicitMoq = parsePositiveInt(product?.MinimumOrderQuantity);
+        const moq = explicitMoq ?? 1;
+        const orderQty = Math.max(requiredQty, moq);
+        const moqExcessQty = Math.max(0, orderQty - requiredQty);
+        const inStock = productStock !== null ? productStock >= orderQty : false;
         return {
             distributor: 'digikey',
             sku: null,
@@ -627,12 +709,16 @@ function normalizeDigiKeyProduct(product, requiredQty, requestedMpn, responseCur
             manufacturer: typeof product?.Manufacturer?.Name === 'string' ? product.Manufacturer.Name : null,
             description: typeof product?.Description?.ProductDescription === 'string' ? product.Description.ProductDescription : null,
             stock: productStock,
+            totalStock: productStock,
             inStock,
             currency,
             unitPrice,
-            breakQty: unitPrice !== null ? 1 : null,
-            extendedPrice: unitPrice !== null ? roundMoney(unitPrice * requiredQty) : null,
-            priceBreaks: unitPrice !== null ? [{ qty: 1, unitPrice }] : [],
+            breakQty: unitPrice !== null ? moq : null,
+            moq,
+            orderQty,
+            moqExcessQty,
+            extendedPrice: unitPrice !== null ? roundMoney(unitPrice * orderQty) : null,
+            priceBreaks: unitPrice !== null ? [{ qty: moq, unitPrice }] : [],
             url: typeof product?.ProductUrl === 'string' ? product.ProductUrl : null,
         };
     }
@@ -640,11 +726,10 @@ function normalizeDigiKeyProduct(product, requiredQty, requestedMpn, responseCur
     candidates.sort((a, b) => {
         if (a.inStock !== b.inStock)
             return a.inStock ? -1 : 1;
-        const ap = a.unitPrice ?? Infinity;
-        const bp = b.unitPrice ?? Infinity;
-        if (ap !== bp)
-            return ap - bp;
-        return (b.stock ?? -1) - (a.stock ?? -1);
+        const priceCmp = compareQuotesByPrice(a, b);
+        if (priceCmp !== 0)
+            return priceCmp;
+        return packageTypeRank(a.packageType) - packageTypeRank(b.packageType);
     });
     return candidates[0];
 }
@@ -721,24 +806,24 @@ function selectBestQuote(quotes, requiredQty) {
         return { best: null, flags: [...extraFlags, 'unquoted'] };
 
     const inStock = usdPriced
-        .filter(q => q.stock !== null && q.stock >= requiredQty)
-        .sort((a, b) => a.unitPrice - b.unitPrice);
+        .filter(q => q.stock !== null && q.stock >= quoteOrderQty(q, requiredQty))
+        .sort(compareQuotesByPrice);
     if (inStock.length > 0)
         return { best: inStock[0], flags: extraFlags };
 
     const partialStock = usdPriced
         .filter(q => q.stock !== null && q.stock > 0)
-        .sort((a, b) => a.unitPrice - b.unitPrice);
+        .sort(compareQuotesByPrice);
     if (partialStock.length > 0)
         return { best: partialStock[0], flags: [...extraFlags, 'insufficient_stock'] };
 
     const unknownStock = usdPriced
         .filter(q => q.stock === null)
-        .sort((a, b) => a.unitPrice - b.unitPrice);
+        .sort(compareQuotesByPrice);
     if (unknownStock.length > 0)
         return { best: unknownStock[0], flags: extraFlags };
 
-    const zeroStock = [...usdPriced].sort((a, b) => a.unitPrice - b.unitPrice);
+    const zeroStock = [...usdPriced].sort(compareQuotesByPrice);
     return { best: zeroStock[0], flags: [...extraFlags, 'out_of_stock'] };
 }
 
@@ -821,6 +906,8 @@ export async function quoteBomLines(lines = [], opts = {}) {
     let quotedCount = 0;
     let inStockCount = 0;
     let totalCost = 0;
+    let inStockTotalCost = 0;
+    let outOfStockEstimatedCost = 0;
     let localBaselineTotal = 0;
 
     for (const raw of targetLines) {
@@ -863,6 +950,9 @@ export async function quoteBomLines(lines = [], opts = {}) {
                     currency: 'USD',
                     unitPrice: localUnitPrice,
                     breakQty: 1,
+                    moq: 1,
+                    orderQty: requiredQty,
+                    moqExcessQty: 0,
                     extendedPrice: roundMoney(localUnitPrice * requiredQty),
                     priceBreaks: [{ qty: 1, unitPrice: localUnitPrice }],
                     url: raw?.url ?? null,
@@ -950,9 +1040,15 @@ export async function quoteBomLines(lines = [], opts = {}) {
         const bestQuote = selection.best;
         if (bestQuote && (bestQuote.currency ?? 'USD').toUpperCase() === 'USD') {
             quotedCount++;
-            totalCost += bestQuote.extendedPrice ?? (bestQuote.unitPrice * requiredQty);
-            if (!lineFlags.includes('insufficient_stock') && !lineFlags.includes('out_of_stock'))
+            const lineCost = bestQuote.extendedPrice ?? roundMoney(bestQuote.unitPrice * (bestQuote.orderQty ?? requiredQty));
+            totalCost += lineCost;
+            if (!lineFlags.includes('insufficient_stock') && !lineFlags.includes('out_of_stock')) {
                 inStockCount++;
+                inStockTotalCost += lineCost;
+            }
+            else {
+                outOfStockEstimatedCost += lineCost;
+            }
         }
 
         quotedLines.push({
@@ -976,6 +1072,8 @@ export async function quoteBomLines(lines = [], opts = {}) {
 
     const totalLines = quotedLines.length;
     const roundedTotalCost = roundMoney(totalCost);
+    const roundedInStockTotalCost = roundMoney(inStockTotalCost);
+    const roundedOutOfStockEstimatedCost = roundMoney(outOfStockEstimatedCost);
     const summary = {
         units,
         parsedLines: sourceLines.length,
@@ -991,6 +1089,9 @@ export async function quoteBomLines(lines = [], opts = {}) {
         inStockCoveragePct: totalLines > 0 ? roundPct((inStockCount / totalLines) * 100) : 0,
         totalCost: roundedTotalCost,
         totalPerUnitCost: units > 0 ? roundMoney(roundedTotalCost / units) : 0,
+        inStockTotalCost: roundedInStockTotalCost,
+        inStockPerUnitCost: units > 0 ? roundMoney(roundedInStockTotalCost / units) : 0,
+        outOfStockEstimatedCost: roundedOutOfStockEstimatedCost,
         localBaselineTotal: roundMoney(localBaselineTotal),
         currency: 'USD',
         flags: flagCounts,
@@ -1053,13 +1154,18 @@ function formatHumanSummary(result) {
     const mode = result.offline ? 'offline' : 'live';
     const lines = [
         `BOM Quote (${mode}, units=${s.units}): ${s.quotedLines}/${s.totalLines} quoted (${s.coveragePct}%), total $${s.totalCost.toFixed(4)} ${s.currency} ($${s.totalPerUnitCost.toFixed(4)}/unit)`,
-        `Stock: ${s.inStockLines} in-stock, ${s.insufficientStockLines} insufficient_stock, ${s.outOfStockLines} out_of_stock, ${s.unquotedLines} unquoted`,
+        `Stock: ${s.inStockLines} in-stock ($${s.inStockTotalCost.toFixed(4)}), ${s.insufficientStockLines} insufficient_stock, ${s.outOfStockLines} out_of_stock (oos/shortfall est. $${s.outOfStockEstimatedCost.toFixed(4)}), ${s.unquotedLines} unquoted`,
     ];
     for (const item of result.lines) {
         const label = item.mpn ?? item.lcsc ?? `line-${item.line}`;
-        const price = item.bestQuote
-            ? `${item.bestQuote.distributor} $${item.bestQuote.unitPrice.toFixed(4)} x ${item.requiredQty} = $${item.bestQuote.extendedPrice.toFixed(4)}`
-            : 'unquoted';
+        let price = 'unquoted';
+        if (item.bestQuote) {
+            const orderQty = item.bestQuote.orderQty ?? item.requiredQty;
+            const qtyLabel = orderQty > item.requiredQty
+                ? `${orderQty} (moq ${item.bestQuote.moq ?? orderQty}, req ${item.requiredQty})`
+                : `${orderQty}`;
+            price = `${item.bestQuote.distributor} $${item.bestQuote.unitPrice.toFixed(4)} x ${qtyLabel} = $${item.bestQuote.extendedPrice.toFixed(4)}`;
+        }
         const flagSuffix = item.flags.length > 0 ? ` [${item.flags.join(', ')}]` : '';
         lines.push(`  ${label}: ${price}${flagSuffix}`);
     }
@@ -1107,11 +1213,15 @@ export async function bomCli(argv = [], opts = {}) {
     if (sub !== 'quote')
         throw usageError(`unknown bom command "${sub}" (expected: quote)\n${BOM_USAGE}`);
 
-    if (positionals.length > 1)
-        throw usageError(`unexpected argument "${positionals[1]}"\n${BOM_USAGE}`);
+    const hasFileFlag = typeof flags.file === 'string' && flags.file.trim().length > 0;
+    if (positionals.length > 2)
+        throw usageError(`unexpected argument "${positionals[2]}"\n${BOM_USAGE}`);
+    if (hasFileFlag && positionals.length > 1)
+        throw usageError(`unexpected argument "${positionals[1]}" (already specified --file)\n${BOM_USAGE}`);
 
-    if (typeof flags.file !== 'string' || !flags.file.trim())
-        throw usageError(`bom quote requires --file <bom.csv>\n${BOM_USAGE}`);
+    const rawFile = hasFileFlag ? flags.file.trim() : (typeof positionals[1] === 'string' ? positionals[1].trim() : '');
+    if (!rawFile)
+        throw usageError(`bom quote requires --file <bom.csv> or positional <bom.csv>\n${BOM_USAGE}`);
 
     let units = 1;
     if (flags.units !== undefined) {
@@ -1139,13 +1249,13 @@ export async function bomCli(argv = [], opts = {}) {
         return emit(write, asJson, { ok: false, code, error }, formatHumanError);
     };
 
-    const filePath = path.resolve(flags.file.trim());
+    const filePath = path.resolve(rawFile);
     let csvText;
     try {
         csvText = await readFile(filePath, 'utf8');
     }
     catch (err) {
-        return fail('read_error', err?.message ?? `failed to read "${flags.file}"`);
+        return fail('read_error', err?.message ?? `failed to read "${rawFile}"`);
     }
 
     let parsedLines;
@@ -1157,7 +1267,7 @@ export async function bomCli(argv = [], opts = {}) {
     }
 
     if (parsedLines.length === 0)
-        return fail('empty_bom', `no valid BOM rows found in "${flags.file}"`);
+        return fail('empty_bom', `no valid BOM rows found in "${rawFile}"`);
 
     const result = await quoteBomLines(parsedLines, {
         units,
