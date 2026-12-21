@@ -122,6 +122,7 @@ import { planFourTierDispatch } from '../../domain/world/workloads.js';
 import { acquireGpuLease, releaseGpuLease, listGpuLeases } from './gpu-leases.mjs';
 import { registerWorkload, listWorkloads, getWorkload, removeWorkload, probeWorkload, probeInferenceRuntimes } from './inference-broker.mjs';
 import { SECRET_NAME_PATTERN } from './secret-refs.mjs';
+import { configureSqliteBusyTimeout } from './sqlite-busy.mjs';
 import { probeHardwareInterfaces, runHardwareBench } from './hardware-cli.mjs';
 import { collectHostTelemetry, detectStuckGpuJobs } from './host-telemetry.mjs';
 import { CODE_MODE_RUNTIMES, executeCodeMode } from './code-mode.mjs';
@@ -450,7 +451,7 @@ export const TOOLS = [
     { name: 'workload_probe', description: 'Probe a registered llm_inference workload OpenAI-compatible <endpoint>/models URL with strict timeout, redirect rejection, bounded reads, and edge-only ${secret:NAME} resolution. Read-only; requires a verified principal when the workload has a secretRef.', inputSchema: obj({ id: str('registered workload id to probe'), timeoutMs: { type: 'number', exclusiveMinimum: 0, maximum: 60000, description: 'optional probe timeout in ms (default 5000, max 60000)' } }, ['id']) },
     { name: 'workload_runtimes', description: 'Probe host availability of standard inference runtimes (vllm, sglang, mlx, llama.cpp, ollama) and report ready, installable, or unsupported status. Read-only.', inputSchema: obj() },
     // Secret-safe credential discovery and operator request tools (never return or store plaintext values).
-    { name: 'credentials_list', description: 'List available inference secret names (from COMMANDAGI_INFERENCE_* env vars and optional configured secretsFile keys) with scope and configured status. Never returns plaintext secret values. Read-only.', inputSchema: obj() },
+    { name: 'credentials_list', description: 'List available inference secret names (COMMANDAGI_INFERENCE_* keys from env vars and optional configured secretsFile) with scope and configured status. Never returns plaintext secret values. Read-only.', inputSchema: obj() },
     { name: 'credentials_request', description: 'File a structured operator request for a missing or ungranted secret name. Persists atomically to <userDir>/credential-requests.jsonl and audits to writes.jsonl. Never accepts or stores plaintext secret values.', inputSchema: obj({ name: str('secret reference name to request (uppercase letters, digits, underscores, e.g. COMMANDAGI_INFERENCE_PROVIDER_KEY)'), scope: str('credential scope (e.g. inference)'), reason: str('short explanation of why the credential is needed'), targetHost: str('optional target host id or hostname where the credential is needed') }, ['name', 'scope', 'reason']), principal: true },
     // Honest local hardware discovery and bench bringup verification (./hardware-cli.mjs).
     { name: 'hardware_probe', description: 'Honestly discover attached serial devices, GPUs, and busy-guard port/device conflicts on this host. Read-only.', inputSchema: obj({ ports: { type: 'array', items: { type: 'integer', minimum: 1, maximum: 65535 }, description: 'optional TCP ports to check for exclusive busy-guard conflicts' }, devicePaths: { type: 'array', items: { type: 'string' }, description: 'optional explicit device paths to check for exclusive busy-guard conflicts' } }) },
@@ -566,6 +567,7 @@ function driveFiles(here, drive) {
             const { DatabaseSync } = await import('node:sqlite').catch(() => { throw Error('this host\'s Node has no node:sqlite'); });
             const db = new DatabaseSync(await real(p), { readOnly: true });
             try {
+                configureSqliteBusyTimeout(db, 5000);
                 return db.prepare(sql).all();
             }
             finally {
@@ -2523,6 +2525,12 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
      * Never returns or persists plaintext secret values.
      */
     const CREDENTIAL_REQUESTS_FILENAME = 'credential-requests.jsonl';
+    const CREDENTIAL_REQUESTS_MAX_ENTRIES = 1_000;
+    const CREDENTIAL_REQUESTS_MAX_BYTES = 1024 * 1024;
+    const CREDENTIAL_INFERENCE_PREFIX = 'COMMANDAGI_INFERENCE_';
+    const CREDENTIAL_CONTROL_CHAR_RE = /[\x00-\x1f\x7f]/;
+    const CREDENTIAL_SECRET_PATTERN_RE = /(?<![a-z0-9])(?:sk-|ghp_|gho_|akia|xoxb-|bearer\s+)/i;
+    const CREDENTIAL_RAW_KEY_PREFIX_RE = /^(?:sk-|ghp_|gho_|akia|xoxb-|bearer\s+)/i;
     const CREDENTIAL_LOCK_STALE_MS = 10_000;
     const CREDENTIAL_LOCK_MAX_WAIT_MS = 5_000;
     const CREDENTIAL_LOCK_MAX_ATTEMPTS = 250;
@@ -2530,6 +2538,9 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
     const CREDENTIAL_NOFOLLOW_FLAGS = process.platform !== 'win32'
         ? fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW
         : fsConstants.O_RDONLY;
+    const CREDENTIAL_NOFOLLOW_WRITE_FLAGS = process.platform !== 'win32'
+        ? fsConstants.O_CREAT | fsConstants.O_EXCL | fsConstants.O_WRONLY | fsConstants.O_NOFOLLOW
+        : fsConstants.O_CREAT | fsConstants.O_EXCL | fsConstants.O_WRONLY;
     function readSecretFileKeysOnly(file) {
         if (typeof file !== 'string' || !file.trim())
             return [];
@@ -2539,10 +2550,10 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
             fd = openSync(file, CREDENTIAL_NOFOLLOW_FLAGS);
             const st = fstatSync(fd);
             if (!st.isFile())
-                throw Error(`secretsFile "${file}" must be a regular file`);
+                throw Error('configured secretsFile must be a regular file');
             if (process.platform !== 'win32' && (st.mode & 0o077) !== 0) {
                 const modeStr = (st.mode & 0o777).toString(8).padStart(4, '0');
-                throw Error(`secretsFile "${file}" has insecure permissions (${modeStr}); expected owner-only (0600)`);
+                throw Error(`configured secretsFile has insecure permissions (${modeStr}); expected owner-only (0600)`);
             }
             raw = readFileSync(fd, 'utf8');
         }
@@ -2550,10 +2561,10 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
             if (err && err.code === 'ENOENT')
                 return [];
             if (err && err.code === 'ELOOP')
-                throw Error(`secretsFile "${file}" must not be a symlink`);
-            if (err instanceof Error && err.message.startsWith('secretsFile "'))
+                throw Error('configured secretsFile must not be a symlink');
+            if (err instanceof Error && err.message.startsWith('configured secretsFile '))
                 throw err;
-            throw Error(`failed to read secretsFile "${file}": ${err?.code ?? 'unknown error'}`);
+            throw Error(`failed to read configured secretsFile: ${err?.code ?? 'unknown error'}`);
         }
         finally {
             if (fd !== undefined) {
@@ -2565,17 +2576,21 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
             parsed = JSON.parse(raw);
         }
         catch {
-            throw Error(`secretsFile "${file}" is not valid JSON`);
+            throw Error('configured secretsFile is not valid JSON');
         }
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
-            throw Error(`secretsFile "${file}" must contain a JSON object`);
+            throw Error('configured secretsFile must contain a JSON object');
         const proto = Object.getPrototypeOf(parsed);
         if (proto !== Object.prototype && proto !== null)
-            throw Error(`secretsFile "${file}" must contain a plain JSON object`);
+            throw Error('configured secretsFile must contain a plain JSON object');
         const keys = [];
         for (const [key, val] of Object.entries(parsed)) {
-            if (SECRET_NAME_PATTERN.test(key) && typeof val === 'string' && val.length > 0)
+            if (key.startsWith(CREDENTIAL_INFERENCE_PREFIX)
+                && SECRET_NAME_PATTERN.test(key)
+                && typeof val === 'string'
+                && val.length > 0) {
                 keys.push(key);
+            }
         }
         return keys;
     }
@@ -2584,13 +2599,12 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
         mkdirSync(dir, { recursive: true });
         const lockPath = `${filePath}.lock`;
         const deadline = Date.now() + CREDENTIAL_LOCK_MAX_WAIT_MS;
-        const openFlags = fsConstants.O_CREAT | fsConstants.O_EXCL | fsConstants.O_WRONLY;
         let lockIno = null;
         let acquired = false;
         for (let attempt = 0; attempt < CREDENTIAL_LOCK_MAX_ATTEMPTS; attempt++) {
             let fd;
             try {
-                fd = openSync(lockPath, openFlags, 0o600);
+                fd = openSync(lockPath, CREDENTIAL_NOFOLLOW_WRITE_FLAGS, 0o600);
                 acquired = true;
             }
             catch (err) {
@@ -2627,24 +2641,52 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
             break;
         }
         if (!acquired)
-            throw Object.assign(Error(`timed out waiting for lock: ${lockPath}`), { code: 'ELOCKTIMEOUT' });
+            throw Object.assign(Error('timed out waiting for credential requests lock'), { code: 'ELOCKTIMEOUT' });
         try {
             let existing = '';
+            let readFd;
             try {
-                existing = readFileSync(filePath, 'utf8');
+                readFd = openSync(filePath, CREDENTIAL_NOFOLLOW_FLAGS);
+                const st = fstatSync(readFd);
+                if (!st.isFile())
+                    throw Object.assign(Error('credential requests store must be a regular file'), { code: 'invalid_requests_file' });
+                if (st.size > CREDENTIAL_REQUESTS_MAX_BYTES)
+                    throw Object.assign(Error(`credential requests queue is full (${CREDENTIAL_REQUESTS_MAX_BYTES} byte limit)`), { code: 'credential_requests_full' });
+                existing = readFileSync(readFd, 'utf8');
             }
             catch (err) {
-                if (!err || err.code !== 'ENOENT')
+                if (err && err.code === 'ENOENT')
+                    existing = '';
+                else if (err && err.code === 'ELOOP')
+                    throw Object.assign(Error('credential requests store must not be a symlink'), { code: 'invalid_requests_file' });
+                else
                     throw err;
             }
+            finally {
+                if (readFd !== undefined) {
+                    try { closeSync(readFd); } catch { /* ignore close errors */ }
+                }
+            }
+            const existingCount = existing ? existing.split('\n').filter(line => line.trim().length > 0).length : 0;
+            if (existingCount >= CREDENTIAL_REQUESTS_MAX_ENTRIES)
+                throw Object.assign(Error(`credential requests queue is full (${CREDENTIAL_REQUESTS_MAX_ENTRIES} entries limit)`), { code: 'credential_requests_full' });
             const prefix = existing && !existing.endsWith('\n') ? `${existing}\n` : existing;
             const next = `${prefix}${JSON.stringify(entry)}\n`;
+            if (Buffer.byteLength(next, 'utf8') > CREDENTIAL_REQUESTS_MAX_BYTES)
+                throw Object.assign(Error(`credential requests queue is full (${CREDENTIAL_REQUESTS_MAX_BYTES} byte limit)`), { code: 'credential_requests_full' });
             const tmp = `${filePath}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
+            let tmpFd;
             try {
-                writeFileSync(tmp, next, { encoding: 'utf8', mode: 0o600 });
+                tmpFd = openSync(tmp, CREDENTIAL_NOFOLLOW_WRITE_FLAGS, 0o600);
+                writeFileSync(tmpFd, next, 'utf8');
+                closeSync(tmpFd);
+                tmpFd = undefined;
                 renameSync(tmp, filePath);
             }
             catch (err) {
+                if (tmpFd !== undefined) {
+                    try { closeSync(tmpFd); } catch { /* ignore close errors */ }
+                }
                 try { rmSync(tmp, { force: true }); } catch { /* ignore cleanup failure */ }
                 throw err;
             }
@@ -2661,7 +2703,7 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
         if (name === 'credentials_list') {
             const byName = new Map();
             for (const [envName, envValue] of Object.entries(process.env)) {
-                if (envName.startsWith('COMMANDAGI_INFERENCE_')
+                if (envName.startsWith(CREDENTIAL_INFERENCE_PREFIX)
                     && SECRET_NAME_PATTERN.test(envName)
                     && typeof envValue === 'string'
                     && envValue.length > 0) {
@@ -2683,7 +2725,7 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                     ...text({
                         ok: false,
                         code: 'secrets_file_error',
-                        error: err?.message ?? 'failed to read configured secrets file',
+                        error: err?.message ?? 'failed to read configured secretsFile',
                     }),
                     isError: true,
                 };
@@ -2703,18 +2745,18 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
         }
         if (name === 'credentials_request') {
             const secretName = typeof args.name === 'string' ? args.name.trim() : '';
-            if (!SECRET_NAME_PATTERN.test(secretName)) {
+            if (!secretName || CREDENTIAL_RAW_KEY_PREFIX_RE.test(secretName) || !SECRET_NAME_PATTERN.test(secretName)) {
                 return {
                     ...text({
                         ok: false,
                         code: 'invalid_secret_name',
-                        error: 'credential name must match /^[A-Z][A-Z0-9_]{0,127}$/ and must not be a secret value',
+                        error: 'credential name must match /^[A-Z][A-Z0-9_]{0,127}$/ and must not be a secret value or raw key prefix',
                     }),
                     isError: true,
                 };
             }
             const scope = typeof args.scope === 'string' ? args.scope.trim() : '';
-            if (!scope || scope.length > 64 || /[\r\n\0]/.test(scope)) {
+            if (!scope || scope.length > 64 || CREDENTIAL_CONTROL_CHAR_RE.test(scope)) {
                 return {
                     ...text({
                         ok: false,
@@ -2725,12 +2767,22 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 };
             }
             const reason = typeof args.reason === 'string' ? args.reason.trim() : '';
-            if (!reason || reason.length > 1024) {
+            if (!reason || reason.length > 1024 || CREDENTIAL_CONTROL_CHAR_RE.test(reason)) {
                 return {
                     ...text({
                         ok: false,
                         code: 'invalid_reason',
-                        error: 'reason must be a non-empty string up to 1024 characters',
+                        error: 'reason must be a non-empty string up to 1024 characters without control characters',
+                    }),
+                    isError: true,
+                };
+            }
+            if (CREDENTIAL_SECRET_PATTERN_RE.test(reason)) {
+                return {
+                    ...text({
+                        ok: false,
+                        code: 'secret_in_reason',
+                        error: 'reason must not contain credential values or secret-like prefixes',
                     }),
                     isError: true,
                 };
@@ -2738,7 +2790,7 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
             let targetHost = null;
             if (args.targetHost !== undefined && args.targetHost !== null && String(args.targetHost).trim() !== '') {
                 const trimmedHost = String(args.targetHost).trim();
-                if (trimmedHost.length > 256 || /[\r\n\0]/.test(trimmedHost)) {
+                if (trimmedHost.length > 256 || CREDENTIAL_CONTROL_CHAR_RE.test(trimmedHost)) {
                     return {
                         ...text({
                             ok: false,
@@ -2767,8 +2819,6 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 requestedBy: who.principal,
                 requestedAt: new Date().toISOString(),
             };
-            const requestsFile = path.join(dirs.user, CREDENTIAL_REQUESTS_FILENAME);
-            appendJsonlAtomic(requestsFile, entry);
             await recordWrite(who, {
                 action: name,
                 name: entry.name,
@@ -2776,6 +2826,23 @@ export function createMcp({ dirs, here, files, windows, control, seal = null, re
                 targetHost: entry.targetHost,
                 reason: entry.reason,
             });
+            const requestsFile = path.join(dirs.user, CREDENTIAL_REQUESTS_FILENAME);
+            try {
+                appendJsonlAtomic(requestsFile, entry);
+            }
+            catch (err) {
+                if (err && (err.code === 'credential_requests_full' || err.code === 'invalid_requests_file')) {
+                    return {
+                        ...text({
+                            ok: false,
+                            code: err.code,
+                            error: err.message,
+                        }),
+                        isError: true,
+                    };
+                }
+                throw err;
+            }
             return text({
                 ok: true,
                 request: entry,

@@ -11,8 +11,13 @@ export const REPLAY_KIND = 'thread_context_replay';
 export const REPLAY_ROLES = Object.freeze(['user', 'assistant', 'system']);
 
 export const MAX_REPLAY_MESSAGES = 100;
+export const MAX_MESSAGE_CHARS = 16_000;
+export const MAX_TOTAL_REPLAY_BYTES = 256_000;
 
 const ROLE_SET = new Set(REPLAY_ROLES);
+const NEWLINE_RE = /[\r\n]/;
+const ISO_TIMESTAMP_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
+const UTF8_ENCODER = new TextEncoder();
 
 function badRequest(message, code = 'invalid_replay_argument') {
     const err = new Error(message);
@@ -25,24 +30,39 @@ function isPlainObject(value) {
     return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
-function normalizeRequiredId(value, fieldName, code) {
+function utf8ByteLength(value) {
+    return UTF8_ENCODER.encode(value).byteLength;
+}
+
+function normalizeRequiredId(value, fieldName, missingCode, invalidCode) {
     if (typeof value !== 'string') {
-        throw badRequest(`${fieldName} must be a non-empty string`, code);
+        throw badRequest(`${fieldName} must be a non-empty string`, missingCode);
+    }
+    if (NEWLINE_RE.test(value)) {
+        throw badRequest(`${fieldName} must not contain newline characters`, invalidCode);
     }
     const trimmed = value.trim();
     if (!trimmed) {
-        throw badRequest(`${fieldName} must be a non-empty string`, code);
+        throw badRequest(`${fieldName} must be a non-empty string`, missingCode);
     }
     return trimmed;
 }
 
-function normalizeOptionalString(value, fieldName) {
+function normalizeOptionalString(value, fieldName, { allowNewlines = true, code = `invalid_${fieldName}` } = {}) {
     if (value === undefined || value === null) return null;
     if (typeof value !== 'string') {
-        throw badRequest(`${fieldName} must be a string when provided`, `invalid_${fieldName}`);
+        throw badRequest(`${fieldName} must be a string when provided`, code);
+    }
+    if (!allowNewlines && NEWLINE_RE.test(value)) {
+        throw badRequest(`${fieldName} must not contain newline characters`, code);
     }
     const trimmed = value.trim();
     return trimmed || null;
+}
+
+function isValidIsoTimestamp(value) {
+    if (typeof value !== 'string' || !ISO_TIMESTAMP_RE.test(value)) return false;
+    return Number.isFinite(Date.parse(value));
 }
 
 function normalizeTimestamp(value, fieldName, { required = false } = {}) {
@@ -68,18 +88,12 @@ function normalizeTimestamp(value, fieldName, { required = false } = {}) {
             if (required) return new Date().toISOString();
             return null;
         }
-        const parsed = Date.parse(trimmed);
-        if (!Number.isFinite(parsed)) {
+        if (!isValidIsoTimestamp(trimmed)) {
             throw badRequest(`${fieldName} must be a valid ISO timestamp`, `invalid_${fieldName}`);
         }
-        return new Date(parsed).toISOString();
+        return new Date(Date.parse(trimmed)).toISOString();
     }
     throw badRequest(`${fieldName} must be a valid timestamp`, `invalid_${fieldName}`);
-}
-
-function isValidIsoTimestamp(value) {
-    if (typeof value !== 'string' || !value.trim()) return false;
-    return Number.isFinite(Date.parse(value));
 }
 
 function hashHex64(input) {
@@ -97,8 +111,37 @@ function hashHex64(input) {
     return `${p1}${p2}`;
 }
 
+function computeReplayId({ sourceThreadId, targetThreadId, operator, note, createdAt, messages }) {
+    const digestInput = JSON.stringify({
+        kind: REPLAY_KIND,
+        sourceThreadId,
+        targetThreadId,
+        operator,
+        note,
+        createdAt,
+        messages: messages.map(msg => ({
+            index: msg.index,
+            role: msg.role,
+            text: msg.text,
+            originMessageId: msg.originMessageId,
+            originTs: msg.originTs,
+            replayedFrom: msg.replayedFrom,
+        })),
+    });
+    return `replay-${hashHex64(digestInput)}`;
+}
+
+function formatInlineCode(value) {
+    const str = String(value);
+    const matches = str.match(/`+/g);
+    const maxRun = matches ? Math.max(...matches.map(m => m.length)) : 0;
+    const fence = '`'.repeat(maxRun + 1);
+    const needsPadding = str.startsWith('`') || str.endsWith('`');
+    return needsPadding ? `${fence} ${str} ${fence}` : `${fence}${str}${fence}`;
+}
+
 function quoteMarkdownLines(text) {
-    return text.split(/\r?\n/).map(line => (line.length > 0 ? `> ${line}` : '>')).join('\n');
+    return text.split(/\r\n|\r|\n/).map(line => (line.length > 0 ? `> ${line}` : '>')).join('\n');
 }
 
 /**
@@ -109,8 +152,18 @@ export function buildReplayPacket(input) {
         throw badRequest('replay input must be an object', 'invalid_replay_input');
     }
 
-    const sourceThreadId = normalizeRequiredId(input.sourceThreadId, 'sourceThreadId', 'missing_source_thread_id');
-    const targetThreadId = normalizeRequiredId(input.targetThreadId, 'targetThreadId', 'missing_target_thread_id');
+    const sourceThreadId = normalizeRequiredId(
+        input.sourceThreadId,
+        'sourceThreadId',
+        'missing_source_thread_id',
+        'invalid_source_thread_id',
+    );
+    const targetThreadId = normalizeRequiredId(
+        input.targetThreadId,
+        'targetThreadId',
+        'missing_target_thread_id',
+        'invalid_target_thread_id',
+    );
 
     if (sourceThreadId === targetThreadId) {
         throw badRequest(
@@ -132,25 +185,56 @@ export function buildReplayPacket(input) {
         );
     }
 
-    const operator = normalizeOptionalString(input.operator, 'operator');
-    const note = normalizeOptionalString(input.note, 'note');
+    const operator = normalizeOptionalString(input.operator, 'operator', {
+        allowNewlines: false,
+        code: 'invalid_operator',
+    });
+    const note = normalizeOptionalString(input.note, 'note', {
+        allowNewlines: true,
+        code: 'invalid_note',
+    });
     const createdAt = normalizeTimestamp(input.now, 'now', { required: true });
+
+    let totalBytes = note ? utf8ByteLength(note) : 0;
+    if (totalBytes > MAX_TOTAL_REPLAY_BYTES) {
+        throw badRequest(
+            `total replay size exceeds maximum of ${MAX_TOTAL_REPLAY_BYTES} bytes (got ${totalBytes})`,
+            'replay_too_large',
+        );
+    }
 
     const messages = input.messages.map((raw, index) => {
         if (!isPlainObject(raw)) {
             throw badRequest(`messages[${index}] must be an object`, 'invalid_message');
         }
-        const role = typeof raw.role === 'string' ? raw.role.trim().toLowerCase() : '';
+        const rawRole = typeof raw.role === 'string' ? raw.role.trim().toLowerCase() : '';
+        const role = rawRole === 'agent' ? 'assistant' : rawRole;
         if (!ROLE_SET.has(role)) {
             throw badRequest(
-                `messages[${index}].role must be one of: ${REPLAY_ROLES.join(', ')}`,
+                `messages[${index}].role must be one of: ${REPLAY_ROLES.join(', ')} (or 'agent')`,
                 'invalid_message_role',
             );
         }
         if (typeof raw.text !== 'string' || !raw.text.trim()) {
             throw badRequest(`messages[${index}].text must be a non-empty string`, 'empty_message_text');
         }
-        const originMessageId = normalizeOptionalString(raw.id, `messages[${index}].id`);
+        if (raw.text.length > MAX_MESSAGE_CHARS) {
+            throw badRequest(
+                `messages[${index}].text exceeds maximum length of ${MAX_MESSAGE_CHARS} characters (got ${raw.text.length})`,
+                'message_too_large',
+            );
+        }
+        totalBytes += utf8ByteLength(raw.text);
+        if (totalBytes > MAX_TOTAL_REPLAY_BYTES) {
+            throw badRequest(
+                `total replay size exceeds maximum of ${MAX_TOTAL_REPLAY_BYTES} bytes (got ${totalBytes})`,
+                'replay_too_large',
+            );
+        }
+        const originMessageId = normalizeOptionalString(raw.id, `messages[${index}].id`, {
+            allowNewlines: false,
+            code: 'invalid_origin_message_id',
+        });
         const originTs = normalizeTimestamp(raw.ts, `messages[${index}].ts`, { required: false });
 
         return {
@@ -163,8 +247,7 @@ export function buildReplayPacket(input) {
         };
     });
 
-    const digestInput = JSON.stringify({
-        kind: REPLAY_KIND,
+    const replayId = computeReplayId({
         sourceThreadId,
         targetThreadId,
         operator,
@@ -172,7 +255,6 @@ export function buildReplayPacket(input) {
         createdAt,
         messages,
     });
-    const replayId = `replay-${hashHex64(digestInput)}`;
 
     return {
         kind: REPLAY_KIND,
@@ -207,6 +289,8 @@ export function validateReplayPacket(packet) {
 
     if (typeof packet.replayId !== 'string' || !packet.replayId.trim()) {
         push('missing_replay_id', 'replayId', 'replayId must be a non-empty string');
+    } else if (NEWLINE_RE.test(packet.replayId)) {
+        push('invalid_replay_id', 'replayId', 'replayId must not contain newline characters');
     }
 
     const sourceValid = typeof packet.sourceThreadId === 'string' && packet.sourceThreadId.trim().length > 0;
@@ -216,16 +300,24 @@ export function validateReplayPacket(packet) {
 
     if (!sourceValid) {
         push('missing_source_thread_id', 'sourceThreadId', 'sourceThreadId must be a non-empty string');
+    } else if (NEWLINE_RE.test(packet.sourceThreadId)) {
+        push('invalid_source_thread_id', 'sourceThreadId', 'sourceThreadId must not contain newline characters');
     }
     if (!targetValid) {
         push('missing_target_thread_id', 'targetThreadId', 'targetThreadId must be a non-empty string');
+    } else if (NEWLINE_RE.test(packet.targetThreadId)) {
+        push('invalid_target_thread_id', 'targetThreadId', 'targetThreadId must not contain newline characters');
     }
     if (sourceId && targetId && sourceId === targetId) {
         push('self_replay_forbidden', 'targetThreadId', `cannot replay thread "${sourceId}" into itself`);
     }
 
-    if (packet.operator !== null && (typeof packet.operator !== 'string' || !packet.operator.trim())) {
-        push('invalid_operator', 'operator', 'operator must be null or a non-empty string');
+    if (packet.operator !== null) {
+        if (typeof packet.operator !== 'string' || !packet.operator.trim()) {
+            push('invalid_operator', 'operator', 'operator must be null or a non-empty string');
+        } else if (NEWLINE_RE.test(packet.operator)) {
+            push('invalid_operator', 'operator', 'operator must not contain newline characters');
+        }
     }
 
     if (packet.note !== null && (typeof packet.note !== 'string' || !packet.note.trim())) {
@@ -255,6 +347,8 @@ export function validateReplayPacket(packet) {
         push('count_mismatch', 'count', `count (${packet.count}) must match messages.length (${packet.messages.length})`);
     }
 
+    let totalBytes = typeof packet.note === 'string' ? utf8ByteLength(packet.note) : 0;
+
     for (let i = 0; i < packet.messages.length; i++) {
         const msg = packet.messages[i];
         const path = `messages[${i}]`;
@@ -274,13 +368,30 @@ export function validateReplayPacket(packet) {
         }
         if (typeof msg.text !== 'string' || !msg.text.trim()) {
             push('empty_message_text', `${path}.text`, `${path}.text must be a non-empty string`);
+        } else {
+            if (msg.text.length > MAX_MESSAGE_CHARS) {
+                push(
+                    'message_too_large',
+                    `${path}.text`,
+                    `${path}.text exceeds maximum length of ${MAX_MESSAGE_CHARS} characters (got ${msg.text.length})`,
+                );
+            }
+            totalBytes += utf8ByteLength(msg.text);
         }
-        if (msg.originMessageId !== null && (typeof msg.originMessageId !== 'string' || !msg.originMessageId.trim())) {
-            push(
-                'invalid_origin_message_id',
-                `${path}.originMessageId`,
-                `${path}.originMessageId must be null or a non-empty string`,
-            );
+        if (msg.originMessageId !== null) {
+            if (typeof msg.originMessageId !== 'string' || !msg.originMessageId.trim()) {
+                push(
+                    'invalid_origin_message_id',
+                    `${path}.originMessageId`,
+                    `${path}.originMessageId must be null or a non-empty string`,
+                );
+            } else if (NEWLINE_RE.test(msg.originMessageId)) {
+                push(
+                    'invalid_origin_message_id',
+                    `${path}.originMessageId`,
+                    `${path}.originMessageId must not contain newline characters`,
+                );
+            }
         }
         if (msg.originTs !== null && !isValidIsoTimestamp(msg.originTs)) {
             push(
@@ -291,11 +402,36 @@ export function validateReplayPacket(packet) {
         }
         if (typeof msg.replayedFrom !== 'string' || !msg.replayedFrom.trim()) {
             push('missing_replayed_from', `${path}.replayedFrom`, `${path}.replayedFrom must be a non-empty string`);
-        } else if (sourceId && msg.replayedFrom !== sourceId) {
+        } else if (NEWLINE_RE.test(msg.replayedFrom)) {
+            push(
+                'invalid_replayed_from',
+                `${path}.replayedFrom`,
+                `${path}.replayedFrom must not contain newline characters`,
+            );
+        } else if (sourceValid && msg.replayedFrom !== packet.sourceThreadId) {
             push(
                 'replayed_from_mismatch',
                 `${path}.replayedFrom`,
-                `${path}.replayedFrom ("${msg.replayedFrom}") must match sourceThreadId ("${sourceId}")`,
+                `${path}.replayedFrom ("${msg.replayedFrom}") must match sourceThreadId ("${packet.sourceThreadId}")`,
+            );
+        }
+    }
+
+    if (totalBytes > MAX_TOTAL_REPLAY_BYTES) {
+        push(
+            'replay_too_large',
+            'messages',
+            `total replay size exceeds maximum of ${MAX_TOTAL_REPLAY_BYTES} bytes (got ${totalBytes})`,
+        );
+    }
+
+    if (errors.length === 0) {
+        const expectedReplayId = computeReplayId(packet);
+        if (packet.replayId !== expectedReplayId) {
+            push(
+                'replay_id_mismatch',
+                'replayId',
+                `replayId ("${packet.replayId}") does not match expected digest ("${expectedReplayId}")`,
             );
         }
     }
@@ -318,29 +454,30 @@ export function renderReplayMarkdown(packet) {
     }
 
     const lines = [
-        `### Context Replay (\`${packet.replayId}\`)`,
+        `### Context Replay (${formatInlineCode(packet.replayId)})`,
         '',
-        `- **Source thread:** \`${packet.sourceThreadId}\``,
-        `- **Target thread:** \`${packet.targetThreadId}\``,
+        `- **Source thread:** ${formatInlineCode(packet.sourceThreadId)}`,
+        `- **Target thread:** ${formatInlineCode(packet.targetThreadId)}`,
     ];
     if (packet.operator) {
-        lines.push(`- **Operator:** \`${packet.operator}\``);
+        lines.push(`- **Operator:** ${formatInlineCode(packet.operator)}`);
     }
-    lines.push(`- **Created at:** \`${packet.createdAt}\``);
+    lines.push(`- **Created at:** ${formatInlineCode(packet.createdAt)}`);
     lines.push(`- **Messages:** ${packet.count}`);
     if (packet.note) {
-        lines.push(`- **Note:** ${packet.note}`);
+        lines.push('- **Note:**');
+        lines.push(quoteMarkdownLines(packet.note));
     }
 
     for (const msg of packet.messages) {
         const provenance = [];
         if (msg.originMessageId) {
-            provenance.push(`origin \`${msg.originMessageId}\``);
+            provenance.push(`origin ${formatInlineCode(msg.originMessageId)}`);
         }
         if (msg.originTs) {
-            provenance.push(`\`${msg.originTs}\``);
+            provenance.push(formatInlineCode(msg.originTs));
         }
-        provenance.push(`from \`${msg.replayedFrom}\``);
+        provenance.push(`from ${formatInlineCode(msg.replayedFrom)}`);
 
         lines.push('');
         lines.push(`**${msg.index + 1}. ${msg.role}** (${provenance.join(' · ')})`);

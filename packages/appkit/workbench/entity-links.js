@@ -54,7 +54,14 @@ const ENTITY_ROUTE_PREFIX = Object.freeze({
 });
 
 /** Bounded, non-backtracking entity pattern with disjoint prefixes. */
-const ENTITY_TOKEN_RE = /(?:(thread|run|objective|obj|grant|computer|host|device|bulletin|post):([A-Za-z0-9][A-Za-z0-9._-]{0,127})|(CRI-[A-Za-z0-9][A-Za-z0-9._-]{0,127}))/g;
+const ENTITY_TOKEN_RE = /(?:(thread|run|objective|obj|grant|computer|host|device|bulletin|post):([A-Za-z0-9][A-Za-z0-9._-]{0,127})|(CRI-[A-Za-z0-9][A-Za-z0-9._-]{0,127}))(?![A-Za-z0-9._-])/g;
+
+/** Encoded path separators and dot segments that must be rejected in entity IDs. */
+const ENCODED_TRAVERSAL_RE = /%(?:2e|2f|5c)/i;
+
+/** ASCII control characters disallowed in entity IDs. */
+// eslint-disable-next-line no-control-regex
+const CONTROL_CHAR_RE = /[\x00-\x1f\x7f]/;
 
 /** Characters immediately preceding a candidate that indicate it is part of a larger token, path, or email/SSH ref. */
 const PREV_BLOCKED_RE = /[A-Za-z0-9_:/.\-@]/;
@@ -85,8 +92,10 @@ export function entityHref(kind, id) {
     const canonical = normalizeEntityKind(kind);
     if (!canonical || typeof id !== 'string')
         return null;
+    if (CONTROL_CHAR_RE.test(id))
+        return null;
     const trimmed = id.trim();
-    if (!trimmed)
+    if (!trimmed || trimmed === '.' || trimmed === '..' || ENCODED_TRAVERSAL_RE.test(trimmed))
         return null;
     const prefix = ENTITY_ROUTE_PREFIX[canonical];
     if (!prefix)

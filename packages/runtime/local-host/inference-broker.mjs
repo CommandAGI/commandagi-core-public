@@ -41,6 +41,8 @@ export const MAX_PROBE_TIMEOUT_MS = 60_000;
 export const MAX_PROBE_RESPONSE_BYTES = 256 * 1024;
 export const INFERENCE_RUNTIMES = Object.freeze(['vllm', 'sglang', 'mlx', 'llama.cpp', 'ollama']);
 export const INFERENCE_BROKER_OWNER = 'inference-broker';
+export const RUNTIME_PROBE_CACHE_TTL_MS = 15_000;
+export const MAX_WORKLOAD_ID_LENGTH = 247; // 'workload:' (9) + 247 = 256 (gpu-leases MAX_JOB_ID_LENGTH)
 
 const STORE_VERSION = 1;
 const INFERENCE_ENV_SECRET_PREFIX = 'COMMANDAGI_INFERENCE_';
@@ -48,6 +50,8 @@ const LOCK_STALE_MS = 10_000;
 const LOCK_MAX_WAIT_MS = 5_000;
 const LOCK_MAX_ATTEMPTS = 250;
 const SLEEP_CELL = new Int32Array(new SharedArrayBuffer(4));
+let cachedRuntimeProbe = null;
+let cachedRuntimeProbeAtMs = 0;
 
 /** Resolve the workloads registry JSON path inside `dir`. */
 export function workloadsPath(dir) {
@@ -249,6 +253,16 @@ function defaultExec(cmd, args = []) {
  * `{ runtime, state: 'ready' | 'installable' | 'unsupported', binary?, reason? }`.
  */
 export function probeInferenceRuntimes(opts = {}) {
+    const bypassCache = opts?.cache === false
+        || opts?.platform !== undefined
+        || opts?.arch !== undefined
+        || typeof opts?.which === 'function'
+        || typeof opts?.exec === 'function';
+    const nowMs = Date.now();
+    if (!bypassCache && cachedRuntimeProbe && (nowMs - cachedRuntimeProbeAtMs) < RUNTIME_PROBE_CACHE_TTL_MS) {
+        return structuredClone(cachedRuntimeProbe);
+    }
+
     const platform = opts?.platform ?? process.platform;
     const arch = opts?.arch ?? process.arch;
     const whichFn = typeof opts?.which === 'function' ? opts.which : defaultWhich;
@@ -341,7 +355,12 @@ export function probeInferenceRuntimes(opts = {}) {
         probeOllama(),
     ];
 
-    return { platform, arch, runtimes };
+    const result = { platform, arch, runtimes };
+    if (!bypassCache) {
+        cachedRuntimeProbe = structuredClone(result);
+        cachedRuntimeProbeAtMs = nowMs;
+    }
+    return result;
 }
 
 function scrubSecret(text, secretValue) {
@@ -411,11 +430,35 @@ async function readBoundedText(response, maxBytes) {
  * if another live job already holds the GPU.
  */
 export function registerWorkload(dir, spec, { nowMs = Date.now() } = {}) {
+    if (spec && typeof spec === 'object' && Object.hasOwn(spec, 'reservedGpuIndex') && spec.reservedGpuIndex !== undefined) {
+        const err = new Error('use "reserveGpuIndex" instead of "reservedGpuIndex" when registering a workload');
+        err.status = 400;
+        err.code = 'invalid_gpu_index';
+        throw err;
+    }
     const normalized = validateInferenceWorkload(spec);
+    if (normalized.id.length > MAX_WORKLOAD_ID_LENGTH) {
+        const err = new Error(`workload id must be at most ${MAX_WORKLOAD_ID_LENGTH} characters`);
+        err.status = 400;
+        err.code = 'invalid_workload_id';
+        throw err;
+    }
     let reserveGpuIndex = null;
     if (spec?.reserveGpuIndex !== undefined && spec?.reserveGpuIndex !== null) {
         if (typeof spec.reserveGpuIndex !== 'number' || !Number.isInteger(spec.reserveGpuIndex) || spec.reserveGpuIndex < 0) {
             const err = new Error('reserveGpuIndex must be a non-negative integer');
+            err.status = 400;
+            err.code = 'invalid_gpu_index';
+            throw err;
+        }
+        if (normalized.backend !== 'local' && normalized.backend !== 'ssh') {
+            const err = new Error(`reserveGpuIndex is only supported for "local" or "ssh" backends (got "${normalized.backend}")`);
+            err.status = 400;
+            err.code = 'invalid_gpu_index';
+            throw err;
+        }
+        if (spec.gpuCount !== undefined && spec.gpuCount !== null && normalized.gpuCount === 0) {
+            const err = new Error('reserveGpuIndex cannot be set when gpuCount is 0');
             err.status = 400;
             err.code = 'invalid_gpu_index';
             throw err;
@@ -631,24 +674,24 @@ export async function probeWorkload(workload, opts = {}) {
     let secretValue = null;
     if (endpointInfo.secretRef) {
         const secretName = endpointInfo.secretRef;
-        const hasExplicitSecrets = opts?.secrets !== undefined || opts?.secretsFile !== undefined;
-        const isAllowedEnvSecret = secretName.startsWith(INFERENCE_ENV_SECRET_PREFIX);
-        if (!hasExplicitSecrets && !isAllowedEnvSecret) {
+        const hasExplicitSecrets = opts?.secrets !== undefined;
+        const isAllowedInferenceSecret = secretName.startsWith(INFERENCE_ENV_SECRET_PREFIX);
+        if (!hasExplicitSecrets && !isAllowedInferenceSecret) {
             return {
                 ok: false,
                 status: null,
                 latencyMs: elapsedMs(),
                 models: [],
                 capacityClass,
-                error: `secret reference "${secretName}" is not permitted from environment; use ${INFERENCE_ENV_SECRET_PREFIX}* or pass secrets/secretsFile`,
+                error: `secret reference "${secretName}" is not permitted from environment or secretsFile; use ${INFERENCE_ENV_SECRET_PREFIX}* or pass secrets`,
             };
         }
         let resolved;
         try {
             resolved = resolveSecretValue(secretName, {
-                env: isAllowedEnvSecret ? opts?.env : {},
+                env: isAllowedInferenceSecret ? opts?.env : {},
                 secrets: opts?.secrets,
-                secretsFile: opts?.secretsFile,
+                secretsFile: isAllowedInferenceSecret ? opts?.secretsFile : undefined,
             });
         }
         catch (err) {

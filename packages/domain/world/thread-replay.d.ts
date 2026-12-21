@@ -4,14 +4,17 @@
  */
 
 export type ReplayRole = 'user' | 'assistant' | 'system';
+export type ReplayInputRole = ReplayRole | 'agent';
 
 export declare const REPLAY_KIND: 'thread_context_replay';
 export declare const REPLAY_ROLES: readonly ['user', 'assistant', 'system'];
 export declare const MAX_REPLAY_MESSAGES: 100;
+export declare const MAX_MESSAGE_CHARS: 16000;
+export declare const MAX_TOTAL_REPLAY_BYTES: 256000;
 
 export interface ReplayMessageInput {
     id?: string | null;
-    role: ReplayRole;
+    role: ReplayInputRole;
     text: string;
     ts?: number | string | Date | null;
 }

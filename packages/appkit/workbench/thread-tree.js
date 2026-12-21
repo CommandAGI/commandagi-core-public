@@ -96,23 +96,25 @@ function toEpochMs(value) {
     return 0;
 }
 
-function threadIdOf(raw) {
-    const id = firstText(raw.id, raw.threadId, raw.thread_id);
-    if (id)
-        return id;
-    if (typeof raw.id === 'number' && Number.isFinite(raw.id))
-        return String(raw.id);
+function idText(value) {
+    const s = nonEmptyString(value);
+    if (s)
+        return s;
+    if (typeof value === 'number' && Number.isFinite(value))
+        return String(value);
     return '';
 }
 
+function threadIdOf(raw) {
+    return idText(raw.id) || idText(raw.threadId) || idText(raw.thread_id);
+}
+
 function parentIdOf(raw, ownId) {
-    const parent = firstText(
-        raw.parentId,
-        raw.parentThreadId,
-        raw.parent_thread_id,
-        raw.parent_id,
-        raw.parent?.id,
-    );
+    const parent = idText(raw.parentId)
+        || idText(raw.parentThreadId)
+        || idText(raw.parent_thread_id)
+        || idText(raw.parent_id)
+        || idText(raw.parent?.id);
     if (!parent || parent === ownId)
         return null;
     return parent;
@@ -124,7 +126,13 @@ function isThreadPaused(raw, status) {
 
     if (archivedFlag === true || pausedFlag === true)
         return true;
-    if (raw.archivedAt || raw.archived_at || raw.pausedAt || raw.paused_at)
+
+    const hasArchivedAt = Boolean(raw.archivedAt || raw.archived_at);
+    const hasPausedAt = Boolean(raw.pausedAt || raw.paused_at);
+
+    if (hasArchivedAt && archivedFlag !== false)
+        return true;
+    if (hasPausedAt && pausedFlag !== false)
         return true;
 
     if (status === 'paused' || status === 'suspended')
@@ -259,13 +267,15 @@ export function buildPinnedThreadTree(threads) {
         const status = firstText(raw.status, raw.state).toLowerCase();
         const statusDot = threadStatusDot(raw);
         const paused = statusDot === 'paused';
+        const archivedFlag = raw.archived ?? raw.isArchived ?? raw.is_archived;
         const archived = Boolean(
-            raw.archived === true
-            || raw.isArchived === true
-            || raw.is_archived === true
-            || raw.archivedAt
-            || raw.archived_at
-            || ((status === 'archived' || status === 'archive') && raw.archived !== false),
+            archivedFlag === true
+            || (archivedFlag !== false && (
+                raw.archivedAt
+                || raw.archived_at
+                || status === 'archived'
+                || status === 'archive'
+            )),
         );
         const entry = {
             id,
@@ -354,15 +364,46 @@ export function buildPinnedThreadTree(threads) {
     }
 
     // Any remaining unvisited active thread participates in (or hangs off) a cycle.
+    // Iteratively peel out-degree-0 leaves so only actual cycle members are broken into roots;
+    // non-cycle descendants stay attached under their cycle parent without `cycleBroken: true`.
     if (visited.size < activeById.size) {
         const remaining = [];
+        const remainingIds = new Set();
         for (const entry of activeById.values()) {
-            if (!visited.has(entry.id))
+            if (!visited.has(entry.id)) {
                 remaining.push(entry);
+                remainingIds.add(entry.id);
+            }
+        }
+        const outDegree = new Map();
+        const queue = [];
+        for (const entry of remaining) {
+            const kids = childrenByParent.get(entry.id);
+            let deg = 0;
+            if (kids) {
+                for (const kid of kids) {
+                    if (remainingIds.has(kid.id))
+                        deg++;
+                }
+            }
+            outDegree.set(entry.id, deg);
+            if (deg === 0)
+                queue.push(entry);
+        }
+        const nonCycleIds = new Set();
+        for (let qIdx = 0; qIdx < queue.length; qIdx++) {
+            const leaf = queue[qIdx];
+            nonCycleIds.add(leaf.id);
+            if (leaf.parentId && remainingIds.has(leaf.parentId)) {
+                const nextDeg = outDegree.get(leaf.parentId) - 1;
+                outDegree.set(leaf.parentId, nextDeg);
+                if (nextDeg === 0)
+                    queue.push(activeById.get(leaf.parentId));
+            }
         }
         remaining.sort(compareActiveEntries);
         for (const entry of remaining) {
-            if (visited.has(entry.id))
+            if (visited.has(entry.id) || nonCycleIds.has(entry.id))
                 continue;
             const node = materializeSubtree(entry, true);
             if (node)
