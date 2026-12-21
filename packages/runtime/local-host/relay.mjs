@@ -632,7 +632,7 @@ export function createRelay({ network, control, here, files, integrity = null, s
      */
     async function admitted(call, who) {
         // An intent is checked by its own rules (./integrity.mjs: the chain, the grant, the window), like a channel call.
-        if (['open', 'arm', 'run', 'send', 'stop', 'close', 'read_channel', 'frame', 'intent'].includes(call.method) || (call.method === 'follow' && typeof call.args?.session === 'string'))
+        if (['open', 'arm', 'run', 'send', 'stop', 'close', 'read_channel', 'frame', 'intent', 'code_exec', 'playbook_list', 'playbook_read', 'playbook_run', 'profile_list', 'profile_read'].includes(call.method) || (call.method === 'follow' && typeof call.args?.session === 'string'))
             return who;
         const why = await readerRefusal(who);
         if (why)
@@ -778,6 +778,12 @@ export function createRelay({ network, control, here, files, integrity = null, s
                 if (!integrity)
                     throw refuse('this host executes no intents', 501);
                 return integrity.intent(as(), { agreement: a.agreement, intent: a.intent, bytes: a.bytes });
+            case 'code_exec': return control.codeExec(as(), a);
+            case 'playbook_list': return control.playbookList(as(), a);
+            case 'playbook_read': return control.playbookRead(as(), a);
+            case 'playbook_run': return control.playbookRun(as(), a);
+            case 'profile_list': return control.profileList(as(), a);
+            case 'profile_read': return control.profileRead(as(), a);
         }
         throw refuse(`unknown method ${call.method}`);
     }

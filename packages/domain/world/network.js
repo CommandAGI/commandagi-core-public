@@ -151,7 +151,7 @@ export const HOST_CONTROL = Object.freeze({ channelId: 'host', kind: 'host', lab
  * principal. A host credential (`cagp_…`) never crosses: it stays on the host that issued it.
  */
 /** `prove`: a proof bundle for a window of a stream here; `intent`: an intent the contract authorized (docs/integrity.md). */
-export const RELAY_METHODS = Object.freeze(['pair', 'hello', 'tree', 'list', 'read', 'streams', 'write', 'follow', 'unfollow', 'ack', 'unpair', 'open', 'arm', 'run', 'send', 'stop', 'close', 'read_channel', 'frame', 'prove', 'intent', 'grant', 'grants', 'revoke', 'ingest', 'sync_run']);
+export const RELAY_METHODS = Object.freeze(['pair', 'hello', 'tree', 'list', 'read', 'streams', 'write', 'follow', 'unfollow', 'ack', 'unpair', 'open', 'arm', 'run', 'send', 'stop', 'close', 'read_channel', 'frame', 'prove', 'intent', 'grant', 'grants', 'revoke', 'ingest', 'sync_run', 'code_exec', 'playbook_list', 'playbook_read', 'playbook_run', 'profile_list', 'profile_read']);
 /** The methods that act on a channel: each carries the caller's principal credential. */
 export const CHANNEL_METHODS = Object.freeze(['open', 'arm', 'run', 'send', 'stop', 'close', 'read_channel', 'frame']);
 /**
@@ -213,6 +213,12 @@ export function validateHostCall(payload) {
         throw Error('ingest is the cloud\'s call, naming the adapter and its caller (the monitor\'s trigger)');
     if (p.method === 'intent' && (typeof args.agreement !== 'string' || !args.intent || typeof args.intent !== 'object'))
         throw Error('intent carries the agreement and the intent it authorized');
+    if (p.method === 'code_exec' && (typeof args.code !== 'string' || !args.code.trim()))
+        throw Error('code_exec carries a non-empty code string');
+    if ((p.method === 'playbook_read' || p.method === 'playbook_run') && (typeof args.name !== 'string' || !args.name.trim()))
+        throw Error(`${p.method} names the playbook (name)`);
+    if (p.method === 'profile_read' && (typeof args.id !== 'string' || !args.id.trim()))
+        throw Error('profile_read names the profile (id)');
     // A tree asks about a folder of the called host: an address there (local://<its host id>/<drive>/<path>).
     if (p.method === 'tree' && args.folder !== undefined && args.folder !== null && (typeof args.folder !== 'string' || !args.folder.trim()))
         throw Error('tree names the folder it asks about (folder: an address on that host)');

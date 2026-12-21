@@ -60,7 +60,12 @@ import { drawingEvidence } from '../../domain/world/protocols/drawing-overlay.js
 import { RunWriter } from '../adapters/streams.js';
 import { unitInterlocksOf } from '../../domain/world/declared-bounds.js';
 import { mergeStrands, strandOf, REPLICA } from '../../domain/world/sync.js';
-import { readGrants, authorize, PRINCIPAL, isSafingCommand, safingRefusal, revokeThreadGrants, madeFor, addGrant } from './grants.mjs';
+import { readGrants, authorize, authorizeCode, holdsGrant, actsPath, PRINCIPAL, isSafingCommand, safingRefusal, revokeThreadGrants, madeFor, addGrant } from './grants.mjs';
+import { CODE_MODE_RUNTIMES, executeCodeMode } from './code-mode.mjs';
+import { listPlaybooks, readPlaybook, runPlaybook } from './playbooks.mjs';
+import { listProfiles, readProfile } from './profiles.mjs';
+import { findSecretRefs, resolveSecretRefs } from './secret-refs.mjs';
+import { NO_FOLDER } from './here.mjs';
 import { boundEndpoint, bindEndpoint, boundConfig, checkIdentity, uncheckedWhy, endpointOf } from './endpoints.mjs';
 import { runRecordWritten } from './run-records.mjs';
 import { runRecordReader } from './agent-writes.mjs';
@@ -181,7 +186,7 @@ function overNothing(scene, devices) {
  * `buildDesign(address)` (./design-build.mjs designBuilder): a design's scene with the bodies its document builds, by
  * the 3D kernel; null where this host has none (a design whose run needs them is then refused, naming the install).
  */
-export function createControl({ here, files, devices, grantsFile, readRunRecord = runRecordReader(), catalog = DRIVERS, pages = null, seal = null, anchors = null, env = process.env, platformLink = null, safingNoteMs = 1500, safingSendMs = 2000, buildDesign = null }) {
+export function createControl({ here, files, devices, grantsFile, readRunRecord = runRecordReader(), catalog = DRIVERS, pages = null, seal = null, anchors = null, env = process.env, platformLink = null, safingNoteMs = 1500, safingSendMs = 2000, buildDesign = null, secrets = undefined, secretsFile = undefined, secretValues = [], executeCode = executeCodeMode }) {
     const constraints = constraintStore(path.join(path.dirname(grantsFile), "agent-constraints.json"));
     const endpointsFile = path.join(path.dirname(grantsFile), 'endpoints.json');
     const sessions = new Map();
@@ -2226,8 +2231,176 @@ export function createControl({ here, files, devices, grantsFile, readRunRecord 
             const writer = await RunWriter.resume(folderSink(here.pathOf(root)), { of: file, run, strands: own, replica: here.hostId, ...(seal ? { seal: await seal() } : {}) });
             hold({ root, of: file?.address ?? null, writer, open: 0, kept: 'thread' });
             return { run: a, of: file?.address ?? null, kind: 'thread', held: 'again' };
+        },
+        /**
+         * Cloud-to-Host Code-Mode, Playbook & Profile Bridge (Wave 8A).
+         * Every call requires a verified principal, enforces this host's own standing grants
+         * (even for cloud callers — grants are never bypassed), audits before execution to
+         * `host-calls.jsonl` (without logging code bodies, env values, or secrets), and
+         * resolves `${secret:NAME}` only at the final dispatch boundary with redaction.
+         */
+        async codeExec(who, { runtime = 'node', code, args: execArgs, env: rawEnv, timeoutMs, maxOutputBytes, driveDir, folder } = {}) {
+            const id = identify(who);
+            if (!CODE_MODE_RUNTIMES.includes(runtime))
+                throw refuse(`unsupported code-mode runtime "${String(runtime)}"; expected one of: ${CODE_MODE_RUNTIMES.join(', ')}`, 400);
+            if (typeof code !== 'string' || !code.trim())
+                throw refuse('code_exec requires a non-empty code string', 400);
+            if (rawEnv !== undefined && (typeof rawEnv !== 'object' || rawEnv === null || Array.isArray(rawEnv)))
+                throw refuse('code_exec env must be a plain object', 400);
+            const { address: folderAddr, dir } = bridgeFolder(driveDir ?? folder);
+            const safeEnv = rawEnv ?? {};
+            const secretNames = findSecretRefs({ args: execArgs ?? {}, env: safeEnv });
+            const grant = await requireBridgeCode(id, { folderAddr, scriptAddr: `${folderAddr}/__code_mode__`, runtime, secretNames });
+            const resolved = resolveSecretRefs({ args: execArgs ?? {}, env: safeEnv }, bridgeSecretOpts());
+            await auditBridge(id, {
+                method: 'code_exec',
+                folder: folderAddr,
+                runtime,
+                bytes: Buffer.byteLength(code, 'utf8'),
+                grant: grant.id,
+                ...(secretNames.length ? { secrets: secretNames } : {}),
+            });
+            const childEnv = {
+                ...resolved.value.env,
+                ...(execArgs !== undefined ? { CODE_EXEC_ARGS_JSON: JSON.stringify(resolved.value.args) } : {}),
+            };
+            return executeCode({
+                runtime,
+                code,
+                cwd: dir,
+                timeoutMs,
+                maxOutputBytes,
+                env: childEnv,
+                secretValues: bridgeSecretValues(resolved.secretValues),
+            });
+        },
+        async playbookList(who, { driveDir, folder } = {}) {
+            const id = identify(who);
+            const { address: folderAddr, dir } = bridgeFolder(driveDir ?? folder);
+            await requireBridgeRead(id, 'playbook_list', folderAddr);
+            await auditBridge(id, { method: 'playbook_list', folder: folderAddr });
+            return listPlaybooks(dir);
+        },
+        async playbookRead(who, { name, driveDir, folder } = {}) {
+            const id = identify(who);
+            if (typeof name !== 'string' || !name.trim())
+                throw refuse('playbook_read requires name', 400);
+            const { address: folderAddr, dir } = bridgeFolder(driveDir ?? folder);
+            await requireBridgeRead(id, 'playbook_read', folderAddr);
+            await auditBridge(id, { method: 'playbook_read', folder: folderAddr, name: name.trim() });
+            return readPlaybook(dir, name.trim());
+        },
+        async playbookRun(who, { name, args: execArgs = {}, env: rawEnv = {}, timeoutMs, maxOutputBytes, driveDir, folder } = {}) {
+            const id = identify(who);
+            if (typeof name !== 'string' || !name.trim())
+                throw refuse('playbook_run requires name', 400);
+            if (rawEnv !== undefined && (typeof rawEnv !== 'object' || rawEnv === null || Array.isArray(rawEnv)))
+                throw refuse('playbook_run env must be a plain object', 400);
+            const { address: folderAddr, dir } = bridgeFolder(driveDir ?? folder);
+            await requireBridgeRead(id, 'playbook_run', folderAddr);
+            const playbook = await readPlaybook(dir, name.trim());
+            if (!playbook.entrypoint || !playbook.runtime)
+                throw refuse(`playbook "${playbook.name}" has no executable entrypoint (expected run.mjs, run.py, or run.sh)`, 422);
+            const safeEnv = rawEnv ?? {};
+            const secretNames = findSecretRefs({ args: execArgs ?? {}, env: safeEnv });
+            const scriptAddr = `${folderAddr}/skills/${playbook.name}/${path.basename(playbook.entrypoint)}`;
+            const grant = await requireBridgeCode(id, { folderAddr, scriptAddr, runtime: playbook.runtime, secretNames });
+            await auditBridge(id, {
+                method: 'playbook_run',
+                folder: folderAddr,
+                name: playbook.name,
+                runtime: playbook.runtime,
+                grant: grant.id,
+                ...(secretNames.length ? { secrets: secretNames } : {}),
+            });
+            return runPlaybook(dir, playbook.name, {
+                args: execArgs ?? {},
+                env: safeEnv,
+                timeoutMs,
+                maxOutputBytes,
+                cwd: dir,
+                secretValues: bridgeSecretValues(),
+                ...(secrets !== undefined ? { secrets } : {}),
+                secretEnv: env,
+                ...(secretsFile !== undefined ? { secretsFile } : {}),
+                allowMissingSecrets: false,
+                execute: executeCode,
+            });
+        },
+        async profileList(who, { driveDir, folder } = {}) {
+            const id = identify(who);
+            const { address: folderAddr, dir } = bridgeFolder(driveDir ?? folder);
+            await requireBridgeRead(id, 'profile_list', folderAddr);
+            await auditBridge(id, { method: 'profile_list', folder: folderAddr });
+            return listProfiles(dir);
+        },
+        async profileRead(who, { id: profileId, driveDir, folder } = {}) {
+            const id = identify(who);
+            if (typeof profileId !== 'string' || !profileId.trim())
+                throw refuse('profile_read requires id', 400);
+            const { address: folderAddr, dir } = bridgeFolder(driveDir ?? folder);
+            await requireBridgeRead(id, 'profile_read', folderAddr);
+            await auditBridge(id, { method: 'profile_read', folder: folderAddr, id: profileId.trim() });
+            return readProfile(dir, profileId.trim());
         }
     };
+    function bridgeFolder(raw) {
+        const spec = raw ?? here.folder();
+        if (typeof spec !== 'string' || !spec.trim())
+            throw refuse(NO_FOLDER, 409);
+        const addr = here.resolve(spec);
+        return { address: addr, dir: here.pathOf(addr) };
+    }
+    function bridgeSecretOpts() {
+        return {
+            ...(secrets !== undefined ? { secrets } : {}),
+            env,
+            ...(secretsFile !== undefined ? { secretsFile } : {}),
+            allowMissing: false,
+        };
+    }
+    function bridgeSecretValues(extra = []) {
+        const out = [];
+        for (const v of secretValues ?? [])
+            if (typeof v === 'string' && v)
+                out.push(v);
+        for (const v of extra ?? [])
+            if (typeof v === 'string' && v)
+                out.push(v);
+        for (const k of ['COMMANDAGI_API_KEY', 'COMPUTACO_API_KEY', 'COMPUTERWORLD_API_KEY'])
+            if (typeof env?.[k] === 'string' && env[k])
+                out.push(env[k]);
+        return [...new Set(out)];
+    }
+    async function requireBridgeRead(id, method, folderAddr) {
+        const grants = await readGrants(grantsFile);
+        if (!holdsGrant(grants, { principal: id.principal, account: id.account }))
+            throw Object.assign(Error(`${id.principal} holds no grant${id.account ? ` from ${id.account}` : ''} on this host for ${method} in ${folderAddr}`), { status: 403, safety: true });
+    }
+    async function requireBridgeCode(id, { folderAddr, scriptAddr, runtime, secretNames = [] }) {
+        const grants = await readGrants(grantsFile);
+        return authorizeCode(grants, {
+            principal: id.principal,
+            account: id.account,
+            script: scriptAddr,
+            runtime,
+            within: [folderAddr],
+            secrets: secretNames,
+        });
+    }
+    async function auditBridge(id, fields) {
+        const file = actsPath(path.dirname(grantsFile));
+        await mkdir(path.dirname(file), { recursive: true });
+        await appendFile(file, JSON.stringify({
+            t: new Date().toISOString(),
+            by: id.principal,
+            ...(id.account ? { account: id.account } : {}),
+            ...(id.host ? { via: id.host } : {}),
+            ...(id.registeredBy ? { registeredBy: id.registeredBy } : {}),
+            act: 'host_call',
+            ...fields,
+        }) + '\n', { mode: 0o600 });
+    }
     // Every door opens a channel as a session of the host's sessions (./device-sessions.mjs), connected to its opener:
     // open is open-and-connect, close is let go (its opener's close ends it). The driver's side is openDriver/closeDriver.
     const doors = createDeviceSessions({ control: api, devices, catalog });

@@ -89,9 +89,12 @@ import { readRelationships } from '../../../../domain/world/relationships.js';
 import { pipeline, dealDeadlines, relationshipsByRole, relationshipsFile } from '../../../../domain/world/company-deals.js';
 import { addDealOperation, moveDealOperation, setDealProbabilityOperation } from '../../../../domain/world/company-deals-operations.js';
 import { waterfall, exitPresets } from '../../../../domain/world/company-waterfall.js';
-import { Outline, OrgChart, Ownership, Classes, Waterfall, PipelineBoard, Forecast, Conversion, stageWord, Relationships, Ledger, Timeline, Tiles, Tile, Empty, Block as ViewBlock } from './company-views.jsx';
+import { Outline, OrgChart, Ownership, Classes, Waterfall, PipelineBoard, Forecast, Conversion, stageWord, Relationships, Ledger, Timeline, Tiles, Tile, Pill, Empty, Block as ViewBlock } from './company-views.jsx';
+import { deriveCompanyPulse, pulseSeverityCounts, topPulseActions, MAX_VISIBLE_PULSE_ACTIONS } from './company-pulse.js';
 import { useDockPanels, Details } from './company-docks.jsx';
 import { field as input, pillButton as btn, pillButtonSmall as small, pillButtonPrimary as primary, area } from '../fields.js';
+
+export { deriveCompanyPulse };
 
 const dec = new TextDecoder(), enc = new TextEncoder();
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -640,6 +643,59 @@ function attentionOf(view, company) {
     out.push(...governanceAttentionItems(view.governance));
     return out;
 }
+const PULSE_SEVERITY_ORDER = ['halt', 'escalate', 'warn', 'info'];
+const PULSE_BADGE_CLASSES = {
+    halt: 'bg-bad/20 text-bad font-semibold',
+    escalate: 'bg-bad/10 text-bad',
+    warn: 'bg-warn/15 text-warn',
+    info: 'bg-accent/15 text-accent',
+}; // i18n-ignore: Tailwind classes
+const pulseSeverityWord = s => ({
+    halt: l10n('workbench.ui.pulse-halt', 'halt'),
+    escalate: l10n('workbench.ui.pulse-escalate', 'escalate'),
+    warn: l10n('workbench.ui.pulse-warn', 'warn'),
+    info: l10n('workbench.ui.pulse-info', 'info'),
+}[s] ?? s);
+const PulseBadge = ({ severity }) => h('span', {
+    className: `rounded-pill shrink-0 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${PULSE_BADGE_CLASSES[severity] ?? 'bg-panel-2 text-text-soft'}`,
+    'data-pulse-severity': severity,
+}, pulseSeverityWord(severity));
+
+/** Compact live governance health strip computed purely from already-loaded company data. */
+function BusinessPulseStrip({ pulse }) {
+    if (!pulse) return null;
+    const actions = Array.isArray(pulse.actions) ? pulse.actions : [];
+    const counts = pulseSeverityCounts(pulse);
+    const top = topPulseActions(pulse, MAX_VISIBLE_PULSE_ACTIONS);
+    const hiddenCount = actions.length - top.length;
+    return h('section', {
+        'aria-label': l10n('workbench.ui.business-pulse', 'Business pulse'),
+        'data-business-pulse': '',
+        className: 'border-line bg-panel/50 flex flex-col gap-2 rounded-lg border px-4 py-2.5 text-xs',
+    },
+        h('div', { className: 'flex flex-wrap items-center gap-2' },
+            h('span', { className: 'text-text-strong font-semibold' }, l10n('workbench.ui.business-pulse', 'Business pulse')),
+            actions.length === 0
+                ? h(Pill, { tone: 'ok' }, l10n('workbench.ui.all-clear', 'All clear'))
+                : PULSE_SEVERITY_ORDER.filter(sev => counts[sev] > 0).map(sev =>
+                    h('span', {
+                        key: sev,
+                        className: `rounded-pill inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium tabular-nums ${PULSE_BADGE_CLASSES[sev]}`,
+                        'data-pulse-count': sev,
+                    }, `${counts[sev]} ${pulseSeverityWord(sev)}`)),
+            hiddenCount > 0 ? h('span', { className: 'text-muted ml-auto tabular-nums' },
+                l10n('workbench.ui.showing-top-count-of-total', 'Showing top {shown} of {total}', { shown: top.length, total: actions.length })) : null),
+        top.length > 0 ? h('ul', { className: 'divide-line-soft flex flex-col divide-y', 'data-pulse-actions': '' },
+            top.map((action, i) => h('li', {
+                key: action.key ?? `${action.kind}:${i}`,
+                className: 'flex min-w-0 items-center gap-2 py-1.5',
+                'data-pulse-action': action.kind,
+            },
+                h(PulseBadge, { severity: action.severity }),
+                h('span', { className: 'text-muted shrink-0 font-mono text-[11px]' }, action.kind),
+                h('span', { className: 'text-text-soft min-w-0 truncate', title: action.title }, action.title)))) : null);
+}
+
 const tone = { warn: 'text-warn', bad: 'text-bad' };
 /** The figures an executive reads first, one tile a section; a figure the files do not give is unknown. */
 function Figures({ view, company, go }) {
@@ -1323,6 +1379,7 @@ function CompanyPart({ props, files, company: declared, save, part, changed }) {
     }), [declared, files, view, save, props.fileName, bridge]);
     // The waterfall at the exit shown, for the cap table and the selected holder's details.
     const shown = useMemo(() => (view?.cap?.holders && exit ? { ...view, waterfall: waterfall(view.cap, { exit }) } : view), [view, exit]);
+    const pulse = useMemo(() => (shown ? deriveCompanyPulse({ view: shown, company }) : null), [shown, company]);
     const outline = useMemo(() => (shown ? outlineOf(shown, company) : []), [shown, company]);
     const words = SECTION_WORDS();
     const summary = shown ? h('div', { className: 'flex flex-col gap-1' }, h('h2', { className: 'text-text-strong text-sm font-medium' }, words[section] ?? section), h('p', { className: 'text-muted' }, l10n('workbench.ui.select-a-row-of-the-company', 'Select a row of the company to see its details here.'))) : null;
@@ -1362,6 +1419,7 @@ function CompanyPart({ props, files, company: declared, save, part, changed }) {
         docks,
         error ? h('p', { role: 'alert', className: 'text-bad text-sm' }, error) : null,
         section !== 'overview' ? h('h1', { className: 'text-text-strong flex items-baseline gap-2 text-base font-semibold' }, company.name, h('span', { className: 'text-muted text-sm font-normal' }, words[section] ?? section)) : null,
+        shown ? h(BusinessPulseStrip, { pulse }) : null,
         body);
 }
 

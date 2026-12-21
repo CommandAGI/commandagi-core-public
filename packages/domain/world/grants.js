@@ -63,8 +63,8 @@ export const isWorldAddress = a => typeof a === 'string' && a.length <= 1024 && 
 export const isFilePrefix = p => typeof p === 'string' && p.length > 0 && p.length <= 512 && !p.includes('\0') && (p === '.' || (!p.startsWith('/') && !p.includes('\\') && p.replace(/\/$/, '').split('/').every(s => s && s !== '.' && s !== '..')));
 /** Why `hours` is not a duration a page may grant (a positive number, at most a year), or null. Absent: no expiry. */
 export const hoursRefusal = hours => hours === undefined || hours === null || (typeof hours === 'number' && hours > 0 && hours <= MAX_HOURS) ? null : 'hours must be a positive number (at most a year), or absent for no expiry';
-/** The languages a code grant may name: what the local host runs in a folder's own environment. */
-export const CODE_RUNTIMES = ['python'];
+/** The languages a code grant may name: what the local host runs in a folder's own environment or code-mode sandbox. */
+export const CODE_RUNTIMES = ['python', 'node', 'bash'];
 /** Millicredits per USD (1 credit = 1,000 millicredits; 100 credits = 1 USD = 100,000 millicredits). */
 export const SPEND_MILLI_PER_USD = 100_000;
 /** The fields of a spend grant's bounds. */

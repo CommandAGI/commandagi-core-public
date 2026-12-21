@@ -8410,7 +8410,14 @@
       "relgraph-col-channels": "Contact channels",
       "relgraph-show-channels": "Show channels",
       "deployed-short": "Deployed {short}",
-      "deployed-short-latest-latest": "Deployed {short} · latest {latest}"
+      "deployed-short-latest-latest": "Deployed {short} · latest {latest}",
+      "business-pulse": "Business pulse",
+      "all-clear": "All clear",
+      "pulse-halt": "halt",
+      "pulse-escalate": "escalate",
+      "pulse-warn": "warn",
+      "pulse-info": "info",
+      "showing-top-count-of-total": "Showing top {shown} of {total}"
     },
     "keys": {
       "view": "表示",
