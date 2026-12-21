@@ -67,16 +67,19 @@ export function createOptics3d(spec, compile) {
     }));
     const elements = (spec.elements ?? []).map(e => e.type === 'glass'
         ? { type: 'glass', at: e.shape.at.map(num), shape: e.shape.type, r: e.shape.r, half: e.shape.half,
-            n: e.n, b: e.cauchy_b ?? 0, coated: e.coated === true, absorption: e.absorption ?? 0, scattering: e.scattering }
+            n: e.n, b: e.cauchy_b ?? 0, coated: e.coated === true,
+            coatingReflectance: typeof e.coatingReflectance === 'number' && Number.isFinite(e.coatingReflectance) ? Math.max(0, Math.min(1, e.coatingReflectance)) : null,
+            absorption: e.absorption ?? 0, scattering: e.scattering }
         : e.type === 'lens'
             ? { type: 'lens', at: e.at.map(num), axis: e.axis.map(num), aperture: e.aperture, focal: num(e.focal) }
-            : { type: e.type, at: e.at.map(num), normal: e.normal.map(num), radius: e.radius });
+            : { type: e.type, at: e.at.map(num), normal: e.normal.map(num), radius: e.radius,
+                ...(e.type === 'mirror' ? { reflectance: e.reflectance !== undefined ? compile(e.reflectance) : null } : {}) });
     const detectors = (spec.detectors ?? []).map(d => ({
         id: d.id, at: d.at.map(num), normal: d.normal.map(num), u: d.u.map(num), half: d.half, bins: d.bins ?? 64,
         power: new Float64Array(d.bins ?? 64),
     }));
     const bounces = spec.bounces ?? 32;
-    let geo = [], paths = [], pathWl = [], seg3 = [], pathP = [], pathMedium = [];
+    let geo = [], paths = [], pathWl = [], seg3 = [], pathP = [], pathMedium = [], pathRayId = [], pathBounce = [], pathOpl = [];
     const bench = {
         spec, detectors,
         /** Detector totals and spot statistics along u by name: `<id>` power (W), `<id>_mean` mean position (m), `<id>_width` rms spread (m). */
@@ -84,8 +87,8 @@ export function createOptics3d(spec, compile) {
         stats: new Float64Array(detectors.length * 3),
         /** The last trace, seen from above (x, y) and each segment's wavelength (nm): what the 2-D bench view draws. */
         get paths() { return { segments: Float32Array.from(paths), wavelengths: Float32Array.from(pathWl) }; },
-        /** The last trace in space: segments [x0, y0, z0, x1, y1, z1, …], each one's wavelength, power and medium (a glass's index or -1). */
-        get paths3d() { return { segments: Float32Array.from(seg3), wavelengths: Float32Array.from(pathWl), powers: Float64Array.from(pathP), media: Int32Array.from(pathMedium) }; },
+        /** The last trace in space: segments [x0, y0, z0, x1, y1, z1, …], each one's wavelength, power, medium (a glass's index or -1), rayId, bounceIndex and cumulative optical path length (opl). */
+        get paths3d() { return { segments: Float32Array.from(seg3), wavelengths: Float32Array.from(pathWl), powers: Float64Array.from(pathP), media: Int32Array.from(pathMedium), rayId: Int32Array.from(pathRayId), bounceIndex: Int32Array.from(pathBounce), opl: Float64Array.from(pathOpl) }; },
         geometry: [],
         trace(vars) {
             random = seeded(seed);
@@ -95,12 +98,16 @@ export function createOptics3d(spec, compile) {
             seg3 = [];
             pathP = [];
             pathMedium = [];
+            pathRayId = [];
+            pathBounce = [];
+            pathOpl = [];
             const vec = v => v.map(f => f(vars));
             const live = elements.map((e, idx) => e.type === 'glass'
                 ? { ...e, at: vec(e.at), before: e.b, idx }
                 : e.type === 'lens'
                     ? { ...e, at: vec(e.at), axis: unit3(vec(e.axis)), focal: e.focal(vars), idx }
-                    : { ...e, at: vec(e.at), normal: unit3(vec(e.normal)), idx });
+                    : { ...e, at: vec(e.at), normal: unit3(vec(e.normal)),
+                        ...(e.type === 'mirror' ? { reflectance: e.reflectance ? Math.max(0, Math.min(1, e.reflectance(vars))) : 1 } : {}), idx });
             const liveDet = detectors.map((d, di) => {
                 const normal = unit3(vec(d.normal)), u = unit3(vec(d.u)), v = unit3(cross3(normal, u));
                 d.power.fill(0);
@@ -112,6 +119,7 @@ export function createOptics3d(spec, compile) {
             const all = [...live, ...liveDet];
             for (const e of all) geo.push(geometryOf(e));
             bench.geometry = geo;
+            let nextRayId = 0;
             for (const s of sources) {
                 const base = unit3(vec(s.dir)), origin = vec(s.at), n = s.rays, p = s.power / n, [e1, e2] = across3(base);
                 for (let k = 0; k < n; k++) {
@@ -124,7 +132,7 @@ export function createOptics3d(spec, compile) {
                         const c = 1 - ((k + 0.5) / n) * (1 - Math.cos(s.spread / 2)), sn = Math.sqrt(Math.max(0, 1 - c * c)), ph = k * 2.399963229728653;
                         d = unit3(add3(scale3(base, c), add3(scale3(e1, sn * Math.cos(ph)), scale3(e2, sn * Math.sin(ph)))));
                     }
-                    traceRay3d(o, d, p, s.wavelength, all);
+                    traceRay3d(o, d, p, s.wavelength, all, nextRayId++);
                 }
             }
             detectors.forEach((d, di) => {
@@ -242,13 +250,16 @@ export function createOptics3d(spec, compile) {
         }
         return best;
     }
-    function pushSegment(o, d, reach, power, wl, medium) {
+    function pushSegment(o, d, reach, power, wl, medium, rayId, bounceIndex, opl) {
         const p = add3(o, scale3(d, reach));
         paths.push(o[0], o[1], p[0], p[1]);
         pathWl.push(wl);
         seg3.push(o[0], o[1], o[2], p[0], p[1], p[2]);
         pathP.push(power);
         pathMedium.push(medium ? medium.idx : -1);
+        pathRayId.push(rayId);
+        pathBounce.push(bounceIndex);
+        pathOpl.push(opl);
         return p;
     }
     /** The glass a point is inside, if any: a source may begin inside a lens's glass, and a total reflection keeps it there. */
@@ -259,14 +270,14 @@ export function createOptics3d(spec, compile) {
                     return e;
         return null;
     }
-    function traceRay3d(o, d, power, wl, all) {
-        const stack = [[o, d, power, 0, mediumAt(o, all)]], floor = power * 1e-6;
+    function traceRay3d(o, d, power, wl, all, rayId) {
+        const stack = [[o, d, power, 0, mediumAt(o, all), 0]], floor = power * 1e-6;
         while (stack.length) {
-            const [orig, dir, p, from, medium] = stack.pop();
-            traceBranch3d(orig, dir, p, wl, from, medium, stack, floor, all);
+            const [orig, dir, p, from, medium, opl] = stack.pop();
+            traceBranch3d(orig, dir, p, wl, from, medium, opl, rayId, stack, floor, all);
         }
     }
-    function traceBranch3d(o, d, power, wl, from, medium, stack, floor, all) {
+    function traceBranch3d(o, d, power, wl, from, medium, opl, rayId, stack, floor, all) {
         for (let bounce = from; bounce <= bounces; bounce++) {
             const best = firstHit(o, d, all);
             let reach = best ? best.t : 1e3, scatter = false;
@@ -279,7 +290,9 @@ export function createOptics3d(spec, compile) {
             }
             if (medium?.absorption)
                 power *= Math.exp(-medium.absorption * reach);
-            const p = pushSegment(o, d, reach, power, wl, medium);
+            const nMed = medium ? medium.n + medium.b / ((wl / 1000) ** 2) : 1;
+            opl += nMed * reach;
+            const p = pushSegment(o, d, reach, power, wl, medium, rayId, bounce, opl);
             if (power < floor)
                 return;
             if (!best)
@@ -307,7 +320,18 @@ export function createOptics3d(spec, compile) {
                 return;
             }
             if (e.type === 'mirror') {
-                d = sub3(d, scale3(e.normal, 2 * dot3(d, e.normal)));
+                const R = e.reflectance;
+                if (R >= 1) {
+                    d = sub3(d, scale3(e.normal, 2 * dot3(d, e.normal)));
+                }
+                else if (R > 0) {
+                    const rDir = sub3(d, scale3(e.normal, 2 * dot3(d, e.normal)));
+                    if (power * R >= floor && bounce + 1 <= bounces)
+                        stack.push([p, rDir, power * R, bounce + 1, medium, opl]);
+                    power *= 1 - R;
+                    if (power < floor)
+                        return;
+                }
             }
             else if (e.type === 'lens') {
                 // Thin lens in 3-D: keep the ray's side of travel; the transverse slope gains -h / f.
@@ -329,12 +353,21 @@ export function createOptics3d(spec, compile) {
                 }
                 else {
                     const c2 = Math.sqrt(k);
-                    if (!e.coated) {
+                    let R = 0;
+                    if (e.coatingReflectance !== null) {
+                        R = e.coatingReflectance;
+                    }
+                    else if (!e.coated) {
                         // Fresnel: the reflected share stays in the medium it came from.
-                        const rs = (n1 * cosi - n2 * c2) / (n1 * cosi + n2 * c2), rp = (n2 * cosi - n1 * c2) / (n2 * cosi + n1 * c2), R = (rs * rs + rp * rp) / 2;
-                        if (power * R >= floor)
-                            stack.push([p, add3(d, scale3(nn, 2 * cosi)), power * R, bounce + 1, medium]);
+                        const rs = (n1 * cosi - n2 * c2) / (n1 * cosi + n2 * c2), rp = (n2 * cosi - n1 * c2) / (n2 * cosi + n1 * c2);
+                        R = (rs * rs + rp * rp) / 2;
+                    }
+                    if (R > 0) {
+                        if (power * R >= floor && bounce + 1 <= bounces)
+                            stack.push([p, add3(d, scale3(nn, 2 * cosi)), power * R, bounce + 1, medium, opl]);
                         power *= 1 - R;
+                        if (power < floor)
+                            return;
                     }
                     d = unit3(add3(scale3(d, eta), scale3(nn, eta * cosi - c2)));
                     medium = entering ? e : null;
