@@ -12,6 +12,43 @@
  */
 
 export const DEFAULT_ENCODER_SAG_TOLERANCE_RAD = 0.08;
+export const DEFAULT_LEAD_CLAMP_RAD = 0.20;
+
+/**
+ * Integrate a bounded lead target around `qCur` for smooth continuous remote
+ * teleop over ~80-120ms WAN links. Steps from `prevRef` (or `qCur` on first
+ * tick / after Stop) by `deltaQ` and clamps each joint within
+ * `[qCur[i] - maxLeadRad, qCur[i] + maxLeadRad]`, optionally also clamping to
+ * asymmetric hardware `limits`.
+ *
+ * @param {{
+ *   qCur: number[],
+ *   prevRef?: number[] | null,
+ *   deltaQ: number[],
+ *   maxLeadRad?: number,
+ *   limits?: Array<[number, number] | { min: number, max: number }> | null,
+ * }} params
+ * @returns {number[]}
+ */
+export function integrateBoundedLeadTarget({
+    qCur,
+    prevRef = null,
+    deltaQ,
+    maxLeadRad = DEFAULT_LEAD_CLAMP_RAD,
+    limits = null,
+}) {
+    const lead = Math.max(0, Number(maxLeadRad) || 0);
+    const base = Array.isArray(prevRef) && prevRef.length === qCur.length ? prevRef : qCur;
+    const rawNext = new Array(qCur.length);
+    for (let i = 0; i < qCur.length; i++) {
+        const cur = Number(qCur[i]) || 0;
+        const proposed = (Number(base[i]) || 0) + (Number(deltaQ?.[i]) || 0);
+        const lo = cur - lead;
+        const hi = cur + lead;
+        rawNext[i] = Math.max(lo, Math.min(hi, proposed));
+    }
+    return limits ? clampAsymmetricJointLimits(rawNext, limits).clampedQ : rawNext;
+}
 
 /**
  * Clamp a target joint vector against per-joint asymmetric `[min, max]` limits.

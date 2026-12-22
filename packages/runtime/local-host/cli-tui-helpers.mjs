@@ -11,6 +11,48 @@
  */
 
 export const CLI_SUBMIT_DELAY_MS = 400;
+export const CLI_STARTUP_AUTH_GRACE_STEPS = 3;
+export const CLI_STARTUP_AUTH_GRACE_MS = 1050;
+
+const INTERACTIVE_BUSY_RE = /(?:esc to interrupt|pollinating|working|thinking|running|generating|[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏⣾⣽⣻⢿⡿⣟⣯⣷])/i;
+
+/**
+ * Return true when a TUI screen/chunk indicates the CLI is actively working
+ * (including braille spinners and `generating` indicators).
+ *
+ * @param {string} rawOutput
+ * @returns {boolean}
+ */
+export function isInteractiveTuiBusy(rawOutput) {
+    return INTERACTIVE_BUSY_RE.test(stripAnsi(rawOutput));
+}
+
+/**
+ * Return true only after the async TUI startup grace window has elapsed, so
+ * transient "not signed in" banners during background token loading do not
+ * trigger false `early_auth` errors.
+ *
+ * @param {number} bootStep
+ * @param {number} [elapsedMs]
+ * @returns {boolean}
+ */
+export function shouldCheckEarlyAuth(bootStep, elapsedMs = Infinity) {
+    return Number(bootStep) >= CLI_STARTUP_AUTH_GRACE_STEPS && Number(elapsedMs) >= CLI_STARTUP_AUTH_GRACE_MS;
+}
+
+/**
+ * Evaluate post-turn auth failure strictly against the final rendered screen
+ * (`afterScreen`), never against stale `t=0` accumulated startup stream bytes.
+ *
+ * @template T
+ * @param {string} afterScreen
+ * @param {(screen: string, stream: string, exitCode: number) => T} detectAuthFailure
+ * @param {number} [exitCode]
+ * @returns {T}
+ */
+export function checkPostTurnAuth(afterScreen, detectAuthFailure, exitCode = 0) {
+    return detectAuthFailure(String(afterScreen ?? ''), '', Number(exitCode) || 0);
+}
 
 const DEFAULT_SCRUBBED_API_KEYS = Object.freeze([
     'ANTHROPIC_API_KEY',
