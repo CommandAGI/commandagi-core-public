@@ -90,6 +90,12 @@ export function dropRead(convo, drop, at = DROP_AT) {
     return old.length;
 }
 
+/** Default per-turn tool-round ceiling for interactive/autonomous agent loops. */
+export const DEFAULT_TOOL_ROUNDS = 24;
+
+/** Default number of remaining turns at which a wrap-up warning is injected. */
+export const DEFAULT_WARN_BEFORE_TURNS = 2;
+
 /**
  * THE LOOP: `task` (the first user message) under `system`, the model calling `tools` ({ name: { description,
  * parameters, run(args) } }) until it answers without a call, `maxTurns` turns, `capUsd` spent, or the clock passes
@@ -102,16 +108,23 @@ export function dropRead(convo, drop, at = DROP_AT) {
  * Workflow a turn is never asked twice and a replay rebuilds the conversation from the steps' answers. With
  * `stepTools` false each tool makes its own steps (the lead's tools run subagents). `signal`: aborted, the loop stops
  * before its next model call (`stopped: 'stopped'`). `cutOff`: what a turn cut off at its token limit is told.
- * → { messages, turns, usd, text, stopped }.
+ * `warnBeforeTurns`: when `maxTurns - turns === warnBeforeTurns` (and `maxTurns > warnBeforeTurns`), injects a concise
+ * system wrap-up notice so the agent checkpoints cleanly instead of getting blindsided. `onTruncate`: optional async
+ * hook called when the turn cap is hit so callers can schedule a paced continuation wake instead of stranding the
+ * thread in `holding`.
+ * → { messages, turns, usd, text, stopped, truncated, continuation }.
  */
-export async function runAgent({ chat, system, task, tools, messages = null, step = 'agent', maxTurns = 120, capUsd = 30, deadline = Infinity, maxTokens = 32_000, drop = [], log = () => { }, edge = DIRECT, stepTools = true, signal = null, cutOff = CUT_OFF }) {
+export async function runAgent({ chat, system, task, tools, messages = null, step = 'agent', maxTurns = 120, capUsd = 30, deadline = Infinity, maxTokens = 32_000, drop = [], log = () => { }, edge = DIRECT, stepTools = true, signal = null, cutOff = CUT_OFF, warnBeforeTurns = DEFAULT_WARN_BEFORE_TURNS, onTruncate = null }) {
     const specs = Object.entries(tools).map(([name, t]) => ({ type: 'function', function: { name, description: t.description, parameters: t.parameters } }));
     const convo = messages ?? [{ role: 'system', content: system }];
     convo.push({ role: 'user', content: task });
-    let usd = 0, turns = 0, text = '', stopped = 'answered';
+    let usd = 0, turns = 0, text = '', stopped = 'answered', truncated = false, warned = false, continuation = null;
     for (; ;) {
         if (turns >= maxTurns) {
             stopped = `the turn limit (${maxTurns})`;
+            truncated = true;
+            if (typeof onTruncate === 'function')
+                continuation = await onTruncate({ turns, maxTurns, usd, text, messages: convo, step });
             break;
         }
         if (usd > capUsd) {
@@ -125,6 +138,14 @@ export async function runAgent({ chat, system, task, tools, messages = null, ste
         if (signal?.aborted) {
             stopped = 'stopped';
             break;
+        }
+        if (!warned && warnBeforeTurns > 0 && Number.isFinite(maxTurns) && maxTurns > warnBeforeTurns && (maxTurns - turns) === warnBeforeTurns) {
+            warned = true;
+            convo.push({
+                role: 'system',
+                kind: 'turn_limit_warning',
+                content: `Notice: ${warnBeforeTurns} tool round(s) remain before the per-turn cap (${maxTurns}). Finish active edits, checkpoint state, or prepare for automatic continuation.`,
+            });
         }
         turns++;
         dropRead(convo, new Set(drop));
@@ -181,7 +202,7 @@ export async function runAgent({ chat, system, task, tools, messages = null, ste
         const answers = stepTools ? await edge.step(`${step} tools`, runTools) : await runTools();
         convo.push(...answers);
     }
-    return { messages: convo, turns, usd, text, stopped };
+    return { messages: convo, turns, usd, text, stopped, truncated, ...(continuation !== null ? { continuation } : {}) };
 }
 
 /** The edge of a loop run in this process with no job: each step is its body, now. */

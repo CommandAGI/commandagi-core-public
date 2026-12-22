@@ -257,13 +257,16 @@ function addSubtreeCounts(parentNode, childNode) {
 /**
  * Build a cycle-safe pinned active thread tree and separated paused/archived list.
  *
- * Non-paused children (`parentId` / `parentThreadId`) remain strictly pinned under
- * their active parent regardless of whether the child is running, waiting/blocked/failed,
- * or idle/held. Active children whose parent is missing or paused are promoted to
- * top-level `active` roots so no active work is ever hidden or demoted to a flat
- * "Recent" list.
+ * All non-paused children (`parentId` / `parentThreadId`) remain strictly pinned under
+ * their active parent regardless of depth or whether the child is running,
+ * waiting/blocked/failed, or idle/held, so subagents never hop back and forth between
+ * "Recent" and their parent subsection. Active children whose parent is missing or
+ * paused are promoted to top-level `active` roots. Callers may optionally pass
+ * `{ demoteCompletedDepth3: true }` to demote idle completed/ephemeral depth >= 3
+ * workers into `recent`.
  *
  * @param {Array<object>} threads
+ * @param {{ demoteCompletedDepth3?: boolean }} [options]
  * @returns {{
  *   active: Array<object>,
  *   recent: Array<object>,
@@ -271,7 +274,8 @@ function addSubtreeCounts(parentNode, childNode) {
  *   counts: { total: number, active: number, running: number, attention: number, idle: number, paused: number },
  * }}
  */
-export function buildPinnedThreadTree(threads) {
+export function buildPinnedThreadTree(threads, options = {}) {
+    const demoteCompletedDepth3 = options?.demoteCompletedDepth3 === true;
     const counts = { total: 0, active: 0, running: 0, attention: 0, idle: 0, paused: 0 };
     if (!Array.isArray(threads) || threads.length === 0)
         return { active: [], recent: [], paused: [], counts };
@@ -368,7 +372,8 @@ export function buildPinnedThreadTree(threads) {
                     const parentNode = stack[stack.length - 1].node;
                     const childNode = frame.node;
                     if (
-                        isDemotableFanoutWorker(childNode)
+                        demoteCompletedDepth3
+                        && isDemotableFanoutWorker(childNode)
                         && childNode.subtreeCounts.running === 0
                         && childNode.subtreeCounts.attention === 0
                     ) {
